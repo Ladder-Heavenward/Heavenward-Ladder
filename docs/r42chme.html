@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·chme · Where Should a Simulator Cut the Recycle Loops?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42stat.html">← 42·stat what do the links in a network say?</a><a href="r42inde.html">next: 42·inde should machines be grouped by kind or by product? →</a></p>
+  <div class="tags"><span class="tag vcls">balances</span><span class="tag chme">42·chme · chemical engineering</span></div>
+  <h1>Where Should a Simulator Cut the Recycle Loops?</h1>
+  <p data-pid="37ba1b">Where should a simulator cut the recycle loops? A plant drawn on a screen is a graph: each unit a dot, each pipe a link with a direction. A computer works out the plant one unit at a time, each from what flows into it, and that is easy until a pipe carries a stream back to a unit that came earlier. This page sorts the units into blocks that feed each other (2i17’s classes), cuts every loop with as few guessed streams as it can (42a2’s cycles), repeats the loop until each guess matches what comes round (17mech33 and 22h3), speeds that up with a chord (13a), and then sets all of it inside the design packages engineers use to build and check a flowsheet. 5chem102 solved one recycle by hand; here the plant has many, and the solver must find its own way in.</p>
+  <p class="gesture" data-pid="8ae17b">Order what can be ordered, and guess only what must be guessed. Units that reach each other both ways are one block; the blocks run in order. Inside a block, choose the fewest streams that meet every loop, guess them, run round, and compare. When the guesses creep, draw a line through the last two passes and jump to where it meets the line y = x, but not too far.</p>
+</header>
+
+<section class="class step" data-step="42chme1">
+  <h2 class="sthead"><span class="stno">42chme1</span>Unit by Unit, Block by Block</h2>
+  <p data-pid="505882">Sarah is checking a design for a plant that turns a liquid A into a product. A feed pump P sends fresh A to a mixer M, where it joins two recycles. A feed and effluent exchanger E warms the mixed feed with the hot gas leaving the reactor R. The cooled reactor gas drops its liquid in a flash drum F. The liquid goes to a column C, whose top returns unreacted A to M and whose bottom sends crude product to a finishing column D. The vapour from F, mostly light gas with some A, goes through a compressor K back to M, with a small purge to the fuel line.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s streams">
+P \to M,\ \ M \to E,\ \ E \to R,\ \ R \to E @@ feed, mixed feed, warm feed, hot gas
+E \to F,\ \ F \to C,\ \ C \to M @@ cooled gas, liquid, A recycle
+F \to K,\ \ K \to M,\ \ C \to D @@ vapour, gas recycle, crude product
+  </pre>
+  <p data-pid="3b6e57">Her design package holds one routine for each kind of unit. Given what flows in, each component’s flow, the temperature and the pressure, and given the unit’s settings, such as the reactor’s volume or the column’s trays and reflux, the routine returns what flows out. From here on, a <i>unit routine</i> is such a routine: a box that reads its inlet streams and writes its outlet streams. Working the plant by calling the unit routines one after another is the method this page is about.</p>
+  <p data-pid="8c1bec">A routine can run only when all its inlets are known. Without loops, an order always exists: place, again and again, a unit with no unplaced unit feeding it, as 21eng39 ordered flakes. Sarah’s plant has loops, so first she groups the units. Say u ≈ v when u is v, or u reaches v and v reaches u along the arrows (2i18). That is reflexive, symmetric and transitive, a sameness (2i14), so its classes cut the units into pieces that do not overlap (2i17). From here on, a <i>block</i> is one of those classes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s blocks">
+\{P\},\ \ \{M, E, R, F, C, K\},\ \ \{D\} @@ the classes of ≈
+\{P\} \to \{M, \ldots, K\} \to \{D\} @@ no loop among blocks
+\htmlClass{new}{\text{run } P;\ \text{solve the big block};\ \text{run } D} @@ the order
+  </pre>
+  <p data-pid="bf564d">The arrows between blocks never form a loop: if one block reached another and back, the two would be one block. So the blocks can be ordered by the same placing rule, and only a block with more than one unit needs guessing. Block technique: <b>work a flowsheet by calling each unit’s routine on its inlet streams; group units that reach each other both ways into blocks, which partition the units and form no loop among themselves; run the blocks in order, solving each block of more than one unit as a whole</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·chme.1.1</span><span class="ph understand">understand</span>Why do the blocks of units that reach each other both ways never form a loop among themselves, and what does that allow a simulator to do?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42chme2">
+  <h2 class="sthead"><span class="stno">42chme2</span>Cutting Every Loop With Few Guesses</h2>
+  <p data-pid="2da281">Inside Sarah’s big block there are three cycles (42a2). The exchanger and the reactor feed each other. The A recycle runs from M through E, F and C back to M. The gas recycle runs from M through E, F and K back to M.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cycles and the cuts">
+E \to R \to E @@ the heat loop
+M \to E \to F \to C \to M @@ the A recycle
+M \to E \to F \to K \to M @@ the gas recycle
+\text{cut } C \to M,\ K \to M,\ R \to E @@ three guesses
+\htmlClass{new}{\text{cut } M \to E,\ R \to E} @@ two guesses: M to E is in both recycles
+  </pre>
+  <p data-pid="0544b8">From here on, a <i>torn stream</i> is a stream whose values are guessed, so that every unit in the block can run in order: the guess stands in for the stream until the run comes back round. A set of torn streams must meet every cycle, or some unit still waits on itself. With M to E and R to E torn, the order is E, R, F, C, K, M, and the routines of R and M return new values for the two torn streams.</p>
+  <p data-pid="f30b96">Fewer torn streams mean fewer guessed numbers, and each stream holds a flow for every component, a temperature and a pressure. Engineers also weigh which streams make good guesses: a recycle of nearly pure A, whose flow is easy to estimate, often beats a mixed stream with fewer cuts. Finding the fewest streams that meet every cycle is, for large graphs, one of the questions that hold all quick-to-check ones (41h3), so packages use quick rules that find a good set, not always the best.</p>
+  <p data-pid="a79070">Tear technique: <b>inside a block, choose a set of torn streams that meets every cycle, few in number and easy to guess; with them guessed, every unit runs in order once round, and the routines return new values to compare with the guesses</b>. 17mech310 met loops of another kind, pipes in a network, and corrected each loop in turn; here the loops are cut open instead.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·chme.2.1</span><span class="ph understand">understand</span>What must a set of torn streams do inside a block, and why might an engineer accept more torn streams than the fewest possible?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42chme3">
+  <h2 class="sthead"><span class="stno">42chme3</span>Run Round Until the Guess Comes Back</h2>
+  <p data-pid="fd6552">Joy works a smaller loop by hand. Fresh A arrives at 100 kmol an hour and joins the recycle R. The reactor turns a quarter of the A it receives into product. The separator returns nine tenths of the unreacted A as R and sends the rest out with the product. She tears R.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one pass round Joy’s loop">
+g(R) = 0.9 \cdot 0.75 \cdot (100 + R) @@ the loop’s routines in a row
+g(R) = 67.5 + 0.675\,R @@ 
+R = g(R):\ \ R^* = 67.5 \div 0.325 \approx 207.7 @@ the answer, by hand (5chem102)
+0 \to 67.5 \to 113.1 \to 143.8 \to 164.6 @@ guess, compute, guess again
+\htmlClass{new}{\text{error} \times 0.675 \text{ each pass}} @@ 207.7, 140.2, 94.6, 63.9, 43.1
+  </pre>
+  <p data-pid="e82e3f">From here on, <i>running round</i> is guessing the torn streams, calling every routine of the block in order, and taking what comes back as the next guess. It is 17mech33’s feeding the answer back in, and 22h3’s pull-together technique says when it settles: when the slope of g stays below 1 in size, each pass multiplies the error by about that slope. A package stops when guess and result agree, for every number in every torn stream, to a set share, often one part in ten thousand.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how many passes">
+0.675^{\,n} < 10^{-4}:\ n = 24 @@ Joy’s loop
+0.99 \cdot 0.95 = 0.9405 @@ a twentieth reacted, nearly all returned
+\htmlClass{new}{0.9405^{\,n} < 10^{-4}:\ n \approx 150} @@ each pass a whole column’s routine
+  </pre>
+  <p data-pid="fee051">The loops that matter most in industry are the slow ones: a reactor that converts little on each pass, with a separator that returns nearly everything, gives a slope close to 1. Then each pass changes the guess only a little, and the error left is about that change divided by 1 less the slope, far larger than the change itself. Running-round technique: <b>guess the torn streams, call the block’s routines in order, and take the result as the next guess; stop only when guess and result agree within a set share for every number; the error shrinks each pass by about the loop’s slope, so a loop that returns nearly everything converges slowly, and a small change per pass does not mean a small error</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·chme.3.1</span><span class="ph understand">understand</span>Why does a recycle loop that returns nearly everything converge slowly when run round, and why is a small change between passes not proof of being close?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42chme4">
+  <h2 class="sthead"><span class="stno">42chme4</span>A Chord to the Answer</h2>
+  <p data-pid="ad5a0e">Joy has two passes of her loop: guess 0 gave 67.5, and guess 67.5 gave 113.1. Through those two points she draws the chord of g (13a1) and finds where it meets the line on which the result equals the guess.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the chord meets y = x">
+s = \tfrac{g(x_k) - g(x_{k-1})}{x_k - x_{k-1}} @@ the chord’s slope
+x = g(x_k) + s\,(x - x_k) @@ on the chord and on y = x
+x_{k+1} = q\,x_k + (1 - q)\,g(x_k) @@ 
+\htmlClass{new}{q = \tfrac{s}{s - 1}} @@ the jump weight
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s loop, two passes and a jump">
+s = \tfrac{113.06 - 67.5}{67.5 - 0} = 0.675 @@ 
+q = 0.675 \div (-0.325) \approx -2.08 @@ 
+\htmlClass{new}{x_2 = -2.08 \cdot 67.5 + 3.08 \cdot 113.06 \approx 207.7} @@ the answer at once
+  </pre>
+  <p data-pid="00a07c">Joy’s g is a straight line, so the chord is g itself and one jump lands on the answer. A real loop bends: the separator’s split shifts with what it is fed, and the reactor’s share with its temperature. Then the chord gives a better guess, not the answer, and a few jumps replace many passes. With q equal to 0 the jump is plain running round; with q between 0 and 1 it holds back, which calms a loop that swings from side to side.</p>
+  <p data-pid="f0a3a6">Near a slope of 1 the jump weight grows without limit, and one bad chord throws the guess far off. So packages bound q, commonly between −5 and 0, and use running round for the first pass or two before the first jump. For the slow loop of 42chme3, with slope 0.9405, the bound holds q at −5, and each pass then multiplies the error by −5 + 6 · 0.9405 ≈ 0.64: about 21 passes instead of 150. A torn stream holds many numbers, and the package jumps each on its own, as if it did not depend on the others. Where they pull on each other strongly, packages use Newton’s tangent step (13m) on all of them at once, with the slopes estimated from earlier passes.</p>
+  <p data-pid="2636d0">Chord technique: <b>from the last two passes of a torn number, take the chord’s slope s, set q = s/(s − 1), and make the next guess q times the old guess plus 1 − q times the result; bound q so a chord near slope 1 cannot throw the guess far, and jump each torn number on its own unless they pull strongly on one another</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·chme.4.1</span><span class="ph understand">understand</span>Where does the chord step’s next guess come from, and why must its jump weight be bounded?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42chme5">
+  <h2 class="sthead"><span class="stno">42chme5</span>Building and Checking a Plant in a Package</h2>
+  <p data-pid="79212d">Claire is sizing a new plant in a design package. She chooses the components from the package’s data bank, and then a property method: the rules by which the package works out how the mixtures boil, condense and dissolve. For light gases near air pressure an ideal gas does; for a liquid mixture that misbehaves she needs a correction (17chme15), and for gases under pressure an equation with corrections to the gas law (12chme2).</p>
+  <p data-pid="242392">She places a block for each unit, joins them with streams, and gives the feeds and each unit’s settings until the count of 5chme1 is met: no more and no fewer numbers than the balances leave open. The package forms the blocks, picks the torn streams and runs round with chord jumps, unless she chooses the tears herself.</p>
+  <p data-pid="381b87">Then she asks design questions. A design target, such as a product purity, is met by letting the package vary a setting, such as the reflux, and searching with chords (13a) on the target until it is hit. That search is a loop around the whole recycle loop: each of its passes needs a converged plant. A sweep runs the plant again for each of a list of values of one setting and tabulates the results, and an optimiser searches for the best settings for cost (18chme2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s checks">
+\text{mass in} = \text{mass out} @@ for the whole plant, each component
+\text{energy in} = \text{energy out} @@ heat duties and work (8chme1)
+\text{results} \sim \text{rules of thumb} @@ 8chme2
+\htmlClass{new}{\text{results} \sim \text{plant data}} @@ where a plant exists
+  </pre>
+  <p data-pid="22201d">Some packages write every unit’s equations together and solve them all at once by Newton’s step; this is faster for very large recycle systems and for optimising, but needs a good start and is harder to debug. A steady-state package gives one balanced plant; a dynamic one follows the plant over time, as 24chme’s tank did, and trains operators and tests control loops. Package technique: <b>choose components and a property method that fit the mixture, build the flowsheet from unit blocks, specify until the balances are exactly closed, let the package order, tear and converge, wrap design targets and sweeps around the converged loops, and check that mass and energy balance and that the results agree with rules of thumb and plant data</b>. A converged run is only as good as its property method: a wrong one converges as happily as a right one.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·chme.5.1</span><span class="ph understand">understand</span>Why can a design package converge to a wrong plant, and which checks help catch it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42chme6">
+  <h2 class="sthead"><span class="stno">42chme6</span>Moves to Watch Out For</h2>
+  <p data-pid="05acf7">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{call the routines in the order drawn}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a routine runs only when its inlets are known; order the blocks first (42chme1)
+\text{tear every recycle pipe you see}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; one stream may sit on several cycles; tear few streams that meet every cycle (42chme2)
+\text{the guess hardly changed, so it is close}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; near a slope of 1 the error is the change over 1 less the slope (42chme3)
+\text{converged after one pass round}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; stop only when guess and result agree for every torn number (42chme3)
+q = \tfrac{s}{s - 1} \text{ with no bound}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; near slope 1 the jump weight explodes; bound it (42chme4)
+\text{it converged, so the design is right}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a wrong property method converges too; check balances and plant data (42chme5)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·chme.6.1</span><span class="ph understand">understand</span>Which move above reads a small change between passes as a small error, and what about the loop decides how far off the guess still is?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·chme.7.1</span><span class="tagq">do</span>Draw a flowsheet with two recycles that share a stream, list its cycles, choose the fewest torn streams that meet every cycle, and give the order in which the routines run.</div>
+  <div class="chq"><span class="chid">42·chme.7.2</span><span class="tagq">make</span>Make up a recycle loop whose result is a straight line in the guess, run it round three times from nothing, and then take one chord jump from the last two passes.</div>
+  <div class="chq"><span class="chid">42·chme.7.3</span><span class="tagq">converse</span>Every set of torn streams that meets every cycle lets the units run in order. Decide whether every set of streams that lets the units run in order must meet every cycle.</div>
+  <div class="chq"><span class="chid">42·chme.7.4</span><span class="tagq">edge</span>Let a loop’s slope be negative and close to minus one. Say what running round does, what the chord’s jump weight becomes, and why holding back helps.</div>
+  <div class="chq"><span class="chid">42·chme.7.5</span><span class="tagq">open</span>How best to choose torn streams so that the loop converges fastest, not merely so that there are few of them, is still studied. Suggest a rule of your own and say what you would test it on.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42stat.html">← 42·stat · what do the links in a network say?</a><a href="r42inde.html">42·inde · should machines be grouped by kind or by product? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="7a6b77">Working a flowsheet with unit routines is <b>sequential modular simulation</b>, each routine a <b>unit operation model</b> or <b>module</b>; solving all equations at once is <b>equation-oriented</b> or <b>simultaneous</b> simulation. Blocks are <b>strongly connected components</b>, grouping into them is <b>partitioning</b>, and ordering them is <b>precedence ordering</b> or a <b>topological sort</b>. A torn stream is a <b>tear stream</b> and choosing them is <b>tearing</b>; the fewest links that meet every cycle form a <b>minimum feedback arc set</b>. Running round is <b>direct substitution</b>, also <b>successive substitution</b> or <b>fixed-point iteration</b>, and holding back is <b>damping</b> or <b>relaxation</b>. The chord step is <b>Wegstein’s method</b> or <b>Wegstein acceleration</b>, q its <b>acceleration factor</b>; many numbers at once by estimated slopes is a <b>quasi-Newton</b> method such as <b>Broyden’s method</b>. A design target is a <b>design specification</b>, a sweep a <b>sensitivity analysis</b> or <b>case study</b>, and the property method a <b>thermodynamic model</b>. Design packages are <b>process simulators</b>, among them Aspen Plus, Aspen HYSYS, CHEMCAD, PRO/II, gPROMS and the open-source DWSIM and COCO; a dynamic one used for teaching operators is an <b>operator training simulator</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="e98ae2">The M. W. Kellogg Company’s Flexible Flowsheet, about 1958, is often named as the first sequential modular program. J. H. Wegstein published his accelerating step in 1958. Roger Sargent and Arthur Westerberg described partitioning and tearing for flowsheets in 1964, and Robert Tarjan gave a fast way to find strongly connected components in 1972, the year Richard Karp listed the fewest-links question among the hard ones. Charles Broyden published his method in 1965. The ASPEN project at the Massachusetts Institute of Technology ran from 1976 to 1981, and Aspen Technology was founded to sell its program in 1981.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

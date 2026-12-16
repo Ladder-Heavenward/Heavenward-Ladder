@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>40·inde · How Is the Route a Part Takes Through the Shop Written Down?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r40chme.html">← 40·chme how is a plant run by recipe and tripped by logic?</a><a href="r40inde2.html">next: 40·inde2 how do you say what a system must do before you design it? →</a></p>
+  <div class="tags"><span class="tag vcls">process planning</span><span class="tag inde">40·inde · industrial engineering</span></div>
+  <h1>How Is the Route a Part Takes Through the Shop Written Down?</h1>
+  <p data-pid="143dcc">How is the route a part takes through the shop written down? A bar of steel goes in at the saw and a finished shaft comes out of inspection, after turning, milling, hardening and grinding. Each machine changes the part, and the list of changes, in order, is written on one sheet that travels with the batch. This page writes that list as a chain of operations that compose in order, as a program’s lines do (40b), finds which orders are allowed and how long a batch takes, reuses the route of a family of similar parts, builds a route from rules the way a compiler builds a program (40j) and checks that it keeps every result the drawing asks for, and then cuts the number of different parts a shop must make at all.</p>
+  <p class="gesture" data-pid="614f1d">An operation is an arrow from one state of the part to the next; a route is the arrows composed, and the order matters (9b2). A route is right when the part at its end meets every line of the drawing, and no later arrow spoils what an earlier one made. Fewer kinds of parts mean fewer routes to write and keep right.</p>
+</header>
+
+<section class="class step" data-step="40inde1">
+  <h2 class="sthead"><span class="stno">40inde1</span>A Route Is a Chain of Operations</h2>
+  <p data-pid="880141">Claire’s shop makes a steel drive shaft for a conveyor: 400 mm long, with two bearing seats, a keyway and a hardened surface. It starts as a length of round bar. Every operation takes the part in one state and leaves it in another: sawn, turned, keyway cut, hardened, ground, checked. From here on, an <i>operation</i> is one such change, made at one work centre, and the <i>route</i> is the list of operations in order.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the shaft’s route">
+\text{bar} \xrightarrow{\ \text{saw}\ } \text{blank} \xrightarrow{\ \text{turn}\ } \text{turned} @@ ops 10, 20
+\xrightarrow{\ \text{mill}\ } \text{keyed} \xrightarrow{\ \text{harden}\ } \text{hard} @@ ops 30, 40
+\xrightarrow{\ \text{grind}\ } \text{seats true} \xrightarrow{\ \text{check}\ } \text{shaft} @@ ops 50, 60
+\htmlClass{new}{\text{route} = \text{check} \circ \text{grind} \circ \cdots \circ \text{saw}} @@ composed (9b1)
+  </pre>
+  <p data-pid="6597e5">Composing is doing one, then the other (9b1), and the order matters (9b2). Mill the keyway after hardening and the cutter cannot cut the hard steel; grind the seats before hardening and the heat bends them out of true. The same operations in another order make a different part, or none.</p>
+  <p data-pid="606e72">The route is written on a <i>route sheet</i>, one line per operation, that travels with the batch. The operations are numbered in tens, so that an operation added later, a deburr between 30 and 40, takes number 35 and no other line is renumbered, just as 40a4’s labels did not move when a line was added.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>op</th><th>work centre</th><th>what is done</th><th>set-up, min</th><th>each part, min</th></tr>
+    <tr><th>10</th><td>saw</td><td>cut bar to 405 mm</td><td>10</td><td>0.8</td></tr>
+    <tr><th>20</th><td>lathe</td><td>face ends, drill centres, turn all diameters</td><td>30</td><td>6</td></tr>
+    <tr><th>30</th><td>mill</td><td>cut keyway</td><td>20</td><td>3</td></tr>
+    <tr><th>40</th><td>furnace</td><td>harden the surface</td><td>180 a load</td><td>none</td></tr>
+    <tr><th>50</th><td>grinder</td><td>grind both bearing seats between centres</td><td>25</td><td>4</td></tr>
+    <tr><th>60</th><td>inspection</td><td>measure seats and keyway</td><td>0</td><td>1.5</td></tr>
+  </table></div>
+  <p data-pid="8b496b">Route-sheet technique: <b>write the making of a part as a route, a list of operations in order, each one a change from one state of the part to the next at one work centre, composed from raw stock to finished part; since composition depends on order, the order is part of the plan; number the operations with gaps so that one can be added without renumbering, and give each its work centre, set-up time and time for each part.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·inde.1.1</span><span class="ph understand">understand</span>Why does the order of a route’s operations matter, and why are operations numbered with gaps between them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40inde2">
+  <h2 class="sthead"><span class="stno">40inde2</span>Which Orders Are Allowed, and How Long a Batch Takes</h2>
+  <p data-pid="cdca56">Claire’s planner, Jean, lists for the shaft every pair where one operation must come before another. The centres drilled in op 20 are what the grinder holds the shaft by in op 50, so every diameter turned and ground is true to the same line. From here on, a <i>datum</i> is a face or line that later operations locate from, and it is made first.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what must come before what">
+\text{saw} \prec \text{turn} @@ a blank to hold
+\text{turn (centres)} \prec \text{mill},\ \text{grind} @@ the datum first
+\text{mill} \prec \text{harden} \prec \text{grind} @@ cut soft, finish hard
+\htmlClass{new}{\text{every op} \prec \text{check}} @@ check the finished part
+  </pre>
+  <p data-pid="1bc938">Any order in which every pair stands the right way round is an allowed route; when two operations have no pair between them, either may go first, and the planner picks by which machine is free. A batch’s time at a work centre is its set-up, once, plus the time for each part times the number of parts; the furnace takes the whole batch in one load.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a batch of 50">
+(10 + 40) + (30 + 300) + (20 + 150) @@ saw, lathe, mill
++\ 180 + (25 + 200) + 75 = 1030 \text{ min} @@ furnace, grinder, check
+\tfrac{85 + 180}{50} + 15.3 \approx 20.6 \text{ min a shaft} @@ set-ups shared
+\htmlClass{new}{\text{batch of } 10:\ 26.5 + 15.3 \approx 41.8} @@ set-ups weigh more
+  </pre>
+  <p data-pid="01d14c">Order technique: <b>list every pair of operations where one must come before the other, datums first, soft cutting before hardening and finishing after it, checking last; any order that keeps every pair is an allowed route; a batch spends at each work centre its set-up plus its time for each part times its size, so set-ups weigh more on small batches.</b> The waits between work centres are usually longer than the work itself; how to schedule many routes through one shop belongs to the scheduling pages.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·inde.2.1</span><span class="ph understand">understand</span>What makes an order of operations allowed, and why does the time for each part fall as the batch grows?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40inde3">
+  <h2 class="sthead"><span class="stno">40inde3</span>Reuse the Route of a Family</h2>
+  <p data-pid="18fe3d">Claire’s shop has 400 different shafts on its books, and a new one arrives every week. Most are alike: round, a few steps, a keyway or two, hardened seats. Writing each route from nothing wastes the planner’s time, and two planners write two different routes for the same shaft.</p>
+  <p data-pid="d20c25">So each part gets a code of digits, each digit naming one feature of its shape: the first says round or not, and how long against how wide; the next, the steps of its outside; then holes along its axis; then flats and slots; then extra holes or teeth. From here on, a <i>family</i> is the set of parts whose codes agree in the digits that decide how they are made.</p>
+  <p data-pid="f55307">For each family the planner writes one <i>family route</i>, holding every operation any member needs, in an allowed order. A new part is coded, its family found, and its route is the family route with each operation it does not need replaced by the operation that changes nothing (9b4): a shaft with no keyway skips op 30. Dropping operations from an allowed order leaves an allowed order, since every pair that is left keeps its place.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a plain shaft in the family">
+\text{check} \circ \text{grind} \circ \text{harden} @@ the family route
+\quad \circ\ \text{mill} \circ \text{turn} \circ \text{saw} @@ 
+\text{mill} \to \text{id} @@ no keyway
+\htmlClass{new}{\text{check} \circ \text{grind} \circ \text{harden} \circ \text{turn} \circ \text{saw}} @@ id drops out (9b4)
+  </pre>
+  <p data-pid="25fa8c">The planner then edits the times and the sizes. Reuse gives the same route for the same kind of part, and lets the shop set up machine cells that make one family. It cannot plan a part unlike any family, and it keeps whatever is wrong in the family route.</p>
+  <p data-pid="0bf05f">Family-route technique: <b>code each part by the features that decide how it is made, group parts with matching codes into families, write one route for each family holding every operation its members need in an allowed order, and plan a new part by finding its family and striking out the operations it does not need; striking out keeps the order allowed.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·inde.3.1</span><span class="ph understand">understand</span>How is a new part planned from the route of its family, and why does striking out operations never break the order?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40inde4">
+  <h2 class="sthead"><span class="stno">40inde4</span>Build the Route From Rules, and Check It Keeps Every Result</h2>
+  <p data-pid="da3849">Jean now has a part no family covers: a pump flange with a bored centre, six bolt holes and a sealing face. A planning program reads its features from the drawing, each with its size and how close it must be held, and builds a route from rules. For each feature, a rule chooses a short chain of operations that reaches its tolerance.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>feature, held to</th><th>chain chosen</th></tr>
+    <tr><th>bolt hole, loose</th><td>drill</td></tr>
+    <tr><th>hole, close</th><td>drill, then ream</td></tr>
+    <tr><th>bore, very close</th><td>drill, bore, then grind after hardening</td></tr>
+    <tr><th>sealing face, smooth</th><td>face rough, then face fine</td></tr>
+  </table></div>
+  <p data-pid="562505">Then rules of order put the chains together: datum face first, rough before fine on the same surface, a hole after the face it enters, cutting before hardening and grinding after. This is 40j’s compiler: each feature is translated by a pattern, and the patterns are joined in an order that keeps them working. The program’s promise, like 40f’s, is that after the route every line of the drawing holds.</p>
+  <p data-pid="87aff9">Joining chains can break a result. Hardening the flange after its bore is ground would distort the bore, which is why the rule grinds after. Clamping the flange by its sealing face for drilling could mark the face, so the fine facing goes after the drilling. So each result must be checked to last to the end: no later operation may touch, heat or clamp the surface an earlier one finished. From here on, that is the <i>lasting check</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a result that must last">
+\{\text{bore rough}\}\ \text{grind}\ \{\text{bore true}\} @@ the rule’s promise (40f1)
+\{\text{bore true}\}\ \text{harden}\ \{\text{bore true}\}\,? @@ false: heat distorts it
+\htmlClass{new}{\text{so grind after harden}} @@ the last op on the bore
+  </pre>
+  <p data-pid="dc12c3">Rule-built route technique: <b>read the part’s features and tolerances, choose for each the chain of operations a rule says will reach it, and join the chains in an order the rules of precedence allow; then check that every result lasts, that each operation after a feature is finished leaves it unchanged, so that the part at the end meets every line of the drawing.</b> Family reuse is quicker where families exist; rules plan new parts, and both still need a planner’s eye.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·inde.4.1</span><span class="ph understand">understand</span>How does a route built from rules resemble a translation that keeps every run, and what must be checked after the chains are joined?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40inde5">
+  <h2 class="sthead"><span class="stno">40inde5</span>Fewer Kinds of the Same Part</h2>
+  <p data-pid="c07d1a">Mike runs the stores for a firm building packaging machines. Its designers have, over the years, called for socket screws of one thread in 23 different lengths, many only a millimetre apart. Each length is a separate drawer, a separate order, a separate chance of the wrong screw. He proposes a short list of standard lengths, and a map sending each length now in use to a standard one.</p>
+  <p data-pid="5d9501">The map must keep the job each screw does: long enough to grip the thread it goes into, short enough not to hit the bottom of the hole. So each length is sent to the nearest standard length that still does both, and a design with no standard length that fits keeps its own. The map is many-to-one, onto the short list (9c1).</p>
+  <p data-pid="a52aa0">Good lists are spaced by equal ratios, not equal steps, so that the gap is the same share of the size everywhere. The common list goes up by a tenth of a power of ten at each step, about a quarter each time: from here on, a <i>ratio list</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a ratio list">
+r = 10^{1/10} \approx 1.26 @@ ten steps a power of ten
+1,\ 1.25,\ 1.6,\ 2,\ 2.5,\ 3.15,\ 4,\ 5,\ 6.3,\ 8,\ 10 @@ rounded
+\htmlClass{new}{\text{any size within about } 26\% \text{ of one above}} @@ the same share everywhere
+  </pre>
+  <p data-pid="d05457">Standard-part technique: <b>replace many designs of the same kind of part by a short standard list, spaced by equal ratios, and send each design by a map to a standard part that still does its job; the map keeps the function and is many-to-one, so fewer kinds are stocked, ordered and confused; its cost is that some parts are larger than they need be.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·inde.5.1</span><span class="ph understand">understand</span>Why is a list of standard sizes spaced by equal ratios rather than equal steps, and what must the map from old designs to standard parts keep?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40inde6">
+  <h2 class="sthead"><span class="stno">40inde6</span>Fewer Parts in Each Product</h2>
+  <p data-pid="3651ef">Terry designs a sensor bracket for the packaging machines: a base, a cover, four screws, a spring clip and a separate mounting tab, eight parts that take about a minute to put together. For each part he asks three questions. Does it move against the parts already fitted? Must it be a different material from them? Must it come apart from them, to fit or to mend the bracket? If the answer to all three is no, the part could be one piece with a neighbour.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s bracket">
+\text{fewest parts by the questions} = 2 @@ base and cover
+\text{before: } \tfrac{3 \times 2}{60} = 0.10 @@ three seconds a part, ideal
+\htmlClass{new}{\text{snap-fit, tab moulded in: } \tfrac{3 \times 2}{12} = 0.50} @@ three parts, 12 s
+  </pre>
+  <p data-pid="41c32f">From here on, the <i>fitting score</i> is three seconds times the fewest parts the questions allow, over the actual time to assemble: 1 for a design as easy to fit as it can be. Terry moulds the tab into the base and replaces the four screws with snap catches; the score rises fivefold, and so does the number of brackets one worker fits in an hour.</p>
+  <p data-pid="a47817">The same idea works across a range of products. Mike’s firm builds machines with 3 motor sizes, 4 frames and 2 controls. Made as 9 modules with matching joints, they give every combination: 3 × 4 × 2 = 24 machines from 9 designs, each module made and stocked in larger numbers.</p>
+  <p data-pid="a424a8">Fewer-parts technique: <b>ask of every part whether it moves against the others, must be another material, or must come apart from them; a part with three noes is a candidate to be made one piece with a neighbour; score the design by three seconds times the fewest parts over the assembly time; and across a range of products, build every variant from a few modules with common joints, so that the number of designs grows as a sum while the number of products grows as a product.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·inde.6.1</span><span class="ph understand">understand</span>What three questions decide whether a part can be joined to a neighbour, and why do modules give many products from few designs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40inde7">
+  <h2 class="sthead"><span class="stno">40inde7</span>Moves to Watch Out For</h2>
+  <p data-pid="362ab2">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{grind the seats, then harden}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the heat bends a finished surface; finish after hardening (40inde2)
+\text{renumber every op when one is added}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; number in tens and slot the new one between (40inde1)
+\text{a family route used as is for every member}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; strike out the operations a member does not need (40inde3)
+\text{each feature’s chain reaches it, so the route is right}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a later operation may spoil it; check that every result lasts (40inde4)
+\text{standard sizes in equal steps}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; equal steps are coarse for small sizes and fine for large; use equal ratios (40inde5)
+\text{merge every pair of parts that touch}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; not if one moves, is another material or must come apart (40inde6)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·inde.7.1</span><span class="ph understand">understand</span>Which move above trusts each operation’s own result without asking what later operations do to it, and what check catches it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">40·inde.8.1</span><span class="tagq">do</span>Write the route sheet of a simple turned part with one hardened surface, numbering the operations with gaps and listing the pairs that must come in order.</div>
+  <div class="chq"><span class="chid">40·inde.8.2</span><span class="tagq">make</span>Make a family route for a group of similar parts and plan two members from it by striking out operations.</div>
+  <div class="chq"><span class="chid">40·inde.8.3</span><span class="tagq">converse</span>Striking out operations from an allowed order leaves an allowed order. Decide whether every allowed route for a member can be got by striking out operations from one family route, and give a reason.</div>
+  <div class="chq"><span class="chid">40·inde.8.4</span><span class="tagq">edge</span>Say what happens to the time per part as a batch grows without bound, and as it shrinks to a single part, and what that means for the kinds of parts a shop should plan in families.</div>
+  <div class="chq"><span class="chid">40·inde.8.5</span><span class="tagq">open</span>A route built from rules can be allowed and keep every result, yet not be the cheapest. Say how you would search for the cheapest route among the allowed ones, and what makes the search grow so quickly.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r40chme.html">← 40·chme · how is a plant run by recipe and tripped by logic?</a><a href="r40inde2.html">40·inde2 · how do you say what a system must do before you design it? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="d06e0e">Writing the route is <b>process planning</b>; the sheet is a <b>route sheet</b>, <b>routing</b> or <b>operation sheet</b>, with <b>operation numbers</b>, <b>work centres</b>, <b>set-up time</b> and <b>run time</b>; the faces located from are <b>datums</b>, and the must-come-before pairs <b>precedence constraints</b>, an allowed route a <b>topological order</b> of them. Coding parts into families is <b>group technology</b>, by <b>classification and coding</b> such as the <b>Opitz code</b>, and machines grouped for a family form <b>cellular manufacturing</b>. Planning by computer is <b>computer-aided process planning</b> (CAPP): reusing a family route is <b>variant</b> or <b>retrieval</b> CAPP, building from rules <b>generative</b> CAPP, which works by <b>feature recognition</b> and <b>decision tables</b>; tolerance bands are <b>IT grades</b>. Fewer kinds of a part is <b>standardisation</b> or <b>variety reduction</b>; a ratio list is a series of <b>preferred numbers</b>, the tenfold one the <b>Renard series R10</b>. Fewer parts in a product is <b>part count reduction</b> in <b>design for assembly</b> (DFA); the three questions are its <b>minimum part criteria</b> and the fitting score its <b>design efficiency</b> or <b>DFA index</b>. Building a range from modules is <b>modular design</b> on a <b>product platform</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="387c64">Joseph Whitworth proposed a standard set of screw threads in 1841, and it was taken up across British industry. Charles Renard devised his ratio lists in the 1870s to cut the number of rope sizes for tethered balloons, and they became an international standard in 1953. Sergei Mitrofanov set out group technology in Leningrad in 1959, and Herwart Opitz published his code from Aachen in 1970. The first widely used computer planning system that retrieved family routes was released by the industry consortium CAM-I in 1976. Geoffrey Boothroyd and Peter Dewhurst developed the scoring of design for assembly from the late 1970s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>39·inde2 · How Does a Controller Step a Machine Through Its Cycle?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r39inde.html">← 39·inde how does a machine know it is safe to move?</a><a href="r39concl.html">next: 39·∎ a machine made of switches →</a></p>
+  <div class="tags"><span class="tag vcls">assembly lines</span><span class="tag inde">39·inde2 · industrial engineering</span></div>
+  <h1>How Does a Controller Step a Machine Through Its Cycle?</h1>
+  <p data-pid="f55cd9">How does a controller step a machine through its cycle? A station on an assembly line clamps a part, presses a bush into it, lets go and waits for the next. Each move starts only when the one before is seen to be done. The controller of 39inde5 holds the station’s place in that list as bits of memory (39h). This page writes a cycle as steps joined by conditions, adds choices and moves that run side by side, drives an axis by counting a stepping motor’s steps and asks what makes it lose one, sizes an air cylinder’s push and the air it eats, and picks the valve that decides what the cylinder does when the power goes.</p>
+  <p class="gesture" data-pid="d272bd">Name the steps, and say for each what condition ends it. Exactly one step of a sequence is active, so the cycle is a machine with states (12comp5). Then ask of every actuator two things: is it strong enough at the speed it must run, and what does it do when power or air is lost?</p>
+</header>
+
+<section class="class step" data-step="39inde21">
+  <h2 class="sthead"><span class="stno">39inde21</span>Steps Joined by Conditions</h2>
+  <p data-pid="42862d">Evita’s station presses a bronze bush into a gearbox cover. An air cylinder A clamps the cover; a second cylinder B presses the bush. A small magnetic switch at each end of each cylinder reads 1 when the piston is there. The cycle is: wait for start and a cover in the nest; clamp; press; lift the press; unclamp; wait again.</p>
+  <p data-pid="9ea580">From here on, a <i>step</i> is one stage of the cycle, held as a bit that is 1 while the station is in that stage, and a <i>transition</i> is the condition that ends it. Evita draws them down the page, boxes for steps and short bars for transitions, with the outputs each step turns on written beside it.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>step</th><th>outputs on</th><th>ends when</th></tr>
+    <tr><th>0 ready</th><td>none</td><td>start and cover present</td></tr>
+    <tr><th>1 clamp</th><td>A out</td><td>A at its far end</td></tr>
+    <tr><th>2 press</th><td>A out, B out</td><td>B at its far end</td></tr>
+    <tr><th>3 lift</th><td>A out</td><td>B back home</td></tr>
+    <tr><th>4 unclamp</th><td>none</td><td>A back home, then to step 0</td></tr>
+  </table></div>
+  <p data-pid="b910a2">Each transition becomes one line of ladder (39inde6): if the step above is 1 and the condition is 1, set the step below and reset the step above, the set and reset coils of 39inde5. So exactly one step is 1 at any time, and the station is a machine with five states that moves only on its conditions, as 12comp5’s machine moved on letters. Each output is the either of the steps that list it: A is out in steps 1, 2 and 3.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the lines Evita writes">
+S_0 \land \text{start} \land P:\ \ \text{set } S_1,\ \text{reset } S_0 @@ transition 0 to 1
+S_1 \land A_{\text{end}}:\ \ \text{set } S_2,\ \text{reset } S_1 @@ transition 1 to 2
+\htmlClass{new}{A \leftarrow S_1 \lor S_2 \lor S_3} @@ an output from its steps
+  </pre>
+  <p data-pid="f2ae04">Step-chart technique: <b>write a machine’s cycle as steps, each held as a bit, joined by transitions, each a condition read from the sensors; a transition fires when the step before it is active and its condition is 1, setting the step after and resetting the step before, so exactly one step is active; and each output is the either of the steps in which it is on.</b> Because a move starts only on the sensor that shows the last one finished, the cycle runs as fast as the machine allows and stops in a known step if anything sticks.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·inde2.1.1</span><span class="ph understand">understand</span>When does a transition between two steps fire, and why does writing each output as the either of its steps keep outputs from being left on by mistake?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39inde22">
+  <h2 class="sthead"><span class="stno">39inde22</span>Choices, Moves Side by Side, and a Way Out</h2>
+  <p data-pid="a4436b">Evita adds a check: after pressing, a sensor reads whether the bush went fully home. A good cover goes on to be unloaded; a bad one is pushed off into a reject chute. That is a choice: from one step, two transitions, and exactly one may fire. If both conditions could be 1 together, both steps would be set and the chart would have two active steps where it should have one; so the second condition is written as the first’s not.</p>
+  <p data-pid="e67310">Then she wants the press to stamp a mark while the press cylinder goes home, to save time. That is a split: one transition sets two steps at once, and both run side by side. They meet again at a join: a transition that fires only when the last step of every branch is active and its condition is 1. From here on, the active steps together are the station’s <i>state</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: choose, split and join">
+S_3 \land G \to S_4,\ \ S_3 \land \lnot G \to S_9 @@ choice: good, or reject
+S_4 \land c \to S_5 \text{ and } S_6 @@ split: both set
+\htmlClass{new}{S_5 \land S_6 \land d \to S_7} @@ join: wait for both
+  </pre>
+  <p data-pid="44aa5c">One more line sits above them all. If a guard opens or stop is pressed, 39inde3’s run signal goes to 0, and every step bit is reset and a fault step set. From there the station returns to ready only through a step that moves each cylinder home in a safe order, under the operator’s eye.</p>
+  <p data-pid="a19b8b">Branch technique: <b>a choice is one step with several transitions whose conditions can never be 1 together, so that one path is taken; a split sets several steps at once and a join waits until all of them are done; and one line above every step resets them all into a fault step, from which the machine is brought home in a known order.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·inde2.2.1</span><span class="ph understand">understand</span>What goes wrong when the conditions of a choice can both be true at once, and what must hold before a join fires?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39inde23">
+  <h2 class="sthead"><span class="stno">39inde23</span>An Axis Moved by Counting Steps</h2>
+  <p data-pid="dd03c5">Sarah’s glue station moves a nozzle across each part on a carriage driven by a screw. The screw advances 5 mm a turn and is turned by a stepping motor of 200 steps a turn, 1.8° each (26elec36). Its driver splits each step into 8 by feeding the coils in cos and sin shares, so it takes a pulse from the controller for each small step and the controller never reads the carriage’s place: it counts pulses.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s axis">
+200 \times 8 = 1600 \text{ pulses a turn} @@ divided steps
+5 \text{ mm} / 1600 \approx 0.003 \text{ mm a pulse} @@ resolution
+100 \text{ mm/s} = 20 \text{ turns/s} @@ top speed
+\htmlClass{new}{20 \times 1600 = 32\,000 \text{ pulses/s}} @@ the pulse rate
+  </pre>
+  <p data-pid="f146b9">The motor’s turning effect falls as it runs faster, because the coils’ current has less time to build at each step. From here on, the <i>keep-up limit</i> at a speed is the largest load turning effect at which the motor stays in step running at that speed, and the <i>start limit</i> the largest it can carry when started at that pulse rate from rest; the start limit is lower. So the controller ramps the pulse rate up and down, as 13inde21’s three-part move does.</p>
+  <p data-pid="a7eb15">The screw turns a push F into a turning effect T: in one turn the motor does work T times 2π and the carriage gets F times the screw’s advance, less the screw’s losses. Sarah’s carriage needs 14 N to push and accelerate.</p>
+  <pre class="lines" data-k="ember" data-label="this page: does it keep up?">
+T = \frac{F \times \text{advance}}{2\pi \times \text{share kept}} @@ work in a turn
+= \frac{14 \times 0.005}{2\pi \times 0.9} \approx 0.012 \text{ N m} @@ 
++\ 0.03 \text{ N m} @@ to spin up the rotor and screw
+\htmlClass{new}{0.04 \ll 0.25 \text{ N m at 20 turns/s}} @@ keep-up limit, from the maker
+  </pre>
+  <p data-pid="833361">If the load ever asks more than the keep-up limit, the rotor falls behind the field and slips a step or stalls, and nothing tells the controller: its count is now wrong. So designers size with a margin of about two, run the axis to a home switch at power-up to set the count, and where a lost step would spoil work, add an encoder and compare its count with the pulses sent (the wrapping count of 39inde2, on 39·inde).</p>
+  <p data-pid="8c275f">Stepping-axis technique: <b>a stepping motor moves an axis by a fixed amount for each pulse, so the controller knows the position by counting pulses without measuring it; check that the load’s turning effect, found by work per turn, stays well under the keep-up limit at every speed used, ramp the pulse rate above the start limit, and home the count at start, since a missed step goes unseen.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·inde2.3.1</span><span class="ph understand">understand</span>How does a controller know where a stepping motor has moved an axis without measuring it, and what makes that knowledge wrong?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39inde24">
+  <h2 class="sthead"><span class="stno">39inde24</span>How Hard an Air Cylinder Pushes and How Much Air It Eats</h2>
+  <p data-pid="12a055">Evita’s clamp is a double-acting cylinder: air pushes the piston out from one side and back from the other. Its bore is 40 mm, its rod 16 mm, on air at 600 kPa gauge. 17phys123 found a piston’s push as pressure times area and its air as the volume swept. Going back, the rod takes up part of the face, so the area is a ring and the pull is smaller.</p>
+  <pre class="lines" data-k="ember" data-label="this page: push out, pull back">
+600\,000 \times \pi \times 0.02^2 \approx 754 \text{ N} @@ extending
+600\,000 \times \pi\,(0.02^2 - 0.008^2) \approx 633 \text{ N} @@ retracting, on the ring
+\htmlClass{new}{\text{use} \le 0.7 \times 754 \approx 530 \text{ N}} @@ when moving a load
+  </pre>
+  <p data-pid="9b3d3d">The full pressure times area is only the push at rest. Moving, the seals rub, the air must flow in through the valve and out of the far side, and the pressure behind the piston sags below the line’s. So a cylinder that must move a load is chosen with that load at well under its full push, often half to seven tenths; one that only clamps at rest may run closer.</p>
+  <pre class="lines" data-k="ember" data-label="this page: air for each cycle">
+0.126 + 0.106 = 0.232 \text{ L at } 700 \text{ kPa} @@ out and back, stroke 0.1 m
+0.232 \times 7 \approx 1.6 \text{ L of open air} @@ the gas law (9chem5)
+\htmlClass{new}{20 \text{ cycles/min}:\ \approx 32 \text{ L/min}} @@ add the hoses’ volume
+  </pre>
+  <p data-pid="693b83">Speed is set by small flow-control valves at the cylinder’s ports. The usual choice throttles the air leaving the cylinder, not the air entering: the piston then rides between full pressure and a cushion of trapped air, and runs at a steady speed even when the load pulls it along. A cushion built into each end slows the piston for the last few millimetres so it does not slam.</p>
+  <p data-pid="62957d">Cylinder technique: <b>a double-acting cylinder pushes with pressure times the bore’s area and pulls with pressure times the ring left round the rod; choose it so the load is well under the push when it must move; its air each cycle is the volume swept both ways scaled to open air by the gas law, times the cycles; and set its speed by throttling the air that leaves.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·inde2.4.1</span><span class="ph understand">understand</span>Why is an air cylinder’s pull smaller than its push, and why is it chosen with its load well under the push that pressure times area gives?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39inde25">
+  <h2 class="sthead"><span class="stno">39inde25</span>A Valve That Remembers, and One That Springs Back</h2>
+  <p data-pid="c93e93">Each of Evita’s cylinders is switched by a valve with five ports, an air supply, a line to each end of the cylinder and two exhausts, and two positions: in one it feeds the rod-out side and empties the other, in the other the reverse. A solenoid, a coil pulling an iron plunger, shifts it, as 7elec21’s coil pulled a switch shut.</p>
+  <p data-pid="18dce4">There are two builds. With one solenoid and a spring, the valve sits in its spring position whenever the coil is off: from here on, a <i>spring-back</i> valve. With a solenoid at each end, a short pulse on one coil shifts it and it stays when the pulse ends, until the other coil is pulsed: from here on, a <i>remembering</i> valve. It is 39h2’s latch, made of air and steel: set and reset doors, and a state held without power.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>valve</th><th>with power lost</th><th>chosen when</th></tr>
+    <tr><th>spring-back</th><td>goes to its spring position</td><td>one position is always safe, such as press up</td></tr>
+    <tr><th>remembering</th><td>stays where it was</td><td>letting go would be worse, such as a clamp holding a part</td></tr>
+    <tr><th>three positions, centre closed</th><td>centre: both ports shut, piston held</td><td>the move must stop where it is</td></tr>
+  </table></div>
+  <p data-pid="6b2cc1">Evita gives the press a spring-back valve, so a power cut lifts the press; and the clamp a remembering valve, so a power cut does not drop the cover. In the step chart of 39inde21, a remembering valve is pulsed in the step where it changes, while a spring-back valve’s coil is the either of every step where the cylinder must stay out. When the air returns after a cut, a cylinder on a remembering valve may move at once to where the valve was left, so the fault step brings the valves to a known state before air is let back in slowly.</p>
+  <p data-pid="19deae">Valve-choice technique: <b>choose each cylinder’s valve by what the cylinder must do when power is lost: a spring-back valve sends it to one fixed position, a remembering valve holds the last position like a latch, and a closed centre stops it where it is; drive a remembering valve with a pulse in the step that changes it and a spring-back valve with the either of every step that needs it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·inde2.5.1</span><span class="ph understand">understand</span>How does a valve with a solenoid at each end act as a memory, and how does a designer choose between it and a valve that springs back?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39inde26">
+  <h2 class="sthead"><span class="stno">39inde26</span>Moves to Watch Out For</h2>
+  <p data-pid="bcd987">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{choice read from two separate sensors}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; if both conditions can be 1, two steps go active; write the second as the first’s not (39inde22)
+\text{join fires when either branch is done}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a join waits for the last step of every branch (39inde22)
+\text{the step count is the position, always}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a missed step goes unseen; home the count and keep a margin (39inde23)
+\text{pull back} = p \times \text{bore area}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the rod takes part of the face; use the ring (39inde24)
+\text{size the cylinder to exactly the load}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; moving, the push sags; keep the load well under it (39inde24)
+\text{every cylinder on a spring-back valve}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a clamp would drop its part when power is lost (39inde25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·inde2.6.1</span><span class="ph understand">understand</span>Which move above would leave a step chart with two active steps where it should have one, and how is the chart written to prevent it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">39·inde2.7.1</span><span class="tagq">do</span>Write the step chart of a station with two cylinders that must move out in one order and back in the reverse order, with the sensor that ends each step.</div>
+  <div class="chq"><span class="chid">39·inde2.7.2</span><span class="tagq">make</span>Make the ladder lines for your chart, one line for each transition and one for each output, and check that exactly one step is active after every transition.</div>
+  <div class="chq"><span class="chid">39·inde2.7.3</span><span class="tagq">converse</span>In a chart with no splits, exactly one step is active. Decide whether a chart in which exactly one step is always active can have a split, and give a reason.</div>
+  <div class="chq"><span class="chid">39·inde2.7.4</span><span class="tagq">edge</span>Say what happens to a stepping axis as its speed rises toward the point where the load equals the keep-up limit, and how the controller could tell, if at all, that it had crossed it.</div>
+  <div class="chq"><span class="chid">39·inde2.7.5</span><span class="tagq">open</span>Two step charts can describe the same machine in different ways. Say how you would decide whether two charts always give the same outputs for the same sensor readings, and what makes that hard when there are splits.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r39inde.html">← 39·inde · how does a machine know it is safe to move?</a><a href="r39concl.html">39·∎ · a machine made of switches →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="183959">A step chart is a <b>sequential function chart</b> (SFC), from the French <b>GRAFCET</b>: <b>steps</b>, an <b>initial step</b>, <b>transitions</b> with <b>transition conditions</b>, and <b>actions</b> tied to steps; a choice is a <b>selection divergence</b>, a split and join a <b>simultaneous divergence</b> and <b>convergence</b>. Writing outputs from the active state is a <b>Moore machine</b>; a <b>finite-state machine</b> in general, and the chart with splits a kind of <b>Petri net</b>. The fault step and its way home are <b>emergency stop</b> and <b>recovery</b> or <b>homing</b> sequences. The motor is a <b>stepper motor</b>, here a <b>hybrid stepper</b>, its driver a <b>microstepping</b> drive taking <b>step and direction</b> pulses; the keep-up limit is the <b>pull-out torque</b>, the start limit the <b>pull-in torque</b>, a lost step <b>step loss</b> or <b>stall</b>, the control <b>open-loop</b>, and with an encoder <b>closed-loop stepper</b>. The screw is a <b>lead screw</b> or <b>ball screw</b> and its advance the <b>lead</b>. The cylinder is a <b>double-acting pneumatic cylinder</b>, the ring the <b>annulus</b>, the share used the <b>load ratio</b>, the air <b>free air consumption</b> in <b>normal litres</b>; throttling the leaving air is <b>meter-out</b> flow control, the end slowing <b>cushioning</b>, and the magnetic switches <b>reed switches</b> or <b>cylinder sensors</b>. The valve is a <b>5/2 directional control valve</b>, <b>solenoid-operated</b>, spring-back <b>monostable</b> and remembering <b>bistable</b> or <b>detented</b>; the three-position kind is a <b>5/3 closed-centre</b> valve; the drawn symbols follow <b>ISO 1219</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="baf0a5">Carl Adam Petri set out his nets in his thesis of 1962. GRAFCET was drawn up in France in 1977 by a working group of AFCET and became an international standard in 1988, and the sequential function chart entered the standard languages of programmable controllers in 1993. Walter B. Ellwood invented the reed switch at Bell Telephone Laboratories in 1936. Stepper motors came into wide use in the 1960s and 1970s in printers, disc drives and small machine tools, as cheap drive electronics arrived.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

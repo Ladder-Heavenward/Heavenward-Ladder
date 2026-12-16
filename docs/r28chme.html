@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>28·chme · How Does a Computer Find Where Many Reactions and Readings Settle?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r28strc.html">← 28·strc how do rubbery materials stretch and creep?</a><a href="r28concl.html">next: 28·∎ the derivative is a flat map in every direction →</a></p>
+  <div class="tags"><span class="tag vcls">balances</span><span class="tag chme">28·chme · chemical engineering</span></div>
+  <h1>How Does a Computer Find Where Many Reactions and Readings Settle?</h1>
+  <p data-pid="f9b58c">How does a computer find where many reactions and readings settle? A reactor’s outlet heads for a mixture it cannot pass, a flowsheet of units and recycles must agree with itself everywhere at once, and a plant’s meters must add up although no meter is exact. Each is a settling place found by a machine: the bottom of a bowl of free energy held to the element balances, the answer of every unit’s equations solved together, and the smallest set of meter corrections that closes every balance. This page builds all three from rung twenty-eight’s maths: the lines-up technique of 28g2 with its prices, the bowls of 28h, the best flat map and its slope grid of 28b, 13m1’s tangent step and 27l’s elimination, with 25chem4’s ratio at rest and 28r’s doubts.</p>
+  <p class="gesture" data-pid="7936e8">Write what must hold as equations, and what is best as a bowl to be made as low as possible. Put one price on each balance, line the slopes up, and solve every equation together by tangent steps on the whole set. Then trust the answer only as far as its inputs: a reactor falls short of its bottom, a guess far from the answer may wander, and a meter that is wrong, not merely doubtful, must be found before the balances are closed.</p>
+</header>
+
+<section class="class step" data-step="28chme1">
+  <h2 class="sthead"><span class="stno">28chme1</span>A Reactor Settles at the Bottom of a Bowl</h2>
+  <p data-pid="9f3f7f">Mike’s refinery unit bends straight-chain butane into its branched twin over a catalyst (5chme163). Leave the gas long enough and it stops changing, with part still straight. Where it stops is the most his reactor could ever give at that temperature and pressure, so it is the first number he needs. 25chem4 found it from the ratio at rest. Here it is found another way, one that a machine can carry to many substances.</p>
+  <p data-pid="087983">Each mole of a gas in a mix carries its own free energy, g° plus RT ln of its share, as 25chem4 used. Feed one mole of straight gas and let ξ of it turn. The mix’s G, over RT, is then a function of ξ alone, and its slope is zero exactly where the ratio of shares is K.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s gas, per mole fed">
+\tfrac{G}{RT} = (1-\xi)g_A + \xi g_B @@ g = g°/RT of each pure gas
+\quad + (1-\xi)\ln(1-\xi) + \xi\ln\xi @@ the mixing part
+\tfrac{d}{d\xi}: \ g_B - g_A + \ln\tfrac{\xi}{1-\xi} = 0 @@ slope of ln (17b)
+\tfrac{\xi}{1-\xi} = e^{-(g_B - g_A)} = K @@ 25chem4
+\htmlClass{new}{K = 1.5:\ \ \xi = 0.6} @@ at most 60% branched
+  </pre>
+  <p data-pid="21113f">The second slope is one over ξ plus one over one less ξ, above zero everywhere, so G is a bowl (28h1) and the flat point is its one bottom. From here on, the <i>settling mix</i> is the mix at the bottom of the bowl of G at the reactor’s temperature and pressure. K changes with temperature by 28chem4’s ΔH less TΔS: this change gives off heat, so a cooler reactor settles more branched but runs slower, which is why such units use catalysts active at low temperature.</p>
+  <p data-pid="4aeade">Lowest-G technique: <b>at a fixed temperature and pressure, a reacting mixture settles where its total free energy, each substance’s amount times its g° plus RT ln of its share, is lowest; for an ideal mix this is a bowl, its bottom is the settling mix, and the slope there being zero is the ratio at rest.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·chme.1.1</span><span class="ph understand">understand</span>Why is the bottom of the bowl of free energy the most any reactor can give, and what makes the curve a bowl?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28chme2">
+  <h2 class="sthead"><span class="stno">28chme2</span>Many Substances, a Price on Each Element</h2>
+  <p data-pid="21a772">Joy sizes a steam reformer (17chme131). Its tubes hold methane, steam, carbon monoxide, carbon dioxide and hydrogen: five substances, built from three elements. Several changes run at once, and listing them is where mistakes creep in. A machine needs no list: atoms are neither made nor lost, so the amounts must keep each element’s total, and among all amounts that do, the settling mix has the least G.</p>
+  <p data-pid="d93096">That is 28g2’s problem, a lowest point on a constraint, with one constraint per element. Give each element a price. Lining up the slopes says each substance’s g, at the settling mix, equals the sum of the prices of its atoms.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s reformer, prices λ">
+\textstyle\min \sum_i n_i\,g_i,\ \ \sum_i a_{ei}\,n_i = b_e @@ a atoms of e in i
+g_i = \textstyle\sum_e \lambda_e\,a_{ei} @@ lines up (28g2)
+g_{CH_4} = \lambda_C + 4\lambda_H,\ \ g_{H_2} = 2\lambda_H @@ 
+g_{H_2O} = 2\lambda_H + \lambda_O,\ \ g_{CO} = \lambda_C + \lambda_O @@ 
+\htmlClass{new}{g_{CH_4} + g_{H_2O} = g_{CO} + 3g_{H_2}} @@ one change’s rest, for free
+  </pre>
+  <p data-pid="43b5f6">Every change’s ratio at rest falls out of the prices without being asked for. The prices also answer a design question. Solid carbon is a pure substance, so its g is fixed; if the price of carbon at the settling mix comes out above it, carbon would lay itself down on the catalyst. Joy raises the steam fed per carbon until the price falls below. A real reformer falls a little short of its settling mix, so designers compute the bottom at a temperature some degrees below the true outlet (not yet revisited).</p>
+  <p data-pid="310492">Element-price technique: <b>to find the settling mix of many substances, make the total G as low as possible while keeping each element’s total, with one price per element; at the bottom each substance’s g equals the price of its atoms, which yields every change’s ratio at rest, and a solid that could form appears only where its g is at or below the price of its atoms.</b> The machine reaches the bottom by tangent steps on these equations (28chme4), keeping every amount above zero.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·chme.2.1</span><span class="ph understand">understand</span>Why does finding a settling mix by element prices need no list of the changes, and how do the prices say whether a solid will form?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28chme3">
+  <h2 class="sthead"><span class="stno">28chme3</span>Unit by Unit, Round a Recycle</h2>
+  <p data-pid="a95fcd">Joy’s smaller unit has a mixer, a reactor that turns half of what enters each pass, and a separator that sends all the unturned feed back to the mixer. Fresh feed is 100 kmol/h. The usual simulator solves each unit from its inlet, in flow order. But the mixer’s inlet holds the recycle, which is not known until the separator is solved.</p>
+  <p data-pid="5a2d97">So the machine guesses the recycle, goes round, gets a new recycle, and goes round again. From here on, the guessed stream is the <i>cut stream</i>. Here each pass halves the gap to the answer, as 28e1’s small slopes promise when the slope round the loop is below one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: going round">
+R_{k+1} = 0.5\,(100 + R_k) @@ mixer, reactor, separator
+0,\ 50,\ 75,\ 87.5,\ 93.75,\ \ldots @@ start from no recycle
+\htmlClass{new}{\text{gap halves each pass:}\ R \to 100} @@ slope round the loop 0.5
+  </pre>
+  <p data-pid="437d37">If the reactor turned a tenth each pass, the slope round the loop would be nine tenths and twenty passes would leave an eighth of the gap. Large recycles go round slowly, and nested recycles multiply the cost. Machines speed this by stretching each step along the line of the last two, but each unit stays a closed box that only takes an inlet and gives an outlet.</p>
+  <p data-pid="ad85b8">Cut-stream technique: <b>to solve a flowsheet unit by unit, cut each recycle at one stream, guess it, solve the units in flow order and replace the guess by what comes back; the gap shrinks each pass by the slope round the loop, so a loop that returns most of its flow settles slowly.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·chme.3.1</span><span class="ph understand">understand</span>Why does solving a flowsheet unit by unit need a guessed stream, and what sets how fast the guess settles?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28chme4">
+  <h2 class="sthead"><span class="stno">28chme4</span>Every Equation of the Flowsheet at Once</h2>
+  <p data-pid="2a0f82">Joy writes the same unit as equations: the mixer’s M is fresh feed plus R, the reactor leaves half of M unturned as P, and the separator returns P as R. Three equations, three unknowns, solved together by 27l’s elimination in one go, with no going round.</p>
+  <pre class="lines" data-k="ember" data-label="this page: all at once">
+M = 100 + R,\ \ P = 0.5\,M,\ \ R = P @@ 
+R = 0.5\,(100 + R) @@ eliminate M and P (27l1)
+\htmlClass{new}{R = 100,\ \ M = 200} @@ no passes
+  </pre>
+  <p data-pid="0523be">A real flowsheet’s equations are not straight lines: rates, settling mixes and heats bend them. Then the machine takes the tangent step of 13m1 on the whole set: build the slope grid of every equation against every unknown (28b2), solve the flat equations by elimination, move, and repeat. Near the answer the correct places roughly double each step. Each equation touches only a few unknowns, so the grid is mostly zeros, and machines solve grids with hundreds of thousands of rows by skipping them.</p>
+  <p data-pid="36a778">From here on, this is <i>solving all at once</i>. Its gift is freedom in what is fixed: the count of 5chme1 must still come out right, but Joy may fix a product’s purity and leave the reflux unknown, which unit by unit would need a loop round the whole flowsheet. Its price is the start: a guess far off can step away from the answer, so a run all at once usually starts from a unit-by-unit run.</p>
+  <p data-pid="648012">All-at-once technique: <b>to solve a flowsheet all at once, write every unit’s equations together and take tangent steps on the whole set, each step solving the flat equations of the slope grid; any variable may be fixed in place of another so long as the count still closes, and the steps need a start near the answer.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·chme.4.1</span><span class="ph understand">understand</span>What does solving a flowsheet all at once allow that unit by unit does not, and what does it need in return?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28chme5">
+  <h2 class="sthead"><span class="stno">28chme5</span>Meters That Do Not Add Up</h2>
+  <p data-pid="cda180">Claire’s boiler sends steam into a header, and three users draw from it. Each line has a meter, each with a known doubt. The boiler reads 100 t/h, doubt 2; the users read 40 and 35, doubt 1 each, and 30, doubt 3. In must equal out (14chme6), yet the users add to 105. Every meter is a little off, so which to believe?</p>
+  <p data-pid="6d2e94">From here on, <i>closing the meters</i> is choosing the smallest corrections that make every balance hold, where a correction counts as small when it is small against its own meter’s doubt. So make the sum of each correction over its doubt, squared, as low as possible, keeping the balance. That sum is a bowl (28h1), and the lines-up technique (28g2) gives its bottom.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one balance, sign c each meter">
+\textstyle\min \sum (a_i/d_i)^2,\ \ \sum c_i(x_i + a_i) = 0 @@ 
+2a_i/d_i^2 = \lambda c_i @@ lines up (28g2)
+\htmlClass{new}{a_i = -r\,c_i d_i^2 / \textstyle\sum c_j^2 d_j^2} @@ r the miss
+r = 100 - 105 = -5,\ \ \textstyle\sum d^2 = 15 @@ 
+101.3 = 39.7 + 34.7 + 27.0 @@ boiler +1.3, users −0.3, −0.3, −3
+  </pre>
+  <p data-pid="74b240">Each meter takes a share of the miss in proportion to its doubt squared, so the poor meter moves most. With many balances there is one price each, and the prices come from elimination (27l). A stream with no meter is then found from the closed balances, and the closed figures are better than any one meter.</p>
+  <p data-pid="997b47">Meter-closing technique: <b>to make a plant’s meters agree with its balances, choose corrections that make the sum of each correction over its meter’s doubt, squared, as low as possible while every balance holds; with one balance each meter takes the miss times its doubt squared over the sum of the doubts squared.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·chme.5.1</span><span class="ph understand">understand</span>Why are meter corrections weighed against each meter’s doubt, and which meter takes most of the miss?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28chme6">
+  <h2 class="sthead"><span class="stno">28chme6</span>A Meter That Is Wrong, Not Doubtful</h2>
+  <p data-pid="cd5855">One morning Claire’s first user reads 52 t/h; its meter has fouled. Closing the meters spreads the fault over all four, and the poor third meter, which is right, is moved most. So before closing, she tests the miss against the doubt it should have, the doubts added by squares (10meas5).</p>
+  <pre class="lines" data-k="ember" data-label="this page: test the miss first">
+r = 100 - (52 + 35 + 30) = -17 @@ 
+\text{its doubt} = \sqrt{4 + 1 + 1 + 9} \approx 3.9 @@ by squares (10meas5)
+\htmlClass{new}{17 / 3.9 \approx 4.4 \text{ doubts: a fault}} @@ test before closing
+\text{closed anyway: third meter moved } 10.2 @@ the fault smeared
+  </pre>
+  <p data-pid="a14a57">From here on, a <i>wrong meter</i> is one whose error is far beyond its doubt. One balance can only say that some meter is wrong. With several balances that share meters, the machine drops each suspect in turn and recloses; the one whose removal lets every balance pass its test is the likely culprit, and it goes on the list to be checked.</p>
+  <p data-pid="28cb14">Wrong-meter technique: <b>before closing the meters, compare each balance’s miss with its doubt, the meters’ doubts added by squares; a miss of several doubts means a wrong meter, which closing would smear onto right ones; find it by dropping suspects one at a time until the balances pass.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·chme.6.1</span><span class="ph understand">understand</span>Why must a wrong meter be found before the meters are closed, and why can a single balance not say which one it is?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28chme7">
+  <h2 class="sthead"><span class="stno">28chme7</span>Moves to Watch Out For</h2>
+  <p data-pid="e64f3c">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the reactor outlet beats the settling mix}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the bottom of the bowl is the most any reactor gives there (28chme1)
+\text{list every change before finding the mix}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; element prices need no list; each change’s rest falls out (28chme2)
+\text{a big recycle settles as fast as a small one}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the gap shrinks by the slope round the loop each pass (28chme3)
+\text{all at once from any start}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; tangent steps need a start near the answer; begin from a unit-by-unit run (28chme4)
+\text{share the miss evenly among the meters}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each takes a share in proportion to its doubt squared (28chme5)
+\text{close the meters, then look for faults}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; closing smears a wrong meter onto right ones; test first (28chme6)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·chme.7.1</span><span class="ph understand">understand</span>Which move above closes the meters before testing for a wrong one, and what does that do to the meters that were right?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">28·chme.8.1</span><span class="tagq">do</span>Take a mixer and splitter with four metered streams and their doubts, close the meters by hand with one price, and check that the closed flows balance exactly.</div>
+  <div class="chq"><span class="chid">28·chme.8.2</span><span class="tagq">make</span>Make up a flowsheet with one recycle and a reactor whose share turned depends on its inlet flow, and solve it both by going round a cut stream and by tangent steps on all its equations; count the steps each needs.</div>
+  <div class="chq"><span class="chid">28·chme.8.3</span><span class="tagq">converse</span>If a set of amounts gives every substance a g equal to the price of its atoms for some prices, must it be the settling mix? Say what you would check.</div>
+  <div class="chq"><span class="chid">28·chme.8.4</span><span class="tagq">edge</span>Say what happens to the meter-closing corrections when one meter’s doubt is made very small, and when it is made very large, and what each means on a plant.</div>
+  <div class="chq"><span class="chid">28·chme.8.5</span><span class="tagq">open</span>Real mixtures are not ideal, and then the bowl of free energy can have more than one dip, as when a liquid splits into two layers. How would you make sure a machine has found the lowest dip and not only a low one?</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r28strc.html">← 28·strc · how do rubbery materials stretch and creep?</a><a href="r28concl.html">28·∎ · the derivative is a flat map in every direction →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="1327a1">Finding the settling mix by making G least is <b>Gibbs free energy minimization</b>, and a simulator unit that does it is a <b>Gibbs reactor</b>; the settling mix is the <b>chemical equilibrium</b> composition, and the most a reactor can turn the <b>equilibrium conversion</b>. The prices on the elements are <b>Lagrange multipliers</b> or <b>element potentials</b>, and the method <b>the method of element potentials</b>; the keeping of each element is the <b>element balance</b> or <b>atom balance</b>. Computing a reactor’s bottom some degrees off its outlet is the <b>approach to equilibrium</b>, and the laying down of carbon <b>coking</b> or <b>carbon formation</b>, avoided by the <b>steam-to-carbon ratio</b>. Solving unit by unit is the <b>sequential modular</b> approach; the cut stream is a <b>tear stream</b>, going round is <b>successive substitution</b> or <b>direct substitution</b>, and stretching the step is <b>Wegstein’s method</b>. Solving all at once is the <b>equation-oriented</b> or <b>simultaneous</b> approach, using the <b>Newton-Raphson method</b> on a <b>sparse Jacobian</b>; fixing a purity in place of a reflux is a <b>design specification</b>, and the count is the <b>degrees of freedom</b>. Closing the meters is <b>data reconciliation</b>, a <b>weighted least squares</b> problem under linear constraints; the miss is the <b>imbalance</b> or <b>residual</b>, its test the <b>global test</b>, wrong meters are <b>gross errors</b>, spreading a fault is <b>smearing</b>, and dropping suspects in turn is <b>serial elimination</b>. A stream found from the balances is <b>observable</b>, and a meter that can be checked against others is <b>redundant</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="176431">Josiah Willard Gibbs set out equilibrium as the least free energy in “On the Equilibrium of Heterogeneous Substances”, 1875 to 1878. W. B. White, S. M. Johnson and George Dantzig gave the method of element potentials for computers in 1958. Joseph-Louis Lagrange published his multipliers in the 1780s and 1790s. Adrien-Marie Legendre published least squares in 1805, and Carl Friedrich Gauss in 1809. J. H. Wegstein published his stretched step in 1958. Roger Sargent and Arthur Westerberg built an early equation-oriented simulator, SPEEDUP, in 1964, and the ASPEN project at MIT ran from 1976 to 1981. R. Kuehn and H. Davidson set out data reconciliation of plant meters in 1961.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

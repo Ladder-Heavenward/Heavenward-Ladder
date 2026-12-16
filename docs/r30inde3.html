@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·inde3 · How Long Must a Factory Simulation Run Before You Trust It?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30inde2.html">← 30·inde2 why does an inspector miss more faults late in a shift?</a><a href="r30inde4.html">next: 30·inde4 how do you know a blend is mixed and every pack is full? →</a></p>
+  <div class="tags"><span class="tag vcls">operations research and simulation</span><span class="tag inde">30·inde3 · industrial engineering</span></div>
+  <h1>How Long Must a Factory Simulation Run Before You Trust It?</h1>
+  <p data-pid="000271">How long must a factory simulation run before you trust it? A bottling line is a row of machines: a filler, a capper, a labeller and a case packer, joined by conveyors that hold a few hundred bottles each. Each machine stops now and then, for a jammed bottle or a reel of labels to change, and the conveyors fill and drain. No formula gives the line’s output, so engineers build a model of it on a computer, draw the stops by chance, and read off bottles per hour. This page asks when such a model’s answer can be trusted: how much of each run to throw away, how many runs to make and how wide the answer’s interval is, how to check that the program does what was meant and that what was meant is the real line, and how the same model is wired to the real controller before start-up and to the real sensors after. It reads each with 30q’s intervals, 30s’s tests, 30o4’s single window, 30v4’s computer coin and 29elec6’s twin.</p>
+  <p class="gesture" data-pid="66bacb">A model’s output is a sample, so treat it as one. Throw away the part of each run that still remembers the empty start. Make several runs with fresh chances, so their averages are independent, and give the answer as an interval with a stated chance. Then check twice: once that the program does what the drawing says, and once that the drawing matches the line. Only then let the model stand in for the line, before it is built and while it runs.</p>
+</header>
+
+<section class="class step" data-step="30inde31">
+  <h2 class="sthead"><span class="stno">30inde31</span>Throwing Away the Empty Start</h2>
+  <p data-pid="0d7988">Evita has a model of a bottling line: filler, capper, labeller and case packer, with a conveyor between each pair holding up to 400 bottles. Each machine runs at its set speed, stops at random times, and is cleared after a random repair time. The model starts at six in the morning with every conveyor empty and every machine running. The real line, at that hour, has been running all night.</p>
+  <p data-pid="7205f1">An empty conveyor cannot feed a stopped machine’s neighbour, so the first hours of a run look different from the line in steady work. Evita makes five runs and averages them hour by hour, so that the hour-to-hour scatter shrinks and the trend shows.</p>
+  <pre class="lines" data-k="ember" data-label="this page: average bottles in each hour, five runs">
+\text{hour } 1:\ 9\,200 @@ conveyors still filling
+\text{hour } 2:\ 11\,400 @@ 
+\text{hours } 3 \text{ to } 12:\ \text{near } 11\,900 @@ level
+\htmlClass{new}{\text{drop hours } 1, 2 \text{ from every run}} @@ keep the rest
+  </pre>
+  <p data-pid="c70126">Kept in, the first two hours would pull every run’s average down, and no number of extra runs would cure it, since every run starts empty. From here on, the <i>warm-up</i> is the stretch at the start of a run that still remembers the starting state.</p>
+  <p data-pid="c1a965">Warm-up technique: <b>a model started in a state the real system is rarely in gives early results that lean one way; average several runs time step by time step, smooth the curve, find where it levels, and discard that stretch from every run before averaging, or else start the model in a typical working state; more runs reduce scatter but never remove the lean.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·inde3.1.1</span><span class="ph understand">understand</span>Why does starting a model of a line from empty bias its average, and why do more runs not cure it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30inde32">
+  <h2 class="sthead"><span class="stno">30inde32</span>Runs With Fresh Chances, and the Interval</h2>
+  <p data-pid="f48587">After the warm-up, Evita has ten hours of output from one run. It is tempting to treat them as ten readings and use the sample-average width σ/√n (30q1). But a long stop of the labeller in one hour leaves the next conveyor half empty for the next hour too, so neighbouring hours are linked, and the formula, which needs independence (30g4), gives too narrow a width.</p>
+  <p data-pid="920af0">So she makes runs that share nothing: each draws its chances from its own stream of the computer coin (30v4). Each run gives one average after the warm-up, and those averages are independent readings with one chance pattern. From here on, a <i>replication</i> is one such run.</p>
+  <pre class="lines" data-k="ember" data-label="this page: ten replications, bottles an hour">
+\bar{x} = 11\,840,\ S = 210 @@ from the ten averages
+\pm\, 2.26 \times \tfrac{210}{\sqrt{10}} = \pm 150 @@ t for nine (30q4)
+\htmlClass{new}{11\,690 \text{ to } 11\,990} @@ covers with chance 0.95
+  </pre>
+  <p data-pid="ab9ef8">The line manager wants the answer to within 50 bottles an hour. The width falls as one over the square root of the runs, so the runs needed grow as the square of the width wanted (30q5).</p>
+  <pre class="lines" data-k="ember" data-label="this page: runs for a half-width of 50">
+R \approx \big(\tfrac{1.99 \times 210}{50}\big)^2 \approx 70 @@ t for about seventy runs
+\htmlClass{new}{\text{about } 70 \text{ runs}} @@ seven times as many
+  </pre>
+  <p data-pid="ad8dc9">Replication technique: <b>give each run of a model its own stream of chances, discard its warm-up and take its average; the run averages are independent, so the interval x̄ ± t S/√R from R runs covers the true long-run average with the stated chance; to reach a half-width h, make about (t S / h)² runs, so halving the width takes four times the runs; the points within one run are linked and must not be treated as independent readings.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·inde3.2.1</span><span class="ph understand">understand</span>Why are the averages of separate runs a fair sample when the hours within one run are not, and how does the number of runs grow with the precision wanted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30inde33">
+  <h2 class="sthead"><span class="stno">30inde33</span>Is the Program the Model That Was Drawn?</h2>
+  <p data-pid="863829">Before trusting the interval, Joy checks Evita’s program against the drawing it was meant to follow. First she follows one bottle through the model’s list of events: entered the filler at this time, waited this long on the conveyor, was capped, was labelled. Each step must match the drawing’s rules.</p>
+  <p data-pid="e71a73">Then she runs cases whose answers are known. With every stop switched off, the line must run at the speed of its slowest machine. With the labeller made to stop all the time, nothing must leave. And with one machine alone, bottles arriving at random and taking random times, the model must give the average 30o4 gives for a single window.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one machine, busy share ρ = 0.8">
+\tfrac{\rho}{1 - \rho} = \tfrac{0.8}{0.2} = 4 @@ bottles in the machine, on average
+\text{model, } 20 \text{ runs}:\ 3.96 \pm 0.08 @@ the interval
+\htmlClass{new}{\text{covers } 4:\ \text{no fault shown}} @@ 
+  </pre>
+  <p data-pid="d4cae4">An interval that missed 4 would point to a fault in the code, a wrong chance pattern or a warm-up kept in. From here on, <i>checking the build</i> is testing the program against the drawing it was meant to follow.</p>
+  <p data-pid="177708">Build-checking technique: <b>to check that a simulation program does what its drawing says, trace single items through its events, push it to extremes whose results are obvious, and run cut-down cases whose answers a formula gives, asking whether the model’s interval covers the formula’s value; a miss shows a fault, and a cover shows only that none was found.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·inde3.3.1</span><span class="ph understand">understand</span>Name three kinds of test that check a simulation program against the model it was meant to be, and say what a passed test does and does not show.</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30inde34">
+  <h2 class="sthead"><span class="stno">30inde34</span>Is the Model the Line?</h2>
+  <p data-pid="572011">A program can be built exactly as drawn and still be wrong, if the drawing left something out. So Randy, the line’s engineer, compares the model with the real line. He feeds it the machine stop and repair records of the last month and sets its speeds to the real ones. Then he sets its output beside the plant’s counts.</p>
+  <pre class="lines" data-k="ember" data-label="this page: line against model, two samples (30s2)">
+\text{line, } 12 \text{ shifts}:\ 11\,600,\ S = 300 @@ 
+\text{model, } 10 \text{ runs}:\ 11\,840,\ S = 210 @@ 
+\sqrt{\tfrac{300^2}{12} + \tfrac{210^2}{10}} \approx 109 @@ spread of the difference
+\htmlClass{new}{\tfrac{240}{109} \approx 2.2} @@ beyond about 2: a real gap
+  </pre>
+  <p data-pid="cb5804">The model is too hopeful. Randy watches the line and sees many stops under a minute, a fallen bottle cleared by hand, that the stop records never logged. Added to the model, they bring its average to 11 650, a difference of about half a spread: no gap shown. He also lets the operators watch the model’s moving picture; they say where it behaves unlike the line they know.</p>
+  <p data-pid="7ead2c">A test that finds no gap does not prove the model right: a small sample has little power to see a small gap (30s3). So he states the size of gap the comparison could have found. From here on, <i>checking the fit</i> is testing the model against the real system.</p>
+  <p data-pid="6965bf">Fit-checking technique: <b>to check that a model stands for the real system, run it on the system’s own recorded inputs and compare its outputs with the system’s by a two-sample test; a real gap sends you back to find what the model leaves out, and no gap shows only that none of the size the samples could see was found; add the judgement of the people who run the system, and check the model again whenever the system changes.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·inde3.4.1</span><span class="ph understand">understand</span>Why is a model that passes every check of its program still not known to match the real system, and what does a failed comparison send you to look for?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30inde35">
+  <h2 class="sthead"><span class="stno">30inde35</span>A Line Tested Before It Exists</h2>
+  <p data-pid="e3aa44">Claire is building a new case packer and its conveyors. Their controller, a small industrial computer that reads photo-eyes and switches motors, will run a program of some thousands of lines. Testing that program on the real machines means weeks on the plant floor after they arrive, with real bottles to break.</p>
+  <p data-pid="32e780">So she wires the real controller to a model of the machines instead. Every output the controller sends, start the infeed belt, drop the grippers, goes to the model, which moves simulated bottles and cases. Every input it reads, a photo-eye seeing a bottle, an encoder counting the belt, comes from the model. The controller cannot tell the difference.</p>
+  <p data-pid="01792b">The model must answer within one scan of the controller, a few milliseconds, or the controller sees an input late. Claire then runs the hard cases on the bench: a jammed case at the sealer, the accumulation conveyor full, the emergency stop pressed mid-cycle, a photo-eye that fails. She finds a fault: when the conveyor fills, the infeed stops a bottle too late and one falls. It is fixed in the program before the machine is built.</p>
+  <p data-pid="a13678">From here on, <i>testing on a model line</i> is running the real controller against a simulation of the machines it will drive.</p>
+  <p data-pid="350d4a">Model-line technique: <b>wire the real controller, or its program in a simulated controller, to a model of the machines that answers every output with the inputs the real machines would give, fast enough to keep pace with the controller’s scan; run start-up, normal work and every fault and stop on the bench, so that errors in the control logic are found and fixed before the line is built, and the time spent starting it on the floor is cut.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·inde3.5.1</span><span class="ph understand">understand</span>What does a machine model have to supply to a real controller during a test before start-up, and what kinds of faults does such a test catch early?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30inde36">
+  <h2 class="sthead"><span class="stno">30inde36</span>A Model That Runs Beside the Line</h2>
+  <p data-pid="772220">Claire’s line is now running, and the model is kept. Every minute it reads the line’s counters, the level each photo-eye sees on each conveyor, and the state of each machine. It copies these into its own state, so that it starts from where the line really is, not from empty.</p>
+  <p data-pid="e7a375">At two in the afternoon the planner asks whether today’s order of 90 000 bottles will be done by ten at night. The model makes 20 replications from the present state, each drawing its own future stops.</p>
+  <pre class="lines" data-k="ember" data-label="this page: forecast from the line’s own state">
+\text{finish: } 21{:}20,\ S = 25 \text{ min} @@ from 20 runs
+\pm\, 2.09 \times 25 = \pm 52 \text{ min} @@ t for nineteen, one future day
+\htmlClass{new}{\text{later than } 22{:}00 \text{ in } 2 \text{ runs of } 20} @@ a real chance of running late
+  </pre>
+  <p data-pid="9038d6">The model also compares each reading with what it forecast a minute before. When the labeller’s output falls below its forecast day after day, its pads are wearing, and the stop chances in the model are updated from the line’s fresh records. As in 29elec6’s twin, the gap between reading and forecast steers the model back to the line.</p>
+  <p data-pid="7be3ed">Twin technique: <b>a model kept beside a running line reads its sensors and counters, sets its own state from them, and runs replications forward from that state to forecast the coming hours with an interval; it compares each new reading with its forecast, and the gap both corrects its state and flags machines that drift from what the model expects.</b> Its forecast is only as good as the fit checking of footing 4, done again as the line changes.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·inde3.6.1</span><span class="ph understand">understand</span>How does a model kept beside a running line differ from one started empty, and what does the gap between its forecasts and the sensors tell you?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30inde37">
+  <h2 class="sthead"><span class="stno">30inde37</span>Moves to Watch Out For</h2>
+  <p data-pid="9a06ae">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{average every hour, from the start}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the early hours remember the empty line: drop the warm-up first (30inde31)
+\text{more runs remove the start-up lean}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; every run starts empty, so every run leans the same way (30inde31)
+\pm\, t\,\tfrac{S}{\sqrt{n}} \text{ from the hours of one run}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; neighbouring hours are linked: use the averages of separate runs (30inde32)
+\text{the same chance stream in every run}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; then the runs repeat each other and are not independent (30inde32)
+\text{matches the single-window formula, so valid}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; that checks the build, not the fit to the real line (30inde34)
+\text{no gap found, so the model is right}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a small sample cannot see a small gap: state its power (30inde34)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·inde3.7.1</span><span class="ph understand">understand</span>Which move above treats the readings within one simulation run as independent, and what should be sampled instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·inde3.8.1</span><span class="tagq">do</span>Take the run averages of a line model, find the interval for its output, and find how many more runs would halve the interval’s width.</div>
+  <div class="chq"><span class="chid">30·inde3.8.2</span><span class="tagq">make</span>Make up a line of machines with conveyors between them and a starting state, and say how you would find the warm-up to discard and whether a different starting state would shorten it.</div>
+  <div class="chq"><span class="chid">30·inde3.8.3</span><span class="tagq">converse</span>A model that is right gives output that matches the real line. Decide whether a model whose output matches the real line must be right, and give a reason.</div>
+  <div class="chq"><span class="chid">30·inde3.8.4</span><span class="tagq">edge</span>Say what happens to the warm-up and to the number of runs needed as a line is loaded closer and closer to its full speed.</div>
+  <div class="chq"><span class="chid">30·inde3.8.5</span><span class="tagq">open</span>A model kept beside a line is corrected by its sensors. Say how you would tell a sensor that has drifted from a machine that has changed, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30inde2.html">← 30·inde2 · why does an inspector miss more faults late in a shift?</a><a href="r30inde4.html">30·inde4 · how do you know a blend is mixed and every pack is full? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="5df7d2">A model that draws chance events in time order is a <b>discrete-event simulation</b>, and reading its results is <b>output analysis</b>. The early lean is <b>initialization bias</b> or <b>start-up bias</b>, the discarded stretch the <b>warm-up period</b> or <b>transient</b>, and finding it by averaging runs step by step and smoothing <b>Welch’s method</b>. Separate runs are <b>independent replications</b>, each with its own <b>random number stream</b> or <b>seed</b>; the run interval is a <b>confidence interval</b> with the <b>Student t</b> value, and cutting one long run into blocks instead is the <b>method of batch means</b>. Linked neighbouring hours are <b>autocorrelated</b>. Checking the build is <b>verification</b>, checking the fit <b>validation</b>, and the two together <b>verification and validation</b> (V&amp;V); following one item is <b>tracing</b>, extreme cases <b>extreme condition tests</b>, people judging the moving picture <b>face validity</b>, and comparing outputs with real data <b>operational validation</b> or <b>historical data validation</b>. The controller is a <b>programmable logic controller</b> (PLC) and one pass of its program a <b>scan cycle</b>. Testing on a model line is <b>virtual commissioning</b>; with the real controller it is <b>hardware-in-the-loop</b>, with a simulated controller <b>software-in-the-loop</b>. A model kept beside a running system and fed by its data is a <b>digital twin</b>, and starting its runs from the live state is <b>online simulation</b> or <b>symbiotic simulation</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="a8fd42">K. D. Tocher wrote one of the first general programs for simulating factories at United Steel in Britain around 1960, and Geoffrey Gordon of IBM released GPSS in 1961. Peter Welch described the graphical way of finding the warm-up in 1983. Robert Sargent set out the steps of model verification and validation in a series of papers from the late 1970s onward. Michael Grieves described the idea of a digital counterpart of a physical product in 2002, and the name digital twin spread from a NASA roadmap of 2010. Virtual commissioning came into use in car body plants in the 2000s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

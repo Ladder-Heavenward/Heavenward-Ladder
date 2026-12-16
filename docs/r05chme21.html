@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·chme21 · In What Order Should the Columns Go?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r05chme20.html">← 5·chme20 how does an ammonia plant loop its gas?</a><a href="r05chme22.html">next: 5·chme22 how are factory effluents and polluted groundwater cleaned? →</a></p>
+  <div class="tags"><span class="tag vcls">separations</span><span class="tag chme">5·chme21 · chemical engineering</span></div>
+  <h1>In What Order Should the Columns Go?</h1>
+  <p data-pid="e3f30f">In what order should the columns go? A distillation column splits a mixture into a lighter part and a heavier part, so a mixture of four products needs three columns, and they can be put in order in several ways. The orders cost very different amounts to build and to boil. 2chem32 found that the order of separating steps matters. This page counts the orders a train of columns can take, gives the rules plants use to choose one and a rough count to settle them when they disagree, then saves more: two splits in one shell with a wall down the middle, one column’s waste heat boiling another, and a reaction run inside the column that separates its products.</p>
+  <p class="gesture" data-pid="29f83b">Every column boils what is fed to it, so ask what each order makes the plant boil and how often. Take the plentiful product out early, leave the hardest split for last and alone, and take awkward materials out first. Then look for heat thrown away at one place that is needed at another, and for steps that could share one shell.</p>
+</header>
+
+<section class="class step" data-step="5chme211">
+  <h2 class="sthead"><span class="stno">5chme211</span>Counting the Orders</h2>
+  <p data-pid="2722ba">Randy runs the liquids plant at a gas field. Its feed is a mixture of four products, listed from the one that boils most easily: propane, isobutane, normal butane and gasoline. Each goes to a different buyer. He separates them in distillation columns. A column is a tall steel shell with trays or packing inside. A reboiler at the foot boils the liquid, the vapour rises through the trays, a condenser at the top turns it back to liquid, and part of that liquid is sent back down to wash the rising vapour. Rung 23 counts the trays.</p>
+  <p data-pid="cdbe8e">From here on, a <i>simple column</i> is one feed in and two products out: a top product holding the products above a chosen cut in the boiling list, and a bottom product holding those below it. Four products need three simple columns, and the first can cut the list in three places.</p>
+  <pre class="lines" data-k="ember" data-label="this page: orders for a list of n products">
+S_2 = 1,\ S_3 = 2 @@ one cut; two first cuts
+S_4 = S_1 S_3 + S_2 S_2 + S_3 S_1 @@ the first cut, then each side
+= 2 + 1 + 2 = 5 @@ choices in stages multiply (4k6)
+\htmlClass{new}{S_5 = 14,\ S_6 = 42} @@ separate piles add (4k5)
+  </pre>
+  <p data-pid="b88d38">Order-count technique: <b>a list of products split by simple columns needs one column fewer than it has products, and the number of orders is found by choosing the first cut and multiplying the orders of the two pieces, then adding over every first cut</b>. From here on, the <i>top-first order</i> takes the lightest product off the top of each column in turn, and the <i>bottom-first order</i> takes the heaviest off the bottom in turn. Randy’s five orders include both, and three others.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·chme21.1.1</span><span class="ph understand">understand</span>How many simple columns does a mixture need, and how are the possible orders of a train counted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5chme212">
+  <h2 class="sthead"><span class="stno">5chme212</span>Rules for Choosing the Order</h2>
+  <p data-pid="beac83">Randy’s feed, per 100 kmol: propane 50, isobutane 15, normal butane 15, gasoline 20. The two butanes boil close together, so splitting them takes a tall column and much boiling: say four times the boiling for each kmol fed of an easy split. From here on, an order’s <i>load count</i> is the sum of the feeds to its columns, with the feed to a hard split counted four times. It is a rough stand-in for the steam the train burns.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>order: first, second, third column</th><th>feeds</th><th>load count</th></tr>
+    <tr><th>P | IBG, I | BG, B | G</th><td>100, 50 hard, 35</td><td>335</td></tr>
+    <tr><th>P | IBG, IB | G, I | B</th><td>100, 50, 30 hard</td><td>270</td></tr>
+    <tr><th>PI | BG, P | I, B | G</th><td>100 hard, 65, 35</td><td>500</td></tr>
+    <tr><th>PIB | G, P | IB, I | B</th><td>100, 80, 30 hard</td><td>300</td></tr>
+    <tr><th>PIB | G, PI | B, P | I</th><td>100, 80 hard, 65</td><td>485</td></tr>
+  </table></div>
+  <p data-pid="3e0195">P is propane, I isobutane, B normal butane, G gasoline, and the bar is the cut. The second order wins: propane, the plentiful product, comes off first, gasoline next, and the hard split of the butanes runs last with nothing else in the column. It is the order such plants really use: a depropaniser, a debutaniser, then a butane splitter.</p>
+  <p data-pid="eb3ad2">Plants follow rules drawn from cases like this. Take out first anything corrosive, unstable or dangerous, so the rest of the train can be built of ordinary steel. Leave the hardest split for last and alone. Take out the most plentiful product early. Favour cuts that halve the feed, and when nothing else decides, favour the top-first order. Column-order technique: <b>apply the rules in that order of weight, and where they disagree, add up each order’s load count and take the smallest</b>. Rung 23 replaces the load count with the true boiling each column needs.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·chme21.2.1</span><span class="ph understand">understand</span>Why should the hardest split be done last, with nothing else present, and why should a plentiful product be taken out early?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5chme213">
+  <h2 class="sthead"><span class="stno">5chme213</span>Two Splits in One Shell</h2>
+  <p data-pid="02729f">Evita’s plant splits a mixture of three, a light, a middle and a heavy product, in the top-first order: two columns. In the first column the middle product grows richer down the shell and then thins again toward the foot, where it is mixed back with the heavy product, only to be boiled and separated a second time in the next column. The boiling that thinned it was wasted.</p>
+  <p data-pid="aa223e">From here on, a <i>walled column</i> is one shell with a flat wall down its middle section. The feed enters on one side of the wall; the middle product is drawn off from the other side, at the height where it is richest; the light product leaves at the top and the heavy at the foot. One reboiler and one condenser serve both splits.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th></th><th>two columns</th><th>walled column</th></tr>
+    <tr><th>shells</th><td>2</td><td>1</td></tr>
+    <tr><th>reboilers and condensers</th><td>2 of each</td><td>1 of each</td></tr>
+    <tr><th>middle product boiled</th><td>twice</td><td>once, not remixed</td></tr>
+    <tr><th>steam and build cost</th><td>the basis</td><td>often a quarter to a third less</td></tr>
+  </table></div>
+  <p data-pid="a20056">Walled-column technique: <b>where a middle product would be remixed and boiled again in a train of two columns, put both splits in one shell with a wall, feed one side and draw the middle product from the other</b>. It suits mixtures where the middle product is plentiful and the products are not hard to split. The wall makes the column harder to design and to control, since the vapour and liquid must be shared between the two sides in the right amounts.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·chme21.3.1</span><span class="ph understand">understand</span>What waste in a train of two columns does a walled column avoid, and for which kinds of mixture does it pay best?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5chme214">
+  <h2 class="sthead"><span class="stno">5chme214</span>One Column’s Waste Heat Boils Another</h2>
+  <p data-pid="107fb3">Claire runs an air separation plant. Air, cooled until it is nearly all liquid, is split into nitrogen and oxygen in two columns stacked one on the other. The lower column runs at about five or six times the pressure of the air, and at that pressure its nitrogen condenses at about −177 °C. The upper column runs near normal pressure, where its liquid oxygen boils at about −180 °C.</p>
+  <p data-pid="3adfa1">So the nitrogen condensing at the top of the lower column is a few degrees warmer than the oxygen boiling at the foot of the upper one. A single exchanger between them does both jobs: the heat the condenser must shed is the heat the reboiler needs. Neither column needs a condenser or reboiler of its own there.</p>
+  <p data-pid="44ce88">A column whose two products boil close together, like the splitter that separates propylene from propane, has a top and a foot only a few degrees apart. There a compressor squeezes the top vapour until it condenses warmer than the foot boils, and the vapour itself heats the reboiler. The compressor’s power is far less than the steam it saves. Heat-match technique: <b>the condenser of one column sheds heat at its top temperature and the reboiler of another needs heat at its foot temperature; raise the first column’s pressure, or compress its vapour, until its top is warmer than the other’s foot, and let one exchanger do both jobs</b>.</p>
+  <p data-pid="ed7606">Two columns matched this way need about the steam of one. A refinery or a methanol plant does the same, running a second column at a different pressure so its reboiler is heated by the first one’s condenser. Matching is not free: the higher pressure costs thicker shells, and the plant becomes harder to start and to control.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·chme21.4.1</span><span class="ph understand">understand</span>How can the condenser of one column become the reboiler of another, and what must be changed to make its temperature high enough?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5chme215">
+  <h2 class="sthead"><span class="stno">5chme215</span>Reacting Inside the Column</h2>
+  <p data-pid="9ca14d">Mike’s plant makes a solvent, methyl acetate, from methanol and acetic acid, with water as the other product. The reaction stops part way, with all four present, so the old plant used a reactor followed by a train of columns, with much of the unreacted feed sent round again.</p>
+  <p data-pid="663afe">From here on, a <i>reacting column</i> is a column in which the reaction runs on the trays or in packing that holds a catalyst. In Mike’s new plant, acetic acid enters near the top and methanol near the foot. They meet as they pass each other. The methyl acetate, the lightest, rises out of the top as it forms; the water sinks out of the foot. With a product taken away as soon as it is made, the reaction keeps going until the feed is used up. Rung 25 (25chem3) shows why taking a product away pushes a reaction on.</p>
+  <p data-pid="5e496f">Reacting-column technique: <b>when a reaction stops part way and its products boil at temperatures well apart from its feeds, run it inside a column so each product leaves as it forms; it works only if the reaction is fast at the temperature and pressure the column boils at</b>. One reacting column replaced a reactor and several columns, at a fraction of the cost and steam. The same idea makes a petrol additive from a refinery gas and methanol, with the catalyst sewn into cloth bales stacked in the column.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·chme21.5.1</span><span class="ph understand">understand</span>Why can taking a product away as it forms let a reaction go further, and what must be true of the temperatures for a reacting column to work?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5chme216">
+  <h2 class="sthead"><span class="stno">5chme216</span>Moves to Watch Out For</h2>
+  <p data-pid="569de7">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{split the close boilers first, while it is big}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the hard split costs most per kmol fed, so do it last and alone (5chme212)
+\text{the plentiful product can wait till the end}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it is boiled again in every column it passes through (5chme212)
+\text{four products: three orders}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; count by first cuts, multiplying the two sides: five orders (5chme211)
+\text{a walled column for any mixture}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it pays where the middle product is plentiful and the splits are not hard (5chme213)
+\text{match two columns at the same pressure}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the top must be warmer than the other’s foot; raise one pressure (5chme214)
+\text{a reacting column for any slow reaction}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it must be fast at the column’s own temperature and pressure (5chme215)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·chme21.6.1</span><span class="ph understand">understand</span>Which move above does an expensive split while other products are still in the column, and which rule of ordering catches it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">5·chme21.7.1</span><span class="tagq">do</span>Choose a mixture of several products with amounts and one hard split, list every order of simple columns, and find the load count of each to pick the best.</div>
+  <div class="chq"><span class="chid">5·chme21.7.2</span><span class="tagq">make</span>Make up a mixture for which the rules disagree, and show which order the load count picks.</div>
+  <div class="chq"><span class="chid">5·chme21.7.3</span><span class="tagq">converse</span>Every column in a heat-matched pair runs at a pressure chosen for the match. Decide whether two columns that happen to run at different pressures can always be heat matched, and say what else must hold.</div>
+  <div class="chq"><span class="chid">5·chme21.7.4</span><span class="tagq">edge</span>Let the share of one product in a feed shrink toward nothing. Say how the best order changes, and when it no longer pays to give that product a column of its own.</div>
+  <div class="chq"><span class="chid">5·chme21.7.5</span><span class="tagq">open</span>Walled columns with two or more walls, splitting four or more products in one shell, have been built but are rare. Say what makes them hard to design and run, and what you would need to know before choosing one.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r05chme20.html">← 5·chme20 · how does an ammonia plant loop its gas?</a><a href="r05chme22.html">5·chme22 · how are factory effluents and polluted groundwater cleaned? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="8461df">The train is a <b>distillation train</b>, its order the <b>distillation sequence</b>, chosen by <b>distillation sequencing heuristics</b>. A simple column is a <b>simple distillation column</b> with a <b>sharp split</b>; the products on either side of the cut are the <b>light key</b> and <b>heavy key</b>, and liquid sent back is <b>reflux</b>. The top-first order is the <b>direct sequence</b> and the bottom-first the <b>indirect sequence</b>; the number of orders runs through the <b>Catalan numbers</b>. The gas plant’s columns are the <b>depropanizer</b>, <b>debutanizer</b> and <b>butane splitter</b> or <b>deisobutanizer</b> of <b>natural gas liquids fractionation</b>. The load count stands in for the <b>reboiler duty</b> and <b>vapour load</b>, which rung 23 finds by the <b>McCabe-Thiele method</b>. A walled column is a <b>dividing-wall column</b>, built on the <b>Petlyuk column</b>; remixing is <b>back-mixing</b>. Heat matching is <b>heat-integrated distillation</b>, done by <b>pressure-shifted</b> or <b>multi-effect distillation</b>, or by <b>mechanical vapour recompression</b>, a <b>heat pump</b>; the stacked air columns are the <b>double column</b> of <b>cryogenic air separation</b> with its <b>condenser-reboiler</b>. A reacting column does <b>reactive distillation</b>, or <b>catalytic distillation</b> when the catalyst is in the packing; the petrol additive is <b>methyl tert-butyl ether</b> (MTBE).</p>
+  <h3>Who said it first</h3>
+  <p data-pid="c43feb">Dale Rudd, Gary Powers and Jeffrey Siirola set out ordering rules for process trains in 1973, and Ernest Henley and Warren Seader gathered them in their textbooks. F. B. Petlyuk and colleagues described the fully coupled column in 1965, and Gerd Kaibel and BASF built dividing-wall columns from 1985. Carl von Linde built the double column for air in 1910. Eastman Chemical opened its reactive distillation plant for methyl acetate in 1983, designed by Victor Agreda and colleagues; Lawrence Smith patented catalytic distillation bales for MTBE around 1980.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

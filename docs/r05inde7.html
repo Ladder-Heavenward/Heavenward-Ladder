@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·inde7 · When Should a Factory Add Capacity?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r05inde6.html">← 5·inde6 when should work be released, and when can the next step start?</a><a href="r05inde8.html">next: 5·inde8 how are codes, prints and labels put on moving packs? →</a></p>
+  <div class="tags"><span class="tag vcls">planning and scheduling</span><span class="tag inde">5·inde7 · industrial engineering</span></div>
+  <h1>When Should a Factory Add Capacity?</h1>
+  <p data-pid="a1b40a">When should a factory add capacity? A juice plant’s bottle filling lines come in whole lines, each bought, installed and staffed at once, while the demand for juice grows a little every year. Buy the next line too early and it stands half idle; too late and the plant turns customers away. Every choice leans on a forecast, and every forecast misses. This page compares adding lines ahead of, behind and in step with demand, reads the cushion each leaves as a share with 5h’s percents, measures how far a forecast misses and whether it leans one way, and finds the point in the chain where a customer’s order should start to drive the work. 5logi34’s season plans and 5logi33’s check of a plan against the hours on hand come first.</p>
+  <p class="gesture" data-pid="8b37f4">Lay capacity and demand out year by year and read the gap: a cushion when capacity is above, a shortfall when it is below. Measure a forecast by its typical miss, with the sign dropped, and watch the running sum of its misses with the sign kept: a sum that keeps growing means the forecast leans. Then hold stock only of the things that can be forecast well, and build the rest after the order arrives.</p>
+</header>
+
+<section class="class step" data-step="5inde71">
+  <h2 class="sthead"><span class="stno">5inde71</span>Ahead, Behind or in Step</h2>
+  <p data-pid="3cb105">Claire plans the bottle filling lines of a juice plant. Each line, a rinser, a rotary filler and a capper joined by conveyors, makes 30 million bottles a year once 5logi25’s stops, slow running and spoiled bottles are allowed for. The plant has 2 lines, and demand is expected to grow by 10 million bottles a year, from 60 million next year.</p>
+  <p data-pid="210b87">A line comes whole. Claire can buy each new line before demand reaches the lines she has, after demand has passed them, or she can add smaller pieces, such as a weekend shift or a smaller second hand filler of 15 million, so that capacity follows demand closely.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>year</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+    <tr><th>demand</th><td>60</td><td>70</td><td>80</td><td>90</td><td>100</td></tr>
+    <tr><th>ahead</th><td>90</td><td>90</td><td>90</td><td>120</td><td>120</td></tr>
+    <tr><th>behind</th><td>60</td><td>60</td><td>90</td><td>90</td><td>90</td></tr>
+    <tr><th>in step</th><td>60</td><td>75</td><td>75</td><td>90</td><td>105</td></tr>
+  </table></div>
+  <p data-pid="559310">From here on, the <i>ahead</i> way adds capacity before demand reaches it, the <i>behind</i> way only after demand has passed it, and the <i>in step</i> way in small pieces, sometimes a little over and sometimes a little under.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what each way leaves, five years">
+\text{ahead: short } 0 @@ idle 30, 20, 10, 30, 20
+\text{behind: short } 10 + 10 = 20 @@ in years 2 and 5
+\htmlClass{new}{\text{in step: short } 5} @@ in year 3; idle 0 to 5
+  </pre>
+  <p data-pid="8fa925">Capacity-timing technique: <b>lay capacity and forecast demand side by side year by year; adding ahead never runs short but carries idle capacity, adding behind keeps every line busy but runs short until the next step arrives, and adding in step uses smaller, dearer pieces to keep the gap small either way.</b> The choice turns on what a short year costs against what an idle line costs.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·inde7.1.1</span><span class="ph understand">understand</span>What do the ahead, behind and in step ways of adding capacity each give up, and what decides between them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5inde72">
+  <h2 class="sthead"><span class="stno">5inde72</span>The Cushion Left Over</h2>
+  <p data-pid="1a23ef">Claire compares years by a share, not by bottles, since 10 million idle means more beside 60 than beside 120. From here on, a plant’s <i>load share</i> is demand over capacity, and its <i>cushion</i> is the share of capacity left over: one less the load share.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the ahead way, years 1 and 3">
+\text{year 1: } 60 \div 90 = \tfrac{2}{3} @@ load share
+1 - \tfrac{2}{3} = \tfrac{1}{3} \approx 33\% @@ cushion
+\text{year 3: } 80 \div 90 \approx 89\% @@ load share
+\htmlClass{new}{1 - \tfrac{8}{9} \approx 11\%} @@ cushion
+  </pre>
+  <p data-pid="5947b9">A cushion is not waste. Lines stop for cleaning, a filler valve wears out, and demand comes in above the forecast in a hot summer. A plant with almost no cushion has nowhere to put that extra work, so orders queue and wait. A plant whose demand is hard to forecast keeps a bigger cushion; one making a steady product for one customer keeps a small one.</p>
+  <p data-pid="a4e1e7">Cushion technique: <b>a plant’s cushion is one less its load share, demand over capacity; it absorbs stops and demand above the forecast, so a plant facing a forecast that misses widely keeps a bigger cushion, and the ahead way holds the biggest, the behind way the smallest or none.</b> How quickly the queues grow as the load share nears one is carried by the waiting lines of later rungs.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·inde7.2.1</span><span class="ph understand">understand</span>What is a plant’s cushion as a share, and why does a plant facing a poor forecast keep a bigger one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5inde73">
+  <h2 class="sthead"><span class="stno">5inde73</span>The Typical Miss</h2>
+  <p data-pid="7cd4e0">Each month Claire’s planners forecast next month’s sales, in millions of bottles, and then see the actual sales. From here on, a month’s <i>miss</i> is the actual less the forecast: plus when they sold more than forecast, minus when they sold less (5b’s integers, now with fractions).</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>month</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+    <tr><th>forecast</th><td>5.0</td><td>5.0</td><td>5.2</td><td>5.4</td><td>5.6</td><td>5.8</td></tr>
+    <tr><th>actual</th><td>5.3</td><td>4.8</td><td>5.6</td><td>5.5</td><td>6.0</td><td>6.1</td></tr>
+    <tr><th>miss</th><td>0.3</td><td>−0.2</td><td>0.4</td><td>0.1</td><td>0.4</td><td>0.3</td></tr>
+  </table></div>
+  <p data-pid="098641">The plain mean of the misses lets a miss above cancel one below, so a forecast wildly wrong both ways could score near zero. From here on, a miss’s <i>size</i> is the miss with its sign dropped, and the <i>typical miss</i> is the mean of the sizes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: six months of misses">
+0.3 + 0.2 + 0.4 + 0.1 + 0.4 + 0.3 = 1.7 @@ the sizes added
+1.7 \div 6 \approx 0.28 @@ typical miss, millions
+\tfrac{0.3}{5.3} \approx 5.7\%,\ \tfrac{0.2}{4.8} \approx 4.2\%, \ldots @@ each size over the actual
+\htmlClass{new}{\text{mean of the six} \approx 5.1\%} @@ the typical miss as a share
+  </pre>
+  <p data-pid="842916">Typical-miss technique: <b>take each period’s miss, actual less forecast, drop its sign, and average the sizes to get the typical miss in the product’s own units; divide each size by that period’s actual and average the shares to get the typical miss as a share, which compares products of different sizes.</b> The share misleads when an actual is near zero, since a small miss over a tiny actual is a huge share.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·inde7.3.1</span><span class="ph understand">understand</span>Why are the signs of the misses dropped before averaging, and when does the typical miss as a share mislead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5inde74">
+  <h2 class="sthead"><span class="stno">5inde74</span>A Forecast That Leans One Way</h2>
+  <p data-pid="3869b3">Five of Claire’s six misses are plus: the plant keeps selling more than forecast. A typical miss of 0.28 does not show that. A forecast that leans one way, always low or always high, misleads every plan built on it, and the behind way of footing 1 is then late every time.</p>
+  <p data-pid="e96a82">So she keeps a running sum of the misses with their signs, and divides it by the typical miss so far. From here on, that ratio is the forecast’s <i>lean count</i>. Misses that fall either way keep it near zero; a lean pushes it steadily one way.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>month</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+    <tr><th>running sum of misses</th><td>0.3</td><td>0.1</td><td>0.5</td><td>0.6</td><td>1.0</td><td>1.3</td></tr>
+    <tr><th>typical miss so far</th><td>0.3</td><td>0.25</td><td>0.3</td><td>0.25</td><td>0.28</td><td>0.28</td></tr>
+    <tr><th>lean count</th><td>1</td><td>0.4</td><td>1.7</td><td>2.4</td><td>3.6</td><td>4.6</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: month 6">
+1.3 \div 0.28 \approx 4.6 @@ past 4
+\htmlClass{new}{\text{the forecast leans low: refit it}} @@ raise the forecast
+  </pre>
+  <p data-pid="02ef90">Planners commonly set a limit of about 4 each way: beyond it the forecast is taken to lean, and the way it is made is checked.</p>
+  <p data-pid="66085a">Lean-count technique: <b>keep the running sum of the misses with their signs and divide it by the typical miss so far; a forecast that misses either way at random keeps this count near zero, and one that leans drives it steadily up or down, so a count beyond a set limit, about four each way, flags the forecast for refitting.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·inde7.4.1</span><span class="ph understand">understand</span>How does the running sum of signed misses, set against the typical miss, show that a forecast leans one way?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5inde75">
+  <h2 class="sthead"><span class="stno">5inde75</span>Where the Order Enters</h2>
+  <p data-pid="585d9b">Evita runs a plant making office chairs. A chair passes four steps: an injection moulding machine shoots the plastic seat shell, a sewing room covers it in the customer’s fabric, the assembly line fits the base, arms and gas lift, and a carrier delivers it.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>step</th><th>mould shell</th><th>cover</th><th>assemble</th><th>deliver</th></tr>
+    <tr><th>days</th><td>2</td><td>2</td><td>1</td><td>2</td></tr>
+  </table></div>
+  <p data-pid="1440fe">Somewhere along the steps, work stops being done to a forecast and starts being done for one customer’s order. From here on, that place is the <i>order point</i> of the chain. Upstream of it, things are made to the forecast and held as stock; downstream, nothing moves until an order arrives, and the customer waits for every step downstream.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three places for the order point">
+\text{before delivery: wait } 2 \text{ days} @@ chairs held finished
+\text{before covering: } 2 + 1 + 2 = 5 @@ bare shells and parts held
+\htmlClass{new}{\text{before moulding: } 2 + 2 + 1 + 2 = 7} @@ only raw plastic and fabric held
+  </pre>
+  <p data-pid="f5420e">Order-point technique: <b>the order point divides a chain into steps run to a forecast, whose output is held as stock, and steps run to a customer’s order; the customer’s wait is the time of the steps downstream of it, so moving it downstream shortens the wait and moving it upstream lowers what must be forecast and held.</b> A plant whose customers will not wait puts it late; one whose products are many and hard to forecast puts it early.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·inde7.5.1</span><span class="ph understand">understand</span>What is made to the forecast and what to the order on each side of the order point, and how does the point set the customer’s wait?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5inde76">
+  <h2 class="sthead"><span class="stno">5inde76</span>Hold Parts, Not Every Finished Kind</h2>
+  <p data-pid="56a02e">Evita offers 6 fabrics, 3 bases and 2 kinds of arms. If chairs are held finished, every pairing is its own kind of stock; if the order point sits before covering, she holds only the parts.</p>
+  <pre class="lines" data-k="ember" data-label="this page: kinds of stock held">
+6 \times 3 \times 2 = 36 @@ finished chairs
+\htmlClass{new}{1 + 6 + 3 + 2 = 12} @@ shells, fabrics, bases, arms
+  </pre>
+  <p data-pid="61dfa2">The kinds multiply when finished and only add as parts. Parts are also easier to forecast: every chair needs a shell, so the shell’s forecast is the forecast of all chairs together, and misses on single kinds above and below partly cancel in the total. A forecast of one rare fabric’s chairs misses by a far larger share. Why a total misses by a smaller share than its pieces is carried by the spread of sums in later statistics rungs.</p>
+  <p data-pid="d4a20b">Parts-not-kinds technique: <b>holding stock upstream of the order point, where many finished kinds still share a few parts, turns a product of choices into a sum of parts, and replaces forecasts of many small finished kinds by forecasts of a few large totals, which miss by a smaller share.</b> The price is the customer’s wait for the steps after the order point, so the point goes after the last step that every kind shares, if the customer will wait that long.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·inde7.6.1</span><span class="ph understand">understand</span>Why does holding parts upstream of the order point need fewer kinds of stock and better forecasts than holding finished goods?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5inde77">
+  <h2 class="sthead"><span class="stno">5inde77</span>Moves to Watch Out For</h2>
+  <p data-pid="8e5e8b">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{add the line once demand passes it}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the behind way keeps lines busy but runs short until the line arrives (5inde71)
+\text{idle } 10 \text{ million means the same every year}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; compare as a share of capacity: one less the load share (5inde72)
+\text{mean miss near zero, so the forecast is good}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; misses above and below cancel; average the sizes (5inde73)
+\text{small typical miss, so no lean}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a lean shows in the running sum of signed misses over the typical miss (5inde74)
+\text{hold every finished kind to cut the wait}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; finished kinds multiply and each is forecast poorly; hold parts before the order point (5inde76)
+\text{wait} = \text{all the steps}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the customer waits only for the steps downstream of the order point (5inde75)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·inde7.7.1</span><span class="ph understand">understand</span>Which move above judges a forecast by the plain mean of its misses, and what should be averaged instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">5·inde7.8.1</span><span class="tagq">do</span>Choose a forecast and actual sales for several periods. Find the typical miss, the typical miss as a share, and the lean count period by period, and say whether the forecast leans.</div>
+  <div class="chq"><span class="chid">5·inde7.8.2</span><span class="tagq">make</span>Make up a demand that grows each year and a size of line, and lay out the ahead, behind and in step ways so that the in step way is never short by more than a set amount.</div>
+  <div class="chq"><span class="chid">5·inde7.8.3</span><span class="tagq">converse</span>A forecast that leans drives the lean count past its limit in time. Decide whether a lean count past its limit always means the forecast leans, and give a reason.</div>
+  <div class="chq"><span class="chid">5·inde7.8.4</span><span class="tagq">edge</span>Say what the typical miss as a share does for a product whose actual sales in some period are zero, and what a planner should report instead.</div>
+  <div class="chq"><span class="chid">5·inde7.8.5</span><span class="tagq">open</span>A plant can place its order point at any step. Say what you would measure to decide where it should go, and how you would weigh the customer’s wait against the stock held.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r05inde6.html">← 5·inde6 · when should work be released, and when can the next step start?</a><a href="r05inde8.html">5·inde8 · how are codes, prints and labels put on moving packs? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="e88580">Adding capacity ahead, behind and in step are the <b>lead</b>, <b>lag</b> and <b>match</b> (or <b>tracking</b>) <b>capacity strategies</b>, part of <b>capacity planning</b>. The load share is <b>utilisation</b>, and the cushion is the <b>capacity cushion</b>. The miss is the <b>forecast error</b>; the typical miss is the <b>mean absolute deviation</b> (MAD) or <b>mean absolute error</b> (MAE), and as a share the <b>mean absolute percentage error</b> (MAPE). A forecast that leans is <b>biased</b>; the running sum of misses is the <b>running sum of forecast errors</b> (RSFE) or <b>cumulative error</b>, and the lean count is the <b>tracking signal</b>. Holding finished goods is <b>make to stock</b> (MTS); building to the order from parts held is <b>assemble to order</b> (ATO); building from raw material after the order is <b>make to order</b> (MTO), and designing too is <b>engineer to order</b>; build to order covers the last two. The order point is the <b>customer order decoupling point</b> or <b>order penetration point</b>, and putting it after the shared steps is <b>postponement</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="e50b5c">Robert G. Brown set out the mean absolute deviation and the tracking signal for forecasts in <i>Statistical Forecasting for Inventory Control</i> in 1959, and D. W. Trigg gave a smoothed tracking signal in 1964. Wroe Alderson described postponement in 1950. Graham Sharman wrote of the order penetration point in 1984, and Sjoerd Hoekstra and Jac Romme set out the customer order decoupling point in 1992.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

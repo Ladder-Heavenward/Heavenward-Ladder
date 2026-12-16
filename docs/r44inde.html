@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>44·inde · What Stops a Rigidly Linked Line, and How Much Do Buffers Help?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r44math3.html">← 44·math3 how many points does a curve have?</a><a href="r44inde2.html">next: 44·inde2 how can one product family be built in a thousand versions? →</a></p>
+  <div class="tags"><span class="tag vcls">assembly lines</span><span class="tag inde">44·inde · industrial engineering</span></div>
+  <h1>What Stops a Rigidly Linked Line, and How Much Do Buffers Help?</h1>
+  <p data-pid="2059a1">What stops a rigidly linked line, and how much do buffers help? A transfer line moves every part one station on at the same instant, so when any one station stops, all of them stop. Seen from outside, the whole line is one machine, and a poor one: it runs only when every station is ready. A store of parts set between two stations cuts the line into two machines that can each run while the other is down, and how the parts are released, on a fixed beat, all together when all are done, or each on its own, changes the rate again. This page reads each with 44b2’s quotients, 44b3’s map that loses something, 5logi25’s full-time share, 8logi6’s stations under a beat and 21inde5’s layouts; 25logi5 placed one buffer in a chain of handoffs, and here it is placed between machines.</p>
+  <p class="gesture" data-pid="351814">Ask what the line looks like from outside. Stations joined with nothing between them collapse into one station, and the map that collapses them keeps what matters: their states multiply, and their lost time adds. A buffer breaks the collapse in two. And the same chain of stations, with the same feeds, runs at different rates under different release rules, because that rule is exactly what the picture of who feeds whom forgets.</p>
+</header>
+
+<section class="class step" data-step="44inde1">
+  <h2 class="sthead"><span class="stno">44inde1</span>A Rigid Line Is One Machine</h2>
+  <p data-pid="0f8c2b">Joy’s plant machines cast-iron engine blocks on a transfer line of 20 stations. Each block is clamped on a pallet with locating pins. Every 40 s a transfer bar rises under all the pallets at once, carries them one station on, and sets them down on fresh pins; then every station works. One mills the top face, one drills the bolt holes with a head of many spindles, others bore the cylinders, cut threads, wash and gauge, and conveyors under the line carry the chips away.</p>
+  <p data-pid="8baa1b">The bar can move only when every station has finished and opened its clamps. Write 1 for a station ready and 0 for one stopped. The line is ready when the product of the station states is 1, so the line’s cycle is the slowest station’s, and a stop anywhere stops all. From here on, a <i>rigid segment</i> is a run of stations with no store of parts between them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a line’s state from its stations’">
+\text{line} = s_1 \, s_2 \cdots s_{20} @@ each s is 1 or 0
+(s_1 \cdots s_{10})(s_{11} \cdots s_{20}) @@ two halves, multiplied
+\htmlClass{new}{s_k = 0 \Rightarrow \text{line} = 0} @@ one stop swallows the rest (44b1)
+  </pre>
+  <p data-pid="3f6123">The map from station states to the line’s state keeps times, so a segment can stand in for its stations, and two segments joined rigidly stand in for their join. Call two stations alike when they lie in one rigid segment. The line seen up to that sameness is a quotient (44b2): each class becomes one station, and the map forgets everything about which station stopped. Rigid-segment technique: <b>stations joined with no store between them form a rigid segment that acts as one machine: its state is the product of its stations’ states, so it runs only when all are ready, its cycle is the slowest station’s, and a stop at any station stops the whole segment</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·inde.1.1</span><span class="ph understand">understand</span>Why does a run of stations joined with no store between them behave as one machine, and what does that machine’s cycle and state depend on?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44inde2">
+  <h2 class="sthead"><span class="stno">44inde2</span>How Much of the Time a Rigid Line Runs</h2>
+  <p data-pid="2e9273">Each of Joy’s stations, run alone, would be working 98% of its time; 2% goes to broken tools, jammed chips and faults. If stations broke down by the clock, whether working or not, the line would run only when all twenty happened to be up, and 5logi25’s product would give its share. But a station that is stopped is not cutting, so it does not wear or jam. Stations fail while they work.</p>
+  <p data-pid="50b341">So follow the line for U hours of running. While it runs, every station runs, so station k fails about U over its mean working time between failures, and each failure costs its mean repair time. The lost time adds up across stations. From here on, a station’s <i>loss ratio</i> is its mean repair time over its mean working time between failures.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s twenty stations">
+\text{down} = U\,(r_1 + r_2 + \cdots + r_{20}) @@ r a loss ratio
+E = \tfrac{U}{U + \text{down}} = \tfrac{1}{1 + \sum r_k} @@ share of time running
+r = \tfrac{0.02}{0.98} \approx 0.0204:\ \sum r \approx 0.408 @@ 
+E = \tfrac{1}{1.408} \approx 0.71 @@ failing while working
+\htmlClass{new}{0.98^{20} \approx 0.67} @@ failing by the clock (5logi25)
+  </pre>
+  <p data-pid="160db2">The map from stations to loss ratios keeps the joining: a segment’s loss ratio is the sum of its stations’, so a segment is again one station with one ratio. Either way a long rigid line loses heavily: twenty good stations give a line that runs under three quarters of its time. That is why the longest transfer lines are split. Rigid-efficiency technique: <b>in a rigid segment whose stations fail only while working, the loss ratios, mean repair over mean working time, add, and the segment runs a share 1 / (1 + the sum) of its time; if stations fail by the clock whatever they do, the share is the product of their own shares; both fall quickly as stations are added</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·inde.2.1</span><span class="ph understand">understand</span>Why do the loss ratios of the stations in a rigid segment add, and why does a long rigid line run so much less of the time than any one of its stations?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44inde3">
+  <h2 class="sthead"><span class="stno">44inde3</span>A Store Splits the Line in Two</h2>
+  <p data-pid="86132a">Joy sets a store between stations 10 and 11: a powered roller conveyor that holds up to 30 pallets with their blocks. When the second half stops, the first half runs on and fills the store; when the first half stops, the second half runs on by emptying it. The store splits the one class of stations into two, and the quotient line now has two machines.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the line split in the middle">
+\text{no store}:\ E = \tfrac{1}{1 + 0.408} \approx 0.71 @@ 
+\text{each half}:\ \tfrac{1}{1 + 0.204} \approx 0.83 @@ 
+\htmlClass{new}{0.71 < E < 0.83} @@ a store of any size
+  </pre>
+  <p data-pid="9ad459">With no store the two halves are one machine again. With a store too big ever to fill or empty, each half runs as if alone, but the line cannot make more than its poorer half, so it reaches 0.83. A store of finite size lands between. Its exact share is found by following the store’s level from cycle to cycle as a chain of chances, or by running the line on a computer; a store that holds the parts made during one usual repair of the other half wins much of the gap.</p>
+  <pre class="lines" data-k="ember" data-label="this page: sizing the store">
+\text{usual repair} \approx 10 \text{ min} @@ 
+\htmlClass{new}{600 \div 40 = 15 \text{ pallets}} @@ cover one repair
+  </pre>
+  <p data-pid="0c614d">A store costs floor, pallets and parts waiting, so it goes where it splits the lost time most evenly: two halves with equal sums of loss ratios, which makes the poorer half as good as it can be. As 25logi5 found for handoffs, one store in the right place does more than several in the wrong ones. Store technique: <b>a store of parts between two stations splits a rigid segment into two machines; the line’s share then lies between the share with no store, where the halves collapse into one, and the poorer half’s share, reached only by a store that never fills or empties; size it to cover a usual repair of the other side, and place it to split the loss ratios evenly</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·inde.3.1</span><span class="ph understand">understand</span>Between which two shares does a line with one store run, and where should that store be placed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44inde4">
+  <h2 class="sthead"><span class="stno">44inde4</span>Paced, Waiting for All, or Free</h2>
+  <p data-pid="61d62f">Terry’s line assembles washing machines by hand at five stations. At each station the job takes 40 s or 60 s with even chances, by how the parts go together, independently from station to station. The mean at every station is 50 s. Terry compares three ways to move the work, all with the same stations in the same order.</p>
+  <p data-pid="2d0c1e">On a paced line a conveyor moves the machines steadily, as 21inde5’s synchronous line moves by a beat (5logi21), and each worker must finish inside a stretch of floor. On a line that waits for all, the work moves together when every station is done. On a free line, as on 21inde5’s asynchronous one, each machine moves when its own job is done and the station ahead is free, with stores between.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s three lines">
+\text{paced at } 55 \text{ s}:\ \tfrac12 \text{ unfinished at each} @@ every 60 s job overruns
+\text{paced at } 60 \text{ s}:\ 60 \text{ s a machine} @@ 
+\text{wait for all}:\ 60 - 20 \times \tfrac{1}{32} \approx 59.4 \text{ s} @@ all five fast once in 32
+\htmlClass{new}{\text{free, big stores}:\ \to 50 \text{ s}} @@ the mean
+  </pre>
+  <p data-pid="fa18ab">From here on, a line’s <i>feed chart</i> is the arrows saying which station feeds which. A map from one line to another that sends each station to its partner and keeps every arrow matches all three of Terry’s lines: they have one feed chart. What that map forgets is the release rule, and that is exactly what moves the rate from 60 s to near 50 s. A paced line must be set to the slow draws, or a worker who overruns drifts into the next stretch or pulls the cord (4inde24). Release-rule technique: <b>lines with the same feed chart can run at different rates, because the release rule is what the chart forgets: a paced line must allow the slow draws at every station; a line that waits for all runs at the mean of the slowest station each cycle, which lies above the slowest mean; a free line with ample stores between stations approaches the mean of its slowest station, at the cost of the parts held in the stores</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·inde.4.1</span><span class="ph understand">understand</span>Why can lines that share the same chart of which station feeds which still run at different rates, and which release rule comes closest to the stations’ mean times?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44inde5">
+  <h2 class="sthead"><span class="stno">44inde5</span>Moves to Watch Out For</h2>
+  <p data-pid="0dbbab">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{every station } 98\%, \text{ so the line } 98\%\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a stop anywhere stops all; loss ratios add (44inde2)
+E = \text{average of the stations’ shares}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the share is one over one plus the summed ratios (44inde2)
+\text{store at the end of the line}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; it splits nothing; place it to split the loss ratios evenly (44inde3)
+\text{huge store, so every station runs alone}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the line still makes no more than its poorer half (44inde3)
+\text{pace the line at the mean job time}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; every slow draw overruns; pace for the slow draws or free the line (44inde4)
+\text{wait for all runs at the mean}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it runs at the mean of the slowest each cycle (44inde4)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·inde.5.1</span><span class="ph understand">understand</span>Which move above treats a rigid line as if a stop at one station left the others running, and what does the line’s share of running time really depend on?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">44·inde.6.1</span><span class="tagq">do</span>Choose a number of stations and a loss ratio for each, and find the share of time a rigid line runs, and the share each half would run if a store were set in the middle.</div>
+  <div class="chq"><span class="chid">44·inde.6.2</span><span class="tagq">make</span>Make up a line of hand stations whose job times vary by chance, and find its cycle when paced, when waiting for all, and when free with large stores.</div>
+  <div class="chq"><span class="chid">44·inde.6.3</span><span class="tagq">converse</span>A store between two halves never lowers a line’s share of running time. Decide whether adding a second store always raises it further, and give a reason.</div>
+  <div class="chq"><span class="chid">44·inde.6.4</span><span class="tagq">edge</span>Let the store between two halves grow without limit, and then let it shrink to nothing. Say what the line’s share becomes at each end and why.</div>
+  <div class="chq"><span class="chid">44·inde.6.5</span><span class="tagq">open</span>No short formula gives the share of a long line with several stores of finite size. Say how you would estimate it, and what you would check the estimate against.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r44math3.html">← 44·math3 · how many points does a curve have?</a><a href="r44inde2.html">44·inde2 · how can one product family be built in a thousand versions? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="6f9a99">A rigidly linked line is a <b>transfer line</b> or <b>transfer machine</b>, moved by a <b>transfer bar</b>, <b>walking beam</b> or <b>lift-and-carry</b> mechanism, with parts on <b>pallet fixtures</b>; a rigid segment is a <b>synchronous</b> or <b>rigidly coupled</b> section. The share of time running is the line’s <b>efficiency</b> or <b>availability</b>; the mean working time between failures is the <b>MTBF</b> and the mean repair time the <b>MTTR</b>; failing only while working is <b>operation-dependent failure</b>, failing by the clock <b>time-dependent failure</b>. A store between stations is a <b>buffer</b> or <b>buffer stock</b>, and a line with them a <b>buffered</b> or <b>flexibly coupled</b> line; a downstream half stopped for lack of parts is <b>starved</b>, an upstream half stopped by a full buffer <b>blocked</b>; following the level as a chain of chances is a <b>Markov chain</b> model. A paced line is a <b>paced</b> or <b>moving assembly line</b>, a line that waits for all an <b>unpaced synchronous</b> line, and a free line an <b>unpaced asynchronous</b> line; a worker’s stretch of floor is a <b>work zone</b> or <b>station length</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="cc793f">Ford’s Highland Park plant ran a moving assembly line from 1913. Frank Woollard built transfer machines for engine blocks at Morris Engines in Coventry in the early 1920s. John Buzacott studied transfer lines with and without buffers in the late 1960s, and Stanley Gershwin gathered the methods for lines with buffers in a book of 1994.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·inde7 · How Do Machines Bend Tube and Punch Sheet?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21inde6.html">← 21·inde6 how are composite parts wound, pulled and cured?</a><a href="r21inde8.html">next: 21·inde8 how does a shaking bowl line parts up? →</a></p>
+  <div class="tags"><span class="tag vcls">process machines</span><span class="tag inde">21·inde7 · industrial engineering</span></div>
+  <h1>How Do Machines Bend Tube and Punch Sheet?</h1>
+  <p data-pid="7a6aa6">How do machines bend tube and punch sheet? 21mech8 bent flat sheet, found its flat length and the force to punch a blank. Tube is harder: its outside stretches and its inside crowds as it goes round a bend, and a hollow can flatten. This page draws tube round a turning die and finds its length, how much its wall thins and how tight it may bend, swells tube against a die with water at great pressure, and punches and nibbles sheet on a machine that carries dozens of punches in a turning drum.</p>
+  <p class="gesture" data-pid="e2a175">Follow the metal. In a bend, the line through the tube’s middle keeps its length, the outside travels a longer arc and the inside a shorter one, and the wall thins or thickens to match. Under pressure, the wall is a pipe in hoop pull, so a tighter corner needs more pressure. Under a punch, the force is the cut’s length times thickness times shear strength, and the time is a count of hits and moves.</p>
+</header>
+
+<section class="class step" data-step="21inde71">
+  <h2 class="sthead"><span class="stno">21inde71</span>A Tube Drawn Round a Turning Die</h2>
+  <p data-pid="00e703">Joy’s plant bends steel tube 25 mm across into frames for chairs. Her machine holds a round die with a groove the tube’s size, from here on the <i>bend die</i>; its groove’s middle runs round at a radius R of 50 mm. A clamp grips the tube against the die, and the die turns, drawing the tube round with it. A second block, the <i>pressure die</i>, slides along behind and holds the straight part against the reaction. Then a carriage pushes the tube forward to the next bend and a collet turns it to the next bend’s plane.</p>
+  <p data-pid="d23d2e">The line through the tube’s middle keeps its length (21mech81), so a bend of angle θ in radians uses an arc Rθ of tube (21a3). The flat length to cut is the straights plus the arcs. Each bend is set on the machine as three numbers: how far to feed, how far to turn the tube, how far to bend.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one leg of Joy’s frame">
+\text{arc} = R\theta = 50 \times \tfrac{\pi}{2} \approx 78.5 \text{ mm} @@ one right angle
+300 + 78.5 + 400 + 78.5 + 300 = 1157 \text{ mm} @@ straights plus arcs
+\htmlClass{new}{(\text{feed},\ \text{turn},\ \text{bend})} @@ one set for each bend
+  </pre>
+  <p data-pid="257500">The tube springs back a little when the clamp lets go, so each bend is overbent by a share found by trial (21mech82). Tube bends in its own plane on any of many dies, so a frame with bends of different radii needs a die for each, stacked on one machine.</p>
+  <p data-pid="f5ca12">Draw-bend technique: <b>a rotary draw bender clamps the tube to a turning bend die and draws it round, with a pressure die holding the straight part; the tube’s middle keeps its length, so each bend uses an arc of its radius times the angle, and the part is set as a list of feed, turn and bend for each bend, overbent for spring back.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·inde7.1.1</span><span class="ph understand">understand</span>How does a rotary draw bender make a bend, and how is the length of tube a bent part needs found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21inde72">
+  <h2 class="sthead"><span class="stno">21inde72</span>Stretched Outside, Squeezed Inside</h2>
+  <p data-pid="78c350">Joy’s tube has a wall 1.5 mm thick. Round the bend, the outside of the tube lies at R + D/2 from the die’s centre and the inside at R − D/2. The outside arc is longer than the middle, so the metal there stretches; the inside arc is shorter, so the metal there crowds.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the outside and inside walls">
+\text{stretch} = \tfrac{(R + D/2)\theta}{R\theta} - 1 = \tfrac{D}{2R} @@ 
+\tfrac{25}{100} = 0.25 @@ a quarter longer outside
+t_{\text{out}} \approx t\,\tfrac{R}{R + D/2} = 1.5 \times \tfrac{50}{62.5} = 1.2 \text{ mm} @@ wall keeps its volume
+\htmlClass{new}{t_{\text{in}} \approx 1.5 \times \tfrac{50}{37.5} = 2.0 \text{ mm}} @@ 
+  </pre>
+  <p data-pid="1bbcc4">The stretch does not depend on the angle, only on D over 2R. If the steel can be stretched by at most a share e before it tears, then D/(2R) must stay below e, so the tightest radius is D/(2e). A tight bend also lets the hollow tube flatten into an oval, and the crowded inside wall buckle into ripples.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the tightest bend">
+\tfrac{D}{2R} \le e \iff R \ge \tfrac{D}{2e} @@ 
+\htmlClass{new}{e = 0.3:\ R \ge \tfrac{25}{0.6} \approx 42 \text{ mm}} @@ Joy’s 50 is inside it
+  </pre>
+  <p data-pid="49d53b">Two parts keep the shape. A <i>mandrel</i>, a rod with a row of linked balls on its end, sits inside the tube at the bend and holds the hollow round. A hardened <i>wiper die</i> sits just behind the bend on the inside and smooths the crowding metal before it can ripple. The thinner the wall for its width, and the tighter the bend for the width, the more a mandrel with many balls and a wiper are needed.</p>
+  <p data-pid="933122">Wall technique: <b>in a bend of radius R, a tube of width D stretches on the outside by D/(2R) and crowds on the inside by the same share, whatever the angle; the outside wall thins to about t R/(R + D/2) and the inside thickens to about t R/(R − D/2); the tightest radius is D over twice the stretch the metal can take, and a ball mandrel and a wiper die keep thin or tightly bent tube from flattening or rippling.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·inde7.2.1</span><span class="ph understand">understand</span>Why does the stretch of a tube’s outer wall in a bend depend on the radius but not on the angle, and what limits how tight a bend can be?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21inde73">
+  <h2 class="sthead"><span class="stno">21inde73</span>Tube Swelled to a Die by Water</h2>
+  <p data-pid="80ccfc">Terry’s plant makes the side rails of car frames from steel tube 60 mm across with a 2 mm wall. The tube, already bent, lies in a die of two halves cut to the rail’s shape, with square corners of small radius. A press closes the die. Two rams seal the tube’s ends and water fills it. A pump that multiplies its push raises the water’s pressure until the tube swells out and takes the die’s shape. The rams push in at the same time, feeding metal into the swelling so the wall does not thin too far.</p>
+  <p data-pid="806279">The swelling wall is a pipe in hoop pull. 8chme27 gave the wall a pipe needs for a pressure; turned round, the pressure that makes a wall of thickness t and strength S give way is 2tS/D. A corner of radius r is a small piece of a pipe of width 2r, so it needs tS/r: the tighter the corner, the more pressure.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s rail, S = 400 N/mm²">
+\text{start to swell}: \tfrac{2 \times 2 \times 400}{60} \approx 27 \text{ N/mm}^2 @@ about 270 bar
+\text{fill a corner of } 5 \text{ mm}: \tfrac{2 \times 400}{5} = 160 \text{ N/mm}^2 @@ about 1600 bar
+\htmlClass{new}{\text{corner of } 2.5 \text{ mm}: 320 \text{ N/mm}^2} @@ twice the pressure
+  </pre>
+  <p data-pid="a0ec46">The water pushes the die halves apart with its pressure times the area of the part seen from the press (15inde2): Terry’s rail is 1.2 m long and 80 mm wide seen from above. It also pushes each ram back with its pressure times the bore’s area.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the press and the rams">
+160 \times 1200 \times 80 \approx 1.5 \times 10^7 \text{ N} @@ about 1500 tonnes
+\htmlClass{new}{160 \times \pi \times 28^2 \approx 3.9 \times 10^5 \text{ N}} @@ each ram, before feeding
+  </pre>
+  <p data-pid="576e16">Water-swell technique: <b>seal a tube in a closed die and raise the water inside until the wall swells to the die; the pressure to start is 2tS/D and to fill a corner of radius r about tS/r, so small corners set the pressure; the press must hold that pressure times the part’s shadow area, and end rams hold it times the bore while they feed metal in to keep the wall thick.</b> One hollow part with no welds replaces several pressed and welded pieces, at the price of a large press and a slow cycle.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·inde7.3.1</span><span class="ph understand">understand</span>What pressure does it take to swell a tube into a die, and why does the smallest corner of the die decide it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21inde74">
+  <h2 class="sthead"><span class="stno">21inde74</span>A Drum of Punches Over a Moving Sheet</h2>
+  <p data-pid="5430aa">Sarah’s shop makes steel panels for electrical cabinets, 1.5 mm thick, full of round holes, square holes and slots. Her machine grips a sheet at one edge in clamps on a carriage that slides it in two directions over a table of brushes. Above and below the sheet sit two matching drums, from here on the <i>turret</i>, carrying punches above and dies below at thirty or more stations. The turret turns to bring a tool under the ram, and the ram strikes once for each hole.</p>
+  <p data-pid="96d81f">Each hit needs the force of 21mech83: the length of the cut’s outline times the thickness times the shear strength, here 350 N/mm². The ram’s limit is 200 kN, so every tool is checked against it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two of Sarah’s tools">
+\text{round } 20 \text{ mm}: \pi \times 20 \times 1.5 \times 350 \approx 33 \text{ kN} @@ 
+\text{slot } 100 \times 10: 220 \times 1.5 \times 350 \approx 116 \text{ kN} @@ 
+\htmlClass{new}{\text{both under } 200 \text{ kN}} @@ the ram’s limit
+  </pre>
+  <p data-pid="ca0d34">The time for a panel is the hits, the moves between them and the turns of the turret. Short moves let the machine strike several hundred times a minute; a turret turn takes a second or more. So the program punches every hole of one tool before turning to the next, and orders the holes of each tool along a short path.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one panel">
+120 \text{ hits} \times 0.25 \text{ s} = 30 \text{ s} @@ strike and move
+8 \text{ tools} \times 1.5 \text{ s} = 12 \text{ s} @@ turret turns
+\htmlClass{new}{\approx 42 \text{ s} + \text{loading}} @@ 
+  </pre>
+  <p data-pid="37aba9">Turret technique: <b>a turret punch holds a sheet in clamps on a carriage, moves it under a ram, and strikes with tools carried in a turning drum; check each tool’s force, the outline’s length times thickness times shear strength, against the ram, and time a part as hits times the hit cycle plus turret turns, punching all holes of one tool together along a short path.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·inde7.4.1</span><span class="ph understand">understand</span>How is the time to punch a part on a turret machine built up, and why does the program finish one tool before turning to the next?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21inde75">
+  <h2 class="sthead"><span class="stno">21inde75</span>Nibbling Round a Curve</h2>
+  <p data-pid="a946af">Sarah’s panel also needs a large round opening 200 mm across, bigger than any tool. The machine cuts it by many small overlapping hits of a round punch of radius r = 10 mm, stepping along the curve, from here on <i>nibbling</i>. Between hits a little ridge is left on the edge, from here on the <i>scallop</i>. The smaller the step, the smaller the scallop, and the more hits.</p>
+  <p data-pid="0ea0ab">Two neighbouring hits a step s apart meet where each circle crosses the other. The half step s/2 and the radius make a right triangle with angle φ at the punch’s centre, sin φ = s/(2r). The scallop is what the radius loses when tilted by φ: r less r cos φ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the scallop">
+h = r(1 - \cos\varphi),\ \sin\varphi = \tfrac{s}{2r} @@ 
+h = r - \sqrt{r^2 - s^2/4} @@ cos from sin (21c1)
+s = 3 \text{ mm}:\ h = 10 - \sqrt{97.75} \approx 0.11 \text{ mm} @@ 
+\htmlClass{new}{\pi \times 200 / 3 \approx 210 \text{ hits}} @@ round the opening
+  </pre>
+  <p data-pid="77463b">Small parts are cut out the same way but left joined to the sheet by tiny bridges, so they do not drop or tip under the punches; they are snapped out after. A machine can also carry forming tools that press louvres or raised rims at the end of the program, after the cutting.</p>
+  <p data-pid="adca6c">Nibbling technique: <b>to cut an outline larger than any tool, step a small punch along it; with radius r and step s the ridge left between hits is r(1 − cos φ) with sin φ = s/(2r), so choose the largest step that keeps the ridge within the drawing’s limit, and count the hits as the outline’s length over the step.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·inde7.5.1</span><span class="ph understand">understand</span>How does the step between nibbling hits set the ridge left on the edge, and how is the number of hits found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21inde76">
+  <h2 class="sthead"><span class="stno">21inde76</span>Moves to Watch Out For</h2>
+  <p data-pid="1a616a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{tube length} = \text{sum of the straights}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; add the arc of each bend, its radius times its angle (21inde71)
+\text{a sharper angle stretches the outside more}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the stretch is D/(2R), whatever the angle (21inde72)
+\text{tight bend in thin tube without a mandrel}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it flattens and ripples; a ball mandrel and a wiper hold it (21inde72)
+\text{water pressure set by the tube’s width alone}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the smallest die corner needs tS/r, far more (21inde73)
+\text{punch every hole in order across the sheet}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; each tool change turns the turret; group the hits by tool (21inde74)
+\text{nibble with steps half the punch wide}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the ridge r(1 − cos φ) grows fast with the step; check it (21inde75)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·inde7.6.1</span><span class="ph understand">understand</span>Which move above forgets that the outside of a bend travels a longer arc than the middle, and what does that cost the wall?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·inde7.7.1</span><span class="tagq">do</span>Choose a tube’s width and wall, a bend radius and the stretch its metal can take, and find the outside and inside walls after bending and whether the bend is possible.</div>
+  <div class="chq"><span class="chid">21·inde7.7.2</span><span class="tagq">make</span>Make a bending program for a simple frame with three bends in two planes: the flat length to cut and the feed, turn and bend for each bend.</div>
+  <div class="chq"><span class="chid">21·inde7.7.3</span><span class="tagq">converse</span>A smaller corner in a swelling die needs more water pressure. Decide whether a higher pressure always gives a smaller corner, thinking of the wall’s thinning and the press’s limit, and give a reason.</div>
+  <div class="chq"><span class="chid">21·inde7.7.4</span><span class="tagq">edge</span>Say what happens to the stretch of a tube’s outer wall as the bend radius shrinks toward half the tube’s width, and why no machine bends tube that tight.</div>
+  <div class="chq"><span class="chid">21·inde7.7.5</span><span class="tagq">open</span>A turret punch must visit many holes with several tools. Say how you would choose the order of tools and holes so the panel takes least time, and why trying every order is out of reach.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21inde6.html">← 21·inde6 · how are composite parts wound, pulled and cured?</a><a href="r21inde8.html">21·inde8 · how does a shaking bowl line parts up? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="f98276">The machine is a <b>rotary draw bender</b>, with a <b>bend die</b>, <b>clamp die</b>, <b>pressure die</b>, <b>wiper die</b> and <b>ball mandrel</b>; R is the <b>centreline radius</b> (CLR), R/D the <b>D of bend</b>, and D/t the <b>wall factor</b>; feed, turn and bend are <b>YBC</b> or <b>LRA</b> data. The thinning is <b>wall thinning</b>, the oval <b>ovality</b>, the ripples <b>wrinkling</b>, and the spring back <b>springback</b>. Other ways are <b>compression bending</b>, <b>roll bending</b> and <b>induction bending</b>. Swelling by water is <b>hydroforming</b>, here <b>tube hydroforming</b>, with <b>axial feeding</b> by end <b>punches</b> and a <b>pressure intensifier</b>; sheet pressed by fluid over a die is <b>sheet hydroforming</b>. The pressure to start is the <b>yield pressure</b> and to fill a corner the <b>calibration pressure</b>. The punching machine is a <b>turret punch press</b> or <b>CNC turret punch</b>, its turret <b>stations</b>, some turned by motor as <b>auto-index</b> stations, and its speed <b>hits per minute</b>. Stepping a punch along a curve is <b>nibbling</b>, the ridge the <b>scallop height</b>, the bridges <b>microjoints</b>, and the pressed shapes <b>forming tools</b> for <b>louvres</b> and <b>extrusions</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="a20be3">Hydroforming of tube grew from bulging methods of the early twentieth century and came into wide use in car frames from the 1990s (not yet revisited). Numerically controlled punch presses appeared in the 1950s and 1960s, with Wiedemann and Strippit among the early makers (not yet revisited). Mandrel tube bending was in use by the late nineteenth century for boiler and instrument work (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>43·inde · Why Must Some Conveyors Let Boxes Queue?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r43phys2.html">← 43·phys2 what else can electrons in a crystal do?</a><a href="r43concl.html">next: 43·∎ arithmetic works on a clock →</a></p>
+  <div class="tags"><span class="tag vcls">layout and handling</span><span class="tag inde">43·inde · industrial engineering</span></div>
+  <h1>Why Must Some Conveyors Let Boxes Queue?</h1>
+  <p data-pid="ef427c">Why must some conveyors let boxes queue? Machines on a line stop and start at different moments, and the conveyors between them must hold what one sends while the next is not ready, without crushing it. A roller conveyor in zones lets cartons wait without touching; an overhead chain carries hooks round a closed loop, and a second, free track lets carriers stop while the chain runs on; a sloping lane lets pallets roll forward, first in, first out; and a sorter carries parcels round a loop until each tray reaches its chute. This page counts places round each loop with 43a2’s clock of n and 43b1’s undo, and weighs the queues with 16inde72’s drag and 5inde114’s store.</p>
+  <p class="gesture" data-pid="a0d8d8">Ask what each load does while it waits: does it press on the one ahead, and who carries that push? Then ask where it is. On a straight run a place is a distance; on a closed loop it is a remainder, so a place, a gap and a pattern are all hours on the clock of the loop’s length, and a pattern lines up lap after lap only when its length divides the loop’s.</p>
+</header>
+
+<section class="class step" data-step="43inde1">
+  <h2 class="sthead"><span class="stno">43inde1</span>Zones That Wait Without Pressing</h2>
+  <p data-pid="1a446f">Evita’s packing hall sends cartons up to 600 mm long along 30 m of roller conveyor to a pallet stacker. When the stacker stops to change pallets, the cartons must wait. 16inde72 showed that cartons queued on a running belt each press on the stop with their drag, and the front one carries it all. So Evita’s conveyor is cut into zones 750 mm long, each longer than the longest carton.</p>
+  <p data-pid="cb7d7c">Each zone has one roller with a small 24 V motor inside it, and that roller turns the others of its zone through stretchy bands. A light beam across the zone’s far end sees whether a carton is there. From here on, a <i>waiting zone</i> is such a length of conveyor with its own drive and its own eye. The rule is short: a zone that holds a carton stops when the zone ahead holds a stopped carton, and runs otherwise.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s conveyor">
+30 \div 0.75 = 40 \text{ zones} @@ one carton each at most
+\text{feed } 15 \text{ a minute}:\ 40 \div 15 \approx 2.7 \text{ min} @@ the stop it can hold (5inde114)
+\text{one by one: } \tfrac{0.5}{1.5} \times 60 = 20 \text{ a minute} @@ a zone’s gap behind each
+\htmlClass{new}{\text{all at once: } \tfrac{0.5}{0.75} \times 60 = 40 \text{ a minute}} @@ one carton per zone
+  </pre>
+  <p data-pid="726abb">When the stacker is ready, the zones can let cartons go one by one, each leaving only when the zone ahead is clear, which keeps about a zone’s gap between them; or all at once, every zone starting together, which empties the store twice as fast at 0.5 m/s but sends the cartons close together. Older plants do the same with one long shaft under the rollers and an air bag in each zone that presses a drive belt up against that zone’s rollers or lets it drop.</p>
+  <p data-pid="871f3a">Zone technique: <b>cut a queuing conveyor into zones each longer than the longest load, each with its own drive and its own sensor; a zone that holds a load stops when the zone ahead holds a stopped load, so no load presses on another; release them one by one for gaps, or all together for rate; the store is the number of zones, so size it for a usual stop</b>. A conveyor whose rollers slip under a waiting load passes on a small drag, not none, and suits only sturdy loads.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·inde.1.1</span><span class="ph understand">understand</span>Why does a conveyor in zones let loads wait without pressing on one another, and what must a zone’s length be?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43inde2">
+  <h2 class="sthead"><span class="stno">43inde2</span>A Loop of Hooks Counted by Remainders</h2>
+  <p data-pid="3f8cfd">Mike’s plant hangs steel brackets on an overhead conveyor that carries them through a washer, a drier, a paint booth and an oven and back to the loader. A chain of small wheeled trolleys runs inside a closed steel track bolted under the roof. A drive unit grips the chain with a short chain of its own, and a sprung take-up keeps it taut as it stretches in the heat. A hook hangs from every trolley, 420 hooks round the loop.</p>
+  <p data-pid="324743">A sensor counts each hook that passes the loader, and a flag on one trolley marks the start of each lap. The controller numbers the hooks 0 to 419 from the flag and keeps its count on the clock of 420 (43a2): after t more hooks pass, hook h stands where hook h + t stood, read on that clock. The flag sets the count back to 0 each lap, so a missed pulse spoils one lap and no more.</p>
+  <p data-pid="c59072">The loader hangs a repeating kit of p different brackets, one per hook, and each hook carries a holder shaped for one kind, the kind for its number on the clock of p. Bracket and holder agree on every lap only if p divides 420. If not, each lap shifts the kit by s, the remainder of 420 on dividing by p, and on lap ℓ hook h is offered kind h + sℓ on the clock of p.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s kits on 420 hooks">
+p = 6:\ 420 \equiv 0 \pmod 6 @@ lines up every lap
+p = 8:\ 420 \equiv 4 \pmod 8 @@ shifts by 4 each lap
+h,\ h + 4,\ h,\ h + 4,\ \ldots @@ two kinds of eight ever reach hook h
+\htmlClass{new}{\text{reached} = h + \text{multiples of } \gcd(420, p)} @@ 43b1’s gcd as a sum
+  </pre>
+  <p data-pid="dd22eb">The shifts sℓ on the clock of p reach exactly the multiples of gcd(s, p), which is gcd(420, p), so every kind comes round to every hook only when that is 1. So designers pick a hook count with many divisors: 420 lines up kits of 2, 3, 4, 5, 6, 7, 10 and 12. Loop technique: <b>on a closed loop of N equally spaced hooks, places are hours on the clock of N, counted from a mark that resets the count each lap; a pattern of length p laid hook after hook lines up lap after lap exactly when p divides N, and otherwise each lap shifts it by N on the clock of p, so a hook meets only the pattern’s hours that differ from its own by multiples of gcd(N, p)</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·inde.2.1</span><span class="ph understand">understand</span>On a closed loop of hooks, when does a repeating pattern of loads line up with the same hooks every lap, and which places can a hook reach when it does not?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43inde3">
+  <h2 class="sthead"><span class="stno">43inde3</span>Carriers That Stop While the Chain Runs</h2>
+  <p data-pid="1da65e">Randy’s car-body paint shop cannot stop its chain every time one body waits at a booth. It uses two tracks, one above the other. The upper track holds an endless chain that never stops, with a pusher, a hooked steel dog, every 8 m. In the lower track run the carriers, each riding on free trolleys. The front trolley has a dog of its own that a pusher catches and drives.</p>
+  <p data-pid="2595ea">At a stop, a blade rises and lifts the carrier’s dog clear of the pusher, and the carrier rolls to rest while the chain runs on above it. The next carrier rolls up behind, and a sloping tail on the stopped carrier presses down a lever on its front trolley, lifting its dog free too. So carriers queue without pushing, as 43inde1’s zones do, and the chain never feels them. Switches in the lower track send carriers off to side lines, to a repair bay, to a store of empty carriers, or down a lift to floor level.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s chain">
+480 \div 8 = 60 \text{ pushers} @@ the count must be whole
+12 \text{ m a minute}:\ 8 \div 12 \text{ min} = 40 \text{ s} @@ between pushers
+\text{wait} = (8 - d) \div 12 \text{ min} @@ d travelled since the last pusher
+\htmlClass{new}{\text{average } 20 \text{ s, at most } 40 \text{ s}} @@ for a release at a random moment
+  </pre>
+  <p data-pid="122a2a">A carrier released from a stop waits for the next pusher. The chain’s travel since a pusher passed is its whole travel taken on the clock of 8 m, so the wait is what is left of the spacing; carriers set off only on pushers, so the gaps between moving carriers are always whole numbers of spacings. Pushers must be spaced at least a carrier’s length apart, or two would catch one carrier.</p>
+  <p data-pid="a9f0f3">Free-track technique: <b>run an endless chain with pushers at a fixed spacing above a free track of carriers; a stop lifts a carrier’s dog clear so it halts while the chain runs on, and each queued carrier frees the dog of the one behind, so carriers queue without pressure; a released carrier waits for the next pusher, its travel since the last pusher being the chain’s travel on the clock of the spacing, so starts come only at whole spacings; switches route carriers to side lines</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·inde.3.1</span><span class="ph understand">understand</span>How does a carrier on a free track stop and queue while the chain above keeps running, and why must a released carrier sometimes wait?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43inde4">
+  <h2 class="sthead"><span class="stno">43inde4</span>Lanes That Roll Forward</h2>
+  <p data-pid="3eb1f1">Claire’s cold store keeps pallets in lanes ten deep. A forklift sets each new pallet at the back, it rolls down a gentle slope on rollers, and pickers take from the front. So the oldest pallet in a lane is always the next out. From here on, a <i>rolling lane</i> is such a sloping lane, loaded at its high end and emptied at its low end.</p>
+  <p data-pid="4a2a74">The slope must start the lightest pallet, whose roller bearings and seals drag most for its weight, so the lane falls 4 cm in each metre. A heavy pallet drags less, gains speed all the way, and would arrive dangerously fast, so every metre or two a brake roller, spun by the pallet, holds it near 0.3 m/s. At the front a separator holds back the second pallet while the first is lifted off, so the forklift does not lift against the whole lane.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one 800 kg pallet in a 10 m lane">
+a = g(0.04 - 0.015) \approx 0.25 \text{ m/s}^2 @@ slope less heavy drag
+v = \sqrt{2 \times 0.25 \times 10} \approx 2.2 \text{ m/s} @@ with no brakes
+800 \times 9.8 \times 0.025 \approx 200 \text{ N} @@ each pallet’s push
+\htmlClass{new}{9 \times 200 \approx 1.8 \text{ kN}} @@ on the front pallet, without a separator
+  </pre>
+  <p data-pid="d2a885">The store’s computer tracks a lane of ten as a ring of ten slots. It counts pallets in and pallets out; the next pallet in goes to slot <i>in</i> on the clock of ten, the next one out leaves from slot <i>out</i> on the same clock, and the lane holds their difference. Since a lane never holds more than ten, no two pallets in it ever share a slot. Cartons go the same way on lanes of small wheels in picking racks, and down spiral chutes between floors.</p>
+  <p data-pid="3854d7">Rolling-lane technique: <b>slope a lane just enough to start the lightest load against its drag, and tame the heavier ones with brake rollers, since the down-slope pull less drag keeps speeding them; the lane gives first in, first out, its front load carries the push of all behind unless a separator holds them, and a lane of depth n is tracked as a ring of n slots, counts in and out read on the clock of n</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·inde.4.1</span><span class="ph understand">understand</span>Why is a rolling lane sloped for its lightest load, and what keeps its heaviest loads and its front load safe?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43inde5">
+  <h2 class="sthead"><span class="stno">43inde5</span>Trays Round a Loop to Their Chutes</h2>
+  <p data-pid="2cb0ea">Sarah’s parcel hub sorts on a loop of 400 tilting trays at 0.6 m pitch, 240 m round, at 2 m/s. Chutes stand along both sides. At an induction station a short belt weighs and measures each parcel and speeds it up to land on an empty tray as it passes. At the right chute the tray tips sideways and the parcel slides off.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s sorter">
+2 \div 0.6 \approx 3.33 \text{ trays a second} @@ 
+3.33 \times 3600 = 12\,000 \text{ trays an hour} @@ 
+\htmlClass{new}{\times 0.8 \approx 9600 \text{ parcels an hour}} @@ not every tray filled
+  </pre>
+  <p data-pid="00782c">The controller counts trays past a fixed point on the clock of 400, reset by a flag each lap, as in 43inde2. An induction at place i and a chute at place c lie c − i trays apart on that clock: never a negative distance, for the loop always runs forward. A parcel set on a tray at tick t is tipped at tick t + (c − i). If that chute is full, the parcel rides round and comes back at every tick that matches on the clock of 400.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two inductions, one chute">
+i_1 = 0,\ c = 130:\ 130 \text{ trays} @@ 
+i_2 = 210,\ c = 130:\ 130 - 210 \equiv 320 @@ not − 80
+\htmlClass{new}{\text{tipped at } t + 320,\ t + 720,\ \ldots} @@ each lap until the chute has room
+  </pre>
+  <p data-pid="467eae">On a cross-belt sorter each tray is a short belt running across the loop, driven by its own motor; it centres a parcel as it lands and carries it off sideways gently, so it suits parcels that would tumble from a tray. A sliding-shoe sorter (16inde74) runs straight, not round, so a parcel it misses goes to a run-out chute at its end and must be brought back. Loop-sorter technique: <b>carry each parcel on a tray of a closed loop of N trays, counted on the clock of N from a mark each lap; a chute at place c lies c − i trays on that clock from an induction at place i, so the parcel tips that many ticks after loading, and a parcel whose chute is full rides round and is offered again every N ticks</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·inde.5.1</span><span class="ph understand">understand</span>On a sorter that runs in a closed loop, how is the distance from an induction to a chute counted, and what happens to an item whose chute is full?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43inde6">
+  <h2 class="sthead"><span class="stno">43inde6</span>Moves to Watch Out For</h2>
+  <p data-pid="55abeb">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{zone shorter than the longest carton}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; two loads could share a zone and press; each zone must hold one (43inde1)
+\text{a kit of eight on } 420 \text{ hooks}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; eight does not divide 420: the kit shifts four each lap (43inde2)
+\text{stop the chain to queue a carrier}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; lift the carrier’s dog; the chain runs on (43inde3)
+\text{steeper lane, no brake rollers}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; heavy pallets keep gaining speed; slope for the lightest and brake the rest (43inde4)
+\text{induction } 210 \text{ to chute } 130 = -80\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; on a loop the distance is a remainder: 320 trays (43inde5)
+\text{chute full, so the parcel is lost}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; on a loop it comes round again every lap (43inde5)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·inde.6.1</span><span class="ph understand">understand</span>Which move above measures a distance along a closed loop by plain subtraction, and what does reading it as a remainder give instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">43·inde.7.1</span><span class="tagq">do</span>Choose a number of hooks on a closed loop and a length of repeating pattern, find how far the pattern shifts each lap, and list which places of the pattern ever reach one hook.</div>
+  <div class="chq"><span class="chid">43·inde.7.2</span><span class="tagq">make</span>Make up a sorter loop with two inductions and several chutes, and give, for each pair, the number of trays from induction to chute.</div>
+  <div class="chq"><span class="chid">43·inde.7.3</span><span class="tagq">converse</span>A pattern whose length divides the hook count lines up every lap. Decide whether a pattern that lines up every lap must have a length that divides the hook count, and give a reason.</div>
+  <div class="chq"><span class="chid">43·inde.7.4</span><span class="tagq">edge</span>Let the drag of the heaviest and the lightest loads in a rolling lane grow far apart. Say what happens to the slope, the brakes and the push on the front load.</div>
+  <div class="chq"><span class="chid">43·inde.7.5</span><span class="tagq">open</span>Loop sorters fill only part of their trays, since a tray must be empty as it passes an induction. Say how you would decide which induction may fill which tray so that the loop carries the most, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r43phys2.html">← 43·phys2 · what else can electrons in a crystal do?</a><a href="r43concl.html">43·∎ · arithmetic works on a clock →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="d620cb">A conveyor in zones is a <b>zero-pressure accumulation conveyor</b>, and one whose rollers slip under a waiting load a <b>minimum-pressure</b> or <b>low-pressure accumulation conveyor</b>; a motor inside a roller makes it a <b>motor-driven roller</b> (MDR), and one long shaft under the rollers a <b>line shaft</b> conveyor. Releasing one by one is <b>singulation release</b>, and all at once <b>slug release</b> or <b>train release</b>. The overhead loop is an <b>overhead conveyor</b> or <b>overhead chain conveyor</b>, here an <b>enclosed track</b> one, with a <b>caterpillar drive</b> and a <b>take-up</b>. The two-track kind is a <b>power-and-free conveyor</b>: the upper <b>power track</b> and chain with <b>pusher dogs</b>, the lower <b>free track</b> with <b>load bars</b> and <b>trolleys</b>, the lifting blade a <b>stop</b> and the tail an <b>accumulating cam</b>; side lines are <b>spurs</b> or <b>sidings</b> reached by <b>switches</b>. A rolling lane is <b>pallet flow racking</b> or <b>gravity flow racking</b>, and for cartons <b>carton flow</b>; the brake roller is a <b>speed controller</b>, the separator a <b>pallet separator</b>, the order <b>first in, first out</b> (FIFO), and a ring of slots in software a <b>circular buffer</b> or <b>ring buffer</b>. The loop of trays is a <b>tilt-tray sorter</b>, the belt kind a <b>cross-belt sorter</b>, the straight kind a <b>sliding shoe sorter</b>; the station is an <b>induction</b> or <b>induct</b>, a parcel that rides round <b>recirculates</b>, and all of it is <b>sortation</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="277cd2">Overhead chains carried carcasses past workers in Cincinnati and Chicago meat-packing houses in the nineteenth century, and Ford’s Highland Park plant used chain-driven lines from 1913. Power-and-free conveyors and loop sorters spread through car plants and distribution centres in the second half of the twentieth century. Carl Friedrich Gauss set out arithmetic on a clock in his Disquisitiones Arithmeticae of 1801.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

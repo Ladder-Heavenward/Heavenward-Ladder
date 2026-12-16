@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>16·inde7 · What Happens to a Part When It Hits a Stop or Changes Belts?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r16inde6.html">← 16·inde6 how much plastic does an extruder screw push out?</a><a href="r16concl.html">next: 16·∎ conclusion →</a></p>
+  <div class="tags"><span class="tag vcls">assembly lines</span><span class="tag inde">16·inde7 · industrial engineering</span></div>
+  <h1>What Happens to a Part When It Hits a Stop or Changes Belts?</h1>
+  <p data-pid="b416fc">What happens to a part when it hits a stop or changes belts? On an assembly line parts ride belts and chains between machines, and at every machine something changes their motion: a steel stop holds a casting under a press, a faster belt opens gaps before a scanner, a paddle or a row of sliding shoes sends a parcel down a side chute, and two feed belts join one take-away belt. Each change takes momentum away, adds it, or turns it sideways, and the force it takes is that change spread over the time it is given in. This page follows the part’s momentum through each with 16phys2’s impulse as an area, 16phys3’s work as an area, 14phys9’s bounciness and 16mech43’s steady stop.</p>
+  <p class="gesture" data-pid="8b9158">Ask what momentum the part has before and after, along the line and across it. The change is the impulse, and the force is that impulse over the time the machine takes to give it, so a machine that is gentle on parts is one that stretches the time. Where a belt and a part move at different speeds they slide, and the slide costs a distance, a time and heat until the speeds match.</p>
+</header>
+
+<section class="class step" data-step="16inde71">
+  <h2 class="sthead"><span class="stno">16inde71</span>The Blow at a Hard Stop</h2>
+  <p data-pid="8ea6ba">Randy’s line carries 12 kg steel gearbox cases on a plastic chain at 0.5 m/s. Before a pressing station a steel stop plate rises into the path and the case runs into it. The case’s momentum, mass times speed, must go to nothing, and 16phys2 says the change in momentum is the area under the force against time. Steel on steel gives way only a fraction of a millimetre, so the blow lasts about 2 ms.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one case meets the stop">
+m v = 12 \times 0.5 = 6 \text{ N s} @@ the impulse the stop must give
+\bar F = \tfrac{6}{0.002} = 3000 \text{ N} @@ the average, about 25 weights
+\htmlClass{new}{F_{\max} \approx 1.5 \times 3000 = 4500 \text{ N}} @@ a push that rises and falls (16phys2)
+  </pre>
+  <p data-pid="24916b">A push that rises and falls like 16phys2’s, as a parabola over its time, has a peak half as big again as its average, and the peak is what dents the case and the plate. A steel case also bounces back. If it leaves the stop at a share e of its speed (14phys9), the stop must give it the backward momentum as well, so the impulse grows to (1 + e) m v. The rebound then runs it into the case behind.</p>
+<div class="eqline c6" data-tex="J = (1 + e)\,m v \quad \text{with a rebound}"></div>
+  <p data-pid="131ddc">Hard-stop technique: <b>a part stopped by a stop takes an impulse equal to its momentum, or (1 + e) times it if it rebounds with bounciness e; the force is that impulse over the contact time, so a hard stop with almost no give turns even a slow part into a force many times its weight, with a peak above the average</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·inde7.1.1</span><span class="ph understand">understand</span>Why does a hard stop give a force many times a part’s weight even at a slow belt speed, and what does a rebound add?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16inde72">
+  <h2 class="sthead"><span class="stno">16inde72</span>Soft Stops: Bumpers, Dampers and the Queue</h2>
+  <p data-pid="c48f35">Randy fits a soft stop that gives 10 mm. The case’s motion energy, ½ m v², must be soaked up as work, the area under force against stroke (16phys3). He compares a rubbery bumper that pushes like a spring, harder the more it is squeezed, with a small oil-filled damper whose holes are sized so that it pushes about the same all the way.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two soft stops, 10 mm each">
+\tfrac12 m v^2 = \tfrac12 \times 12 \times 0.25 = 1.5 \text{ J} @@ the work to soak up
+\text{steady push: } F \times 0.01 = 1.5,\ F = 150 \text{ N} @@ a box of area
+\htmlClass{new}{\text{spring: } \tfrac12 F_{\max} \times 0.01 = 1.5,\ F_{\max} = 300 \text{ N}} @@ a triangle of area
+  </pre>
+  <p data-pid="6057ca">For the same stroke a spring’s peak is twice a steady push’s, because a triangle holds half the area of the box around it. The spring also hands its energy back as a rebound, while the damper turns it to warmth in its oil. Dampers are rated by the energy they take each stroke and each hour; a station stopping 1200 cases an hour puts 1800 J into its damper every hour. From here on, a <i>steady-push damper</i> is a damper built to push about the same along its whole stroke.</p>
+  <p data-pid="f17140">Once the case is held, the belt keeps sliding under it and drags it forward with its friction, its weight times the grip share μ. A queue of cases waiting at the stop pushes on the stop with every case’s drag added. Plants that queue fragile parts use roller conveyors split into zones, each with its own drive that lets go when the zone ahead is full, so no queue presses on the front part.</p>
+  <pre class="lines" data-k="ember" data-label="this page: ten cases queued, grip share 0.25">
+0.25 \times 12 \times 9.8 \approx 29 \text{ N} @@ each case’s drag
+\htmlClass{new}{10 \times 29 \approx 290 \text{ N}} @@ on the stop and the front case
+  </pre>
+  <p data-pid="7530bd">Soft-stop technique: <b>a soft stop soaks up the part’s ½ m v² as the area under force against stroke, so for a given stroke a steady-push damper gives the least peak, half a spring’s, and no rebound; once parts are held, the stop and the front part also carry the drag of every part queued behind, the sum of their weights times the grip share, unless the queue rides on zones that let go</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·inde7.2.1</span><span class="ph understand">understand</span>For a given stroke, why does a steady-push damper give a smaller peak than a spring, and what other force does a stop carry once parts wait behind it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16inde73">
+  <h2 class="sthead"><span class="stno">16inde73</span>Onto a Faster Belt: the Slip</h2>
+  <p data-pid="cfbb36">Jean’s packing line feeds 4 kg boxes, 300 mm long and touching, on a belt at 0.4 m/s. A scanner needs gaps, so the boxes cross onto a second belt running at 1.0 m/s. The faster belt slides under each box and drags it forward with friction μ m g, so the box speeds up at μ g until it matches the belt. The grip share here is 0.4.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one box changes belts">
+a = \mu g = 0.4 \times 9.8 \approx 3.9 \text{ m/s}^2 @@ 
+t = \tfrac{1.0 - 0.4}{3.9} \approx 0.15 \text{ s} @@ until the speeds match
+\text{slip} = \tfrac12 \times 0.6 \times 0.15 \approx 0.046 \text{ m} @@ area under the speed gap
+\htmlClass{new}{\text{pitch} = 0.3 \times \tfrac{1.0}{0.4} = 0.75 \text{ m}} @@ gaps of 450 mm
+  </pre>
+  <p data-pid="c4e39d">The slip is the area under the speed gap against time (16c), a triangle that falls from 0.6 m/s to nothing. The gap comes from the arrivals: a box reaches the change every 0.75 s, and the faster belt carries each 0.75 m before the next comes. A long box that straddles both belts is held back by the slow one and slides on the fast one until it is wholly across.</p>
+  <p data-pid="eda84c">The belt’s friction does work on the box over the belt’s own travel, which is more than the box’s gain in motion energy. The rest is warmth and wear on the box and belt, and it grows as the speed gap squared. So a big jump in speed is often made in two or three smaller steps on belts in a row.</p>
+  <pre class="lines" data-k="ember" data-label="this page: where the belt’s work goes">
+m\,\Delta v \times v_2 = 4 \times 0.6 \times 1.0 = 2.4 \text{ J} @@ the belt’s work
+\tfrac12 \times 4 \times (1.0^2 - 0.4^2) = 1.68 \text{ J} @@ gained by the box
+\htmlClass{new}{\tfrac12 m\,\Delta v^2 = 0.72 \text{ J}} @@ lost to the slip
+  </pre>
+  <p data-pid="bb167e">Belt-change technique: <b>a part moved onto a belt faster by Δv slides for a time Δv / μg and a slip distance Δv² / 2μg before it rides at the belt’s speed; the spacing of parts grows by the ratio of the speeds, and the slip turns ½ m Δv² into warmth and wear, so large jumps are split into steps</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·inde7.3.1</span><span class="ph understand">understand</span>When a part moves onto a faster belt, what sets how long and how far it slips, and why is a large jump in speed split into steps?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16inde74">
+  <h2 class="sthead"><span class="stno">16inde74</span>Pushed Off Sideways</h2>
+  <p data-pid="37263b">Claire’s sorter sends 10 kg parcels off a belt running at 1.5 m/s into a side chute. The plainest diverter is an air-driven paddle that sweeps across the belt. The parcel keeps its speed along the line and must be given a speed across it, so the paddle gives a sideways impulse, mass times sideways speed, as quickly as it strikes. A paddle that crosses a 0.6 m belt in 0.4 s gives 1.5 m/s across, and while it pushes, the parcel travels 0.6 m along the line, so the paddle face must be long or angled to keep hold of it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a paddle stroke">
+u = \tfrac{0.6}{0.4} = 1.5 \text{ m/s} @@ across
+m u = 10 \times 1.5 = 15 \text{ N s} @@ sideways impulse
+\htmlClass{new}{1.5 \times 0.4 = 0.6 \text{ m}} @@ carried along during the push
+  </pre>
+  <p data-pid="b1f9e9">A sliding-shoe sorter is gentler. Its belt is a row of slats, each with a shoe that a slanted guide underneath slides across as the slat travels. If the guide moves a shoe s metres across for each metre along, the parcel goes across at s times the line speed. A guide of one across in three along at 2 m/s gives about 0.67 m/s across: less than half the paddle’s sideways impulse, at a faster line, given by several shoes at once along the parcel’s side.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a shoe sorter">
+u = s\,v = \tfrac13 \times 2 \approx 0.67 \text{ m/s} @@ 
+m u \approx 6.7 \text{ N s} @@ against the paddle’s 15
+\htmlClass{new}{\tfrac{0.6}{0.67} \times 2 \approx 1.8 \text{ m}} @@ the length of line it takes
+  </pre>
+  <p data-pid="cb2686">Diverter technique: <b>a diverter must give a parcel a sideways momentum equal to its mass times the speed across; a slanted guide sets that speed as a share of the line speed, so a gentle slant gives a small sideways impulse spread along the parcel, at the price of more line length, and every diverter must keep hold of the parcel over the distance it travels along while it is pushed</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·inde7.4.1</span><span class="ph understand">understand</span>What sets the sideways impulse a diverter gives, and what does a gentler slant gain and cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16inde75">
+  <h2 class="sthead"><span class="stno">16inde75</span>Joining a Line at Its Own Speed</h2>
+  <p data-pid="32494f">Terry’s two packing belts feed one take-away belt. Each joins from the side on a slant: as the drawing shows, a carton moving 1 m along a feed belt moves 0.87 m along the main line and 0.5 m across it. For the carton to land without being jerked forward or running into the one ahead, its speed along the main line must match the main belt’s speed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: sizing the merge">
+\text{each feed: } 30 \text{ a minute},\ 0.4 \text{ m long} @@ 
+60 \times (0.4 + 0.2) = 36 \text{ m a minute} @@ a 0.2 m gap after each
+0.6 \text{ m/s needed};\ \text{run at } 0.75 @@ held at four fifths full
+\htmlClass{new}{v_{\text{feed}} = \tfrac{0.75}{0.87} \approx 0.86 \text{ m/s}} @@ along-share matched
+  </pre>
+  <p data-pid="57aee5">The share across, 0.5 of the feed speed, is momentum the main line does not want. A guide rail on the far side takes it away as an impulse, mass times about 0.43 m/s, so it is padded and set at a slant too. A sensor on the main belt looks upstream for a gap long enough; until one comes, the feed belt holds its carton in a zone that lets go (footing 2). The shares along and across are the cosine and sine of the slant’s angle, which rung 21 builds.</p>
+  <p data-pid="38fb3e">Merge technique: <b>a feed that joins a line must run so that its speed times its share along the line equals the line’s speed, and the line must run fast enough to carry every feed’s parts with their gaps, with a margin; the share across is momentum that a guide must take away, and each part waits for a gap before it is released</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·inde7.5.1</span><span class="ph understand">understand</span>Why must a feed belt that joins at a slant run faster than the line it joins, and what must take up the part’s motion across?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16inde76">
+  <h2 class="sthead"><span class="stno">16inde76</span>Moves to Watch Out For</h2>
+  <p data-pid="1b8a46">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{peak force} = \tfrac{mv}{t}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; that is the average; a push that rises and falls peaks half as high again (16inde71)
+\text{a rebound halves the impulse}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a rebound adds to it: (1 + e) m v (16inde71)
+\text{stiffer bumper, gentler stop}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; less stroke for the same energy means more force (16inde72)
+\text{held parts press on nothing}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the belt drags every queued part, and the drags add on the stop (16inde72)
+\text{the faster belt takes it at once}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; it slips for Δv / μg first, over Δv² / 2μg (16inde73)
+v_{\text{feed}} = v_{\text{line}}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only its share along the line counts; run the feed faster (16inde75)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·inde7.6.1</span><span class="ph understand">understand</span>Which move above treats a queue of parts held at a stop as pressing on nothing, and what force does the stop really carry?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">16·inde7.7.1</span><span class="tagq">do</span>Choose a part’s mass, a belt speed and a damper stroke, find the energy the damper must take, its steady push, and the peak a spring of the same stroke would give.</div>
+  <div class="chq"><span class="chid">16·inde7.7.2</span><span class="tagq">make</span>Make up a line that must open gaps between touching parts by a chosen spacing, choose the belt speeds in one jump and in two steps, and compare the slip warmth of each.</div>
+  <div class="chq"><span class="chid">16·inde7.7.3</span><span class="tagq">converse</span>A steady-push damper gives the least peak for its stroke. Decide whether the least peak for a stroke always means the gentlest treatment of the part, and give a reason.</div>
+  <div class="chq"><span class="chid">16·inde7.7.4</span><span class="tagq">edge</span>Say what happens to the slip time and slip distance on a belt change as the grip between part and belt becomes very small, and what that means for a slippery part on a smooth belt.</div>
+  <div class="chq"><span class="chid">16·inde7.7.5</span><span class="tagq">open</span>Sorters keep getting faster. Say what would limit how fast parts can be diverted sideways without harm, and what you would measure first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r16inde6.html">← 16·inde6 · how much plastic does an extruder screw push out?</a><a href="r16concl.html">16·∎ · conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="2e038e">The change of momentum is the <b>impulse</b>, and the share of speed kept in a rebound the <b>coefficient of restitution</b>. A fixed plate that halts parts is a <b>hard stop</b> or <b>stop gate</b>, often a <b>pneumatic stop cylinder</b>; a rubbery stop is an <b>elastomer bumper</b> or <b>buffer</b>; the steady-push damper is an <b>industrial shock absorber</b>, a hydraulic one with <b>metering orifices</b> giving <b>constant deceleration</b>, rated in <b>energy per cycle</b> and <b>energy per hour</b>. The drag of a queue is <b>line pressure</b> or <b>back pressure</b>, and the zoned roller conveyor that avoids it a <b>zero-pressure accumulation</b> (ZPA) conveyor. The grip share is the <b>coefficient of friction</b>; opening gaps by faster belts is <b>gapping</b> or <b>metering</b>, done on <b>gapping belts</b> or a <b>metering belt</b>. Sideways diverters are the <b>pusher diverter</b>, the <b>swing-arm</b> or <b>paddle diverter</b>, the <b>sliding shoe sorter</b> (or <b>shoe sorter</b>), the <b>pop-up wheel sorter</b>, and the <b>cross-belt</b> and <b>tilt-tray sorters</b>. Joining lines is a <b>merge</b>, often a <b>45-degree</b> or <b>30-degree merge</b>, with <b>gap detection</b> and <b>release</b> of the waiting item; the shares along and across are the <b>cosine</b> and <b>sine</b> of the merge angle.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="ad66fa">John Wallis, Christopher Wren and Christiaan Huygens gave the rules of colliding bodies to the Royal Society in 1668 and 1669, and Isaac Newton set momentum and force in his laws in 1687. Henry Ford’s company ran its first moving assembly line at Highland Park in 1913. Powered belt and roller conveyors for packages, and the sliding shoe and tilt-tray sorters of parcel hubs, grew through the twentieth century (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

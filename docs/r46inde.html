@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>46·inde · How Do the Machines on a Line Share One Record of Every Unit?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r46crypt5.html">← 46·crypt5 how does the internet catch a forged sender?</a><a href="r46inde2.html">next: 46·inde2 how do you keep track of which version was built and what connects to what? →</a></p>
+  <div class="tags"><span class="tag vcls">assembly lines</span><span class="tag inde">46·inde · industrial engineering</span></div>
+  <h1>How Do the Machines on a Line Share One Record of Every Unit?</h1>
+  <p data-pid="723b1a">How do the machines on a line share one record of every unit? A motor line presses, fits, screws and tests at six stations, each run by its own controller, and none of them shares a clock with the others. Yet when a unit comes back from a customer the plant must say which lots went into it, what force pressed its bearing and what current it drew on test, and every station must change its settings for the right unit and no other. This page builds the record from the stations’ messages, keeps it whole when the link drops, links units to lots by counting and not by clocks, joins each station’s drives and sensors on one cable with one order of messages, and changes the line over and adjusts it only by agreement. It spends rung 46’s happened-before (46e1), counters (46e2), resending (46d1), merges (46l2) and two-phase commit (46f1), with 23elec24’s tags and 40chme3’s controllers.</p>
+  <p class="gesture" data-pid="474270">Let the unit carry its own number and let every station speak about it in messages. Order those messages by what led to what, never by the stations’ clocks. Resend until heard, and file each result so that a repeat changes nothing. Then change anything that spans stations either with the unit itself or only after every station has said yes.</p>
+</header>
+
+<section class="class step" data-step="46inde1">
+  <h2 class="sthead"><span class="stno">46inde1</span>A Record Built From Station Messages</h2>
+  <p data-pid="2b35f6">Evita runs a line that builds hub motors for electric bikes. Each motor rides on a pallet along a belt conveyor through six stations: 10 presses the bearings into the housing, 20 fits the stator, 30 fits the magnet rotor, 40 drives the four cover screws, 50 spins the motor on a test bench and 60 packs it. Each pallet carries a tag read by a coil at every stop (23elec24). At station 10 a laser also marks a small square code with the motor’s serial number on its housing, and the station sends a message binding that number to the pallet’s tag.</p>
+  <p data-pid="290c70">At every station the controller reads the tag and sends the line’s record keeper “motor arrived”. The keeper answers yes only if the motor’s record holds a pass from every step before. The station works, then sends its result back. From here on, a <i>unit record</i> is the list of every result the stations have sent about one unit, kept by one program for the whole line.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the record of one motor">
+10:\ \text{serial bound to pallet } 17 @@ laser code and tag
+10:\ \text{bearing pressed, } 4.1 \text{ kN, pass} @@ force at the end of travel
+20:\ \text{stator from lot S2231, pass} @@ lot read at the feeder
+30:\ \text{rotor from lot R0907, pass} @@ 
+40:\ \text{four screws, } 5.0 \text{ N m, pass} @@ torque and angle in band
+\htmlClass{new}{50:\ \text{no-load } 1.2 \text{ A, pass}} @@ the run test
+  </pre>
+  <p data-pid="6dd3ef">One morning a pallet is pushed past station 40 by hand while its screwdriver is being changed. At station 50 the keeper finds no pass from 40 and answers no; the motor goes to a repair bay instead of the test bench. The check costs one message each way, a few milliseconds against a cycle of half a minute.</p>
+  <p data-pid="25abb8">Unit-record technique: <b>mark each unit with its own number, read it at every station, let the station ask the line’s record keeper whether the unit holds a pass from every step before before it works, and send each result back as a message the keeper adds to the unit’s record; the record is then the unit’s whole history, and a unit that skipped a step is stopped at the next station that asks.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·inde.1.1</span><span class="ph understand">understand</span>What does a unit record hold, how is it built, and how does it stop a unit that skipped a step?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46inde2">
+  <h2 class="sthead"><span class="stno">46inde2</span>Results That Arrive Late or Twice</h2>
+  <p data-pid="5f8ecc">The link from station 40 to the record keeper drops for three minutes. Stopping the line for every drop would cost far more than the record is worth, so the station keeps working. It numbers each result from its own count, holds them in order in a local store, and resends each until the keeper acknowledges it, as in 46d1. The keeper notes the highest number it holds from each station and drops any it has already filed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: station 40 after the drop">
+\text{keeper holds up to } 811 @@ then the link drops
+812,\ 813,\ \ldots,\ 818 \text{ held at the station} @@ six motors screwed
+\text{link back: } 812 \text{ to } 818 \text{ sent, filed} @@ 
+\text{acknowledgment of } 815 \text{ lost: } 815 \text{ again} @@ 
+\htmlClass{new}{815 \text{ already held: dropped}} @@ a repeat changes nothing
+  </pre>
+  <p data-pid="eef38c">Each result is filed under its motor, its station and its try, so the record is a set of results merged by union. Union is grouping-free, order-free and repeat-free, so by 46l2 the record ends the same whatever order the results came in and however often. The keeper cannot answer the route check while the link is down, so each station also writes its pass into the pallet’s tag, and the next station reads the passes it needs from the tag itself.</p>
+  <p data-pid="1dcd40">Store-and-forward technique: <b>let each station keep working when its link to the record drops, numbering its results from its own count and resending each until it is acknowledged; let the keeper drop numbers it already holds and file each result under its unit, step and try, so the record is a merge of a set and ends the same in any order of arrival; and let the unit’s own tag carry the passes the next station must see, so the route check needs no link.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·inde.2.1</span><span class="ph understand">understand</span>Why can a record built by filing results under their unit and step take them in any order and any number of times, and how is the route check kept when the link is down?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46inde3">
+  <h2 class="sthead"><span class="stno">46inde3</span>Which Lot Went Into Which Unit</h2>
+  <p data-pid="35e4ae">At station 20 stators come from a box tipped into a hopper, then run down a chute to the gripper. When a box runs out, the operator scans the label of the next box, which sends “lot change” to the record. The scanner and the station’s controller each have a clock, and they differ by seconds. Matching the lot change to the fits by clock times could give a dozen motors the wrong lot (46e4).</p>
+  <p data-pid="d4cf6f">So both events are counted on one machine. The station’s controller counts its fits, and the scan goes through the same controller, so the lot change lands between two counts. Along one machine that order is certain (46e1). But the chute still holds up to six stators of the old lot when the new box is tipped in.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a lot change at station 20">
+\text{fits up to } 4415:\ \text{lot S2231} @@ before the scan
+\text{scan of lot S2232 after fit } 4415 @@ same controller
+\text{chute holds up to } 6 \text{ old stators} @@ 
+\text{fits } 4416 \text{ to } 4421:\ \text{S2231 or S2232} @@ both lots recorded
+\htmlClass{new}{\text{fits from } 4422:\ \text{lot S2232}} @@ 
+  </pre>
+  <p data-pid="b48dc3">Each lot has its own record, from the stator maker, naming the lots of copper and steel that went into it. A motor’s steps form a chain on the pallet, and each fit joins a lot’s chain to it. Following the arrows back from a motor reaches every lot that could have affected it, and no other. From here on, a unit’s <i>genealogy</i> is that set of lots and steps.</p>
+  <p data-pid="deb86b">Genealogy technique: <b>link each unit to the lots of the parts fitted to it by events counted on the one machine where both the fit and the lot change are seen, never by comparing the clocks of different machines; where parts wait in a chute or magazine between the change and the fit, give the units that receive them both lots, or empty the chute first; the unit’s steps and its lots’ own records then form one order of happened-before that can be followed back.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·inde.3.1</span><span class="ph understand">understand</span>Why is a unit linked to a lot by counts on one machine and not by clock times, and what does a chute of waiting parts do to the link?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46inde4">
+  <h2 class="sthead"><span class="stno">46inde4</span>One Cycle on the Wire</h2>
+  <p data-pid="4bd6ed">Station 40 has four screw spindles, two conveyor drives, a lift, twelve sensors and a block of air valves, all run by one controller. Once each sensor had its own pair of wires to the cabinet. Now one cable runs from the controller through every device and back. 39comp19 shared one wire by asking in turn or by contest. This cable works differently: the controller alone sends, once a cycle, one frame that passes through every device in turn. Each device reads its own outputs from the frame and writes its inputs into it as the frame streams past, delaying it by well under a microsecond.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cycle at station 40">
+32 \text{ devices} \times 8 \text{ bytes} = 256 \text{ bytes} @@ data
+(256 + 60) \times 8 \approx 2530 \text{ bits} @@ with headers and gaps
+2530 \div 10^{8} \text{ per s} \approx 25\ \mu\text{s} @@ on the line
++\ 32 \times \text{about } 1\ \mu\text{s} \approx 32\ \mu\text{s} @@ passing each device
+\htmlClass{new}{\approx 60\ \mu\text{s}:\ \text{a } 250\ \mu\text{s} \text{ cycle fits}} @@ 
+  </pre>
+  <p data-pid="49c6e6">The frame carries a count that each device adds to as it handles its part. If the count comes back short, some device missed this cycle, and the controller knows at once, as each acknowledgment in 46d1 tells a sender its message arrived.</p>
+  <p data-pid="783762">Every exchange starts at one sender and carries the cycle’s number, so every device sees cycle k before cycle k plus 1, and every output of a cycle was set after every input of the cycle before was read. One sender gives one order to all, with no clock. From here on, a <i>fieldbus</i> is a cable that joins a controller to its sensors, drives and valves with such a cycle.</p>
+  <p data-pid="fa0087">Bus-cycle technique: <b>join a machine’s sensors, drives and valves to its controller on one cable where the controller alone starts each exchange, once a cycle, in a fixed order; with one frame passing through every device, each reading its outputs and writing its inputs on the fly, the cycle takes about the frame’s bits over the line rate plus a small delay per device; a count raised by each device that handles the frame tells the controller that all took part; and since every exchange starts at one sender and carries its cycle’s number, every device sees them in one order with no clock.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·inde.4.1</span><span class="ph understand">understand</span>How does a fieldbus with one sender give every device the same order of messages, and how does the controller learn that a device missed a cycle?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46inde5">
+  <h2 class="sthead"><span class="stno">46inde5</span>A Changeover Carried by the First New Unit</h2>
+  <p data-pid="b3d124">At noon Evita’s line changes from the small motor to the large one, with longer screws, a higher torque and a wider band on the run test. If the record keeper sends every station “switch now”, the small motors already on the conveyor between stations get the large motor’s settings at every station they have not yet passed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: switching by the clock">
+\text{noon: “switch now” to all six} @@ 
+\text{small motor } 4419 \text{ between } 30 \text{ and } 40 @@ not yet screwed
+\text{station } 40 \text{ uses the large torque} @@ 
+\htmlClass{new}{\text{small cover screws stripped}} @@ a unit built wrongly
+  </pre>
+  <p data-pid="aecf12">Instead the type rides on the pallet. Station 10 writes it into the tag with the serial number, and every station loads its settings from the type it reads. Each station then changes over exactly when the first large motor reaches it: after the last small motor, because the pallets keep their order on the belt. The record keeper sends the large settings to every station ahead of time, so the first large motor waits for nothing.</p>
+  <p data-pid="58341b">Carried-changeover technique: <b>put the product type in each unit’s own tag or record and let every station load its settings from the type it reads, sent ahead so they are ready; each station then changes over exactly when the first unit of the new type reaches it, and no unit is worked with another type’s settings, while a switch sent to every station at one moment catches the units already between stations.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·inde.5.1</span><span class="ph understand">understand</span>Why does a changeover carried by the units themselves never give a unit the wrong settings, when a switch sent to every station at one moment can?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46inde6">
+  <h2 class="sthead"><span class="stno">46inde6</span>A Setting Changed Only When Every Station Agrees</h2>
+  <p data-pid="2445a6">Every controller on the line also publishes its readings into one shared model of the line, which a program reads as a whole. The program sees run-test currents creeping up on motors whose bearings were pressed since the press tool was changed. It proposes two changes that only make sense together: a lower force limit at station 10, and a narrower band on the run test at station 50 for motors pressed with that limit.</p>
+  <p data-pid="c37281">If station 10 takes its new limit and station 50 misses its new band, motors pressed one way are judged by the other’s band. So the program asks both to prepare. Each checks that it can take the change, holds it ready, and votes. Only when both have voted yes does the program tell both to commit, as in 46f1, and the change is tagged with the first motor it applies to, so it travels as footing 5’s changeover did.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two stations, one change">
+\text{prepare: limit at } 10,\ \text{band at } 50 @@ asked of both
+10:\ \text{yes};\ \ 50:\ \text{yes} @@ each holds it ready
+\text{commit: from motor } 4630 \text{ on} @@ tagged to a unit
+\htmlClass{new}{50 \text{ silent: both stay as they were}} @@ the safe way to wait
+  </pre>
+  <p data-pid="5c9268">If station 50 does not answer, station 10 cannot know whether it is dead or slow (46b3), and must not change alone. Both carry on with the old settings, which were good enough an hour ago. From here on, the <i>shared model</i> is the one picture of the line that every machine publishes into and every adjustment reads from.</p>
+  <p data-pid="5738f2">Agreed-adjustment technique: <b>let every machine publish its readings into one shared model of the line, but change settings that span several machines only after each has said it can take the change, then tell all to commit and tag the change with the first unit it applies to; if any machine does not answer, all keep their old settings, since waiting on a known state is safer than a line half changed.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·inde.6.1</span><span class="ph understand">understand</span>Why must a change that spans several machines wait for every one to say it can take it, and what should the line do when one says nothing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46inde7">
+  <h2 class="sthead"><span class="stno">46inde7</span>Moves to Watch Out For</h2>
+  <p data-pid="a71967">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{order a unit’s results by station clocks}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; clocks of different machines differ; order by counts on one machine and the unit’s own chain (46inde3)
+\text{a resent result filed a second time}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the keeper drops a number it already holds; a repeat changes nothing (46inde2)
+\text{lot changed at a count, so every later fit is new}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; parts still in the chute are the old lot; give those units both (46inde3)
+\text{the frame came back, so every device was served}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only the count each device raises says that all took part (46inde4)
+\text{“switch now” sent to every station}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; units already between stations get the new settings; let the type ride on the unit (46inde5)
+\text{new limit at the press now, test band later}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; changes that only make sense together wait for every yes, then commit together (46inde6)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·inde.7.1</span><span class="ph understand">understand</span>Which move above orders events on a line by the clocks of different machines, and what gives the right order instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">46·inde.8.1</span><span class="tagq">do</span>Choose a number of devices, the bytes each needs and a line rate, and find the shortest cycle a fieldbus of the pass-through kind could run, then say what a slower line rate or many more devices would change.</div>
+  <div class="chq"><span class="chid">46·inde.8.2</span><span class="tagq">make</span>Make up a short line with a lot change, a chute of waiting parts and a link that drops, write the messages each station sends, and build the unit records the keeper ends with.</div>
+  <div class="chq"><span class="chid">46·inde.8.3</span><span class="tagq">converse</span>A record that ends the same in any order of arrival is a merge of a set. Decide whether every record a line keeps can be built that way, and name a kind of entry where the order of arrival must matter.</div>
+  <div class="chq"><span class="chid">46·inde.8.4</span><span class="tagq">edge</span>Say what happens to the route check, the record and the changeover when a pallet’s tag cannot be read at one station, and what the line should do with that unit.</div>
+  <div class="chq"><span class="chid">46·inde.8.5</span><span class="tagq">open</span>A shared model of a line lets a program adjust many machines at once. Say how far a line should let such a program change settings without a person agreeing, and what you would test before letting it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r46crypt5.html">← 46·crypt5 · how does the internet catch a forged sender?</a><a href="r46inde2.html">46·inde2 · how do you keep track of which version was built and what connects to what? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="5fd0a9">The record keeper is a <b>manufacturing execution system</b> (MES), level 3 of the <b>ISA-95</b> model (IEC 62264), above the controllers of level 2; the unit record is the <b>as-built record</b> or <b>product history</b>, and its lots and steps the unit’s <b>genealogy</b> under <b>traceability</b>. The serial code is <b>direct part marking</b> with a <b>Data Matrix</b> code; the pallet tag is <b>RFID</b> on a <b>pallet transfer system</b>. The route check is a <b>process interlock</b> or <b>route enforcement</b>, and keeping results through a drop is <b>store and forward</b> or <b>buffering</b>. The parts waiting in a chute make the lot boundary a <b>transition window</b>. A fieldbus is standardised in <b>IEC 61158</b>; kinds include <b>Modbus</b>, <b>PROFIBUS</b>, <b>CAN</b> and <b>CANopen</b>, <b>PROFINET</b>, <b>EtherNet/IP</b> and <b>EtherCAT</b>, the pass-through kind, whose reading and writing as the frame passes is <b>processing on the fly</b> and whose count is the <b>working counter</b>. The data exchanged each cycle is <b>cyclic process data</b>, the cycle the <b>cycle time</b>, and the controller the <b>main device</b>, once called the master. The changeover carried on the unit is <b>recipe management</b> with <b>product tracking</b>; machine states for lines of packaging machines are standardised as <b>PackML</b>. The shared model and the machines publishing into it are the core of <b>Industry 4.0</b> and the <b>industrial internet of things</b> (IIoT); machines joined so are <b>cyber-physical systems</b>, the model is often called a <b>digital twin</b>, and a common way to publish is <b>OPC UA</b>. Prepare, then commit, is <b>two-phase commit</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="824d8d">Modicon published Modbus in 1979, and Bosch presented CAN in 1986. PROFIBUS grew from a German joint project of the late 1980s, and the first edition of IEC 61158 came at the end of the 1990s. Beckhoff introduced EtherCAT in 2003. MESA International set out the functions of an MES in the 1990s, and ISA-95 was first published in 2000. The OPC Foundation released OPC UA in 2008. The name Industry 4.0 was put forward at the Hannover Fair in 2011, and Michael Grieves described the idea later called the digital twin in 2002.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·chme2 · How Much Power and Speed Does a Stirrer Need?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17chme.html">← 17·chme how are a pump and a valve chosen for a duty?</a><a href="r17chme3.html">next: 17·chme3 how does a plate exchanger pack so much area, and how is it cleaned? →</a></p>
+  <div class="tags"><span class="tag vcls">flow and solids handling</span><span class="tag chme">17·chme2 · chemical engineering</span></div>
+  <h1>How Much Power and Speed Does a Stirrer Need?</h1>
+  <p data-pid="efc142">How much power and speed does a stirrer need? A stirred tank is the plainest machine on a chemical plant: a vessel, a shaft and a set of blades. Yet the same tank may be asked to blend two liquids, keep sand off its floor, or break a stream of air into bubbles, and each job sets its own speed. This page chooses the blade and the baffles, reads the power from a curve of 8chme202’s swirl ratio, finds how long a blend takes and what each rule of scale-up costs, finds the speed that just lifts every grain, and follows what blown gas does to the blades. It builds on 8chme202’s power formula, power a cubic metre and swirl ratio, 12mech3’s power as the cube of the speed, 17mech2’s units technique and 17g’s real powers.</p>
+  <p class="gesture" data-pid="f7d489">Name the job first: blend, suspend or disperse. Pick the blade whose flow suits that job, and baffles to stop the batch spinning as a whole. Then find the speed the job needs from a rule fitted to tests, and the power from the blade’s fixed number and the swirl ratio. Scale up by holding whatever the job cares about, and pay for what the others do.</p>
+</header>
+
+<section class="class step" data-step="17chme21">
+  <h2 class="sthead"><span class="stno">17chme21</span>Blades That Throw Out or Push Down</h2>
+  <p data-pid="3be2b4">Evita has a tank 1.5 m across, filled 1.5 m deep. Her first stirrer is a flat disc with six upright blades round its rim. Spinning, the blades fling liquid straight out to the wall in a jet; at the wall the jet splits, half rising and half falling, and two loops form, one above the blades and one below.</p>
+  <p data-pid="b78de4">Her second stirrer has four blades tilted to the shaft, like a fan. It pushes liquid straight down; the flow spreads across the floor, rises up the walls and returns to the blades, one loop through the whole tank. A curved, thin blade shaped like a wing does the same with far less power. A stream down onto the floor is what lifts grains off it, so the tilted and winged blades are chosen for that job.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s tank, the usual shape">
+\text{blade width } D = \tfrac{T}{3} = 0.5 \text{ m} @@ T the tank’s width
+\text{blades off the floor} \approx \tfrac{T}{3} \text{ to } \tfrac{T}{4} @@ 
+\text{liquid depth} = T = 1.5 \text{ m} @@ 
+\htmlClass{new}{\text{four upright strips, each } \tfrac{T}{10} = 0.15 \text{ m wide}} @@ the baffles
+  </pre>
+  <p data-pid="466b3d">Without the strips, the whole batch swirls round with the blades, a funnel sinks round the shaft, and little mixing is done. From here on, a <i>baffle</i> is an upright strip fixed at the wall to turn that swirl into top to bottom flow. For a liquid as thick as paste, a blade in the middle stirs only what is near it, so a frame that sweeps close to the wall, or a ribbon wound round the shaft, is used instead.</p>
+  <p data-pid="3f887c">Blade technique: <b>a blade that throws outward makes two loops and much shear, suited to breaking up gas and drops; a tilted or winged blade pushes along the shaft and makes one loop through the tank, suited to blending and to lifting solids for less power; set the blade about a third of the tank’s width, fit baffles at the wall to stop the batch swirling, and sweep the wall itself for very thick liquids.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chme2.1.1</span><span class="ph understand">understand</span>What flow pattern does a blade that pushes along the shaft make, compared with one that throws outward, and why are baffles fitted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chme22">
+  <h2 class="sthead"><span class="stno">17chme22</span>Power Read From the Swirl Ratio</h2>
+  <p data-pid="eb52ca">8chme202 gave a stirrer’s power as a fixed number for its blade times the density, the turns a second cubed and the width to the fifth. From here on, that fixed number is the blade’s <i>power figure</i>. Tests show it is fixed only while the flow swirls: plotted against the swirl ratio it is flat above about ten thousand, in a baffled tank, and climbs steeply below about ten.</p>
+  <pre class="lines" data-k="ember" data-label="power figures when the flow swirls">
+\text{flat disc, six blades} \approx 5 @@ 
+\text{four tilted blades} \approx 1.3 @@ 
+\text{winged blade} \approx 0.3 @@ 
+  </pre>
+  <p data-pid="0809c7">Evita runs the flat disc in water at 2 turns a second. The swirl ratio is far above ten thousand, so the power figure is 5.</p>
+  <pre class="lines" data-k="ember" data-label="this page: water (8chme202)">
+\text{swirl ratio} = \tfrac{1000 \times 2 \times 0.5^2}{0.001} = 500\,000 @@ 
+P = 5 \times 1000 \times 2^3 \times 0.5^5 = 1250 \text{ W} @@ 
+\htmlClass{new}{\tfrac{1250}{2.65} \approx 470 \text{ W a cubic metre}} @@ tank 2.65 m³
+  </pre>
+  <p data-pid="2de402">At a swirl ratio below about ten, the flow slides in layers and the power figure times the swirl ratio is a fixed number, about 70 for the flat disc. Multiplied out, the density cancels and the power is that number times the thickness times the turns squared times the width cubed. Evita’s next batch is a syrup about as heavy as water but fifty thousand times as thick.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a thick syrup, same blade and speed">
+\text{swirl ratio} = \tfrac{1000 \times 2 \times 0.25}{50} = 10 @@ sliding in layers
+P = 70 \times \mu\, n^2 D^3 @@ density cancels
+\htmlClass{new}{70 \times 50 \times 4 \times 0.125 = 1750 \text{ W}} @@ more than in water
+  </pre>
+  <p data-pid="5166ba">Power-curve technique: <b>read the blade’s power figure from its curve against the swirl ratio: where the flow swirls, in a baffled tank, it is fixed and the power is that figure times density, turns cubed and width to the fifth; where the flow slides in layers, the figure times the swirl ratio is fixed and the power is that number times the thickness, turns squared and width cubed; size the motor for the thickest batch it will meet.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chme2.2.1</span><span class="ph understand">understand</span>Why does the density drop out of a stirrer’s power when the flow slides in layers, and why must the motor be sized for the thickest batch?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chme23">
+  <h2 class="sthead"><span class="stno">17chme23</span>How Long Until It Is Mixed</h2>
+  <p data-pid="59dbd8">Sarah pours a cup of strong salt water into Evita’s tank and watches a probe that reads how well the water carries current. The reading jumps about, then settles; from here on, the <i>blend time</i> is the time until it stays within five parts in a hundred of its final value. Tests on many baffled tanks, with depth equal to width and the flow swirling, fit one rule: the turns a stirrer makes in the blend time depend only on its power figure and the ratio of tank to blade.</p>
+  <pre class="lines" data-k="ember" data-label="the fitted rule, and Evita’s tank">
+n\,\theta = \tfrac{5.2}{N_p^{1/3}} \left(\tfrac{T}{D}\right)^2 @@ θ the blend time
+\text{flat disc: } \tfrac{5.2}{5^{1/3}} \times 9 \approx 27.4 \text{ turns} @@ 
+\htmlClass{new}{\theta \approx \tfrac{27.4}{2} \approx 14 \text{ s}} @@ at 2 turns a second
+  </pre>
+  <p data-pid="183ad6">The winged blade, the same width at the same speed, needs about 70 turns, 35 s, but takes only a seventeenth of the power. Give both the same power instead: since power goes as N_p n³ for one width, equal power means n goes as one over N_p to the third, and the rule’s N_p to the third then cancels.</p>
+  <pre class="lines" data-k="ember" data-label="equal power, equal width">
+N_p\,n^3 \text{ held} \;\Rightarrow\; n \propto N_p^{-1/3} @@ 
+\theta \propto \tfrac{1}{N_p^{1/3}\,n} \propto \tfrac{1}{N_p^{1/3} N_p^{-1/3}} @@ 
+\htmlClass{new}{\theta \text{ is the same for every blade}} @@ for the same power and width
+  </pre>
+  <p data-pid="d71191">Blend-time technique: <b>in a baffled tank where the flow swirls, the turns made in the blend time are fixed for a blade and a ratio of tank to blade, about 5.2 over the power figure to the third times that ratio squared; so at equal power and width every blade blends in about the same time, and the blade is chosen for its other jobs, flow, shear or cost.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chme2.3.1</span><span class="ph understand">understand</span>Why do different blades of the same width blend a tank in about the same time when they draw the same power?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chme24">
+  <h2 class="sthead"><span class="stno">17chme24</span>Three Rules of Scale-Up and What Each Costs</h2>
+  <p data-pid="e13673">Jean must copy Evita’s tank at ten times the width, a thousand times the volume, the same shape. 8chme202 showed that no rule holds everything. The blend-time rule now says what each choice costs, since the blend time goes as one over the turns.</p>
+  <pre class="lines" data-k="ember" data-label="this page: ten times the width (8chme202, 17g)">
+\text{power a m}^3 \text{ held: } n \times 10^{-2/3} \approx 0.22,\ \theta \times 4.6 @@ tip × 2.2
+\text{tip speed held: } n \times 0.1,\ \text{power a m}^3 \times 0.1 @@ θ × 10
+\htmlClass{new}{\theta \text{ held: } n \text{ same},\ \text{power a m}^3 \times 100} @@ tip × 10
+  </pre>
+  <p data-pid="73c109">Holding the blend time costs a hundred times the power a cubic metre, which no plant pays; so a large tank always blends more slowly, and a fast reaction is fed in near the blade, where the mixing is fiercest. Holding the power a cubic metre keeps the heat taken through the wall and the breaking of gas and drops about the same, and is the usual rule. Holding the tip speed is chosen where fragile crystals or clumps must not be torn.</p>
+  <p data-pid="c507fe">Scale-up technique: <b>for a like-shaped tank, holding the power a cubic metre gives turns as the width to the minus two thirds and a blend time growing as the width to the two thirds; holding the tip speed gives turns as one over the width and less power a cubic metre; holding the blend time needs the same turns and power a cubic metre growing as the width squared; choose the rule the process needs and accept a slower blend at large scale.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chme2.4.1</span><span class="ph understand">understand</span>Why does a large stirred tank blend more slowly than a small one under the usual rule, and what would it cost to keep the blend time the same?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chme25">
+  <h2 class="sthead"><span class="stno">17chme25</span>Lifting Every Grain Off the Floor</h2>
+  <p data-pid="eb712c">Joy must keep sand, ground to about 0.2 mm, off the floor of a tank like Evita’s, with ten kilograms of sand for every hundred of water. She watches through a clear floor as she raises the speed. From here on, the <i>lifting speed</i> is the speed at which no grain rests on the floor for more than a second or two. Below it, sand sitting on the floor reacts and dissolves poorly; above it, the extra power buys little.</p>
+  <p data-pid="09af21">Tests on many tanks give a fitted rule. The speed in turns a second depends on a number S for the blade and its height off the floor, the liquid’s thickness over its density ν, how much heavier than the liquid the grains are, the load X in kilograms of solid per hundred of liquid, the grain size d and the blade width D, all in metres and seconds.</p>
+  <pre class="lines" data-k="ember" data-label="the fitted rule (17g)">
+n_{js} = S\,\nu^{0.1} \left(\tfrac{g\,\Delta\rho}{\rho}\right)^{0.45} X^{0.13} @@ 
+\qquad \times\, d^{\,0.2}\, D^{-0.85} @@ 
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s sand, tilted blades, S about 6">
+\nu^{0.1} = (10^{-6})^{0.1} \approx 0.251 @@ water
+\left(\tfrac{9.8 \times 1650}{1000}\right)^{0.45} \approx 3.50 @@ sand in water
+10^{0.13} \approx 1.35,\ (0.0002)^{0.2} \approx 0.182,\ 0.5^{-0.85} \approx 1.80 @@ 
+\htmlClass{new}{6 \times 0.388 \approx 2.3 \text{ turns/s} \approx 140 \text{ a minute}} @@ 
+  </pre>
+  <p data-pid="7e4dab">The powers say what matters. Doubling the load raises the speed only by 2 to the 0.13, about a tenth; doubling the grain size by about a seventh; but how much heavier the grains are counts more. For a like-shaped tank, the lifting speed goes as the width to the minus 0.85, so the power a cubic metre, which goes as n³D², goes as the width to the minus 0.55: a big tank needs less power a cubic metre to lift its grains than a small one, and copying the small tank’s power a cubic metre would waste power. Lifted is not spread evenly; for an even spread up to the surface, more speed is needed still.</p>
+  <p data-pid="f3f86f">Lifting-speed technique: <b>find the speed that just lifts every grain off the floor from a rule fitted to tests, which grows with the grains’ excess weight to the 0.45 and only weakly with their load and size, and falls as the blade width to the minus 0.85; use a blade that pushes down; and in scale-up hold the lifting speed rule, not the power a cubic metre, since a larger tank needs less power a cubic metre to lift the same grains.</b> The rule is fitted, so it holds for the shapes and grains it was fitted on.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chme2.5.1</span><span class="ph understand">understand</span>How is the speed that just lifts every grain judged, and why does a larger tank of the same shape need less power a cubic metre to reach it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chme26">
+  <h2 class="sthead"><span class="stno">17chme26</span>Gas Blown Under the Blades</h2>
+  <p data-pid="e39854">Terry blows air into Evita’s tank through a ring of holes just under the flat disc, so the gas can react with the liquid. The blades catch the bubbles and break them small, and pockets of gas form behind each blade. Those pockets make the blades slip, so the power falls, to about half near the most gas the blades can take.</p>
+  <p data-pid="d5d10a">If the gas comes faster than the blades can throw it out, it rises straight up round the shaft in large bubbles and the blades only churn in it. From here on, the blades are <i>drowned</i> when that happens. A rule fitted to tests on flat discs says when, using the gas flow over nD³ and the turns squared times width over g, both unit-free.</p>
+  <pre class="lines" data-k="ember" data-label="this page: when Evita’s blades drown">
+\tfrac{Q_g}{n D^3} = 30\,\tfrac{n^2 D}{g}\left(\tfrac{D}{T}\right)^{3.5} @@ at drowning
+n = 2:\ 30 \times 0.204 \times 0.0214 \approx 0.131 @@ 
+Q_g = 0.131 \times 2 \times 0.125 \approx 0.033 \text{ m}^3/\text{s} @@ about 118 m³ an hour
+\htmlClass{new}{Q_g \propto n^3:\ n = 3 \text{ takes } 3.4 \text{ times as much}} @@ 
+  </pre>
+  <p data-pid="8dc0d5">With the gas on, the liquid’s surface rises from 1.50 m to 1.62 m, because bubbles now take up room. From here on, the <i>gas share</i> is the gas’s share of the aerated volume, here 0.12 over 1.62, about 7 parts in a hundred. More power and more gas give a bigger gas share and smaller bubbles, and so more surface for the gas to cross into the liquid. The motor is sized for the power with no gas, since if the air fails the blades bite again and the power doubles.</p>
+  <p data-pid="3cf644">Gas technique: <b>gas fed under the blades lowers the power by pockets behind them, to about half near the limit, so size the motor for no gas; the blades drown when the gas flow over nD³ passes a fitted multiple of n²D/g, so the gas a blade can take grows as the turns cubed; read the gas share from the rise in level, and expect it, with the bubble surface, to grow with the power and the gas.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chme2.6.1</span><span class="ph understand">understand</span>Why does the power of a stirrer fall when gas is fed under it, and why is the motor sized for the power with no gas?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chme27">
+  <h2 class="sthead"><span class="stno">17chme27</span>Moves to Watch Out For</h2>
+  <p data-pid="8ad089">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{no baffles, so the batch mixes faster}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the whole batch swirls with the blades and little mixing is done (17chme21)
+\text{motor sized for the water batch}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a thick batch slides in layers and can take more power; size for the thickest (17chme22)
+\text{a high-power blade, so a quicker blend}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; at equal power and width every blade blends in about the same time (17chme23)
+\text{plant blends as fast as the pilot tank}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; under equal power a cubic metre the blend time grows as the width to the two thirds (17chme24)
+\text{solids scaled at equal power a cubic metre}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a large tank needs less power a cubic metre to lift grains; hold the lifting speed rule (17chme25)
+\text{motor sized for the gassed power}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; if the gas stops the power doubles; size for no gas (17chme26)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chme2.7.1</span><span class="ph understand">understand</span>Which move above scales a stirred tank by copying one ratio from the small tank when the job needs a different one, and what does it waste or lose?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·chme2.8.1</span><span class="tagq">do</span>Choose a blade, a tank, a liquid and a speed, find the swirl ratio, decide which part of the power curve applies, and find the power and the power a cubic metre.</div>
+  <div class="chq"><span class="chid">17·chme2.8.2</span><span class="tagq">make</span>Make up a scale-up of a stirred tank and set out, for each of the three rules, the new speed, the power a cubic metre, the tip speed and the blend time.</div>
+  <div class="chq"><span class="chid">17·chme2.8.3</span><span class="tagq">converse</span>Blades of the same width at the same power blend in about the same time. Decide whether two blades that blend in the same time must draw the same power, and give a reason.</div>
+  <div class="chq"><span class="chid">17·chme2.8.4</span><span class="tagq">edge</span>Say what the lifting speed rule gives as the grains become only a little heavier than the liquid, and what then keeps them off the floor.</div>
+  <div class="chq"><span class="chid">17·chme2.8.5</span><span class="tagq">open</span>Fitted rules for drowning and for the gas share differ from tank to tank and liquid to liquid. Say what you would measure in a pilot tank before trusting one for a new liquid.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17chme.html">← 17·chme · how are a pump and a valve chosen for a duty?</a><a href="r17chme3.html">17·chme3 · how does a plate exchanger pack so much area, and how is it cleaned? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="30b3e6">The flat disc with six upright blades is the <b>Rushton turbine</b>, a <b>radial-flow impeller</b>; tilted blades make a <b>pitched-blade turbine</b> and winged blades a <b>hydrofoil impeller</b>, both <b>axial-flow impellers</b>; close-sweeping frames and ribbons are <b>anchor</b> and <b>helical ribbon</b> impellers. The strips are <b>baffles</b>, the swirl a <b>solid-body rotation</b> with a central <b>vortex</b>. The power figure is the <b>power number</b> N_p, its curve the <b>power curve</b>, the swirl ratio the <b>impeller Reynolds number</b>, the swirling flow <b>turbulent</b> and the sliding flow <b>laminar</b>. The blend time is the <b>blend time</b> or <b>mixing time</b>, here θ₉₅, found by a <b>tracer</b> and a <b>conductivity probe</b>; the three rules are <b>scale-up at constant power per unit volume</b>, <b>constant tip speed</b> and <b>constant blend time</b>. The lifting speed is the <b>just-suspended speed</b> N_js, its rule the <b>Zwietering correlation</b>, S the <b>Zwietering constant</b>, and the clear-floor test the <b>one-second criterion</b>; even spreading is <b>homogeneous suspension</b>. Feeding gas through a ring is <b>sparging</b> through a <b>sparger</b>; the pockets are <b>gas cavities</b>, the lowered power the <b>gassed power</b>, the gas flow over nD³ the <b>gas flow number</b> and n²D/g the <b>Froude number</b>; drowning is <b>flooding</b>, and the gas share the <b>gas holdup</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="587dde">J. Henry Rushton, with E. W. Costich and H. J. Everett, published power curves for stirred tanks in 1950, and the flat disc turbine bears Rushton’s name. Th. N. Zwietering fitted the just-suspended speed rule in 1958. The blend time rule in the form used here was fitted by R. K. Grenville in the early 1990s. Hydrofoil impellers came into wide use in the 1980s. Rules for flooding and gassed power were worked out by A. W. Nienow and co-workers in the 1970s and 1980s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

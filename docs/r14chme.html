@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14·chme · How Is a Process Pipe Sized, Kept Warm and Watched?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r14meas8.html">← 14·meas8 how is the sea measured?</a><a href="r14inde.html">next: 14·inde how many cavities should a mould have? →</a></p>
+  <div class="tags"><span class="tag vcls">flow and solids handling</span><span class="tag chme">14·chme · chemical engineering</span></div>
+  <h1>How Is a Process Pipe Sized, Kept Warm and Watched?</h1>
+  <p data-pid="e98d25">How is a process pipe sized, kept warm and watched? A plant is held together by pipe: water and oil between tanks, steam to heaters, crude across a country. Each line needs a width, many need heat to stop what they carry from freezing or setting, and every long one must be watched for leaks. This page chooses a pipe’s width by adding the yearly cost of the pipe to the yearly cost of pumping and finding the least, shows why that leaves a speed that hardly depends on the flow, books the heat a lagged pipe loses and puts it back with steam or with a cable that turns itself down, and finds leaks by a balance, by a pressure drop heard at both ends and by a pig sent through the line. It uses rung 14’s least value from a slope of zero (14a, 14f) and 14h2’s two parts that pull apart, 14auto5’s head lost down a hose, 8chme2’s steam table and 8chme10’s steam traps.</p>
+  <p class="gesture" data-pid="83d006">Price the pipe and the pumping as yearly costs and set the slope of their sum to zero: the best width leaves a fixed speed, whatever the flow. Book heat lost per metre as a loss per degree times the gap to the coldest air, and put it back with a tracer that matches it. Watch a long line three ways: what goes in less what comes out less what the line is storing; the time a pressure drop takes to reach each end; and a pig that reads the wall from inside.</p>
+</header>
+
+<section class="class step" data-step="14chme1">
+  <h2 class="sthead"><span class="stno">14chme1</span>Pipe Cost Against Pumping Cost</h2>
+  <p data-pid="aeab51">Jean must lay 1 km of pipe to carry 0.1 m³ of water a second from a river intake to her plant, for years, about 8000 hours a year. A wide pipe costs more to buy and lay. A narrow one costs more to pump through, every hour it runs. She prices both as money a year.</p>
+  <p data-pid="a0e442">The head lost along a pipe is a count of speed heights for each width travelled (14auto51), so at a fixed flow it goes as one over the width to the fifth power (14auto52). The pump must supply that head to every kilogram, and its motor loses some of the power it draws. With a rub count of 0.02 and a pump that turns 70% of its power into head:</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s line, width D in metres">
+h = f\,\tfrac{L}{D}\,\tfrac{v^2}{2g},\quad v = \tfrac{4Q}{\pi D^2} @@ head lost (14auto51)
+P = \tfrac{\rho g Q h}{\eta} = \tfrac{8 f L \rho Q^3}{\pi^2 \eta D^5} @@ power to the pump
+P \approx 23.2 \div D^5\ \text{W} @@ Jean’s numbers
+\htmlClass{new}{\text{pumping} \approx 22.2 \div D^5\ \text{a year}} @@ 8000 h at 0.12 a kWh
+  </pre>
+  <p data-pid="3e722f">Laid pipe costs her about 3000 for each metre of length and each metre of width, and the yearly charge for owning it, the money tied up and the upkeep, is a fifth of that. So the pipe costs 600 000 times D a year. The table adds the two for four sizes, in thousands a year.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>width, m</th><th>0.15</th><th>0.20</th><th>0.25</th><th>0.30</th></tr>
+    <tr><th>pumping</th><td>293</td><td>69</td><td>23</td><td>9</td></tr>
+    <tr><th>pipe</th><td>90</td><td>120</td><td>150</td><td>180</td></tr>
+    <tr><th>sum</th><td>383</td><td>189</td><td>173</td><td>189</td></tr>
+  </table></div>
+  <p data-pid="b297a9">The least lies between 0.20 and 0.30. Find it by the slope (14a1): the pipe part has slope a, the pumping part slope −5b over D to the sixth (13f6). The second test (14f2) shows a bottom, and it is the only input where the slope is zero, so it is the least (14f3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the best width">
+T(D) = aD + \tfrac{b}{D^5},\quad a = 600\,000,\ b = 22.2 @@ yearly cost
+T^{\prime}(D) = a - \tfrac{5b}{D^6} = 0 @@ slope of zero (14a1)
+D^6 = \tfrac{5b}{a} \approx 0.000185,\ D \approx 0.239\ \text{m} @@ a sixth root (13h)
+\htmlClass{new}{aD \approx 143\,000 = 5 \times 28\,700} @@ pipe is five times pumping
+  </pre>
+  <p data-pid="2efb1d">Best-width technique: <b>write the pipe’s yearly charge as a times the width and the yearly pumping as b over the width to the fifth; their sum is least where its slope is zero, at the sixth root of 5b over a, and there the pipe costs five times the pumping.</b> It is 14h2’s two parts that pull apart, with the pumping part falling five times as steeply. If laid pipe costs grow as the width to some power n (8chme28), the pipe part at the best width is five over n times the pumping.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·chme.1.1</span><span class="ph understand">understand</span>Why does a pipe have a best width, and how do the pipe’s yearly charge and the pumping cost compare there?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14chme2">
+  <h2 class="sthead"><span class="stno">14chme2</span>A Speed That Hardly Depends on Flow</h2>
+  <p data-pid="c9d854">At Jean’s best width the water moves at 0.1 m³/s over the pipe’s area: about 2.2 m/s. Suppose the plant doubles and she needs 0.2 m³/s. The pumping part b grows as the flow cubed, eight times, so the sixth power of the best width grows eight times and the width by the square root of 2. The area doubles, as the flow did.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the best speed, twice the flow">
+b \propto Q^3,\ D^6 \propto b,\ \text{so } D^2 \propto Q @@ 
+D \approx 0.239 \times 1.414 \approx 0.338\ \text{m} @@ double the flow
+v = \tfrac{0.2}{\pi \times 0.338^2 / 4} \approx 2.2\ \text{m/s} @@ 
+\htmlClass{new}{\text{the best speed does not move with the flow}} @@ 
+  </pre>
+  <p data-pid="d6ae50">From here on, the <i>best speed</i> of a pipe is the speed at its best width. It depends on the price of power, the price of pipe and the density of what flows, each only as a cube root, and not on the flow at all. So designers carry a short table of speeds and size most lines from it in a minute, checking the full sum only for long or costly lines.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>service</th><th>usual best speed, m/s</th></tr>
+    <tr><th>water or thin liquid, pump outlet</th><td>1 to 3</td></tr>
+    <tr><th>pump inlet</th><td>0.5 to 1.5</td></tr>
+    <tr><th>thick oil</th><td>0.5 to 2</td></tr>
+    <tr><th>gas near open-air pressure</th><td>10 to 30</td></tr>
+    <tr><th>steam</th><td>20 to 40</td></tr>
+  </table></div>
+  <p data-pid="feee2d">Two limits cut across the table. Too fast, and a liquid wears elbows away, a pipe rings, and a valve shut quickly sends a hard pressure surge down the line. Too slow, and solids settle out of a slurry, a case 16mech26 takes up. At a pump’s inlet the speed is kept low so the pressure stays above the liquid’s boiling pressure (14mech2). Pipe comes only in set sizes. Jean’s sum is flat near its bottom: 0.25 m costs under 1% more a year than the best, 0.20 m about 10% more. So she lays 0.25 m and has room to grow.</p>
+  <p data-pid="f06772">Best-speed technique: <b>since the pumping cost grows as the flow cubed, the best width grows as the square root of the flow and the best speed stays the same; size a line from a table of best speeds for its service, check it against the wear limit above and the settling or inlet limit below, and round up to a stocked size, since the yearly cost is flat near its least.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·chme.2.1</span><span class="ph understand">understand</span>Why does the best speed in a pipe stay the same when the flow it must carry grows, and what limits it from above and below?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14chme3">
+  <h2 class="sthead"><span class="stno">14chme3</span>Heat Lost Through the Lagging</h2>
+  <p data-pid="a1a6db">Randy’s tank farm sends heavy fuel oil 200 m from a heated tank to the burners. Below about 50 °C the oil is too thick to pump. The line is wrapped in mineral wool under a metal sheet, but on a winter night the air is at −10 °C and the oil would cool and stand still. Water lines freeze, waxy crude sets, molten sulphur turns solid, strong caustic grows crystals: every plant has lines that need heat.</p>
+  <p data-pid="d7520a">Heat leaks through lagging at a rate in proportion to the gap between the pipe and the air (5j). The lagging maker’s table gives the loss for each metre of pipe and each degree of gap, for each pipe size and lagging thickness; for Randy’s line it is 0.3 W. How the loss depends on the thickness, for a round pipe, needs rung 17’s logarithm; here it comes from the table.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s 200 m line">
+50 - (-10) = 60\ ^\circ\text{C} @@ gap at the coldest
+0.3 \times 60 = 18\ \text{W per m} @@ loss per metre
+18 \times 1.1 \approx 20\ \text{W per m} @@ a tenth more for wind and wet
+\htmlClass{new}{20 \times 200 = 4000\ \text{W}} @@ heat the tracing must give
+  </pre>
+  <p data-pid="438b17">From here on, <i>tracing</i> is a source of heat run along a pipe under its lagging to replace what the lagging lets out. It is sized to hold a full, warm line at its temperature, not to warm a cold one: a line that has set is warmed slowly over hours, or cleared beforehand by pushing it through with a thin oil. Valves, pumps and pipe supports leak more than plain pipe, and each gets an extra length of tracer.</p>
+  <p data-pid="13da77">Heat-loss technique: <b>the heat a lagged pipe loses is the maker’s loss per metre per degree times the gap between the held temperature and the coldest air, with a margin for wind and wet lagging, plus allowances for valves and supports; that is the heat the tracing must put back.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·chme.3.1</span><span class="ph understand">understand</span>How is the heat a lagged pipe loses found, and why is tracing sized to hold a line warm rather than to warm a cold one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14chme4">
+  <h2 class="sthead"><span class="stno">14chme4</span>Steam in a Small Tube Alongside</h2>
+  <p data-pid="9e1093">Randy’s plant has steam to spare, so his first choice is a steam tracer: a copper or steel tube about 12 mm across strapped along the bottom of the oil line, under the same lagging. Steam enters at one end, condenses as it gives up heat, and the water leaves through a steam trap that lets water out but holds steam in (8chme105), then returns to the boiler house (8chme106).</p>
+  <p data-pid="36a0fb">Each kilogram of steam that condenses gives up its heat of condensing. At 3.5 bar above the open air the steam condenses at about 148 °C and gives about 2120 kJ for each kilogram (8chme2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s steam">
+4000 \div 2\,120\,000 \approx 0.0019\ \text{kg/s} @@ steam for 4000 W
+0.0019 \times 3600 \approx 6.8\ \text{kg an hour} @@ 
+\htmlClass{new}{200 \div 50 = 4\ \text{circuits}} @@ each about 50 m, with its own trap
+  </pre>
+  <p data-pid="9f6766">A tracer is kept to about 50 m before its own trap, since a long tube fills with water that gives little heat. Laid loose, a tracer touches the pipe along a thin line; set in a heat-carrying paste, it gives several times as much, and a pipe inside a steam-filled outer pipe, used for molten sulphur, gives most of all. The weakness of steam tracing is control: the tube is near 148 °C whatever the weather, so on a mild day the oil is overheated and the steam wasted, and a failed trap that blows steam through wastes far more.</p>
+  <p data-pid="576c53">Steam-tracer technique: <b>find the steam a tracer needs as the heat to be put back over the steam’s heat of condensing; split the line into circuits of limited length, each ending in a trap that returns the water; lay the tube in paste or use a steam-filled outer pipe when more heat is needed.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·chme.4.1</span><span class="ph understand">understand</span>How is the steam a tracer uses found, and why is a long line split into several circuits each with its own trap?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14chme5">
+  <h2 class="sthead"><span class="stno">14chme5</span>A Cable That Turns Itself Down</h2>
+  <p data-pid="9a3e82">For a second line far from the steam mains, Randy fits an electric tracing cable. Inside it, two copper wires run side by side in a strip of plastic filled with fine carbon. Current passes from wire to wire through the carbon. As the strip warms it swells, the carbon grains part, fewer paths remain, and less current flows: the warmer the cable, the less heat it gives.</p>
+  <p data-pid="06bfd7">The maker gives its heat per metre against the pipe’s temperature: 30 W at 0 °C, falling by 0.2 W for each degree. The line loses 0.3 W per metre for each degree above the air. The pipe settles where the two meet, as 14auto54’s flow settled where pump and line met.</p>
+  <pre class="lines" data-k="ember" data-label="this page: where the pipe settles, air at −10 °C">
+30 - 0.2T = 0.3\,(T + 10) @@ cable gives = pipe loses
+27 = 0.5T @@ 
+\htmlClass{new}{T = 54\ ^\circ\text{C}} @@ at least the 50 °C needed
+\text{air at } 10\ ^\circ\text{C}:\ 33 = 0.5T,\ T = 66\ ^\circ\text{C} @@ a mild day runs warmer
+  </pre>
+  <p data-pid="60fa55">From here on, a <i>self-limiting cable</i> is a tracing cable whose heat falls as it warms. It can be cut to length on site, crossed over itself without burning out, and it cannot run hotter than a ceiling set by its plastic. In a zone where a flammable gas may be present (8chme166), that ceiling must lie below the temperature at which the gas could catch (8chme162). A thermostat on the pipe or in the air switches it off on mild days, saving the heat the 66 °C shows is wasted. For higher temperatures, cables of fixed output per metre or metal-sheathed cables with mineral packing are used, always with a thermostat.</p>
+  <p data-pid="2e02a7">Self-limiting technique: <b>the pipe settles where the cable’s heat, falling as it warms, equals the line’s loss, rising as it warms; choose a cable that settles at or above the held temperature on the coldest day, keep its ceiling below what any gas around could stand, and add a thermostat to save heat in mild weather.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·chme.5.1</span><span class="ph understand">understand</span>Where does a pipe with a self-limiting cable settle, and why does it run warmer in mild weather?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14chme6">
+  <h2 class="sthead"><span class="stno">14chme6</span>Counting In, Out and What the Line Holds</h2>
+  <p data-pid="47e2fc">Claire watches a crude oil line 100 km long and 0.5 m across. Meters at each end report the flow, corrected to a standard temperature. If oil leaks out, less arrives than was sent. But less can also arrive because the line is storing oil: when its pressure rises, the oil squeezes up a little and the steel stretches, so the line holds more.</p>
+  <p data-pid="dbeeaa">From here on, the <i>line pack</i> is the oil the line holds at a moment. Its slope in time (13a3) is the rate it is filling. It is read from the pressures and temperatures along the line, using how much the oil squeezes per unit of pressure.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s line, one hour">
+\tfrac{\pi}{4} \times 0.5^2 \times 100\,000 \approx 19\,600\ \text{m}^3 @@ the line’s volume
+19\,600 \times \tfrac{300\,000}{1.5 \times 10^9} \approx 3.9\ \text{m}^3 @@ pressure up 3 bar in the hour
+1200.0 - 1190.0 - 3.9 = 6.1\ \text{m}^3\text{/h} @@ in, less out, less packing
+\htmlClass{new}{6.1 > 5\ \text{m}^3\text{/h set point: alarm}} @@ held over the hour
+  </pre>
+  <p data-pid="dbd75c">Each meter wanders by a small share of the flow, so a small gap means nothing over a minute. Averaged over longer, the wander shrinks and smaller leaks show, but each takes longer to show. So the software runs several windows at once: a large gap over minutes, a small one over hours or days. A balance finds that a leak exists and how large it is; it does not say where.</p>
+  <p data-pid="729f87">Balance technique: <b>a line’s leak rate is the flow in, less the flow out, less the slope of the line pack in time; alarm when it stays above a set point chosen above the meters’ wander, using short windows for large leaks and long windows for small ones.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·chme.6.1</span><span class="ph understand">understand</span>Why can less arrive at the end of a line than was sent without any leak, and how is that allowed for?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14chme7">
+  <h2 class="sthead"><span class="stno">14chme7</span>A Pressure Drop Heard at Both Ends</h2>
+  <p data-pid="8aa4f3">When a line suddenly opens to the outside, the pressure at the hole falls. That drop runs both ways along the oil at the speed of sound in the filled pipe, about 1000 m/s for oil in steel. Pressure sensors at both ends of Claire’s 100 km line, their clocks set from satellite time signals, log the moment it arrives.</p>
+  <p data-pid="1e4ce8">Let the hole be x from the upstream end and the speed be a. The drop reaches the upstream sensor after x over a and the downstream sensor after the rest of the line over a. The difference of the two times gives x.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the drop reaches upstream 20 s first">
+t_2 - t_1 = \tfrac{L - x}{a} - \tfrac{x}{a} = \tfrac{L - 2x}{a} @@ 
+x = \tfrac{L - a\,(t_2 - t_1)}{2} @@ 
+x = \tfrac{100\,000 - 1000 \times 20}{2} @@ 
+\htmlClass{new}{x = 40\,000\ \text{m}} @@ 40 km from the upstream end
+  </pre>
+  <p data-pid="e59897">An error in the speed moves the answer by the error times half the time difference: 20 m/s wrong moves it 200 m. Pumps starting and valves moving make drops too, but these start at a known end, so the software drops any wave that reaches an end sensor first from outside the line. A slow seep makes no sudden drop and is found only by the balance or by patrols. Some lines also carry an optical fibre in the trench that hears the hiss of a leak or the sound of digging along its whole length.</p>
+  <p data-pid="a95164">Pressure-wave technique: <b>a sudden leak sends a pressure drop both ways at the speed of sound in the filled line; from the difference of its arrival times at the two ends, the leak lies at half of the line’s length less that speed times the difference, from the end that heard it first.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·chme.7.1</span><span class="ph understand">understand</span>How do the arrival times of a pressure drop at the two ends of a line locate a leak, and what kind of leak does it miss?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14chme8">
+  <h2 class="sthead"><span class="stno">14chme8</span>A Pig Through the Line</h2>
+  <p data-pid="42da90">Every few years Claire sends a pig through the line: a plug that fills the bore and is pushed along by the oil itself. It is loaded into a launcher, a short wide barrel with a door, beside the line; valves turn the flow behind it and push it into the line. At the far end a receiver catches it. A cleaning pig has rubber cups and brushes that sweep out wax and water. An inspection pig carries sensors and a recorder.</p>
+  <p data-pid="c033b5">One inspection pig carries strong magnets that fill the steel wall with magnetism. Where the wall has thinned, the magnetism cannot all pass and some leaks out around the thin spot, where sensors catch it. Another sends sound into the wall and times the echo from its inner and outer faces: the sound crosses the wall twice.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one echo, and the wall over time">
+5900 \times 0.0000034 \div 2 \approx 0.010\ \text{m} @@ sound in steel, echo 3.4 µs
+(9.2 - 8.6) \div 8 = 0.075\ \text{mm a year} @@ two runs eight years apart
+(8.6 - 6.0) \div 0.075 \approx 35\ \text{years} @@ until 6.0 mm, the least allowed
+\htmlClass{new}{\text{next run well before half of that}} @@ 
+  </pre>
+  <p data-pid="51a0f7">From here on, a <i>wall reader</i> is an inspection pig that measures the pipe’s wall from inside as it travels. Other pigs read dents and bends with fingers on the bore, or map the line’s path with motion sensors. The least wall the line is allowed comes from the pressure it must hold; where a spot is thinning faster, the pipe is repaired or the pressure lowered. Lines with tight bends or changes of bore cannot pass a pig, and are tested instead by filling them with water at a pressure above working and watching for any fall. An electric current fed to the steel from buried metal, or from a power source, keeps the outside from rusting where the coating fails.</p>
+  <p data-pid="f50b34">Pig technique: <b>launch a plug that fills the bore and let the flow carry it to a receiver; a cleaning pig sweeps the line, a wall reader maps the wall by escaping magnetism or by echo times; compare runs to find how fast each spot thins, and repair or inspect again well before it reaches the least wall its pressure allows.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·chme.8.1</span><span class="ph understand">understand</span>How does an inspection pig find where a pipe’s wall is thinning, and how do two runs set when to look again?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14chme9">
+  <h2 class="sthead"><span class="stno">14chme9</span>Moves to Watch Out For</h2>
+  <p data-pid="3a3632">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{widest pipe: least pumping, so least cost}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the pipe’s yearly charge grows with width; find where the slope of the sum is zero (14chme1)
+\text{at the best width, pipe and pumping cost the same}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the pumping part falls as the fifth power, so the pipe costs five times the pumping (14chme1)
+\text{twice the flow, so twice the width}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the width grows as the root of the flow, keeping the best speed (14chme2)
+\text{size the tracing to warm a set line}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; tracing holds a full warm line; a set line is cleared or warmed slowly (14chme3)
+\text{in} - \text{out} = \text{leak}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; take away the slope of the line pack too (14chme6)
+x = a\,(t_2 - t_1)\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the leak lies at half of the length less that product (14chme7)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·chme.9.1</span><span class="ph understand">understand</span>Which move above forgets that a line can store more of what it carries, and what term puts it right?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">14·chme.10.1</span><span class="tagq">do</span>Choose a flow, a length, a price of power and a price of laid pipe, and find the width at which the yearly cost is least and the speed it gives.</div>
+  <div class="chq"><span class="chid">14·chme.10.2</span><span class="tagq">make</span>Make a tracing plan for a line of your choosing: its held temperature, its coldest air, its loss per metre per degree, and either the steam it needs or the cable that settles above the held temperature.</div>
+  <div class="chq"><span class="chid">14·chme.10.3</span><span class="tagq">converse</span>At the best width the pipe costs five times the pumping. Decide whether a width at which the pipe costs five times the pumping must be the best width, and give a reason.</div>
+  <div class="chq"><span class="chid">14·chme.10.4</span><span class="tagq">edge</span>Say where a pressure-wave system places a leak that opens exactly at one end of the line, and what a sudden pump start at that end looks like to it.</div>
+  <div class="chq"><span class="chid">14·chme.10.5</span><span class="tagq">open</span>Small seeps from long buried lines can go unseen for weeks. Say what you would measure, and where, to find a seep too small for any balance to show.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r14meas8.html">← 14·meas8 · how is the sea measured?</a><a href="r14inde.html">14·inde · how many cavities should a mould have? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="7724d6">The best width is the <b>economic pipe diameter</b> or <b>optimum pipe diameter</b>, and the best speed the <b>economic velocity</b>; the head lost follows the <b>Darcy-Weisbach equation</b> with the <b>Darcy friction factor</b>, and the yearly charge for owning plant is the <b>annual capital charge</b>. Stocked sizes are <b>nominal pipe sizes</b>, and the pressure surge from a quick valve is <b>water hammer</b>. Tracing is <b>trace heating</b> or <b>heat tracing</b>, for <b>freeze protection</b> or <b>process temperature maintenance</b>; lagging is <b>thermal insulation</b>. The steam tube is a <b>steam tracer</b>, the paste <b>heat transfer cement</b>, and the steam-filled outer pipe a <b>steam jacket</b> or <b>jacketed pipe</b>. The self-limiting cable is a <b>self-regulating heating cable</b>, its plastic a <b>conductive polymer</b> with a <b>positive temperature coefficient</b>; others are <b>constant wattage</b> and <b>mineral insulated</b> (MI) cables, and the ceiling is checked against the gas’s <b>temperature class</b> (T class). Watching a line is <b>pipeline leak detection</b>; the balance is a <b>mass balance</b> or <b>volume balance</b> method, part of <b>computational pipeline monitoring</b>, and the line’s contents <b>line pack</b>. The heard drop is the <b>negative pressure wave</b> method, and the fibre <b>distributed acoustic sensing</b>. The plug is a <b>pipeline pig</b>, sent by a <b>pig launcher</b> to a <b>pig receiver</b> (together <b>pig traps</b>); an inspection pig is an <b>intelligent pig</b> or <b>smart pig</b> for <b>in-line inspection</b> (ILI), using <b>magnetic flux leakage</b> (MFL) or <b>ultrasonic testing</b>, and the dent reader is a <b>caliper pig</b>. A line no pig can pass is <b>unpiggable</b>; the water test is a <b>hydrostatic test</b>, the current against rust <b>cathodic protection</b>, and the whole practice <b>pipeline integrity management</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="a29878">Henry Darcy and Julius Weisbach set out the rubbing law for pipes in the middle of the 1800s. Raymond Genereaux published a method for the economic pipe size in 1937, and later design books turned it into tables of economic velocity. Steam tracing of lines is older than electric tracing; self-regulating polymer cables came into use in the early 1970s. Pigs were used to clean pipelines from the early 1900s, and the name is often said to come from the squeal of early pigs in the line. Magnetic inspection pigs appeared in the 1960s and ultrasonic ones later. Leak detection by balance and by pressure waves spread with computer control of pipelines from the 1970s and 1980s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

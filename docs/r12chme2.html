@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12·chme2 · How Are a Mixture’s Gas and Liquid Properties Predicted?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r12chme.html">← 12·chme how is natural gas made ready for the pipeline?</a><a href="r12concl.html">next: 12·∎ conclusion →</a></p>
+  <div class="tags"><span class="tag vcls">separations</span><span class="tag chme">12·chme2 · chemical engineering</span></div>
+  <h1>How Are a Mixture’s Gas and Liquid Properties Predicted?</h1>
+  <p data-pid="265c3b">How are a mixture’s gas and liquid properties predicted? A column designer needs the temperature a liquid mix boils at, and the vapour over it, before any still is built; a pipeline owner needs to know how much gas a pipe or a cavern really holds at a pressure where 9chem3’s law has failed. Nobody can measure every mix at every pressure. Designers predict instead, from a few tabled numbers for each pure substance. This page reads two simple rules for liquid mixes, one for the main part and one for a thin dissolved part, then two corrections that bend the gas law into a rule for gas and liquid alike, and last a way to treat a mixture as one pretend substance. It uses 9chem10’s pushes that add, 5chem29’s dissolved gas, 9chem55’s squeeze factor, 12chem33’s end point and 12chem34’s two curves, and 12e’s trap to solve what has no formula.</p>
+  <p class="gesture" data-pid="b9351a">For a liquid mix, give each part its share of its own pure vapour push, and add. For a thin dissolved gas, use its own constant instead. For a gas squeezed hard, give its molecules room of their own and a pull on each other, and solve the cubic that results by trapping a root. For a mixture, blend each part’s constants by its share and treat the blend as one substance.</p>
+</header>
+
+<section class="class step" data-step="12chme21">
+  <h2 class="sthead"><span class="stno">12chme21</span>A Liquid Mix Pushes Share by Share</h2>
+  <p data-pid="849582">Randy designs a column to part benzene from toluene, two liquids so alike that their molecules mix without favour. Its feed is a liquid with 4 molecules in 10 benzene (5chem28’s mole fraction). At what temperature does it boil under the open air, and what vapour comes off first?</p>
+  <p data-pid="b7fcf1">In such a mix, each part’s molecules escape only from their own share of the surface. So each part pushes with its share times its pure vapour push (6chem23) at that temperature, and the pushes add (9chem10). From here on, a mix is <i>like-minded</i> when this holds.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>°C</th><th>90</th><th>95</th><th>100</th></tr>
+    <tr><td>pure benzene, kPa</td><td>136.1</td><td>156.9</td><td>180.0</td></tr>
+    <tr><td>pure toluene, kPa</td><td>54.2</td><td>63.6</td><td>74.2</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s feed, the whole push">
+90:\ 0.4(136.1) + 0.6(54.2) = 86.9 @@ below 101.3
+100:\ 0.4(180.0) + 0.6(74.2) = 116.5 @@ above: a trap (12e)
+95:\ 0.4(156.9) + 0.6(63.6) = 100.9 @@ below: trap [95, 100]
+\htmlClass{new}{95 + 5 \times \tfrac{0.4}{15.6} \approx 95.1\ ^\circ\text{C}} @@ straight line (8bio51)
+  </pre>
+  <p data-pid="c1d9a5">The whole push rises steadily with temperature, so by 12a5 it meets the open air’s 101.3 kPa somewhere in the trap, and only once. That is the mix’s boiling point, on 12chem34’s lower curve. The vapour’s shares are each part’s push over the whole: benzene’s is 0.4 times about 157.5, over 101.3, about 0.62. The first vapour is richer in what boils more easily, as 12chem34 found by measurement.</p>
+  <p data-pid="8115de">Like-minded technique: <b>in a liquid mix of alike molecules, each part pushes with its share of the liquid times its pure vapour push, and the pushes add; the mix boils where the sum meets the pressure above it, found by trapping the temperature between a sum too low and a sum too high, and each part’s share of the vapour is its push over the whole</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·chme2.1.1</span><span class="ph understand">understand</span>How do the pure vapour pushes of the parts give the boiling temperature of a liquid mix and the make-up of its first vapour?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12chme22">
+  <h2 class="sthead"><span class="stno">12chme22</span>A Thin Gas Dissolved: The Other End of the Curve</h2>
+  <p data-pid="71114d">Jean runs boilers, and the water fed to them must hold almost no oxygen, which pits hot steel. Water from air holds oxygen by 5chem29’s rule: the dissolved share is in proportion to oxygen’s own push above it. For oxygen in water at 25 °C, the push in kPa is about 4 400 000 times oxygen’s share of the liquid’s molecules.</p>
+  <pre class="lines" data-k="ember" data-label="this page: oxygen from open air, 25 °C">
+21 \div 4\,400\,000 \approx 0.0000048 @@ oxygen’s share of the molecules
+\times 55.5\text{ mol of water per L} @@ about 0.00026 mol/L
+\htmlClass{new}{\times 32\text{ g/mol} \approx 8.5\text{ mg/L}} @@ measured: about 8.3
+  </pre>
+  <p data-pid="02bfd6">Set this beside footing 1. The water itself is nearly pure, so it pushes with almost its whole pure vapour push: the like-minded rule. The thin oxygen pushes in proportion to its share too, but with its own constant, far larger than any vapour push it has as a pure liquid. From here on, the like-minded rule is the <i>main-part end</i> and 5chem29’s rule the <i>thin-part end</i> of one curve. A real mix follows the first for the part that is nearly pure and the second for a part that is thin; in between it strays, and 12chem34’s touching point is a sign of large straying, which later rungs measure.</p>
+  <p data-pid="838662">Jean’s deaerator uses the thin-part end. Feed water sprays into the top of a vessel full of steam at a little above open air’s pressure; it heats to boiling, and steam rising through trays sweeps the oxygen out of a small vent. With the space above almost all steam, oxygen’s own push there falls to a tiny share of the whole (9chem10), and the dissolved oxygen falls in the same proportion, to a few thousandths of a milligram per litre.</p>
+  <p data-pid="b67b3b">Two-ends technique: <b>for the part of a mix that is nearly pure, use its share times its pure vapour push; for a part that is thin, use its share times its own measured constant; design a stripper by lowering the thin part’s own push above the liquid, and expect a real mix to stray from both rules between the ends</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·chme2.2.1</span><span class="ph understand">understand</span>Why does a thin dissolved part follow a different constant from the one the main part follows, and how does a stripper use that?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12chme23">
+  <h2 class="sthead"><span class="stno">12chme23</span>Two Corrections to the Gas Law</h2>
+  <p data-pid="eaf163">Claire’s plant presses carbon dioxide at 40 °C and 8000 kPa, just past its end point of about 31 °C and 7400 kPa (12chem33). 9chem3’s law gives its density as 0.135 g per mL; 12chem33 gave the measured value, about 0.28. The law is out by a factor of two, as 9chem7 warned near liquid.</p>
+  <p data-pid="887698">Two things are missing. Molecules take room themselves, so the space they move in is less than the vessel. And they pull on each other, so each strikes the wall a little more softly; the pull grows with the crowd round it, and the blows with the crowd near the wall, so the loss grows as the crowd squared. With v the volume of one mole, b its molecules’ own room and a the pull’s strength:</p>
+<div class="eqline c6" data-tex="P = \dfrac{RT}{v - b} - \dfrac{a}{v^2}"></div>
+  <p data-pid="34079b">The two constants are chosen so the curve’s end point falls at the measured one. Why that gives these formulas needs rung 13’s slope of a slope; here they are used. For carbon dioxide they give a about 366 kPa L² per mol² and b about 0.043 L per mol.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s gas">
+a = \tfrac{27 R^2 T_c^2}{64 P_c},\ \ b = \tfrac{R T_c}{8 P_c} @@ T_c, P_c: the end point
+\text{solve for } v \text{ at } 313\text{ K}, 8000\text{ kPa} @@ a cubic (footing 4)
+\htmlClass{new}{\approx 0.285\text{ g per mL}} @@ measured about 0.28
+  </pre>
+  <p data-pid="5f7acf">Two-corrections technique: <b>correct the gas law by taking the molecules’ own room from the volume and a pull that grows as the crowd squared from the pressure; fix the two constants from the substance’s end point, and the rule then serves near and past the end point where the plain law fails</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·chme2.3.1</span><span class="ph understand">understand</span>What two features of real molecules does the corrected gas law add, and why does the pull term grow as the square of the crowd?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12chme24">
+  <h2 class="sthead"><span class="stno">12chme24</span>Solving the Cubic for the Squeeze Factor</h2>
+  <p data-pid="67f305">Sarah’s pipeline holds methane at 100 bar and 25 °C, and she needs 9chem55’s squeeze factor Z without a table. Plant programs use two improved forms of footing 3’s rule. Each makes the pull depend on temperature through a tabled number for each substance, its <i>shape factor</i> from here on, read from how its vapour push behaves well below its end point; round molecules like methane have one near 0.</p>
+<div class="eqline c6" data-tex="P = \dfrac{RT}{v - b} - \dfrac{a\,\alpha(T)}{v^2 + 2bv - b^2}"></div>
+  <p data-pid="997930">That is the second form, used more for liquids; the first has v(v + b) below the line. Written for Z, each is a cubic: Z³ plus three terms. For Sarah’s methane the coefficients come from a, α and b at her pressure and temperature. Only 12e’s trap is needed, and a cubic has a root by 12e8.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s methane, second form">
+Z^3 - 0.892Z^2 + 0.0791Z - 0.0228 = 0 @@ 
+Z{=}0.75:\ -0.043;\ \ Z{=}0.875:\ +0.033 @@ a trap
+0.8125:\ -0.011;\ \ 0.84375:\ +0.010 @@ 
+0.828:\ -0.001;\ \ 0.836:\ +0.004 @@ 
+\htmlClass{new}{Z \approx 0.830} @@ the first form gives 0.867
+  </pre>
+  <p data-pid="b23fad">Measured tables put methane here near 0.85, between the two. Below a substance’s end temperature the cubic can have three roots between 0 and the gas law’s value: the smallest is the liquid, the largest the vapour, and the middle one describes nothing real. Plant programs solve such cubics thousands of times for each flowsheet, which is why a cubic, with no harder function inside, was chosen.</p>
+  <p data-pid="dbf393">Cubic technique: <b>write the corrected gas law with a temperature-dependent pull as a cubic in the squeeze factor, find its coefficients from the tabled end point and shape factor, and trap its root; with three roots, take the largest for vapour and the smallest for liquid</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·chme2.4.1</span><span class="ph understand">understand</span>Why is the squeeze factor found by trapping a root, and which root belongs to the liquid and which to the vapour?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12chme25">
+  <h2 class="sthead"><span class="stno">12chme25</span>A Mixture Read as One Pretend Substance</h2>
+  <p data-pid="5211ff">Terry’s gas is 90% methane, 6% ethane and 4% propane by molecules, at 70 bar and 15 °C. One tabled end point will not do. But gases at the same fraction of their own end temperature and end pressure behave nearly alike, with nearly the same squeeze factor. From here on, a gas’s <i>end ratios</i> are its temperature over its end temperature and its pressure over its end pressure. Give the mix a pretend end point, each part’s value weighted by its share:</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s pretend end point">
+0.90(190.6) + 0.06(305.3) + 0.04(369.8) @@ 
+\approx 204.7\text{ K} @@ pretend end temperature
+0.90(4599) + 0.06(4872) + 0.04(4248) @@ 
+\approx 4601\text{ kPa} @@ pretend end pressure
+\htmlClass{new}{288.15 \div 204.7 \approx 1.41,\ \ 7000 \div 4601 \approx 1.52} @@ end ratios
+  </pre>
+  <p data-pid="3f8c0e">A chart of measured squeeze factors drawn against the two end ratios then gives Z, or footing 4’s cubic does with the pretend constants. Plant programs go one step finer: they blend the constants themselves, b as a share-weighted sum and the square root of a likewise, then square it, with a small tabled correction for each unlike pair. For Terry’s gas the pretend end point gives Z about 0.806, the blended constants 0.800; methane alone would give 0.849, and counting his gas as methane would miss about 6% of it.</p>
+  <p data-pid="02025f">The pretend end point is only a scale. It is not where the mix’s curves really meet: 12chme1’s envelope has its own end point, found by solving the cubic for both phases together.</p>
+  <p data-pid="9e179d">Pretend-substance technique: <b>gases at the same end ratios have nearly the same squeeze factor, so give a mixture a pretend end temperature and pressure, each part’s value weighted by its share, and read the squeeze factor at the mixture’s end ratios; or blend each part’s constants by share and solve the cubic; never take the pretend end point as the mixture’s true one</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·chme2.5.1</span><span class="ph understand">understand</span>Why can one chart of squeeze factors serve many gases, and what does a mixture need before it can be read from it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12chme26">
+  <h2 class="sthead"><span class="stno">12chme26</span>Moves to Watch Out For</h2>
+  <p data-pid="fb1ff8">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the mix boils at the shares’ average}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; trap the temperature where the pushes sum to the pressure (12chme21)
+\text{vapour shares} = \text{liquid shares}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the vapour is richer in what boils more easily (12chme21)
+\text{thin gas: share} \times \text{pure push}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a thin part pushes by its own constant (12chme22)
+\text{gas law at } 8000\text{ kPa near the end point}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; near the end point it is out by a factor of two (12chme23)
+\text{take the middle root}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; largest for vapour, smallest for liquid; the middle is nothing real (12chme24)
+\text{pretend end point} = \text{true end point}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it is only a scale for the chart (12chme25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·chme2.6.1</span><span class="ph understand">understand</span>Which move above treats a thin dissolved gas as if it followed the rule for the main part of a mix, and what rule should it follow?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">12·chme2.7.1</span><span class="tagq">do</span>Choose two alike liquids and a share, look up their pure vapour pushes, and trap the boiling temperature of the mix at the open air’s pressure and the make-up of its first vapour.</div>
+  <div class="chq"><span class="chid">12·chme2.7.2</span><span class="tagq">make</span>Make up a cubic in the squeeze factor with three roots between zero and one, trap each, and say which belongs to which phase.</div>
+  <div class="chq"><span class="chid">12·chme2.7.3</span><span class="tagq">converse</span>Gases at the same end ratios have nearly the same squeeze factor. Decide whether two gases with the same squeeze factor at some condition must be at the same end ratios, and give a reason.</div>
+  <div class="chq"><span class="chid">12·chme2.7.4</span><span class="tagq">edge</span>Say what footing three’s corrected law becomes when the volume is very large beside the molecules’ own room, and why.</div>
+  <div class="chq"><span class="chid">12·chme2.7.5</span><span class="tagq">open</span>No cubic predicts liquid densities and vapour pushes equally well for every substance. Say what you would compare, and over which substances, to decide which form a plant program should use for a new mix.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r12chme.html">← 12·chme · how is natural gas made ready for the pipeline?</a><a href="r12concl.html">12·∎ · conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="4ad994">The like-minded mix is an <b>ideal solution</b>, its rule <b>Raoult’s law</b>, and the thin-part rule <b>Henry’s law</b> with its <b>Henry’s law constant</b>; the boiling point of a mix is its <b>bubble point</b>, and a part’s vapour share over its liquid share its <b>K-value</b> or <b>equilibrium ratio</b>. All of this is <b>vapour-liquid equilibrium</b> (VLE). The straying of real mixes is measured by <b>activity coefficients</b>, and the vessel that strips oxygen is a <b>deaerator</b>. The corrected gas law is the <b>van der Waals equation</b>, with <b>van der Waals constants</b> a and b; a rule of this family is a <b>cubic equation of state</b>. The first improved form is the <b>Soave-Redlich-Kwong</b> (SRK) equation, the second the <b>Peng-Robinson</b> (PR) equation; the shape factor is the <b>acentric factor</b>, ω, and α(T) the <b>alpha function</b>. The squeeze factor is the <b>compressibility factor</b> Z, and the roots the <b>liquid root</b> and <b>vapour root</b>. The end point is the <b>critical point</b>, the end ratios the <b>reduced temperature</b> and <b>reduced pressure</b>, and the idea that gases at the same end ratios behave alike the <b>principle of corresponding states</b>. The pretend end point is the <b>pseudo-critical point</b>, its share-weighted form <b>Kay’s rule</b>, and the chart for natural gas the <b>Standing-Katz chart</b>; sour gases get the <b>Wichert-Aziz correction</b>. Blending constants are <b>mixing rules</b>, the one taught here the <b>van der Waals one-fluid mixing rule</b>, with <b>binary interaction parameters</b> k<sub>ij</sub>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="79ea38">François-Marie Raoult published his law of vapour pressure lowering in 1887, and William Henry his law of dissolved gases in 1803. Johannes Diderik van der Waals gave his equation in his 1873 thesis, and the principle of corresponding states in 1880. Otto Redlich and Joseph Kwong published their equation in 1949, and Giorgio Soave his change of it in 1972. Ding-Yu Peng and Donald Robinson published theirs in 1976. Kenneth Pitzer defined the acentric factor in 1955. W. B. Kay gave his rule in 1936, and Marshall Standing and Donald Katz their chart in 1942.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

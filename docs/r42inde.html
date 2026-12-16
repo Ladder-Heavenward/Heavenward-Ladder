@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·inde · Should Machines Be Grouped by Kind or by Product?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42chme.html">← 42·chme where should a simulator cut the recycle loops?</a><a href="r42inde2.html">next: 42·inde2 how do you order jobs when each changeover depends on the last? →</a></p>
+  <div class="tags"><span class="tag vcls">layout and handling</span><span class="tag inde">42·inde · industrial engineering</span></div>
+  <h1>Should Machines Be Grouped by Kind or by Product?</h1>
+  <p data-pid="c3d7af">Should machines be grouped by kind or by product? A shop can stand all its saws together, all its presses together, all its welders together, and send every part wherever it needs to go; or it can stand one saw, one press and one welder in a row for each product. 5logi rated pairs for closeness and sorted a grid into machine groups, and 18inde2 swapped departments to shorten the moves. This page chooses the kind of layout first: it draws machines as dots and part flows as links (42a), reads a line as a path, a shop of departments as a web and a set of cells as a web cut into clusters, bends a line so its ends meet, and builds lines whose links can be changed and whose stages carry spare machines.</p>
+  <p class="gesture" data-pid="9240ec">Draw the machines as dots and every part’s route as links. A path wants a line, a web wants departments, a web that falls into clusters wants cells, and a product too big to move becomes the one dot everything visits. Then bend the path so its ends meet, and give each stage more than one machine, so that output is the smallest cut (42f3) and a new product is new links on the same dots.</p>
+</header>
+
+<section class="class step" data-step="42inde1">
+  <h2 class="sthead"><span class="stno">42inde1</span>A Path or a Web</h2>
+  <p data-pid="793acf">Randy’s plant makes steel brackets on five kinds of machine: a band saw, a punch press, a press brake that bends, a welding robot and a paint booth. One bracket, for a car maker, is made in great numbers, always in that order. Three others are made in small batches, each by its own route.</p>
+  <p data-pid="69558c">Draw each machine as a dot and join two dots by a link when parts go from one to the other, marked with the trips a week. The big bracket alone makes a path. The four brackets together make a web: 8 of the 10 possible pairs of machines (42a) carry parts.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s routes">
+\text{saw} - \text{press} - \text{brake} - \text{weld} - \text{paint} @@ the big bracket: a path
+\text{saw} - \text{brake} - \text{paint} @@ second
+\text{press} - \text{weld} - \text{paint} @@ third
+\text{saw} - \text{press} - \text{paint} @@ fourth
+\htmlClass{new}{8 \text{ links of } \tbinom{5}{2} = 10} @@ a dense web
+  </pre>
+  <p data-pid="06f373">A path is best laid out as a line, its machines in route order, each link a short hand-over by conveyor or chute: a product layout. A web cannot be laid as a line, since some product would have to travel backwards; so like machines are grouped into departments, and each part goes by fork truck or cart to whichever department it needs next: a process layout. Its moves are long and cross, and its cost is trips times distance, 5logi’s fifth footing, but any new part can be routed without moving a machine.</p>
+  <p data-pid="dbd71b">Path-or-web technique: <b>draw each machine or department as a dot and each part flow as a link weighted by its trips; when one product with steady high volume makes a path, lay the machines in a line in route order, a product layout; when many products in small volumes make a dense web, group the machines by kind, a process layout, trading long moves for freedom to route any part.</b> Randy gives the big bracket its own line and leaves the three others in departments.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·inde.1.1</span><span class="ph understand">understand</span>What does a part-flow graph look like for one high-volume product, and for many low-volume ones, and which layout suits each?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42inde2">
+  <h2 class="sthead"><span class="stno">42inde2</span>Clusters, and the Product That Stays Put</h2>
+  <p data-pid="adb047">Jean’s shop makes sixty kinds of small shaft and flange in a process layout. 5logi7’s grid sorting shows that the parts fall into two families. Drawn as a graph, the web falls into two clusters: lathes, a spline cutter and a grinder carry the shafts; a second lathe, a drill and a mill carry the flanges. Only one link crosses between them: some flanges need the grinder.</p>
+  <p data-pid="1b94ce">From here on, a <i>cell</i> is a cluster of different machines set close together, usually in a U, to make one family of parts start to finish. The cut between two cells is the set of links crossing it (42f1), and each trip on a crossing link is a part leaving its cell. Jean can live with it, or buy a second grinder to remove the link.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the crossing link">
+\text{crossing trips} = 40 \text{ a week} @@ flanges to the grinder
+40 \times 50 \times 52 \text{ min} \approx 1730 \text{ h a year} @@ a cart, waiting and handling
+\htmlClass{new}{\text{compare with a small grinder’s yearly cost}} @@ remove the link, or keep it
+  </pre>
+  <p data-pid="316aac">Some products are too big to move: a power transformer, a ship’s hull block, a large press frame. Then the product is one dot and the welders, cranes, test sets and crews come to it, each joined to it by a link: a star. This is a fixed-position layout, and the planning is of the order in which crews and tools visit the dot.</p>
+  <p data-pid="953f23">Cell-cut technique: <b>when the part-flow web falls into clusters joined by few links, set each cluster of different machines together as a cell making one family from start to finish; the links crossing the cut between cells are trips that leave a cell, each removed only by buying another machine; and when the product cannot move, it becomes the centre of a star, a fixed-position layout, with machines and crews brought to it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·inde.2.1</span><span class="ph understand">understand</span>What do the links crossing the cut between two cells stand for, and what can remove one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42inde3">
+  <h2 class="sthead"><span class="stno">42inde3</span>Bend the Line So Its Ends Meet</h2>
+  <p data-pid="6f693e">Jean lays out her shaft cell. Eight stations stand at a pitch of 1.5 m. One worker loads each raw bar at the first station and takes each finished shaft from the last, so that one part goes in only when one comes out and the cell never fills up, the pull of 4inde2’s first footing. In a straight row, that worker walks the length of the cell and back every cycle.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the walk between the two ends">
+\text{straight: } 7 \times 1.5 = 10.5 \text{ m each way} @@ 
+21 \text{ m a cycle at } 1 \text{ m/s} = 21 \text{ s} @@ 
+\text{U, legs } 2 \text{ m apart: } 2 \text{ m each way} @@ four stations a leg
+\htmlClass{new}{4 \text{ m a cycle} = 4 \text{ s}} @@ the ends face each other
+  </pre>
+  <p data-pid="58d697">The path of stations is the same; only its drawing on the floor changes. A worker’s round is a cycle through the stations they tend (42a2). In a straight row a short round can only take a run of neighbours. In a U it can also take stations facing each other across the gap, so there are more ways to split the stations among workers, and a split that fits the beat (5logi2) is easier to find.</p>
+  <p data-pid="a2ee85">A long assembly line of fifty stations does not fit a square hall as one row. It is folded into rows joined by curved conveyor or turntables at the ends, a serpentine line, which fits the floor, brings the end back near the start so empty carriers have a short way home, and lets a worker step between neighbouring rows.</p>
+  <p data-pid="b80d9e">Bent-line technique: <b>bend a line into a U so its two ends sit side by side: one worker can then tend the entry and the exit, letting a part in only as one leaves, with a short walk, and workers’ rounds can take stations facing each other as well as neighbours; fold a long line into a serpentine to fit the floor and bring its end back near its start.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·inde.3.1</span><span class="ph understand">understand</span>What does bending a line into a U change about a worker’s round, and why does it make the stations easier to share among workers?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42inde4">
+  <h2 class="sthead"><span class="stno">42inde4</span>Same Dots, New Links</h2>
+  <p data-pid="a3fcda">Terry’s plant machines pump housings. A transfer line built for one housing, fixed tools at fixed stations joined by one fixed conveyor, is a path that can never change. A flexible system, every machine able to make every feature and a robot cart linking any machine to any other, is a complete graph, 42j1’s K with every pair linked, and costs a great deal for freedom never used.</p>
+  <p data-pid="f20265">Terry buys something between: machine tools built from modules, a spindle head that can be swapped for one with more or fewer spindles, fixtures on standard plates, and short conveyors and gantry loaders that bolt between any two machines. From here on, a <i>relinkable line</i> is one whose machines are dots that keep their place while the links between them, and some modules on them, are changed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two housings on the same dots">
+\text{small: mill} \to \text{drill} \to \text{wash} @@ one route
+\text{large: mill} \to \text{bore} \to \text{drill} \to \text{wash} @@ a new link through the bore
+\htmlClass{new}{\text{change: links and heads, not machines}} @@ a weekend, not a year
+  </pre>
+  <p data-pid="580f8f">Such a line is designed round a family of parts, not one part and not every part. Its modules and links are made to fit together quickly and to be checked quickly after each change, so that a bad route is found before it makes many bad parts.</p>
+  <p data-pid="72c8bf">Relink technique: <b>design a line round a family of parts from machines built of swappable modules and links that can be moved; a new product mix is then a new set of links, and a few new modules, on the same dots, between the fixed path of a transfer line and the complete graph of a fully flexible system.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·inde.4.1</span><span class="ph understand">understand</span>How does a relinkable line sit between a fixed transfer line and a fully flexible system, when each is drawn as a graph?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42inde5">
+  <h2 class="sthead"><span class="stno">42inde5</span>Spare Machines in Each Stage</h2>
+  <p data-pid="ea4a26">Terry’s housing line has three stages: milling, drilling, boring. Each stage holds more than one identical machine, and a gantry loader can carry a part from any machine of one stage to any machine of the next. The stages are columns of dots, and every dot of a stage is linked to every dot of the next.</p>
+  <p data-pid="902bf6">Each machine has a capacity in parts an hour. Parts flow from the store to the finished rack, and the largest flow is the smallest cut (42f3). With the gantries never the limit, the smallest cut runs through a stage, so the line’s output is the smallest stage total.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s stages">
+2 \times 30,\ \ 3 \times 15,\ \ 2 \times 25 @@ machines times parts an hour
+\min(60, 45, 50) = 45 @@ the smallest cut
+\text{add a drill: } \min(60, 60, 50) = 50 @@ the cut moves
+\text{one mill down: } \min(30, 45, 50) = 30 @@ slower, not stopped
+\htmlClass{new}{2 \times 3 \times 2 = 12 \text{ routes}} @@ each must make good parts
+  </pre>
+  <p data-pid="96ed31">If instead each mill fed only its own drill in a fixed lane, one mill down would stop its whole lane. The cross links keep output when a machine fails. Their price is that a part can take any of twelve routes, so a fault on one machine shows as a fault on only some parts; each part carries a record of its route so that a bad machine can be traced.</p>
+  <p data-pid="ee5c0d">Spare-stage technique: <b>give each stage several machines and link every machine of a stage to every machine of the next; output is then the smallest stage capacity, the smallest cut, and grows by adding one machine at that stage; a machine down slows its stage without stopping the line; and every route through the stages must be traceable, since each part may take any of them.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·inde.5.1</span><span class="ph understand">understand</span>Why is the output of a line with several machines in each stage set by its smallest stage, and what do links between every machine of neighbouring stages buy and cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42inde6">
+  <h2 class="sthead"><span class="stno">42inde6</span>Moves to Watch Out For</h2>
+  <p data-pid="5028fb">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{many products, low volume: a line}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a dense web cannot be one path; group by kind (42inde1)
+\text{one crossing link, so the cells are useless}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; price its trips against another machine (42inde2)
+\text{a U changes the order of the stations}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the path is the same; only its shape on the floor (42inde3)
+\text{every machine linked to every other}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; freedom never used; link for a family of parts (42inde4)
+\text{output} = \text{sum of the stages}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it is the smallest stage, the smallest cut (42inde5)
+\text{fixed lanes, so a failure costs one machine}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; without cross links it stops its whole lane (42inde5)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·inde.6.1</span><span class="ph understand">understand</span>Which move above adds the stages of a line where it should take the smallest, and what does the largest-flow rule say instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·inde.7.1</span><span class="tagq">do</span>Draw the part-flow graph for a few products of a shop you know, and say whether it is a path, a web or a web of clusters.</div>
+  <div class="chq"><span class="chid">42·inde.7.2</span><span class="tagq">make</span>Make a layout of stages with several machines each, and find its output, the stage to grow, and what one machine down costs.</div>
+  <div class="chq"><span class="chid">42·inde.7.3</span><span class="tagq">converse</span>A product layout suits a part-flow graph that is a path. Decide whether every shop whose flows make a path should use a product layout, thinking of volume, and give a reason.</div>
+  <div class="chq"><span class="chid">42·inde.7.4</span><span class="tagq">edge</span>Say what a cell becomes when its family shrinks to one part, and what a process layout becomes when every part visits every department in the same order.</div>
+  <div class="chq"><span class="chid">42·inde.7.5</span><span class="tagq">open</span>Splitting a part-flow web into cells with as few crossing trips as possible, with cells of limited size, is hard for large shops. Say how you would search for a good split and how you would know it was good enough.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42chme.html">← 42·chme · where should a simulator cut the recycle loops?</a><a href="r42inde2.html">42·inde2 · how do you order jobs when each changeover depends on the last? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="7a37e4">A path laid in route order is a <b>product layout</b> or <b>line layout</b>; departments of like machines are a <b>process layout</b> or <b>functional layout</b>; cells are a <b>cellular layout</b> in <b>cellular manufacturing</b>, from <b>group technology</b>, with <b>part families</b> and <b>machine groups</b>, the crossing parts <b>exceptional elements</b> and the crossing links <b>intercell moves</b>; a star is a <b>fixed-position layout</b>. Matching layout to volume and variety is the <b>product-process matrix</b>, and the whole choice is a <b>plant layout study</b>. The bent line is a <b>U-shaped line</b> or <b>U-line</b>, the worker’s round a <b>walking route</b>, one part in for one out <b>one-piece flow</b> with <b>standard work in process</b>, and the folded line a <b>serpentine line</b>. The fixed path is a <b>dedicated manufacturing line</b> or <b>transfer line</b>; the complete graph a <b>flexible manufacturing system</b> (<b>FMS</b>); the relinkable line a <b>reconfigurable manufacturing system</b> (<b>RMS</b>), built from <b>reconfigurable machine tools</b>, with the traits <b>modularity, integrability, customized flexibility, scalability, convertibility and diagnosability</b>. Stages with several machines are <b>parallel machines</b> in a line with <b>crossovers</b>, served by <b>gantry loaders</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="9a9f7b">Sergei Mitrofanov set out group technology in the Soviet Union in 1959, and John Burbidge developed production flow analysis for finding cells in the 1960s and 1970s. Robert Hayes and Steven Wheelwright drew the product-process matrix in 1979. U-shaped lines spread with the Toyota Production System and were described in English by Yasuhiro Monden in 1983. Yoram Koren and colleagues at the University of Michigan named and described reconfigurable manufacturing systems in 1999, after a research centre for them opened there in 1996.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

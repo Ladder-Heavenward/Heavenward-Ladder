@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·chme12 · How Hot Does a Reactor Get When Nothing Cools It?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17chme11.html">← 17·chme11 how does a catalyst surface do its work, and how is it measured?</a><a href="r17chme13.html">next: 17·chme13 how is hydrogen made from natural gas? →</a></p>
+  <div class="tags"><span class="tag vcls">reactors and catalysis</span><span class="tag chme">17·chme12 · chemical engineering</span></div>
+  <h1>How Hot Does a Reactor Get When Nothing Cools It?</h1>
+  <p data-pid="f15b0c">How hot does a reactor get when nothing cools it? A reaction that gives out heat warms the gas that carries it, and a warmer gas reacts faster still. In a bed with no cooling the temperature climbs in step with the share converted, along a straight line; in a cooled reactor it settles where heat made meets heat taken away, unless the cooling is too weak, and then it runs away. This page draws that straight line for a stack of beds, packs the pellets and counts the push to drive gas through them, sets heat made against heat removed on one chart, finds the exact point where a cooled reactor tips over, and follows the hot spot along a tube of catalyst. It uses 13chem27’s no-cooling rise, 17chem71’s barrier energy, 17f’s slope of exp, 13a7’s tangent line, 9chme21’s contact beds, 8chme20’s heat made in the volume and lost through the wall, and 8chme17’s relief.</p>
+  <p class="gesture" data-pid="83e352">Draw two things against temperature: the heat the reaction makes, a curve that bends ever more steeply upward, and the heat the cooling takes, a straight line from the coolant’s temperature. Where they cross the reactor settles, if the line is the steeper there. If the line can only touch the curve, the reactor is at the edge, and that happens when it runs about R T squared over E above its coolant. Without cooling, the temperature simply climbs along a line with the share converted.</p>
+</header>
+
+<section class="class step" data-step="17chme121">
+  <h2 class="sthead"><span class="stno">17chme121</span>A Straight Line From Share Converted to Temperature</h2>
+  <p data-pid="82d9e5">Mike’s acid plant (9chme21) feeds gas at 420 °C, about a tenth of it sulphur dioxide, into the first catalyst bed, which has no cooling. Every mole that turns gives out the same heat, and all of it stays in the gas. So, as 13chem27 found for a batch, the rise is the heat given out over the heat the gas needs per degree, and it grows in step with the share converted.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s first bed, per mole of gas">
+\text{full rise} = \tfrac{0.10 \times 99\,000}{34} \approx 290\,^\circ\text{C} @@ heat per mole SO₂ ÷ heat capacity
+T = 420 + 290\,X @@ X: share converted
+\htmlClass{new}{X = 0.62:\ T = 420 + 180 = 600\,^\circ\text{C}} @@ near the most it can hold
+  </pre>
+  <p data-pid="a5b645">From here on, the <i>no-cooling line</i> is the straight line that a bed without cooling follows on a chart of share converted against temperature; its slope is one over the full rise. A feed weaker in the reacting gas has a smaller rise and a steeper line. Since the gas can hold less product as it heats (9chme21), the line runs into the curve of the most the gas can hold, and the bed stops gaining.</p>
+  <p data-pid="4694e3">So the beds and coolers of 9chme21 draw a staircase on the chart: up a no-cooling line to near the curve, then straight back to the left at the same share as the gas is cooled, then up a parallel line again. Mike’s gas is cooled to 440 °C and climbs in the second bed to about 85% converted at 507 °C, and so on, each step shorter. No-cooling-line technique: <b>in a bed without cooling the temperature rises from its inlet value by the full rise times the share converted, the full rise being the heat given out per mole of feed over the heat the feed needs per degree; stack beds with coolers between so the path is a staircase of parallel lines that stays below the spoiling temperature and close to the curve of the most the gas can hold</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chme12.1.1</span><span class="ph understand">understand</span>Why does the temperature of a bed without cooling rise in a straight line with the share converted, and what sets the slope of that line?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chme122">
+  <h2 class="sthead"><span class="stno">17chme122</span>Pellets Packed in a Bed, and the Push to Drive Gas Through</h2>
+  <p data-pid="5b91f8">Mike’s beds are packed beds: pellets poured onto a grid, the gas pushed through the gaps. The push lost grows with the bed’s depth, with the gas speed, and steeply as the pellets shrink, because small pellets leave small, winding gaps. In the fast flow of most beds it grows about as the square of the speed and as one over the pellet size; the full rule is in rung 24 (24chem46).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s bed, fast flow">
+\text{push lost} \propto L\,u^2 / d @@ depth, speed, pellet size
+3 \to 6\text{ mm}:\ 0.40 \to 0.20\text{ bar} @@ twice the size
+\htmlClass{new}{\text{speed up } 20\%:\ 0.20 \times 1.44 \approx 0.29} @@ bar
+  </pre>
+  <p data-pid="f218b8">Every bar of push is paid by the blower or compressor, all year. But larger pellets have less skin for their mass and longer pores, so less of each pellet works (17chme111). The designer’s answers: shapes that are large but thin-walled, rings, pellets with several holes, or ribbed stars; and wide, shallow beds. Ammonia converters and some other large units send the gas sideways through a ring of catalyst, from an outer gap to a central pipe, so the path is short and the area large.</p>
+  <p data-pid="cfc246">From here on, a <i>packed bed</i> is a fixed bed of pellets the gas passes through. Packing must be even: a loose patch passes more gas, which then sees less catalyst. Tubes of a bed must be at least about eight pellets across so gas does not race down the wall, and in reactors of thousands of tubes each tube is filled by measured pour and its push checked with a test rig until all agree. Packed-bed technique: <b>the push lost through a packed bed grows with depth, about as the square of the speed and as one over the pellet size; choose shapes that keep pellets large outside but thin inside, beds wide and shallow or flowing sideways, and pack every tube to the same push</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chme12.2.1</span><span class="ph understand">understand</span>Why do designers choose rings and holed pellets for packed beds instead of simply smaller or larger solid ones?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chme123">
+  <h2 class="sthead"><span class="stno">17chme123</span>Heat Made Against Heat Removed</h2>
+  <p data-pid="cf1658">Evita’s reactor is a stirred tank fed steadily, with a cooling jacket at a fixed temperature. Suppose the feed is barely used up, so the strength in the tank hardly changes. Then the heat made each second is the heat per mole times the rate, and the rate constant grows with temperature as e to the minus E over RT (17chem71): a curve that rises ever more steeply.</p>
+  <p data-pid="c584b9">The heat taken each second is the wall’s pass rate times its area times the gap to the coolant (13chem27): a straight line, zero at the coolant’s temperature, rising with a slope of UA. From here on, the <i>heat chart</i> shows both against the tank’s temperature. The tank settles where they cross.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s heat chart">
+\text{made: } Q\,V\,C\,k_0\,e^{-E/RT} @@ heat per mole × volume × strength × rate constant
+\text{removed: } U A\,(T - T_c) @@ straight line from the coolant
+\htmlClass{new}{\text{steady where made} = \text{removed}} @@ 
+  </pre>
+  <p data-pid="fa0513">Usually they cross twice. At the lower crossing the line is steeper than the curve: if the tank warms a little, removal outruns making and it cools back, so it is steady. At the upper crossing the curve is the steeper (13a’s slopes): a little warmer and making outruns removal, so the tank runs away, upward. Raise the coolant’s temperature and the line slides right; at some point it only touches the curve, and beyond that there is no lower crossing at all. From here on, <i>runaway</i> is that state, heat made outrunning heat removed at every temperature above the coolant’s.</p>
+  <p data-pid="abc826">Heat-chart technique: <b>set the heat a reaction makes, which climbs ever more steeply with temperature, against the heat the cooling removes, a straight line from the coolant’s temperature; the reactor holds where they cross with the line the steeper, and runs away where the curve is the steeper or where the line no longer meets the curve</b>. When the feed is used up as it heats, the curve flattens again and a tank can have three crossings, in rung 26 (26chem2).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chme12.3.1</span><span class="ph understand">understand</span>On a chart of heat made and heat removed against temperature, why is one crossing steady and the other not?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chme124">
+  <h2 class="sthead"><span class="stno">17chme124</span>The Touching Point: How Far Above the Coolant Is Safe</h2>
+  <p data-pid="0ce0a1">At the edge, the line just touches the curve: equal values and equal slopes. Near the coolant’s temperature the curve can be simplified. One over T is close to its tangent line (13a7), so the rate constant at a few degrees above the coolant is its value at the coolant times e to the power of a scaled rise.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the touching point, step by step">
+\tfrac{1}{T} \approx \tfrac{1}{T_c} - \tfrac{T - T_c}{T_c^2} @@ tangent line (13a7)
+k(T) \approx k(T_c)\,e^{\theta},\ \ \theta = \tfrac{T - T_c}{\Delta T_*} @@ ΔT* = R Tc² ÷ E, the scaled step
+\text{made } q_0 e^{\theta},\ \ \text{removed } L\,\theta @@ L = UA × ΔT*
+q_0 e^{\theta} = L\theta,\ \ q_0 e^{\theta} = L @@ values, then slopes (17f)
+\htmlClass{new}{\theta = 1,\ \ q_0 = L / e} @@ the edge
+  </pre>
+  <p data-pid="cd9593">So the edge comes when the heat made at the coolant’s temperature reaches the cooling for one scaled rise over e, and there the reactor sits exactly R T squared over E above its coolant. From here on, the <i>safe rise</i> is that gap. A reactor running steadily more than about the safe rise above its coolant is past the edge or near it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a tube bed, per m³, coolant at 500 K">
+\Delta T_* = 8.314 \times 500^2 \div 100\,000 \approx 20.8\text{ K} @@ E = 100 kJ/mol
+q_0 \text{ limit} = 20\,000 \times 20.8 \div e \approx 153\text{ kW} @@ UA per m³: 20 000 W/K
+\text{design: } 120\text{ kW at } 500\text{ K} @@ safe
+\htmlClass{new}{\text{coolant } 510\text{ K}:\ 120 \times 1.60 = 192\text{ kW}} @@ over the edge
+  </pre>
+  <p data-pid="d31429">Ten degrees on the coolant took a safe tube over the edge. Plants therefore hold the coolant’s temperature tightly, trip the feed when a bed’s temperature climbs faster than a set rate, and fit relief sized for the worst case (8chme17). Touching-point technique: <b>near the coolant’s temperature the heat made grows as e to the power of the rise over R T squared over E; the cooled reactor is at the edge when the heat made at the coolant’s temperature equals the wall’s cooling for that rise, divided by e, and it then runs that rise above the coolant; keep well inside, and guard the coolant’s temperature</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chme12.4.1</span><span class="ph understand">understand</span>What sets the safe rise of a cooled reactor above its coolant, and why does a small rise in coolant temperature matter so much near the edge?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chme125">
+  <h2 class="sthead"><span class="stno">17chme125</span>The Hot Spot Along a Cooled Tube</h2>
+  <p data-pid="47b19d">Claire’s plant makes ethylene oxide by burning part of ethylene with oxygen on silver pellets packed in thousands of narrow tubes, each about 12 m long, set in a shell of boiling coolant. The boiling sets the coolant’s temperature, and the pressure on the steam drum sets the boiling (8chme2), so the operator holds the shell to a degree by holding a pressure.</p>
+  <p data-pid="61a49d">Along each tube the gas warms from the inlet, since fresh feed makes heat faster than the wall removes it; reaches a greatest temperature, the <i>hot spot</i>; then cools toward the shell as the reactant thins. Each slice of tube is a small 17chme124: the hot spot sits a certain gap above the coolant, and if the gap nears the safe rise, a small change in the shell or the feed makes the hot spot leap and the tube can run away.</p>
+  <pre class="lines" data-k="ember" data-label="this page: cooling per m³ of bed rises as tubes narrow">
+\text{wall per volume} = 4 \div d @@ tube of width d
+d = 40\text{ mm}: 100\ \text{m}^2/\text{m}^3 @@ 
+\htmlClass{new}{d = 25\text{ mm}: 160\ \text{m}^2/\text{m}^3} @@ UA and the limit 1.6 times
+  </pre>
+  <p data-pid="54648e">So designers use narrow tubes for strongly heat-giving reactions, mix plain pellets with the catalyst at the inlet end so the heat is made more slowly where the feed is strongest, and grade the activity up along the tube. Several tubes carry long sheaths with thermocouples at many heights to find the hot spot. Hot-spot technique: <b>in a cooled tube the temperature rises to a hot spot and falls as the reactant is used; keep the hot spot well under the safe rise above the coolant by narrowing the tubes, diluting the catalyst where the feed is strongest, and holding the coolant’s temperature by the pressure of its boiling; watch it with thermocouples along chosen tubes</b>. Phthalic and maleic anhydride plants use the same tubes in a shell of molten salt.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chme12.5.1</span><span class="ph understand">understand</span>Why does a cooled tube of catalyst have a hot spot, and what can a designer change to keep it well below the edge?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chme126">
+  <h2 class="sthead"><span class="stno">17chme126</span>Moves to Watch Out For</h2>
+  <p data-pid="df236e">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a weaker feed gives the same rise}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the full rise is in proportion to the reacting share (17chme121)
+\text{smaller pellets: more surface, no cost}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the push grows as one over the size (17chme122)
+\text{the upper crossing is steady too}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; there the curve is steeper than the line (17chme123)
+\text{a few degrees on the coolant is harmless}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; near the edge it multiplies the heat made (17chme124)
+\text{wider tubes cool as well}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; wall per volume is four over the width (17chme125)
+\text{the hottest point is at the inlet}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the hot spot lies down the tube (17chme125)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chme12.6.1</span><span class="ph understand">understand</span>Which move above forgets that the heat made rises as e to the power of the rise near the coolant, and what does the touching point give?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·chme12.7.1</span><span class="tagq">do</span>Plot a curve that grows as e to the power of its input and a straight line from a point on the axis, slide the line along, and find where it just touches the curve.</div>
+  <div class="chq"><span class="chid">17·chme12.7.2</span><span class="tagq">make</span>Make up a feed, its heat per mole and its heat capacity, draw its no-cooling line, and lay out a staircase of beds and coolers that stays under a chosen spoiling temperature.</div>
+  <div class="chq"><span class="chid">17·chme12.7.3</span><span class="tagq">converse</span>A reactor past the edge has no lower crossing on its heat chart. Decide whether a reactor whose chart has no lower crossing must be past the edge, and give a reason.</div>
+  <div class="chq"><span class="chid">17·chme12.7.4</span><span class="tagq">edge</span>Say what the touching-point rule gives as the barrier energy grows very large, and what that says about reactions most sensitive to warmth.</div>
+  <div class="chq"><span class="chid">17·chme12.7.5</span><span class="tagq">open</span>The safe rise treats the reactant as barely used up. Say what you would measure on a tube reactor to learn how much margin the using-up of feed adds in practice.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17chme11.html">← 17·chme11 · how does a catalyst surface do its work, and how is it measured?</a><a href="r17chme13.html">17·chme13 · how is hydrogen made from natural gas? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="30913b">A bed without cooling is an <b>adiabatic reactor</b>, the no-cooling line the <b>adiabatic operating line</b>, the full rise the <b>adiabatic temperature rise</b>, the curve of the most the gas can hold the <b>equilibrium conversion curve</b>, and the beds with coolers <b>multi-bed adiabatic reactors</b> with <b>interstage cooling</b> or <b>cold-shot quench</b>; the topic is <b>non-isothermal reactors</b> and their <b>energy balance</b>. The packed bed is a <b>fixed-bed reactor</b> or <b>packed bed reactor</b>; the push lost is the <b>pressure drop</b>, given by the <b>Ergun equation</b>; the sideways bed is a <b>radial-flow reactor</b>, the gas racing down the wall <b>wall channelling</b>, and the tube check a <b>pressure-drop test</b> after <b>catalyst loading</b>. The heat chart is the <b>Semenov diagram</b> of <b>heat generation</b> and <b>heat removal</b> lines; the edge is the <b>Semenov criterion</b>, with the <b>Semenov number</b> held below one over e; the scaled rise and the simplification of one over T are the <b>Frank-Kamenetskii approximation</b>, and the safe rise R T squared over E the <b>critical temperature difference</b>. Runaway is <b>thermal runaway</b>, and the plant’s guards <b>high-temperature trips</b>, <b>rate-of-rise alarms</b> and <b>emergency relief</b>. The cooled tube reactor is a <b>multitubular reactor</b> or <b>shell-and-tube reactor</b>, its sensitivity <b>parametric sensitivity</b>, the diluted inlet <b>catalyst dilution</b> or <b>activity grading</b>, and the sheaths <b>multipoint thermocouples</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="0d53af">Nikolay Semenov set out the balance of heat made against heat lost for gases that heat themselves in 1928, and shared the 1956 Nobel prize in chemistry. David Frank-Kamenetskii simplified the warming law to a power of e in the 1930s and 1940s. Sabri Ergun published his rule for the push through packed beds in 1952. Olaf Bilous and Neal Amundson, and later Barkelew, studied the sensitivity of tube reactors in the 1950s. Silver-catalysed ethylene oxide in shell-and-tube reactors came into use in the 1930s, and multi-bed converters with interstage cooling in sulphuric acid plants in the early 1900s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

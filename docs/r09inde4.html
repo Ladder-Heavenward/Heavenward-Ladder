@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9·inde4 · How Do You Scale Up a Mixer?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r09inde3.html">← 9·inde3 how much air must a workshop move and supply?</a><a href="r09inde5.html">next: 9·inde5 how is a powder sorted by size, or grown into granules? →</a></p>
+  <div class="tags"><span class="tag vcls">process machines</span><span class="tag inde">9·inde4 · industrial engineering</span></div>
+  <h1>How Do You Scale Up a Mixer?</h1>
+  <p data-pid="1dd6ab">How do you scale up a mixer? A recipe that mixes well in a pilot tank of a few dozen litres must mix the same way in a plant tank sixty times bigger, a powder blend proved in a small drum must be made by the tonne, and a dairy that wants finer drops must know what each extra bar of pressure buys. 8chme3 met the machines one by one. This page sizes them: the power a stirrer draws, which number to keep the same as a tank grows, tumbling shells and travelling blades for powders and pastes, fixed blades in a melt line, and the pressure a drop smasher needs for a given drop. Each is a power law of 9e5, run forwards or backwards with 9f6’s fractional powers and 8f’s roots.</p>
+  <p class="gesture" data-pid="56d90f">Write the machine’s job as a power law first: power against speed and width, fling against turns and radius, layers against elements, drop size against pressure. Then decide which quantity must stay the same between the small machine and the big one, and solve the law for the setting that keeps it.</p>
+</header>
+
+<section class="class step" data-step="9inde41">
+  <h2 class="sthead"><span class="stno">9inde41</span>The Power a Stirred Tank Draws</h2>
+  <p data-pid="b1b577">Mike’s plant blends a thin cleaning liquid in a steel tank 2 m across, filled 2 m deep. Down the middle hangs a shaft from a motor and gearbox on top; at its foot is a flat disc carrying six flat upright blades, 0.6 m across, a third of the tank’s width. Four upright strips stand at the wall, each about a tenth of the tank’s width. Without them the whole liquid would spin round as one, sink into a funnel in the middle and hardly mix.</p>
+  <p data-pid="5a2064">From here on, the <i>power number</i> of a stirrer is the number that turns its speed and width into the power it draws: power is the power number, times the liquid’s density, times the turns a second cubed, times the width to the fifth power. In a thin, swirling liquid with wall strips it is fixed for each shape of blade: about 5 for Mike’s flat blades, about 1.3 for four blades tilted at 45°, about 0.3 for thin curved blades shaped like a wing.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s tank at 1.5 turns a second">
+P = N_p\,\rho\,n^3 D^5 @@ power, in watts
+= 5 \times 1000 \times 1.5^3 \times 0.6^5 @@ 
+1.5^3 = 3.375,\ \ 0.6^5 \approx 0.0778 @@ powers (9e5)
+\htmlClass{new}{P \approx 1310 \text{ W}} @@ about 1.3 kW at the shaft
+  </pre>
+  <p data-pid="c8b2a5">The powers are steep. Twice the speed draws 2 cubed, 8 times the power; a blade twice as wide draws 2 to the fifth, 32 times. So the width is chosen first and the speed trimmed after. The motor is sized somewhat above the shaft power, since the gearbox and the shaft seal take their share. In a liquid many times thicker than water (9chme44), the stir no longer swirls and the power number rises as the speed falls; the charts that give it there are drawn on the scales of rung 17’s logarithms.</p>
+  <p data-pid="8c185f">Stirring-power technique: <b>a stirrer in a tank with wall strips draws a power equal to its power number times the liquid’s density times the turns a second cubed times its width to the fifth; the power number is fixed by the blade’s shape while the liquid swirls, so the width is the strongest lever, then the speed.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·inde4.1.1</span><span class="ph understand">understand</span>Why is a stirrer’s width a stronger lever on its power than its speed, and what do the strips at the wall of a stirred tank do?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9inde42">
+  <h2 class="sthead"><span class="stno">9inde42</span>Which Number to Keep When the Tank Grows</h2>
+  <p data-pid="4d2b3c">Before building that tank, Mike tried the recipe in a pilot tank 0.5 m across, a quarter of the width, with the same shape in every part: blades 0.15 m across turning 4 times a second. The liquid was even in a few minutes. Every length of the plant tank is 4 times the pilot’s, so its volume is 4 cubed, 64 times. The question is how fast the big blades must turn.</p>
+  <p data-pid="4764e0">Three answers are used, each keeping one thing the same. Power per volume goes as the turns cubed times the width to the fifth, over the width cubed: the turns cubed times the width squared. The rim speed of 8chme33 goes as the turns times the width. Or the turns a second could simply be kept.</p>
+  <pre class="lines" data-k="ember" data-label="this page: scale every length by 4">
+\tfrac{P}{V} \propto n^3 D^5 / D^3 = n^3 D^2 @@ power per volume
+n^3 D^2 \text{ kept} \Rightarrow n \propto D^{-2/3} @@ fractional power (9f6)
+n_2 = 4 \times 4^{-2/3} = \tfrac{4}{\sqrt[3]{16}} \approx \tfrac{4}{2.52} @@ a root (8f4)
+\htmlClass{new}{n_2 \approx 1.59 \text{ turns a second}} @@ same power per volume
+\text{rim speed kept: } n_2 = \tfrac{4}{4} = 1,\ \tfrac{P}{V} \times \tfrac{1}{4} @@ gentler
+\text{turns kept: } n_2 = 4,\ \tfrac{P}{V} \times 4^2 = 16 @@ far too costly
+  </pre>
+  <p data-pid="7f4fee">From here on, <i>same shape</i> scale-up keeps every ratio of lengths, and the <i>kept number</i> is the one quantity held equal. Keep the power per volume where the job is to blend, to keep solids lifted off the floor or to spread gas, so Mike’s tank turns at about 1.6 a second and draws 64 times the pilot’s power. Keep the rim speed where the blades must not tear something soft, such as growing crystals. Even at equal power per volume the big tank takes longer to turn its contents over, so the blending time is measured again at the first full batch.</p>
+  <p data-pid="dffb17">Scale-up technique: <b>build the big mixer in the same shape as the small one, choose the one quantity the job needs kept, power per volume for blending or rim speed for gentleness, write it as a power law in turns and width, and solve for the big machine’s turns; at equal power per volume the turns go as the width to the minus two thirds and the power as the volume.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·inde4.2.1</span><span class="ph understand">understand</span>Why must a mixer that grows in width turn more slowly, and how does the choice of what to keep the same decide how much more slowly?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9inde43">
+  <h2 class="sthead"><span class="stno">9inde43</span>Tumbling a Powder in a Turning Shell</h2>
+  <p data-pid="bf6c27">Joy’s plant blends dry spice mixes in a shell made of two steel cylinders joined at a point like the letter V. It turns end over end on a level axle. Each turn the powder splits into the two legs and falls back together at the point, so it is cut and joined again without any blade touching it. No blade means fragile flakes stay whole and the shell is easy to wash. For a powder that clumps, a bar with small knives can spin inside along the axle.</p>
+  <p data-pid="4c27d2">The shell is filled about half to two thirds full, so the powder has room to fall. From here on, a <i>tumbler</i> is such a turning shell, and its <i>working fill</i> is the share of its volume the batch may take. Joy’s plant shell holds 2000 L, and her spice mix has a bulk density (8chme51) of 0.6 kg a litre.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s plant tumbler">
+0.6 \times 2000 = 1200 \text{ L} @@ working fill
+1200 \times 0.6 = 720 \text{ kg a batch} @@ bulk density (8chme51)
+  </pre>
+  <p data-pid="988bb1">Her lab tumbler has arms 0.2 m from the axle and turns 30 times a minute; the plant’s arms are 0.8 m. The powder must fall the same way in both, so the fling from turning, compared with gravity, is kept, as with 8chme62’s riding speed. The fling goes as the turns squared times the radius, so the turns go as one over the square root of the radius.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the same fall, four times the radius">
+n^2 R \text{ kept} \Rightarrow n \propto R^{-1/2} @@ fractional power (9f6)
+n_2 = 30 \times \sqrt{\tfrac{0.2}{0.8}} = 30 \times \tfrac{1}{2} @@ square root (8f)
+\htmlClass{new}{n_2 = 15 \text{ turns a minute}} @@ 
+300 \text{ turns: lab } 10 \text{ min, plant } 20 \text{ min} @@ the same turns, twice the time
+  </pre>
+  <p data-pid="b6b092">Tumbler technique: <b>blend free-running powders without blades by turning a shell end over end, filled to about half or two thirds so the powder can fall; scale it up with the same shape at the turns that keep the fling against gravity, which go as one over the square root of the radius, and blend for about the same number of turns, which takes longer in the bigger shell.</b> Grains of very different sizes still separate if tumbled too long (8chme34).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·inde4.3.1</span><span class="ph understand">understand</span>Why does a bigger tumbling blender turn more slowly, and why is it filled only part way?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9inde44">
+  <h2 class="sthead"><span class="stno">9inde44</span>A Blade That Travels Round the Bowl</h2>
+  <p data-pid="1f2321">Terry’s plant makes a thick sealant paste in batches. It is far too stiff for a stirrer and too sticky to tumble. His mixer has two upright blades hanging from a head; each spins on its own shaft while both travel round the bowl, so between them they pass through every part of it, and scrapers on the head wipe the wall. The head is lowered onto the bowl and sealed, and a pump draws the air out so the paste has no bubbles.</p>
+  <p data-pid="486045">The bowl stands on wheels. When a batch is done, the head lifts and the bowl is rolled to a press, where a plate fitting the bowl pushes down and drives the paste out through a valve into drums. From here on, a <i>travelling-blade mixer</i> is such a machine, and a <i>change bowl</i> is a bowl that can be rolled away. Each bowl holds 400 L and is filled to three quarters, 300 L, so the blades sweep it all.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one batch, minutes">
+\text{load } 15,\ \text{mix } 45,\ \text{press } 30,\ \text{clean } 20 @@ 
+\text{one bowl: } 15 + 45 + 30 + 20 = 110 @@ mixer waits for the bowl
+\tfrac{480}{110} \approx 4 \text{ batches a shift} @@ rounded down
+\text{two bowls: mixer busy } 15 + 45 = 60 @@ press and clean meanwhile
+\htmlClass{new}{\tfrac{480}{60} = 8 \text{ batches a shift}} @@ twice the paste
+  </pre>
+  <p data-pid="cf1bb4">With two bowls, the mixer works on one while the other is pressed out and cleaned; that takes 50 minutes, less than the 60 the mixer needs, so the mixer sets the pace. If pressing and cleaning ever took longer than loading and mixing, the press would set it instead, and a third bowl would help.</p>
+  <p data-pid="d61ec1">Travelling-blade technique: <b>mix a paste too stiff to stir with blades that spin on their own shafts while travelling round the bowl, under vacuum, filled to a set share so the blades sweep it all; put the bowl on wheels so emptying and cleaning one bowl overlaps mixing in another, and the batches a shift are the shift over the longer of the mixer’s steps and the bowl’s other steps.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·inde4.4.1</span><span class="ph understand">understand</span>Why does a mixer with bowls that roll away make more batches in a shift, and what sets its pace?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9inde45">
+  <h2 class="sthead"><span class="stno">9inde45</span>Fixed Blades Between an Extruder and Its Die</h2>
+  <p data-pid="a09472">Randy’s line makes coloured plastic pipe. A screw extruder melts clear pellets with a little colour concentrate, and the melt leaves the screw streaky: hotter and darker in some places than others. Between the screw and the die he fits a short pipe of fixed blades (8chme31). The melt is so thick that it never swirls, so only splitting and folding can even it out.</p>
+  <p data-pid="81f60e">A twisted blade splits each layer in two. Another kind of element is a lattice of crossed bars set at an angle, which cuts the stream into many strips at once and turns them over. From here on, an element’s <i>split count</i> is how many layers it makes of each one. After n elements of split count b the layers multiply by b to the power n, a step that multiplies (9h1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: 4000 layers wanted">
+\text{layers} \propto b^n @@ steps that multiply (9h1)
+b = 2:\ 2^{12} = 4096 @@ 12 twisted elements
+b = 4:\ 4^6 = 4096 @@ say, a lattice element
+\htmlClass{new}{6 \text{ lattice elements}} @@ half the length
+  </pre>
+  <p data-pid="b61a2b">Each element is about one to one and a half pipe widths long. The lattice elements are shorter in total but each pushes back harder, and the extruder must make that pressure on top of the die’s, which warms the melt. Folding also carries hot melt from the middle to the cool wall, so the melt reaches the die at one temperature as well as one colour, and the pipe’s wall comes out even.</p>
+  <p data-pid="2b80c2">Element technique: <b>in a melt or thick stream that cannot swirl, the layers grow by the element’s split count to the power of the number of elements, so choose the fewest elements of a kind whose count to that power reaches the layers needed; elements that split more each are shorter in total but push back harder, and the pressure and warming they cost must be within the pump’s or extruder’s reach.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·inde4.5.1</span><span class="ph understand">understand</span>How is the number of fixed elements chosen when elements of different kinds split each layer into different numbers of layers?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9inde46">
+  <h2 class="sthead"><span class="stno">9inde46</span>What Each Bar of Pressure Buys</h2>
+  <p data-pid="6daf08">Evita’s dairy pushes its milk through the drop smasher of 8chme32 at 200 bar, and the fat drops leave about 0.5 µm across. She wants finer drops for a cream that must not rise for months. Trials on drop smashers show the drop size falls as the pressure to about the minus 0.6 power: higher pressure helps, but less and less.</p>
+  <pre class="lines" data-k="ember" data-label="this page: drop size against pressure">
+d \propto p^{-0.6} \Rightarrow p \propto d^{-1/0.6} = d^{-5/3} @@ run backwards (9f4)
+\text{half the drop: } p \times 2^{5/3} @@ 
+2^{5/3} = 2 \times \sqrt[3]{4} \approx 2 \times 1.59 \approx 3.17 @@ a root (8f4)
+\htmlClass{new}{p \approx 635 \text{ bar}} @@ over three times the pressure
+  </pre>
+  <p data-pid="f62674">From here on, the <i>pressure law</i> of a drop smasher is the power law of drop size against pressure, found by trial on that valve and liquid. Pressure costs power: the pump’s power is the pressure times the flow (8auto23). Evita runs 10 m³ an hour, about 0.0028 m³ a second, and 200 bar is 20 million pascals.</p>
+  <pre class="lines" data-k="ember" data-label="this page: pump power">
+20\,000\,000 \times 0.0028 \approx 56\,000 \text{ W} @@ 200 bar: 56 kW
+\htmlClass{new}{56 \times 3.17 \approx 177 \text{ kW}} @@ 635 bar
+  </pre>
+  <p data-pid="76d7f2">All that power ends as heat in the milk, and the valve, pump and seals wear faster at high pressure. So she weighs the longer shelf life against more than three times the power. Pressure-law technique: <b>fit the drop size to a power of the pressure, about the minus 0.6, from trials; run the law backwards to find the pressure for a target size, and price it by the pump power, pressure times flow, which rises in proportion to the pressure while the drop size falls ever more slowly.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·inde4.6.1</span><span class="ph understand">understand</span>Why does each further rise in a drop smasher’s pressure buy a smaller gain in drop size, and how is the pressure for a target size found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9inde47">
+  <h2 class="sthead"><span class="stno">9inde47</span>Moves to Watch Out For</h2>
+  <p data-pid="041d3c">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{double the stirrer speed, double the power}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; power goes as the speed cubed: 8 times (9inde41)
+\text{tank without wall strips}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the liquid spins as one and hardly mixes (9inde41)
+\text{bigger tank, same turns a second}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; power per volume grows as the width squared (9inde42)
+\text{fill the tumbler to the top}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the powder needs room to fall; fill half to two thirds (9inde43)
+\text{one bowl, so the mixer waits}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a change bowl overlaps pressing with mixing (9inde44)
+\text{double the pressure, half the drop}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; size goes as pressure to the minus 0.6; about 3.2 times is needed (9inde46)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·inde4.7.1</span><span class="ph understand">understand</span>Which move above forgets that power per volume grows when a mixer is made bigger at the same speed, and what should be kept the same instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">9·inde4.8.1</span><span class="tagq">do</span>Choose a blade shape, liquid density, speed and width, find a stirrer’s power, then scale it up in the same shape at equal power per volume and find the big machine’s turns and power.</div>
+  <div class="chq"><span class="chid">9·inde4.8.2</span><span class="tagq">make</span>Make up the steps of a batch on a travelling-blade mixer, and find the batches a shift with one, two and three change bowls.</div>
+  <div class="chq"><span class="chid">9·inde4.8.3</span><span class="tagq">converse</span>A larger tumbler turns more slowly than a small one of the same shape. Decide whether a tumbler that turns more slowly must be larger, and say what else could set its turns.</div>
+  <div class="chq"><span class="chid">9·inde4.8.4</span><span class="tagq">edge</span>Say what happens to the power of a stirrer scaled up at the same turns a second as the width grows without end, and why no plant does it.</div>
+  <div class="chq"><span class="chid">9·inde4.8.5</span><span class="tagq">open</span>No one rule says how blending time grows as a stirred tank is scaled up for every liquid and blade. Say what you would measure on two pilot tanks of different sizes to predict it for a third.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r09inde3.html">← 9·inde3 · how much air must a workshop move and supply?</a><a href="r09inde5.html">9·inde5 · how is a powder sorted by size, or grown into granules? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="22460c">The power number is the <b>power number</b> N<sub>p</sub>, and the law P = N<sub>p</sub>ρn³D⁵ the <b>impeller power equation</b>; it is constant in the <b>turbulent</b> range, and its change in thick liquids is plotted against the <b>impeller Reynolds number</b> on a <b>power curve</b>. The flat-bladed disc is the <b>Rushton turbine</b>, the tilted blades a <b>pitched blade turbine</b>, the wing-shaped blades a <b>hydrofoil impeller</b>, and the wall strips <b>baffles</b>; the funnel is a <b>vortex</b>. Same-shape scale-up is <b>geometric similarity</b>; keeping power per volume is <b>constant P/V</b> scale-up and keeping rim speed <b>constant tip speed</b> scale-up; the time to even the batch is the <b>blend time</b> or <b>mixing time</b>. The tumbler is a <b>tumble blender</b>, the V-shaped one a <b>V-blender</b> or <b>twin-shell blender</b>, others the <b>double-cone blender</b> and the <b>bin blender</b>; the knife bar is an <b>intensifier bar</b>, and the ratio of fling to gravity the <b>Froude number</b>. The travelling-blade mixer is a <b>planetary mixer</b>, with two blades a <b>double planetary mixer</b>, the change bowl a <b>change can</b>, and the press a <b>discharge press</b>. The fixed blades are a <b>static mixer</b>; the twisted kind are <b>helical elements</b>, the lattice kind <b>cross-bar</b> or <b>SMX-type</b> elements, and one in a melt line a <b>melt mixer</b>. The drop smasher is a <b>high-pressure homogenizer</b>, and the pressure law a power law of <b>droplet size</b> against <b>homogenizing pressure</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="32a665">J. H. Rushton, E. W. Costich and H. J. Everett published power curves for mixing impellers in 1950, setting out the power number for each shape. Auguste Gaulin patented a homogenizer for milk in 1899. Static mixers with helical elements were sold under the name Kenics from the 1960s, and lattice elements were developed by Sulzer in the 1970s. Twin-shell blenders came into wide factory use in the middle of the twentieth century.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

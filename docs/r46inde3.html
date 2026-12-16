@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>46·inde3 · How Do You Follow a Batch From Raw Material to Shelf?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r46inde2.html">← 46·inde2 how do you keep track of which version was built and what connects to what?</a><a href="r46concl.html">next: 46·∎ many machines, one answer →</a></p>
+  <div class="tags"><span class="tag vcls">supply chain and inventory</span><span class="tag inde">46·inde3 · industrial engineering</span></div>
+  <h1>How Do You Follow a Batch From Raw Material to Shelf?</h1>
+  <p data-pid="d54606">How do you follow a batch from raw material to shelf? A tanker of resin feeds a paint plant’s tank, the tank feeds a dozen mixing batches, each batch fills thousands of cans, and the cans leave on pallets for depots and shops. Frozen food crosses a cold store, a lorry and a shop freezer, and must be cold on every leg. This page draws lots as things and the steps between them as arrows, traces back from a fault to its source and forward to every lot it reached, narrows that scope by the order of events in a tank, carries a temperature record along every leg, sums the life a warm spell uses, and sets a whole chain on one standard template. It spends rung 46’s happened-before (46e1) and messages (46d1), 42m1’s search layer by layer, with rung 15’s integrals and rung 17’s powers.</p>
+  <p class="gesture" data-pid="0dd7db">A lot is a thing, and each step an arrow from the lots it used to the lots it made. Every lot a fault could have reached is a lot the faulty event happened before. Follow the arrows back to find the source, then forward to find the scope, and let the order of events at each tank or store narrow it. Carry a record along each arrow, and judge a lot by every arrow behind it.</p>
+</header>
+
+<section class="class step" data-step="46inde31">
+  <h2 class="sthead"><span class="stno">46inde31</span>Lots and the Steps Between Them</h2>
+  <p data-pid="10d60a">Claire runs the records at a paint plant. Every delivery of resin, pigment and solvent gets a lot number at the gate. Every mixing batch gets a batch number, and the filling line prints it on every can with the date. Every pallet gets a label with its own number, and the dispatch scanner reads it onto a lorry for a named depot. From here on, a <i>lot</i> is any amount of material that is treated as one from the point of view of its record.</p>
+  <p data-pid="079489">Each step writes one record: the lots it took in and the lots it made. That record is an arrow, or a fan of arrows, from inputs to outputs. Each place knows only its own steps, the one step back and the one step forward; the whole picture comes from joining the records.</p>
+  <pre class="lines" data-k="ember" data-label="this page: steps as arrows">
+\text{gate: tanker} \to \text{resin lot R5} @@ from the supplier’s lot
+\text{mixer: R5, pigment G2, solvent S9} \to P104 @@ one batch
+\text{filler: } P104 \to \text{cans, pallets } 3301 \text{ to } 3304 @@ 
+\htmlClass{new}{\text{dispatch: } 3302 \to \text{depot North}} @@ one step forward
+  </pre>
+  <p data-pid="ae7690">If a step writes no record, its arrows are lost, and the only way across it is to suppose every lot on one side fed every lot on the other. A plant that records lots at the gate and the dock only, and not at the mixer, has to treat a month of resin as having gone into a month of paint.</p>
+  <p data-pid="4b1ded">Lot-arrow technique: <b>give every lot its own number, and let every step record the lots it took in and the lots it made, an arrow from inputs to outputs; each place keeps only its own step back and step forward, and the joined records make one graph of lots, while a step with no record joins everything on one side of it to everything on the other.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·inde3.1.1</span><span class="ph understand">understand</span>Why must every step record both the lots it took in and the lots it made, and what does a step with no record do to the graph?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46inde32">
+  <h2 class="sthead"><span class="stno">46inde32</span>Tracing Back, Then Forward</h2>
+  <p data-pid="4c1cf5">A shop sends back cans of paint that stay tacky for days. The can’s print gives batch P104. Claire follows the arrows back: P104 took resin R5, pigment G2 and solvent S9. Tests on kept samples clear G2 and S9 and find R5 wrong. That is the trace back.</p>
+  <p data-pid="2b4e57">Then she follows the arrows forward from R5, layer by layer as in 42m1: every batch that took R5, every pallet each batch filled, every depot each pallet reached. Every lot that the arrival of R5 happened before, in 46e1’s sense, is in scope, and no lot outside that set can carry R5. From here on, a fault’s <i>recall scope</i> is that set.</p>
+  <pre class="lines" data-k="ember" data-label="this page: forward from R5">
+R5 \to P101,\ P104,\ P107 @@ layer 1: batches
+\to 4 + 4 + 3 = 11 \text{ pallets} @@ layer 2
+11 \times 480 = 5280 \text{ cans} @@ 
+\to \text{depots North, East} @@ layer 3
+\htmlClass{new}{\text{scope: these lots, and only these}} @@ not the month
+  </pre>
+  <p data-pid="a45035">Trace-back-and-forward technique: <b>from a faulty lot follow the arrows back to every lot that fed it and find which source is at fault; then follow the arrows forward from that source, layer by layer, to every lot it reached; that set, every lot the source’s arrival happened before, is the recall scope, and no lot outside it can carry the fault.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·inde3.2.1</span><span class="ph understand">understand</span>Why is a fault traced back first and then forward, and what set of lots makes up the recall scope?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46inde33">
+  <h2 class="sthead"><span class="stno">46inde33</span>A Tank Where Lots Mix</h2>
+  <p data-pid="0609a8">R5 did not go straight into the mixers. It was pumped into a bulk tank of 30 tonnes that already held some of R4, and the mixers draw from the tank. So the tank is a step whose output is a blend of everything still in it. Claire’s first scope supposes every draw after R5 arrived carried some of it, until the tank was next run dry.</p>
+  <p data-pid="b5e032">The tank’s own record orders its events, since they all happen at one place (46e1): each fill, each draw and each time it is run dry and flushed. A draw before R5 went in carries none of it. After the tank is run dry, nothing of R5 is left. Only draws between the two are in scope.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the tank’s record">
+\text{draw for } P100 @@ before R5: out of scope
+\text{fill: R5 in} @@ 
+\text{draws for } P101,\ P104,\ P107 @@ in scope
+\text{run dry, flushed} @@ R5 gone
+\htmlClass{new}{\text{fill: R6 in; draw for } P110} @@ out of scope
+  </pre>
+  <p data-pid="9ebc31">A tank that is never run dry keeps a trace of every lot it ever took, so its scope never closes. That is why plants run such tanks down on a schedule, or keep two and fill one while drawing from the other. Smaller lots also mean smaller scopes, at the cost of more changeovers and more records.</p>
+  <p data-pid="fed142">Mixing-point technique: <b>where lots blend in a tank, silo or hopper, treat it as a step whose output may carry every lot still in it; order its fills, draws and empties by its own record, so that only draws after a lot went in and before the next time the vessel was run dry are in scope; run such vessels dry on a schedule, or use two in turn, so that scopes close.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·inde3.3.1</span><span class="ph understand">understand</span>How does the order of fills, draws and emptyings at a tank narrow a recall scope, and why must such a tank be run dry from time to time?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46inde34">
+  <h2 class="sthead"><span class="stno">46inde34</span>A Temperature Record Along Every Arrow</h2>
+  <p data-pid="7a1d89">Mike ships ice cream from a factory to shops. A pallet leaves the hardening tunnel at about −30 °C, waits in a cold store held at −25 °C, rides in a refrigerated lorry, waits at a depot and ends in a shop freezer. The band for frozen food is −18 °C or colder. Each leg is an arrow, and on each the pallet must stay in band.</p>
+  <p data-pid="5e17d8">A small logger rides in the pallet and records its temperature every ten minutes. At each handover the receiver reads the logger and adds that leg’s record to the lot’s file, as a message along the arrow. The file for a lot is the list of its legs, each with its record, so its whole history travels with it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one pallet’s legs">
+\text{cold store: } -25 \text{ to } -24\ ^\circ\text{C} @@ in band
+\text{lorry: } -22 \text{ to } -20\ ^\circ\text{C} @@ in band
+\text{depot dock: up to } -12\ ^\circ\text{C for } 50 \text{ min} @@ out of band
+\htmlClass{new}{\text{every lot that crossed that dock: held}} @@ and all made from them
+  </pre>
+  <p data-pid="25c3c5">A break on one leg taints the lot that crossed it and every lot made from it downstream, such as the cases split from the pallet for three shops. Cold on the next leg does not undo it, since ice cream that softens and freezes again grows coarse ice. So the check runs over every arrow behind a lot, not over the last reading. From here on, a <i>cold chain</i> is such a chain of legs, each held in band and recorded.</p>
+  <p data-pid="20ecbb">Cold-chain technique: <b>carry a temperature record along every storage and transport leg of a lot, added to the lot’s file at each handover; judge a lot by every leg behind it, not by the last reading; and when any leg leaves the band, hold that lot and every lot made from it downstream, found by following the arrows forward.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·inde3.4.1</span><span class="ph understand">understand</span>Why is a lot in a cold chain judged by every leg behind it and not by its last reading, and which lots does one broken leg affect?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46inde35">
+  <h2 class="sthead"><span class="stno">46inde35</span>How Much Life a Warm Spell Uses</h2>
+  <p data-pid="98601f">Not every break spoils a lot outright. Ice cream at −18 °C keeps its quality for many months, and it loses quality faster the warmer it is. A common rule says the rate of loss multiplies by a fixed factor, Q₁₀, for every ten degrees warmer. Mike’s maker gives 24 months at −18 °C and a Q₁₀ of about 3 for this product.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the dock spell, counted">
+\text{rate at } T = \text{rate at } -18 \times Q_{10}^{(T + 18)/10} @@ the rule
+T = -12:\ 3^{0.6} \approx 1.93 @@ nearly twice the rate
+50 \text{ min} \times 1.93 \approx 97 \text{ min} @@ as time at −18 °C
+\htmlClass{new}{\text{life used} = \textstyle\int Q_{10}^{(T(t) + 18)/10}\,dt} @@ summed along every leg
+  </pre>
+  <p data-pid="830e3a">Each leg adds its share, and the shares add along the chain, so the life used is the sum over the arrows, or the integral of the rate over time. A pallet’s file gives the integral leg by leg. At −25 °C the factor is below one, so time in a colder store uses less life than the label time. Some packs carry a label that changes colour by the same kind of integral. The value of Q₁₀ is set by tests on each product; one figure for all foods is only a rough guide.</p>
+  <p data-pid="04b7a1">Life-used technique: <b>when the rate of quality loss multiplies by Q₁₀ for every ten degrees, time at a temperature T counts as time at the reference temperature times Q₁₀ to the power of the difference over ten; add these along every leg, the integral of the rate over time, and subtract from the life at the reference to find what is left, so that a short warm spell costs a known amount of life rather than all or nothing.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·inde3.5.1</span><span class="ph understand">understand</span>How is time spent warm turned into time at the reference temperature, and why does the life used add up along the legs of a chain?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46inde36">
+  <h2 class="sthead"><span class="stno">46inde36</span>A Chain Drawn on One Template</h2>
+  <p data-pid="2212eb">Claire’s firm buys a second paint maker and wants to compare the two chains. Their steps have different names and are split differently. So both are drawn on one standard template of processes: plan, source, make, deliver and return, with enable for what supports them. Each local step is sent to one template process.</p>
+  <p data-pid="2e6ed4">The sending must keep which step feeds which. If step a feeds step b in the plant, then the process a is sent to feeds the one b is sent to, or they are the same process. Plan steps feed all the others, returns run backward, and an arrow from deliver to make in a plain chain shows that a step was sent to the wrong place. Rung 48 carries maps that keep arrows in general.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the second plant’s steps">
+\text{goods in} \to \text{source} @@ 
+\text{tinting} \to \text{make} @@ feeds filling
+\text{filling} \to \text{deliver}\,? @@ then make feeds deliver
+\text{but filling feeds tinting rework} @@ deliver would feed make
+\htmlClass{new}{\text{filling} \to \text{make}} @@ arrows kept
+  </pre>
+  <p data-pid="40f155">Once both chains sit on one template, each is scored by the same measures, such as the share of orders delivered complete, on time and right, and the days from paying for raw material to being paid for paint.</p>
+  <pre class="lines" data-k="ember" data-label="this page: days of cash tied up">
+\text{stock } 45 + \text{owed to us } 50 @@ days
+-\ \text{we owe } 40 @@ days
+\htmlClass{new}{= 55 \text{ days}} @@ plant one; plant two is scored the same way
+  </pre>
+  <p data-pid="4f8e94">Template technique: <b>send each local step of a supply chain to one process of a standard template of plan, source, make, deliver and return, keeping which step feeds which, so every arrow goes to an arrow of the template or stays inside one process; a step whose arrows break this is sent to the wrong place; then score every chain on the template by the same measures, so chains with different local names can be compared.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·inde3.6.1</span><span class="ph understand">understand</span>What must a map of local steps onto a standard template keep, and how does a broken arrow show that a step was sent to the wrong place?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46inde37">
+  <h2 class="sthead"><span class="stno">46inde37</span>Moves to Watch Out For</h2>
+  <p data-pid="59fa10">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{recall everything made that month}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; allowed, but the arrows forward from the source give the true scope (46inde32)
+\text{lots recorded at the gate and dock only}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a step with no record joins everything on one side to everything on the other (46inde31)
+\text{every draw from the tank is in scope}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; only draws after the lot went in and before the tank was run dry (46inde33)
+\text{last reading in band, so the lot is fine}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a lot is judged by every leg behind it (46inde34)
+\text{ten minutes warm counts as ten minutes}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; warm time counts as more time at the reference, by the factor’s power (46inde35)
+\text{steps sent to the template by name}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the map must keep which step feeds which (46inde36)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·inde3.7.1</span><span class="ph understand">understand</span>Which move above judges a lot by its last reading alone, and what record must be checked instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">46·inde3.8.1</span><span class="tagq">do</span>Draw a small graph of lots with a mixing tank in it, choose a faulty source lot, and find its recall scope with and without the tank’s own record of fills and emptyings.</div>
+  <div class="chq"><span class="chid">46·inde3.8.2</span><span class="tagq">make</span>Make up a chain of storage and transport legs with a temperature record for each, choose a factor for ten degrees, and find the life used and the life left.</div>
+  <div class="chq"><span class="chid">46·inde3.8.3</span><span class="tagq">converse</span>Every lot in a recall scope is one the faulty source happened before. Decide whether every lot the source happened before must hold some of it, and say what a plant’s records would need to tell the two apart.</div>
+  <div class="chq"><span class="chid">46·inde3.8.4</span><span class="tagq">edge</span>Say what happens to recall scope as lots are made larger and as they are made smaller, and what limits how small a plant can make them.</div>
+  <div class="chq"><span class="chid">46·inde3.8.5</span><span class="tagq">open</span>Chains of many firms keep their lot records apart. Say how firms could trace a fault across all of them without handing each other their whole records, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r46inde2.html">← 46·inde2 · how do you keep track of which version was built and what connects to what?</a><a href="r46concl.html">46·∎ · many machines, one answer →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="b2d224">Following lots is <b>traceability</b>; following back is <b>tracing</b> or <b>backward traceability</b>, following forward <b>tracking</b> or <b>forward traceability</b>, and a firm keeping its own step back and step forward is <b>one up, one down</b>. A lot is a <b>batch</b> or <b>lot</b> with a <b>lot number</b> or <b>batch code</b>; the joined records are a <b>lot genealogy</b>, the scope a <b>recall scope</b> and the work a <b>product recall</b> or <b>mock recall</b> when practised. Standard codes and shared records are <b>GS1</b> barcodes and <b>EPCIS</b> events; a blending tank is a <b>commingling point</b>, and the R4 left in it <b>carry-over</b>. The chain of cold legs is the <b>cold chain</b>; the logger is a <b>temperature data logger</b>, the lorry a <b>reefer</b>, the factory’s freezing tunnel a <b>hardening tunnel</b>, a leg out of band a <b>temperature excursion</b>, and ice cream coarsened by warming and freezing again shows <b>heat shock</b>. The factor is the <b>Q10 temperature coefficient</b>, the colour label a <b>time temperature indicator</b>, and the time counted at the reference <b>equivalent time</b>. The template is the <b>SCOR model</b>, the Supply Chain Operations Reference, with processes <b>Plan</b>, <b>Source</b>, <b>Make</b>, <b>Deliver</b>, <b>Return</b> and <b>Enable</b>, and measures such as <b>perfect order fulfilment</b> and the <b>cash-to-cash cycle time</b>; its newer form, the <b>SCOR Digital Standard</b>, names its processes Orchestrate, Plan, Order, Source, Transform, Fulfil and Return.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="8cdc7b">The Supply Chain Council, founded in 1996 by the consultancies PRTM and AMR Research with member firms, issued the SCOR model; the council joined APICS in 2014, which became ASCM, and the Digital Standard followed in 2022. European food law since 2002 has required every food business to keep its one step back and one step forward. Clarence Birdseye’s quick freezing in the 1920s and refrigerated lorries from the 1930s, after Frederick McKinley Jones’s portable refrigeration unit, made frozen cold chains possible.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

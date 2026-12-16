@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·inde2 · Why Does an Inspector Miss More Faults Late in a Shift?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30inde.html">← 30·inde how much does a buffer between two unreliable machines gain?</a><a href="r30inde3.html">next: 30·inde3 how long must a factory simulation run before you trust it? →</a></p>
+  <div class="tags"><span class="tag vcls">ergonomics</span><span class="tag inde">30·inde2 · industrial engineering</span></div>
+  <h1>Why Does an Inspector Miss More Faults Late in a Shift?</h1>
+  <p data-pid="42eae7">Why does an inspector miss more faults late in a shift? Faults on a good line are rare, and an inspector who watches for them for hours finds fewer as the watch goes on, though the faults are just as plain. Whether the inspector sees worse or grows slow to say yes is read by 30bio23’s split, and each answer points to a different change in how the job is designed. This page reads the fall over a stint, sets breaks, rotation, test pieces and light against it, compares two station designs by six rated scales (5bio77) with 30s’s test, puts gauges where they pay most along a line, and finds the fault rate above which checking every part pays.</p>
+  <p class="gesture" data-pid="2ebcc8">Treat inspection as a designed station, not a talent. Measure it in blocks against parts whose faults are known, find whether the fall is in seeing or in saying yes, and change the stint, the pace or the light to suit. Then ask where a check catches a fault cheapest, and whether the faults are common enough to check every part at all.</p>
+</header>
+
+<section class="class step" data-step="30inde21">
+  <h2 class="sthead"><span class="stno">30inde21</span>The Watch Falls Off Over a Stint</h2>
+  <p data-pid="92c9a7">Sarah inspects painted panels for a cabinet maker. They pass her on a conveyor at 600 an hour, and about one in 200 has a flaw: a run, a crater or a speck in the paint. Every panel is checked again later by a slow second look, so each of her calls can be scored. Her stints are two hours long, scored by half hour.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>half hour</th><th>hits</th><th>false alarms</th></tr>
+    <tr><td>first</td><td>0.92</td><td>0.020</td></tr>
+    <tr><td>second</td><td>0.85</td><td>0.010</td></tr>
+    <tr><td>third</td><td>0.78</td><td>0.005</td></tr>
+    <tr><td>fourth</td><td>0.74</td><td>0.003</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: first and last blocks, by 30bio23">
+d^\prime = z(0.92) - z(0.020) \approx 1.41 + 2.05 = 3.46 @@ first
+d^\prime = z(0.74) - z(0.003) \approx 0.64 + 2.75 = 3.39 @@ last
+\htmlClass{new}{c:\ 0.32 \to 1.05} @@ caution climbs, sight holds
+  </pre>
+  <p data-pid="fabb4a">Sarah sees the flaws as well at the end as at the start; she grows slow to call them, as a watcher does whose events are rare. Over a stint she meets about six flawed panels and misses about one. On a faster line, or with many kinds of flaw to hold in mind, an inspector’s d′ itself falls instead. From here on, the <i>fall-off</i> is the drop in hits over a stint.</p>
+  <p data-pid="9daaa1">Fall-off technique: <b>score an inspector’s stint in blocks against parts whose faults are known, and read sensitivity and caution in each block (30bio23); a fall in hits with steady sensitivity and rising caution says faults are too rare to keep the inspector ready to call them, while falling sensitivity says each part asks too much, by pace, fineness or the number of fault kinds; the misses in a stint add, block by block, the faults passing times one less the hit share.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·inde2.1.1</span><span class="ph understand">understand</span>How does scoring a stint in blocks tell an inspector who sees worse from one who grows slow to call faults, and why does it matter which?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30inde22">
+  <h2 class="sthead"><span class="stno">30inde22</span>Breaks, Rotation, Test Pieces and Light</h2>
+  <p data-pid="ced1c6">Sarah’s plant tries four changes. First, stints of half an hour, with the inspectors rotating to other work, packing and loading the paint line, between them. Each stint is then all first half hour.</p>
+  <pre class="lines" data-k="ember" data-label="this page: misses in an eight-hour shift, 24 flawed panels">
+\text{two-hour stints: hits average } \tfrac{0.92 + 0.85 + 0.78 + 0.74}{4} \approx 0.82 @@ 
+24 \times 0.18 \approx 4.3 \text{ misses} @@ 
+\htmlClass{new}{\text{half-hour stints: } 24 \times 0.08 \approx 1.9} @@ fewer than half
+  </pre>
+  <p data-pid="06810f">Second, since Sarah’s fall is in caution, test panels with marked flaws are slipped into the flow, a few an hour, and she is told at once which she called. More flaws to find, and word of each, hold her caution down; the test panels also give the hit share every shift without the second look. Third, a fall in sensitivity calls instead for a slower pace, a panel stopped for each look, or fewer flaw kinds per inspector.</p>
+  <p data-pid="48f8cc">Fourth, light. 5inde31 set the light for the fineness of the task and 5inde32 kept glare down. For paint, light low across the surface throws a shadow off every bump, and a tunnel of bright stripes reflected in a glossy panel bends wherever the surface dents, so a flaw that is hard to see becomes a kink that is easy to see.</p>
+  <p data-pid="15a11e">Stint-design technique: <b>keep stints short enough that every block is near the first, rotating inspectors to other work between them; where the fall is in caution, raise the rate of faults met with test pieces of known faults and say at once which were called; where it is in sensitivity, slow the pace or narrow the task; and light the surface so the fault shows as a shadow or a bent reflection; then count misses per shift before and after.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·inde2.2.1</span><span class="ph understand">understand</span>Which changes to an inspection job suit a fall in caution, which suit a fall in sensitivity, and how is the gain counted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30inde23">
+  <h2 class="sthead"><span class="stno">30inde23</span>Which Station Design Asks Less?</h2>
+  <p data-pid="3c5715">Sarah’s plant must choose between two inspection stations. In the first, panels pass on a moving conveyor and the inspector turns to follow them. In the second, each panel stops under a stripe tunnel for its look. Five inspectors work a shift at each and rate it on the six scales of 5bio77, weighted by pairs, giving one load score from 0 to 100 for each inspector at each station.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>inspector</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+    <tr><th>moving</th><td>62</td><td>70</td><td>55</td><td>66</td><td>58</td></tr>
+    <tr><th>stopped</th><td>50</td><td>61</td><td>49</td><td>52</td><td>55</td></tr>
+    <tr><th>difference</th><td>12</td><td>9</td><td>6</td><td>14</td><td>3</td></tr>
+  </table></div>
+  <p data-pid="47336a">People use the scales differently, so each inspector’s two scores are compared with each other, and only the five differences are tested. That is 30s2’s small-sample test on one list of five, with the table’s value for four.</p>
+  <pre class="lines" data-k="ember" data-label="this page: is the difference real?">
+\bar d = \tfrac{44}{5} = 8.8,\ \ S^2 = \tfrac{78.8}{4} = 19.7,\ \ S \approx 4.44 @@ 
+T = \tfrac{8.8}{4.44 / \sqrt 5} \approx \tfrac{8.8}{1.99} \approx 4.4 @@ 
+4.4 > 2.776 @@ real, at 95% (30q4)
+\htmlClass{new}{8.8 \pm 2.776 \times 1.99:\ 3.3 \text{ to } 14.3} @@ points less load
+  </pre>
+  <p data-pid="7fb0fe">The six scales say where the load comes from: at the moving station the time-pressure scale led, which agrees with a pace that sets each look’s length. Workload technique: <b>to compare two designs of a task, have the same people work both and rate each on the six weighted scales; test the differences person by person with the small-sample test, which removes how differently people use the scales; and read the scales that differ most to find what in the design drives the load.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·inde2.3.1</span><span class="ph understand">understand</span>Why are two designs compared by each person’s difference in rated load, and what do the separate scales add to the single score?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30inde24">
+  <h2 class="sthead"><span class="stno">30inde24</span>Where to Put a Gauge in the Line</h2>
+  <p data-pid="2d913b">Randy’s line makes steel shafts: turned to rough size on a lathe, hardened in a furnace, ground to finish size, then built into gearboxes. About 2 in 100 come off the lathe too large or too small. A fault found right after the lathe costs the blank, 2 in money; after hardening 6; after grinding 15; in a gearbox 60.</p>
+  <p data-pid="e6c8a8">The gauges are real machines. An air gauge blows air through small jets against the shaft and reads the back pressure, which rises as the gap closes, so it measures without touching. On the grinder, an in-process gauge rides the shaft on two fingers as it is ground and stops the wheel at size. From here on, <i>in-line gauging</i> is measuring parts on the line as they pass, not in a room apart.</p>
+  <pre class="lines" data-k="ember" data-label="this page: an air gauge after the lathe">
+\text{costs } 0.10 \text{ a shaft, catches } 98\% @@ 
+0.02 \times 0.98 \times (15 - 2) \approx 0.25 \text{ saved a shaft} @@ else found at grinding
+\htmlClass{new}{0.25 > 0.10:\ \text{place it}} @@ 
+  </pre>
+  <p data-pid="c402e9">There are two more gains. A gauge right after the step that makes the fault tells the lathe’s setter within minutes, so few bad shafts follow; and one before the pace-setter (30inde4) keeps it from spending its scarce time on a part already lost. Gauge-placing technique: <b>put a check right after the step that makes a fault, so the cause is fed back fast, and before any costly or hiding step and the pace-setter; place it where the chance of a fault times the share caught times the cost saved by catching it there beats the check’s own cost per part.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·inde2.4.1</span><span class="ph understand">understand</span>What three places along a line make a check most worth its cost, and how is one place weighed against its cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30inde25">
+  <h2 class="sthead"><span class="stno">30inde25</span>When Checking Every Part Pays</h2>
+  <p data-pid="d89be6">Mike’s plant makes valve bodies. Checking one costs 0.20; a faulty one that goes on costs 40 by the time it is found. With a perfect check, checking every part pays exactly when the fault share p is above 0.20 over 40, half a percent; below it, check none and let the later step find them. But Mike’s check catches 85% of faults and rejects 2% of good parts, and a good part rejected costs 3.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the break-even fault share">
+\text{check: } 0.20 + (1 - p)(0.02)(3) + p(0.15)(40) @@ per part
+\text{no check: } 40p @@ 
+0.85 \times 40\,p > 0.20 + 0.06(1 - p) @@ check pays when
+\htmlClass{new}{p > \tfrac{0.26}{34.06} \approx 0.76\%} @@ not 0.5%
+  </pre>
+  <p data-pid="d2995d">Now Mike needs p, and a sample of 1000 bodies has 12 faulty: 1.2%. 30q3’s interval says how far that can be trusted.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the fault share, at 95%">
+1.96\sqrt{\tfrac{0.012 \times 0.988}{1000}} \approx 0.0068 @@ 
+\htmlClass{new}{0.52\% \text{ to } 1.88\%} @@ the break-even lies inside
+  </pre>
+  <p data-pid="568d38">So the sample cannot yet say which side of 0.76% the plant is on. Mike keeps checking every part while a larger sample is gathered, since the loss from checking needlessly is small beside the loss of passing faults. Check-all technique: <b>checking every part pays when the fault share times the share caught times the cost of a passed fault beats the check’s cost plus the cost of good parts wrongly rejected; with a perfect check this is the plain ratio of check cost to fault cost; the fault share is estimated with an interval, and when the interval straddles the break-even, more parts are sampled before deciding.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·inde2.5.1</span><span class="ph understand">understand</span>How does an imperfect check move the fault share above which checking every part pays, and what is done when the estimate of the fault share is not sure enough?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30inde26">
+  <h2 class="sthead"><span class="stno">30inde26</span>Moves to Watch Out For</h2>
+  <p data-pid="90a9e7">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{hits fell, so the inspector sees worse}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; read sensitivity and caution apart: hits can fall with sight steady (30inde21)
+\text{longer stints, fewer handovers, fewer misses}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; every block after the first misses more (30inde22)
+\text{two designs’ mean scores compared, people ignored}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; test each person’s difference; people use the scales differently (30inde23)
+\text{one gauge at the end of the line catches all}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; faults found late cost the work done since; check right after the step (30inde24)
+\text{check all when } p > \text{check cost} \div \text{fault cost}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only for a perfect check; add misses and good parts rejected (30inde25)
+\text{sample share above break-even, so decide}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; first see whether the interval clears the break-even (30inde25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·inde2.6.1</span><span class="ph understand">understand</span>Which move above compares two station designs without pairing each person’s ratings, and why does pairing matter?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·inde2.7.1</span><span class="tagq">do</span>Choose hit and false-alarm shares for the blocks of a stint, read sensitivity and caution in each, and find the misses in a shift for stints of two lengths.</div>
+  <div class="chq"><span class="chid">30·inde2.7.2</span><span class="tagq">make</span>Make up a line of several steps with costs of a fault found after each, a fault share and a check’s cost and catch share, and find every place where a check pays.</div>
+  <div class="chq"><span class="chid">30·inde2.7.3</span><span class="tagq">converse</span>Checking every part pays when faults are common. Decide whether a check that pays at one fault share must pay at every higher one, and give a reason.</div>
+  <div class="chq"><span class="chid">30·inde2.7.4</span><span class="tagq">edge</span>Say what the break-even fault share becomes as a check catches nearly every fault and rejects no good parts, and as its catch share falls toward its share of good parts rejected.</div>
+  <div class="chq"><span class="chid">30·inde2.7.5</span><span class="tagq">open</span>Cameras now check many parts that people once checked. Say which kinds of fault a camera may still miss that a person sees, and how you would test a camera against an inspector fairly.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30inde.html">← 30·inde · how much does a buffer between two unreliable machines gain?</a><a href="r30inde3.html">30·inde3 · how long must a factory simulation run before you trust it? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="1cc686">Watching for rare events over a long time is <b>vigilance</b> or <b>sustained attention</b>, and the fall-off the <b>vigilance decrement</b>; the falling hits at rare faults are the <b>low prevalence effect</b>. Sensitivity and caution are <b>d′</b> and the <b>criterion</b> of <b>signal detection theory</b>. Test pieces with known faults are <b>seeded defects</b> or <b>test pieces</b>, and telling the inspector at once is <b>knowledge of results</b> or <b>feedback</b>. Moving inspectors between jobs is <b>job rotation</b>; the stripe tunnel is a <b>light tunnel</b> or <b>paint inspection tunnel</b>, and low light <b>raking light</b>. The six weighted scales are the <b>NASA Task Load Index</b> (NASA-TLX), its scales <b>mental demand</b>, <b>physical demand</b>, <b>temporal demand</b>, <b>performance</b>, <b>effort</b> and <b>frustration</b>; the person-by-person test is the <b>paired t-test</b>, and having the same people try both designs a <b>within-subjects</b> design. Measuring on the line is <b>in-line</b> or <b>in-process gauging</b>, with <b>air gauges</b> and <b>in-process gauges</b> on grinders; checking every part is <b>100% inspection</b> or <b>screening</b>, its break-even the <b>all-or-none rule</b> or <b>kp rule</b>, and checking a sample instead <b>acceptance sampling</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="c2a4c2">Norman Mackworth measured the fall in hits over a two-hour watch with a clock whose hand now and then jumped twice, in 1948. David Green and John Swets set out signal detection theory for people in 1966. Sandra Hart and Lowell Staveland published the NASA Task Load Index in 1988. Harold Dodge and Harry Romig built acceptance sampling plans at Bell Telephone Laboratories from the 1920s. W. Edwards Deming taught the all-or-none rule for inspection in the 1980s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

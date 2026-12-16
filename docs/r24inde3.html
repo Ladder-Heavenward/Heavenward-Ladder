@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>24·inde3 · How Long Must a Kiln or Oven Be for the Line Speed?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r24inde2.html">← 24·inde2 how does a car body get painted on a moving line?</a><a href="r24inde4.html">next: 24·inde4 how are solids pulled out of a liquid, or heavy from light? →</a></p>
+  <div class="tags"><span class="tag vcls">process machines</span><span class="tag inde">24·inde3 · industrial engineering</span></div>
+  <h1>How Long Must a Kiln or Oven Be for the Line Speed?</h1>
+  <p data-pid="52e8da">How long must a kiln or oven be for the line speed? A potter’s kiln, a brickworks’ tunnel kiln and a paint shop’s curing oven all heat ware along a planned path of temperature, and the ware never quite keeps up with the air around it. This page writes the ware’s warming as a rate statement with a start, solves it with 24h1 and 24g1, and turns the answer into a firing time, a lag to allow for, a kiln or oven length for a given line speed, and the fuel a recuperator saves by warming the burners’ air with the exhaust. It builds on 12mech5’s cones, 5chme105’s tunnel kiln, 8chme82’s tunnel oven, 24chme6’s jacketed batch and 8chme123’s air preheater.</p>
+  <p class="gesture" data-pid="629a48">The ware warms at a rate in step with its gap to the air around it, so it closes on the air’s temperature with a closing time of its heat per degree over the heat the air can pass to it per degree of gap. A kiln that climbs steadily leaves the ware behind by the climb rate times that closing time; a line that carries ware through a tunnel turns a path in time into a path along the length; and the heat that leaves up the flue can come back in the burners’ air.</p>
+</header>
+
+<section class="class step" data-step="24inde31">
+  <h2 class="sthead"><span class="stno">24inde31</span>The Ware Lags the Kiln</h2>
+  <p data-pid="117912">Joy fires stoneware in a shuttle kiln: a brick box on a car that rolls in, is fired and cooled, and rolls out. A controller climbs the kiln’s air by a programmed path, here 100 °C an hour, read by a thermocouple in the wall. 12mech5 judged the end of a firing by cones; Joy wants to know how far the pots themselves trail the thermocouple on the way up.</p>
+  <p data-pid="e55e7f">A pot gains heat at a rate in step with its gap to the kiln air, the rate for each degree of gap being the coefficient h times its area A. Its heat per degree is its mass times c. From here on, the <i>closing time</i> of a piece of ware is its mass times c over hA. A climbing kiln makes the statement straight with a push that grows with time, which 24g1 solves.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a 2 kg pot, A = 0.1 m², h = 30 W/m²K">
+\tau = \tfrac{2 \times 900}{30 \times 0.1} = 600\text{ s} @@ ten minutes
+\tau T^{\prime} = K - T,\ \ K = K_0 + r\,t @@ K the kiln air
+T = K - r\tau\,(1 - e^{-t/\tau}) @@ 24g1, with T = K₀ at the start
+r\tau = \tfrac{100}{60} \times 10 \approx 17\,^\circ\text{C} @@ the lag, after a few τ
+\htmlClass{new}{\text{hold } 30\text{ min}:\ 17\,e^{-3} \approx 0.8\,^\circ\text{C}} @@ a soak closes the gap
+  </pre>
+  <p data-pid="8e74cf">So the pots settle a fixed lag behind a steady climb, the climb rate times the closing time, and a hold at the top, from here on a <i>soak</i>, lets the gap close as in 24h1. Heavier ware with less face to the air has a longer closing time and trails further, so a kiln full of thick pieces is climbed more slowly. The climb is slowed most where the clay’s quartz changes its crystal form near 573 °C and swells or shrinks suddenly, both heating and cooling, since a piece that lags unevenly there cracks. How warmth spreads through the inside of a thick piece needs rate statements in two letters, carried by a later rung.</p>
+  <p data-pid="af8e07">Ware-lag technique: <b>ware closes on the air around it with a closing time of its mass times its heat per degree over the coefficient times its area; under a steady climb it settles behind the air by the climb rate times that closing time, and a soak closes the gap as e to the minus the soak over the closing time; so heavy ware, or a firing that must pass a sudden change in the material, is climbed slowly</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·inde3.1.1</span><span class="ph understand">understand</span>Why does ware settle a fixed distance behind a kiln whose air climbs steadily, and what sets how far?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24inde32">
+  <h2 class="sthead"><span class="stno">24inde32</span>A Path in Time Laid Along a Length</h2>
+  <p data-pid="ec8aa1">Evita runs a tunnel kiln for roof tiles. 5chme105 showed why: air drawn against the cars cools the fired ware and warms the raw. Cars 3 m long stand nose to tail on rails; a hydraulic pusher at the entry shoves the whole train one car length every 45 minutes, and a fired car leaves at the far end. The firing path in time, 24 hours from cold to cold, is laid along the kiln’s length.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s kiln">
+u = 3\text{ m} \div 0.75\text{ h} = 4\text{ m/h} @@ the train’s speed
+L = 4 \times 24 = 96\text{ m} @@ speed times firing time
+96 \div 3 = 32\text{ cars inside} @@ 
+\text{rise } 1000\,^\circ\text{C over } 30\text{ m}:\ 33\,^\circ\text{C/m} @@ the heating zone
+\htmlClass{new}{r = 33 \times 4 \approx 133\,^\circ\text{C/h}} @@ the climb a car feels
+  </pre>
+  <p data-pid="5fee13">The climb a car feels is the rise for each metre times the train’s speed, so pushing faster for more output steepens every climb and lengthens every lag (footing 1). A longer kiln keeps the climb at a higher output; that is why tunnel kilns run to a hundred metres and more. A roller hearth kiln carries single tiles on turning ceramic rollers: a thin tile open to the air on both faces has a closing time of a few minutes, so it fires in under an hour, cold to cold. A rotary kiln (5chme102, 8chme195) lays its path along a sloping turning tube; there the time in the tube is set by its length, its slope and how fast it turns, and the warmth along it by the burner at the low end.</p>
+  <p data-pid="cdcb43">Kiln-length technique: <b>a continuous kiln lays the firing path along its length, so its length is the line speed times the firing time, and the climb a piece feels is the rise for each metre times the line speed; raising output with the same length steepens every climb in step with the speed, so a kiln is sized for the slowest climb its heaviest ware can take</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·inde3.2.1</span><span class="ph understand">understand</span>How does a continuous kiln turn a firing path in time into a path along its length, and why does pushing the line faster steepen the climb the ware feels?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24inde33">
+  <h2 class="sthead"><span class="stno">24inde33</span>A Curing Oven From a Cold Start</h2>
+  <p data-pid="22896c">Mike’s powder coating line hangs steel panels 1 mm thick from an overhead chain running at 3 m a minute. The powder melts and sets only when the metal reaches 180 °C and is held there 10 minutes. The oven’s air circulates at 200 °C, blown by fans across a burner box and back through slotted ducts along the walls. How long must the chain run inside it?</p>
+  <p data-pid="c505ce">A panel enters near 20 °C, so it is 24h1’s statement from a cold start: its gap to the air shrinks as e to the minus the time over the closing time. For a thin sheet with both faces in the air, the closing time is its density times c times its thickness over twice h.</p>
+  <pre class="lines" data-k="ember" data-label="this page: h = 25 W/m²K on each face">
+\tau = \tfrac{7850 \times 490 \times 0.001}{2 \times 25} \approx 77\text{ s} @@ 
+t_1 = \tau \ln\tfrac{200 - 20}{200 - 180} = 77 \ln 9 \approx 170\text{ s} @@ up to 180 °C
+t = 170 + 600 = 770\text{ s} @@ plus the hold
+\htmlClass{new}{L = 0.05 \times 770 \approx 39\text{ m}} @@ chain inside the oven
+  </pre>
+  <p data-pid="1bce34">The oven folds its 39 m of chain into several passes. A cast bracket 10 mm thick on the same chain has ten times the closing time and needs 28 minutes just to reach 180 °C, so the heaviest part hung sets the length, or heavy parts get a slower line or a preheat. The air must be above the cure temperature, and the time to reach it grows as the log of the start gap over the end gap: 220 °C air would reach 180 °C in about two minutes, at the price of overbaking thin parts.</p>
+  <p data-pid="0d26cf">The oven’s parts answer the same statement. An infrared booster at the entry throws heat on the panels so the powder melts before fast air can blow it off. The oven stands raised, from here on a <i>hump</i>: the chain climbs in from below and drops out below, so the hot air, being light, stays trapped like air in an upturned bucket. Air curtains blow across each opening, and an exhaust fan takes out the fumes with enough fresh air to keep them far below burning strength. Cure technique: <b>the part closes on the air from a cold start, so the time to reach the cure temperature is the closing time times the log of the start gap over the end gap; add the hold, and the oven’s length is the line speed times that total; the thickest part hung sets it</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·inde3.3.1</span><span class="ph understand">understand</span>How is the length of a curing oven found from the line speed, and why does the thickest part on the line set it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24inde34">
+  <h2 class="sthead"><span class="stno">24inde34</span>Exhaust Heat Handed Back to the Burners</h2>
+  <p data-pid="2c0dad">Sarah’s kiln burns natural gas, and its flue gas leaves at 900 °C. 8chme123 warmed a furnace’s burner air with its stack gas. Sarah fits a recuperator: two steel shells, one inside the other, standing in the flue; the hot gas rises through the inner one and the burner air flows up the narrow gap between them, taking heat through the wall. It warms the air from 20 °C to 400 °C.</p>
+  <p data-pid="a47a96">Count for each kilogram of gas burned. The fuel gives 50 MJ; the flue gas, about 18 kg of it, carries off its mass times its heat per degree times its rise. What is left is the heat kept in the kiln. The returned air adds its rise times its own heat per degree to what is kept, and the kiln needs a fixed heat, so the fuel falls in the ratio of the old kept heat to the new.</p>
+  <pre class="lines" data-k="ember" data-label="this page: for each kilogram of fuel">
+\text{flue: } 18 \times 1.15 \times 880 \approx 18.2\text{ MJ} @@ lost up the flue
+\text{kept: } 50 - 18.2 = 31.8\text{ MJ} @@ no recuperator
+\text{air: } 17 \times 1.0 \times 380 \approx 6.5\text{ MJ} @@ handed back
+\text{kept: } 31.8 + 6.5 = 38.3\text{ MJ} @@ with it
+\htmlClass{new}{\text{fuel saved} = 1 - \tfrac{31.8}{38.3} \approx 17\%} @@ 
+  </pre>
+  <p data-pid="a8a3ba">The air’s rise over the full gap between incoming flue gas and incoming air, here 380 out of 880, is the recuperator’s share of what it could ever hand back; along its wall the gap closes as 24chme7’s did. Unlike 8chme114’s brick chambers that take turns, a recuperator passes heat steadily through a fixed wall, with no valves to swap, but its metal must stand the hot side: plain steel serves to some hundreds of degrees, alloy steel higher, ceramic tubes beyond. A burner can carry its own small recuperator in a sleeve round it, drawing its exhaust back past the incoming air. A curing oven, with exhaust far cooler, warms its fresh makeup air in a plate box the same way.</p>
+  <p data-pid="ab771a">Recuperator technique: <b>hand flue heat to the burners’ air through a fixed wall; for each kilogram of fuel the air’s mass times its heat per degree times its rise adds to the heat kept, and since the kiln needs a fixed heat, the share of fuel saved is one less the old kept heat over the new; the hottest gas the wall can stand limits the rise</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·inde3.4.1</span><span class="ph understand">understand</span>Why does warming the burners’ air with flue heat save fuel, and why is the saving found from the heat kept for each kilogram of fuel rather than from the heat returned alone?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24inde35">
+  <h2 class="sthead"><span class="stno">24inde35</span>Moves to Watch Out For</h2>
+  <p data-pid="6ffc25">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the thermocouple reads the ware}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the ware trails a climbing kiln by the climb rate times its closing time (24inde31)
+\text{double the push rate, same firing}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the climb a car feels doubles, and so does its lag (24inde32)
+\text{oven air at the cure temperature}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the part closes on the air and never reaches it; the air must sit above (24inde33)
+\text{oven length from the thinnest part}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the thickest part hung has the longest closing time and sets the length (24inde33)
+\text{fuel saved} = \tfrac{\text{air heat}}{\text{fuel heat}}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the saving is one less the old kept heat over the new, per kilogram of fuel (24inde34)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·inde3.5.1</span><span class="ph understand">understand</span>Which move above treats a piece of ware as if it took the temperature of the air around it at once, and what does the closing time say instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">24·inde3.6.1</span><span class="tagq">do</span>Heat a small metal block in a warm oven with a thermometer in it, log its temperature against time, and read its closing time from the time it takes to close most of its gap.</div>
+  <div class="chq"><span class="chid">24·inde3.6.2</span><span class="tagq">make</span>Make up a curing line: a part, a cure temperature and hold, an air temperature and a line speed, and find the oven length; then find the length again for a part twice as thick.</div>
+  <div class="chq"><span class="chid">24·inde3.6.3</span><span class="tagq">converse</span>Ware under a steady climb trails the kiln by a fixed amount. Decide whether ware that trails a kiln by a fixed amount must be under a steady climb, and give a reason.</div>
+  <div class="chq"><span class="chid">24·inde3.6.4</span><span class="tagq">edge</span>Say what the cure time becomes as the oven air is set ever nearer the cure temperature, and what that means for the oven’s length.</div>
+  <div class="chq"><span class="chid">24·inde3.6.5</span><span class="tagq">open</span>Thick ware warms unevenly inside, and no single closing time fits it. Say what you would measure to set a safe climb for a kiln of thick pieces.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r24inde2.html">← 24·inde2 · how does a car body get painted on a moving line?</a><a href="r24inde4.html">24·inde4 · how are solids pulled out of a liquid, or heavy from light? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="e3a14d">The rate in step with the gap is <b>Newton’s law of cooling</b>, the closing time the <b>time constant</b> of a <b>lumped capacitance</b> model, which holds when the <b>Biot number</b> is small; h is the <b>heat transfer coefficient</b>, with <b>convection</b> and <b>radiation</b> parts. The planned path is the <b>firing schedule</b> or <b>firing profile</b>, its climb the <b>ramp rate</b>, its hold the <b>soak</b> or <b>dwell</b>, and the controller a <b>kiln controller</b> or <b>programmer</b>; the sudden change near 573 °C is the <b>quartz inversion</b> (alpha to beta quartz), and cracks from uneven warming are <b>dunting</b>. A <b>shuttle kiln</b> is a <b>periodic kiln</b> fired on a <b>kiln car</b>; a <b>tunnel kiln</b> is a <b>continuous kiln</b> with <b>preheating</b>, <b>firing</b> and <b>cooling zones</b>, its cars moved by a <b>car pusher</b>; a <b>roller hearth kiln</b> carries ware on rollers; the <b>rotary kiln</b> is a turning tube. The curing oven is an <b>industrial oven</b> or <b>cure oven</b> on a <b>powder coating</b> line, with an <b>overhead conveyor</b>, a <b>burner box</b>, <b>recirculation fans</b>, an <b>infrared booster</b> or <b>IR gel zone</b>, <b>air seals</b> or <b>air curtains</b>, and a raised <b>camelback oven</b> (the hump); the time and temperature to set are the <b>cure schedule</b>, read at the metal by a <b>data logger</b> run through the oven; fumes are kept below the <b>lower flammable limit</b>. The fixed-wall exchanger is a <b>recuperator</b>, the steel-shell kind a <b>radiation recuperator</b>, and a burner with its own a <b>self-recuperative burner</b>; the heat kept is the <b>available heat</b>, the air’s share of the full gap the <b>effectiveness</b>, and heat stores that take turns are <b>regenerators</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="c00f56">Isaac Newton stated his law of cooling in 1701. Friedrich Hoffmann patented the ring kiln, with its fire moving round a ring of chambers, in 1858. Frederick Ransome patented a rotary cement kiln in 1885. The tunnel kiln with cars was made practical for pottery by Conrad Dressler in the early 1900s. William Siemens and his brothers brought regenerative furnaces in the 1850s; metal recuperators followed. Powder coating spread from the 1950s and 1960s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

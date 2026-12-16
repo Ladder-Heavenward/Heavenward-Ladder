@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·chme · How Are a Pump and a Valve Chosen for a Duty?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17meas16.html">← 17·meas16 how bright is a star?</a><a href="r17chme2.html">next: 17·chme2 how much power and speed does a stirrer need? →</a></p>
+  <div class="tags"><span class="tag vcls">flow and solids handling</span><span class="tag chme">17·chme · chemical engineering</span></div>
+  <h1>How Are a Pump and a Valve Chosen for a Duty?</h1>
+  <p data-pid="07ea40">How are a pump and a valve chosen for a duty? A duty is a flow against a head: so many litres a second lifted and pushed through so many metres of pipe. A wide wheel spinning slowly suits a large flow at a small head, a narrow wheel suits a small flow at a large head, and a propeller suits a river of water lifted a little way. One number made from the speed, the flow and the head says which shape fits, before any maker’s catalogue is opened. The pump’s flow is then steered by a control valve, which must be big enough to pass the largest flow and still have room to move at the smallest; its plug is shaped so the flow follows the stem in a useful way, and it is driven by air against a spring that knows where to go when the air is lost. This page uses 12mech4’s scaling of a pump by its size, 17mech36’s rating of an opening, 17g’s real powers, 17j’s equal steps and equal factors, 14auto53’s budget at the suction, and 5chme32’s fail positions.</p>
+  <p class="gesture" data-pid="7eb8de">Turn the duty into one number that does not care about size, and let it pick the pump’s shape. Then size the valve for the whole range of the duty, not one point, with its trim chosen so that the flow it passes follows the controller’s signal evenly once the pipe is counted. Last, ask what the valve must do when the air is gone, and give it a spring for that and a positioner to make it move when told.</p>
+</header>
+
+<section class="class step" data-step="17chme1">
+  <h2 class="sthead"><span class="stno">17chme1</span>One Number for a Pump’s Shape</h2>
+  <p data-pid="704313">Mike must pump 50 L/s of cooling water against a head of 40 m, with a motor that turns at 2900 turns a minute. Nearby, an intake must lift 2 m³/s from a river by only 5 m, with a slow motor at 730 turns a minute. Neither duty says how big the pump should be; Mike wants first to know what shape it should be.</p>
+  <p data-pid="f9ff1b">12mech4 scaled a pump of one shape by its size D: the flow goes as nD³ and the head as n²D². The size can be taken out of the two, leaving a number that is the same for every pump of one shape, large or small, run at its best point.</p>
+  <pre class="lines" data-k="ember" data-label="taking the size out (12mech4)">
+Q \propto n\,D^3,\quad H \propto n^2 D^2 @@ one shape, any size
+D \propto \tfrac{\sqrt{H}}{n} @@ from the head
+Q \propto n\left(\tfrac{\sqrt{H}}{n}\right)^3 = \tfrac{H^{3/2}}{n^2} @@ 
+\htmlClass{new}{\tfrac{n\sqrt{Q}}{H^{3/4}} \text{ is the same for one shape}} @@ the size is gone
+  </pre>
+  <p data-pid="0f193c">From here on, a pump’s <i>shape number</i> is n√Q over H to the three quarters, worked at the best point. Plants quote it with n in turns a minute, Q in m³/s and H in metres; with n in turns a second times 2π and gH in place of H its units cancel (17mech2), and the number is about fifty times smaller.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s two duties (17g)">
+\tfrac{2900 \times \sqrt{0.05}}{40^{3/4}} = \tfrac{648}{15.9} \approx 41 @@ cooling water
+\tfrac{730 \times \sqrt{2}}{5^{3/4}} = \tfrac{1032}{3.34} \approx 309 @@ river intake
+\htmlClass{new}{41:\ \text{wheel flings water out};\ 309:\ \text{propeller}} @@ 
+  </pre>
+  <p data-pid="ea3ae2">A low number means much head for little flow, which a narrow wheel throwing water outward gives. A high number means much flow for little head, which a propeller pushing water along the shaft gives. Between them lie wheels that throw outward and along at once. Shape-number technique: <b>take the size out of a pump’s scaling to get its shape number n√Q over H to the three quarters, the same for every pump of one shape at its best point; work it for the duty, and let it choose the shape: a wheel that throws outward for low numbers, a propeller for high ones, and a mixed wheel between.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chme.1.1</span><span class="ph understand">understand</span>Why does a pump’s shape number stay the same as the pump is scaled up, and what shape does a low number call for?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chme2">
+  <h2 class="sthead"><span class="stno">17chme2</span>From the Number to a Pump on the Plant</h2>
+  <p data-pid="dbf05f">Makers’ charts give rough bands, in Mike’s units: below about 10 no single wheel works well; from about 10 to 80, wheels that throw outward; from about 80 to 160, mixed wheels; above about 160, propellers. The best of them all turn the most power into head near the middle of the outward band, about 40 to 60.</p>
+  <p data-pid="a9b2ef">Mike’s boiler feed needs only 2 L/s against 200 m at 2900 turns a minute. Its number is far too low. He splits the head among several wheels on one shaft, each passing the whole flow and adding its share of head; each wheel then sees a lower head and a higher number.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the boiler feed (17g)">
+\tfrac{2900 \times \sqrt{0.002}}{200^{3/4}} = \tfrac{130}{53.2} \approx 2.4 @@ one wheel: far too low
+\text{stages } s:\ \text{head } \tfrac{H}{s} \text{ each, number} \times s^{3/4} @@ 
+\htmlClass{new}{s = 8:\ 2.4 \times 8^{3/4} \approx 2.4 \times 4.76 \approx 11.6} @@ now in the band
+  </pre>
+  <p data-pid="d84ec8">A faster motor raises the number too, and makes a smaller, cheaper pump, but a faster wheel needs more head at its suction to keep the liquid from boiling in its eye, the budget 14auto53 kept; that sets how fast a pump may turn. For a liquid as thick as syrup, or a small flow at a very high head, no wheel serves, and a pump that moves a set volume each stroke or turn is chosen (5chme254). Last, the pump is picked so the duty falls near its best point, about seven tenths to twelve tenths of the best flow, where it runs smoothest and wears least.</p>
+  <p data-pid="62d14b">Pump-selection technique: <b>place the duty’s shape number in the makers’ bands; if it is too low, split the head over stages, which multiplies the number by the stages to the three quarters, or raise the speed as far as the suction allows; if no wheel fits, or the liquid is very thick, choose a pump that moves a set volume each stroke; and choose the size so the duty sits near the pump’s best point.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chme.2.1</span><span class="ph understand">understand</span>Why does splitting a high head over several wheels raise each wheel’s shape number, and what limits raising it by speed instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chme3">
+  <h2 class="sthead"><span class="stno">17chme3</span>How the Opening Follows the Stem</h2>
+  <p data-pid="7c8cc1">Jean has two control valves of the same body. Each lifts a plug off a seat by a stem; the plug’s shape, its <i>trim</i> from here on, decides how the valve’s rating grows as the stem rises. 17mech36 rated an opening by one number, the flow in m³ an hour with 1 bar lost across it; a control valve has that rating at every stem position, and the maker gives it fully open as K_vs.</p>
+  <p data-pid="005c49">In the first, the rating grows in step with the travel x, from shut at nothing to full at one. In the second, each equal step of travel multiplies the rating by the same factor, 17j’s equal steps and equal factors, so the rating is an exponential of the travel. The ratio of the full rating to the least rating the valve can still steer is its <i>turndown</i> R from here on, about 50 for this trim.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s two trims">
+\text{straight:}\ K_v = K_{vs}\,x @@ 
+\text{equal steps:}\ K_v = K_{vs}\,R^{\,x - 1} @@ R = 50
+\text{each tenth of travel: } \times 50^{0.1} \approx \times 1.48 @@ about half again
+\htmlClass{new}{\tfrac{dK_v}{dx} = K_v \ln R} @@ slope in step with size (17g)
+  </pre>
+  <p data-pid="0ee9e7">So a step of the stem changes the second valve’s flow by the same share of whatever is flowing, small or large: at a trickle it moves the flow a little, at full flow a lot. From here on, a valve’s <i>trim law</i> is how its rating follows its travel. Trim-law technique: <b>a control valve’s rating follows its stem by its trim law; a straight trim adds the same rating for each step of travel, an equal-step trim multiplies the rating by the same factor for each step, K_vs times R to the travel less one, so each step changes the flow by the same share of the flow.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chme.3.1</span><span class="ph understand">understand</span>What does an equal-step trim do to the flow for each equal movement of the stem, and why is its rating an exponential of the travel?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chme4">
+  <h2 class="sthead"><span class="stno">17chme4</span>Sizing the Valve So It Can Still Steer</h2>
+  <p data-pid="fd2dd8">Randy controls cooling water to a condenser. At the largest flow, 60 m³ an hour, the pump and pipe leave 1 bar for the valve. At the smallest, 10 m³ an hour, the pipe’s losses have fallen as the flow squared and the pump’s head has risen, so the valve must take 2.5 bar. He needs the rating at each end, then a valve whose travel at both ends lies well inside its stroke.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two ratings (17mech36)">
+K_v = \tfrac{Q}{\sqrt{\Delta p}} @@ water: Q in m³/h, Δp in bar
+\text{largest: } \tfrac{60}{\sqrt{1}} = 60 @@ 
+\text{smallest: } \tfrac{10}{\sqrt{2.5}} \approx 6.3 @@ 
+  </pre>
+  <p data-pid="d9b6e8">He tries an equal-step valve with K_vs 160 and R 50, and finds the travel at each end by taking logs (17c).</p>
+  <pre class="lines" data-k="ember" data-label="this page: travel at each end">
+x = 1 + \tfrac{\ln(K_v / K_{vs})}{\ln R} @@ from K_vs R^{x−1}
+\text{largest: } 1 + \tfrac{\ln 0.375}{\ln 50} \approx 1 - 0.25 = 0.75 @@ 
+\text{smallest: } 1 + \tfrac{\ln 0.039}{\ln 50} \approx 1 - 0.83 = 0.17 @@ 
+\htmlClass{new}{\text{between a sixth and three quarters open}} @@ room both ways
+  </pre>
+  <p data-pid="9a639c">A valve one size smaller, K_vs 100, would sit near nine tenths open at the largest flow, with no room to open further if the water warmed; one size larger, K_vs 250, would sit near a twentieth at the smallest, where the plug is close to its seat and steers badly. Randy’s pipe also shows why the equal-step trim is chosen: as the flow rises the valve’s share of the drop falls, so a straight trim would change the flow much near shut and little near open; the equal-step trim bends the other way, and the two together give a flow that follows the stem nearly evenly. The valve should keep a fair share of the whole drop, about a quarter to a third, at the largest flow.</p>
+  <p data-pid="1789f2">Valve-sizing technique: <b>find the rating the valve needs at the largest and at the smallest flow, each from the flow and the drop left to the valve at that flow; choose the size whose trim law puts the largest flow at about three quarters of the travel and the smallest above about a tenth; prefer an equal-step trim where the pipe takes most of the drop at high flow, and leave the valve about a quarter to a third of the drop.</b> A gas, or a liquid near its boiling point, needs the maker’s fuller rule for expansion and flashing.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chme.4.1</span><span class="ph understand">understand</span>Why is a control valve sized for both the largest and the smallest flow, and why should neither land at the very ends of its travel?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chme5">
+  <h2 class="sthead"><span class="stno">17chme5</span>Air Against a Spring, and a Positioner That Checks</h2>
+  <p data-pid="82b1ca">Claire’s fuel gas valve must close if its air is lost, its fail position by 5chme32. So its stem is pressed shut by a spring, and air pushes on a rubber sheet, a <i>diaphragm</i>, to lift it open: air to open, spring to close. The spring is set so the stem starts to lift at 0.4 bar and is fully open at 2.0 bar. A valve that must fail open is built the other way round, air pushing it shut.</p>
+  <p data-pid="7ca5d4">Shut, the spring alone holds the plug down against the gas pushing it up from beneath. Claire checks the spring wins with force to spare, pressure times area for each.</p>
+  <pre class="lines" data-k="ember" data-label="this page: will it hold shut?">
+\text{spring: } 0.4 \text{ bar} \times 0.06 \text{ m}^2 = 2400 \text{ N} @@ diaphragm area
+\text{gas: } 10 \text{ bar} \times 0.002 \text{ m}^2 = 2000 \text{ N} @@ seat area
+\htmlClass{new}{2400 - 2000 = 400 \text{ N on the seat}} @@ enough, but only just
+  </pre>
+  <p data-pid="7958f0">The stem slides through packing that grips it, here with 600 N. Before the stem moves either way the air must change by 600 N over the diaphragm’s area, 0.1 bar, so the stem ignores any signal change smaller than 0.2 bar across its 1.6 bar range, an eighth of the range. A <i>positioner</i>, from here on, is a small controller on the valve that reads the stem’s position, compares it with the signal, and feeds or bleeds air until they agree, so the stem goes where it is told whatever the friction or the gas pushes. Where more force is needed, a piston replaces the diaphragm; an electric motor drive stays where it was on a loss of power unless it carries a spring or a store of energy.</p>
+  <p data-pid="832137">Actuator technique: <b>choose air to open with a spring to close for a valve that must fail shut, and the reverse for one that must fail open; check that the spring alone holds the plug against the fluid’s push on the seat, each force a pressure times an area; and fit a positioner, which reads the stem and adjusts the air until the stem matches the signal, so friction and the fluid’s push no longer leave a dead band.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chme.5.1</span><span class="ph understand">understand</span>Why does a valve whose spring closes it fail shut when its air is lost, and what does a positioner remove that a plain diaphragm leaves?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chme6">
+  <h2 class="sthead"><span class="stno">17chme6</span>Moves to Watch Out For</h2>
+  <p data-pid="d234fc">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{shape number in turns a minute vs a chart in others}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the number carries units unless made unit-free: match the chart’s units (17chme1)
+\text{one wheel for a tiny flow at a huge head}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; its shape number is far too low: split the head over stages or use a set-volume pump (17chme2)
+\text{straight trim on a long pumped line}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the pipe takes the drop at high flow, so the flow bunches near shut; use an equal-step trim (17chme4)
+\text{valve sized fully open at the largest flow}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; no room left to open further; aim for about three quarters (17chme4)
+\text{one drop across the valve at every flow}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the drop left to the valve rises as the flow falls; size at both ends (17chme4)
+\text{fuel valve with air to close}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; on a loss of air it would open; a fuel valve fails shut, air to open (17chme5)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chme.6.1</span><span class="ph understand">understand</span>Which move above sizes a control valve at a single point of its duty, and what goes wrong at the other end of the range?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·chme.7.1</span><span class="tagq">do</span>Choose a flow, a head and a motor speed, work the shape number, and say which shape of pump and how many stages the duty calls for.</div>
+  <div class="chq"><span class="chid">17·chme.7.2</span><span class="tagq">make</span>Make up a control valve duty with a largest and a smallest flow and the drop left at each, and choose an equal-step valve size that keeps both inside its stroke.</div>
+  <div class="chq"><span class="chid">17·chme.7.3</span><span class="tagq">converse</span>An equal-step trim changes the flow by the same share for each step of travel. Decide whether a valve whose flow changes by the same share for each step must have an equal-step trim, once the pipe around it is counted, and give a reason.</div>
+  <div class="chq"><span class="chid">17·chme.7.4</span><span class="tagq">edge</span>Say what happens to a pump’s shape number as its head falls toward nothing at a fixed flow and speed, and what kind of machine the duty then becomes.</div>
+  <div class="chq"><span class="chid">17·chme.7.5</span><span class="tagq">open</span>A valve with a positioner can still hunt when the process is fast. Say what you would test to find whether the valve, the positioner or the controller is causing it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17meas16.html">← 17·meas16 · how bright is a star?</a><a href="r17chme2.html">17·chme2 · how much power and speed does a stirrer need? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="6b6c3c">The shape number is the <b>specific speed</b>, N_s; its form with units cancelled is the <b>dimensionless specific speed</b>, and its suction form the <b>suction specific speed</b>. Wheels that throw outward make a <b>radial-flow centrifugal pump</b>, mixed wheels a <b>mixed-flow pump</b>, and propellers an <b>axial-flow pump</b>; several wheels on a shaft make a <b>multistage pump</b>, and a set-volume pump is a <b>positive-displacement pump</b>. The best point is the <b>best efficiency point</b> (BEP), the band about it the <b>preferred operating region</b>, and the suction budget the <b>net positive suction head</b> (NPSH). A valve’s rating is its <b>flow coefficient</b>, K_v in metric units and C_v in US units, fully open <b>K_vs</b>; the plug and seat are the <b>trim</b>, the trim law the <b>inherent flow characteristic</b>, <b>linear</b> or <b>equal-percentage</b> (and <b>quick-opening</b>), and the turndown the <b>rangeability</b>. With the pipe counted the law is the <b>installed characteristic</b>, and the valve’s share of the drop its <b>valve authority</b>. The drive is the <b>actuator</b>: a <b>spring-and-diaphragm actuator</b>, <b>air-to-open</b> or <b>air-to-close</b>, giving <b>fail-closed</b> (FC), <b>fail-open</b> (FO) or, for an electric drive, <b>fail-last</b> (FL); the spring’s start and end pressures are its <b>bench set</b>. The grip of the packing is <b>stiction</b>, the ignored signal change the <b>dead band</b>, and the device a <b>valve positioner</b>, fed by an <b>I/P converter</b> or a <b>4 to 20 mA</b> signal in place of the older <b>3 to 15 psi</b> air signal.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="a704e6">Specific speed was used to classify water turbines before it was carried over to pumps in the early twentieth century, and the bands for radial, mixed and axial pumps were set out in pump handbooks by the middle of the century. The C_v rating of control valves was introduced by a valve maker in 1944. The 3 to 15 psi pneumatic signal was the common standard through the middle of the twentieth century, and the 4 to 20 mA current loop replaced it from the 1960s and 1970s. Equal-percentage trims and spring-and-diaphragm actuators were in wide use in process plants by the 1930s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

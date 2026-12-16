@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>40·chme · How Is a Plant Run by Recipe and Tripped by Logic?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r40logi.html">← 40·logi what if the formula does not fit?</a><a href="r40inde.html">next: 40·inde how is the route a part takes through the shop written down? →</a></p>
+  <div class="tags"><span class="tag vcls">control</span><span class="tag chme">40·chme · chemical engineering</span></div>
+  <h1>How Is a Plant Run by Recipe and Tripped by Logic?</h1>
+  <p data-pid="fa1789">How is a plant run by recipe and tripped by logic? A batch plant makes many grades in the same kettles, a continuous plant runs thousands of loops from one room, a pipeline is watched across hundreds of kilometres, and every one of them must stop itself safely when something goes badly wrong, and tell its operators only what they can act on. This page builds the programs and machines that do it: recipes split from the equipment that carries them out, phases that are small machines of states, control systems spread over cabinets and joined by networks, trip systems kept apart from them, the valves that trip, the let-down of a unit in turn, and alarms with a written reason. It uses rung forty’s state (40c2), calls (40d1) and shapes of program (40b3), with 7elec2’s ladder lines and self-holding relay, 7eng3’s layers and fall states, 8chme17’s flare and let-down, and 5inde4’s alarm rates and ranks.</p>
+  <p class="gesture" data-pid="7ca32a">Keep what to make apart from how the plant makes it: a recipe names phases and their numbers, and the equipment owns the code that runs each phase through a fixed set of states. Spread control over redundant controllers near the plant and watch it from one room, or poll far stations over slow links that may drop. Build the trip system apart from all of this, with its own sensors, logic and valves, falling to safe when power or air is lost, and tested while the plant runs. Give every alarm a written cause, action and time, and place it where the operator can still act before the trip.</p>
+</header>
+
+<section class="class step" data-step="40chme1">
+  <h2 class="sthead"><span class="stno">40chme1</span>A Recipe Says What, the Plant Knows How</h2>
+  <p data-pid="bedf26">Randy’s plant makes twelve grades of liquid cleaner in two stirred kettles (15chme21). Once, each grade had its own program, so a change to how a kettle is heated meant editing twelve programs. Now the plant is split two ways. The equipment is split into units, a kettle with its stirrer, jacket and valves, made of equipment modules such as a dosing set, made of control modules such as one valve or one loop.</p>
+  <p data-pid="372be3">What to make is split into steps of the process: a procedure is made of unit procedures, one per unit used, each made of operations such as “charge” or “react”, each made of phases such as “add water” or “heat to a temperature”. From here on, a <i>phase</i> is the smallest step of a recipe that the equipment knows how to carry out. The code for “heat to a temperature” lives once with the kettle; the recipe only calls it with numbers, as 40d1 calls a function with its inputs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one operation of a grade">
+\text{charge: add water}(1200 \text{ kg}) @@ phase, with its number
+\text{charge: add base}(85 \text{ kg}) @@ 
+\text{react: heat}(60\ ^\circ\text{C}),\ \text{hold}(40 \text{ min}) @@ 
+\htmlClass{new}{\text{a new grade: new numbers, no new code}} @@ 
+  </pre>
+  <p data-pid="3c2d7d">The recipe itself passes through stages: a general one that holds the process alone, one for the site, a master recipe fitted to a kind of unit, and a control recipe, a copy made for one batch, which records what really happened. That record is the batch’s history.</p>
+  <p data-pid="ea5179">Recipe-split technique: <b>split a batch plant’s equipment into units, equipment modules and control modules, and its recipes into procedures, unit procedures, operations and phases; put the code for each phase with the equipment once, and let a recipe call phases with its own numbers, so that a new product needs a new recipe, not new code.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·chme.1.1</span><span class="ph understand">understand</span>Why is the code for a phase kept with the equipment rather than with each recipe, and what does a recipe then hold?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40chme2">
+  <h2 class="sthead"><span class="stno">40chme2</span>Each Phase Is a Small Machine of States</h2>
+  <p data-pid="15b41a">Randy’s “heat” phase is not simply on or off. The operator may need to pause it, the kettle may need to stop it cleanly, or a fault may need to end it at once. So every phase in the plant has the same small set of states, and moves between them only on set commands, as 40c2’s state moves only by steps of the program.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>state</th><th>command or event</th><th>next state</th></tr>
+    <tr><td>Idle</td><td>start</td><td>Running</td></tr>
+    <tr><td>Running</td><td>done</td><td>Complete</td></tr>
+    <tr><td>Running</td><td>hold</td><td>Holding, then Held</td></tr>
+    <tr><td>Held</td><td>restart</td><td>Restarting, then Running</td></tr>
+    <tr><td>any</td><td>stop</td><td>Stopping, then Stopped</td></tr>
+    <tr><td>any</td><td>abort</td><td>Aborting, then Aborted</td></tr>
+  </table></div>
+  <p data-pid="648091">Inside Running, the phase’s logic is drawn as a chart of steps and the conditions to pass between them: open the steam valve; when the batch is within two degrees, switch to the temperature loop; when held long enough, report done. A loop back in the chart is 40b2’s jump back; each step is a state. Two kettles share one water line, so a phase must first be granted the line, and give it back when done, so that no two phases drive it at once.</p>
+  <p data-pid="217e12">From here on, a <i>phase state machine</i> is this common set of states and commands. Because every phase answers the same commands the same way, one operator screen and one batch program can run any of them.</p>
+  <p data-pid="3f5cf9">Phase-state technique: <b>give every phase the same small set of states and commands, idle, running, complete, holding, held, restarting, stopping and aborting among them, and draw each state’s logic as steps joined by conditions; grant shared equipment to one phase at a time, so that any phase can be paused, resumed or ended the same way.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·chme.2.1</span><span class="ph understand">understand</span>Why must every phase share the same states and commands, and why is shared equipment granted to one phase at a time?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40chme3">
+  <h2 class="sthead"><span class="stno">40chme3</span>Controllers Near the Plant, Screens in One Room</h2>
+  <p data-pid="392053">Mike’s refinery runs four thousand loops. No single computer runs them: controllers sit in cabinets in rooms near each unit, each with racks of cards wired to the plant’s transmitters and valves. Each controller runs its loops over and over, read every input, work every loop, write every output, on a fixed cycle, as 39j’s machine fetches and runs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one controller’s cycle">
+\text{read inputs} \to \text{work loops} \to \text{write outputs} @@ every cycle
+\text{fast loops: } 0.25 \text{ s},\ \text{slow loops: } 1 \text{ s} @@ 
+\htmlClass{new}{\text{up to one cycle of added delay}} @@ seen by the loop (26chme5)
+  </pre>
+  <p data-pid="48eabe">Each controller has a twin that runs alongside and takes over within a cycle if the first fails, and each card’s outputs go to a set state if both fail (7eng35). Controllers, operator screens, an engineering station and a store of history are joined by a doubled network, so the plant runs on if one cable is cut. One shared list of every tag means a reading named once can be shown, trended and alarmed anywhere.</p>
+  <p data-pid="fa99e9">From here on, a <i>spread control system</i> is such a set of controllers near the plant, joined to screens in one room. The operators’ screens and their layout follow 5inde4.</p>
+  <p data-pid="1e1e93">Spread-control technique: <b>spread a plant’s loops over controllers near the units, each scanning inputs, loops and outputs on a fixed cycle and paired with a twin that takes over on failure, joined by a doubled network to operator screens, an engineering station and a history store that share one list of tags; count the cycle as delay in fast loops.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·chme.3.1</span><span class="ph understand">understand</span>Why is a plant’s control spread over many controllers with twins rather than run by one computer, and what does each controller’s cycle add to a loop?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40chme4">
+  <h2 class="sthead"><span class="stno">40chme4</span>A Pipeline Watched From Far Away</h2>
+  <p data-pid="64e97c">Jean’s water company runs 200 pumping stations and reservoirs spread over a region. Each has a small hardy controller that runs its own pumps and valves. A central computer asks each station in turn for its readings over radio or leased lines, and sends back new set points. From here on, this is <i>far supervision</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: asking each in turn">
+200 \times 0.5 \text{ s} = 100 \text{ s} @@ one full round
+\htmlClass{new}{\text{a change may wait up to } 100 \text{ s}} @@ to be seen
+\text{report on change: only stations that moved} @@ the round shrinks
+  </pre>
+  <p data-pid="44df8b">So the central room supervises and does not run fast loops: a level read once a round cannot steer a pump that needs a second’s answer. Each station keeps its own loops, its own trips and a record of the last hours, and when the link drops it carries on at its last set points, then sends its record when the link returns. Stations may also report on their own when a reading moves past a set step, which shortens the round.</p>
+  <p data-pid="9ac807">Far-supervision technique: <b>where sites are far apart and links slow or unsure, let each site’s own controller run its loops and trips and keep a record, and let a central station ask each in turn or hear reports on change, sending set points; never close a fast loop over the link, and make each site safe on its own when the link drops.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·chme.4.1</span><span class="ph understand">understand</span>Why are fast loops kept at the far site rather than closed through the central station, and what must a site do when its link drops?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40chme5">
+  <h2 class="sthead"><span class="stno">40chme5</span>The Trip System Stands Apart</h2>
+  <p data-pid="984873">Terry’s gas plant has a trip system that does not share a single part with Mike’s kind of control system: its own sensors, its own logic, its own valves, so that one fault cannot both upset the plant and stop the trip (7eng34). Its outputs hold valves open with power and air; a trip simply takes them away, so a cut cable or a dead supply also trips (7eng35). And once tripped it stays tripped until a person resets it after the cause has cleared, like 7elec24’s self-holding relay.</p>
+  <p data-pid="c65e98">The logic is written as a chart: one row for each cause, one column for each thing to do, and a mark where a cause demands it. Each row is a ladder line of 7elec28, and the chart is how designers, operators and testers all read the same logic.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>cause</th><th>shut inlet</th><th>stop compressor</th><th>open blowdown</th></tr>
+    <tr><th>high pressure in separator</th><td>x</td><td>x</td><td></td></tr>
+    <tr><th>gas detected in compressor house</th><td>x</td><td>x</td><td>x</td></tr>
+    <tr><th>site trip button pressed</th><td>x</td><td>x</td><td>x</td></tr>
+  </table></div>
+  <p data-pid="19176d">Causes come in levels: a unit trip stops one unit, a process trip a whole train, and a site trip everything and lets the plant down to the flare. A trip that depends on one sensor trips falsely when that sensor fails high, so key causes use three sensors and trip when any two agree.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two of three">
+\text{trip} = (A \wedge B) \vee (A \wedge C) \vee (B \wedge C) @@ 
+\htmlClass{new}{\text{one bad sensor neither trips nor blocks}} @@ 
+  </pre>
+  <p data-pid="910ce8">Trip-apart technique: <b>build the trip system apart from the control system, with its own sensors, logic and valves; make it trip on loss of power or air and hold the trip until reset by hand; write its logic as a chart of causes against actions, arranged in levels from one unit to the whole site; and use two of three sensors for causes where both false trips and missed trips matter.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·chme.5.1</span><span class="ph understand">understand</span>Why does a trip system act by removing power and air, and why must it be reset by hand?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40chme6">
+  <h2 class="sthead"><span class="stno">40chme6</span>Valves That Shut on Loss of Air, Tested While Running</h2>
+  <p data-pid="172798">Terry’s inlet trip valve is a ball valve that seals tightly, turned by an actuator with a strong spring. Air from a small electric valve holds the spring back; the trip cuts power to that valve, the air vents, and the spring shuts the ball within seconds. It must shut tightly, close within its set time, and stay closed in a fire, so its seats and seals are chosen for it.</p>
+  <p data-pid="a280e8">Such a valve may sit open for years and stick. A fault found only by testing lies hidden, on average, half the time between tests. The plant cannot be stopped every month, so the valve is moved part way, a tenth or so of its travel, while the plant runs; that shows most sticking without disturbing the flow. The full stroke waits for the yearly stop.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how long a stuck valve hides">
+\text{full test each year: about } 6 \text{ months} @@ half the interval
+\text{part-way test each month: about } 2 \text{ weeks} @@ for faults it can see
+\htmlClass{new}{\text{seats that leak: found only at the full test}} @@ 
+  </pre>
+  <p data-pid="3e3625">Trip-valve technique: <b>shut a trip valve with a spring held back by air, vented by a valve that loses power on trip, so it closes on loss of power or air; choose seats and seals for tight shut-off and for fire; and test it part way while the plant runs, since a fault found only by testing hides on average half the interval between tests, keeping full-stroke and leak tests for planned stops.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·chme.6.1</span><span class="ph understand">understand</span>Why is a trip valve tested part way while the plant runs, and what can only a full test find?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40chme7">
+  <h2 class="sthead"><span class="stno">40chme7</span>Letting a Unit Down in Turn</h2>
+  <p data-pid="666fa4">On a site trip, Terry’s plant must let each unit down to the flare to half its design pressure within about a quarter of an hour (8chme175). Each unit has a let-down valve that opens on trip, the opposite fall state to the inlet valve, with a fixed restricting plate that sets its flow. Through a fixed opening, a gas vessel’s outflow falls as its pressure falls, so its pressure fades like 24chme2’s level.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one unit, pressure fading">
+P = P_0\,e^{-t/\tau} @@ flow in step with pressure
+P = \tfrac12 P_0 \text{ at } t = \tau\ln 2 @@ 
+\htmlClass{new}{\tau\ln 2 \le 15 \text{ min}:\ \tau \le 21.6 \text{ min}} @@ size the plate for this
+  </pre>
+  <p data-pid="5cf9db">The largest flow is at the start, at full pressure. If all six units opened at once, the flare headers would have to carry six starting flows together. So the let-down runs in turn: one group opens, then the next a few minutes later, once the first group’s flow has faded, and the headers are sized for one group’s start, as long as each group still meets its own quarter hour.</p>
+  <p data-pid="320ef5">The gas also cools hard as it expands, and steel too cold turns brittle, so designers check the coldest the vessel and the outlet pipe reach, and choose their steel for it.</p>
+  <p data-pid="5c0abc">Let-down-in-turn technique: <b>size each unit’s let-down opening so its pressure fades to half within the set time, the time constant at most the set time over ln 2; open the units in groups a few minutes apart so the flare carries one group’s starting flow at a time; and check the coldest point the expanding gas brings the steel to.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·chme.7.1</span><span class="ph understand">understand</span>Why are units let down in groups rather than all at once, and what fixes the size of each let-down opening?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40chme8">
+  <h2 class="sthead"><span class="stno">40chme8</span>An Alarm With a Written Reason and Room to Act</h2>
+  <p data-pid="13bf22">Claire reviews every alarm on her unit, after 5inde4’s rate and rank. For each she writes, in one shared list: the cause, the outcome if nothing is done, what the operator must do, and how long that takes. An alarm with no action is deleted. The rank follows from the outcome and the time. From here on, this written list is the <i>alarm register</i>, and no alarm is added or changed except through it.</p>
+  <p data-pid="3e6d9f">Where the alarm is set follows from the time to act. A tank level that can rise two percent a minute trips the feed at 90 percent full. Ten minutes are needed to find the cause and act. So the alarm must sound at least twenty percent below the trip.</p>
+  <pre class="lines" data-k="ember" data-label="this page: where the high alarm goes">
+10 \text{ min} \times 2\%/\text{min} = 20\% @@ time to act times fastest rise
+\htmlClass{new}{\text{alarm} \le 90\% - 20\% = 70\%} @@ room to act before the trip
+  </pre>
+  <p data-pid="c5b548">An alarm that means something in one state of the plant may be noise in another: a low-flow alarm on a kettle’s feed matters while the add-water phase runs and not while the kettle is idle. So alarms are switched on and off with the phase’s state (40chme2). After a trip, a flood of alarms follows from it, so the trip system marks the first cause it saw, and the alarms that follow from the trip are held back. An operator may set an alarm aside for a while, but only for a set time and with a record, after which it returns by itself.</p>
+  <p data-pid="fab130">Alarm-register technique: <b>write every alarm into one register with its cause, outcome, action and time to act, and delete any alarm with no action; set it where the fastest change still leaves that time before the trip; switch alarms with the state of the plant, show the first cause of a trip and hold back those that follow from it, and let operators set an alarm aside only for a set time and with a record.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·chme.8.1</span><span class="ph understand">understand</span>How does the time an operator needs fix where an alarm is set, and why are alarms switched with the plant’s state?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40chme9">
+  <h2 class="sthead"><span class="stno">40chme9</span>Moves to Watch Out For</h2>
+  <p data-pid="ea5fc8">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a new grade, a new program}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; phases live with the equipment; a grade is a recipe of calls with numbers (40chme1)
+\text{pause a phase by switching it off}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; every phase moves only through its set states on set commands (40chme2)
+\text{close a fast loop through the far link}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; far supervision sends set points; fast loops stay at the site (40chme4)
+\text{trip logic inside the control system}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; one fault could upset the plant and stop the trip; keep it apart (40chme5)
+\text{a trip valve tested only when the plant stops}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a fault then hides half a year; test part way while running (40chme6)
+\text{every unit let down at once}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the flare would carry every starting flow together; let down in turn (40chme7)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·chme.9.1</span><span class="ph understand">understand</span>Which move above puts the trip logic in the control system, and what single fault could it then let through?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">40·chme.10.1</span><span class="tagq">do</span>Write the recipe for one batch of a product of your choice as unit procedures, operations and phases with their numbers, and say which equipment owns each phase.</div>
+  <div class="chq"><span class="chid">40·chme.10.2</span><span class="tagq">make</span>Make up a cause-and-effect chart for a small unit with a vessel, a pump and an inlet valve, and write each row as a ladder line with a hand reset.</div>
+  <div class="chq"><span class="chid">40·chme.10.3</span><span class="tagq">converse</span>An alarm that never sounds in a year is set far from its trip. Does that show it is well placed? Say what else its silence could mean.</div>
+  <div class="chq"><span class="chid">40·chme.10.4</span><span class="tagq">edge</span>Say what a two-of-three trip does when one sensor has failed and a second fails the same way, and when two have failed opposite ways.</div>
+  <div class="chq"><span class="chid">40·chme.10.5</span><span class="tagq">open</span>Control systems are now joined to office networks for their history and planning. Say how you would decide what may cross between them, and how a trip system should be protected from that link.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r40logi.html">← 40·logi · what if the formula does not fit?</a><a href="r40inde.html">40·inde · how is the route a part takes through the shop written down? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="700325">The splitting of batch plants is the standard <b>ISA-88</b> (S88, IEC 61512): the <b>physical model</b> of enterprise, site, area, <b>process cell</b>, <b>unit</b>, <b>equipment module</b> and <b>control module</b>; the <b>procedural model</b> of <b>procedure</b>, <b>unit procedure</b>, <b>operation</b> and <b>phase</b>; and the <b>general</b>, <b>site</b>, <b>master</b> and <b>control recipe</b>, the history being the <b>batch record</b>. The phase states are the <b>ISA-88 state model</b>, granting shared equipment is <b>arbitration</b> or <b>allocation</b>, and the chart of steps and conditions a <b>sequential function chart</b> (IEC 61131-3), descended from <b>Grafcet</b>. A spread control system is a <b>distributed control system</b> (DCS); the twin is <b>redundancy</b> with <b>hot standby</b>, the cards <b>I/O modules</b>, the cycle the <b>scan time</b>, the history store a <b>process historian</b> and the list of tags the <b>tag database</b>. Far supervision is <b>SCADA</b>, supervisory control and data acquisition; the site controllers are <b>remote terminal units</b> (RTUs) or PLCs, asking in turn is <b>polling</b>, and reporting on change <b>report by exception</b>. The trip system is a <b>safety instrumented system</b> or <b>emergency shutdown system</b> (ESD) under IEC 61511; tripping on loss of power is <b>de-energise to trip</b>, the chart a <b>cause and effect matrix</b>, the levels <b>ESD levels</b>, and two of three <b>2oo3 voting</b>. The trip valve is an <b>ESD valve</b> with a <b>spring-return actuator</b> and <b>solenoid valve</b>, tested by a <b>partial stroke test</b>, half the interval being the <b>average probability of failure on demand</b> at λT/2; the let-down is <b>emergency depressurisation</b> by <b>blowdown valves</b> through a <b>restriction orifice</b>, in turn being <b>staggered</b> or <b>sequential blowdown</b>, and the cold <b>minimum design metal temperature</b>. The register is the <b>master alarm database</b>, writing it <b>alarm rationalisation</b> under ISA-18.2 and EEMUA 191; the time to act is the <b>operator response time</b>, switching with state <b>state-based alarming</b>, the first cause the <b>first-out</b> alarm, holding back <b>suppression</b>, and setting aside <b>shelving</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="f4757e">Honeywell’s TDC 2000 and Yokogawa’s CENTUM, both of 1975, were among the first distributed control systems. Dick Morley’s team built the first programmable logic controller, the Modicon 084, in 1968 and 1969. Grafcet was set out in France in 1977 and became IEC 60848 in 1988. ISA-88 Part 1 was approved in 1995. EEMUA 191 was first published in 1999 and ISA-18.2 in 2009. IEC 61511 for the process industries was first published in 2003.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>18·inde5 · How Do Small Errors Add Up Along a Chain of Parts?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r18inde4.html">← 18·inde4 how does a drawing say how crooked a part may be?</a><a href="r18concl.html">next: 18·∎ conclusion →</a></p>
+  <div class="tags"><span class="tag vcls">quality</span><span class="tag inde">18·inde5 · industrial engineering</span></div>
+  <h1>How Do Small Errors Add Up Along a Chain of Parts?</h1>
+  <p data-pid="fa6247">How do small errors add up along a chain of parts? A gearbox shaft carries two bearings and a spacer inside a housing, held in by a spring ring; each part is made a little long or a little short, and the gap left for the ring is what all their errors leave. This page writes the chain as a loop of 18a1’s arrows, adds the limits for the worst case as 8meas3 did, adds by squares for the likely case as 10meas5 did, finds which link to tighten or make the adjuster, follows links that run at an angle with 18a3’s dot product, and starts every loop from the datum frame the parts really sit on in assembly.</p>
+  <p class="gesture" data-pid="efe620">Start at one face of the gap, walk through every part that touches the next, and come back to the other face. Each step is an arrow; the gap is what the arrows leave. Then ask how far each arrow can stretch, how much of that stretch reaches the gap, and whether all the stretches can happen at once.</p>
+</header>
+
+<section class="class step" data-step="18inde51">
+  <h2 class="sthead"><span class="stno">18inde51</span>The Gap as a Loop of Arrows</h2>
+  <p data-pid="fe1b96">Randy builds a gearbox. Into a housing bore he slides a ball bearing, a steel spacer and a second ball bearing, pushed against a shoulder at the bottom of the bore. At the bore’s mouth a spring ring snaps into a groove and holds them in. Between the outer bearing and the ring there must be a gap: at least 0 or the ring will not go in, and at most 0.4 mm or the shaft rattles end to end.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>link</th><th>size, mm</th><th>tolerance, mm</th></tr>
+    <tr><th>housing, shoulder to groove</th><td>50.00</td><td>± 0.10</td></tr>
+    <tr><th>bearing</th><td>15.00</td><td>± 0.05</td></tr>
+    <tr><th>spacer</th><td>19.80</td><td>± 0.10</td></tr>
+    <tr><th>bearing</th><td>15.00</td><td>± 0.05</td></tr>
+  </table></div>
+  <p data-pid="2c1cc8">Lay an axis along the shaft. Start at the groove face, walk to the shoulder through the housing, and walk back out through each part in turn to the face of the outer bearing. Each step is a displacement (18a1), an arrow with a sign. From here on, a <i>stack loop</i> is that chain of arrows from one face of a gap, through each part that touches the next, to the other face; the gap is what the loop leaves.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s loop">
+-50.00 + 15.00 + 19.80 + 15.00 = -0.20 @@ groove face to bearing face
+\text{gap} = 50.00 - 15.00 - 19.80 - 15.00 @@ 
+\htmlClass{new}{\text{gap} = 0.20 \text{ mm}} @@ at the middle sizes
+  </pre>
+  <p data-pid="d5e492">Stack-loop technique: <b>draw the gap’s two faces, then a chain of arrows from one face through every part that touches the next to the other; give each arrow +1 if lengthening it opens the gap and −1 if it closes it, and the gap is the sum of the arrows’ sizes times their signs.</b> Only parts in the loop matter: a part beside the loop, touching nothing in it, cannot move the gap.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·inde5.1.1</span><span class="ph understand">understand</span>How is a gap written as a loop of arrows, and how does each arrow’s sign say whether making its part longer opens or closes the gap?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18inde52">
+  <h2 class="sthead"><span class="stno">18inde52</span>Worst Case: Add the Limits</h2>
+  <p data-pid="27ac47">Randy asks first what happens if every part comes out at its worst at once. The gap is widest when the housing is long and the parts short, narrowest when the housing is short and the parts long. Each arrow’s error adds to the gap with its sign, and 8meas3 showed that the bound on a sum or difference is the sum of the bounds.</p>
+  <pre class="lines" data-k="ember" data-label="this page: every part at its worst">
+0.10 + 0.05 + 0.10 + 0.05 = 0.30 @@ tolerances added
+0.20 \pm 0.30:\ -0.10 \text{ to } 0.50 @@ 
+\htmlClass{new}{\text{outside } 0 \text{ to } 0.4 \text{ at both ends}} @@ some gearboxes will not close, some rattle
+  </pre>
+  <p data-pid="0d2e03">Worst-case technique: <b>the gap’s tolerance is the sum of the tolerances of every link in the loop, whatever their signs; if the gap’s limits so found lie inside what the assembly needs, every set of good parts assembles.</b> The price grows with the chain: ten links each held to a tenth of the gap’s need is the most the worst case allows.</p>
+  <p data-pid="4fc33c">From here on, a <i>worst-case stack</i> is that sum. It promises every assembly. It is the right rule for short chains, for chains where one bad assembly is very costly, and for parts that all come from one source and may all lean the same way together.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·inde5.2.1</span><span class="ph understand">understand</span>Why is the worst-case tolerance of a gap the sum of all the link tolerances, and when is that the rule to use?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18inde53">
+  <h2 class="sthead"><span class="stno">18inde53</span>Likely Case: Add by Squares</h2>
+  <p data-pid="b48380">For all four parts to sit at their worst at once, each in the direction that hurts, is rare. The bearings come from one maker, the spacer from a lathe in Randy’s shop, the housing from a foundry and a machining centre. Their errors are unrelated, and 10meas5 showed that unrelated spreads add by their squares.</p>
+  <p data-pid="c4e0bd">Treat each tolerance as the same multiple of its part’s spread, centred on the middle size. Then the gap’s tolerance is the square root of the sum of the squares of the link tolerances.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s likely gap">
+0.10^2 + 0.05^2 + 0.10^2 + 0.05^2 = 0.025 @@ squares added
+\sqrt{0.025} \approx 0.158 @@ 
+\htmlClass{new}{0.20 \pm 0.16:\ 0.04 \text{ to } 0.36} @@ inside 0 to 0.4
+  </pre>
+  <p data-pid="255448">From here on, a <i>square-root stack</i> is that sum. Square-root technique: <b>when the links’ errors are unrelated and each part is centred on its middle size, the gap’s tolerance is the square root of the sum of the squares of the link tolerances; it is smaller than the worst case, and the larger the number of links the bigger the saving, at the price of a small share of assemblies outside it.</b> How small that share is needs the bell-shaped spread of rung 30.</p>
+  <p data-pid="60020d">The rule fails quietly when its conditions fail. A batch of spacers turned as the tool wears all lean long; parts sorted out of a wider run, with the middle sizes sold elsewhere, sit near their limits. Such links are added straight. Many firms widen the square-root answer by a half again to cover drift between batches.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·inde5.3.1</span><span class="ph understand">understand</span>When may link tolerances be added by their squares instead of straight, and what breaks the rule on a real line?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18inde54">
+  <h2 class="sthead"><span class="stno">18inde54</span>Which Link to Tighten</h2>
+  <p data-pid="3a1aa7">The worst case fails Randy’s gearbox, so some tolerance must shrink. Each link’s share of the gap shows where to look. From here on, a link’s <i>share</i> is its tolerance over the sum of tolerances in the worst case, and its tolerance squared over the sum of squares in the square-root case.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>link</th><th>tolerance</th><th>worst-case share</th><th>square-root share</th></tr>
+    <tr><th>housing</th><td>0.10</td><td>33%</td><td>40%</td></tr>
+    <tr><th>bearing</th><td>0.05</td><td>17%</td><td>10%</td></tr>
+    <tr><th>spacer</th><td>0.10</td><td>33%</td><td>40%</td></tr>
+    <tr><th>bearing</th><td>0.05</td><td>17%</td><td>10%</td></tr>
+  </table></div>
+  <p data-pid="541d38">The bearings are bought to a standard and cannot easily be tightened; the spacer and the housing’s groove can. Halving both:</p>
+  <pre class="lines" data-k="ember" data-label="this page: tightening the two big links">
+0.05 + 0.05 + 0.05 + 0.05 = 0.20 @@ worst case
+\htmlClass{new}{0.20 \pm 0.20:\ 0 \text{ to } 0.40} @@ every gearbox closes
+  </pre>
+  <p data-pid="2515ad">Another way removes the stack. Randy measures the depth left after the bearings are in and picks a spacer from a rack of ground spacers in steps of 0.05 mm, so the spacer is made to suit each housing. From here on, such a link is an <i>adjuster</i>: fitted last, it takes up the other links’ errors, and the gap’s tolerance is set by the measurement and the step alone.</p>
+  <p data-pid="a6e262">Tightening technique: <b>rank the links by share, and tighten first the link with the largest share for the least cost; when no affordable tightening is enough, make one link an adjuster, a spacer, shim or set screw sized at assembly, so that the gap no longer depends on the others.</b> Squares favour the large links even more than the straight sum does, so a small link tightened buys almost nothing.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·inde5.4.1</span><span class="ph understand">understand</span>How do the links’ shares show which tolerance to tighten, and when is it better to make one link an adjuster?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18inde55">
+  <h2 class="sthead"><span class="stno">18inde55</span>Links That Run at an Angle</h2>
+  <p data-pid="1e334f">Claire draws a latch for a hopper door. A plate has a hinge hole P, 40 mm along x from a corner hole O. An arm from P carries a latch pin Q, with the arm running along the displacement (30, 40) from P, 50 mm long (18a4). The pin, radius 0.5 mm, must clear a stop face at x = 71 by a gap measured along x.</p>
+  <p data-pid="0a0abc">An error in the arm’s length moves Q along the arm, not along x. A small change δ moves Q by δ times the arm’s direction of length 1, which is (30, 40)/50, or (0.6, 0.8). Only the x part reaches the gap. In general the part of a link’s error that reaches a gap is the dot product (18a3) of the link’s direction of length 1 with the gap’s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the latch loop">
+\text{gap} = 71 - (40 + 30) - 0.5 = 0.5 @@ stop, less Q’s x, less the radius
+(0.6, 0.8) \cdot (1, 0) = 0.6 @@ how much of the arm reaches x
+0.10 + 0.6 \times 0.20 + 0.05 = 0.27 @@ worst case: OP, arm, stop
+\htmlClass{new}{\sqrt{0.10^2 + 0.12^2 + 0.05^2} \approx 0.16} @@ square-root case
+  </pre>
+  <p data-pid="7a3c52">From here on, a link’s <i>reach</i> is that dot product: the share of its error that moves the gap. A link square to the gap has reach 0 and drops out; a link along it has reach 1. A hole with a round position zone (18inde43) can sit off in any direction, so its whole radius reaches the gap.</p>
+  <p data-pid="69fde9">Reach technique: <b>for a loop in the plane, write each link as an arrow, find its direction of length 1, and multiply its tolerance by the size of the dot product of that direction with the gap’s; then add the products straight for the worst case or by squares for the likely case.</b> Errors of angle, a hole drilled with the arm turned slightly, move Q square to the arm; those need the turning rates of rung 21.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·inde5.5.1</span><span class="ph understand">understand</span>How much of an angled link’s error reaches a gap, and why does a link square to the gap drop out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18inde56">
+  <h2 class="sthead"><span class="stno">18inde56</span>Every Loop Starts at the Datum Frame</h2>
+  <p data-pid="3d6417">Jean fits a cover with an oil seal to the end of Randy’s gearbox. The seal’s bore must sit within 0.15 mm of the shaft’s centre. The cover sits on the housing’s end face, datum A, and is placed by a round dowel in a hole, datum B, and a second dowel in a slot, datum C, which stops it turning. That is 8meas32’s three, two and one contacts, and 18inde42’s datum frame. From here on, the <i>assembly frame</i> is the datum frame the parts really locate on when put together.</p>
+  <p data-pid="7e5a6c">The loop runs from the shaft’s centre to the housing’s bearing bore, from that bore to the dowel hole B, across the dowel’s clearance into the cover’s hole, and from that hole to the seal bore. Each link is a round zone or a play that can point any way, so each adds its whole radius, a reach of 1 (18inde55).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cover loop, datums at the dowels">
+0.025 @@ housing bore from B, zone ⌀0.05
+0.015 @@ dowel play: hole 0.03 larger
+0.05 @@ seal bore from the cover’s hole, zone ⌀0.1
+\htmlClass{new}{0.025 + 0.015 + 0.05 = 0.09 \le 0.15} @@ worst case passes
+  </pre>
+  <p data-pid="0a00fd">Jean’s first drawing placed the seal bore from the cover’s outside edges, ± 0.1 in x and in y, and the dowel hole from the same edges. The loop must then go from the dowel hole out to the edges and back to the seal bore, two extra links of up to 0.14 each along a diagonal (18inde43), and the worst case runs past 0.15. Moving the seal bore’s datum to the dowel hole removed them. The play of a datum hole on its dowel is part of the loop too: the cover can slide by half the difference of their sizes.</p>
+  <p data-pid="f86b2f">Datum-frame technique: <b>start and end every stack loop on the assembly frame, the datums the parts actually rest on and are placed by, first, second and third; give each part’s drawing those same datums, so its features are placed from where it is held and the loop has the fewest links; and add any play of a part on its datum pins as a link of its own.</b> A loop drawn from the wrong datums leaves out links the real assembly has.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·inde5.6.1</span><span class="ph understand">understand</span>Why must a stack loop start from the datums the parts really sit on in assembly, and how does placing features from those datums shorten the loop?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18inde57">
+  <h2 class="sthead"><span class="stno">18inde57</span>Moves to Watch Out For</h2>
+  <p data-pid="c4e786">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{gap} = \text{sum of all the sizes}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each arrow carries a sign: lengthening it opens or closes the gap (18inde51)
+\text{gap tolerance} = \text{largest link tolerance}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; in the worst case every link’s tolerance adds (18inde52)
+\text{square-root stack for one lathe’s worn batch}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; errors that lean together are added straight (18inde53)
+\text{tighten the smallest link, it is cheapest}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; its share is small; tighten the largest share for the cost, or fit an adjuster (18inde54)
+\text{an angled arm adds its whole tolerance}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only its reach, the dot product with the gap’s direction, counts (18inde55)
+\text{start the loop at the drawing’s edges}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; start at the datums the parts rest on in assembly (18inde56)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·inde5.7.1</span><span class="ph understand">understand</span>Which move above adds errors straight or by squares without asking whether the links’ errors are related, and what decides which rule fits?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">18·inde5.8.1</span><span class="tagq">do</span>Take an assembly you can open, draw the loop round one gap in it, give each link a sign, and say which part you would make the adjuster.</div>
+  <div class="chq"><span class="chid">18·inde5.8.2</span><span class="tagq">make</span>Make a loop of links with tolerances such that the worst case fails a gap’s limits and the square-root case passes, and say what would have to be true of the parts to trust the second.</div>
+  <div class="chq"><span class="chid">18·inde5.8.3</span><span class="tagq">converse</span>Links square to a gap drop out of its stack. Decide whether every link that drops out of a gap’s stack must be square to the gap, and give a reason or a case.</div>
+  <div class="chq"><span class="chid">18·inde5.8.4</span><span class="tagq">edge</span>Say what the worst-case and square-root stacks give when the loop has only one link, and why the two rules agree there.</div>
+  <div class="chq"><span class="chid">18·inde5.8.5</span><span class="tagq">open</span>Firms disagree on how much to widen a square-root stack to cover drift between batches. Say what records from a running line you would gather to choose the widening for one assembly.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r18inde4.html">← 18·inde4 · how does a drawing say how crooked a part may be?</a><a href="r18concl.html">18·∎ · conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="2627af">Adding a chain of sizes is <b>tolerance stack-up</b> or <b>tolerance analysis</b>; the stack loop is a <b>dimension chain</b> or <b>vector loop</b>, and drawing it on a sketch a <b>loop diagram</b>. The worst-case stack is <b>worst-case analysis</b> or arithmetic stacking; the square-root stack is the <b>root sum square</b> (RSS) method, a <b>statistical tolerancing</b> method, and widening it by a half is the <b>Bender factor</b> or inflated RSS. A link’s share is its <b>percent contribution</b>; the adjuster is a <b>compensating</b> or <b>adjusting</b> link, a selected spacer or <b>shim</b>, and picking parts to suit is <b>selective assembly</b>. A link’s reach is its <b>sensitivity</b>, a <b>direction cosine</b> of the link with the gap. The spring ring is a <b>retaining ring</b> or circlip, the gap the <b>end float</b> or end play. The assembly frame is the <b>datum reference frame</b> of the assembly, and the play of a datum hole on its pin <b>datum feature shift</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="6df9b5">Adding limits along a chain is as old as interchangeable parts in the 1800s. Statistical tolerancing was urged in the 1940s and 1950s as mass production grew; Arthur Bender wrote on the factor of about one and a half in 1962 (not yet revisited). Vector loops for assemblies in two and three dimensions were developed by Kenneth Chase and co-workers at Brigham Young University from the 1980s (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

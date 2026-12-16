@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8·chme20 · Why Does a Reaction That Behaves in a Flask Run Hot in a Plant?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r08chme19.html">← 8·chme19 how does a lump burn or roast from the outside in?</a><a href="r08chme21.html">next: 8·chme21 how do beds of grains pull out one substance at a time? →</a></p>
+  <div class="tags"><span class="tag vcls">reactors and catalysis</span><span class="tag chme">8·chme20 · chemical engineering</span></div>
+  <h1>Why Does a Reaction That Behaves in a Flask Run Hot in a Plant?</h1>
+  <p data-pid="6738e4">Why does a reaction that behaves in a flask run hot in a plant? A flask in a cooling bath has plenty of wall for its litre; a vessel ten thousand times bigger has far less wall for each litre, and its stirrer cannot turn as fast. The heat made in the volume stays the same for each litre while the way out shrinks. This page scales a reaction up by the ratio of wall to volume and by ratios that carry no units, then follows three families of reactor where scaling rules the design: reactors that join small molecules into polymers, reactors driven by light, and reactors driven by an electric current. It uses 5j’s rates and units, 5stat4’s square and cube of a size ratio, 8f’s roots, 8i2’s fractional powers, 8chme4’s heat of reaction, 8chme181’s wall a litre, 5chme54’s heat that feeds itself and 5chme191’s count of charge.</p>
+  <p class="gesture" data-pid="e3a162">Ask what grows with the volume and what grows only with the wall, the light or the electrodes. Heat made grows with the volume; heat lost grows with the wall; light is used up in a thin layer; current flows through the electrode area. Then scale by the ratio that matters to the process, and give the plant the wall, the light or the area that the volume alone cannot.</p>
+</header>
+
+<section class="class step" data-step="8chme201">
+  <h2 class="sthead"><span class="stno">8chme201</span>Heat Made in the Volume, Lost Through the Wall</h2>
+  <p data-pid="71a600">Randy’s chemists ran a reaction in a 1 L flask in a cooling bath, and it held its temperature. The plant vessel has the same shape and holds 10 000 L. For like shapes, the volume grows as the cube of the size ratio and the wall as its square (5stat4), so the size ratio is the cube root of the volume ratio (8f).</p>
+  <pre class="lines" data-k="ember" data-label="this page: flask to plant">
+\text{size ratio} = \sqrt[3]{10\,000} \approx 21.5 @@ 
+\text{wall ratio} = 21.5^2 \approx 464 @@ or 10 000 to the power 2/3 (8i2)
+\htmlClass{new}{\text{wall a litre} = \tfrac{464}{10\,000} \approx \tfrac{1}{21.5}} @@ of the flask’s
+  </pre>
+  <p data-pid="5b872a">The reaction makes the same heat in each litre, but each litre now has about a twenty-first of the wall. To hold the same temperature, the gap between the batch and the coolant would have to be twenty-one times bigger, which no coolant gives. And a warmer batch reacts faster and makes still more heat (5chme54), so a vessel that cannot keep up can run away.</p>
+  <p data-pid="d2fb80">So the plant adds the cooling the wall cannot: coils inside, a loop pumping the batch through an outside exchanger, or a condenser on top that boils off part of the liquid and sends it back. Above all it feeds one reactant slowly, so heat is made only as fast as the feed arrives. From here on, <i>feeding to the cooling</i> is running a batch with one reactant fed in at a rate the cooling can match.</p>
+  <p data-pid="3f0393">Wall-to-volume technique: <b>when a vessel grows with the same shape, its wall a litre falls by the size ratio, the cube root of the volume ratio, while the heat made a litre stays the same; add coils, an outside loop or a boiling condenser, and feed one reactant at the rate the cooling can carry, so the reaction cannot make heat faster than it leaves.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·chme20.1.1</span><span class="ph understand">understand</span>Why does a larger vessel of the same shape lose less heat for each litre, and what does a plant do about it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8chme202">
+  <h2 class="sthead"><span class="stno">8chme202</span>Stirring Scaled by Ratios Without Units</h2>
+  <p data-pid="de1cbe">Randy’s flask was stirred by a blade 5 cm across at 10 turns a second; the plant blade is 1 m across. A stirrer’s power is a fixed number for its blade shape times the density times the turns a second cubed times the blade width to the fifth. The vessel’s volume goes as the width cubed, so the power a cubic metre goes as the turns cubed times the width squared.</p>
+  <pre class="lines" data-k="ember" data-label="this page: equal power a cubic metre">
+N^3 D^2 \text{ held:}\ N = 10 \times \left(\tfrac{0.05}{1}\right)^{2/3} @@ fractional powers (8i2)
+\htmlClass{new}{N \approx 10 \times 0.136 \approx 1.36 \text{ turns/s}} @@ 
+\text{blade edge speed: } \tfrac{1.36 \times 1}{10 \times 0.05} \approx 2.7 \text{ times} @@ faster at the tip
+\text{mixing time: } \tfrac{10}{1.36} \approx 7.4 \text{ times} @@ longer
+  </pre>
+  <p data-pid="fd2a0b">No one rule keeps everything the same. Equal power a cubic metre keeps the heat coefficient about the same, but the tip runs faster, which can break fragile particles, and the mix takes longer, which matters for a fast reaction. Engineers choose the ratio the process cares about by comparing ratios that carry no units. The commonest is the density times the turns a second times the width squared, over the viscosity, a liquid’s thickness, in kilograms per metre-second. Its units cancel (5j6).</p>
+  <pre class="lines" data-k="ember" data-label="this page: water, 1000 kg/m³, 0.001 kg/(m s)">
+\tfrac{\text{kg}}{\text{m}^3} \cdot \tfrac{1}{\text{s}} \cdot \text{m}^2 \div \tfrac{\text{kg}}{\text{m s}} = 1 @@ no units
+\text{flask: } \tfrac{1000 \times 10 \times 0.05^2}{0.001} = 25\,000 @@ 
+\htmlClass{new}{\text{plant: } \tfrac{1000 \times 1.36 \times 1^2}{0.001} \approx 1\,360\,000} @@ both swirling
+  </pre>
+  <p data-pid="dab2a3">From here on, a <i>unit-free ratio</i> is a ratio of quantities whose units cancel; this one, the <i>swirl ratio</i>, says whether the flow swirls (above about ten thousand) or slides in smooth layers. Ratios technique: <b>scale a stirred vessel by holding the one ratio the process cares about, power a cubic metre, tip speed or mixing time, since they cannot all be held; check with unit-free ratios that the flow stays of the same kind, and expect a plant to mix more slowly than the flask.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·chme20.2.1</span><span class="ph understand">understand</span>Why cannot every feature of a stirred flask be kept when it is scaled up, and what does a ratio without units tell the engineer?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8chme203">
+  <h2 class="sthead"><span class="stno">8chme203</span>A Kettle Where the Batch Thickens</h2>
+  <p data-pid="85e89b">Evita’s plant joins styrene, a small molecule, into long chains of polystyrene in a jacketed stirred kettle. The joining gives out about 670 kJ for each kilogram joined (8chme4), and the liquid takes about 1.8 kJ to warm a kilogram one degree. If none of the heat left:</p>
+  <pre class="lines" data-k="ember" data-label="this page: no heat removed">
+\tfrac{670 \text{ kJ/kg}}{1.8 \text{ kJ/(kg degree)}} \approx 370 \text{ degrees} @@ 
+\htmlClass{new}{\text{every kilogram must lose its heat}} @@ as it joins
+  </pre>
+  <p data-pid="befe81">Worse, as chains grow the batch thickens like syrup. The stirrer moves it less, the coefficient at the wall falls, and in a thick batch the chains stop each other less often, so the joining speeds up just when cooling is hardest. Evita stops at part of the way, thins the batch with a solvent, boils some off in a condenser to carry heat, and feeds the small molecule gradually. A tank of a chemical that stops the joining stands ready to be pumped in, with a relief line to a catch tank.</p>
+  <p data-pid="540adc">From here on, the <i>no-loss warming</i> is the heat given out over the heat to warm a kilogram one degree: how far the batch would warm if nothing were taken out. Polymer-kettle technique: <b>find the no-loss warming of a joining batch; size the cooling for the peak, when the batch is thick and joining fastest, not the average; hold the heat down by feeding gradually, thinning with solvent, boiling off and condensing, and stopping part way, and keep a means to stop the joining.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·chme20.3.1</span><span class="ph understand">understand</span>Why is a thickening batch hardest to cool just when it makes heat fastest, and how does a plant keep the heat down?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8chme204">
+  <h2 class="sthead"><span class="stno">8chme204</span>Beads and Milk: Polymer Made in Water</h2>
+  <p data-pid="b67217">Evita’s second line makes the same polymer as small beads. The small molecule is stirred into twice its mass of water with a little gum, which breaks it into drops about half a millimetre across. Each drop joins into a bead on its own, a tiny kettle, while the water round it stays thin and carries the heat to the jacket.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a kilogram of monomer in two of water">
+1.8 + 2 \times 4.18 \approx 10.2 \text{ kJ a degree} @@ 
+\htmlClass{new}{\tfrac{670}{10.2} \approx 66 \text{ degrees}} @@ not 370
+  </pre>
+  <p data-pid="abc87f">A third line uses soap instead of gum and far finer particles, about a ten-thousandth of a millimetre, which grow to a milky liquid sold for paints and glues. Here the chains grow long and fast at once, because each tiny particle holds very few growing chains. From here on, <i>bead joining</i> is joining in stirred drops in water, and <i>milk joining</i> is joining in soap-held particles that give a milky product.</p>
+  <p data-pid="c3e906">Water-carried technique: <b>join a polymer in drops or fine particles spread through water, so the water keeps the mix thin and stirrable, cuts the no-loss warming by adding its heat-holding mass, and carries the heat to the jacket; stir drops with a gum for beads, or hold fine particles with soap for a milky product.</b> The price is drying the beads or selling the product with its water.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·chme20.4.1</span><span class="ph understand">understand</span>How does carrying a polymer in water make its heat easier to remove, and what is the price?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8chme205">
+  <h2 class="sthead"><span class="stno">8chme205</span>A Loop of Pipe Run Without Stopping</h2>
+  <p data-pid="489fbf">Joy’s plant makes plastic for pipes and bottles hundreds of thousands of tonnes a year, too much for batches. Its reactor is a loop of jacketed pipe about 0.6 m wide, several hundred metres long, standing in tall legs. A pump drives a light liquid round fast, carrying fine catalyst grains on which polymer grows as the gas fed in joins. A round pipe, like 8chme181’s square channel, has four over its width of wall for each cubic metre.</p>
+  <pre class="lines" data-k="ember" data-label="this page: loop against a cube tank of the same volume">
+\text{loop: } \tfrac{4}{0.6} \approx 6.7 \text{ m}^2\text{/m}^3 @@ 
+\text{tank of } 125 \text{ m}^3,\ 5 \text{ m a side: } \tfrac{5 \times 25}{125} = 1 @@ 
+\htmlClass{new}{\text{loop} \approx 6.7 \text{ times the wall a cubic metre}} @@ 
+  </pre>
+  <p data-pid="919a0f">Grown grains are drawn off steadily with some liquid, which is flashed off and sent back; the time inside is the volume over the flow (8chme183). Other continuous lines use a train of stirred tanks, or a long jacketed tube at very high pressure. From here on, a <i>loop reactor</i> is such a pumped loop of jacketed pipe.</p>
+  <p data-pid="97a942">Loop technique: <b>for large steady output, join polymer continuously in a loop of jacketed pipe or a long tube, which gives several times the wall a cubic metre of a tank of the same volume; pump fast to keep the grains moving and the wall clean, draw product off steadily, and set the time inside by the volume over the flow.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·chme20.5.1</span><span class="ph understand">understand</span>Why does a loop of pipe suit a large continuous polymer plant better than one big tank?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8chme206">
+  <h2 class="sthead"><span class="stno">8chme206</span>When Light Drives the Reaction</h2>
+  <p data-pid="a131a1">Terry’s plant makes a chemical in a step that runs only when light is absorbed. The liquid in his first trial vessel took up half the light in each millimetre it passed through.</p>
+  <pre class="lines" data-k="ember" data-label="this page: light left after each millimetre">
+\left(\tfrac{1}{2}\right)^5 = \tfrac{1}{32} @@ after 5 mm
+\htmlClass{new}{\left(\tfrac{1}{2}\right)^{10} = \tfrac{1}{1024}} @@ after 10 mm: dark
+  </pre>
+  <p data-pid="a3b42d">Beyond a centimetre the vessel is dark and does nothing, so a bigger tank makes no more. Output follows the light absorbed, not the volume. Each mole of light particles at the lamp’s colour carries a fixed energy, about 330 kJ for near-ultraviolet light, and only a share of the particles absorbed make a molecule of product. So Terry builds thin: lamps in glass sleeves with the liquid flowing past in a gap of a few millimetres, or flat plates with narrow channels lit by rows of light-emitting diodes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 1 kW of light">
+\tfrac{1000 \text{ J/s}}{330\,000 \text{ J/mol}} \approx 0.003 \text{ mol/s} @@ 
+\htmlClass{new}{\approx 11 \text{ mol of light an hour}} @@ times the share that reacts
+  </pre>
+  <p data-pid="042892">From here on, a <i>light reactor</i> is a reactor lit from lamps or diodes. Light-reactor technique: <b>light is used up in a thin layer, each layer taking its share, so build a light reactor thin, with the liquid flowing past the lamps in narrow gaps; scale it by the light absorbed and the area lit, not the volume; the output is the moles of light absorbed, the lamp’s light power over the energy a mole, times the share that reacts.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·chme20.6.1</span><span class="ph understand">understand</span>Why does a larger tank not give more output in a reactor driven by light, and what sets its output?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8chme207">
+  <h2 class="sthead"><span class="stno">8chme207</span>When Current Drives the Reaction</h2>
+  <p data-pid="fc4f69">Sarah’s plant makes chlorine and caustic soda from brine in a row of cells, each with two electrodes 2.7 m² in area and a membrane between them, clamped in a stack like 5chme191’s electrolyser. The output follows the current, two electrons for each chlorine molecule of 71 g, and a mole of electrons is 26.8 ampere-hours (5chme191). The current follows the electrode area: 6 kA for each square metre.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one cell for an hour">
+2.7 \times 6 = 16.2 \text{ kA} @@ 
+\tfrac{16\,200 \text{ Ah}}{26.8 \text{ Ah}} \approx 604 \text{ mol of electrons} @@ 
+\htmlClass{new}{\tfrac{604}{2} \times 71 \text{ g} \approx 21 \text{ kg}} @@ chlorine an hour
+  </pre>
+  <p data-pid="5a5cf5">To make more, Sarah adds cells, which is more area, not a bigger tank. The liquid between the electrodes resists the current, and every volt above the least the reaction needs turns into heat (5chme192), so the gap is kept to a few millimetres or the membrane is pressed against the electrodes. The brine flowing through carries that heat out.</p>
+  <p data-pid="aae952">From here on, a <i>current reactor</i> is a reactor whose reaction is driven by current through electrodes. Current-reactor technique: <b>the output follows the current, and the current follows the electrode area times the current a square metre; scale a current reactor by adding cells or area, keep the gap narrow so less power turns to heat, and let the flowing liquid carry out the heat that remains.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·chme20.7.1</span><span class="ph understand">understand</span>Why is a reactor driven by current scaled by its electrode area, and why is its gap kept narrow?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8chme208">
+  <h2 class="sthead"><span class="stno">8chme208</span>Moves to Watch Out For</h2>
+  <p data-pid="4f41b2">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{plant cooled as well a litre as the flask}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the wall a litre falls by the size ratio (8chme201)
+\text{all the feed charged at the start}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the heat comes at once; feed at the rate the cooling carries (8chme201)
+\text{tip speed, mixing time and power all held}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; they cannot all be held; choose the one that matters (8chme202)
+\text{cooling sized for the average joining}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the peak comes when the batch is thick; size for it (8chme203)
+\text{a deeper light reactor, more output}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; light is used up in a thin layer; add lit area (8chme206)
+\text{a wide electrode gap, easy to build}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; volts above the least become heat; keep the gap narrow (8chme207)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·chme20.8.1</span><span class="ph understand">understand</span>Which moves above treat a plant as a larger copy of the lab, when the wall, the light or the electrode area does not grow with the volume?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">8·chme20.9.1</span><span class="tagq">do</span>Choose a lab volume and a plant volume of the same shape, and find the size ratio, the wall ratio and the fall in wall for each litre.</div>
+  <div class="chq"><span class="chid">8·chme20.9.2</span><span class="tagq">make</span>Make up a scale-up of a stirred vessel: a lab blade size and speed, a plant blade size, and the plant speed for equal power a cubic metre, with the swirl ratio at each size.</div>
+  <div class="chq"><span class="chid">8·chme20.9.3</span><span class="tagq">converse</span>A larger vessel of the same shape has less wall for each litre. Decide whether a larger vessel must have less wall a litre, and say how a designer could avoid it.</div>
+  <div class="chq"><span class="chid">8·chme20.9.4</span><span class="tagq">edge</span>Say what happens to the light reaching the far side of a light reactor as its gap grows very wide, and to its output.</div>
+  <div class="chq"><span class="chid">8·chme20.9.5</span><span class="tagq">open</span>No single unit-free ratio predicts, for a new mixture, how a reaction will behave when scaled up by a large factor. Say what you would test in a pilot vessel before building the plant.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r08chme19.html">← 8·chme19 · how does a lump burn or roast from the outside in?</a><a href="r08chme21.html">8·chme21 · how do beds of grains pull out one substance at a time? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="e35475">Moving from flask to plant is <b>scale-up</b>, and the fall of wall a litre the <b>square-cube law</b> or falling <b>surface-to-volume ratio</b>; feeding to the cooling is <b>semi-batch</b> or <b>fed-batch</b> operation, the boiling condenser <b>reflux cooling</b>, the outside loop an <b>external heat exchanger loop</b>, and a reaction that outruns its cooling <b>thermal runaway</b>. Unit-free ratios are <b>dimensionless numbers</b>; the swirl ratio is the <b>Reynolds number</b>, the fixed number for the blade the <b>power number</b>, swirling flow <b>turbulent</b> and smooth flow <b>laminar</b>, the blade edge speed the <b>tip speed</b>, and finding such ratios <b>dimensional analysis</b>. Joining small molecules into chains is <b>polymerization</b>, of a <b>monomer</b>; joining in a kettle with or without solvent is <b>bulk</b> or <b>solution polymerization</b>, the speed-up as it thickens the <b>gel effect</b> or <b>Trommsdorff effect</b>, the no-loss warming the <b>adiabatic temperature rise</b>, and the stopping chemical a <b>short-stop</b> or <b>inhibitor</b>. Bead joining is <b>suspension polymerization</b>, milk joining <b>emulsion polymerization</b> and its product a <b>latex</b>; the loop reactor is a <b>slurry loop reactor</b>, and the very-high-pressure tube a <b>tubular reactor</b> for <b>low-density polyethylene</b>. A light reactor is a <b>photoreactor</b> or <b>photochemical reactor</b>; light used up layer by layer follows the <b>Beer-Lambert law</b>, a mole of light particles is an <b>einstein</b>, and the share that reacts the <b>quantum yield</b>. A current reactor is an <b>electrochemical reactor</b> or <b>electrolytic cell</b>, the current a square metre the <b>current density</b>, the stacked cells a <b>filter-press</b> design, and the chlorine plant the <b>chloralkali process</b> in <b>membrane cells</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="0576ca">Galileo Galilei set out the square-cube law in 1638. Osborne Reynolds showed in 1883 that one ratio without units decides between smooth and swirling flow, and Edgar Buckingham gave the general method of such ratios in 1914. Hermann Staudinger argued from 1920 that polymers are long chains, and the gel effect was described by Ernst Trommsdorff in the 1940s. The slurry loop reactor was developed by Phillips Petroleum in the 1950s and 1960s. August Beer described the absorption of light in 1852. Michael Faraday set out the laws of electrolysis in 1834; the membrane cell for chlorine came into industry in the 1970s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

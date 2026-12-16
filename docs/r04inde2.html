@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4·inde2 · How Does a Factory Make Only What the Next Step Takes?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r04inde.html">← 4·inde how do you watch two hands at once?</a><a href="r04concl.html">next: 4·∎ counting is an object, so induction works →</a></p>
+  <div class="tags"><span class="tag vcls">work and methods</span><span class="tag inde">4·inde2 · industrial engineering</span></div>
+  <h1>How Does a Factory Make Only What the Next Step Takes?</h1>
+  <p data-pid="ed0102">How does a factory make only what the next step takes? A press that stamps faster than the welder after it can weld builds a pile of brackets that nobody asked for yet. This page turns the flow round: the later step takes what it needs from a shelf, and the earlier step makes only what was taken. Then it makes machines stop themselves at the first bad part, gives every station a light and a cord to call help, and improves the work in small loops, each written down before the next. The counting is rung 4’s: adding up a list (4k7), products in stages (4k6), splitting with remainder (4j7), and taking away (4f10).</p>
+  <p class="gesture" data-pid="790ab3">Let the later step say what is needed, and let the earlier step answer only that. Let a machine say when something is wrong, at once and at the place, and let a person answer the call. Then change one small thing, count whether it helped, and write the better way down so the next change starts from it.</p>
+</header>
+
+<section class="class step" data-step="4inde21">
+  <h2 class="sthead"><span class="stno">4inde21</span>Pushed to a Pile, or Pulled From a Shelf</h2>
+  <p data-pid="373fc8">Jean’s plant stamps steel brackets on a press and welds them to frames in a welding cell. The press is run to a plan: it stamps 60 brackets an hour all shift. The welding cell uses 50 an hour. Each hour 10 brackets are left over, and they go on a pile beside the cell.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the pile under a plan">
+60 = 50 + 10 @@ made, used, left over each hour
+8 \cdot 10 = 80 @@ the pile after one shift
+\htmlClass{new}{5 \cdot 80 = 400} @@ after five shifts
+  </pre>
+  <p data-pid="23ab4c">The pile ties up steel and floor, hides bent brackets until someone digs down to them, and grows for as long as the plan and the use disagree. From here on, <i>pushing</i> is making to a plan and sending the work on, whether or not the next step has used up what it has.</p>
+  <p data-pid="bbf8c2">Jean turns it round. The brackets now sit on a shelf in bins of 20. The welder takes a full bin when it needs one, and the empty bin goes back to the press as the order to stamp 20 more. The press makes nothing else. From here on, <i>pulling</i> is making only to replace what the next step has taken. The brackets move one way, and the order moves the other way.</p>
+<div class="eqline c6" data-tex="\text{press} \to \text{shelf} \to \text{welder}"></div>
+<div class="eqline c6" data-tex="\text{welder} \to \text{empty bin} \to \text{press}"></div>
+  <pre class="lines" data-k="ember" data-label="this page: the shelf under pulling, each hour">
+\text{taken: } 50,\ \text{ordered back: } 50 @@ 
+\htmlClass{new}{\text{shelf after} = \text{shelf before}} @@ made is what was taken
+  </pre>
+  <p data-pid="f54d22">Pull technique: <b>in a push flow each step makes to a plan, and the pile before the next step grows by what is made less what is used; in a pull flow the next step takes from a shelf and the earlier step makes only what was taken, so the shelf stays at its set amount and the order travels against the flow of the work.</b> How many bins and cards should go round is counted on 10logi23 once rung 10’s tools are in hand.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·inde2.1.1</span><span class="ph understand">understand</span>What happens to the stock between two steps when the earlier one makes to a plan, and what holds it steady when the later one pulls?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4inde22">
+  <h2 class="sthead"><span class="stno">4inde22</span>The Shelf Between a Batch Step and a Steady Step</h2>
+  <p data-pid="e52c7a">Jean’s press cannot follow the welder bracket for bracket. It stamps three kinds of bracket, left, right and plate, and each kind needs its own die: a heavy steel tool bolted into the press. Changing the die takes time, so the press stamps one kind for a while, then changes to the next.</p>
+  <p data-pid="9b951a">From here on, a <i>supermarket</i> is a shelf at a fixed place between a step that works in batches and a step that uses steadily. Jean’s is a flow rack: each lane is a run of rollers that slopes down towards the welder. The press side loads full bins at the high end, they roll down, and the welder picks from the low end, so the oldest bin is always used first. Each lane holds one kind of bracket and carries a sign with its kind and its most bins.</p>
+  <p data-pid="38250a">The lane must keep the welder going while the press is busy with the other kinds. The welder takes 2 bins of left brackets an hour. A run of each kind, with its die change, takes the press 2 hours, so it comes back to left brackets every 6 hours.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the left-bracket lane">
+3 \cdot 2 = 6 @@ hours until the press is back
+\htmlClass{new}{6 \cdot 2 = 12} @@ bins the lane must hold at least
+12 \cdot 20 = 240 @@ brackets
+  </pre>
+  <p data-pid="8495b3">A runner walks one fixed loop every hour. He brings full bins from the press to the rack and takes the cards of the bins the welder has emptied back to a board beside the press. The cards on the board are the press’s whole list of work, in the order they came. A lane that is full sends no cards, so the press makes no more of that kind.</p>
+  <p data-pid="a999d1">Supermarket technique: <b>between a step that must work in batches and a step that uses steadily, keep a supermarket: one lane for each kind, a fixed most for each lane, picked oldest first by the later step and refilled by the earlier step only with what was taken; the lane must hold at least what is used in the time until the earlier step comes back to that kind.</b> Waits and wobbles in use need more on top, and 10logi23 counts them.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·inde2.2.1</span><span class="ph understand">understand</span>Why does a step that changes over between kinds need a shelf before the step it feeds, and what sets how much each lane must hold?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4inde23">
+  <h2 class="sthead"><span class="stno">4inde23</span>A Machine That Stops Itself</h2>
+  <p data-pid="545896">Jean’s press runs by itself at 30 strokes a minute, feeding a steel strip through the die. If the strip slips and two layers go in together, or a finished bracket sticks and is struck again, the die can crack and every stroke after that makes a bad bracket. An inspector walks past the press every 20 minutes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: bad brackets before someone sees">
+30 \cdot 20 = 600 @@ strokes between two visits
+\htmlClass{new}{\text{up to } 600 \text{ bad brackets}} @@ and a cracked die
+  </pre>
+  <p data-pid="bd8a32">So the press is made to watch itself. A pin on the die drops into a hole in the strip on each stroke; if it misses, the strip has slipped. A light beam at the exit must be broken by one finished bracket each stroke. A gauge on the frame reads how hard each stroke pressed. At the top of each stroke the controller checks all three, and if any says no, it stops the press there and holds.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the same fault with the checks">
+\text{stops on the first bad stroke} @@ 
+\htmlClass{new}{\text{at most } 1 \text{ bad bracket}} @@ and the cause still in place
+  </pre>
+  <p data-pid="5fb780">The bad bracket stays in the die, where the cause can be seen. And because no one has to stand and watch, one person can look after several presses; 5logi23 counts how many.</p>
+  <p data-pid="b2cde3">Self-stop technique: <b>build into the machine a check on every cycle for each abnormal thing that can happen, and make it stop itself at the first abnormal cycle and hold; then the bad parts made are at most one for each fault, not the machine’s rate times the time until someone notices, the cause is found where it happened, and people are freed from watching machines run.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·inde2.3.1</span><span class="ph understand">understand</span>Why does a machine that checks every cycle and stops itself make far fewer bad parts than one checked by people walking past?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4inde24">
+  <h2 class="sthead"><span class="stno">4inde24</span>A Light and a Cord to Call Help</h2>
+  <p data-pid="255435">The welded frames go to Jean’s assembly line: a conveyor that carries each frame slowly past ten stations, where people fit wheels, handles and covers. Each station owns a length of the conveyor, its zone, marked on the floor. A frame takes a fixed time to cross a zone.</p>
+  <p data-pid="11622c">Along the line runs a cord. When Mike at station 6 finds a cover that will not fit, he pulls it. A board above the line lights the number 6 and a tune plays. The team leader for stations 5 to 8 walks over at once.</p>
+  <p data-pid="6b38a0">The line does not stop when the cord is pulled. It runs on until the frame reaches the end of station 6’s zone, and stops there only if the cord has not been pulled again to say all is well. Most calls are cleared before the end of the zone, so most calls never stop the line. From here on, a <i>call light</i> is that signal: the cord, the board, the tune, and on each machine a stack of lamps, green for running, yellow for calling, red for stopped.</p>
+  <p data-pid="df7948">Every call is tallied by station on the board. One shift’s tally:</p>
+  <pre class="lines" data-k="ember" data-label="this page: calls in one shift">
+\text{stations } 1 \text{ to } 5:\ 1 + 0 + 2 + 1 + 0 = 4 @@ 
+\text{station } 6:\ 9 @@ covers
+\text{stations } 7 \text{ to } 10:\ 0 + 1 + 1 + 0 = 2 @@ 
+\htmlClass{new}{4 + 9 + 2 = 15} @@ calls, more than half at one station
+  </pre>
+  <p data-pid="ecc1c2">Call-light technique: <b>give every person and every machine a way to signal trouble at once, by light and sound that name the place, so help comes while the cause is fresh; let a moving line run on to a fixed point and stop there only if the call is not cleared, so small troubles do not stop everyone; and tally every call by place, so the next improvement goes where calls gather.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·inde2.4.1</span><span class="ph understand">understand</span>Why does a call light name the place, and why does a moving line run on to a fixed point before it stops?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4inde25">
+  <h2 class="sthead"><span class="stno">4inde25</span>Small Changes, Each Written Down</h2>
+  <p data-pid="531e95">Back at the press, Randy’s team wants the die change shorter. 2logic48 gave the loop: plan, do, check, act. First they write the present way down, every step in order with its minutes, on one sheet beside the press. From here on, the <i>standard sheet</i> is that written present way. A loop is checked against it.</p>
+  <p data-pid="205b59">Loop one: they plan to bring the next die to the press on a cart while the press is still stamping, instead of fetching it after it stops. They do it for a week of changes, check the minutes against the sheet, and act: the cart goes onto the sheet. Loop two: blocks fixed under every die bring each to one height, so no thin plates are fitted to level it. Loop three: quick clamps take the place of bolts.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three loops on the die change">
+60 = 15 + 10 + 5 + 30 @@ minutes before, by step
+15 + 10 + 5 = 30 @@ saved over three loops (4k7)
+\htmlClass{new}{60 - 30 = 30} @@ minutes a change now
+  </pre>
+  <p data-pid="115168">Each loop changes one thing, so the check can tell what that one thing did. And each ends by writing the new way onto the sheet, so the next loop starts from it and nobody drifts back. The gain then reaches the supermarket: three changes saving 30 minutes each bring the press back to left brackets 90 minutes sooner.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the lane, again">
+360 - 3 \cdot 30 = 270 @@ minutes until the press is back
+270 = 9 \cdot 30 @@ one bin every 30 minutes (4j7)
+\htmlClass{new}{9 \text{ bins, not } 12} @@ 
+  </pre>
+  <p data-pid="54d0ca">Small-change technique: <b>write the present way down as a standard, every step with its time; run small loops of plan, do, check and act, each changing one thing and checked against the standard by a count or a time; end each loop by writing the better way into the standard, so it is the base of the next; the gains of many small loops add up.</b> Every gain at a batch step shrinks the shelf after it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·inde2.5.1</span><span class="ph understand">understand</span>Why does each small loop change only one thing, and why must it end with the better way written down?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4inde26">
+  <h2 class="sthead"><span class="stno">4inde26</span>Moves to Watch Out For</h2>
+  <p data-pid="8e9f16">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{run the press flat out, so more is better}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; making ahead of use only grows the pile before the next step (4inde21)
+\text{the lane as large as the rack allows}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it holds steel idle; size it to cover the time until the press is back (4inde22)
+\text{check the parts at the end of the shift}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; bad parts mount at the machine’s rate until seen; stop at the first (4inde23)
+\text{cord pulled, so the whole line stops}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the line runs on to the end of the zone, and most calls clear first (4inde24)
+\text{three changes tried in one loop}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the check cannot tell which change did what (4inde25)
+\text{better way found, not written down}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the next loop has no base and the work drifts back (4inde25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·inde2.6.1</span><span class="ph understand">understand</span>Which move above lets a machine run on after a fault until a person notices, and what does the self-stop change about the count of bad parts?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">4·inde2.7.1</span><span class="tagq">do</span>Take a two-step job you know. Draw arrows for the way the work moves and for the way the order to make more moves, once pushed and once pulled, and say where a shelf would sit and what sets its most.</div>
+  <div class="chq"><span class="chid">4·inde2.7.2</span><span class="tagq">make</span>Make up a machine, its rate, and two faults it could have. Design a check it could make on every cycle for each fault, and count the bad parts with and without the checks for a visit by a person every so many minutes.</div>
+  <div class="chq"><span class="chid">4·inde2.7.3</span><span class="tagq">converse</span>A pull flow makes nothing until something is taken. Decide whether every step that waits to be asked before it makes anything is running a pull flow, and give a reason.</div>
+  <div class="chq"><span class="chid">4·inde2.7.4</span><span class="tagq">edge</span>Say what happens to the lane of a supermarket as the earlier step’s change between kinds gets shorter and shorter, and what the shelf is still for when the change takes no time at all.</div>
+  <div class="chq"><span class="chid">4·inde2.7.5</span><span class="tagq">open</span>Small loops of improvement add up. Say whether one step can be improved this way without end, or whether the loops must slow down, and what you would count first to find out.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r04inde.html">← 4·inde · how do you watch two hands at once?</a><a href="r04concl.html">4·∎ · counting is an object, so induction works →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="9fd617">Making to a plan and sending work on is a <b>push system</b>; making to replace what was taken is a <b>pull system</b>, and the strategies are compared under <b>push-pull strategy</b>. The shelf is a <b>supermarket</b>, the sloping roller shelving a <b>flow rack</b> giving <b>first in, first out</b>, the runner a <b>water spider</b> (mizusumashi) on a <b>milk run</b>, and the cards <b>kanban</b>; the board of cards beside a step is a <b>kanban post</b>. Supermarket, kanban and pull belong to the <b>Toyota Production System</b> and <b>just in time</b> making. A machine that stops itself on an abnormality is <b>jidoka</b>, in English <b>autonomation</b>, “automation with a human touch”; the pin in the strip is a <b>pilot</b> and the strip check a <b>misfeed detector</b>, the beam a <b>part-out sensor</b>, the frame gauge a <b>tonnage monitor</b>, and checks of this kind are <b>poka-yoke</b> (mistake-proofing). The call light is <b>andon</b> (a Japanese word for a paper lantern), the cord the <b>andon cord</b>, the board the <b>andon board</b>, the lamps a <b>stack light</b>, and running on to the end of the zone a <b>fixed-position stop</b>. Small repeated improvement is <b>kaizen</b>; the loop is <b>PDCA</b>, the <b>Deming cycle</b> or <b>Shewhart cycle</b>; the written present way is <b>standard work</b>. Shortening a die change is <b>SMED</b>, single-minute exchange of die, and doing steps while the machine still runs is turning <b>internal setup</b> into <b>external setup</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="e9fcbe">Sakichi Toyoda built a loom in the 1890s that stopped itself when a thread broke, and his automatic loom of 1924 did so on every loom in a shed, so one weaver could tend many. Taiichi Ohno built the Toyota Production System at Toyota from the late 1940s to the 1970s; he said the supermarket idea came from American self-service shops, and kanban cards were in use at Toyota by the 1950s. Shigeo Shingo developed SMED in the 1950s and 1960s. Walter Shewhart described a cycle of specification, production and inspection in 1939; W. Edwards Deming taught it in Japan from 1950, and Japanese engineers recast it as plan, do, check, act. Masaaki Imai brought the word kaizen into wide use in English with his book of 1986.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

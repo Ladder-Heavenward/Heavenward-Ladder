@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·chme · How Many Numbers Must You Know Before a Balance Can Be Solved?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r05meas3.html">← 5·meas3 how does a balance weigh?</a><a href="r05chme2.html">next: 5·chme2 what does it cost to make a tonne? →</a></p>
+  <div class="tags"><span class="tag vcls">balances</span><span class="tag chme">5·chme · chemical engineering</span></div>
+  <h1>How Many Numbers Must You Know Before a Balance Can Be Solved?</h1>
+  <p data-pid="2c71f8">How Many Numbers Must You Know Before a Balance Can Be Solved? A distillation plant mixes two feeds and splits them, a drum dryer drives water out of a wet cake, and a hydrogen plant turns methane and steam into new gases. Every meter and every analyser costs money, so a designer wants to know how few readings will fix every stream. 5chem10 drew a box round one unit and counted its unknowns (5chem101). This page counts a whole flowsheet of several units at once, finds a substance that ties two streams together and a round batch to work on, and gives each reaction one number that settles every species it touches.</p>
+  <p class="gesture" data-pid="e45092">List every unknown flow and share once for the whole process, add every unit’s balances, and subtract: at zero the process can be solved. Then start where a box needs nothing more, balance any substance that passes through untouched first, work on a round batch and scale at the end, and give each reaction one run count.</p>
+</header>
+
+<section class="class step" data-step="5chme1">
+  <h2 class="sthead"><span class="stno">5chme1</span>Counting a Whole Flowsheet</h2>
+  <p data-pid="920b90">Randy’s plant mixes two water and methanol feeds and splits the mix in a distillation column: a tall tower with trays, a reboiler boiling the liquid at the bottom and a condenser turning the vapour at the top back to liquid. The top product is rich in methanol; the bottom product is mostly water. A flow meter reads feed A, 60 kmol an hour at 45% methanol, and the top product, 40 kmol an hour at 90%. Analysers give feed B at 30% and the bottom product at 5%. Feed B’s flow, the mixed stream and the bottom flow are unknown.</p>
+  <p data-pid="75780d">The mixer and the column share the mixed stream, so their counts cannot simply be added as two separate boxes. From here on, a <i>count table</i> has a column for each unit, one for the whole plant and one for the process, and a row each for unknowns, balances and the free count of 5chem101. In the process column every unknown is listed once, however many units it touches.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th></th><th>mixer</th><th>column</th><th>whole plant</th><th>process</th></tr>
+    <tr><th>unknowns</th><td>B, M, mix share</td><td>M, mix share, W</td><td>B, W</td><td>4</td></tr>
+    <tr><th>balances</th><td>2</td><td>2</td><td>2</td><td>4</td></tr>
+    <tr><th>free count</th><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+  </table></div>
+  <p data-pid="8561d7">The process column counts only the units’ own balances. The whole-plant balances are the mixer’s and the column’s added together, so they say nothing new. The process count is zero, so every stream can be found, and the whole-plant box, already at zero, is the place to start.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the whole plant, then the mixer, per hour">
+\text{all: } 60 + B = 40 + W @@ so W = 20 + B
+\text{methanol: } 27 + 0.3\,B = 36 + 0.05\,W @@ 
+27 + 0.3\,B = 37 + 0.05\,B @@ substitution (5g8)
+\htmlClass{new}{B = 40,\ W = 60} @@ kmol per hour
+M = 100,\ \text{methanol } 27 + 12 = 39 @@ the mixer: 39%
+  </pre>
+  <p data-pid="b730f3">Flowsheet-count technique: <b>list every unknown of the process once, add every unit’s own balances and every fixed figure such as a required recovery, and subtract; at zero every stream can be found, above zero another reading or choice is needed, and below zero some readings can be checked against the others; then start at any box whose own count is zero and move to neighbours as their counts fall to zero</b>. So the count tells a designer where a meter is needed and where one would only repeat the others.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·chme.1.1</span><span class="ph understand">understand</span>How do you count the free numbers of a process made of several units, why are the whole-plant balances not counted on top of the units’ own, and what does the count tell a designer choosing meters?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5chme2">
+  <h2 class="sthead"><span class="stno">5chme2</span>An Anchor and a Chosen Batch</h2>
+  <p data-pid="4c336a">Joy runs a rotary dryer: a long steel drum, sloping a little and turning slowly, with lifters inside that tumble a wet cake through hot air blown along it. It suits a lumpy, sticky cake that a belt dryer would smear. The cake comes from a filter press at 55% water by mass and must leave at 10%. No flow is given yet, only the shares.</p>
+  <p data-pid="6f826c">From here on, a <i>chosen batch</i> is a round amount of one stream, picked only to work with; every answer is scaled at the end. Take 100 kg of wet cake. The dry solid comes in with the cake and leaves with the product, unchanged. From here on, an <i>anchor</i> is a substance that enters in one stream and leaves in one stream, unchanged; its balance ties those two streams directly.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 100 kg of wet cake">
+\text{solid in: } 0.45 \cdot 100 = 45 \text{ kg} @@ 
+\text{solid out: } 0.9\,P = 45 @@ the anchor
+P = 50 \text{ kg} @@ dried product
+\htmlClass{new}{\text{water off: } 100 - 50 = 50 \text{ kg}} @@ 
+  </pre>
+  <p data-pid="8c1a09">The air has an anchor too: the dry air itself, which carries water in and out but is never made or used. So a dryer’s air is reckoned per kilogram of dry air. Givens: the air enters holding 0.01 kg of water for each kilogram of dry air, and leaves holding 0.05. The plant feeds 6 t of cake an hour, which is 60 chosen batches.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the air, then scaled">
+0.05 - 0.01 = 0.04 @@ water each kg of dry air picks up
+50 \div 0.04 = 1250 \text{ kg} @@ dry air for one batch
+\htmlClass{new}{60 \cdot 1250 = 75\,000 \text{ kg}} @@ dry air an hour: 75 t
+60 \cdot 50 = 3000 \text{ kg} @@ water off an hour: 3 t
+  </pre>
+  <p data-pid="d52ac5">Anchor technique: <b>when no size is given, work on a round batch of the stream best known and scale every answer by one ratio at the end; balance first any substance that enters in one stream and leaves in one unchanged, because it ties those two streams without the rest; and give shares per unit of that substance, so they can be compared across the unit</b>. The fan, the burner and the dust filter on the exhaust are all sized from the 75 t of air.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·chme.2.1</span><span class="ph understand">understand</span>When no flow is given, how does a chosen batch let you solve a balance, and why balance a substance that passes through unchanged before the others?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5chme3">
+  <h2 class="sthead"><span class="stno">5chme3</span>One Run Count per Reaction</h2>
+  <p data-pid="76a160">Mike runs a hydrogen plant. A furnace heats rows of tubes packed with a catalyst, and methane and steam pass through them. Two reactions run there, as givens. 5chem103 gave each step a multiplier chosen to make middle products cancel; here the same kind of number is measured, not chosen.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two reactions, as givens">
+1:\ \mathrm{CH_4 + H_2O \to CO + 3\,H_2} @@ 
+2:\ \mathrm{CO + H_2O \to CO_2 + H_2} @@ 
+  </pre>
+  <p data-pid="6c5f75">From here on, a reaction’s <i>run count</i> is how many times its balanced equation runs each hour, counted in kilomoles. Each species leaving equals what entered plus, for each reaction, its number in the equation times the run count: plus where it is made, minus where it is used. The feed is 100 kmol of methane and 300 of steam an hour. An analyser on the outlet reads 10 kmol of methane and 30 of carbon dioxide.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the outlet, per hour">
+\mathrm{CH_4}\text{: } 100 - r_1 = 10 @@ so r₁ = 90
+\mathrm{CO_2}\text{: } 0 + r_2 = 30 @@ so r₂ = 30
+\mathrm{CO}\text{: } r_1 - r_2 = 60 @@ 
+\mathrm{H_2O}\text{: } 300 - r_1 - r_2 = 180 @@ 
+\mathrm{H_2}\text{: } 3\,r_1 + r_2 = 300 @@ 
+\htmlClass{new}{\text{out: } 580 = 400 + 2 \cdot 90} @@ reaction 1 adds two each run
+  </pre>
+  <p data-pid="61ca74">The count: five outlet flows and two run counts make seven unknowns, against five species balances and two analyser readings, so the free count is zero. A reacting box gains one unknown for each reaction that is not just a sum of the others, and needs one more reading to match. Run-count technique: <b>give each independent reaction one run count; every species leaving equals what entered plus, for each reaction, its signed number in the balanced equation times that run count; read as many species as there are reactions to fix the run counts, and every other flow follows</b>.</p>
+  <p data-pid="50b597">Ninety of the hundred kilomoles of methane turned over. The gas then goes to a second, cooler reactor, the shift converter, where reaction 2 runs further and makes more hydrogen. How far a reaction can run at a given heat and pressure needs powers that are not whole numbers; rung 17 carries that.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·chme.3.1</span><span class="ph understand">understand</span>How does one number for each reaction settle every species a reactor makes or uses, and how many readings does a reacting box need?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5chme4">
+  <h2 class="sthead"><span class="stno">5chme4</span>Moves to Watch Out For</h2>
+  <p data-pid="91c98b">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{count the whole-plant balances too}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; they are the units’ balances added, so they say nothing new and hide a free number (5chme1)
+\text{start with the column box}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; its free count is one until the whole-plant box has given the bottom flow (5chme1)
+\text{balance the water first in the dryer}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; it holds two unknowns; the anchor holds one, so balance it first (5chme2)
+\text{air shares per kg of damp air}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it can be done, but the base changes across the dryer; per kg of dry air it stays fixed (5chme2)
+\text{one run count for each species}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; one per independent reaction; every species follows from those (5chme3)
+\text{moles out} = \text{moles in}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only when each reaction’s numbers on the two sides add to the same; reforming adds two each run (5chme3)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·chme.4.1</span><span class="ph understand">understand</span>Which move above counts balances that say nothing new, and how does a correct count of the process show where to start?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">5·chme.5.1</span><span class="tagq">do</span>Draw a plant of two units in series handling two substances, choose which flows and shares are read, build its count table, and solve it starting from a box whose free count is zero.</div>
+  <div class="chq"><span class="chid">5·chme.5.2</span><span class="tagq">make</span>Make up a dryer or evaporator problem in which no flow is given, solve it on a chosen batch through an anchor, and scale it to a plant rate of your own choosing.</div>
+  <div class="chq"><span class="chid">5·chme.5.3</span><span class="tagq">converse</span>A process whose count is zero can be solved. Decide whether every process that can be solved has a count of zero, and say what a count below zero means for the meters on it.</div>
+  <div class="chq"><span class="chid">5·chme.5.4</span><span class="tagq">edge</span>A reaction’s run count grows as a reactor is made bigger or hotter. Say what sets the most it can reach, and what the outlet holds when it gets there.</div>
+  <div class="chq"><span class="chid">5·chme.5.5</span><span class="tagq">open</span>Real meters disagree a little, so a count below zero leaves balances that cannot all hold at once. Say how you would choose values that fit every meter as well as possible, and what would make one meter more trusted than another.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r05meas3.html">← 5·meas3 · how does a balance weigh?</a><a href="r05chme2.html">5·chme2 · what does it cost to make a tonne? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="bef004">Counting unknowns against equations is <b>degrees of freedom analysis</b>, set out in a <b>degrees of freedom table</b> with <b>unit</b> and <b>process</b> columns; fixed figures are <b>specifications</b> or <b>design variables</b>, and a count above or below zero makes a problem <b>underspecified</b> or <b>overspecified</b>. Fitting values to more readings than unknowns is <b>data reconciliation</b>. The tower is a <b>distillation column</b> with a <b>reboiler</b> and a <b>condenser</b>; its top product is the <b>distillate</b> and its bottom product the <b>bottoms</b>. An anchor is a <b>tie component</b> (or tie element), and a chosen batch is a <b>basis of calculation</b>. Water per kilogram of dry air is the <b>humidity ratio</b> or <b>absolute humidity</b>, and shares per kilogram of dry solid are on a <b>dry basis</b>. The drum is a <b>rotary dryer</b>, fed from a <b>filter press</b>, which leaves a <b>filter cake</b>. A run count is the <b>extent of reaction</b>, written ξ, and the signed numbers are <b>stoichiometric coefficients</b>; methane turned over against methane fed is the <b>conversion</b>. The furnace runs <b>steam methane reforming</b> in a <b>steam reformer</b>, and the second reaction is the <b>water gas shift reaction</b>, run in a <b>shift converter</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="f3c483">Théophile de Donder, a Belgian physicist, brought in the extent of reaction, which he called the degree of advancement, in the 1920s. Degrees of freedom tables for flowsheets became standard teaching through David Himmelblau’s textbook of 1962 and Richard Felder and Ronald Rousseau’s of 1978. Steam reforming of methane for hydrogen came into industrial use in the 1930s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

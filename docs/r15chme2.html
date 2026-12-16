@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>15·chme2 · How Long Must a Batch Reactor Run, and What Do Its Data Say?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r15chme.html">← 15·chme how is a crude oil assayed, and its heaviest part used?</a><a href="r15chme3.html">next: 15·chme3 how long does a filter take to fill with cake? →</a></p>
+  <div class="tags"><span class="tag vcls">reactors and catalysis</span><span class="tag chme">15·chme2 · chemical engineering</span></div>
+  <h1>How Long Must a Batch Reactor Run, and What Do Its Data Say?</h1>
+  <p data-pid="dfebf7">How long must a batch reactor run, and what do its data say? Fine chemicals, dyes, resins and many foods are made in batches: a stirred kettle is filled, heated, left to react, cooled, emptied and washed, then filled again. The plant’s output depends on how long each step takes. This page finds the reaction time as an area under one over the rate, works it out for the common rate laws, chooses when to stop a batch, draws a stirred tank and a tube on the same chart to compare their sizes, and reads the rate law back out of a batch’s measurements in two ways. It uses rung 15’s areas and strip sums (15a, 15c2, 15h1) with 14c1’s average slope, 13l6’s slope of an undone function and 14d1’s zero slope, and follows 13chem’s rates and 13chem2’s rates read from lab curves.</p>
+  <p class="gesture" data-pid="d077f7">In a batch, the concentration’s slope is the rate, so the time spent crossing each small band of concentration is the band over the rate; add the bands and the reaction time is the area under one over the rate. A tube is a batch riding along, so its volume is the same area times the flow; a stirred tank works at its outlet’s rate, a rectangle. To read the rate law back, either take slopes of the data, or guess the law and check that the data fall on the straight line it predicts.</p>
+</header>
+
+<section class="class step" data-step="15chme21">
+  <h2 class="sthead"><span class="stno">15chme21</span>The Batch Kettle and Its Day</h2>
+  <p data-pid="3b3cb9">Claire’s plant makes a resin step in a 10 m³ glass-lined steel kettle. A motor on top turns a stirrer; a jacket round the wall carries steam or cooling water (13chem27); a condenser on the lid returns any vapour; a valve at the bottom empties it. Two liquids, A and B, are charged in equal amounts and react, each at 2 mol/L to start.</p>
+  <p data-pid="0c4652">From here on, the <i>dead time</i> of a batch is the time it spends not reacting: filling, heating up, cooling, emptying and washing. Only the reaction time depends on the chemistry. A cycle is the two together, and the plant’s output per day is the batches per day times what each batch makes.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>step</th><th>minutes</th></tr>
+    <tr><th>fill</th><td>20</td></tr>
+    <tr><th>heat to reaction temperature</th><td>25</td></tr>
+    <tr><th>react to 90% used</th><td>120</td></tr>
+    <tr><th>cool</th><td>20</td></tr>
+    <tr><th>empty</th><td>15</td></tr>
+    <tr><th>wash</th><td>20</td></tr>
+    <tr><th>cycle</th><td>220</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s kettle">
+1440 \div 220 \approx 6.5\ \text{batches a day} @@ 
+10\,000\ \text{L} \times 2 \times 0.9 = 18\,000\ \text{mol} @@ made each batch
+\htmlClass{new}{6.5 \times 18 \approx 118\ \text{kmol a day}} @@ 
+  </pre>
+  <p data-pid="b09717">Batches suit small amounts of many products, since one kettle serves many recipes, and steps that need a long, controlled time. They cost labour and dead time, and each batch can differ a little, so every batch’s record is kept. Heat is the usual limit on how fast a kettle can go: the wall area grows more slowly than the volume (8chme201).</p>
+  <p data-pid="a9b63a">Batch-cycle technique: <b>a batch kettle’s output per day is the minutes in a day over the cycle time, times what each batch makes; the cycle is the reaction time plus the dead time of filling, heating, cooling, emptying and washing.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·chme2.1.1</span><span class="ph understand">understand</span>What makes up the cycle of a batch kettle, and how does the cycle set the output per day?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15chme22">
+  <h2 class="sthead"><span class="stno">15chme22</span>Time Is an Area Under One Over the Rate</h2>
+  <p data-pid="01faf6">Where did Claire’s 120 minutes come from? Her laboratory measured the rate at which A is used up at each concentration of A, as in 13chem23: in her equal mix it is k times the concentration squared, with k = 0.0375 L per mol per minute. In a well-mixed kettle of fixed volume, the slope of A’s concentration in time is minus that rate (13chem4).</p>
+  <p data-pid="adbc78">Turn it round. The concentration falls steadily, so time can be read as a function of concentration, and its slope is one over the concentration’s slope (13l6): minus one over the rate. Cut the concentrations from the final c to the start into bands. By 14c1, the time spent crossing a band is the band’s width times one over the rate at some concentration inside it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: any band of concentration">
+\tfrac{dC}{dt} = -r(C) @@ the kettle
+\tfrac{dt}{dC} = -\tfrac{1}{r(C)} @@ undone (13l6)
+\Delta t_i = \tfrac{1}{r(c_i^{*})}\,\Delta C_i,\ c_i^{*}\ \text{in the band} @@ average slope (14c1)
+\htmlClass{new}{t = \textstyle\sum \Delta t_i = \int_{c}^{C_0} \tfrac{dC}{r(C)}} @@ every cut gives a tagged sum
+  </pre>
+  <p data-pid="a85653">So the exact time is a tagged strip sum for every cutting of the range. Each lies between the lower and upper sums of that cutting (15h1), so the time lies between every lower and every upper sum, and only the area does that (15c2). From here on, the <i>batch-time area</i> is the area under one over the rate, plotted against concentration, from the final concentration up to the starting one. For Claire’s rate it is 120 minutes from 2 down to 0.2 mol/L.</p>
+  <p data-pid="12cf53">Batch-time technique: <b>in a well-mixed batch of fixed volume, the time to take a concentration from its start to a final value is the area under one over the rate, plotted against concentration, between those two values; when the rate is known only from measurements, find the area by strips (15h4).</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·chme2.2.1</span><span class="ph understand">understand</span>Why is the time a batch needs equal to an area under one over the rate, and why does every cutting of the range give the exact time as a strip sum?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15chme23">
+  <h2 class="sthead"><span class="stno">15chme23</span>Three Rate Laws, Three Ways to the Area</h2>
+  <p data-pid="0538fc">Mike runs three kettles with three different rate laws. In the first the rate does not change with concentration, because the reaction runs on a catalyst surface that stays full; one over the rate is flat, and the area is a rectangle.</p>
+  <p data-pid="b387dc">In the second, Claire’s law, the rate is k times the square. Guess that one over the concentration grows steadily. Check by slopes: by 13j and 13f6 its slope is minus the concentration’s slope over its square, which is k. So one over the concentration, less k times the time, has slope zero and is constant (14d1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the first two laws">
+r = k:\quad t = \tfrac{C_0 - c}{k} @@ a rectangle
+r = kC^2:\quad \big(\tfrac{1}{C}\big)^{\prime} = -\tfrac{C^{\prime}}{C^2} = k @@ chain (13j)
+\tfrac1c - \tfrac{1}{C_0} = kt @@ zero slope (14d1)
+\htmlClass{new}{\tfrac{1}{0.2} - \tfrac12 = 4.5 = 0.0375\,t,\ t = 120} @@ Claire’s minutes
+  </pre>
+  <p data-pid="51ef26">In the third, the rate is k times the concentration, with k = 0.02 per minute, from 2 to 0.2 mol/L. One over the rate is 50 over the concentration, and its area has no form yet: rung 17’s logarithm gives one. Strips 0.2 wide, tagged at their middles, give 113 minutes; rung 17 gives 115. Scale every strip of a cutting by the same factor: widths grow by it, heights shrink by it, and every lower and upper sum is unchanged. So the time to halve is the same from any start.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the third law, by strips">
+0.2 \times 50 \times \big(\tfrac{1}{0.3} + \tfrac{1}{0.5} + \cdots + \tfrac{1}{1.9}\big) @@ middles of nine strips
+= 10 \times 11.33 \approx 113\ \text{min} @@ 
+2 \to 1:\ \approx 34.6\ \text{min, and so } 1 \to 0.5 @@ same halving time
+\htmlClass{new}{3 \times 34.6 + 11.1 \approx 115\ \text{min}} @@ three halvings, then 0.25 to 0.2
+  </pre>
+  <p data-pid="220065">Three-laws technique: <b>for a rate that does not change, the batch time is the drop over k; for k times the square, one over the concentration rises by k each minute; for k times the concentration, the time to halve is the same at every start, and the area is found by strips until rung 17 gives it a form.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·chme2.3.1</span><span class="ph understand">understand</span>For each of the three common rate laws, how is the batch time found, and why is the halving time fixed for one of them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15chme24">
+  <h2 class="sthead"><span class="stno">15chme24</span>When to Stop a Batch</h2>
+  <p data-pid="3d0492">Claire’s last 10% takes long: the rate falls as the square of what is left. From 2 to 0.5 mol/L takes 40 minutes, but 0.5 to 0.2 takes 80. Would she make more each day by stopping earlier, separating what is unused and sending it back?</p>
+  <p data-pid="fe386f">Her output per minute is the share used, X, over the whole cycle, the reaction time t plus the dead time of 100 minutes. On a chart of X against t, that is the slope of the chord from the point 100 minutes before the start to the point on the curve. It is greatest where the chord just touches the curve: the slope of the curve equals the chord’s (14a1 with 13i3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s best stopping time">
+X = \tfrac{0.075t}{1 + 0.075t} @@ from 4.5 per 120 min
+X^{\prime}\,(t + 100) = X @@ chord touches the curve
+t + 100 = t\,(1 + 0.075t),\ t^2 \approx 1333 @@ 
+\htmlClass{new}{t \approx 36.5\ \text{min},\ X \approx 0.73} @@ cycle 136.5 min
+  </pre>
+  <p data-pid="738d04">Per day she would make 1440 over 136.5, about 10.5 batches of 14.7 kmol, some 155 kmol against 118: about a third more. But 27% of A and B leave unused, and a still to recover and return them costs money and energy. The best stop is found by adding that cost to the sum, and is later than 36.5 minutes. Dead time pushes the other way: the longer the dead time, the later the chord touches, so cutting dead time is often worth more than speeding the reaction.</p>
+  <p data-pid="b154f7">Stop-time technique: <b>the output per unit time of a batch is the share used over the reaction time plus the dead time; it is greatest where a line from the point one dead time before the start just touches the curve of share used against time; then weigh the cost of recovering what is unused.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·chme2.4.1</span><span class="ph understand">understand</span>Why is the best time to stop a batch where a line from one dead time before the start touches the curve of share used, and what pushes it later?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15chme25">
+  <h2 class="sthead"><span class="stno">15chme25</span>Tank and Tube on One Chart</h2>
+  <p data-pid="dd3a60">Sarah wants Mike’s third reaction run without stopping: 50 L of feed a minute at 2 mol/L, 90% used. She can use a stirred tank, fed and emptied steadily, or a long tube. From here on, the <i>feed rate</i> F is the moles of A fed per minute, here 100, and the <i>share used</i> X runs from 0 at the inlet to 0.9 at the outlet.</p>
+  <p data-pid="bc6eb9">A tube is a row of small batches riding along: each slice spends the tube’s volume over the flow inside it (8chme183). So the tube’s volume is the flow times the batch time, an area. A stirred tank is mixed through, so everywhere in it the concentration is the outlet’s, and the whole volume reacts at the outlet’s slow rate. A balance on A: fed less leaving equals used inside, F times X equals the volume times the outlet rate.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the chart of F over the rate against X">
+\tfrac{F}{r} = \tfrac{100}{0.02 \times 2\,(1 - X)} = \tfrac{2500}{1 - X}\ \text{L} @@ 
+\text{tank: } 0.9 \times \tfrac{2500}{0.1} = 22\,500\ \text{L} @@ a rectangle
+\text{tube: } 50 \times 115 \approx 5750\ \text{L} @@ the area under the curve
+\htmlClass{new}{\text{tank} \approx 3.9 \times \text{tube}} @@ 
+  </pre>
+  <p data-pid="067b08">From here on, the <i>size chart</i> is the plot of the feed rate over the rate against the share used. On it the tank’s volume is the rectangle up to the outlet’s height and the tube’s the area under the curve. When the rate falls as A is used, the curve rises and the tank is always larger. Tanks are still chosen when the mix must be stirred, when solids are present, or when the heat is best handled in one well-mixed volume. 26chem treats tanks and tubes in full, with how long each part stays.</p>
+  <p data-pid="301526">Size-chart technique: <b>plot the feed rate over the rate against the share used; a tube’s volume is the area under the curve up to the outlet share, a stirred tank’s is the rectangle of that width and the curve’s height at the outlet.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·chme2.5.1</span><span class="ph understand">understand</span>On a chart of the feed rate over the rate against the share used, why is a tube’s volume an area and a stirred tank’s a rectangle?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15chme26">
+  <h2 class="sthead"><span class="stno">15chme26</span>Tanks in a Row, and the Best Order</h2>
+  <p data-pid="1b1b85">Sarah cannot fit a long enough tube, so she lines up stirred tanks, each feeding the next. Each works at its own outlet’s rate, so on the size chart they make a staircase of rectangles under the curve, and the staircase fits the curve more closely as the tanks grow in number.</p>
+  <p data-pid="6cbb44">For a rate in proportion to the concentration, a tank holding the flow for a time τ, its volume over the flow, multiplies its outlet concentration by 1 + kτ to get its inlet one. Equal tanks then share the drop from 2 to 0.2, a factor of 10, equally.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s tanks">
+\text{two: } 1 + k\tau = \sqrt{10} \approx 3.16,\ \tau \approx 108\ \text{min} @@ 
+2 \times 50 \times 108 \approx 10\,800\ \text{L} @@ 
+\text{three: } 1 + k\tau = \sqrt[3]{10} \approx 2.15,\ 3 \times 2885 \approx 8\,700\ \text{L} @@ 
+\htmlClass{new}{22\,500 \to 10\,800 \to 8\,700 \to 5\,750} @@ one, two, three tanks, tube
+  </pre>
+  <p data-pid="1ed2cb">Some reactions are sped up by their own product, so the rate first rises as A is used and then falls; the curve on the size chart dips to a lowest point. Then the smallest pair is a stirred tank run up to the lowest point, where the rectangle is cheap, followed by a tube for the rest. The order matters: the same two units in the other order need more volume.</p>
+  <p data-pid="b27f6b">Tanks-in-a-row technique: <b>a row of stirred tanks draws a staircase under the size chart’s curve, and more tanks bring the total volume toward the tube’s area; where the curve dips, run a tank up to its lowest point and a tube after it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·chme2.6.1</span><span class="ph understand">understand</span>Why does a row of stirred tanks need less volume than one tank, and when should a tank come before a tube?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15chme27">
+  <h2 class="sthead"><span class="stno">15chme27</span>Rates From Slopes: Reading the Data Directly</h2>
+  <p data-pid="d7f8e5">How was Claire’s rate law found? Her laboratory ran a small batch and drew samples every 20 minutes. 13chem23 read rates from such a curve by centred chords, and 13chem6 tested a law by dividing each rate by the concentration and watching for a constant. Here the test is done for two candidate laws at once.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>minutes</th><th>0</th><th>20</th><th>40</th><th>60</th><th>80</th><th>100</th><th>120</th></tr>
+    <tr><th>A, mol/L</th><td>2.000</td><td>0.800</td><td>0.500</td><td>0.364</td><td>0.286</td><td>0.235</td><td>0.200</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: centred chords at 40 and 80 minutes">
+r(40) \approx \tfrac{0.800 - 0.364}{40} \approx 0.0109 @@ at 0.500
+r(80) \approx \tfrac{0.364 - 0.235}{40} \approx 0.0032 @@ at 0.286
+\tfrac{r}{C}:\ 0.022,\ 0.011 @@ not steady
+\htmlClass{new}{\tfrac{r}{C^2}:\ 0.044,\ 0.039} @@ nearly steady: a square law
+  </pre>
+  <p data-pid="d58e21">The chords run 16% and 5% above the true rates at those times, because the curve bends inside them. Narrower chords bend less but divide reading errors by a smaller time, so the errors in the rate grow (13m7). From here on, the <i>slope method</i> reads rates from slopes of measured concentrations and fits a law to rate against concentration. For solid catalysts it is often run in a short, thin bed that uses so little of the feed that the whole bed sees one composition: the rate is the feed rate times the small share used, over the catalyst’s mass.</p>
+  <p data-pid="ed0ae2">Slope-method technique: <b>read rates from the measured concentrations by chords or from a thin bed that changes the feed only slightly, then find the power of concentration that makes rate over concentration to that power steady; keep chords narrow enough to follow the bend and wide enough not to magnify reading errors.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·chme2.7.1</span><span class="ph understand">understand</span>How is a rate law read directly from slopes of a batch’s concentrations, and what goes wrong when the chords are too wide or too narrow?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15chme28">
+  <h2 class="sthead"><span class="stno">15chme28</span>Guess, Straighten, Check: Reading the Data Whole</h2>
+  <p data-pid="175a1c">Claire’s other way uses the readings without any slopes. She guesses a law, works out what it predicts for the concentrations over time, and changes the readings so that the prediction is a straight line in time. For the square law that is one over the concentration (15chme23).</p>
+  <pre class="lines" data-k="ember" data-label="this page: one over A from the table">
+0.50,\ 1.25,\ 2.00,\ 2.75,\ 3.50,\ 4.25,\ 5.00 @@ every 20 min
+\text{rise } 0.75\ \text{each 20 min} @@ equal steps: a line
+\htmlClass{new}{k = 0.75 \div 20 = 0.0375} @@ the slope of the line
+  </pre>
+  <p data-pid="c10370">Other laws give other lines: a rate that does not change makes the concentration itself fall in equal steps; a rate in proportion to the concentration halves it in equal times (15chme23). Her table fails both: the concentration falls by 1.2, then 0.3, and its halving times grow, 13 minutes, then 27, then 53, doubling each time as the square law predicts. From here on, the <i>straightening method</i> tests a guessed law by changing the readings so the law predicts a straight line, and reads k from its slope. Real data scatter, so she fits the line with 13chem26’s median of crossings, which one bad sample cannot drag.</p>
+  <p data-pid="ce0164">The two methods help each other. Slopes need no guess but magnify scatter; straightening smooths scatter but tests only the law guessed, and a line that looks straight over a short range may hide a curve, so the run should go far toward completion. Plants use slopes to suggest a law and straightening to confirm it and fix k.</p>
+  <p data-pid="2201f7">Straightening technique: <b>guess a rate law, find the change of the readings that the law predicts will grow by equal steps in equal times, check that the changed readings do, and read k from the step; run far enough that a curve could not pass for a line.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·chme2.8.1</span><span class="ph understand">understand</span>How does the straightening method test a guessed rate law without taking any slopes, and why must the run go far toward completion?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15chme29">
+  <h2 class="sthead"><span class="stno">15chme29</span>Moves to Watch Out For</h2>
+  <p data-pid="fdcc5f">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+t = \tfrac{C_0 - c}{r(C_0)}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the rate falls as A is used; the time is the area under one over the rate (15chme22)
+\text{half to a quarter takes twice the first halving}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; for a rate in proportion to the concentration every halving takes the same time (15chme23)
+\text{run every batch to the end for most output}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; output per day is greatest where the line from the dead time touches the curve (15chme24)
+\text{a stirred tank needs the tube’s volume}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the tank works at its outlet’s rate, a rectangle above the area (15chme25)
+\text{tube first, then the tank}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; where the curve dips, the tank goes first, up to the lowest point (15chme26)
+\text{the narrowest chord is always best}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; narrow chords magnify reading errors (15chme27)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·chme2.9.1</span><span class="ph understand">understand</span>Which move above uses the rate at the start for the whole batch, and what should be found instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">15·chme2.10.1</span><span class="tagq">do</span>Take a table of rate against concentration, find the batch time to a chosen final concentration by strips, and give lower and upper bounds.</div>
+  <div class="chq"><span class="chid">15·chme2.10.2</span><span class="tagq">make</span>Make up a batch cycle with its dead time and a curve of share used against time, and find the stopping time that gives the most output per day.</div>
+  <div class="chq"><span class="chid">15·chme2.10.3</span><span class="tagq">converse</span>For a rate in proportion to the concentration the halving time is the same at every start. Decide whether a fixed halving time means the rate must be in proportion to the concentration, and give a reason.</div>
+  <div class="chq"><span class="chid">15·chme2.10.4</span><span class="tagq">edge</span>Say what the batch-time area becomes when the final concentration is taken all the way to nothing, for each of the three rate laws.</div>
+  <div class="chq"><span class="chid">15·chme2.10.5</span><span class="tagq">open</span>Many plant reactions follow no simple power law. Say how you would decide, from batch data alone, whether a law found in the laboratory still holds in a kettle a thousand times larger.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r15chme.html">← 15·chme · how is a crude oil assayed, and its heaviest part used?</a><a href="r15chme3.html">15·chme3 · how long does a filter take to fill with cake? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="2598df">The kettle is a <b>batch reactor</b>, often a <b>glass-lined reactor</b> with a <b>jacket</b> and <b>agitator</b>; the dead time is <b>turnaround</b> or <b>downtime</b>, the whole the <b>batch cycle time</b>, and the share used the <b>conversion</b>. The batch-time area is the <b>batch reactor design equation</b>; the three laws are <b>zero order</b>, <b>second order</b> and <b>first order</b>, and the fixed halving time the <b>half-life</b>. The touching line gives the <b>optimal batch time</b> for greatest <b>productivity</b>. The stirred tank is a <b>continuous stirred-tank reactor</b> (CSTR), the tube a <b>plug flow reactor</b> (PFR), τ the <b>space time</b> or <b>residence time</b>, and the size chart a <b>Levenspiel plot</b>. Tanks in a row are <b>CSTRs in series</b>, and a reaction sped by its product is <b>autocatalytic</b>. The slope method is the <b>differential method</b> of kinetic analysis, with the <b>method of initial rates</b> and the <b>method of isolation</b> its relatives; the thin bed is a <b>differential reactor</b>. The straightening method is the <b>integral method</b>, and halving times used as a test the <b>method of half-lives</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="18bd1d">Ludwig Wilhelmy measured the rate of a reaction over time in 1850, and Augustus Harcourt and William Esson followed the course of reactions in the 1860s. Jacobus van ’t Hoff set out reaction order and the differential method in 1884. Wilhelm Ostwald described the method of isolation around 1900. Octave Levenspiel’s textbook of 1962 made the size chart the standard picture for comparing reactors, and the comparison of stirred tanks and tubes was worked out by chemical engineers in the 1940s and 1950s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·chme2 · What Does It Cost to Make a Tonne?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r05chme.html">← 5·chme how many numbers must you know before a balance can be solved?</a><a href="r05chme3.html">next: 5·chme3 what does a plant drawing tell you? →</a></p>
+  <div class="tags"><span class="tag vcls">design and economics</span><span class="tag chme">5·chme2 · chemical engineering</span></div>
+  <h1>What Does It Cost to Make a Tonne?</h1>
+  <p data-pid="fda4ee">What Does It Cost to Make a Tonne? A plant that boils caustic soda down to flakes buys its raw liquor, burns gas, raises steam, pays its crew and keeps its machines whether it runs full or half full. Its boiler, cooling tower and air compressors must be big enough for every user on the site. And before anyone draws a pipe of a new plant, someone must ask whether it can ever make money. This page adds up the cost of a tonne from what each tonne uses and what each year costs, sizes the steam, cooling water and air a plant needs, and builds a new flowsheet level by level, stopping the moment its margin runs out.</p>
+  <p class="gesture" data-pid="1a57a7">Multiply each input a tonne uses by its price, add the year’s fixed costs shared over the tonnes made, and compare with the selling price. Size each service by adding every user at full output and a margin. For a new plant, take each level’s costs from the margin so far, and stop when it falls below zero.</p>
+</header>
+
+<section class="class step" data-step="5chme21">
+  <h2 class="sthead"><span class="stno">5chme21</span>What a Tonne Costs</h2>
+  <p data-pid="ddc6f9">Evita’s plant buys caustic soda as a solution, half caustic and half water, delivered by rail tank car. Evaporators heated by steam boil off most of the water, a final pot heated by a gas burner drives off the rest, and the melt is run onto a flaker, a cooled steel drum turning in it, from which a blade peels the solid in flakes. The plant makes 20,000 t of flakes a year, which she treats as pure caustic.</p>
+  <p data-pid="da8e6d">From here on, a <i>use per tonne</i> is how much of an input one tonne of product takes. A <i>variable cost</i> grows with output; a <i>fixed cost</i> is paid each year whatever is made: wages, upkeep, insurance and the yearly share of what the plant cost to build. Givens:</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>input</th><th>use per tonne</th><th>price</th><th>cost per tonne</th></tr>
+    <tr><th>caustic solution</th><td>2 t</td><td>180 a t</td><td>360</td></tr>
+    <tr><th>steam</th><td>1.2 t</td><td>25 a t</td><td>30</td></tr>
+    <tr><th>gas for the pot</th><td>3 GJ</td><td>8 a GJ</td><td>24</td></tr>
+    <tr><th>electricity</th><td>100 kWh</td><td>0.1 a kWh</td><td>10</td></tr>
+    <tr><th>bags</th><td>40</td><td>0.3 each</td><td>12</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: a tonne at full and half output">
+360 + 30 + 24 + 10 + 12 = 436 @@ variable, each tonne
+2\,000\,000 \div 20\,000 = 100 @@ fixed, each tonne
+\htmlClass{new}{436 + 100 = 536} @@ a tonne at full output
+436 + 2\,000\,000 \div 10\,000 = 636 @@ a tonne at half output
+600 - 636 = -36 @@ at a price of 600
+  </pre>
+  <p data-pid="5af96f">Cost-per-tonne technique: <b>multiply each input’s use per tonne by its price and add them for the variable cost of a tonne; divide the year’s fixed costs by the tonnes made; the sum is the cost of a tonne, and it falls as output rises because the fixed part is shared among more tonnes</b>. At full output Evita makes 64 on each tonne; at half output she loses 36. The raw material is two thirds of the cost, which is why a point of yield (5chem8) is usually worth more than any saving on steam.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·chme2.1.1</span><span class="ph understand">understand</span>How is the cost of making a tonne built up from what each tonne uses and what each year costs, and why does it change with output?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5chme22">
+  <h2 class="sthead"><span class="stno">5chme22</span>Steam, Cooling Water and Air</h2>
+  <p data-pid="b2c2e5">Evita’s site makes its own services. From here on, a <i>service</i> is a stream made in one place on the site and piped to every unit that needs it: steam to heat, cooling water to take heat away, and dry compressed air to work the valves. Each is sized by adding up every user at full output.</p>
+  <p data-pid="9d7e21">Steam carries a lot of heat in each kilogram and gives it up as it condenses, at a temperature fixed by its pressure; the condensed water goes back to the boiler, clean and still hot. The plant runs 8,000 hours a year. Givens: the evaporators take 1.2 t of steam per tonne of flake, and heating of tanks and lines takes 0.5 t an hour.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the boiler">
+20\,000 \div 8000 = 2.5 \text{ t of flake an hour} @@ 
+1.2 \cdot 2.5 + 0.5 = 3.5 \text{ t an hour} @@ every user
+\htmlClass{new}{1.2 \cdot 3.5 = 4.2 \text{ t an hour}} @@ with a fifth for margin
+  </pre>
+  <p data-pid="ae7c9c">The last evaporator’s vapour, 840 kg an hour, is turned back to water in a condenser cooled by water from a cooling tower, where the warm water falls through packing against a fan’s draught and a little of it evaporates to cool the rest. Givens: each kilogram of vapour gives up 2,300 kJ as it condenses; warming a kilogram of water by one degree takes 4.2 kJ, and the cooling water may warm by 10 degrees.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cooling water">
+840 \cdot 2300 = 1\,932\,000 \text{ kJ an hour} @@ heat to remove
+4.2 \cdot 10 = 42 \text{ kJ} @@ each kg of cooling water takes
+\htmlClass{new}{1\,932\,000 \div 42 = 46\,000 \text{ kg}} @@ an hour: 46 t
+  </pre>
+  <p data-pid="000e5e">Air: 60 valves and instruments draw about a cubic metre an hour each, tools and purges 30, and leaks add a tenth: 1.1 · 90 = 99, so a compressor of 100 cubic metres an hour, with a dryer so no water reaches the instruments and a receiver tank holding air for some minutes. Service technique: <b>size each service by adding every user’s demand at full output, found from the heat or flow each one needs, and add a margin; steam from the heat each kilogram gives up, cooling water from the heat it takes and the warming allowed, air from each user’s draw plus leaks; and give any service the plant’s safety rests on a spare</b>. That is why Evita has two full-size air compressors: without air, every valve goes to its safe position and the plant stops.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·chme2.2.1</span><span class="ph understand">understand</span>How is each service of a plant sized from its users, and why does a service on which safety rests get a spare?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5chme23">
+  <h2 class="sthead"><span class="stno">5chme23</span>Stop When the Margin Runs Out</h2>
+  <p data-pid="3e88d3">Sarah is asked whether a new plant turning toluene and hydrogen into benzene, with methane left over as fuel, could pay. Before any pipe is drawn, she builds the flowsheet in levels, each adding detail and cost to the one before.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the levels">
+1:\ \text{batch or continuous} @@ continuous, at this size
+2:\ \text{what goes in and out} @@ 
+3:\ \text{reactor and recycle} @@ 
+4:\ \text{separation} @@ columns and their steam
+5:\ \text{heat recovery} @@ streams heating each other
+  </pre>
+  <p data-pid="cc5eba">From here on, a level’s <i>margin so far</i> is the value of the products, less the raw materials, less every cost the levels so far have added, all per kilomole of product. Givens, per kilomole of benzene: benzene sells at 30, toluene costs 18, hydrogen costs 3 a kilomole and 1.5 kilomoles are fed, since some leaves with the methane, and the fuel is worth 1. Level 3 adds the reactor, its furnace and the recycle compressor, at 3; level 4 adds three columns and their steam and cooling water, at 3.5; level 5 adds exchangers costing 0.5 that save 1.5 of steam and cooling water.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the margin so far, per kmol">
+2:\ 30 - 18 - 1.5 \cdot 3 + 1 = 8.5 @@ 
+3:\ 8.5 - 3 = 5.5 @@ 
+4:\ 5.5 - 3.5 = 2 @@ 
+\htmlClass{new}{5:\ 2 - 0.5 + 1.5 = 3} @@ still above zero
+  </pre>
+  <p data-pid="308c0d">Had hydrogen cost 7, level 2 would give 30 − 18 − 10.5 + 1 = 2.5 and level 3 would give −0.5. Sarah would stop there, before a single column was designed, and change the idea: lose less hydrogen, or buy it cheaper.</p>
+  <p data-pid="369fe6">Levels technique: <b>build a new flowsheet in levels, from what goes in and out, to the reactor and recycle, to the separations, to heat recovery; take each level’s costs from the margin so far, and stop or change the idea as soon as it falls below zero, since later levels add cost and can save back only part of it</b>. These margins treat a cost paid now and an income years later as equal; weighing money across years is interest’s arithmetic, which rung 17 carries.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·chme2.3.1</span><span class="ph understand">understand</span>Why is a new flowsheet built and costed in levels, and what should a designer do when the margin so far falls below zero?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5chme24">
+  <h2 class="sthead"><span class="stno">5chme24</span>Moves to Watch Out For</h2>
+  <p data-pid="15c14f">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{fixed cost per tonne stays put at half output}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the year’s fixed costs are shared by fewer tonnes, so each carries twice as much (5chme21)
+\text{cost a tonne from its raw material only}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; utilities, wages, upkeep and the plant’s yearly share go into every tonne too (5chme21)
+\text{size the boiler to the average draw}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it runs short at full output; add every user at full output and a margin (5chme22)
+\text{one air compressor, no spare}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; if it stops, every valve goes to its safe position and the plant stops (5chme22)
+\text{design the columns before level two}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; check the in and out margin first; it may already be below zero (5chme23)
+\text{carry on past a negative margin}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; later levels add cost and save back only part of it; stop or change the idea (5chme23)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·chme2.4.1</span><span class="ph understand">understand</span>Which move above spends design effort before the margin has been checked, and how does building in levels prevent it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">5·chme2.5.1</span><span class="tagq">do</span>Choose a simple plant, list every input it uses for each tonne of product with a price, add a yearly fixed cost, and find the cost of a tonne at full and at half output.</div>
+  <div class="chq"><span class="chid">5·chme2.5.2</span><span class="tagq">make</span>Make up a site with three users of steam and two users of cooling water, and size its boiler and its cooling water flow with a margin you choose and defend.</div>
+  <div class="chq"><span class="chid">5·chme2.5.3</span><span class="tagq">converse</span>A flowsheet whose margin stays above zero at every level is worth taking further. Decide whether a plant worth building must show a positive margin at every level, and say what the levels leave out.</div>
+  <div class="chq"><span class="chid">5·chme2.5.4</span><span class="tagq">edge</span>As yearly output grows toward the most a plant can make, say what happens to the fixed part of the cost of a tonne, and what stops output growing past that most.</div>
+  <div class="chq"><span class="chid">5·chme2.5.5</span><span class="tagq">open</span>Prices, demand and the services a site needs all change over a plant’s life. Say how you would decide how much spare to build into the services now, against what it would cost to add more later.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r05chme.html">← 5·chme · how many numbers must you know before a balance can be solved?</a><a href="r05chme3.html">5·chme3 · what does a plant drawing tell you? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="fa1ff6">The cost of a tonne is the <b>cost of production</b> or <b>cost of goods manufactured</b>, built from <b>variable costs</b> (raw materials and <b>utilities</b>) and <b>fixed costs</b> (operating labour, maintenance, insurance, overheads and the <b>annualised capital cost</b>); use per tonne is <b>specific consumption</b>, and the output at which price meets cost is the <b>break-even point</b>. Evita’s plant makes <b>caustic soda flakes</b> with <b>multiple-effect evaporators</b>, a final concentrator and a <b>flaker</b> or drum flaker. Services are <b>utilities</b>: a <b>boiler</b> with <b>steam traps</b> and <b>condensate return</b>, the heat given up on condensing being the <b>latent heat</b>; an <b>induced-draft cooling tower</b>, whose lost water is replaced as <b>make-up</b>; and <b>instrument air</b> from <b>air compressors</b> with an <b>air dryer</b> and an <b>air receiver</b>. Building in levels is the <b>hierarchical approach to conceptual design</b>, and the margin so far is the <b>economic potential</b>, written EP2, EP3 and so on by level; the levels are the <b>input-output structure</b>, the <b>recycle structure</b>, the <b>separation system</b> and the <b>heat exchanger network</b>. Toluene to benzene is the <b>hydrodealkylation</b> or <b>HDA process</b>. Weighing money across years is <b>discounted cash flow</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="3cdb00">James Douglas set out the hierarchical procedure in a paper of 1985 and in his book Conceptual Design of Chemical Processes of 1988, using the toluene to benzene plant as its worked case. Babcock and Wilcox patented their water-tube boiler in 1867. Frederik van Iterson and Gerard Kuypers patented the tall curved concrete cooling tower in 1918.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

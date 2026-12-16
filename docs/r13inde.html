@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13·inde · How Do Machines Drive Screws, Weld Plastic and Lay Glue?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r13chme.html">← 13·chme how is sludge thickened and squeezed dry?</a><a href="r13inde2.html">next: 13·inde2 how should a machine axis speed up and slow down? →</a></p>
+  <div class="tags"><span class="tag vcls">assembly lines</span><span class="tag inde">13·inde · industrial engineering</span></div>
+  <h1>How Do Machines Drive Screws, Weld Plastic and Lay Glue?</h1>
+  <p data-pid="066f1c">How do machines drive screws, weld plastic and lay glue? On an assembly line most joints are made by a station that does one thing many times an hour: a spindle that drives screws, a tool that sets rivets, a horn that shakes two plastic parts until they melt together, a robot that lays a bead of glue, a torch or a coil that melts filler into a gap. Each station watches a rate as it works. This page reads those rates as slopes at a point (13a3): the slope of torque against turn, of force against stroke, the speed of a shaking face, flow over travel, and the speed at which molten filler creeps into a gap. It uses 12mech25’s tightening, 13mech2’s force times speed, 13phys5’s force and acceleration, 8cvl3’s stretched skin and 13e’s chain of rates.</p>
+  <p class="gesture" data-pid="0daf80">Watch the rate, not only the total. A screw has seated where its torque’s slope jumps; a rivet is set right when its force against stroke passes through a window; a weld’s heat is push times speed, held for a time; a bead is flow over travel speed at every instant; and filler creeps in more slowly the narrower the gap. A station that reads the slope can stop at the right moment and reject the joint that went wrong.</p>
+</header>
+
+<section class="class step" data-step="13inde1">
+  <h2 class="sthead"><span class="stno">13inde1</span>Torque Against Turn: The Jump That Marks Seating</h2>
+  <p data-pid="f4f586">Terry runs a station that fastens a cast cover onto a pump body with six screws, 6 mm across with a pitch of 1 mm. A spindle drives each screw: a servo motor, a gearbox, a gauge that reads the turning effect, and a counter on the motor that reads the angle turned. The screws arrive blown down a tube from a shaking bowl to the spindle’s nose. The controller logs the torque, the turning effect of 12phys3, every degree.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>angle turned, degrees</th><th>torque, N m</th></tr>
+    <tr><th>3560</th><td>0.20</td></tr>
+    <tr><th>3580</th><td>0.21</td></tr>
+    <tr><th>3600</th><td>0.22</td></tr>
+    <tr><th>3604</th><td>2.2</td></tr>
+    <tr><th>3608</th><td>4.2</td></tr>
+    <tr><th>3612</th><td>6.2</td></tr>
+  </table></div>
+  <p data-pid="57102a">For ten turns the screw runs down its thread with almost no torque: only the rubbing of the thread. Then the head lands on the cover and the torque climbs steeply. The controller does not wait for a torque; it watches the slope, the chord slope over the last few degrees (13a1), which stands in for the slope at a point (13a3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s screw">
+\tfrac{0.22 - 0.21}{20} = 0.0005 \text{ N m per degree} @@ running down: chord slope (13a1)
+\tfrac{6.2 - 2.2}{8} = 0.5 \text{ N m per degree} @@ after the head lands
+\htmlClass{new}{\text{seated near } 3600 \text{ degrees}} @@ the slope jumps a thousandfold
+  </pre>
+  <p data-pid="d12ff9">From here on, <i>seating</i> is the angle at which the head or nut first presses the parts together. Seating technique: <b>a fastening station finds seating as the angle where the slope of torque against turn jumps from the small rubbing slope of the run-down to the steep slope of clamping; where the jump comes, and whether it comes at all, tells whether the joint is right.</b></p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>what the curve shows</th><th>what went wrong</th></tr>
+    <tr><th>torque climbs long before the expected angle</th><td>a crossed thread or a burr</td></tr>
+    <tr><th>the jump never comes, torque falls back</th><td>a stripped thread or a hole too large</td></tr>
+    <tr><th>the jump comes too soon or too late</th><td>a part missing, a doubled washer or the wrong screw</td></tr>
+  </table></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·inde.1.1</span><span class="ph understand">understand</span>How does a fastening station find the moment a screw seats, and what does the place of the jump in slope reveal about the joint?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13inde2">
+  <h2 class="sthead"><span class="stno">13inde2</span>The Slope Sets the Clamp</h2>
+  <p data-pid="456174">Past seating, each degree moves the screw a 360th of its pitch, and the screw’s stretch and the parts’ squeeze take up that travel (12mech25). Terry’s joint gives 150 000 N for each millimetre of travel, screw and cover together. The torque is about 0.2 times the screw’s width times the clamp (12mech25), so it too climbs in a straight line.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s joint">
+150\,000 \times \tfrac{1}{360} \approx 417 \text{ N per degree} @@ clamp gained per degree
+0.2 \times 0.006 \times 417 \approx 0.5 \text{ N m per degree} @@ the torque’s slope: as measured
+\htmlClass{new}{\tfrac{10\,000}{417} \approx 24 \text{ degrees past seating}} @@ for a clamp of 10 000 N
+  </pre>
+  <p data-pid="847fdd">Stopping at the torque that should give 10 000 N, 0.2 × 0.006 × 10 000 = 12 N m, trusts the rubbing number, and 12mech25 showed it wanders between about 0.15 and 0.25.</p>
+  <pre class="lines" data-k="ember" data-label="this page: stopped at 12 N m">
+\tfrac{12}{0.15 \times 0.006} \approx 13\,300 \text{ N} @@ oily thread
+\htmlClass{new}{\tfrac{12}{0.25 \times 0.006} = 8000 \text{ N}} @@ dry thread
+  </pre>
+  <p data-pid="abed85">So the station counts angle from seating instead: 24 degrees past the jump gives the clamp through stiffness and pitch alone. Some stations go further and watch the slope all the way: when the screw begins to stretch for good, its slope falls, and the spindle stops when the slope has dropped to about half its straight-line value. That gives nearly the most clamp the screw can carry, whatever the rubbing. Clamp technique: <b>after seating, the slope of torque against turn is the joint’s stiffness times the pitch, scaled by the rubbing number; stop by angle past seating, or where the slope falls as the screw starts to give, and use the torque only as a check that the joint lies inside a window of torque and angle.</b> A shallow slope means a soft joint, such as one with a gasket, which takes many more degrees to clamp.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·inde.2.1</span><span class="ph understand">understand</span>Why does stopping a fastening by angle past seating give a steadier clamp than stopping by torque, and what does a falling slope tell the station?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13inde3">
+  <h2 class="sthead"><span class="stno">13inde3</span>Rivets Set by Pull, Watched Along the Stroke</h2>
+  <p data-pid="dea468">Claire’s line closes the back of a steel cabinet with blind rivets, set from the front because no one can reach behind. A blind rivet is a hollow sleeve with a stem through it. The tool’s jaws grip the stem and pull: the stem’s head swells the far end of the sleeve against the back sheet, draws the sheets together, and then the stem snaps off at a groove. The tool logs its pull against the stroke of its jaws.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>stroke, mm</th><th>pull, N</th></tr>
+    <tr><th>1</th><td>1500</td></tr>
+    <tr><th>3</th><td>2300</td></tr>
+    <tr><th>3.5</th><td>4000</td></tr>
+    <tr><th>3.8</th><td>5200, then the stem breaks</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s rivet">
+\tfrac{2300 - 1500}{3 - 1} = 400 \text{ N per mm} @@ the sleeve swelling
+\tfrac{4000 - 2300}{3.5 - 3} = 3400 \text{ N per mm} @@ the sheets drawn tight
+\htmlClass{new}{\text{break: a jump, no slope there}} @@ a discontinuity (13b3)
+  </pre>
+  <p data-pid="e8a537">Each stretch of the curve has its own slope, and the break is a jump where the curve has no slope at all (13b3). The controller checks that the break comes inside a window, here between 3.6 and 4.0 mm of stroke and between 4800 and 5600 N. A break too early means a thick stack or a rivet that met no hole; too late means a sheet missing or a hole too large.</p>
+  <p data-pid="fb04c6">Car bodies of aluminium use rivets that pierce: a press drives a rivet with a hollow end through the top sheet, and a shaped die under the bottom sheet spreads its end so it locks in without going through. Its force against stroke is compared with a band learned from good joints. Rivet-curve technique: <b>a riveting tool reads its force against its stroke, judges each stretch of the curve by its slope, and accepts the joint only when the end of the stroke and the force there fall inside a window set from good joints.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·inde.3.1</span><span class="ph understand">understand</span>What does each stretch of a riveting tool’s force against stroke tell about the joint, and why is a window on the end of the stroke checked as well as the force?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13inde4">
+  <h2 class="sthead"><span class="stno">13inde4</span>Heat From Shaking: The Ultrasonic Welder</h2>
+  <p data-pid="2e9001">Joy’s station welds the lid onto a plastic filter housing with no glue and no screws. A generator turns the mains into a voltage that swings 20 000 times a second. A converter, a stack of ceramic discs that grow and shrink with the voltage, turns that into shaking. A booster and then a horn, shaped bars of titanium, each multiply the width of the shake. A press brings the horn down onto the lid while the housing sits in a fitted nest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the width of the shake">
+0.01 \times 1.5 = 0.015 \text{ mm} @@ converter, then booster
+\htmlClass{new}{0.015 \times 2 = 0.03 \text{ mm}} @@ horn: the face’s full swing
+  </pre>
+  <p data-pid="115d6d">The face’s speed changes every instant: nothing at each end of its swing, most in the middle. Its average over a whole cycle is easy: in each cycle the face goes across and back, twice the full swing. The speed at the fastest instant needs the slopes of rung 21’s round curves.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s weld">
+2 \times 0.03 \times 20\,000 = 1200 \text{ mm/s} @@ average speed of the face
+\tfrac{1200 \text{ W}}{1.2 \text{ m/s}} = 1000 \text{ N} @@ push, from 13mech2’s P = Fv
+\htmlClass{new}{1200 \times 0.4 = 480 \text{ J}} @@ held for 0.4 s
+  </pre>
+  <p data-pid="b1eb33">The heat is made where it is wanted by a small ridge with a pointed section, moulded round the lid’s rim. From here on, the ridge is the <i>melt ridge</i>: the shaking works hardest at its tip, which melts first and flows into the joint, and the horn sinks as it goes. Shake-weld technique: <b>an ultrasonic welder heats the joint at a power equal to the push between horn and part times the face’s speed, on average twice the full swing times the cycles per second; the joint’s heat is that power held for the weld time, so the controller stops by time, by the energy it has delivered, or by how far the horn has sunk, then holds the push while the melt freezes.</b> Stopping by energy or by sinking makes up for parts that soak up more or less of the shaking. When the power varies over the weld, the energy is the area under its curve, rung 15’s work.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·inde.4.1</span><span class="ph understand">understand</span>What sets the heating power of an ultrasonic welder, and why might a controller stop a weld by energy or by how far the horn has sunk rather than by time?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13inde5">
+  <h2 class="sthead"><span class="stno">13inde5</span>A Bead Laid by a Moving Nozzle</h2>
+  <p data-pid="358c4e">Sarah’s robot glues windscreens into car bodies. It carries the glass past a nozzle cut with a notch, so the glue leaves as a triangular bead 6 mm wide and 10 mm tall, which the glass presses flat when it is set in the frame. Along the straight edges the glass moves at 150 mm/s; round the corners the robot slows to 50 mm/s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s bead">
+\tfrac12 \times 6 \times 10 = 30 \text{ mm}^2 @@ the bead’s section
+30 \times 150 = 4500 \text{ mm}^3\text{/s} @@ flow on the straights
+\tfrac{4500}{50} = 90 \text{ mm}^2 @@ same flow in a corner
+\htmlClass{new}{30 \times 50 = 1500 \text{ mm}^3\text{/s}} @@ the flow the corner needs
+  </pre>
+  <p data-pid="f464ba">Let V(t) be the glue laid by time t and x(t) the length of edge passed. The glue on each millimetre of edge is the slope of V against x, and by 13e’s chain of rates that is V’s slope in time over x’s slope in time: flow over speed, at every instant.</p>
+<div class="eqline c6" data-tex="\text{section} = \frac{V'(t)}{x'(t)} = \frac{\text{flow}}{\text{speed}}"></div>
+  <p data-pid="f0d775">So the flow must follow the speed. The glue comes from a drum, pushed out by a plate pressed down on it, through a heated hose to a metering unit: a piston or a pair of gears driven by a servo motor, which moves a set volume each turn (9mech4). The controller drives it at a speed in step with the robot’s. Air pressure on a cartridge is cheaper, but its flow drifts as the glue thickens and lags whenever the speed changes, because the air and the hose stretch. Glues of two parts are metered in a set ratio and mixed by fixed twisted blades in the nozzle (9inde45). A camera behind the nozzle checks the bead’s width all the way round. Bead technique: <b>a bead’s section is the flow over the travel speed at every instant, so a change of speed changes the bead at once; meter the flow with a pump whose output is set by its own speed and drive it in step with the travel.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·inde.5.1</span><span class="ph understand">understand</span>Why must a dispensing pump’s flow follow the travel speed instant by instant, and what goes wrong with a feed whose flow lags?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13inde6">
+  <h2 class="sthead"><span class="stno">13inde6</span>Filler Drawn Into the Gap</h2>
+  <p data-pid="c3c847">Mike’s line brazes the copper bends onto the tubes of heat exchangers for air conditioners. Each tube end stands in the socket of a bend with a thin gap all round, and a ring of filler wire sits at the mouth. A gas flame or a coil carrying fast-changing current heats the joint; the filler melts and runs into the gap. It runs uphill as readily as down, drawn by the stretched skin of 8cvl3.</p>
+  <p data-pid="3a5a24">From here on, <i>brazing</i> is joining with a filler that melts above about 450 °C and <i>soldering</i> with one that melts below; the parts themselves never melt. The board soldering of 13elec5 to 13elec7 is the low kind. Molten filler’s skin pulls about 1 N on each metre of edge, and between two close walls it wets, the pull draws filler in with a pressure of twice that over the gap’s width, 8cvl3’s rule with the gap in place of the radius.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s joint, gap 0.05 mm">
+\tfrac{2 \times 1}{0.000\,05} = 40\,000 \text{ N/m}^2 @@ the pull into the gap
+L \cdot L' = c @@ length filled times its speed
+(L^2)' = 2L \cdot L' = 2c @@ chain of rates (13e)
+L^2 = 2ct:\ \ 8^2 = 2c \times 0.5,\ \ c = 64 @@ socket 8 mm deep, filled in 0.5 s
+  </pre>
+  <p data-pid="2fb8cc">The deeper the filler has gone, the more gap it must drag itself along, so it slows: measurements show the length filled times its speed stays steady, at a value c in proportion to the gap’s width. Then L² has the steady slope 2c, so L² grows in step with time. Halve the gap and c halves.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the same socket, other gaps">
+0.025 \text{ mm}:\ c = 32,\ \ t = \tfrac{64}{64} = 1 \text{ s} @@ half the gap, twice the time
+\htmlClass{new}{0.1 \text{ mm}:\ c = 128,\ \ t = 0.25 \text{ s}} @@ fast, but held more weakly
+  </pre>
+  <p data-pid="a519f9">Fill technique: <b>molten filler is drawn into a wetted gap by a pressure of twice its skin pull over the gap, and creeps in so that the length filled times its speed stays steady, in proportion to the gap; so the length squared grows in step with time, and a narrower gap fills more slowly though it holds the filler more strongly.</b> Filler makers give a window of gap, commonly about 0.025 to 0.125 mm, and it is the gap at brazing heat that counts, since copper and steel grow by different amounts. A flame suits a few joints of odd shape; a coil heats one joint in seconds and the same way every time; a belt furnace filled with a gas that keeps oxygen off brazes thousands of joints at once. Fumes are drawn off at the station (9inde31).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·inde.6.1</span><span class="ph understand">understand</span>Why does molten filler fill a narrow gap more slowly than a wide one, and what limits how wide the gap may be?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13inde7">
+  <h2 class="sthead"><span class="stno">13inde7</span>Moves to Watch Out For</h2>
+  <p data-pid="dc0a2c">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{stop at a set torque, the clamp is set}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the rubbing number wanders, so the clamp scatters; count angle past seating (13inde2)
+\text{torque rose, so the screw has seated}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a rise long before the expected angle is a crossed thread or a burr (13inde1)
+\text{the stem broke, so the rivet is good}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the break must fall inside the window of stroke and force (13inde3)
+\text{wider swing, same weld time, same weld}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the face’s speed and so the power grow with the swing; stop by energy or sinking (13inde4)
+\text{the same flow round the corners}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the section is flow over speed; a slower nozzle lays a fatter bead (13inde5)
+\text{a narrower gap fills faster}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the creep is in proportion to the gap, so a narrower gap is slower (13inde6)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·inde.7.1</span><span class="ph understand">understand</span>Which move above treats a total as if it settled the joint, when the station should have read a slope or a window?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">13·inde.8.1</span><span class="tagq">do</span>Take a joint’s stiffness, a thread’s pitch and a clamp wanted, and find the angle past seating and the torque at which the station should check the joint.</div>
+  <div class="chq"><span class="chid">13·inde.8.2</span><span class="tagq">make</span>Sketch the torque against turn you would expect for a screw driven into a joint with a soft gasket, and mark where seating, clamping and the screw starting to give would show.</div>
+  <div class="chq"><span class="chid">13·inde.8.3</span><span class="tagq">converse</span>A narrow gap fills more slowly. Decide whether a joint that filled slowly must have had a narrow gap, and name other causes the station should rule out.</div>
+  <div class="chq"><span class="chid">13·inde.8.4</span><span class="tagq">edge</span>Say what the bead rule gives as the travel speed falls towards nothing at the start and end of a bead, and how a station could keep a blob from forming there.</div>
+  <div class="chq"><span class="chid">13·inde.8.5</span><span class="tagq">open</span>How much of a shaking welder’s power goes into the melt ridge and how much into the rest of the parts depends on the plastic, its warmth and its shape, and is still worked out by trial. Plan the trials you would run to set the energy for a new part.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r13chme.html">← 13·chme · how is sludge thickened and squeezed dry?</a><a href="r13inde2.html">13·inde2 · how should a machine axis speed up and slow down? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="87b01e">The spindle is a <b>nutrunner</b> or <b>automatic screwdriver</b>, fed by a <b>vibratory bowl feeder</b> and a <b>blow-feed</b> tube; watching torque against turn is <b>torque-angle monitoring</b>, its curve the <b>tightening signature</b>, seating the <b>snug point</b>, stopping by angle <b>torque-angle</b> or <b>turn-of-nut</b> control, and stopping where the slope falls <b>yield-controlled</b> or <b>gradient</b> tightening; joints are <b>hard</b> or <b>soft</b> by the test of ISO 5393. A blind rivet is a <b>pop rivet</b>, its stem the <b>mandrel</b>; the piercing kind is <b>self-piercing riveting</b>, and the band learned from good joints a <b>force-displacement envelope</b>. The welder’s parts are the <b>generator</b>, the <b>piezoelectric converter</b> or <b>transducer</b>, the <b>booster</b>, the <b>horn</b> or <b>sonotrode</b>, and the <b>nest</b> or <b>anvil</b>; the full swing is the <b>peak-to-peak amplitude</b>, the melt ridge the <b>energy director</b>, sinking the <b>collapse</b>, and the modes <b>weld by time</b>, <b>by energy</b> and <b>by distance</b>, followed by a <b>hold time</b>. Laying glue is <b>adhesive dispensing</b>; the drum pump is a <b>follower-plate</b> or <b>ram</b> pump, the metering unit a <b>positive-displacement</b> or <b>volumetric doser</b>, flow tied to path speed <b>speed-following</b> dispensing, the cartridge kind <b>time-pressure</b> dispensing, two parts a <b>meter-mix</b> system and the blades a <b>static mixer</b>. The pull into a gap is <b>capillary action</b>, the gap the <b>joint clearance</b>, the filler the <b>filler metal</b>, and the length squared growing in step with time the <b>Lucas-Washburn</b> law; the heat sources make <b>torch</b>, <b>induction</b> and <b>furnace brazing</b>, the gas a <b>protective atmosphere</b>, and the 450 °C line divides <b>brazing</b> from <b>soldering</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="efda59">Goldsmiths in Mesopotamia and Egypt were brazing gold more than four thousand years ago. Richard Lucas in 1918 and Edward Washburn in 1921 worked out how fast a liquid climbs into a narrow channel. Ultrasonic welding of metals was developed in the 1950s, and Robert Soloff and Seymour Linsley patented the ultrasonic welding of plastics in the 1960s. Blind rivets came into wide use in aircraft building in the 1930s and 1940s; self-piercing rivets spread through car bodies from the 1990s as makers turned to aluminium. Torque-angle and yield-controlled tightening spread through car and engine plants in the 1970s and 1980s, when electronic controllers could log torque and angle together.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

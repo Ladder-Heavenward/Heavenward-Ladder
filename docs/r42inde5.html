@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·inde5 · How Do You Share the Work Fairly Along a Line?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42inde4.html">← 42·inde4 how do you plan stock down a chain of warehouses?</a><a href="r42concl.html">next: 42·∎ counting alone says how things connect →</a></p>
+  <div class="tags"><span class="tag vcls">work and methods</span><span class="tag inde">42·inde5 · industrial engineering</span></div>
+  <h1>How Do You Share the Work Fairly Along a Line?</h1>
+  <p data-pid="980c02">How do you share the work fairly along a line? An assembly line is a chain of stations under one beat (5logi21), and every product needs tasks done in an order. 8logi6 gave tasks to stations with a quick rule and promised that drawing the tasks as dots joined by one-way links would wait for rung 42. This page draws them so: the tasks become a graph whose links set an order, and sharing the work becomes mapping its dots onto the chain of stations so that every link points forward. It ranks tasks by the work that waits behind them, stacks each operator’s tasks into a bar against the beat, writes each job as an ordered path of steps with key points and reasons and teaches it by a fixed four-step method, and decides which parts reach each station in a rack at the line and which ride with the product as a kit.</p>
+  <p class="gesture" data-pid="d88451">Draw the tasks and their links, and keep every link pointing forward along the line. Put first the tasks with the most work behind them. Stack each operator’s work into a bar, hold the bars to the beat, and colour what is waste. Then fix one path through each job’s steps, teach it one step at a time, and bring each part to where its task was placed.</p>
+</header>
+
+<section class="class step" data-step="42inde51">
+  <h2 class="sthead"><span class="stno">42inde51</span>Tasks as Dots, Stations Along a Chain</h2>
+  <p data-pid="415028">Joy is setting up the final assembly line for a garden pressure washer. The plant must build 480 a day in 8 hours, so the beat is 28 800 s over 480, 60 s (5logi21). The work is nine tasks, with times in seconds and links from each task to the tasks that need it done first.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s nine tasks">
+A\ 20:\ \text{frame on pallet} @@ A before B, C and E
+B\ 35:\ \text{motor},\ \ C\ 30:\ \text{pump} @@ B before D and F; C before D
+D\ 15:\ \text{couple},\ \ E\ 25:\ \text{wheels} @@ D before H; E before G
+F\ 20:\ \text{switch},\ \ G\ 20:\ \text{hose reel} @@ F before H; G before I
+H\ 25:\ \text{cover},\ \ I\ 30:\ \text{test run} @@ H before I
+\text{total } 220;\ \lceil 220 / 60 \rceil = 4 @@ the floor of stations
+  </pre>
+  <p data-pid="5937ec">The links have no cycle, so the tasks have a forward order (42n2). A sharing of tasks among stations 1, 2, 3 and 4 is a map from dots to stations; it can be built only if, for every link from u to v, u’s station is no later than v’s. From here on, a <i>forward sharing</i> is such a map whose stations each hold no more than the beat.</p>
+  <p data-pid="f01cdd">From here on, a task’s <i>weight behind</i> is its own time plus the times of every task reachable from it along the links (42a2): the work that cannot start until it is done. Joy places tasks in order of weight behind, each in the first station where it fits under the beat and its links still point forward.</p>
+  <pre class="lines" data-k="ember" data-label="this page: weights behind, and the sharing">
+A\,220,\ B\,125,\ C\,100,\ E\,75,\ F\,75 @@ 
+D\,70,\ H\,55,\ G\,50,\ I\,30 @@ 
+1{:}\ A, B = 55;\ \ 2{:}\ C, E = 55 @@ C does not fit beside B
+3{:}\ F, D, H = 60;\ \ 4{:}\ G, I = 50 @@ 
+\htmlClass{new}{4 \text{ stations, the floor}} @@ every link forward
+  </pre>
+  <p data-pid="9f8cdf">Weight-behind technique: <b>draw the tasks as dots with a link from each task to every task that needs it first; share them among the chain of stations so that no link points backward and no station holds more than the beat; place tasks in order of weight behind, their own time plus all the work reachable after them, each in the first station where it fits; compare the stations used with the total work over the beat, rounded up</b>. 8logi6’s longest-ready rule looks only at the task; the weight behind looks down the graph.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·inde5.1.1</span><span class="ph understand">understand</span>What must a sharing of tasks among stations do with every link of the task graph, and why does ranking tasks by the work behind them help?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42inde52">
+  <h2 class="sthead"><span class="stno">42inde52</span>Stacked Bars Against the Beat</h2>
+  <p data-pid="133897">Joy watches the line run and times each operator through many cycles (4inde2). Operator 1 walks to a rack of motors six metres away for every unit, about 10 s there and back. She draws one bar for each operator, built from blocks, one block for each task, stacked in the order done, and a line across all the bars at the beat. From here on, a <i>stack chart</i> is this drawing.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>operator</th><th>blocks, bottom to top</th><th>value</th><th>needed</th><th>waste</th><th>bar</th><th>beat 60</th></tr>
+    <tr><th>1</th><td>A 20, B 35, walk 10</td><td>55</td><td></td><td>10</td><td>65</td><td>over</td></tr>
+    <tr><th>2</th><td>C 30, E 25</td><td>55</td><td></td><td></td><td>55</td><td></td></tr>
+    <tr><th>3</th><td>F 20, D 15, H 25</td><td>60</td><td></td><td></td><td>60</td><td>at the beat</td></tr>
+    <tr><th>4</th><td>G 20, I 30</td><td>20</td><td>30</td><td></td><td>50</td><td></td></tr>
+  </table></div>
+  <p data-pid="92f37e">Each block is coloured by 2inde1’s sort: value, needed, waste. The test run changes nothing in the washer but cannot be left out, so it is needed; the walk is waste. Bar 1 pokes above the beat, so units back up behind it. Joy cannot move B to station 2, which is full, so she removes the walk, bringing the motors to the line (footing 5). Bar 3 sits exactly at the beat, with no room for a slow cycle; any task moved off it would leave a link pointing backward or overfill bar 4, so she watches it, and splits the cover fitting if the beat ever falls.</p>
+  <p data-pid="2f4002">When demand changes, the beat line moves up or down and the chart is redrawn: blocks move between neighbouring bars, wherever every link still points forward, until each bar stands at or under the line. Many plants load each bar a little under the beat, so a small upset does not stop the line. Stack technique: <b>draw one bar for each operator, stacked from the times of the tasks done, each block coloured as value, needed or waste, against a line at the beat; a bar above the line sets the pace, a bar well under it has room; rebalance by removing waste first and then moving blocks between bars only where every link of the task graph still points forward</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·inde5.2.1</span><span class="ph understand">understand</span>What does a bar standing above the beat line tell a planner, and what must stay true when a block is moved from one bar to another?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42inde53">
+  <h2 class="sthead"><span class="stno">42inde53</span>A Job Written as an Ordered Path</h2>
+  <p data-pid="e1eafd">Jean is to teach Terry, who is new, station 2’s pump fitting. Before teaching, she writes the job down. Each important step is a stretch of the job that moves the work on. The steps have links of their own: the bolts must be started by hand before they are run down, and checked before they are marked.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>important step: what</th><th>key points: how</th><th>reasons: why</th></tr>
+    <tr><td>set pump on bracket</td><td>ports toward the motor</td><td>the coupling lines up</td></tr>
+    <tr><td>start four bolts by hand</td><td>two turns each</td><td>no bolt cross-threads</td></tr>
+    <tr><td>run bolts down with the nutrunner</td><td>corners crosswise; hold to the green light</td><td>even clamping, no leak</td></tr>
+    <tr><td>mark each bolt with paint</td><td>only after the green light</td><td>shows the check was made</td></tr>
+  </table></div>
+  <p data-pid="0fbba2">From here on, a <i>key point</i> is anything in a step that makes or breaks the job, could hurt the worker, or makes the work easier: the knack. Every key point has its reason. Where the links leave a choice, as which wheel goes on first at the station beside it, the sheet still fixes one. The written steps are a path through every dot of the job’s small graph, one of its forward orders (42n2), chosen once, so that every operator follows the same path and a better one can be tried against it (4inde25).</p>
+  <p data-pid="b3dab9">Breakdown technique: <b>before teaching a job, write its important steps, each a stretch that moves the work on, as one path through the job that every link of order allows; under each step write its key points, what makes or breaks the job, could cause injury or eases the work, and for each key point its reason; keep the sheet short enough that a new worker can hold it</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·inde5.3.1</span><span class="ph understand">understand</span>What makes something a key point of a step, and why does a written job fix one order even where the links of the job allow several?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42inde54">
+  <h2 class="sthead"><span class="stno">42inde54</span>Teaching in Four Steps</h2>
+  <p data-pid="63fa8a">Jean now teaches with her sheet in front of her, at the station, with the real parts. She first puts Terry at ease, names the job, finds out what he already knows, and stands him where he will work.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s passes through the job">
+\text{show 1: the steps} @@ tell, show, one step at a time
+\text{show 2: steps and key points} @@ stressing each key point
+\text{show 3: steps, key points, reasons} @@ 
+\text{Terry 1: does it, she corrects} @@ 
+\text{Terry 2, 3, 4: does it, saying steps,} @@ then key points, then reasons
+\htmlClass{new}{\text{on his own; checked often, then less}} @@ follow up
+  </pre>
+  <p data-pid="a23e92">She never shows more than he can master at one go, and she lets him try only when he can say why each key point matters. Then he works alone, knows whom to ask, and she checks his first hours closely and later ones less. If he has not learned the job, she takes it that she has not yet taught it, and goes back to her sheet.</p>
+  <p data-pid="d8689b">Four-step technique: <b>prepare the worker, at ease, at the place of work, told the job; present it one important step at a time, then again with key points and again with reasons; try it out, the worker doing it and then saying the steps, key points and reasons until the teacher knows the job is known; follow up, checking often at first and less as the work holds; a worker who has not learned shows a teacher who has not taught</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·inde5.4.1</span><span class="ph understand">understand</span>What is added at each pass when a job is shown and tried out in this method, and why is the worker asked to say the reasons?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42inde55">
+  <h2 class="sthead"><span class="stno">42inde55</span>A Rack at the Line, or a Kit With the Product</h2>
+  <p data-pid="f185f1">Joy’s line builds four models of washer, and each model takes its own pump, wheels and handle. Footing 1’s map places every task at a station, and every part belongs to a task, so it places every part too: parts on one side, stations on the other, each part linked to the station of its task. Station 2 needs eleven kinds of part.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s station 2">
+\text{pumps } 4,\ \text{wheels } 2,\ \text{handles } 2 @@ differ by model
+\text{bolts},\ \text{axles},\ \text{handle screws} @@ the same on every model
+2.4 \text{ m} \div 0.3 \text{ m} = 8 \text{ lanes} < 11 @@ flow rack within easy reach (4inde5)
+\htmlClass{new}{3 \text{ lanes} + \text{a kit tray on the pallet}} @@ fits
+  </pre>
+  <p data-pid="ca4305">Lanes of a sloped roller rack, the flow rack, slide full boxes forward by gravity, with empties returned on a shelf above; a driver on a small tugger train refills them on a fixed loop from the supermarket (4inde22), sized as 13inde3 sizes a fleet. That suits parts used on every unit, small and steady. From here on, a <i>kit</i> is a tray holding exactly the parts one unit needs at a station. Pickers fill kits in the supermarket in the order of the build plan (5logi22), each slot lit as in 18inde36, and the tray rides on the pallet with the frame.</p>
+  <p data-pid="194948">A kit takes choosing off the line and with it the chance of fitting the wrong pump; it saves rack space and the reach to it. It costs a second handling of every part and a picker’s time, and a missing part stops the unit. Kits suit parts that differ by model, are bulky, or are easy to confuse; racks suit parts common to most units. Presentation technique: <b>place each part at the station of the task that uses it, through the map of tasks to stations; count at each station the kinds of part against the lanes within easy reach; present common, small, steady parts in lanes refilled on a loop from the supermarket, and gather parts that differ by model, are bulky or easily confused into a kit per unit, picked in build order and travelling with it</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·inde5.5.1</span><span class="ph understand">understand</span>Which parts are best kitted and which best presented in a rack beside the line, and what does a kit cost that a rack does not?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42inde56">
+  <h2 class="sthead"><span class="stno">42inde56</span>Moves to Watch Out For</h2>
+  <p data-pid="7f5d78">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{place a task where it fits, any station}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a link may then point backward; keep every link forward (42inde51)
+\text{fill the first station with the longest tasks}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; rank by the weight behind, the work waiting on each task (42inde51)
+\text{the bar is under the beat, ignoring walking}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; walking and waiting are blocks of the bar too (42inde52)
+\text{move a block to the shortest bar}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; only where every link still points forward (42inde52)
+\text{list the steps; the reasons can wait}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; each key point needs its reason (42inde53)
+\text{show the whole job once, then let them try}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; one step at a time, three passes, then the try-out (42inde54)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·inde5.6.1</span><span class="ph understand">understand</span>Which moves above would leave a link of the task graph pointing backward along the line, and why does that make the sharing impossible to run?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·inde5.7.1</span><span class="tagq">do</span>Make up a task graph of your own with times and a beat, rank the tasks by weight behind, share them among stations with every link forward, and draw the stack chart.</div>
+  <div class="chq"><span class="chid">42·inde5.7.2</span><span class="tagq">make</span>Write a breakdown sheet for a short job you know well, with its important steps, key points and reasons, and note where the order of steps was a free choice.</div>
+  <div class="chq"><span class="chid">42·inde5.7.3</span><span class="tagq">converse</span>Every forward sharing keeps the order of the task graph. Decide whether every way of listing the stations’ tasks one after another that keeps the order of the graph comes from a forward sharing under the beat.</div>
+  <div class="chq"><span class="chid">42·inde5.7.4</span><span class="tagq">edge</span>Say what ranking by weight behind does when the task graph has no links at all, and when its links make a single chain.</div>
+  <div class="chq"><span class="chid">42·inde5.7.5</span><span class="tagq">open</span>Sharing tasks among the fewest stations under a beat has no fast method known that always finds the best. Suggest a rule of your own that might beat the weight-behind rule and say how you would compare them.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42inde4.html">← 42·inde4 · how do you plan stock down a chain of warehouses?</a><a href="r42concl.html">42·∎ · counting alone says how things connect →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="01cc5a">The task graph is a <b>precedence diagram</b> or <b>precedence graph</b>; a forward sharing under the beat is a feasible solution of the <b>simple assembly line balancing problem</b> (SALBP), the beat the <b>takt time</b> or <b>cycle time</b>, and the idle share the <b>balance delay</b>, its complement the <b>line efficiency</b>. The weight behind is the <b>positional weight</b>, and placing by it the <b>ranked positional weight method</b>. The stack chart is a <b>yamazumi chart</b>, from the Japanese for heaped up, or an <b>operator balance chart</b>, part of <b>standardized work</b>. Writing and teaching a job this way is <b>Job Instruction</b> (JI), one of the three programmes of <b>Training Within Industry</b> (TWI), with <b>Job Methods</b> and <b>Job Relations</b>; the sheet is a <b>job breakdown sheet</b> of <b>important steps</b>, <b>key points</b> and <b>reasons</b>, and the four steps are <b>preparation</b>, <b>presentation</b>, <b>try-out performance</b> and <b>follow-up</b>. A rack at the line is <b>line-side presentation</b> or <b>point-of-use storage</b> in a <b>flow rack</b> or <b>gravity rack</b>, refilled by a <b>milk run</b> with a <b>tugger train</b>; a kit is <b>kitting</b>, a <b>travelling kit</b> when it rides with the product and a <b>stationary kit</b> when it waits at the station; picking kits in build order is <b>sequencing</b> or <b>just-in-sequence</b> supply.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="ed5c16">Melvin Salveson stated the line balancing problem in 1955, and W. B. Helgeson and D. P. Birnie gave the ranked positional weight method in 1961. Charles R. Allen set out a four-step method of instruction in 1919. Training Within Industry was set up by the government of the United States in 1940, with Channing Dooley and Walter Dietz among its leaders, and its programmes were taken up in Japanese industry after 1950. The yamazumi chart grew up in the Toyota Production System. Kitting and sequenced supply spread through car assembly in the 1980s and 1990s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·inde16 · Should a Factory Make the Part or Buy It, and From Whom?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r05inde15.html">← 5·inde15 how do you draw and score a service?</a><a href="r05concl.html">next: 5·∎ every subtraction and division has an answer →</a></p>
+  <div class="tags"><span class="tag vcls">supply chain and inventory</span><span class="tag inde">5·inde16 · industrial engineering</span></div>
+  <h1>Should a Factory Make the Part or Buy It, and From Whom?</h1>
+  <p data-pid="4fec32">Should a factory make the part or buy it, and from whom? A pump needs a steel shaft. The factory could turn it on its own lathes, or buy it from a shop that turns shafts all day. A supplier abroad quotes less than one nearby, but its shafts come by sea and some arrive bent. This page builds what a part should cost from its material, machine time, labour, setting up, tools and overhead; finds the yearly volume above which making beats buying; counts only the costs that change with the choice; adds every cost of owning a bought part to its price; and chooses among suppliers by a gate they must pass and then a weighted score.</p>
+  <p class="gesture" data-pid="40d9bd">Price a part from the bottom up before you trust anyone’s price for it, your own factory’s included. Then compare only what changes with the choice, over the volume you expect, and judge a supplier by what its parts cost by the time they are fitted, not by the figure on its quote.</p>
+</header>
+
+<section class="class step" data-step="5inde161">
+  <h2 class="sthead"><span class="stno">5inde161</span>What the Part Should Cost</h2>
+  <p data-pid="109003">Evita runs a pump factory. Each pump has a stainless steel shaft, turned from round bar on a lathe run by a computer. A bar feeder beside the lathe holds bars 3 metres long and pushes one through the hollow spindle; the lathe turns the shaft’s steps and threads, a parting blade cuts it off the end of the bar, and the feeder pushes the bar on for the next one. One operator tends three such lathes (5logi23), loading bars, checking shafts with gauges and changing worn tool tips.</p>
+  <p data-pid="003b95">From here on, a part’s <i>build-up cost</i> is its cost built from the bottom: material, the machine’s time, the operator’s time, setting up shared over the batch, wear of the cutting tools, and overhead, the factory’s shared costs as a share of the rest. A machine’s <i>hour rate</i> is its yearly cost, its price shared over its working years, plus power, upkeep and floor space, over its working hours. Givens, for one shaft: the blank of bar weighs 0.8 kg, the bar costs 4 a kilogram, the lathe works 4 minutes on it, the lathe’s hour rate is 60, the operator costs 36 an hour, setting up for a batch of 400 takes 2 hours at 100 an hour, a tool tip’s edge costs 4 and lasts 40 shafts, and overhead is 25% (5h10) of the rest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a shaft, built up">
+0.8 \cdot 4 = 3.20 @@ material
+4 \cdot \tfrac{60}{60} = 4.00 @@ lathe, per minute times minutes
+4 \cdot \tfrac{36}{3 \cdot 60} = 0.80 @@ operator, shared by three lathes
+\tfrac{2 \cdot 100}{400} = 0.50,\ \ \tfrac{4}{40} = 0.10 @@ setting up, tool tips
+3.20 + 4.00 + 0.80 + 0.50 + 0.10 = 8.60 @@ direct cost
+\htmlClass{new}{8.60 + 0.25 \cdot 8.60 = 10.75} @@ with overhead
+  </pre>
+  <p data-pid="e87e57">A turning shop quotes 14 a shaft. Its build-up cost should be close to Evita’s, plus a profit of perhaps a tenth: about 11.80. So she asks where the other 2.20 goes. The answer may be fair, a slower lathe or a smaller batch, but now the talk is about minutes and kilograms, not about the total.</p>
+  <p data-pid="6ffe8b">Build-up technique: <b>build a part’s cost from material by weight times price, machine time by minutes times the hour rate, labour by minutes times the wage shared among the machines one person tends, setting up shared over the batch, tool wear per part, and overhead as a share of the rest; use it to check every price, your own and a supplier’s</b>. The biggest lines show where to look for savings: here, the lathe’s minutes and the steel.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·inde16.1.1</span><span class="ph understand">understand</span>How is a part’s cost built from the bottom up, and how does such a build-up change a talk with a supplier about price?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5inde162">
+  <h2 class="sthead"><span class="stno">5inde162</span>The Volume at Which Making Pays</h2>
+  <p data-pid="566066">Evita has no spare lathe, so to make shafts she must buy one, with its bar feeder and gauges. Its yearly cost, the price shared over its life plus upkeep, is 30,000, paid whatever she makes. Each shaft made costs her 5 in material, operator, tool tips, setting up and power. A turning shop will sell them at 11 each.</p>
+  <p data-pid="87a5c7">From here on, the <i>break-even volume</i> of a make-or-buy choice is the yearly number of parts at which making and buying cost the same. Making costs a fixed amount plus so much a part (5chme21); buying costs only so much a part. Set the two equal and isolate the volume (5g5).</p>
+  <pre class="lines" data-k="ember" data-label="this page: make or buy, by volume">
+30\,000 + 5n = 11n @@ equal cost at n shafts
+\htmlClass{new}{n = \tfrac{30\,000}{11 - 5} = 5000} @@ the break-even volume
+n = 8000:\ 70\,000 \text{ to make},\ 88\,000 \text{ to buy} @@ above it, make
+n = 3000:\ 45\,000 \text{ to make},\ 33\,000 \text{ to buy} @@ below it, buy
+  </pre>
+  <p data-pid="a024d3">Evita sells about 8,000 pumps a year, well above 5,000, so making pays by 18,000 a year. If sales were near 5,000, a small fall would turn the choice round, and she would buy, keeping the cash a lathe would tie up.</p>
+  <p data-pid="c3010e">Break-even technique: <b>making costs a fixed amount a year plus a cost per part, buying costs the price per part; the break-even volume is the fixed amount over the price less the cost per part, and making pays only above it, by the gap per part times the parts beyond it</b>. If the price is at or below the cost per part, making never pays.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·inde16.2.1</span><span class="ph understand">understand</span>How is the yearly volume at which making a part and buying it cost the same found, and what does it say on each side?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5inde163">
+  <h2 class="sthead"><span class="stno">5inde163</span>Only the Costs That Change</h2>
+  <p data-pid="e80936">A year later Evita has a lathe with spare hours. Her accounts say a shaft costs 10.75 (5inde161), and a shop now offers them at 10. It looks as if she should buy.</p>
+  <p data-pid="a445f9">From here on, an <i>avoidable cost</i> is one that stops if the factory buys instead of making. The steel, the operator’s minutes, the tool tips and the power stop. The 25% of overhead, the roof, the managers, the canteen, does not stop; it is only shared over fewer parts. Nor does the lathe’s yearly cost stop if the lathe stays.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what stops if she buys">
+3.20 + 0.80 + 0.50 + 0.10 + 0.40 = 5.00 @@ avoidable, with power
+\htmlClass{new}{5.00 < 10 \text{ so make}} @@ the lathe’s hours are spare
+  </pre>
+  <p data-pid="779c0e">But if the lathe were full, each shaft would push another job off it. The lathe is the scarce machine (5logi26): if the job pushed off earns 1.50 a minute, a shaft’s 4 minutes cost 6 in lost earnings, and making costs 11, more than 10. Then buying shafts and turning the other job pays more.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a full lathe">
+4 \cdot 1.50 = 6 @@ earnings lost
+\htmlClass{new}{5 + 6 = 11 > 10 \text{ so buy}} @@ 
+  </pre>
+  <p data-pid="20d04d">Avoidable-cost technique: <b>compare the price only with the costs that stop if the part is bought, plus what the machine time would earn on other work if the machine is full; shared overhead that stays either way does not count</b>. Cost is not all: a part that holds the firm’s know-how or that only it can make well is often kept in, and a part needing a process the firm lacks, such as hardening or plating, is often bought.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·inde16.3.1</span><span class="ph understand">understand</span>Which costs belong in a make-or-buy comparison, and why can a full machine turn the answer round?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5inde164">
+  <h2 class="sthead"><span class="stno">5inde164</span>The Cost of Owning a Bought Part</h2>
+  <p data-pid="fca63a">Two shops quote for the shafts. Shop A is abroad and quotes 9.50; shop B is an hour away and quotes 11. The shafts from A come by sea, ten weeks from order, so Evita must hold more of them in stock; 2 in 100 arrive bent or out of size, and each costs 20 to catch, sort, send back and replace. B delivers weekly by van, and 1 in 200 is bad.</p>
+  <p data-pid="903835">From here on, a part’s <i>owning cost</i> is its price plus everything else the buyer spends because of it, per part: the door cost of 5logi42, the cost of catching and replacing bad parts, the cost of holding the stock its lead time needs, and the chance of a late delivery stopping the line times what that stop costs (5logi71). Givens, per shaft: holding stock costs 0.60 for A and 0.15 for B; the risk of a late delivery costs 0.30 for A and 0.05 for B.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>per shaft</th><th>shop A</th><th>shop B</th></tr>
+    <tr><th>price</th><td>9.50</td><td>11.00</td></tr>
+    <tr><th>freight, duty, delivery</th><td>1.20</td><td>0.20</td></tr>
+    <tr><th>bad parts</th><td>0.02 · 20 = 0.40</td><td>0.005 · 20 = 0.10</td></tr>
+    <tr><th>stock held</th><td>0.60</td><td>0.15</td></tr>
+    <tr><th>late risk</th><td>0.30</td><td>0.05</td></tr>
+    <tr><th>owning cost</th><td>12.00</td><td>11.50</td></tr>
+  </table></div>
+  <p data-pid="e2d622">The dearer quote is cheaper to own, by 0.50 a shaft, 4,000 a year at 8,000 pumps. None of B’s extra was on its quote; all of A’s saving was.</p>
+  <p data-pid="ef1675">Owning-cost technique: <b>add to each supplier’s price, per part, the cost of getting it to the door, of catching and replacing bad parts, of holding the stock its lead time needs, and of the chance of a late delivery times its cost; compare suppliers on this sum, not on price</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·inde16.4.1</span><span class="ph understand">understand</span>What goes into the cost of owning a bought part besides its price, and why can the higher quote be the cheaper part?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5inde165">
+  <h2 class="sthead"><span class="stno">5inde165</span>A Gate, Then a Weighted Score</h2>
+  <p data-pid="8f25b2">A third shop, C, quotes 8 a shaft. But it has no certified quality system and cannot show it holds the shaft’s tolerances. Evita sets questions every supplier must pass before any scoring: a certified quality system, room for the volume, and sample shafts that pass her gauges. C fails, so its low price never enters the score.</p>
+  <p data-pid="b8d8bc">From here on, a supplier <i>gate</i> is a list of questions answered yes or no; a supplier who fails any one is out. Those who pass are scored on weighted factors, as sites are in 5logi4. Each measure is turned into a score out of 10 by a ratio: for cost, the lowest owning cost over this supplier’s; for delivery, the share of deliveries on time; for help with design changes, Evita’s judgment. Weights: cost 0.5, delivery 0.3, help 0.2.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>factor</th><th>weight</th><th>shop A</th><th>shop B</th></tr>
+    <tr><th>owning cost</th><td>0.5</td><td>11.50 / 12.00 · 10 ≈ 9.6</td><td>10</td></tr>
+    <tr><th>on time</th><td>0.3</td><td>90% · 10 = 9.0</td><td>98% · 10 = 9.8</td></tr>
+    <tr><th>help</th><td>0.2</td><td>6</td><td>8</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: the weighted scores">
+\text{A: } 4.8 + 2.7 + 1.2 = 8.7 @@ 
+\htmlClass{new}{\text{B: } 5.0 + 2.94 + 1.6 = 9.54} @@ B wins
+  </pre>
+  <p data-pid="3074be">Bad parts are already in the owning cost, so Evita does not score quality again as a factor: a cost counted twice weighs twice. Each year she scores the chosen supplier again on its record, and a falling score is a warning before it is a stopped line.</p>
+  <p data-pid="ef5d91">Gate-and-score technique: <b>first put every supplier through a gate of yes-or-no questions it must pass; score only those who pass, on weighted factors, each measure turned into a score by a ratio to the best; count each cost once, and score the chosen supplier again on its record</b>. A low price from a supplier who fails the gate is no offer at all.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·inde16.5.1</span><span class="ph understand">understand</span>Why are suppliers put through a gate before they are scored, and how is each measure turned into a score that can be weighted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5inde166">
+  <h2 class="sthead"><span class="stno">5inde166</span>Moves to Watch Out For</h2>
+  <p data-pid="27e1ba">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the quote is lower, so buy}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; build up what the part should cost, and compare only avoidable costs (5inde163)
+\text{making saves the gap on every part}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the fixed cost must be paid first; making pays only above the break-even volume (5inde162)
+\text{shared overhead stops if we buy}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the roof and the managers stay; only avoidable costs count (5inde163)
+\text{the machine is free, its time costs nothing}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; on a full machine, a part costs what the work it pushes off would earn (5inde163)
+\text{lowest price, lowest cost}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; freight, bad parts, stock and late risk are added to the price (5inde164)
+\text{rejects in the owning cost and in the score}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a cost counted twice weighs twice (5inde165)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·inde16.6.1</span><span class="ph understand">understand</span>Which move above counts a cost that would not stop if the part were bought, and which footing shows how to catch it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">5·inde16.7.1</span><span class="tagq">do</span>Build up the cost of a part you can see in a machine at home, naming each line and saying which one you would attack first to save money.</div>
+  <div class="chq"><span class="chid">5·inde16.7.2</span><span class="tagq">make</span>Make a supplier gate of yes-or-no questions for a part where a bad one could stop a factory, and say why each question is a gate and not a weighted factor.</div>
+  <div class="chq"><span class="chid">5·inde16.7.3</span><span class="tagq">converse</span>Above the break-even volume making is cheaper. Is a factory that makes a part above that volume always right to make it? Say what else could turn the choice.</div>
+  <div class="chq"><span class="chid">5·inde16.7.4</span><span class="tagq">edge</span>Two suppliers tie on the weighted score. Say what a buyer could do besides picking one, and what it would cost.</div>
+  <div class="chq"><span class="chid">5·inde16.7.5</span><span class="tagq">open</span>A supplier’s skill at helping with future design changes is hard to measure before it is needed. Design a test that would show it in advance, and say how you would know the test works.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r05inde15.html">← 5·inde15 · how do you draw and score a service?</a><a href="r05concl.html">5·∎ · every subtraction and division has an answer →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="d2dcff">A build-up cost is a <b>should-cost model</b> or <b>cost breakdown</b>; the hour rate is the <b>machine hour rate</b>, and overhead taken as a share of direct cost is <b>overhead absorption</b>. The lathe is a <b>CNC lathe</b> or <b>turning centre</b> with a <b>bar feeder</b>, and cutting the part off the bar is <b>parting off</b>; the tool tips are <b>indexable inserts</b>. Making or buying is the <b>make-or-buy decision</b>, buying in is <b>outsourcing</b> and bringing work back is <b>insourcing</b>; owning the steps of supply is <b>vertical integration</b>. The break-even volume is also the <b>indifference point</b>; counting only what changes is <b>relevant costing</b>, avoidable costs are <b>incremental</b> or <b>differential costs</b>, overhead that stays is <b>allocated fixed cost</b>, and what the machine would earn elsewhere is <b>opportunity cost</b>. Know-how kept in is a <b>core competence</b>. The owning cost is the <b>total cost of ownership</b>; door cost is <b>landed cost</b>, and catching bad parts is part of the <b>cost of quality</b>. The gate holds <b>knock-out</b> or <b>qualifying criteria</b>, the scored factors are <b>supplier evaluation</b> by the <b>weighted point method</b>, the yearly rescore is a <b>supplier scorecard</b>, and those who pass form the <b>approved vendor list</b>. A certified quality system is usually one certified to <b>ISO 9001</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="4da048">Ronald Coase asked in 1937 why firms make some things themselves rather than buy everything on the market, and Oliver Williamson built the cost of dealing with outside suppliers into an account of the choice in 1975. C. K. Prahalad and Gary Hamel named core competence in 1990. Gary Dickson surveyed how buyers choose suppliers in 1966 and listed 23 factors, quality, delivery and price at the top. Lisa Ellram set out total cost of ownership for purchasing in papers of the early 1990s. ISO 9001 was first published in 1987. Should-cost analysis was in use among large buyers by the later 1900s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

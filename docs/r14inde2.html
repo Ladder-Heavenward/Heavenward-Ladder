@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14·inde2 · What Cutting Speed Makes a Part Cheapest?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r14inde.html">← 14·inde how many cavities should a mould have?</a><a href="r14concl.html">next: 14·∎ conclusion →</a></p>
+  <div class="tags"><span class="tag vcls">process planning</span><span class="tag inde">14·inde2 · industrial engineering</span></div>
+  <h1>What Cutting Speed Makes a Part Cheapest?</h1>
+  <p data-pid="fe6e7e">What cutting speed makes a part cheapest? A lathe that turns a steel shaft faster finishes it sooner, but its cutting edge wears out sooner too, and every worn edge costs an insert and the minutes to change it. Too slow, and the machine’s hours cost the most; too fast, and the tools do. This page measures how an edge’s life falls with speed, writes the cost of one part as a function of the speed and finds its least by 14h’s steps, then shows how a machining centre’s tool magazine and pallet changer cut the minutes that are not cutting, and how a drilling jig puts each hole where the drawing says. It reads slopes of powers by 13h, bottoms by 14f, and builds on 9inde1’s machining centres and 8meas3’s holders and guides.</p>
+  <p class="gesture" data-pid="02af34">Write the cost of one part as the machine’s minutes plus the tools it wears out, both as functions of the speed. Find where the slope is zero: there the tool part is a fixed share of the cutting part, and the best tool life comes out in minutes. Then attack the minutes that are not cutting: change tools in seconds, load the next part while this one is cut, and let the jig, not the operator’s eye, place the drill.</p>
+</header>
+
+<section class="class step" data-step="14inde21">
+  <h2 class="sthead"><span class="stno">14inde21</span>An Edge Wears Out Faster as Speed Rises</h2>
+  <p data-pid="c0e334">Mike’s shop turns steel shafts on a CNC lathe. The cutting edge is a corner of a small carbide insert, clamped in a holder; an insert has four corners, and when one is worn it is turned to the next. The cutting speed is how fast the work’s surface runs past the edge: the shaft’s circumference times its turns a minute.</p>
+<div class="eqline c6" data-tex="v = \pi D N = \pi \times 0.08 \times 1000 \approx 251 \text{ m/min}"></div>
+  <p data-pid="e9b065">An edge wears a flat land on its flank, and it is called worn out when that land is 0.3 mm wide, since past that the finish and size drift. Mike times edges to that width at three speeds. Doubling the speed cuts the life not to a half but to a sixteenth, the speed’s ratio to the fourth power.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s three tests">
+v = 200:\ T = 16 \text{ min} @@ 
+v = 283:\ T = 4 \text{ min} @@ 
+v = 400:\ T = 1 \text{ min} @@ 
+200 \times 16^{1/4} = 283 \times 4^{1/4} = 400 \times 1^{1/4} = 400 @@ one number throughout
+\htmlClass{new}{v\,T^{1/4} = 400} @@ 
+  </pre>
+  <p data-pid="205598">From here on, an edge’s <i>life</i> T is the cutting minutes until its wear land reaches the set width, and its <i>wear power</i> n is the power in the rule. Tool-life technique: <b>for one tool material, work material, feed and depth, an edge’s life T falls with cutting speed v so that v times T to the power n stays at one number C; so T = (C/v) to the power 1/n, and since n is well under one, a small rise in speed costs a large share of life.</b></p>
+<div class="eqline c6" data-tex="v\,T^{\,n} = C \iff T = \big(\tfrac{C}{v}\big)^{1/n}"></div>
+  <p data-pid="386503">The wear power is about an eighth for high-speed steel, about a quarter for carbide and a half or more for ceramic, so a ceramic edge loses life most gently as speed rises. Mike read his from a doubling of speed; fitting n to tests at any speeds is a straight line once rung 17’s logarithms are on hand.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·inde2.1.1</span><span class="ph understand">understand</span>Why does a cutting edge’s life fall by much more than the share by which the speed rises, and what does the wear power measure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14inde22">
+  <h2 class="sthead"><span class="stno">14inde22</span>The Speed Where a Part Costs Least</h2>
+  <p data-pid="0a5fbe">Each of Mike’s shafts needs a cutting path about 300 m long: 1200 turns of the shaft, the tool moving 0.25 mm along it each turn. So the cutting minutes are 300 over the speed. His lathe and its operator cost 1.5 a minute. Loading a shaft takes a minute. Turning an insert to a fresh corner takes 2 minutes, and each corner costs 6.</p>
+  <p data-pid="b9a746">The edges worn per part are the cutting minutes over an edge’s life. Each worn edge costs its price plus the machine’s minutes while it is changed. So the cost of one part has three pieces: loading, which the speed does not touch; cutting, which falls as the speed grows; and tools, which rise.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one shaft, speed v in m/min">
+\text{cutting minutes} = \tfrac{300}{v} @@ 
+\text{edges worn} = \tfrac{300}{v} \div \big(\tfrac{400}{v}\big)^4 = \tfrac{300\,v^3}{400^4} @@ 14inde21
+c(v) = 1.5 + \tfrac{450}{v} + (1.5 \times 2 + 6)\,\tfrac{300\,v^3}{400^4} @@ 
+c\,'(v) = -\tfrac{450}{v^2} + \tfrac{8100\,v^2}{400^4} = 0 @@ power for slopes (13h)
+v^4 = \tfrac{450 \times 400^4}{8100} \approx 1.42 \times 10^9 @@ 
+\htmlClass{new}{v \approx 194 \text{ m/min},\ T \approx 18 \text{ min}} @@ 
+  </pre>
+  <p data-pid="d06a07">The slope is negative below 194 and positive above it, so by 14f1 this lone point is a bottom, and by 14f3 the least. The table shows how flat that bottom is.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>speed, m/min</th><th>150</th><th>194</th><th>250</th><th>300</th></tr>
+    <tr><th>cutting</th><td>3.00</td><td>2.32</td><td>1.80</td><td>1.50</td></tr>
+    <tr><th>tools</th><td>0.36</td><td>0.77</td><td>1.65</td><td>2.85</td></tr>
+    <tr><th>with loading</th><td>4.86</td><td>4.59</td><td>4.95</td><td>5.85</td></tr>
+  </table></div>
+  <p data-pid="b09b08">At the bottom the tool piece is a third of the cutting piece, and that holds in general. With the wear power n, set the slope to zero and the tool piece is n over one less n times the cutting piece; write both pieces out and the speed falls away, leaving the best life in minutes. With n a half the two pieces are equal, which is 14h2’s equal parts.</p>
+  <pre class="lines" data-k="ember" data-label="the general case">
+c = a + \tfrac{b}{v} + g\,v^{1/n - 1} @@ loading, cutting, tools
+\big(\tfrac1n - 1\big)\,g\,v^{1/n - 1} = \tfrac{b}{v} @@ slope zero, times v
+\htmlClass{new}{T_{\text{best}} = \big(\tfrac1n - 1\big)\big(t_{\text{change}} + t_{\text{price}}\big)} @@ 
+t_{\text{price}} = \tfrac{\text{edge price}}{\text{machine rate}} @@ the price in machine minutes
+3 \times (2 + 6 \div 1.5) = 18 \text{ min} @@ Mike’s
+  </pre>
+  <p data-pid="608664">Cheapest-speed technique: <b>write the cost of a part as loading plus the machine’s cutting minutes plus the edges worn, each costing its price and the machine’s minutes to change it; with life from the tool-life rule, the slope is zero where the edge lasts one over n less one times the change minutes plus the edge price over the machine’s rate a minute, and the speed is C over that life to the power n.</b> Leave out the edge price and the same steps give the life for the most parts an hour, here 6 minutes at about 256 m/min. Between the two speeds is the range a planner works in: faster when the machine is the bottleneck, slower when it is not.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·inde2.2.1</span><span class="ph understand">understand</span>Why does a single cutting speed give the cheapest part, and why does a dearer machine push that speed up?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14inde23">
+  <h2 class="sthead"><span class="stno">14inde23</span>Minutes That Are Not Cutting</h2>
+  <p data-pid="0b73be">Sarah’s plant machines batches of 40 valve bodies on a vertical machining centre like 9inde1’s. Each body takes 12 tools and 6 minutes of cutting. Clamping and unclamping it in its fixture takes 4 minutes. By hand, each tool change took her a minute. The centre’s magazine and a swinging arm swap tools in about 3 seconds from the last cut of one tool to the first cut of the next.</p>
+  <p data-pid="31d6b3">From here on, the <i>batch time</i> is the time from the first clamp to the last unclamp of a batch. Every minute of it is cutting, tool changing, loading or waiting, and only cutting makes the part. With one table the machine stands still while a body is loaded. With a two-place pallet changer the next body is clamped on the outer pallet while this one is cut, and the swap takes 15 seconds.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s batch of 40">
+\text{by hand: } 40 \times (6 + 12 + 4) = 880 \text{ min} @@ 
+\text{magazine: } 40 \times (6 + 0.6 + 4) = 424 \text{ min} @@ 12 × 3 s = 0.6 min
+\text{pallets: } 4 + 40 \times (6.6 + 0.25) + 4 = 282 \text{ min} @@ loading hidden
+\htmlClass{new}{\text{spindle busy: } \tfrac{240}{880},\ \tfrac{240}{424},\ \tfrac{240}{282}} @@ 27%, 57%, 85%
+  </pre>
+  <p data-pid="23b9c1">Loading hides only while it is shorter than the machining it runs beside; a body that took 8 minutes to clamp would set the pace at 8 and the spindle would wait. A magazine also holds twin tools: when one edge’s life runs out, the program calls its twin, and the change costs seconds, not minutes. Put a change time near nothing into 14inde22’s best life and only the edge price over the machine rate is left: Mike’s best life falls from 18 minutes to about 12, and his speed rises to about 214 m/min.</p>
+  <p data-pid="feb824">Batch-time technique: <b>a machine’s batch time is the sum over parts of cutting, tool changes and every loading minute that cannot run beside the cutting; a tool magazine shrinks each change to seconds, a pallet changer hides loading that is shorter than the machining, and twin tools turn a worn edge into a seconds-long change, which shortens the cheapest life and raises the cheapest speed.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·inde2.3.1</span><span class="ph understand">understand</span>Which minutes does a pallet changer hide and which does it not, and why does a faster tool change raise the cheapest cutting speed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14inde24">
+  <h2 class="sthead"><span class="stno">14inde24</span>A Jig That Places Every Hole</h2>
+  <p data-pid="10d3c1">Randy drills four 10 mm holes round a steel flange on a radial-arm drill. The drawing allows each hole to sit 0.1 mm either side of its place. He drops the flange onto a jig: a steel base with three hardened rest pads, a pin that fits the flange’s bore, and a side stop that sets which way round it lies, exactly the six contacts of 8meas32. A hinged plate swings down over the flange and is locked by a cam. In the plate are four hardened steel bushes, and the drill runs down through each.</p>
+  <p data-pid="8f3b22">From here on, a <i>bush</i> is a hardened sleeve in the jig plate whose bore leads the drill. The bush’s place is ground into the plate once; after that the operator’s eye plays no part. Its end stands about a drill’s width above the work, so chips break out sideways and do not jam in the bore. Its length is one and a half to two widths of the drill, long enough to point it true. A worn bush is pressed out and a new one pressed in; a bush for drilling then reaming slips out of a liner and is swapped for a reamer’s bush in the same hole.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s error, added worst case">
+0.01 + 0.005 + 0.01 @@ bush place, bore off centre, drill clearance
++\ 0.02 + 0.03 @@ pin in bore, drill wander below the bush
+\htmlClass{new}{= 0.075 < 0.1 \text{ mm}} @@ within the drawing
+  </pre>
+  <p data-pid="b41bd5">The drill pushes down about 2000 N and twists with about 10 N m. The push should land on the rest pads, which are solid, and never on the clamp, which is there only to stop the flange lifting as the drill breaks through. The twist should land on the side stop, 40 mm out from the bore, which then takes the force below; friction under a clamp is a poor thing to trust when the part is oily.</p>
+<div class="eqline c6" data-tex="10 \text{ N m} \div 0.04 \text{ m} = 250 \text{ N on the stop}"></div>
+  <p data-pid="4d8c71">A plate jig is a single plate laid on the part; a hinged-leaf jig, like Randy’s, swings its plate out of the way to load; a box jig surrounds a part that needs holes from several faces, and is turned over between them. Drilling-jig technique: <b>locate the part by six contacts, lead each drill through a hardened bush fixed in the jig plate at the hole’s place, with a chip gap of about a drill’s width; add the worst-case errors of bush, clearance, locator and wander and keep the sum inside the drawing’s allowance; and set the locators so the drill’s push and twist go into solid pads and stops, with clamps only holding the part against them.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·inde2.4.1</span><span class="ph understand">understand</span>Why should a drilling jig send the drill’s push and twist into its locators and not into its clamps, and what does a bush do that an operator’s eye cannot?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14inde25">
+  <h2 class="sthead"><span class="stno">14inde25</span>Moves to Watch Out For</h2>
+  <p data-pid="eb4de5">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{fastest speed, fewest minutes, cheapest part}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; past the best speed the edges cost more than the minutes save (14inde22)
+\text{slowest speed spares the tools, so it is cheapest}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the machine’s minutes then cost more than the tools saved (14inde22)
+\text{twice the speed, half the edge life}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; life falls as speed to the power one over n, far more than half (14inde21)
+T_{\text{best}} = \big(\tfrac1n - 1\big)\,t_{\text{change}}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; that is the life for most parts an hour; the cheapest adds the edge price over the machine rate (14inde22)
+\text{clamp the next part once the spindle stops}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; clamp it on the outer pallet while this one is cut (14inde23)
+\text{the clamp takes the drill’s push}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the push goes into solid pads; the clamp only holds the part on them (14inde24)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·inde2.5.1</span><span class="ph understand">understand</span>Which move above forgets that an edge’s price, and not only its change time, sets the cheapest tool life?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">14·inde2.6.1</span><span class="tagq">do</span>Take a tool-life rule and costs for a lathe of your own choosing, write the cost of one part against speed, and find the cheapest speed and the speed for most parts an hour.</div>
+  <div class="chq"><span class="chid">14·inde2.6.2</span><span class="tagq">make</span>Make a batch-time sheet for a machining centre, with and without a pallet changer, and find the loading time at which the changer stops hiding it.</div>
+  <div class="chq"><span class="chid">14·inde2.6.3</span><span class="tagq">converse</span>At the cheapest speed the tool cost is a fixed share of the cutting cost. Decide whether every speed with that share must be the cheapest, and give a reason.</div>
+  <div class="chq"><span class="chid">14·inde2.6.4</span><span class="tagq">edge</span>Say what the cheapest tool life and speed become as the wear power approaches one, and what that would mean on the shop floor.</div>
+  <div class="chq"><span class="chid">14·inde2.6.5</span><span class="tagq">open</span>Tool life scatters widely from edge to edge at one speed. Say how you would choose a speed when the life is not one number but a spread, and what you would need to measure.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r14inde.html">← 14·inde · how many cavities should a mould have?</a><a href="r14concl.html">14·∎ · conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="813911">The cutting speed is the <b>surface speed</b>, in <b>surface feet per minute</b> in American shops; the insert is an <b>indexable insert</b>, turned to a fresh corner by <b>indexing</b>; the flat on the flank is <b>flank wear</b>, its width the <b>flank wear land</b> VB, and wear in a hollow on the top face <b>crater wear</b>. The tool-life rule is <b>Taylor’s tool life equation</b>, the wear power the <b>Taylor exponent</b>, and C the <b>Taylor constant</b>. The cheapest speed is the <b>minimum cost cutting speed</b> or <b>economic cutting speed</b>, the other the <b>maximum production rate</b> speed, and the range between the <b>high-efficiency range</b>; the cost sheet is the <b>Gilbert</b> model of machining economics. The machine is a <b>machining centre</b>, its magazine a <b>tool magazine</b> or <b>carousel</b> with an <b>automatic tool changer</b>, the time from cut to cut <b>chip-to-chip time</b>; the pallets come with an <b>automatic pallet changer</b>; twin tools are <b>sister tools</b> under <b>tool life management</b>; the batch time is the <b>makespan</b>, and loading beside the cutting is <b>internal and external setup</b> work in the sense of SMED. A jig that guides is a <b>drill jig</b>, its sleeves <b>drill bushings</b> (<b>press-fit</b>, <b>renewable</b> and <b>slip</b> bushings in a <b>liner</b>); the types are the <b>plate</b>, <b>leaf</b>, <b>box</b> and <b>channel jig</b>; the six contacts are the <b>3-2-1 principle</b>, and the error sum a worst-case <b>tolerance stack-up</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="49969a">Frederick Winslow Taylor ran some tens of thousands of cutting tests at Midvale and Bethlehem Steel and published the tool-life rule in “On the Art of Cutting Metals” in 1907, with Maunsel White having developed high-speed steel with him around 1900. Cemented carbide tools came from Germany in the late 1920s. W. W. Gilbert set out the cost of machining against speed in the 1950s. Kearney and Trecker built an early machining centre with an automatic tool changer, the Milwaukee-Matic, about 1958.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

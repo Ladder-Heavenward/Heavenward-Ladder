@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>19·inde · What Happens to a Product When Its Owner Is Done With It?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r19math3.html">← 19·math3 how many ways can a puzzle cube be scrambled?</a><a href="r19concl.html">next: 19·∎ conclusion →</a></p>
+  <div class="tags"><span class="tag vcls">supply chain and inventory</span><span class="tag inde">19·inde · industrial engineering</span></div>
+  <h1>What Happens to a Product When Its Owner Is Done With It?</h1>
+  <p data-pid="dc423b">What happens to a product when its owner is done with it? A factory builds it by a string of steps, and a supply chain carries it forward from mine to shop to home. When the owner is done, the flow turns round: the product goes back up the chain, and the steps that built it are undone, last step first, the way 19c1 undoes socks and shoes. This page designs a product so every step has an undo, sends what cannot be undone through a shredding and sorting line, routes each return back to the latest step it can rejoin, runs a line that rebuilds worn units as new, and counts a product’s energy from raw material to its end and back.</p>
+  <p class="gesture" data-pid="bbdce2">Write the product as a composite of steps. Its undo is the inverses in reverse order, so whatever must come out first should go on last, and every step should have an inverse that breaks nothing. Then undo only as far as you must: each forward step not undone is work kept. Count the energy over the whole loop, and credit what comes back.</p>
+</header>
+
+<section class="class step" data-step="19inde1">
+  <h2 class="sthead"><span class="stno">19inde1</span>The Last Part On Is the First Part Off</h2>
+  <p data-pid="ecacc9">Evita’s plant builds a cordless hedge trimmer in five steps. Step a screws the motor and gearbox into the left half of the case. Step b clips the switch and wiring onto the motor. Step c lays the right half of the case on and drives eight screws. Step d slides the blade bar into its guide and bolts it. Step e presses the battery pack into its socket. Done a first and e last, the trimmer is the composite edcba, in 19c1’s way of writing.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the trimmer built and undone">
+\text{built} = e\,d\,c\,b\,a @@ a done first
+(e\,d\,c\,b\,a)^{-1} = a^{-1}b^{-1}c^{-1}d^{-1}e^{-1} @@ e⁻¹ done first (19c3)
+\text{switch reached after } e^{-1},\ d^{-1},\ c^{-1} @@ everything after b
+\htmlClass{new}{\text{battery: } e^{-1} \text{ alone}} @@ last on, first off
+  </pre>
+  <p data-pid="f13080">To change a worn switch, a repairer must undo every step done after the switch went on. So the time to reach a part is the sum of the undo times of every later step, plus its own. Evita put the battery on last on purpose: it is what must come out first, for charging, for a new pack, and before any recycler shreds the rest.</p>
+  <p data-pid="1003db">From here on, a step has a <i>clean undo</i> if it can be reversed without breaking either part. A screw has one; a snap fit has one if the designer left a slot for a flat blade to press the catch; glue, rivets, welds and a plastic part moulded round a metal insert have none, so their only undo breaks something. Evita’s designers mark each plastic part with its kind, moulded into the inside face, so the halves of the case can be sorted once they are apart.</p>
+  <p data-pid="93cd1d">Undo-order technique: <b>write an assembly as the composite of its steps; taking it apart is the inverses in reverse order, so the time to reach a part is the undo times of every step after it, plus its own; put the parts that must come out first, those that wear, those of most value and those a recycler must remove, onto the product last; and give every step a clean undo, with screws and catches a tool can open, few kinds of fastener and few kinds of material, each marked.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">19·inde.1.1</span><span class="ph understand">understand</span>Why does the time to reach a part depend on the steps done after it went on, and what does that tell a designer about which parts to fit last?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="19inde2">
+  <h2 class="sthead"><span class="stno">19inde2</span>When There Is No Clean Undo: Shred and Sort</h2>
+  <p data-pid="b86131">Randy runs a line that takes in small appliances no one will repair: kettles, toasters, drills. Hand pickers first take out what must not be shredded: battery packs, cables, any part a rule names. The rest drops into a shredder, two slow shafts of hooked knives turning toward each other, which tears each appliance into pieces about the size of a fist. A shredder is not an inverse of assembly. It gives back materials, not parts.</p>
+  <p data-pid="f7d2c0">A belt carries the pieces under a magnet hung across it, which lifts the steel off (5chme124). A spinning-magnet drum then throws the aluminium and copper clear of the rest (5chme125). A stream of air lifts foam and film away from the heavy plastic, and the plastic is split by kind in tanks of water where some float and some sink (5chme97), or by cameras that read each flake’s colour in light the eye cannot see and blow it off the belt with a puff of air.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one tonne of small appliances">
+\text{steel } 400 \text{ kg},\ \text{caught } 380 @@ by the overhead magnet
+\text{aluminium and copper } 120,\ \text{caught } 96 @@ by the spinning drum
+\text{plastic } 380,\ \text{sorted by kind } 266 @@ float, sink and cameras
+\htmlClass{new}{\tfrac{380 + 96 + 266}{1000} = 74\%} @@ recovered as material
+  </pre>
+  <p data-pid="001ef8">What a sorter cannot split is lost. Copper wire wound tight inside a steel motor rides with the steel and cannot be taken out of it once melted, so pickers pull motors out whole, or they are shredded on a line of their own. A designer helps the shredder by keeping metals in separate parts and keeping metal out of plastic.</p>
+  <p data-pid="86ed5b">Shred-and-sort technique: <b>when a product has no clean undo, pick out by hand what must not be shredded, tear the rest into pieces each mostly of one material, and sort them by the property each sorter reads, iron by a magnet, other metals by a spinning magnet, plastics by heft in water or by their colour in unseen light; the share recovered is the sum caught over the input, and materials joined too closely for any sorter to split are lost, so a designer keeps them in separate parts.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">19·inde.2.1</span><span class="ph understand">understand</span>How does shredding and sorting differ from undoing an assembly, and what can a designer do so the sorters lose less?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="19inde3">
+  <h2 class="sthead"><span class="stno">19inde3</span>The Chain Run Backwards</h2>
+  <p data-pid="e0b3a9">Claire runs the returns centre of a maker of power drills. The forward chain is a composite of moves: the parts makers ship to the assembly plant, the plant builds the drill, a warehouse holds it, a shop sells it, and an owner uses it. Returns come back the other way, collected at shops and sent by the lorry load to Claire.</p>
+  <p data-pid="170cf6">Each return is undone only as far back as its fault. A drill in a damaged box goes back on the shelf in a new box. A drill with a dead switch is repaired by changing that one part. A worn-out drill is sent to the remanufacturing line of footing 4. A drill too cheap to rebuild goes to footing 2’s shredder. From here on, a return’s <i>rejoin point</i> is the latest forward step it can be sent back into; every forward step after it is undone, and every step before it is kept.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>what is wrong</th><th>rejoin point</th><th>forward work kept</th></tr>
+    <tr><th>box spoiled</th><td>shop shelf</td><td>all of it</td></tr>
+    <tr><th>one part failed</th><td>after assembly</td><td>all but one part</td></tr>
+    <tr><th>worn all over</th><td>assembly</td><td>the parts, not the assembly</td></tr>
+    <tr><th>not worth rebuilding</th><td>materials</td><td>only the material</td></tr>
+  </table></div>
+  <p data-pid="bdabf0">Claire’s first step is to grade each return the day it arrives, since a return sitting in a heap loses value every week. Her plant charges a shop a deposit on each rebuilt drill it sells, refunded when the worn drill comes back, so the worn drills flow back steadily instead of being thrown away.</p>
+  <p data-pid="5540d8">Return-routing technique: <b>run the forward chain backwards: collect each return, grade it at once, and send it to the latest forward step it can rejoin, whether the shelf, a repair, a rebuild or the material stream; every forward step after the rejoin point is undone and every step before it is kept, so the later the rejoin point, the more value is kept; a deposit refunded on return keeps the backward flow steady.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">19·inde.3.1</span><span class="ph understand">understand</span>Why is a return sent to the latest forward step it can rejoin, and what is lost each time it is sent one step further back?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="19inde4">
+  <h2 class="sthead"><span class="stno">19inde4</span>Rebuilt as New: A Remanufacturing Line</h2>
+  <p data-pid="73d014">Terry runs a line that rebuilds worn car starter motors. A worn unit, from here on a <i>core</i>, arrives from a garage that was refunded its deposit. Every core is taken fully apart, in the reverse of the order it was built: the inverse of footing 1, done to the end. The parts are washed in a hot alkaline bath and blasted with fine glass beads, then each is measured and tested.</p>
+  <p data-pid="d4fc13">Some parts are always replaced: bearings, brushes, springs and seals wear in every core. The rest are reused if they pass. The copper rings that the brushes run on are turned true on a lathe. Then the unit is built again in forward order, on a line like the one for new motors, and run on a test bench to the same limits as a new one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: cores for one hundred rebuilt starters">
+\text{cases pass } 90\%:\ 100 / 0.90 \approx 112 @@ cores to get 100 cases
+\text{rotors pass } 80\%:\ 100 / 0.80 = 125 @@ 
+\text{coils pass } 95\%:\ 100 / 0.95 \approx 106 @@ 
+\htmlClass{new}{125 \text{ cores, or fewer and buy rotors}} @@ the scarcest part decides
+  </pre>
+  <p data-pid="d39b81">Parts are pooled by kind, so a rotor need not go back in its own case. The part that passes least often decides how many cores are taken apart; the spare cases and coils go to stock for later. If cores are short, Terry buys new rotors instead, and the rebuilt starter still meets the new one’s test.</p>
+  <p data-pid="6a1245">Remanufacturing technique: <b>take every core fully apart in reverse order, clean and test each part, always replace the parts that wear, reuse those that pass, and build the unit again in forward order to the new product’s test; with parts pooled by kind, the cores needed are the units wanted over the pass share of each part, and the part that passes least sets the count unless that part is bought new.</b> A repair changes only the failed part; a rebuild undoes everything and answers for the whole unit.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">19·inde.4.1</span><span class="ph understand">understand</span>How does a remanufacturing line decide how many worn units to take apart, and how does a rebuild differ from a repair?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="19inde5">
+  <h2 class="sthead"><span class="stno">19inde5</span>Counting the Whole Loop</h2>
+  <p data-pid="05adcd">Jean compares a new starter motor with one of Terry’s rebuilt ones. 5cvl3 added energy over every stage of a product’s life, on one unit of service. Here both starters give the same service and draw the same energy in use, so that stage is equal for both and can be left out of the comparison, though not out of either total.</p>
+  <pre class="lines" data-k="ember" data-label="this page: energy to the factory gate, in MJ">
+\text{new: metal } 60 + \text{making } 20 = 80 @@ 
+\text{rebuilt: haul } 3 + \text{clean, test } 6 @@ 
+\quad + \text{ new wear parts } 8 = 17 @@ 
+\htmlClass{new}{17 / 80 \approx 21\%} @@ of the new one
+  </pre>
+  <p data-pid="7216d5">From here on, the <i>boundary</i> is the list of stages a count includes: from raw material to the factory gate, or to the end of its life, or round the loop to raw material again. Jean’s count stops at the gate, which is fair only because use is equal. At the end of a life, steel sent to a mill replaces steel made from ore, so a full count subtracts the energy of the steel it spares, once, from the stage that recovers it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one starter scrapped at the end">
+\text{steel recovered: } 2 \text{ kg} @@ 
+\text{spared } 2 \times 10 = 20,\ \text{melting } 2 \times 4 = 8 @@ MJ
+\htmlClass{new}{\text{credit} = 20 - 8 = 12 \text{ MJ}} @@ taken off the total
+  </pre>
+  <p data-pid="edf44e">Loop-count technique: <b>state the goal and the boundary first, list every flow in and out of each stage inside it, turn the flows into energy and emissions, then read the answer against the boundary; a stage equal for every design may be left out of a comparison but not out of a total, and material recovered at the end is credited with what its making spares, less what recovering it costs, counted once.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">19·inde.5.1</span><span class="ph understand">understand</span>When may a stage be left out of a comparison between designs, and how is recovered material credited at the end of a life?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="19inde6">
+  <h2 class="sthead"><span class="stno">19inde6</span>Moves to Watch Out For</h2>
+  <p data-pid="c8f997">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{battery fitted first, under the case}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; what must come out first goes on last (19inde1)
+\text{glued case: one strong step, no undo}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it saves screws and turns every later rebuild into breakage (19inde1)
+\text{shredding undoes the assembly}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a shredder gives back materials, not parts; copper in steel stays lost (19inde2)
+\text{every return to the shredder}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; send each to the latest step it can rejoin (19inde3)
+\text{cores} = \tfrac{100}{\text{average pass share}}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the part that passes least sets the count (19inde4)
+\text{recycling credit counted twice}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; credit recovered material once, less the cost of recovering it (19inde5)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">19·inde.6.1</span><span class="ph understand">understand</span>Which move above sends returns further back up the chain than they need to go, and what does that throw away?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">19·inde.7.1</span><span class="tagq">do</span>Choose a household product, list the steps that build it in order, and find the order of undoing that reaches its most often worn part, with the undo time of each step.</div>
+  <div class="chq"><span class="chid">19·inde.7.2</span><span class="tagq">make</span>Redesign the order of assembly of a product so that the parts that wear and the parts a recycler must remove come off first, and say what the new order costs the assembler.</div>
+  <div class="chq"><span class="chid">19·inde.7.3</span><span class="tagq">converse</span>A part that goes on last comes off first. Decide whether a part that comes off first must have gone on last, thinking of steps that do not touch each other, and give a reason.</div>
+  <div class="chq"><span class="chid">19·inde.7.4</span><span class="tagq">edge</span>Say what happens to the cores a remanufacturing line needs as the pass share of one part falls toward nothing, and what the line does then.</div>
+  <div class="chq"><span class="chid">19·inde.7.5</span><span class="tagq">open</span>A product could be rebuilt many times before its material is recovered. Say what limits how many lives one product can have, and what you would measure first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r19math3.html">← 19·math3 · how many ways can a puzzle cube be scrambled?</a><a href="r19concl.html">19·∎ · conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="279504">Designing so a product comes apart is <b>design for disassembly</b>, and so its material is recovered <b>design for recycling</b>, both part of <b>design for the environment</b> or <b>ecodesign</b>; the order of undoing is the <b>disassembly sequence</b>, a clean undo a <b>non-destructive</b> step and its opposite <b>destructive disassembly</b>. Moulded marks such as &gt;PP&lt; follow the plastics marking standard <b>ISO 11469</b>, kin to the <b>resin identification code</b>. The hand pickers do <b>depollution</b> or <b>pre-treatment</b>; the line is a <b>shredder</b> plant for <b>waste electrical and electronic equipment</b> (WEEE), with an <b>overband magnet</b>, an <b>eddy current separator</b>, an <b>air classifier</b>, <b>sink-float separation</b> and <b>near-infrared sorting</b>; copper that cannot be refined out of steel is a <b>tramp element</b>. Running the chain backwards is <b>reverse logistics</b>, the returns centre a <b>centralised return centre</b>, grading <b>gatekeeping</b> and <b>disposition</b>, and the rejoin points the inner and outer loops of the <b>circular economy</b>, ordered as <b>reuse</b>, <b>repair</b>, <b>refurbishment</b>, <b>remanufacturing</b> and <b>recycling</b>. The worn unit is a <b>core</b>, the deposit a <b>core charge</b>, and the rebuilt unit a <b>remanufactured</b> or <b>reman</b> product, distinct from a merely <b>rebuilt</b> or <b>reconditioned</b> one. The whole count is a <b>life-cycle assessment</b> (LCA); its four phases are <b>goal and scope definition</b>, <b>life-cycle inventory</b>, <b>life-cycle impact assessment</b> and <b>interpretation</b>; the boundary is the <b>system boundary</b>, gate and grave counts are <b>cradle-to-gate</b> and <b>cradle-to-grave</b>, the loop <b>cradle-to-cradle</b>, the unit of service the <b>functional unit</b>, and the end credit the <b>avoided burden</b> or <b>substitution</b> method.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="4360e2">An early count of a product’s whole life was a study of drinks containers made for a soft-drinks maker in 1969. The name life-cycle assessment and the first shared method came from a scientific society’s workshops around 1990, and the standard ISO 14040 followed in 1997, revised in 2006. Walter Stahel wrote of closed loops, product life extension and the phrase cradle to cradle in the 1970s and 1980s. Robert Lund surveyed remanufacturing firms in the 1980s. James Stock and, later, Dale Rogers and Ronald Tibben-Lembke wrote the first studies of reverse logistics in the 1990s. The resin identification code was introduced in 1988.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

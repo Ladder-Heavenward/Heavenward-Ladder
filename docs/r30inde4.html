@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·inde4 · How Do You Know a Blend Is Mixed and Every Pack Is Full?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30inde3.html">← 30·inde3 how long must a factory simulation run before you trust it?</a><a href="r30inde5.html">next: 30·inde5 where on a line should parts be checked, and by what machine? →</a></p>
+  <div class="tags"><span class="tag vcls">process machines</span><span class="tag inde">30·inde4 · industrial engineering</span></div>
+  <h1>How Do You Know a Blend Is Mixed and Every Pack Is Full?</h1>
+  <p data-pid="328ee1">How do you know a blend is mixed and every pack is full? A plant that makes bagged mortar, soup powder or crisps ends in two jobs: mix the ingredients so every pack gets its share, and put the right amount in each pack, hundreds a minute. Neither can be checked on every grain or every gram, so both are judged from samples. This page measures how well a blend is mixed from the spread of samples, shows why a mixed powder unmixes on its way to the packer, builds the weigher that picks hoppers to make each pack, compares fillers that measure a volume with fillers that weigh, and sets the fill and the number of heads so that a batch meets the packing rules. It reads each with 30g’s spread of a sum, 30q’s sample spread, 30s2’s two-sample test and 30m3’s shifted bell.</p>
+  <p class="gesture" data-pid="d276ab">A blend and a run of packs are both populations, and a few samples speak for them. Compare the spread you find with the spread a perfect random mix would still have, and with the spread an unmixed one would have. For packs, find where the spread comes from, set the average just high enough that the rules are met with the chance they allow, and buy a machine whose spread makes that average cheap.</p>
+</header>
+
+<section class="class step" data-step="30inde41">
+  <h2 class="sthead"><span class="stno">30inde41</span>How Mixed Is a Blend?</h2>
+  <p data-pid="0e5c48">Sarah’s plant blends dry mortar: one part cement to three of sand, by mass, in a ribbon blender, a long trough in which a shaft carries two spiral ribbons, the outer pushing the powder one way and the inner the other. After a set time she pushes a long probe with ten closed pockets into the blend at ten places, opens them, and sends the ten samples to be tested for their share of cement.</p>
+  <p data-pid="92d37b">Even a perfect random mix leaves samples that differ, because each holds only so many grains. If each sample holds N grains and the true share is p, its share has spread p(1 − p)/N (30g4). An unmixed blend, cement in one layer and sand in another, gives each sample all one or all the other, spread p(1 − p).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s blend, p = 0.25, N about 2000">
+\text{unmixed}:\ \sqrt{0.1875} \approx 0.43 @@ spread width
+\text{random}:\ \sqrt{0.1875/2000} \approx 0.010 @@ the floor
+2 \text{ min}:\ S = 0.060,\ \tfrac{S}{p} = 24\% @@ from ten samples (30q2)
+\htmlClass{new}{8 \text{ min}:\ S = 0.012,\ \tfrac{S}{p} = 4.8\%} @@ floor 3.9%: near random
+  </pre>
+  <p data-pid="22a14f">From here on, the <i>mix spread</i> of a blend is the spread width of its samples’ shares over the average share. Sarah’s plant asks for under 5%. Each sample should be about the amount one customer uses, one bag, since that is the scale at which unevenness matters. Ten samples give S only roughly, so she tests ten more before accepting a new mixing time.</p>
+  <p data-pid="36c7bf">Mix-spread technique: <b>take samples from many places in a blend, each the size of one unit of use, find the spread S of a component’s share, and compare S with the floor a perfect random mix of samples of N grains still has, √(p(1 − p)/N), and with the unmixed spread √(p(1 − p)); mixing is done when S over the average share is below the limit set and near the floor, judged with enough samples that S itself is not far off.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·inde4.1.1</span><span class="ph understand">understand</span>Why does even a perfectly random blend give samples that differ, and what sets how much they differ?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30inde42">
+  <h2 class="sthead"><span class="stno">30inde42</span>Why a Mixed Powder Unmixes</h2>
+  <p data-pid="66cefa">Sarah’s blend leaves the blender well mixed, drops into a surge bin, then runs through a chute to a bag filler. Yet the first bags off the filler test rich in cement and the last ones poor. Cement grains are many times finer than sand grains.</p>
+  <p data-pid="021049">Three things part grains by size. When a heap forms under the chute, coarse grains roll on down its slope and fine ones lodge near the top. When a bed of grains is shaken or sheared, the fine ones fall through the gaps between coarse ones like flour through a sieve. And when powder falls through air, the finest are held up and settle later. A bin that empties down a central channel takes the middle of the heap first, rich in fine cement, and the coarse rim last (9inde23).</p>
+  <pre class="lines" data-k="ember" data-label="this page: cement share, first and last 20 bags">
+\text{first}:\ 0.27,\ \tfrac{S}{\sqrt{20}} = 0.004 @@ 
+\text{last}:\ 0.23,\ \tfrac{S}{\sqrt{20}} = 0.004 @@ 
+\tfrac{0.04}{\sqrt{0.004^2 + 0.004^2}} \approx 7 @@ a real trend (30s2)
+\htmlClass{new}{\text{a trend in order, not scatter}} @@ unmixing, not poor mixing
+  </pre>
+  <p data-pid="5e74d8">Mixing longer does not help, since the blend is unmixed after the blender. Sarah fits a bin whose cone is steep enough that all the powder moves together, shortens the drop, and spreads the chute’s fall so no heap forms. Some plants add a little oil or water so fine grains stick to coarse ones. From here on, <i>unmixing</i> is grains of a blend parting by size or density as it moves.</p>
+  <p data-pid="494203">Unmixing technique: <b>a blend of grains of different sizes parts as it moves: coarse grains roll down heaps, fine ones sift down through a shaken bed, and the finest float in falling air; detect it as a trend in samples taken in order, tested between early and late, not as a spread; cure it after the mixer, with bins in which everything moves, short drops, no heaps, closer grain sizes or a binder, not with longer mixing.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·inde4.2.1</span><span class="ph understand">understand</span>How does unmixing show differently from poor mixing in samples taken in order, and why does longer mixing not cure it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30inde43">
+  <h2 class="sthead"><span class="stno">30inde43</span>A Weigher That Picks Its Hoppers</h2>
+  <p data-pid="dad877">Mike’s crisps cannot be measured by volume: the pieces are large and uneven, and they break. 6math34 picked the set of weighed portions whose total is least at or above the target. Mike’s weigher does that at speed, with 14 heads in a ring.</p>
+  <p data-pid="1c2e15">Crisps fall onto a vibrating top cone, which spreads them to 14 vibrating pans running out like spokes. Each pan shakes a portion into a pool hopper, which drops it into a weigh hopper hung on a load cell (12meas31). The computer reads all the weigh hoppers, picks the best set, and opens them into a collecting chute that drops into the bagger below. The pans’ shaking times are trimmed so each portion is about a quarter of a pack.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 100 g packs, portions 25 g, spread width 5 g">
+\text{four portions}:\ \sigma = \sqrt{4 \times 25} = 10 \text{ g} @@ spreads add (30g4)
+P(100 \text{ to } 100.5) \approx 0.02 @@ one set of four
+\binom{10}{4} = 210 \text{ sets} @@ ten heads ready
+\htmlClass{new}{0.98^{210} \approx 0.015} @@ none lands, roughly
+  </pre>
+  <p data-pid="e6e9cc">The sets share hoppers, so they are not truly independent, and the last line is a rough guide only; but with 210 sets, a set within half a gram of the target nearly always exists. Only the heads not just emptied are ready, so more heads in the ring mean more sets each cycle. From here on, a <i>hopper-picking weigher</i> is this machine.</p>
+  <p data-pid="841ffd">Hopper-picking technique: <b>feed each of many weigh hoppers about a target over k, read every hopper on its load cell, and open the set whose total is least at or above the target; the sets are so many that one almost always lands within a small giveaway, though each portion scatters widely; giveaway falls as the number of ready heads grows, and the machine suits uneven, sticky or fragile pieces that no volume can measure.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·inde4.3.1</span><span class="ph understand">understand</span>Why can a weigher that combines portions hit a target closely though each portion scatters widely, and what limits how close it gets?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30inde44">
+  <h2 class="sthead"><span class="stno">30inde44</span>Fillers That Measure a Volume</h2>
+  <p data-pid="373975">Terry’s plant fills tomato sauce into 500 g jars. His filler has a piston in a cylinder for each head. A rotary valve opens the cylinder to the hopper while the piston draws back, then to the nozzle while it pushes forward. The stroke length sets the volume, adjusted by a screw.</p>
+  <p data-pid="97b51d">The jar gets a volume, but the label states a mass. So a change in the sauce’s density moves every fill. A batch with more air beaten in, or warmer, is lighter for its volume.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one stroke, two batches">
+476 \text{ mL} \times 1.05 \text{ g/mL} = 500 \text{ g} @@ 
+476 \text{ mL} \times 1.03 \text{ g/mL} = 490 \text{ g} @@ a lighter batch
+\htmlClass{new}{\text{every jar } 10 \text{ g short}} @@ not a scatter: a shift
+  </pre>
+  <p data-pid="08f1cc">Thin liquids use other volume fillers. A time-pressure filler holds the liquid at a steady pressure and opens each valve for a set time, so the volume is flow times time; it drifts when the liquid thickens as it cools. A level filler lets liquid run into a bottle until it reaches a set height, so every bottle looks equally full, but a bottle with a thicker wall holds less. A turning screw in a funnel doses powders by turns. From here on, a <i>volume filler</i> measures each fill as a volume.</p>
+  <p data-pid="b14951">Volume-filler technique: <b>a volume filler sets each fill by a stroke, a time at steady pressure, a level or a number of screw turns, so it is fast and simple, but the mass delivered is volume times density, and any change in density, flow or container shifts every fill together; it is corrected from the check weigher’s running mean (12meas34) and suits products whose density holds steady.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·inde4.4.1</span><span class="ph understand">understand</span>Why does a filler that measures volume shift every fill together when the product changes, and how is that shift caught on a line?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30inde45">
+  <h2 class="sthead"><span class="stno">30inde45</span>Fillers That Weigh</h2>
+  <p data-pid="337b11">Jean’s plant fills paint into 10 kg pails. Each head of her filler stands on its own load cell. The empty pail is weighed and the reading set to zero. The valve opens wide, then nearly shut for a slow final flow, then shuts.</p>
+  <p data-pid="d368c0">When the valve shuts, paint already falling between valve and pail still lands. So the filler shuts early, by the mass in flight, and learns that mass from the last few fills: if they came out heavy it shuts sooner.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one head, set to 10 000 g">
+\text{wide until } 9\,600 \text{ g} @@ fast
+\text{slow; shut at } 9\,985 \text{ g} @@ in flight: 15 g
+\text{last fills}:\ 10\,004,\ 10\,006 @@ heavy by 5 on average
+\htmlClass{new}{\text{shut at } 9\,980 \text{ g next}} @@ the correction
+  </pre>
+  <p data-pid="5f6f29">Weighing does not care about density, so it suits paint, oil and chemicals whose density varies, and large containers where each gram of giveaway is costly. The slow final flow costs time, so a weighing head fills more slowly than a piston, and the filler needs more heads. From here on, a <i>weighing filler</i> measures each fill by mass on a load cell under the container.</p>
+  <p data-pid="252073">Weighing-filler technique: <b>weigh each container on its own load cell, zero it empty, fill fast then slow, and shut early by the mass still in flight, learned from the last fills; the fill is then indifferent to density, at the cost of a slower fill and a load cell for every head.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·inde4.5.1</span><span class="ph understand">understand</span>Why must a filler that weighs shut its valve before the target, and how does it learn by how much?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30inde46">
+  <h2 class="sthead"><span class="stno">30inde46</span>Setting the Fill, and Counting the Heads</h2>
+  <p data-pid="71c5fa">Jean’s plant also fills varnish into 500 g tins, under the 12meas3 rules: the average at least the stated amount, at most one pack in forty short by more than the allowed 15 g, and none short by twice that. The fills spread for two reasons: each head scatters about its own average, and the heads’ averages differ. These are independent, so their spreads add (30g4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: set the average fill, μ">
+\sigma = \sqrt{4^2 + 3^2} = 5 \text{ g} @@ within heads, between heads
+\mu \ge 485 + 1.96 \times 5 = 494.8 @@ one in forty below 485 (30m3)
+\mu \ge 500 @@ the average rule
+\htmlClass{new}{\sigma = 9:\ \mu \ge 502.6} @@ now 2.6 g given away a tin
+  </pre>
+  <p data-pid="957cb8">While the average rule binds, a tighter filler gives nothing back; once the spread is large enough that the share-short rule binds, each gram of spread costs about two grams of giveaway on every pack. The spread σ is estimated from a sample of packs, so a margin is added for its error (30q).</p>
+  <p data-pid="324c96">The line must make two tins a second. Each head of a rotary filler is busy for the fill plus the time a tin takes to come on and go off, and the heads needed are the rate times that busy time (5inde111).</p>
+  <pre class="lines" data-k="ember" data-label="this page: heads for two a second">
+\text{piston}:\ 2 \times 4 \text{ s} = 8 @@ heads
+\htmlClass{new}{\text{weighing}:\ 2 \times 9 \text{ s} = 18} @@ heads, plus spares
+  </pre>
+  <p data-pid="b827d2">Fill-setting technique: <b>split the fill spread into its independent parts, within each head and between heads, and add their squares; set the average fill at the larger of the stated amount and the lowest allowed fill plus the bell’s factor times the spread, with a margin for the spread’s own estimate; giveaway then grows with the spread once the second limit binds; and the heads needed are the rate times each head’s busy time.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·inde4.6.1</span><span class="ph understand">understand</span>When does a tighter filler save product and when does it not, and why do the spreads within heads and between heads add as squares?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30inde47">
+  <h2 class="sthead"><span class="stno">30inde47</span>Moves to Watch Out For</h2>
+  <p data-pid="58d122">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{samples differ, so the blend is unmixed}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; even a random mix leaves a floor of spread: compare with it (30inde41)
+\text{unmixed at the packer: mix for longer}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it unmixes after the mixer: cure the bin, drops and heaps (30inde42)
+\text{one portion scatters, so packs scatter}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with many sets to pick from, one nearly always lands close (30inde43)
+\text{the stroke is fixed, so the mass is fixed}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; mass is volume times density: a lighter batch shifts every fill (30inde44)
+\sigma = 4 + 3 = 7 \text{ g}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; independent spreads add as squares: five, not seven (30inde46)
+\text{tighter filler, so less giveaway}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; not while the average rule binds; only once the share-short rule does (30inde46)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·inde4.7.1</span><span class="ph understand">understand</span>Which move above adds two independent spreads directly, and how should they be combined?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·inde4.8.1</span><span class="tagq">do</span>Choose a component’s share, the grains in a sample and a sample spread, and find the blend’s mix spread and how near it is to the random floor.</div>
+  <div class="chq"><span class="chid">30·inde4.8.2</span><span class="tagq">make</span>Make up a filling line with a stated pack, two sources of fill spread and a rate, and set the average fill and the number of heads for a volume filler and for a weighing filler.</div>
+  <div class="chq"><span class="chid">30·inde4.8.3</span><span class="tagq">converse</span>A blend that is perfectly random gives samples near the random floor. Decide whether samples near the floor prove the blend is perfectly random everywhere, and give a reason.</div>
+  <div class="chq"><span class="chid">30·inde4.8.4</span><span class="tagq">edge</span>Say what happens to the random floor of a blend as the minor component’s share becomes very small, and what that means for the sample size.</div>
+  <div class="chq"><span class="chid">30·inde4.8.5</span><span class="tagq">open</span>Unmixing depends on grain size, shape, density and stickiness together. Say how you would predict whether a new blend will unmix in a given bin, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30inde3.html">← 30·inde3 · how long must a factory simulation run before you trust it?</a><a href="r30inde5.html">30·inde5 · where on a line should parts be checked, and by what machine? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="fd70f4">The mix spread is the <b>coefficient of variation</b> (CV) or <b>relative standard deviation</b> of the samples; the random floor is the variance of a <b>random mixture</b>, the unmixed spread that of a <b>completely segregated</b> one, and the share between them on the variance scale the <b>Lacey mixing index</b>. The sample size of one unit of use is the <b>scale of scrutiny</b>, and the probe a <b>sample thief</b>. The trough mixer is a <b>ribbon blender</b>. Unmixing is <b>segregation</b>: by rolling on heaps <b>trajectory</b> or <b>heap segregation</b>, by sifting <b>percolation</b> or <b>sifting segregation</b>, by air <b>fluidization</b> or <b>air entrainment</b> segregation; the bin in which everything moves is a <b>mass-flow</b> hopper, the channel kind <b>funnel flow</b>. The hopper-picking weigher is a <b>multihead weigher</b> or <b>combination weigher</b>, with a <b>top cone</b> or dispersion table, <b>radial feeders</b>, <b>pool hoppers</b>, <b>weigh hoppers</b> and a <b>timing hopper</b>, feeding a <b>vertical form fill seal</b> bagger. Volume fillers include the <b>piston filler</b>, <b>time-pressure filler</b>, <b>overflow</b> or <b>level filler</b>, <b>gravity filler</b> and <b>auger filler</b>; the weighing kind is a <b>net-weight filler</b>, its slow final flow the <b>dribble feed</b> and the mass in flight the <b>in-flight</b> or <b>preact</b> correction. The allowed shortfall is the <b>tolerable negative error</b>, and the rules are the <b>average quantity system</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="ad447d">Paul Lacey proposed his mixing index in 1943 and studied mixing of powders in the 1950s. The combination weigher was developed by the Japanese firm Ishida, which brought the first one to market in 1972. The average quantity system was set out for the European Community in directive 76/211/EEC of 1976.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

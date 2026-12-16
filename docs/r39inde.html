@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>39·inde · How Does a Machine Know It Is Safe to Move?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r39phys2.html">← 39·phys2 how do you see inside a chip?</a><a href="r39inde2.html">next: 39·inde2 how does a controller step a machine through its cycle? →</a></p>
+  <div class="tags"><span class="tag vcls">assembly lines</span><span class="tag inde">39·inde · industrial engineering</span></div>
+  <h1>How Does a Machine Know It Is Safe to Move?</h1>
+  <p data-pid="77eb4b">How does a machine know it is safe to move? A press on an assembly line closes only when a part sits in its nest, the guard doors are shut, nobody’s hand is past the light curtain and the controller has seen the start button. Every one of those facts reaches the controller as a wire that is high or low, 1 or 0 (39a1). This page reads the sensors that turn “a part is here” into a 1, counts a turning shaft with a counter of bits that wraps round, puts every guard in a row with the run signal so that any open guard makes it 0, finds how far back a light curtain must stand and when a door must stay locked, and writes the whole control as lines between two rails that a controller reads, computes and writes over and over.</p>
+  <p class="gesture" data-pid="b0c092">Every input is a switch read as 1 or 0. Safety is a both: run only if every guard says 1, so any one 0 stops. Wire each safety switch so that a fault gives the 0, not the 1. Then check the timing: what moves before the stop, what changes between two scans.</p>
+</header>
+
+<section class="class step" data-step="39inde1">
+  <h2 class="sthead"><span class="stno">39inde1</span>Sensors That Say a Part Is Here</h2>
+  <p data-pid="aa0491">Mike’s press-fit station pushes a steel pin into a pump body. Before it may press, it must know that a body sits in the nest and that a pin is in the feed. An <i>inductive</i> sensor, a short threaded barrel, watches the nest: a coil at its face drives a small oscillating field, and steel in front of it draws energy from the field. When the swing of the oscillation falls past a threshold, the output switches.</p>
+  <p data-pid="28a82a">A <i>photoelectric</i> sensor watches the feed. It comes three ways: a sender and receiver facing each other across the gap, so a part breaks the beam; a sender and a mirror on one side, the beam coming back off a reflector; or one head that sees light thrown back by the part itself. The first sees farthest and is hardest to fool; the last needs only one head but a dark or shiny part may not be seen.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>sensor</th><th>sees</th><th>reach</th><th>chosen when</th></tr>
+    <tr><th>inductive</th><td>metal only</td><td>a few mm</td><td>metal part close to a face, oil and dirt about</td></tr>
+    <tr><th>capacitive</th><td>anything that changes the field</td><td>a few mm to tens of mm</td><td>plastic, powder, liquid through a wall</td></tr>
+    <tr><th>through-beam</th><td>anything that blocks light</td><td>metres</td><td>long gaps, sure detection</td></tr>
+    <tr><th>reflected off the part</th><td>what throws light back</td><td>tens of cm</td><td>one side reachable only</td></tr>
+  </table></div>
+  <p data-pid="9fc2f9">Each sensor compares a level with a threshold, as 39b4 read a wire. If it switched on and off at the same level, a part sitting just at that edge, or a little vibration, would make it chatter between 1 and 0. So it switches on at one level and off at a slightly lower one: a gap of a few per cent of the reach. From here on, that gap is the <i>switching gap</i>. The rated reach is for mild steel; other metals draw less from the field and are seen closer, stainless steel at roughly three quarters of the rated reach and aluminium or copper at roughly a third to a half.</p>
+  <p data-pid="d8121b">Presence technique: <b>a presence sensor turns a measured level, a damped field, a changed charge or a broken beam, into a 1 or a 0 against a threshold, with a small switching gap so that it does not chatter; it is chosen by what it can see, how far, and what the plant’s dirt and the part’s surface will do to it, and its reach is reduced for materials it sees less well.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·inde.1.1</span><span class="ph understand">understand</span>Why does a presence sensor switch off at a lower level than it switches on, and what decides which kind of sensor watches a given spot?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39inde2">
+  <h2 class="sthead"><span class="stno">39inde2</span>A Count That Wraps Round</h2>
+  <p data-pid="62acd3">Mike’s press is driven down by a servo motor turning a screw, and the controller must know where the ram is. An encoder on the motor shaft gives two tracks a quarter apart, and 18meas1 counted each change up or down: 1000 bars a turn make 4000 counts a turn. The count is kept in a row of edge-catches, a register (39h4), of 16 bits.</p>
+  <p data-pid="ad3f84">A register of 16 bits holds 65 536 patterns. Counting up past the top it wraps to 0, and counting down past 0 it wraps to the top, just as 39i4’s row of places did. The ram runs back and forth for hours, so the count wraps again and again. That does not matter, if the controller never uses the count alone but only the difference of two readings, worked out in the same 16 bits.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the count across a wrap">
+\text{before: } 65\,000,\ \ \text{after: } 900 @@ the count wrapped
+900 - 65\,000 = -64\,100 @@ ordinary sum
+-64\,100 + 65\,536 = 1436 @@ the same, in 16 bits (39i4)
+\htmlClass{new}{1436 \text{ counts} \approx 0.36 \text{ turn down}} @@ right, since 1436 < 32 768
+  </pre>
+  <p data-pid="b142c8">Read in twos complement, a difference in 16 bits is right whenever the true move is less than half the range, 32 768 counts, between two readings. The counter must also keep up: at 3000 turns a minute the tracks give 200 000 changes a second, far faster than a controller’s program runs (39inde5), so the counting is done by a counter wired to the encoder, and the program reads the register.</p>
+  <p data-pid="db4ba5">Wrapping-count technique: <b>an encoder’s changes are counted up and down in a register of n bits that wraps at 2ⁿ; take only differences of readings, in the same n bits, which are right as long as no move between readings reaches half of 2ⁿ; and count in hardware when the changes come faster than the program runs.</b> A position that must be known at switch-on, with no count from a start, needs a disc that gives each position its own code (9comp4).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·inde.2.1</span><span class="ph understand">understand</span>Why is the difference of two readings of a wrapping counter right even when the count has wrapped between them, and what limits how far apart the readings may be?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39inde3">
+  <h2 class="sthead"><span class="stno">39inde3</span>Every Guard in a Row With the Run Signal</h2>
+  <p data-pid="735e20">Mike’s press sits behind a fixed panel at the back and two hinged doors at the front. The panel is bolted on and needs a tool to remove, the first choice of 7eng42. The doors must open for changing tools, so each carries a switch: closed door, closed contact. The contacts of both doors, the stop button and the held-in start of 7elec24 are in one row with the coil of the contactor that feeds the motor.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the run line as a statement">
+R = D_1 \land D_2 \land \lnot S \land (B \lor R) @@ contacts in a row (7elec28)
+D_1 = 0 \Rightarrow R = 0 @@ one open door stops it
+\htmlClass{new}{R = D_1 D_2 (1 - S)\,\max(B, R)} @@ and as a product (39a1)
+  </pre>
+  <p data-pid="abf757">That is the whole idea: run is a both of every guard, so any one 0 makes it 0. But a switch can fail. If its contact welds shut, the door can be open while the switch still says 1. So a guard switch uses a contact that is closed by a spring and pushed open by the door’s cam itself, with no spring between: from here on, a <i>forced-open</i> contact. Opening the door tears a welded contact apart.</p>
+  <p data-pid="849022">The careful build goes further. Each door has two contacts, read by two separate channels of a safety relay, which lets the motor run only if both say 1, sees a fault if they disagree, and also reads a contact on the contactor itself to check it really dropped out before allowing a restart. The likelihood that this whole chain fails when needed is scored as 30eng32 scored a waiting device.</p>
+  <p data-pid="f7c0f6">Guard-line technique: <b>put the switch of every movable guard in a row with the run signal, so that run is the both of all of them and any open guard gives 0; use contacts that the guard forces open rather than ones a spring opens, so that a stuck contact is broken; and for higher risk read two contacts on two channels, treat disagreement as a fault, and check that the power switch really dropped out before a restart.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·inde.3.1</span><span class="ph understand">understand</span>Why is a guard switch built so that opening the guard forces its contact apart, and what does a second channel add?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39inde4">
+  <h2 class="sthead"><span class="stno">39inde4</span>How Far Back a Light Curtain Stands</h2>
+  <p data-pid="ddf584">The operator of Mike’s press loads each body by hand, so the front is not a door but a light curtain: a sender post and a receiver post with a row of beams between them. Any beam broken stops the press. 16inde3 found how deep a zone must be round a robot; a curtain is the same sum, with the person’s hand in place of a walking body.</p>
+  <p data-pid="19245f">From here on, the <i>stopping time</i> T is the time from a beam broken to the ram at rest: the curtain’s own response, the relay and the press’s run-down, measured on the press with a stop-time meter. The hand comes on at a set speed through the whole of T. And a hand can be partly past the curtain before it breaks a beam, more for coarse beam spacing, so an allowance C grows with the size d of the smallest object the curtain is sure to see.</p>
+  <pre class="lines" data-k="ember" data-label="this page: where the curtain stands">
+S = K\,T + C @@ distance to the danger point
+K = 2000 \text{ mm/s},\ \ C = 8\,(d - 14) @@ hand speed, reach-through
+T = 0.15 \text{ s},\ d = 14 \text{ mm}:\ S = 300 \text{ mm} @@ a finger curtain
+\htmlClass{new}{d = 30 \text{ mm}:\ S = 300 + 128 = 428 \text{ mm}} @@ a hand curtain
+  </pre>
+  <p data-pid="3147cf">A finer curtain lets the operator stand closer, which is why presses worked by hand use finger curtains. A door switch has the same sum, with C for how far an arm reaches through the opening. When the machine runs down slower than a person can reach in, as a heavy spinning cutter does, a switch is not enough: the door must be held locked by a bolt that releases only when the machine is seen to be at rest. From here on, that is a <i>locking guard</i>.</p>
+  <p data-pid="35d283">Curtain-distance technique: <b>place a light curtain or an interlocked opening at least the approach speed times the whole stopping time, plus a reach-through allowance that grows with the coarseness of the sensing, from the danger point; measure the stopping time on the machine; and where the machine runs down for longer than a person takes to reach in, lock the guard until the machine is at rest.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·inde.4.1</span><span class="ph understand">understand</span>What adds up to the distance a light curtain must stand from the danger point, and when is a switch on a guard not enough?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39inde5">
+  <h2 class="sthead"><span class="stno">39inde5</span>A Controller That Reads, Computes and Writes</h2>
+  <p data-pid="be94b8">Mike’s press used to run on a cabinet of relays wired as 7elec28’s lines between two rails. It now runs on a programmable controller: a computer in a rugged box, with rows of terminals for inputs and outputs. Each input terminal sets a bit in memory, each output bit drives a terminal, and its program is a list of the same lines, drawn on a screen and stored as numbers, as 39j stored its list.</p>
+  <p data-pid="8a513d">From here on, a <i>scan</i> is the controller’s one round of work: it copies every input terminal into memory at once; runs the lines from top to bottom, each line reading bits and writing its coil’s bit; then copies the output bits to the terminals. Then it starts again, a few milliseconds a round. During the computing, the inputs in memory do not change, so a line near the bottom sees the same inputs as a line near the top.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the run line, as the controller holds it">
+\text{read: } D_1, D_2, S, B, P \to \text{memory} @@ P: part in nest
+R \leftarrow D_1 D_2 (1 - S)\,\max(B, R) @@ line 1
+\text{Press} \leftarrow R \cdot P @@ line 2
+\htmlClass{new}{\text{write: Press} \to \text{terminal}} @@ then read again
+  </pre>
+  <p data-pid="69e0ed">Two things follow from the round. First, an input that is high for less than one scan, plus the input’s filter, can come and go between two reads and be missed, which is why the encoder’s wrapping count of 39inde2, two footings back, has its own counter. Second, a coil’s bit written in one line is read by lines below it in the same scan but by lines above it only in the next; the order of the lines is part of the program.</p>
+  <p data-pid="cc72b7">Beside ordinary coils, a line may end in a <i>set</i> coil, which writes 1 and leaves it, or a <i>reset</i> coil, which writes 0: together they make the latch of 39h2 in memory, holding a step of a cycle once its condition has passed. And because a wire can break, a stop input is wired to a contact that is closed in the safe state, so that a cut wire reads 0, the same as a press of stop.</p>
+  <p data-pid="8c4504">Scan technique: <b>a programmable controller copies all inputs into memory, computes every line from top to bottom on those frozen copies, writes all outputs, and repeats; a signal shorter than one scan may be missed, so fast signals get their own counters; the order of lines decides when a written bit is seen; set and reset coils hold a bit as a latch; and stop inputs are wired so that a broken wire reads stop.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·inde.5.1</span><span class="ph understand">understand</span>What happens in each round of a programmable controller’s work, and what two consequences of that round must a programmer allow for?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39inde6">
+  <h2 class="sthead"><span class="stno">39inde6</span>Ladder Lines Are Tables of Rung 1</h2>
+  <p data-pid="d92c9b">Joy maintains the press and must check a change before it goes in: the press may now close with two hands on two buttons, instead of after the curtain is clear, but only if both buttons are pressed within half a second of each other, and only while both are held. She writes the lines and then the table of every row.</p>
+  <p data-pid="364ee4">A contact drawn open, from here on an <i>if-on</i> contact, passes when its bit is 1; a contact drawn shut, an <i>if-off</i> contact, passes when its bit is 0. In a row they are both, side by side either, as 7elec25 found for relays; each line is one table of the bits it reads (rung 1). A timer is a coil whose bit goes to 1 a set time after its line starts passing.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two hands">
+W \leftarrow (L \lor Q) \land \lnot (L \land Q) @@ timer: one hand only
+X \leftarrow W_{0.5\,\text{s}} \lor (X \land (L \lor Q)) @@ too slow: locked out
+\text{Close} \leftarrow L \land Q \land \lnot X \land R @@ both held, in time
+\htmlClass{new}{L = 0 \text{ or } Q = 0 \Rightarrow \text{Close} = 0} @@ let go of either: it stops
+  </pre>
+  <p data-pid="36b070">Joy checks the table row by row, as 39p4 checked a circuit: with only one hand down the press never closes; with both down late it never closes until both are let go and pressed again; let go of either and it opens its path at once. If one button is taped down, the timer runs out and the lockout holds for as long as that button stays down, so the other hand alone can never close the press.</p>
+  <p data-pid="5cdb29">Ladder technique: <b>write each output bit as one line of contacts, if-on contacts for a bit that must be 1 and if-off contacts for one that must be 0, in a row for both and side by side for either, with timers and latches where time or memory is needed; read every line as a table of its inputs and check every row against what the machine must do before the program runs.</b> On machines where a fault could hurt someone, the safety lines run in a safety relay or a safety controller built for the purpose, not in the ordinary program alone (30eng3).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·inde.6.1</span><span class="ph understand">understand</span>How is a line of contacts read as a table of its inputs, and why is the whole table checked before a change goes in?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39inde7">
+  <h2 class="sthead"><span class="stno">39inde7</span>Moves to Watch Out For</h2>
+  <p data-pid="4188d2">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{guard switch closed by the door, opened by a spring}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a welded contact would still say closed; the guard must force it open (39inde3)
+\text{run} = D_1 \lor D_2\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; run is the both of every guard; either would run with one door open (39inde3)
+\text{curtain distance} = K \times \text{curtain response only}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the stopping time runs to the ram at rest, and the reach-through is added (39inde4)
+\text{compare the count itself after a wrap}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only a difference in the same n bits is right across the wrap (39inde2)
+\text{a short pulse is always seen}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; it can come and go between two reads of the scan (39inde5)
+\text{stop wired to a contact that closes when pressed}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a broken wire would then read run; wire stop closed in the safe state (39inde5)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·inde.7.1</span><span class="ph understand">understand</span>Which move above would leave a machine able to run with a guard open, and what in the switch’s build or wiring prevents it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">39·inde.8.1</span><span class="tagq">do</span>Choose a stopping time and a beam spacing for a light curtain, and find how far from the danger point it must stand; then halve the stopping time and say how much closer it may go.</div>
+  <div class="chq"><span class="chid">39·inde.8.2</span><span class="tagq">make</span>Make the lines for a machine with two guard doors, a stop, a held-in start and a sensor that a part is present, and write the table of the line that lets it move.</div>
+  <div class="chq"><span class="chid">39·inde.8.3</span><span class="tagq">converse</span>Every open guard turns the run signal off. Decide whether a run signal that is off means some guard is open, and say what else can turn it off.</div>
+  <div class="chq"><span class="chid">39·inde.8.4</span><span class="tagq">edge</span>Say what happens to the difference of two readings of a wrapping counter when the true move between them is exactly half the range, and what a controller should do to keep away from that edge.</div>
+  <div class="chq"><span class="chid">39·inde.8.5</span><span class="tagq">open</span>A guard switch can be defeated with a spare actuator taped in place. Say what a designer can do to make defeating a guard harder than working with it, and why no single measure settles the question.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r39phys2.html">← 39·phys2 · how do you see inside a chip?</a><a href="r39inde2.html">39·inde2 · how does a controller step a machine through its cycle? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="acfdac">The presence sensors are <b>proximity sensors</b>: <b>inductive</b> and <b>capacitive</b>, and <b>photoelectric</b> sensors of the <b>through-beam</b>, <b>retroreflective</b> and <b>diffuse</b> kinds; the switching gap is <b>hysteresis</b> or <b>differential travel</b>, the rated reach the <b>nominal sensing distance</b>, and the reduction for other metals the <b>correction factor</b>. A whole encoder on a shaft is an <b>incremental rotary encoder</b> giving <b>quadrature</b> signals, read by a <b>high-speed counter</b>; one with a code for each position is an <b>absolute encoder</b>, and the wrap is <b>rollover</b> or <b>overflow</b>. Guards are <b>fixed guards</b> and <b>interlocking guards</b>; the forced-open contact has <b>positive opening</b> or <b>direct opening action</b>; two channels with cross-checking and a check of the contactor’s <b>mirror contacts</b> (<b>external device monitoring</b>) are the work of a <b>safety relay</b>; a locking guard is <b>guard locking</b> with <b>standstill monitoring</b>. The curtain is a <b>safety light curtain</b>, its smallest sure object its <b>resolution</b>, and S = KT + C the <b>minimum safety distance</b>; the two-button rule is a <b>two-hand control</b> with <b>synchronous actuation</b>. The controller is a <b>programmable logic controller</b> (PLC), its round the <b>scan cycle</b>, its frozen inputs the <b>input image table</b>; the lines are <b>ladder logic</b> or a <b>ladder diagram</b>, each line a <b>rung</b>, if-on and if-off contacts <b>normally open</b> and <b>normally closed</b> (<b>XIC</b>, <b>XIO</b>), set and reset coils <b>latch</b> and <b>unlatch</b>, and a stop wired closed when safe is <b>fail-safe</b> or <b>closed-circuit</b> wiring.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="0654f8">British factory law required the fencing of dangerous mill machinery from 1844. In 1968 engineers at General Motors’ Hydra-Matic division, led by Bill Stone, wrote a specification for a programmable replacement for relay cabinets; Dick Morley’s group at Bedford Associates answered it with the Modicon 084, delivered in 1969. Ladder diagrams were kept because electricians already read relay drawings that way. The languages of such controllers were set in an international standard in 1993. Frank Gray’s code of neighbours differing in one bit was patented in 1953. Safety relays as a packaged product came in the late 1980s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

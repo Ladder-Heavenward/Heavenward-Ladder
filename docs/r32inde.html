@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>32·inde · How Does a Vibration Spectrum Point to a Failing Bearing?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r32stat5.html">← 32·stat5 how close is the bell approximation?</a><a href="r32concl.html">next: 32·∎ a periodic function is the sum of its shadows →</a></p>
+  <div class="tags"><span class="tag vcls">reliability and maintenance</span><span class="tag inde">32·inde · industrial engineering</span></div>
+  <h1>How Does a Vibration Spectrum Point to a Failing Bearing?</h1>
+  <p data-pid="d1d970">How does a vibration spectrum point to a failing bearing? A plant’s fans, pumps, gearboxes and conveyor drives are walked round once a month with a data collector, or wired to sensors that never sleep. 16meas3 gave the sensor, one number for a shaking and a rate chart that waited for rung 32. This page sets up the analyser with 32g’s sampling and 32k’s fast transform, names every peak from the machine’s own turning, its gear teeth and its bearing geometry, digs the first knocks of a cracked race out from under the ringing of the housing, and trends the levels against alarms. Then it turns to the cures and the other watchers: balancing a rotor by arrows in one plane or two, lining two shafts up for running heat, metal read in the oil, and hot spots on a thermal camera. It builds on 14meas46, 21meas4, 30logi63, 17meas74 and 32phys85.</p>
+  <p class="gesture" data-pid="40ca6e">Work out first what rates each part of the machine can shake at: the turning and its multiples, the tooth mesh, the four bearing rates. Then read which of them stand up, and by how much more than last month. A fault that knocks rings the housing, so listen in the ringing band and take the outline. Balance and alignment are cures, set by arrows and lines; oil and heat are second witnesses, compared against their own past and against like parts.</p>
+</header>
+
+<section class="class step" data-step="32inde1">
+  <h2 class="sthead"><span class="stno">32inde1</span>Lines Set by the Top Rate and the Record</h2>
+  <p data-pid="487af6">Joy walks a monthly route through a pulp mill with a data collector, a hand box holding an analyser, and an acceleration sensor on a magnet (16meas38). At each pump she chooses two things: the highest rate she wants to see, from here on the <i>top rate</i>, and how many lines the spectrum should have between nought and that top rate.</p>
+  <p data-pid="42d04c">The box does the rest by rung 32. A filter cuts everything above the top rate before sampling, so nothing faster can come back in disguise (32g3). It samples at 2.56 times the top rate, a little over twice, to leave room for the filter’s slope. The lines are one over the record length apart (16meas35), and a whole power of two of samples feeds the fast transform (32k2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s pump setting">
+\text{top rate } 1000 \text{ Hz},\ 1600 \text{ lines} @@ 
+\text{spacing} = \tfrac{1000}{1600} = 0.625 \text{ Hz} @@ 
+\text{record} = \tfrac{1}{0.625} = 1.6 \text{ s} @@ one over the spacing
+\text{samples: } 2.56 \times 1000 \times 1.6 = 4096 @@ 
+\htmlClass{new}{4096 = 2^{12}} @@ ready for the fast transform
+  </pre>
+  <p data-pid="ebdcfe">A record seldom holds a whole number of every cycle, so each line would smear into its neighbours. The box tapers each record to nought at both ends before the transform, and averages a few records to steady the noise. More lines or a lower top rate cost a longer wait at every pump.</p>
+  <p data-pid="166218">Analyser-window technique: <b>choose a top rate above the highest fault rate wanted and a number of lines; the analyser filters out everything above the top rate, samples at about two and a half times it, records for one over the line spacing, tapers each record and averages a few; finer lines need a longer record, in exact proportion.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·inde.1.1</span><span class="ph understand">understand</span>Why must the record grow longer when finer lines are wanted, and why is the signal filtered before it is sampled?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32inde2">
+  <h2 class="sthead"><span class="stno">32inde2</span>Multiples of the Turning, and a Gear’s Mesh</h2>
+  <p data-pid="8edf20">Jean’s mixer has a motor at 1475 turns a minute driving a gearbox: a pinion of 23 teeth on the motor shaft meshes with a wheel of 61 teeth. Each part of the machine shakes at rates fixed by the turning. A rotor out of balance shakes once a turn, from here on <i>1×</i>. Shafts out of line shake strongly at 2× and along the shaft at 1×. A loose foot or a worn fit shakes at many whole multiples, often with halves between.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s rates">
+1475 \div 60 = 24.58 \text{ Hz} @@ motor and pinion, 1×
+24.58 \times \tfrac{23}{61} = 9.27 \text{ Hz} @@ the wheel
+\htmlClass{new}{23 \times 24.58 = 565.4 \text{ Hz}} @@ teeth meeting: the mesh rate
+  </pre>
+  <p data-pid="410a5b">From here on, the <i>mesh rate</i> is the number of teeth meeting each second, the same counted on either gear. A healthy gearbox shows a steady line there. One cracked tooth on the wheel gives a soft blow once a wheel turn, so the mesh tone swells and fades at 9.27 Hz, and 21k3’s product into sums sets a line on each side.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a mesh tone swelling once a wheel turn">
+(1 + m\cos 2\pi f_s t)\cos 2\pi f_m t @@ swelling at f_s
+= \cos 2\pi f_m t + \tfrac{m}{2}\cos 2\pi (f_m \pm f_s) t @@ sums (21k3)
+\htmlClass{new}{565.4 \pm 9.27 = 556.1,\ 574.7 \text{ Hz}} @@ spaced by the wheel’s rate
+  </pre>
+  <p data-pid="56f79b">The spacing names the shaft that carries the fault: lines 9.27 apart point to the wheel, lines 24.58 apart to the pinion. Jean’s 0.625 Hz lines part them easily.</p>
+  <p data-pid="987f3f">Turning-multiple technique: <b>work out each shaft’s turning rate and the mesh rate, teeth times turning rate; read out of balance at 1×, shafts out of line at 2× and at 1× along the shaft, looseness as many multiples and halves, and a gear fault as lines either side of the mesh rate spaced by the turning rate of the shaft that carries it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·inde.2.1</span><span class="ph understand">understand</span>How does the spacing of the lines either side of a mesh rate tell which shaft carries the fault?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32inde3">
+  <h2 class="sthead"><span class="stno">32inde3</span>A Bearing’s Own Fault Rates</h2>
+  <p data-pid="28bcd0">Jean’s motor runs on ball bearings with 9 balls of 7.94 mm across, their centres on a circle 39.04 mm across, with the outer ring still and the inner ring turning with the shaft. 17mech54 gave such a bearing a life. When its track pits, each ball rolling over the pit gives a knock, at a rate fixed by the geometry alone.</p>
+  <p data-pid="c134d1">A ball touches the inner ring, whose surface moves, and the outer ring, which is still, so its centre moves at the average of the two: half the inner ring’s speed at that point. So the cage of balls turns at a little under half the shaft’s rate, and the balls pass a point of each ring at these rates, with r the ball width over the circle’s width.</p>
+  <pre class="lines" data-k="ember" data-label="this page: rates as multiples of the shaft rate, r = 7.94/39.04 = 0.203">
+\text{cage: } \tfrac12(1 - r) = 0.398 @@ 
+\text{outer track: } \tfrac{9}{2}(1 - r) = 3.585 @@ 9 balls past a still point
+\text{inner track: } \tfrac{9}{2}(1 + r) = 5.415 @@ the ring runs into them
+\text{a ball’s spin: } \tfrac{1}{2r}(1 - r^2) = 2.357 @@ 
+\htmlClass{new}{\times 24.58:\ 88.1,\ 133.1,\ 57.9 \text{ Hz}} @@ outer, inner, ball
+  </pre>
+  <p data-pid="6f3019">None of these is a whole multiple of the shaft rate, so they stand apart from footing 2’s family. A pit on the inner track turns with the shaft, into the loaded zone at the bottom and out again once a turn, so its knocks swell and fade at 1×, and its line wears sidebands 24.58 Hz either side (footing 2). Balls slip a little, so the real lines sit a percent or so off the worked ones. For an angular contact bearing, r is multiplied by the cosine of the contact angle.</p>
+  <p data-pid="7eec1d">Bearing-rate technique: <b>from the number of balls, the ball width over the width of their centre circle, r, and the contact angle, the cage turns at half of one less r times the shaft rate, the balls pass a point of the still outer track at the number of balls times that, and a point of the inner track at half the number of balls times one plus r; these are not whole multiples of the turning, and an inner track pit shows sidebands at the shaft rate.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·inde.3.1</span><span class="ph understand">understand</span>Why does a ball’s centre travel at half the speed of the turning ring where it touches it, and why does that make bearing rates fall between the whole multiples of the turning?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32inde4">
+  <h2 class="sthead"><span class="stno">32inde4</span>Knocks Heard Through a Ringing Housing</h2>
+  <p data-pid="7f1bd9">Mike’s fan bearing has a first small pit on its outer track. Each knock is tiny and lasts a fraction of a millisecond. In the plain spectrum the line at the outer-track rate is buried far below the 1× and its multiples. But each knock sets the bearing housing ringing at its own rate, about 3000 Hz, and the ringing dies before the next knock. So the shaking near 3000 Hz is a ringing tone swelling to a peak at every knock: a tone times an outline.</p>
+  <p data-pid="3667eb">A product in time is a blend in frequency, the other half of 32d1’s rule. The outline is a train of equal blips, and a train is a comb of lines at its rate and every multiple (32phys76). Blended with the ringing tone, the comb sits as a hump of lines round 3000 Hz, spaced at the knock rate, too crowded to read by eye.</p>
+  <pre class="lines" data-k="ember" data-label="this page: taking the outline">
+\text{keep } 2000 \text{ to } 5000 \text{ Hz} @@ drops 1×, mesh and the rest
+\text{fold the negative half up, smooth} @@ the outline remains
+\text{spectrum of the outline} @@ 
+\htmlClass{new}{\text{lines at } 88.1,\ 176.2,\ 264.3 \text{ Hz}} @@ the outer-track rate and its multiples
+  </pre>
+  <p data-pid="3bb31d">From here on, the <i>outline spectrum</i> is the spectrum of the outline left after keeping only the ringing band, folding the signal up and smoothing it. It shows a bearing pit months before the plain spectrum does, and its lines name the track by footing 3.</p>
+  <p data-pid="848af3">Outline technique: <b>a pit knocks at its fault rate and each knock rings the housing at its own high rate, so keep only a band round that ringing rate, fold the signal up and smooth it to get the outline, and read the outline’s spectrum: its lines stand at the fault rate and its multiples, free of the low rates that bury them in the plain spectrum.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·inde.4.1</span><span class="ph understand">understand</span>Why does keeping only a high band and taking its outline show a knock rate that the plain spectrum hides?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32inde5">
+  <h2 class="sthead"><span class="stno">32inde5</span>A Level Watched Over Months</h2>
+  <p data-pid="835b3d">Mike logs the fan each month: the square-mean root speed overall (16meas34), the outline spectrum’s line at the outer-track rate, and the full spectrum. A level alone says little; the same reading may be normal for one machine and bad for another. So each machine’s first months in good order give its own starting level, from here on its <i>baseline</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the fan’s outline line, as multiples of its baseline">
+1.0,\ 1.1,\ 1.2,\ 2.4,\ 4.8 @@ months one to five
+20 \log_{10} 2 \approx 6 \text{ dB} @@ each doubling (32elec5)
+\text{alert at } 2\times \text{ the baseline} @@ month four
+\htmlClass{new}{\text{alarm at } 4\times} @@ month five: plan the change
+  </pre>
+  <p data-pid="cbadbf">A common rule sets an alert at about twice a machine’s baseline and an alarm at about four times (not yet revisited). A bearing’s failure tends to pass through stages: first the outline line alone, then the plain fault lines with sidebands, then a raised hump of noise and a rising 1×, and at last the overall level climbs, just before it seizes. The gap between checks must sit inside that warning (30logi63); machines that cannot wait a month carry fixed sensors read every few seconds.</p>
+  <p data-pid="f5b987">Trend technique: <b>log each machine’s overall level and its fault lines at the same points every time, compare each with that machine’s own baseline, raise an alert at about twice and an alarm at about four times, and read which stage a fault has reached from which lines have risen; check often enough to fall inside the warning.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·inde.5.1</span><span class="ph understand">understand</span>Why is each reading compared with the machine’s own baseline rather than with one fixed level, and what does the order in which lines rise tell?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32inde6">
+  <h2 class="sthead"><span class="stno">32inde6</span>Weights Placed by Arrows, in One Plane or Two</h2>
+  <p data-pid="4d5fd5">Randy balances a fan wheel in its own bearings. 14meas46 scaled a trial weight placed opposite the heavy spot and said that one placed off that line needs arrows. The analyser gives them: a once-a-turn mark on the shaft fires a sensor, and the 1× shadow of the shaking (32a3, 32phys85) has a size and an angle from that mark, so each reading is an arrow (26elec1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: one plane, by arrows">
+O = 6.0\angle 40^\circ \text{ mm/s} @@ as found
+10 \text{ g at } 0^\circ:\ \ R = 8.7\angle 63^\circ @@ with a trial weight
+E = R - O = 4.0\angle 100^\circ @@ what 10 g at 0° does
+C = -\tfrac{O}{E} \times 10 \text{ g} @@ the weight that undoes O
+\htmlClass{new}{C = 15 \text{ g} \angle 120^\circ} @@ take the trial off, fit this
+  </pre>
+  <p data-pid="6beae2">The trial made things worse, and that does not matter: its effect, read as an arrow, fixes how the rotor answers a gram at any angle, since moving a weight round turns its effect by the same angle. From here on, a rotor’s <i>answer number</i> is the effect of one gram at nought degrees, an arrow.</p>
+  <p data-pid="9a0935">A long rotor shakes at both bearings, and a weight in either end plane moves both readings. Two trial runs, one weight in each plane, give four answer numbers. The cure is the pair of weights that undoes both readings at once, two statements in two unknowns (5g8), with arrows for numbers.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two planes">
+a_{11}C_1 + a_{12}C_2 = -O_1 @@ near bearing
+a_{21}C_1 + a_{22}C_2 = -O_2 @@ far bearing
+\htmlClass{new}{\text{solve for the two weights}} @@ arrows throughout
+  </pre>
+  <p data-pid="978235">How good is good enough? A balance grade G is the leftover heavy spot’s offset times the turning rate in radians a second, in mm/s; fans and pumps are usually held to G 6.3. The leftover allowed, in gram millimetres, is 9549 G times the rotor’s mass in kilograms over its turns a minute (not yet revisited).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the fan wheel, 50 kg at 1475 a minute">
+\tfrac{9549 \times 6.3 \times 50}{1475} \approx 2040 \text{ g mm} @@ in all
+\htmlClass{new}{1020 \text{ g mm a plane}:\ 2.5 \text{ g at } 400 \text{ mm}} @@ split between two planes
+  </pre>
+  <p data-pid="6b3b2f">Arrow-balance technique: <b>read the 1× shaking as an arrow against a mark on the shaft, add a trial weight, and take the change as the rotor’s answer to that weight; the cure is minus the reading over the answer, times the trial weight; for two planes, one trial in each gives four answers, and the two weights come from two straight statements; stop when the leftover is inside the grade for that machine.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·inde.6.1</span><span class="ph understand">understand</span>Why does one trial weight at any angle fix the cure, and why does a long rotor need a trial in each of two planes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32inde7">
+  <h2 class="sthead"><span class="stno">32inde7</span>Two Shafts in Line When Hot</h2>
+  <p data-pid="b151f5">Sarah lines up a motor with a hot-water pump. 21meas4 read a coupling’s rim and face; but a face reading is spoiled when a shaft floats a little along its length. So she clamps a dial on each shaft reading the rim of the other, at two planes 200 mm apart, and turns both shafts together. A laser kit does the same with a beam from one shaft to a sensor on the other. Half each rim swing is the offset at that plane (21meas3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the motor’s line, against the pump’s">
+\text{plane A (pump end): } 0.10 \text{ low} @@ mm
+\text{plane B, } 200 \text{ mm back: } 0.30 \text{ low} @@ 
+\text{slope} = \tfrac{0.20}{200} = 0.001 @@ falling toward the motor
+\text{front feet, } 300 \text{ back: } 0.10 + 0.30 = 0.40 @@ 
+\htmlClass{new}{\text{rear feet, } 700 \text{ back: } 0.10 + 0.70 = 0.80} @@ cold shims
+  </pre>
+  <p data-pid="37a0bc">Lined up cold is not lined up running. The pump’s body warms by about 80 K and its shaft centre is 300 mm above its feet; the motor warms by about 40 K with its centre 250 mm up. Steel grows by about 12 millionths of its length for each degree, its growth figure (12rail).</p>
+  <pre class="lines" data-k="ember" data-label="this page: growth when running">
+\text{pump: } 12 \times 10^{-6} \times 300 \times 80 = 0.29 \text{ mm} @@ 
+\text{motor: } 12 \times 10^{-6} \times 250 \times 40 = 0.12 \text{ mm} @@ 
+\htmlClass{new}{\text{set the motor } 0.17 \text{ high cold}:\ 0.57,\ 0.97} @@ shims front and rear
+  </pre>
+  <p data-pid="9a34c6">Before any of this she checks each foot for rocking: with the other bolts tight, she slackens one and watches a dial at that foot. A foot that lifts more than a few hundredths of a millimetre is shimmed first, or the frame twists as the bolts are drawn down. The work is done when offset and slope fall inside a table set by speed; tighter for faster shafts (not yet revisited). Left out of line, it shows as 2× and axial 1× (footing 2) and a warm coupling (footing 9).</p>
+  <p data-pid="fb0e2d">Running-line technique: <b>read each shaft’s rim from the other at two planes, or by laser; half the swing at each plane is the offset there, the two offsets give the line, and each foot’s shim is the offset plus the slope times its distance; first cure any rocking foot, then add each machine’s growth when running, its warming times its shaft height times the growth figure, so the shafts meet in line when hot.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·inde.7.1</span><span class="ph understand">understand</span>Why are two machines set out of line when cold, and how do two offsets at two planes fix the shims at every foot?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32inde8">
+  <h2 class="sthead"><span class="stno">32inde8</span>Wear Metal Read in the Oil</h2>
+  <p data-pid="2db204">Claire sends a small bottle of oil from a kiln gearbox to a laboratory every month, drawn while it runs warm, from the same point ahead of the filter each time. A spectrometer sparks a drop between a turning carbon disc and a rod; each metal glows at its own colours, and their brightness gives its share in parts per million by mass. Iron points to gears and shafts, chromium to bearing steel, copper to bronze cages and bushes, silicon to dust getting past a seal.</p>
+  <pre class="lines" data-k="ember" data-label="this page: iron in a 176 kg oil fill">
+20 \to 45 \text{ mg/kg in } 500 \text{ h} @@ 
+25 \times 176 = 4400 \text{ mg} @@ iron shed
+\htmlClass{new}{4400 \div 500 \approx 9 \text{ mg an hour}} @@ last term about 1
+  </pre>
+  <p data-pid="61d26a">A rate, not a level, is the warning: the same 45 means little after five years and much after five weeks. Oil topped up or changed dilutes the reading, so the rate counts what was added. The spark cannot fully burn particles larger than a few micrometres (not yet revisited), so the large pieces that mark a fast failure are counted another way: by a magnet that pulls them onto a glass slide for a microscope, or by the magnet plug of 30logi63.</p>
+  <p data-pid="76fcdd">Cleanliness is counted too. A counter gives three code numbers for the particles in each millilitre at or above three sizes, and each step up in a code is twice as many particles. Water and the oil’s thickness are read in the same bottle.</p>
+  <p data-pid="40e457">Oil-reading technique: <b>draw oil the same way at the same point each time, read each wear metal in parts per million by its own glow, turn the rise into a mass shed per hour using the oil’s mass and what was added, and watch the rate; catch large particles by magnet and microscope, since the spark misses them, and track cleanliness by codes that double at each step.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·inde.8.1</span><span class="ph understand">understand</span>Why is the rate at which a metal rises in the oil a better warning than its level, and what does the spark reading miss?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32inde9">
+  <h2 class="sthead"><span class="stno">32inde9</span>Hot Spots Compared Like With Like</h2>
+  <p data-pid="d627fc">Evita scans a switchboard and the motors of a conveyor line with a thermal camera (17meas74), with the glow share set for each surface. One feeder’s three bolted joints read 41, 42 and 53 °C while it carries 60% of its full current. A joint’s worth is judged against its like neighbours under the same load, not against the room.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one joint against its neighbours">
+53 - 42 = 11 \text{ K above the like joint} @@ 
+\text{heat in a joint grows as current squared} @@ 
+11 \div 0.6^2 \approx 31 \text{ K} @@ at full current
+\htmlClass{new}{\text{repair at once}} @@ over about 15 K
+  </pre>
+  <p data-pid="ffb871">A common scale calls a rise of up to about 3 K over a like part a possible fault, 4 to 15 K a probable one, and over 15 K one for urgent repair (not yet revisited). Scans are made at a good share of full load, since a lightly loaded joint hides its fault. On machines the camera finds a bearing housing hotter than its partners, a coupling warmed by misalignment, a steam trap passing steam, and a kiln shell hot where its lining has worn.</p>
+  <p data-pid="594d43">Like-with-like technique: <b>scan at a good share of full load, compare each part with like parts under the same load and duty, scale a rise found at part load up by the square of full current over present current, and rank the repair by the corrected rise; set the glow share for each surface.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·inde.9.1</span><span class="ph understand">understand</span>Why is a joint judged against its like neighbours under the same load, and why is a rise found at part load scaled up by the square of the current?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32inde10">
+  <h2 class="sthead"><span class="stno">32inde10</span>Moves to Watch Out For</h2>
+  <p data-pid="e165f8">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{lines } 0.1 \text{ Hz apart from a } 1 \text{ s record}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; lines are one over the record apart: ten seconds at least (32inde1)
+\text{sidebands } 9.27 \text{ apart, so the pinion}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the spacing names the shaft: 9.27 is the wheel’s rate (32inde2)
+\text{outer-track fault at } 4\times\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; bearing rates fall between whole multiples: 3.585× here (32inde3)
+\text{no line at the fault rate, so sound}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; early knocks hide in the plain spectrum; read the outline spectrum (32inde4)
+\text{trial weight scaled by size alone}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the effect is an arrow; divide arrows (32inde6)
+\text{lined up cold, so lined up running}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; add each machine’s growth when hot before shimming (32inde7)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·inde.10.1</span><span class="ph understand">understand</span>Which move above reads a gear fault’s sidebands against the wrong shaft, and how does their spacing name the right one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">32·inde.11.1</span><span class="tagq">do</span>Given a bearing’s ball count, ball width, centre circle and shaft rate, find its four fault rates and choose a top rate and line count that show the inner-track rate with its sidebands parted.</div>
+  <div class="chq"><span class="chid">32·inde.11.2</span><span class="tagq">make</span>Make up a rotor’s reading as an arrow and a trial weight’s effect, find the correcting weight, and check by adding arrows that the correction leaves nothing.</div>
+  <div class="chq"><span class="chid">32·inde.11.3</span><span class="tagq">converse</span>A pitted bearing raises lines at its fault rates. Decide whether lines near those rates prove a pitted bearing, and name what else could put lines there.</div>
+  <div class="chq"><span class="chid">32·inde.11.4</span><span class="tagq">edge</span>Say what happens to the outline method on a machine that turns very slowly, and what limits it there.</div>
+  <div class="chq"><span class="chid">32·inde.11.5</span><span class="tagq">open</span>Machines may one day judge their own spectra and order their own parts. Say what such a watcher would most often get wrong, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r32stat5.html">← 32·stat5 · how close is the bell approximation?</a><a href="r32concl.html">32·∎ · a periodic function is the sum of its shadows →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="4a55c4">Watching machines this way is <b>condition monitoring</b> or <b>predictive maintenance</b>, by <b>vibration analysis</b> with a <b>data collector</b> on a <b>route</b>, or by <b>online monitoring</b>. The top rate is <b>Fmax</b>, the lines the <b>resolution</b> or <b>lines of resolution</b>, the filter an <b>anti-aliasing filter</b>, the taper a <b>Hann window</b> against <b>spectral leakage</b>; the spectrum comes from the <b>fast Fourier transform</b>. 1× is the <b>running speed</b> or <b>synchronous</b> component; the mesh rate is the <b>gear mesh frequency</b>, the side lines <b>sidebands</b> from <b>amplitude modulation</b>. The bearing rates are the <b>fundamental train frequency</b> (FTF, the cage), the <b>ball pass frequency outer</b> (BPFO) and <b>inner</b> (BPFI), and the <b>ball spin frequency</b> (BSF); r is d/D, the <b>pitch diameter</b> D, and the angle the <b>contact angle</b>; the shared bearing here is a <b>6205</b>. The outline spectrum is <b>envelope analysis</b> or <b>demodulation</b>, the hump the <b>haystack</b> round a <b>structural resonance</b>; related meters are the <b>shock pulse method</b>, <b>spike energy</b> and <b>PeakVue</b>. The stages are the <b>four stages of bearing failure</b>, the time a <b>P-F interval</b>; the baseline and levels are <b>alert</b> and <b>alarm</b> limits, with overall severity in <b>ISO 20816</b>. Balancing in place is <b>field balancing</b> by the <b>influence coefficient method</b>, one plane <b>static</b> and two planes <b>dynamic balancing</b>, the mark a <b>keyphasor</b> or <b>tachometer</b> reference; the grade is the <b>balance quality grade</b> of <b>ISO 21940-11</b> (once ISO 1940-1), the leftover the <b>permissible residual unbalance</b>. Two dials reading each other is the <b>reverse dial</b> or <b>reverse indicator method</b>, the laser kit <b>laser shaft alignment</b>, the rocking foot <b>soft foot</b>, the growth <b>thermal growth</b> and its allowance <b>cold alignment targets</b> or <b>offsets</b>. Oil reading is <b>oil analysis</b> or <b>tribology</b>; the spark instrument a <b>rotating disc electrode atomic emission spectrometer</b>, the magnet and slide <b>analytical ferrography</b> with a <b>ferrograph</b>, the count codes <b>ISO 4406</b>. The camera work is <b>infrared thermography</b>, the scale <b>delta-T</b> criteria such as those of <b>NETA</b>, and the correction <b>load correction</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="adb798">James Cooley and John Tukey published the fast transform in 1965, and portable analysers and route collectors spread through plants in the 1970s and 1980s. The shock pulse method came from Sweden in the late 1960s (not yet revisited). E. L. Thearle set out field balancing in two planes by influence numbers in 1934 (not yet revisited). Spectrographic oil analysis began on American railways in the late 1940s (not yet revisited); Vernon Westcott and colleagues developed ferrography in the early 1970s (not yet revisited). Laser shaft alignment kits reached the market in the 1980s (not yet revisited). Commercial thermal cameras for plant inspection appeared in the 1960s (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

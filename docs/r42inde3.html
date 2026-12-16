@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·inde3 · Which Server Should Take the Next Customer, and Which Lift Should Come?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42inde2.html">← 42·inde2 how do you order jobs when each changeover depends on the last?</a><a href="r42inde4.html">next: 42·inde4 how do you plan stock down a chain of warehouses? →</a></p>
+  <div class="tags"><span class="tag vcls">service systems</span><span class="tag inde">42·inde3 · industrial engineering</span></div>
+  <h1>Which Server Should Take the Next Customer, and Which Lift Should Come?</h1>
+  <p data-pid="ff96ee">Which server should take the next customer, and which lift should come? A bank of lifts in a tower, a room of agents answering a phone line and a counter with a queue of people all face the same choice many times an hour: this one waiting, that one free, who goes to whom. This page draws the waiting and the serving as the two sides of a graph (42a3). It sends a lift by the length of the path it still has to run, matches many calls to many cars at once by 6logi7’s cheapest fair assignment, and groups riders by floor at the lobby to shorten 30logi33’s round trip. Then it routes phone calls to agents along links of skill with 42e’s growing paths, orders a single queue by class and by length of job, looks at the wait as it is felt, and hands out return times in place of a line. 31logi has already shown why one shared line beats a line at every counter; here the line is shared, and the question is its order and its routing.</p>
+  <p class="gesture" data-pid="a23682">Put the waiting on one side and the servers on the other, and link each pair that can work together, weighted by how long it takes. Choose a matching, not a string of separate nearest choices. Then remember that a rule about order moves waiting between people, and only felt waiting can be shortened without more service.</p>
+</header>
+
+<section class="class step" data-step="42inde31">
+  <h2 class="sthead"><span class="stno">42inde31</span>The Car Whose Path Reaches the Call First</h2>
+  <p data-pid="6a2a9d">Terry runs the lifts of an office building with ten floors above the lobby and three cars, A, B and C. A computer in the machine room, the group controller, reads every button pressed on a landing and every button pressed inside a car, and the position, direction and load of each car. A press on a landing, from here on a <i>hall call</i>, says a floor and a direction; a press inside a car says only where its riders want to go.</p>
+  <p data-pid="af77df">Someone on floor 6 presses down. Car A is at floor 2 going up, with riders for 5 and 8. Car B is at floor 9 going down, with a rider for the lobby. Car C stands empty at the lobby. A car keeps going in its direction while it has stops ahead, and only then turns. From here on, a car’s <i>booked path</i> is the walk along the floors (42a2) that it must still make in that order. The car runs a floor in about 1.5 s at speed, and each stop, slowing, doors, riders and starting again, costs about 10 s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s three cars and the call at 6, going down">
+A:\ 2 \to 5 \to 8 \to 6 @@ up first, then back
+A:\ 8 \times 1.5 + 2 \times 10 = 32 \text{ s} @@ 8 floors, 2 stops on the way
+B:\ 9 \to 6:\ 3 \times 1.5 = 4.5 \text{ s} @@ already passing, going down
+C:\ 0 \to 6:\ 6 \times 1.5 = 9 \text{ s} @@ and then it must turn
+\htmlClass{new}{\text{B takes the call}} @@ least time along its path
+  </pre>
+  <p data-pid="288689">Car A is nearest in floors but worst in time: the call lies behind its turn. Car B passes floor 6 going the right way. The controller does not ask which car is nearest; it asks which car’s booked path reaches the call soonest, with stops counted. A weighing device under the car floor tells it when a car is nearly full, and a full car is left out of the choice and passes landing calls by.</p>
+  <p data-pid="5dffa3">Arrival technique: <b>for each car, lay out its booked path, the floors it must still visit in its present direction and then after its turn; its time to a hall call is the floors run along that path to the call times the time per floor, plus the booked stops before it times the time per stop; a call going the car’s way on the path ahead is met as the car passes, a call behind or the other way waits for the turn; leave out full cars and give the call to the car of least time</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·inde3.1.1</span><span class="ph understand">understand</span>Why is the nearest car not always the one that reaches a hall call first, and what does the controller add up instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42inde32">
+  <h2 class="sthead"><span class="stno">42inde32</span>Several Calls Matched at Once</h2>
+  <p data-pid="4032ec">At the end of a meeting three landing calls, at 4, 7 and 9, come in within a second. Terry’s controller works out each car’s time to each call along its booked path. Calls are one side of a two-sided graph and cars the other; every link carries a time.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>time in seconds</th><th>car A</th><th>car B</th><th>car C</th></tr>
+    <tr><th>call at 4</th><td>4</td><td>6</td><td>20</td></tr>
+    <tr><th>call at 7</th><td>5</td><td>15</td><td>12</td></tr>
+    <tr><th>call at 9</th><td>9</td><td>16</td><td>30</td></tr>
+  </table></div>
+  <p data-pid="6c755f">Taken one by one, in the order they came, each call grabs its quickest free car: 4 takes A, 7 takes C, 9 is left with B. Matched all at once by 6logi7’s cheapest fair assignment, the times are lower in total, and the longest wait is shorter as well.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one by one, against all at once">
+4{:}A,\ 7{:}C,\ 9{:}B:\ 4 + 12 + 16 = 32 @@ each call its quickest free car
+\text{rows less least: } (0,2,16),\ (0,10,7),\ (0,7,21) @@ 6logi7
+\text{columns less least: } (0,0,9),\ (0,8,0),\ (0,5,14) @@ 
+\htmlClass{new}{4{:}B,\ 7{:}C,\ 9{:}A:\ 6 + 12 + 9 = 27} @@ a fair assignment on the zeros
+  </pre>
+  <p data-pid="95762a">Here each car takes one new call, which spreads the work. A real controller lets a car take several, and weighs not only the caller’s wait but the delay the new stop adds for riders already inside. It works the whole matching again every second or so, as cars move and calls come in. Controllers that light the chosen car’s lantern on the landing at once, so people can walk to it, must keep that choice; those that light it only as the car arrives can still change their mind.</p>
+  <p data-pid="61bd1d">Matched-dispatch technique: <b>when several hall calls wait, set calls against cars, weight each link by the car’s time to the call along its booked path, with the delay it adds for riders already aboard, and choose the cheapest matching, not the quickest car for each call in turn; work the matching again as cars move, keeping any choice already shown to the people waiting</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·inde3.2.1</span><span class="ph understand">understand</span>Why can giving each call in turn its quickest free car cost more in total than matching all the calls at once?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42inde33">
+  <h2 class="sthead"><span class="stno">42inde33</span>Riders Grouped by Floor at the Lobby</h2>
+  <p data-pid="b99ab5">Sarah’s tower has the morning rush of 30logi33: twelve floors, ten riders a car, each bound for a floor at random. Each car stops about seven times, and its round trip takes about 136 s. Six cars send one every 23 s or so.</p>
+  <p data-pid="3ef5eb">She replaces the up and down buttons in the lobby with keypads. Each rider keys a floor before boarding, and the screen answers with a car’s letter. Riders are one side, cars the other, and each car can take ten: a car is ten seats on its side, as 42econ33 gave a school of k seats k copies. The controller links riders to a car only if their floors lie in the small group that car is serving on this trip. From here on, <i>grouping by floor</i> is this matching of riders to cars by destination, made before anyone boards.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s cars, each serving three floors a trip">
+S = 3\big(1 - (\tfrac23)^{10}\big) \approx 2.95 @@ stops, by 30logi33
+(2.95 + 1) \times 10 \approx 40 \text{ s} @@ stops and the lobby
+2 \times 7.5 \times 1.4 \approx 21 \text{ s} @@ run, averaged over the four groups
+21 + 40 + 24 = 85 \text{ s} @@ with 24 s in and out
+\htmlClass{new}{10 \times \tfrac{300}{85} \approx 35} @@ a car carries in five minutes, not 22
+  </pre>
+  <p data-pid="1a3697">The round trip falls because each car stops at fewer floors. The count is generous: a rider who would have boarded the first car now waits for the car of her group, cars do not all fill, and lunch hour sends people both ways. Makers claim gains well short of this sum, though still large in a rush. Group technique: <b>at the lobby, take each rider’s floor before boarding and match riders to cars so each car serves a small group of floors on its trip; fewer stops a trip shorten the round trip of 30logi33 and raise what the bank carries, at the price of riders waiting for their own group’s car</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·inde3.3.1</span><span class="ph understand">understand</span>How does grouping riders by floor before they board shorten a lift’s round trip, and what does a rider give up for it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42inde34">
+  <h2 class="sthead"><span class="stno">42inde34</span>Calls and Agents Linked by Skills</h2>
+  <p data-pid="f3297e">Evita runs a phone line for a maker of garden tools. A switch called the call distributor answers every call, plays a short menu, and tags the call by what the caller pressed: billing, repairs, or service in French. Each agent is logged in with a list of the tags she can handle.</p>
+  <p data-pid="6f9e76">Three calls wait, in this order: billing, French, repairs. Three agents come free together. Joy handles French and billing, Randy billing and repairs, Jean billing only. Calls are one side, agents the other, and a link joins a call to every agent with its skill.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s three calls">
+\text{billing} \to \text{Joy} @@ oldest call, longest-free agent
+\text{French}:\ \text{only Joy, now busy} @@ stuck
+\text{French}\!-\!\text{Joy}\!-\!\text{billing}\!-\!\text{Jean} @@ a growing path (42e3)
+\htmlClass{new}{\text{French}{:}\text{Joy},\ \text{billing}{:}\text{Jean},\ \text{repairs}{:}\text{Randy}} @@ all three served
+  </pre>
+  <p data-pid="add5f9">Handing the oldest call to any free agent who can take it spent Joy, the only French speaker, on a call Jean could have taken. Swapping along the growing path frees her. Distributors use two quick rules that steer away from that trap. When a call arrives and several agents can take it, give it to the agent with the fewest skills, keeping the widely skilled free. When an agent comes free and several calls wait, she takes the oldest of the calls that only she, or few others, can serve.</p>
+  <p data-pid="917c73">Each skill also carries a level, and a call that has waited too long widens its search to agents of a lower level, or to a second team. From here on, <i>routing by skill</i> is this matching of calls to agents along links of skill. Routing technique: <b>link each waiting call to every free agent whose skills cover it; when many wait and many are free, take a largest matching, growing it along alternating paths (42e3), and break ties by age of call; when one call or one agent comes at a time, keep the agents with most skills free for the calls that only they can take, and widen a call’s links after a set wait</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·inde3.4.1</span><span class="ph understand">understand</span>Why should a call usually go to the free agent with the fewest skills that cover it, and what does a largest matching do that a first-come rule may not?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42inde35">
+  <h2 class="sthead"><span class="stno">42inde35</span>Who Goes First at One Counter</h2>
+  <p data-pid="883b0a">Claire runs the counter of a tool-hire depot with one shared line, as 31logi recommends. Three people wait. Two are returning a tool, about 1 minute each. One is hiring a floor sander, with forms and a deposit, about 6 minutes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s three customers, waits before service">
+\text{hire first: } 0 + 6 + 7 = 13 \text{ min} @@ 
+\htmlClass{new}{\text{returns first: } 0 + 1 + 2 = 3 \text{ min}} @@ shortest first
+\text{each job ends at the same total, } 8 \text{ min} @@ the counter’s work is unchanged
+  </pre>
+  <p data-pid="c50fe8">10logi26 showed that when every service takes the same time, order only moves the waiting. When services differ, order changes the total: each job’s time is waited by everyone behind it, so short jobs first give the least total wait. Where one waiting minute costs more than another, as a delivery driver whose lorry blocks the yard, divide each job’s cost per minute of waiting by its service time and serve the largest first.</p>
+  <p data-pid="ebd83b">Strict priority can leave a long job waiting without end. Shops cap it: a class of short jobs gets its own server, as the quick tills of a supermarket do, or a job’s priority rises the longer it waits. From here on, a <i>priority class</i> is a group of customers served by its own rule or its own server. Order technique: <b>at one shared line, serving the shortest jobs first gives the least total wait; when waits cost differently, serve in order of cost per waiting minute over service time; give short jobs a server of their own, or raise a job’s priority as it waits, so that long jobs are not held back for ever</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·inde3.5.1</span><span class="ph understand">understand</span>Why does serving shorter jobs first lower the total wait at a counter, and how can a long job be kept from waiting without end?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42inde36">
+  <h2 class="sthead"><span class="stno">42inde36</span>The Wait as It Is Felt</h2>
+  <p data-pid="2dcb01">Mike manages a passport photo and print shop. Customers who walk in and see a crowd with no sign of order often leave, though the wait would be short. He installs a ticket dispenser at the door and a screen that calls numbers to the counters and shows the expected wait, worked out from the line ahead and the recent service times.</p>
+  <p data-pid="a9ed30">From here on, the <i>felt wait</i> is how long the wait seems to the person in it, beside the time a clock shows. Studies of waiting find the felt wait longer when the time is empty, when its length is unknown or unexplained, when others seem to be served out of turn, and before service starts rather than after.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what lengthens a felt wait, and Mike’s answers">
+\text{empty time} @@ a form to fill in while waiting
+\text{unknown length} @@ the screen shows the expected wait
+\text{out of turn} @@ numbered tickets, one line
+\htmlClass{new}{\text{before service starts}} @@ a greeting at the door
+  </pre>
+  <p data-pid="943e7d">None of these changes the clock wait. Each is cheap beside another server, and each changes how customers judge the shop. Mike checks the screen’s estimate against the real waits each week, since a promise that is broken lengthens the felt wait more than no promise. Felt-wait technique: <b>besides cutting the clock wait, shorten the felt wait: fill empty time with something useful to the service, say how long the wait will be and why, keep the order visibly fair with one line or numbered tickets, and start the service early with a first contact; then keep the stated waits honest</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·inde3.6.1</span><span class="ph understand">understand</span>What makes a wait feel longer than the clock shows, and why must a displayed wait be checked against the real ones?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42inde37">
+  <h2 class="sthead"><span class="stno">42inde37</span>A Return Time Instead of a Line</h2>
+  <p data-pid="507e9d">Sarah runs a water ride at a theme park that carries 1200 riders an hour. She keeps a share of the seats, 70 parts in 100, for riders holding a return time, sold free from a kiosk by the entrance in windows of a quarter of an hour; the rest go to the standby line. From here on, a <i>return window</i> is a stretch of time in which a ticket holder may come back and board through a short line of her own.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s return windows">
+1200 \times 0.7 = 840 \text{ an hour} @@ seats kept for returns
+840 \div 4 = 210 \text{ a window} @@ a quarter of an hour each
+210 \div 0.9 \approx 233 \text{ tickets} @@ one holder in ten does not return
+\htmlClass{new}{1200 - 840 = 360 \text{ an hour standby}} @@ plus any seats returns leave empty
+  </pre>
+  <p data-pid="9c1530">Tickets go out window by window, in time order, until the day is full. As 10logi26 found, nobody boards sooner on the whole: the ride carries the same 1200 an hour. The ticket holders spend their wait in a café or on another ride. The standby line moves at only 360 an hour, so its wait, the line over that rate (10logi21), grows threefold, and the sign at its end must say so. The same idea serves a restaurant’s buzzing pager and a phone line’s offer to ring a caller back when an agent is nearly free.</p>
+  <p data-pid="0b57e6">Return technique: <b>keep a share of capacity for return windows; issue tickets for each window up to that share of what it serves, raised by the share of holders who do not come, and in time order; the standby line is served at what remains, so its wait lengthens by the inverse of that remaining share; the total waited is not cut, only moved to where it costs the waiter least</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·inde3.7.1</span><span class="ph understand">understand</span>Why does a return-time ticket not shorten the total wait at a ride, and what happens to the standby line when a large share of seats is kept for returns?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42inde38">
+  <h2 class="sthead"><span class="stno">42inde38</span>Moves to Watch Out For</h2>
+  <p data-pid="590e05">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{send the nearest car}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a call behind a car’s turn waits for its whole path; count the booked path (42inde31)
+\text{each call its quickest free car, in turn}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a matching of all calls at once can be cheaper in total (42inde32)
+\text{grouping by floor: the round trip, no other cost}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; riders wait for their own group’s car (42inde33)
+\text{the oldest call to the longest-free agent}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; that can spend a rare skill on a common call; look for a largest matching (42inde34)
+\text{serve the longest job first to clear it}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; each job’s time is waited by all behind it; shortest first (42inde35)
+\text{return tickets add riders an hour}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; they move the wait; the standby line slows (42inde37)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·inde3.8.1</span><span class="ph understand">understand</span>Which move above treats a choice of order as if it added service, and what does a change of order really do to the waiting?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·inde3.9.1</span><span class="tagq">do</span>Choose positions, directions and booked stops for three lifts, place several landing calls, write each car’s time to each call along its booked path, and find the cheapest matching.</div>
+  <div class="chq"><span class="chid">42·inde3.9.2</span><span class="tagq">make</span>Make up a phone line with a few skills and agents for which handing each call to the longest-free agent leaves a call unserved, and show the growing path that serves it.</div>
+  <div class="chq"><span class="chid">42·inde3.9.3</span><span class="tagq">converse</span>Serving the shortest jobs first gives the least total wait at one server. Decide whether a schedule with the least total wait must serve the shortest jobs first, when some jobs take equal time.</div>
+  <div class="chq"><span class="chid">42·inde3.9.4</span><span class="tagq">edge</span>Say what happens to the standby line when every seat of a ride is kept for return windows, and what happens when no one holding a ticket comes back.</div>
+  <div class="chq"><span class="chid">42·inde3.9.5</span><span class="tagq">open</span>How a lift controller should weigh the waits of people on landings against the delay to people already riding is still argued. Propose a weighting of your own and say how you would test it in a building.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42inde2.html">← 42·inde2 · how do you order jobs when each changeover depends on the last?</a><a href="r42inde4.html">42·inde4 · how do you plan stock down a chain of warehouses? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="cd65f7">A landing call is a <b>hall call</b>, a press inside a car a <b>car call</b>, and the computer that chooses cars the <b>group controller</b> or <b>group supervisory control</b>. A car that answers calls in its direction of travel works by <b>directional collective control</b>; choosing by time along the path is <b>estimated time of arrival</b> or <b>ETA dispatching</b>; the floor weighing device is <b>load weighing</b>, and a full car passing calls is <b>load bypass</b>. Lighting the chosen car at once is <b>immediate assignment</b> with a <b>hall lantern</b>. Grouping by floor at the lobby is <b>destination dispatch</b> or a <b>destination control system</b>; the cheapest fair assignment is the <b>assignment problem</b> solved by the <b>Hungarian method</b>, and the round trip and five-minute share are the <b>round-trip time</b> and <b>handling capacity</b>. Routing by skill is <b>skills-based routing</b>, done by an <b>automatic call distributor</b> (ACD) after an <b>interactive voice response</b> menu; giving a call to the least skilled agent that fits is a <b>least-skilled</b> or <b>specialist-first</b> rule, and widening the search with time is <b>skill expansion</b> or <b>overflow</b>. Shortest first is <b>shortest processing time</b> (SPT) order, the weighted rule <b>Smith’s rule</b> or the <b>cμ rule</b>, raising priority with age <b>aging</b>, and a priority class with its own server an <b>express lane</b>. The felt wait is <b>perceived waiting time</b>, studied as the <b>psychology of queuing</b>. A return window is a <b>virtual queue</b>, such as a ride reservation or <b>queue callback</b> on a phone line.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="4958b5">Harold Kuhn published the Hungarian method in 1955. Bassett Jones gave the probable number of stops of a lift in 1923. Leo Port of Sydney patented a destination dispatch scheme in the early 1960s, and Schindler sold the first widely installed system, Miconic 10, from about 1990. Wayne E. Smith proved the weighted shortest-first rule in 1956. David Maister set out the principles of the felt wait in 1985. Automatic call distributors spread through the 1970s and routing by skill through the 1990s. The Walt Disney Company brought in its FASTPASS return tickets in 1999.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

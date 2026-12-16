@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8·chme12 · How Much of a Furnace’s Fuel Becomes Useful Heat?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r08chme11.html">← 8·chme11 how does vapour condense, and how is heat handed to air or stored in brick?</a><a href="r08chme13.html">next: 8·chme13 how are liquid fuels made from gas, coal, tar sand or wood? →</a></p>
+  <div class="tags"><span class="tag vcls">heat transfer</span><span class="tag chme">8·chme12 · chemical engineering</span></div>
+  <h1>How Much of a Furnace’s Fuel Becomes Useful Heat?</h1>
+  <p data-pid="cc0269">How much of a furnace’s fuel becomes useful heat? A boiler raises steam, and a process furnace heats crude oil or a cracking feed in tubes. Both burn fuel in air, and both send part of the fuel’s heat up the chimney with the hot gas. This page counts where the heat goes, cools the stack with an economizer that warms the boiler’s water and an air preheater that warms the burner’s air, and then looks inside the firebox, where most of the heat reaches the tubes as glow, not by contact. It reads each with 5chem107’s extra air, 8chme1’s balance and duty, 8chme2’s steam table, 8chme4’s heat of reaction, 8meas5’s kelvin, 8f’s powers and 8i2’s powers below zero.</p>
+  <p class="gesture" data-pid="9b30a5">Draw a box round the furnace. Fuel heat goes in; the duty, the stack gas and a little from the casing go out. Every kilogram of air beyond what the flame needs is one more kilogram to warm and throw away, and every degree the stack gas is cooled before it leaves is heat kept. Inside the firebox, heat travels as glow from the hot gas to the tubes, by the fourth power of the kelvin temperature, cut down by how much of the gas the tubes can see and how much of the gas can glow at all.</p>
+</header>
+
+<section class="class step" data-step="8chme121">
+  <h2 class="sthead"><span class="stno">8chme121</span>Counting What Goes Up the Stack</h2>
+  <p data-pid="0adeb4">Mike’s boiler is the one 5chem107 read back from its smoke: it burns natural gas with 15% extra air. Each kilogram of methane gives out about 50 MJ as it burns, with its water left as vapour (8chme4). From here on, a fuel’s <i>heating value</i> is the heat one kilogram gives out burned completely, and a unit’s <i>efficiency</i> is its duty (8chme1) over the fuel’s heat.</p>
+  <p data-pid="4e8135">Draw a box round the boiler. Fuel heat goes in; the steam’s duty, the hot stack gas and a little heat through the casing go out. 5chem107 found about 17 kg of air for each kilogram of methane; with 15% extra that is about 19.6 kg, so 20.6 kg of gas leaves the stack. Stack gas holds about 1.1 kJ/kg for each degree above the air it came in as.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s boiler, per kg of fuel">
+20.6 \times 1.1 \times (200 - 20) \approx 4080 \text{ kJ} @@ stack at 200 °C, air at 20 °C
+4.08 \div 50 \approx 8.2\% @@ the stack loss
+\text{casing} \approx 1\% @@ from the maker’s tests
+\htmlClass{new}{100 - 8.2 - 1 \approx 91\%} @@ the efficiency
+  </pre>
+  <p data-pid="9bc2eb">From here on, the <i>stack loss</i> is the heat the stack gas carries out, as a share of the fuel’s heat. Efficiency can be found two ways: the steam’s duty over the fuel’s heat, or 100% less the losses. The second needs only the stack’s temperature and its oxygen, so a plant reads it every hour, and it shows where the heat went.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the same boiler with 50% extra air">
+17 \times 1.5 + 1 = 26.5 \text{ kg of gas} @@ 
+26.5 \times 1.1 \times 180 \approx 5250 \text{ kJ} @@ 
+\htmlClass{new}{5.25 \div 50 \approx 10.5\%} @@ two points more lost
+  </pre>
+  <p data-pid="b1617f">Too little air leaves fuel unburned (5chem107), so a meter in the stack reads oxygen all the time and trims the air damper, to about 2% or 3% oxygen for gas. A refinery’s <i>fired heater</i>, from here on a furnace that heats a process stream flowing through its tubes, keeps the same books with oil in the tubes instead of water. If the water vapour were condensed it would give about 5.5 MJ more, so a heating value that counts it is about 55.5 MJ/kg, and an efficiency must say which value it uses. Stack-loss technique: <b>a furnace’s efficiency is its duty over the fuel’s heat, or 100% less its losses; the stack loss is the stack gas’s mass for each kilogram of fuel, times its heat for each degree, times its rise above the incoming air, over the heating value; extra air adds mass to every kilogram of stack gas, so it is kept as low as burns the fuel completely, trimmed by reading the oxygen in the stack</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·chme12.1.1</span><span class="ph understand">understand</span>Why does extra air beyond what the flame needs lower a furnace’s efficiency, and why is efficiency usually found from the losses rather than from the duty?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8chme122">
+  <h2 class="sthead"><span class="stno">8chme122</span>Feedwater Warmed by the Stack: The Economizer</h2>
+  <p data-pid="177f65">Evita’s boiler boils water at 10 bar, 180 °C (8chme2). The gas leaving its steam-raising tubes cannot be cooler than the water it heats, and in practice it leaves them at about 350 °C. Her feedwater, though, comes in at 105 °C, well below boiling. So a bank of finned tubes stands in the duct to the stack, and the feedwater passes through it before it reaches the boiler. From here on, an <i>economizer</i> is such a bank, which warms the feedwater with heat the stack would have lost.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s economizer, per kg of fuel">
+20.6 \times 1.1 \times (350 - 150) \approx 4530 \text{ kJ} @@ stack cooled to 150 °C
+\htmlClass{new}{4.53 \div 50 \approx 9 \text{ points of efficiency}} @@ 
+\text{steam} \approx 45\,000 \div (2778 - 440) \approx 19 \text{ kg} @@ feedwater heat content from the table
+4530 \div (19 \times 4.18) \approx 57 \text{ degrees} @@ water leaves near 162 °C, still below boiling
+  </pre>
+  <p data-pid="5d38e1">Check that the feedwater does not boil inside the economizer: steam pockets there would block the flow and hammer the pipes. Here it leaves about 18 degrees short of boiling.</p>
+  <p data-pid="c789cb">How cool may the stack go? Fuel oil and coal carry sulfur, which leaves as an acid vapour; below about 120 °C to 150 °C it condenses on cool metal and eats it, so their stacks are held above that. Natural gas has almost no sulfur and can go lower. A <i>condensing boiler</i>, from here on one whose last tubes run below about 55 °C, condenses the water vapour itself and wins back part of the 5.5 MJ of footing 1; its last tubes and drains are stainless steel or plastic, because the condensed water is mildly acid.</p>
+  <p data-pid="bd078d">Economizer technique: <b>where the gas leaving a boiler’s steam-raising tubes is hotter than the incoming feedwater, pass the feedwater through finned tubes in the stack duct so it takes up heat the stack would have lost; the gain in efficiency is the stack gas’s heat over the drop in stack temperature, as a share of the fuel’s heat; keep the water below boiling there, and keep the metal above the temperature at which the stack gas’s acid or water condenses, unless the unit is built to condense it</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·chme12.2.1</span><span class="ph understand">understand</span>What limits how far an economizer may cool a stack, and why does it matter whether the fuel carries sulfur?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8chme123">
+  <h2 class="sthead"><span class="stno">8chme123</span>Burner Air Warmed by the Stack: The Air Preheater</h2>
+  <p data-pid="c12d59">Randy’s fired heater warms crude oil that already arrives at 250 °C, on its way to a distillation column. The gas cannot be cooled below the oil it heats, so it leaves the heater’s tubes at about 380 °C, and there is no feedwater to warm. So the stack heat goes back to the burners instead: the incoming air is warmed by the outgoing gas.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s air preheater, per kg of fuel">
+20.6 \times 1.1 \times (380 - 180) \approx 4530 \text{ kJ} @@ given up by the gas
+19.6 \times 1.0 \times \text{rise} = 4530 @@ air holds about 1.0 kJ/kg per degree
+\htmlClass{new}{\text{rise} \approx 231:\ \text{air at about } 250\ ^\circ\text{C}} @@ 
+  </pre>
+  <p data-pid="10e98a">Every kilojoule the warm air brings into the flame is a kilojoule less fuel to burn for the same duty: here about nine points of efficiency, as in footing 2. Two machines do it. One is a slowly turning wheel packed with corrugated steel sheets: each part of the wheel warms in the gas duct, then turns into the air duct and gives the heat up. The other is a fixed bank of plates or tubes with gas on one side and air on the other. The wheel is compact but lets a little air leak across into the gas; the fixed bank does not leak but is larger.</p>
+  <p data-pid="21e2eb">The ducts and the preheater resist the flow, so the heater now needs a fan to push air in and another to draw gas out. Warmer air also makes a hotter flame, which makes more oxides of nitrogen, so the burners are chosen for it.</p>
+  <p data-pid="6fc390">Air-preheat technique: <b>where the stack gas cannot be cooled further by the process stream, warm the incoming combustion air with it, in a turning wheel of steel sheets or a fixed plate or tube exchanger; the heat the gas gives up equals the heat the air takes up, and every kilojoule returned with the air saves a kilojoule of fuel, at the cost of fans, some leakage in a wheel, and a hotter flame that the burners must be built for</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·chme12.3.1</span><span class="ph understand">understand</span>Why does warming a furnace’s combustion air save fuel, and when is an air preheater chosen in place of an economizer?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8chme124">
+  <h2 class="sthead"><span class="stno">8chme124</span>Heat Thrown by Glow: The Fourth Power</h2>
+  <p data-pid="ccabed">Sarah’s fired heater has a tall box lined with heat-proof brick, with burners in its floor and a row of tubes up its walls. The gas inside is at about 1100 °C; the tube walls are at about 400 °C. The gas never touches most of each tube hard enough to carry much heat by contact. Instead, every hot body glows and sends out heat as radiation, in straight lines like light, through the clear space.</p>
+  <p data-pid="dade26">A body that sends out the most a body can, from here on a <i>perfect glower</i>, sends σT⁴ watts from each square metre, with T in kelvin (8meas5) and σ = 5.67 × 10⁻⁸ (8i2). Between two such bodies facing each other, the heat that passes is the difference of their two glows.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the most Sarah’s tubes could take">
+1373^4 \approx 3.55 \times 10^{12} @@ gas, 1100 °C in kelvin
+673^4 \approx 0.21 \times 10^{12} @@ tubes, 400 °C
+5.67 \times 10^{-8} \times 3.34 \times 10^{12} @@ 
+\htmlClass{new}{\approx 190\,000 \text{ W/m}^2 = 190 \text{ kW/m}^2} @@ an upper bound
+  </pre>
+  <p data-pid="37585c">Real heaters put about 30 to 40 kW/m² into their wall tubes on average, because the gas is no perfect glower and the tubes do not see all of it (footing 5). Still the fourth power rules: doubling the kelvin temperature multiplies the glow by sixteen. So the firebox, from here on the <i>radiant section</i>, takes most of the duty. The gas leaves it at about 800 °C to 900 °C into the <i>convection section</i>, from here on a stack of closely spaced finned tubes above it, where cooler gas passes across the tubes and heats them by contact. 28mech2 carries radiation between surfaces and fins further.</p>
+  <p data-pid="4c0c33">Glow technique: <b>a hot body sends out heat as radiation, at most σT⁴ from each square metre with T in kelvin; between a hot gas and the tubes it faces the heat passed is at most σ times the difference of the fourth powers; because of the fourth power, a furnace takes most of its duty by glow in a radiant section round the flame, and the rest by contact in a convection section of finned tubes where the gas is cooler</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·chme12.4.1</span><span class="ph understand">understand</span>Why does a furnace take most of its heat by radiation near the flame and by contact further on, and why must the temperatures in the glow rule be in kelvin?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8chme125">
+  <h2 class="sthead"><span class="stno">8chme125</span>What the Tubes See, and Which Gases Glow</h2>
+  <p data-pid="d0b60b">Jean checks the tubes in a heater like Sarah’s. They stand in one row along the wall, two tube widths apart centre to centre. The flame side of each tube sees the fire; part of the glow passes between the tubes to the brick behind. The brick loses little heat outward, so it grows hot and glows back onto the backs of the tubes. From here on, a surface’s <i>seen share</i> of another is the share of the glow leaving it that lands on the other.</p>
+  <p data-pid="200e82">With the brick behind it, such a row takes nearly nine tenths of what a solid wall in its place would take. But the side that faces the fire takes much more than the back: the peak on its face is about 1.8 times the tube’s average. That face sets the hottest metal and, inside, where coke first builds (5chme166), so a heater is rated on its peak, not its average.</p>
+  <p data-pid="3e2da1">Not every gas glows. Nitrogen and oxygen hardly send out or soak up radiation at all. Carbon dioxide and water vapour do, in certain bands of colour beyond the red. How strongly a body of stack gas glows grows with how much of those two gases lies along the path through it, but more slowly than in step, and it levels off. A firebox a few metres across holds gas that glows at about a fifth to a third of a perfect glower. Soot in an oil flame makes it much brighter.</p>
+  <pre class="lines" data-k="ember" data-label="this page: footing 4’s bound, cut down">
+190 \times 0.2 \approx 38 \text{ kW/m}^2 @@ gas glowing at a fifth
+38 \times 1.8 \approx 68 \text{ kW/m}^2 @@ on the face toward the fire
+\htmlClass{new}{\text{rate the tubes on the face}} @@ 
+  </pre>
+  <p data-pid="8e4ce6">Seen-share technique: <b>the heat a row of tubes takes by glow is cut by the share of the fire it sees and by how strongly the gas glows; brick behind the row glows back onto the tubes’ backs, but the face toward the fire still takes well above the average, and that peak sets the hottest metal; only carbon dioxide and water vapour in the stack gas glow, more strongly as the amount along the path grows but levelling off, so a gas firebox glows at well below a perfect glower</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·chme12.5.1</span><span class="ph understand">understand</span>Why is a row of wall tubes rated by the heat on its face toward the fire rather than by its average, and why does a larger firebox not glow in proportion to its size?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8chme126">
+  <h2 class="sthead"><span class="stno">8chme126</span>Moves to Watch Out For</h2>
+  <p data-pid="425014">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+3\% \ \mathrm{O_2} \text{ in the stack, so } 3\% \text{ extra air}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the oxygen is a share of the smoke; read the extra air back from it (8chme121)
+\text{more extra air, a better furnace}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it burns the fuel surely, but every extra kilogram carries heat up the stack (8chme121)
+\text{cool the stack as far as it will go}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; below the acid dew point the metal corrodes unless built to condense (8chme122)
+\sigma \times 1100^4 \text{ with } ^\circ\text{C}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the glow rule takes kelvin (8chme124)
+\text{twice as hot, twice the glow}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the glow goes as the fourth power of the kelvin temperature (8chme124)
+\text{all the stack gas glows}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only carbon dioxide and water vapour do (8chme125)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·chme12.6.1</span><span class="ph understand">understand</span>Which move above treats a temperature on the wrong scale in the rule for glow, and why does the scale matter there but not in a temperature rise?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">8·chme12.7.1</span><span class="tagq">do</span>Choose a fuel’s heating value, a share of extra air and a stack temperature; find a furnace’s efficiency from its losses, and find how much an economizer would add if it cooled the stack to the lowest temperature that fuel allows.</div>
+  <div class="chq"><span class="chid">8·chme12.7.2</span><span class="tagq">make</span>Make up a fired heater whose process stream enters hot, design an air preheater for it, and find the air temperature reached and the share of fuel saved.</div>
+  <div class="chq"><span class="chid">8·chme12.7.3</span><span class="tagq">converse</span>A furnace with a cool stack has a small stack loss. Decide whether a small stack loss means that a furnace is efficient, and give a reason.</div>
+  <div class="chq"><span class="chid">8·chme12.7.4</span><span class="tagq">edge</span>Say what happens to the glow of a body of stack gas as the path through it grows very long, and what that means for building ever larger fireboxes.</div>
+  <div class="chq"><span class="chid">8·chme12.7.5</span><span class="tagq">open</span>Burning fuel in pure oxygen in place of air removes most of the stack gas but costs the oxygen. Say what would decide whether it pays for a given furnace, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r08chme11.html">← 8·chme11 · how does vapour condense, and how is heat handed to air or stored in brick?</a><a href="r08chme13.html">8·chme13 · how are liquid fuels made from gas, coal, tar sand or wood? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="fec01d">The heating value is the <b>heating value</b> or <b>calorific value</b>: the <b>lower heating value</b> (LHV) leaves the water as vapour, the <b>higher heating value</b> (HHV) counts it condensed. The furnace’s efficiency is its <b>thermal efficiency</b>, found by the <b>direct</b> or <b>input-output method</b> or by the <b>indirect</b> or <b>heat-loss method</b>; the stack loss is the <b>flue gas loss</b> or <b>dry gas loss</b>, the casing loss the <b>radiation and convection loss</b>, and trimming air by the stack oxygen <b>oxygen trim</b>. A process furnace is a <b>fired heater</b> or <b>process heater</b>. The feedwater warmer is the <b>economizer</b>; the temperature where acid condenses the <b>acid dew point</b>, the attack <b>cold-end corrosion</b>, and the boiler that condenses its water vapour a <b>condensing boiler</b>. The air warmer is the <b>air preheater</b>: the wheel a <b>regenerative</b> or <b>rotary air preheater</b> (Ljungström), the fixed bank a <b>recuperative</b> one; the two fans give <b>balanced draught</b> with <b>forced</b> and <b>induced draught fans</b>, and the oxides of nitrogen are <b>NOx</b>. Glow is <b>thermal radiation</b>; the perfect glower is a <b>black body</b>, σT⁴ the <b>Stefan-Boltzmann law</b> and σ the <b>Stefan-Boltzmann constant</b>; how strongly a body glows against a black body is its <b>emissivity</b>. The firebox is the <b>radiant section</b>, the finned bank above the <b>convection section</b>, the gas leaving the firebox at the <b>bridgewall temperature</b>, and the average heat into the tubes the <b>average radiant heat flux</b>. The seen share is the <b>view factor</b> or <b>configuration factor</b>, the brick behind the tubes the <b>refractory</b>, its glowing back <b>reradiation</b>, the peak on the face <b>circumferential flux maldistribution</b>, and the length of gas a body glows through the <b>mean beam length</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="94551e">Edward Green patented a fuel economiser of cast-iron pipes in the flue in 1845. Fredrik Ljungström invented the turning-wheel air preheater around 1920. Gustav Kirchhoff showed in 1859 that a body glows best at the colours it soaks up best. Josef Stefan found the fourth-power rule from measurements in 1879, and Ludwig Boltzmann derived it in 1884. Hoyt Hottel at the Massachusetts Institute of Technology worked out view factors for rows of tubes and the glow of carbon dioxide and water vapour from the 1920s to the 1950s, and W. E. Lobo and J. E. Evans gave a method for the radiant section of fired heaters in 1939.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

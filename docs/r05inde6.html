@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·inde6 · When Should Work Be Released, and When Can the Next Step Start?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r05inde5.html">← 5·inde5 which way should a knob turn, and what colour should a warning be?</a><a href="r05inde7.html">next: 5·inde7 when should a factory add capacity? →</a></p>
+  <div class="tags"><span class="tag vcls">planning and scheduling</span><span class="tag inde">5·inde6 · industrial engineering</span></div>
+  <h1>When Should Work Be Released, and When Can the Next Step Start?</h1>
+  <p data-pid="f8a922">When should work be released, and when can the next step start? A sheet metal shop cuts, bends and welds brackets and cabinets for many customers, and a paint works mixes several colours in one tank. Send every order to the floor the day it arrives and the queues grow until nobody can say when anything will be done. Wait for a whole batch before moving it and the next machine stands idle. Change colour too often and the tank spends its week being washed. This page turns hours of work queued ahead of a machine into days of waiting with 5j’s rates, holds orders back until the queues are short, splits a batch so the next machine starts early, and sets how long each colour should run between washes.</p>
+  <p class="gesture" data-pid="4bd290">Measure the work waiting at each machine in hours, and divide by the hours the machine works a day to get the wait. Release an order only if every queue on its route stays under its limit. Move a batch in small lots, so the slowest machine starts early and never stops. On shared equipment, run each product long enough that the washes fit in the spare hours, and no longer, because every extra hour of running is stock on the shelf.</p>
+</header>
+
+<section class="class step" data-step="5inde61">
+  <h2 class="sthead"><span class="stno">5inde61</span>Hours Queued Ahead Are Days of Waiting</h2>
+  <p data-pid="5c8e6b">Randy runs the floor of a sheet metal shop. A fibre laser cuts flat blanks from sheet, a press brake bends them between a punch and a V-shaped die, and a robot cell welds them. Each order is a job with a route through some of these machines, and the hours it needs at each.</p>
+  <p data-pid="13431a">Jobs not yet started sit on carts in front of each machine. Randy adds up the hours of work on the carts in front of the press brake: 24 hours. The brake runs one shift, 8 hours a day.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the wait at the press brake">
+\text{queued: } 24 \text{ h of bending} @@ added over the carts
+\text{rate: } 8 \text{ h of bending a day} @@ one shift
+\htmlClass{new}{24 \div 8 = 3 \text{ days}} @@ a new job waits about this long
+  </pre>
+  <p data-pid="2811fc">From here on, a machine’s <i>queued hours</i> are the hours of work waiting in front of it, counted in its own hours, not in jobs. A job of 10 minutes and a job of 6 hours are not alike, so counting carts tells nothing.</p>
+  <p data-pid="3982a9">Queued-hours technique: <b>add the hours of work waiting in front of a machine and divide by the hours the machine works a day; the result is roughly the days a newly arrived job waits there, and a job’s time through the shop is roughly the waits on its route added to its own working hours.</b> The wait grows with the queue, not with the machine’s speed alone, so a shop that lets queues grow has long waits even with fast machines.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·inde6.1.1</span><span class="ph understand">understand</span>Why is the work waiting at a machine counted in hours rather than in jobs, and how does it give the wait a new job will see?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5inde62">
+  <h2 class="sthead"><span class="stno">5inde62</span>Hold the Order Until the Queues Are Short</h2>
+  <p data-pid="b4d530">Orders reach Randy’s office faster some weeks than the shop can work them. He keeps them in a pool on his desk, sorted by the day each must ship, and sets for each machine a <i>queue limit</i>: from here on, the most queued hours he lets stand in front of it.</p>
+  <p data-pid="bf6b6d">The next order in the pool needs 4 hours at the laser and 3 at the brake. Before releasing it he checks every machine on its route.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>machine</th><th>limit</th><th>queued now</th><th>this order</th><th>after</th></tr>
+    <tr><th>laser</th><td>12</td><td>6</td><td>4</td><td>10</td></tr>
+    <tr><th>press brake</th><td>16</td><td>14</td><td>3</td><td>17</td></tr>
+    <tr><th>welding cell</th><td>16</td><td>9</td><td></td><td>9</td></tr>
+  </table></div>
+  <p data-pid="00805c">The brake would go over its limit, so the order stays in the pool. The next order, due a day later, needs only the laser and the welding cell; it fits, so it goes out first. Each evening the queues have shrunk by a day’s work, and Randy checks again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the release rule for one order">
+\text{queued} + \text{order} \le \text{limit} @@ at every machine on the route
+\text{brake: } 14 + 3 = 17 > 16 @@ hold
+\htmlClass{new}{\text{limit } 16 \div 8 \text{ h a day} = 2 \text{ days}} @@ the longest wait allowed
+  </pre>
+  <p data-pid="de5f84">Release technique: <b>keep new orders in a pool sorted by due date, and release one to the floor only if, at every machine on its route, the queued hours plus the order’s hours stay within that machine’s queue limit; a limit divided by the machine’s daily hours caps the wait there, so the time through the shop becomes short and steady, and the waiting moves to the pool, where the order can still be changed or put ahead.</b> Set a limit too low and a machine runs dry; too high and the queues, and the waits, come back.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·inde6.2.1</span><span class="ph understand">understand</span>What must be true at every machine on an order’s route before the order is released, and where does the waiting go when it is held?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5inde63">
+  <h2 class="sthead"><span class="stno">5inde63</span>A Batch Moved in Small Lots</h2>
+  <p data-pid="41b9b3">Jean has a batch of 100 brackets to cut, bend and weld. Each bracket takes 1 minute on the laser, 2 on the brake and 1.5 in the welding cell. If the whole batch waits for the last bracket before moving on, each machine waits for the one before to finish all 100.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the whole batch moved at once">
+100 \times 1 = 100 \text{ min} @@ laser
+100 \times 2 = 200 \text{ min} @@ brake
+100 \times 1.5 = 150 \text{ min} @@ welding cell
+\htmlClass{new}{100 + 200 + 150 = 450 \text{ min}} @@ the batch is done
+  </pre>
+  <p data-pid="17e9df">Instead she moves the brackets in tote bins of 20. From here on, a <i>moving lot</i> is the number of parts carried to the next machine together, and the batch is the number made before the job is done. The brake can start once the first bin of 20 is cut, after 20 minutes.</p>
+  <p data-pid="961f57">The brake is the slowest machine. Once it starts, the laser feeds it bins faster than it bends them, so it never stops. The batch is done when the brake has bent all five bins and the cell has welded the last one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: moving lots of 20">
+20 \times 1 = 20 \text{ min} @@ first bin cut
+5 \times 20 \times 2 = 200 \text{ min} @@ the brake, without a stop
+20 \times 1.5 = 30 \text{ min} @@ the last bin welded
+\htmlClass{new}{20 + 200 + 30 = 250 \text{ min}} @@ down from 450
+  </pre>
+  <p data-pid="5f4fa1">Moving-lot technique: <b>when a batch is carried between machines in moving lots smaller than the batch, the next machine starts as soon as the first lot reaches it; with equal lots, the batch is done after one lot has passed every machine, plus the remaining lots at the slowest machine.</b></p>
+<div class="eqline c6" data-tex="\text{one lot through all} + (\text{lots} - 1) \times \text{one lot at the slowest}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·inde6.3.1</span><span class="ph understand">understand</span>Why does carrying a batch in small lots let the batch finish sooner, and which machine sets how much sooner?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5inde64">
+  <h2 class="sthead"><span class="stno">5inde64</span>How Small a Moving Lot?</h2>
+  <p data-pid="5b9eb7">Jean tries other bin sizes with footing 3’s rule. One lot through all three machines takes the lot times 4.5 minutes; each later lot adds the lot times 2, at the brake.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>moving lot</th><th>bins</th><th>batch done, min</th><th>saved by the last step</th></tr>
+    <tr><th>100</th><td>1</td><td>450</td><td></td></tr>
+    <tr><th>50</th><td>2</td><td>225 + 100 = 325</td><td>125</td></tr>
+    <tr><th>20</th><td>5</td><td>90 + 160 = 250</td><td>75</td></tr>
+    <tr><th>10</th><td>10</td><td>45 + 180 = 225</td><td>25</td></tr>
+    <tr><th>1</th><td>100</td><td>4.5 + 198 = 202.5</td><td>22.5</td></tr>
+  </table></div>
+  <p data-pid="ebc447">The first splits save a great deal and the later ones little: the time can never fall below the brake’s own 200 minutes. Each bin, though, is a trip for the cart and a tote to track. A conveyor between two machines is a moving lot of one with no trips to pay for, which is why fixed lines that make one thing all day use conveyors.</p>
+  <p data-pid="1a7f60">The welding cell is faster than the brake, so it welds each bin and then waits for the next. Jean starts the cell later, so that it welds its first bin no sooner than it needs to and then runs without gaps; the batch finishes at the same time and the robot’s gaps come together into one block of time for another job.</p>
+  <p data-pid="7f1ebb">Lot-size technique: <b>halving the moving lot cuts the time a batch takes by less each time, and never below the slowest machine’s time for the whole batch, while it doubles the moves; choose the largest moving lot that brings the batch in on time, and let machines faster than the slowest start late rather than stop between lots.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·inde6.4.1</span><span class="ph understand">understand</span>Why does each further split of a batch save less time than the one before, and what limits how short the batch can become?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5inde65">
+  <h2 class="sthead"><span class="stno">5inde65</span>Colours Run in Turn on One Tank</h2>
+  <p data-pid="0af984">Sarah runs a paint works. One mixing tank with a high speed disperser, a toothed disc spun on a shaft, makes white, grey and black paint, 2 tonnes an hour while it runs. Between colours the tank, the disc and the filling pipes must be washed, which takes 4 hours each time. The shop sells 30 tonnes of white, 20 of grey and 10 of black a week, and the tank is staffed 40 hours a week.</p>
+  <p data-pid="eee0ee">From here on, a <i>run</i> is a spell making one product on shared equipment before the change to the next, and a <i>round</i> is the time taken to run every product once and come back to the first.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the tank must do each week">
+60 \text{ t} \div 2 \text{ t/h} = 30 \text{ h} @@ running
+40 - 30 = 10 \text{ h} @@ spare each week
+3 \text{ washes} \times 4 \text{ h} = 12 \text{ h} @@ each round
+\htmlClass{new}{12 \div 10 = 1.2 \text{ weeks}} @@ the shortest round
+  </pre>
+  <p data-pid="a3cd7b">A round of one week needs 12 hours of washing in 10 spare hours: it does not fit. With a round of 2 weeks the tank runs 60 hours and washes 12, in 80. Sarah chooses that.</p>
+  <p data-pid="5c1fc3">Round technique: <b>on shared equipment, the running hours a week are the demand over the rate, and the rest of the week is spare; each round costs the washes between products, so the shortest round that fits is the washing time per round divided by the spare hours per week.</b> A round shorter than that falls behind every week, however hard the crew works.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·inde6.5.1</span><span class="ph understand">understand</span>How is the shortest round found for products that share one piece of equipment, and why does a shorter round fall behind?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5inde66">
+  <h2 class="sthead"><span class="stno">5inde66</span>Longer Runs, More Stock; Light Before Dark</h2>
+  <p data-pid="54803a">A longer round washes less often, but each colour is made only once a round, so each run must make enough to last until the next. With a round of 2 weeks, Sarah makes 60 tonnes of white in one run and sells it over 2 weeks; the store must hold nearly all of it at the run’s end, and about half of it on average.</p>
+  <pre class="lines" data-k="ember" data-label="this page: white paint held in store">
+\text{round } 2 \text{ wk}: 2 \times 30 = 60 \text{ t made} @@ peak about 60
+\text{round } 4 \text{ wk}: 4 \times 30 = 120 \text{ t made} @@ peak about 120
+\htmlClass{new}{\text{washing a week: } 12 \div 2 = 6 \text{ h},\ 12 \div 4 = 3 \text{ h}} @@ half the washing, twice the stock
+  </pre>
+  <p data-pid="7b7762">Then Sarah notices that not every wash is alike. Grey after white needs only a 1 hour flush, since a trace of white in grey does not show; black after grey likewise. White after black needs the full 4 hours. So she always runs white, then grey, then black, and washes fully once a round.</p>
+  <pre class="lines" data-k="ember" data-label="this page: light to dark">
+1 + 1 + 4 = 6 \text{ h a round} @@ down from 12
+\htmlClass{new}{6 \div 10 = 0.6 \text{ weeks}} @@ the shortest round now
+  </pre>
+  <p data-pid="b52ba4">Run-length technique: <b>each run must cover the demand for a whole round, so the stock held of a product grows with the round, while the washing per week shrinks as the round grows; choose the shortest round that fits, and run the products in the order that needs the lightest washes between them, light to dark, clean to dirty, mild to strong, so that the round, and the stock, can shrink.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·inde6.6.1</span><span class="ph understand">understand</span>Why does a longer round hold more stock, and how does the order of products within a round change the shortest round that fits?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5inde67">
+  <h2 class="sthead"><span class="stno">5inde67</span>Moves to Watch Out For</h2>
+  <p data-pid="b1fbb3">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{release every order the day it arrives}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the queues grow and so do the waits; release only under every machine’s limit (5inde62)
+\text{wait} = \text{jobs in the queue}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; count queued hours, not jobs, and divide by the machine’s hours a day (5inde61)
+\text{batch time} = \text{sum of each machine’s batch time}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; moving lots let the machines overlap: one lot through all, then the rest at the slowest (5inde63)
+\text{moving lot of one, so the batch takes no time}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the batch never beats the slowest machine’s time for all of it (5inde64)
+\text{wash after every colour once a week}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the washes must fit in the spare hours: the shortest round is washing over spare (5inde65)
+\text{longest runs are cheapest}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; every run must last a whole round, so long rounds hold more stock (5inde66)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·inde6.7.1</span><span class="ph understand">understand</span>Which move above adds every machine’s time for the whole batch, and how do small moving lots change the count?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">5·inde6.8.1</span><span class="tagq">do</span>Choose a route of three machines, a batch, a time per part at each, and a moving lot. Find when the batch is done, and find the moving lot that saves most of the time with the fewest moves.</div>
+  <div class="chq"><span class="chid">5·inde6.8.2</span><span class="tagq">make</span>Make up queue limits and queued hours for three machines, and two orders in a pool, so that the order due first must wait and the one due later goes out.</div>
+  <div class="chq"><span class="chid">5·inde6.8.3</span><span class="tagq">converse</span>A round that fits the washes in the spare hours does not fall behind. Decide whether a round that does not fall behind over a few weeks must fit, and give a reason.</div>
+  <div class="chq"><span class="chid">5·inde6.8.4</span><span class="tagq">edge</span>Say what happens to the shortest round when the spare hours a week fall almost to nothing, and what the plant must do then.</div>
+  <div class="chq"><span class="chid">5·inde6.8.5</span><span class="tagq">open</span>Orders arrive unevenly and each needs different hours at each machine. Say how you would choose queue limits that keep machines busy and waits short, and what you would record to test them.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r05inde5.html">← 5·inde5 · which way should a knob turn, and what colour should a warning be?</a><a href="r05inde7.html">5·inde7 · when should a factory add capacity? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="ffb621">Queued hours are a machine’s <b>workload</b> or <b>load</b>, and the wait is its <b>queue time</b>; the time through the shop is <b>throughput time</b> or <b>lead time</b>. Holding orders in a pool and releasing them only under a <b>workload norm</b> is <b>workload control</b> and <b>order release</b>, a part of <b>production control</b>; one version is <b>load oriented order release</b>, and a simpler cousin that caps the jobs on the whole floor is <b>CONWIP</b>. The moving lot is a <b>transfer batch</b> or <b>transfer lot</b> and the batch a <b>process batch</b>; splitting one into the other is <b>lot streaming</b> or <b>overlapping operations</b>, and a moving lot of one is <b>one piece flow</b>. The slowest machine is the <b>bottleneck</b>. Running products in turn on shared equipment is <b>batch</b> or <b>campaign production</b>; a run is a <b>campaign</b>, a round is a <b>cycle</b> or <b>rotation</b>, a fixed repeating round is a <b>product wheel</b>, and choosing round lengths is the <b>economic lot scheduling problem</b>. A wash between products is a <b>cleanout</b> or <b>changeover</b>; washes that depend on the order are <b>sequence dependent setups</b>. Shortening changeovers themselves is <b>single minute exchange of die</b> (SMED). The toothed disc is a <b>high speed disperser</b> or <b>Cowles blade</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="fae10b">Hans Peter Wiendahl and Wolfgang Bechte set out load oriented order release in Germany in the 1980s, and Will Bertrand and Hans Wortmann wrote on workload norms in the Netherlands from about 1981. Mark Spearman, David Woodruff and Wallace Hopp described CONWIP in 1990. Stanley Reiter wrote on splitting a job into smaller transfer lots in 1966. Eliyahu Goldratt made the difference between process and transfer batches widely known in <i>The Goal</i> in 1984. Shigeo Shingo developed SMED at Toyota and other plants in the 1950s and 1960s. Jack Rogers posed the economic lot scheduling problem in 1958.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

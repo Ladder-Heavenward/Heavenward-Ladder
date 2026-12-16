@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>18·inde3 · Which Way Should a Picker Walk Through the Aisles?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r18inde2.html">← 18·inde2 can a computer improve a layout by swapping departments?</a><a href="r18inde4.html">next: 18·inde4 how does a drawing say how crooked a part may be? →</a></p>
+  <div class="tags"><span class="tag vcls">layout and handling</span><span class="tag inde">18·inde3 · industrial engineering</span></div>
+  <h1>Which Way Should a Picker Walk Through the Aisles?</h1>
+  <p data-pid="dec1bb">Which way should a picker walk through the aisles? In a warehouse that fills shop and parcel orders, a picker with a cart walks the racking, takes a few items from each slot an order names, and brings them back to the packing bench. Most of the paid hour goes on walking. This page puts the aisles on 18a’s coordinates and compares the simple rules pickers follow with the shortest walk, splits the picker’s hour into its parts, groups orders into batches, zones and waves, brings the goods to the person on lifts, carousels and robots instead, and lights the slot to pick from and the cubby to put into. 5logi3 already put the busiest items nearest the bench; this page is about the walk and the rules.</p>
+  <p class="gesture" data-pid="0ebe11">Walking adds nothing to an order. So first shorten the walk by a rule the picker can follow without a map; then share each walk among more lines by batching; then stop the walk altogether by moving the goods; and last, cut the seconds spent finding the slot by lighting it. At every step, ask which share of the hour the change attacks.</p>
+</header>
+
+<section class="class step" data-step="18inde31">
+  <h2 class="sthead"><span class="stno">18inde31</span>Up One Aisle, Down the Next</h2>
+  <p data-pid="1d09ab">Jean picks in a warehouse with five parallel aisles of shelving. Each aisle is 20 m long, with a cross aisle along the front and another along the back. On a plan, the aisle centre lines run up the lines x = 0, 3, 6, 9 and 12, in metres, from the front cross aisle at y = 0 to the back one at y = 20. The packing bench, where every walk starts and ends, is at (0, 0).</p>
+  <p data-pid="22758b">Her order has five lines, at (0, 4), (3, 17), (6, 6), (6, 15) and (12, 3). She cannot walk straight across the racking, so the straight distance of 18a2 is no use to her. From here on, the <i>aisle distance</i> between two places is the length of the shortest walk along aisles between them: along one aisle it is the difference of the y values; between two aisles it is the x difference plus the shorter way round, by the front or by the back.</p>
+<div class="eqline c6" data-tex="|x_1 - x_2| + \min(y_1 + y_2,\ 2L - y_1 - y_2)"></div>
+  <p data-pid="5e59e2">Two rules need no map. With the first, she walks the whole length of every aisle that holds a line, up one and down the next, so she snakes through and ends at the front; when the count of such aisles is odd, she goes into the last only as far as its farthest line and back. With the second, she walks along the front and goes into each aisle that holds a line only as far as its farthest line, and comes back out.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s two walks">
+20 + 3 + 20 + 3 + 20 + 6 + 20 + 12 = 104 @@ snake: four whole aisles
+2(4 + 17 + 15 + 3) = 78 @@ in and out of each aisle
+78 + 2 \times 12 = 102 @@ and along the front, out and back
+\htmlClass{new}{104 \text{ m against } 102 \text{ m}} @@ about the same here
+  </pre>
+  <p data-pid="34083c">Snake technique: <b>a picker who walks the whole length of every aisle holding a line, turning into the next such aisle at each end, never doubles back and never skips a line; a picker who goes into each such aisle only to its farthest line and back walks less when lines sit near the front and more when they sit deep; neither needs more than the list sorted by aisle.</b> Warehouses often favour the snake because a one-way flow keeps carts from meeting head on in narrow aisles.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·inde3.1.1</span><span class="ph understand">understand</span>What does the snake rule tell a picker to do in each aisle, and when does going in and out of each aisle beat it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18inde32">
+  <h2 class="sthead"><span class="stno">18inde32</span>Skip the Largest Gap</h2>
+  <p data-pid="ad29b6">Jean tries a third rule. She walks the first and the last aisle holding a line from end to end, joined by the front and back cross aisles, a loop round the whole block. Every aisle between them she enters from both ends and leaves out its largest empty stretch.</p>
+  <p data-pid="368c17">In each middle aisle she lists the stretches: from the front to the first line, between neighbouring lines, and from the last line to the back. From here on, the <i>largest gap</i> is the longest of those. She walks in from the front up to the gap and back, and in from the back down to the gap and back, so she walks twice what is left after the gap.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the largest-gap walk">
+20 + 12 + 20 + 12 = 64 @@ loop: aisles at 0 and 12
+x = 3:\ \text{gaps } 17,\ 3;\ \text{skip } 17 \to 2 \times 3 = 6 @@ from the back
+x = 6:\ \text{gaps } 6,\ 9,\ 5;\ \text{skip } 9 \to 2(6 + 5) = 22 @@ from both ends
+\htmlClass{new}{64 + 6 + 22 = 92} @@ 92 m
+  </pre>
+  <p data-pid="f0828f">Largest-gap technique: <b>walk the first and last aisles holding lines from end to end, closing a loop by the front and back cross aisles, and enter every other such aisle from the front and from the back, leaving out its largest gap; the picker then walks twice the aisle length less its largest gap in each middle aisle.</b> It never walks more than the in-and-out rule in a middle aisle, since leaving out the deep end is one of the gaps it may choose.</p>
+  <p data-pid="844c75">Is 92 m the least? Five lines can be visited in 5 × 4 × 3 × 2 × 1 = 120 orders, and the aisle distance between each pair is known, so every order can be tried. The best is 76 m: up the aisle at x = 0 to the back, into the aisle at x = 3 from the back, down the whole aisle at x = 6, and into the aisle at x = 12 from the front.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the shortest walk">
+4 + 22 + 11 + 9 + 15 + 15 = 76 @@ bench, then the lines in that order
+\htmlClass{new}{76 < 92 < 102 < 104} @@ best, largest gap, in and out, snake
+  </pre>
+  <p data-pid="990dce">Trying every order is hopeless for a long list: twenty lines have more orders than there are seconds since the Earth formed. For one block of aisles a method that builds the walk aisle by aisle finds the shortest for any length of list, and 42·logi9 takes up short tours in general. Pickers still use the simple rules, because a rule can be followed from a sorted list, and the shortest walk zigzags in a way that is easy to get wrong on the floor.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·inde3.2.1</span><span class="ph understand">understand</span>How does the largest-gap rule decide how far to go into each middle aisle, and why do pickers follow a rule instead of the shortest walk?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18inde33">
+  <h2 class="sthead"><span class="stno">18inde33</span>Where the Picker’s Hour Goes</h2>
+  <p data-pid="a9dcb8">Sarah times herself picking single orders of three lines. Each walk starts with fetching a cart and a printed list, about 60 s. The walk itself takes about 100 s. At each line she spends about 10 s finding the slot and reading the label, and about 8 s taking the items and ticking the list.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>part of the time</th><th>seconds a walk</th><th>share</th></tr>
+    <tr><th>setting out</th><td>60</td><td>28%</td></tr>
+    <tr><th>walking</th><td>100</td><td>47%</td></tr>
+    <tr><th>finding, 3 lines</th><td>30</td><td>14%</td></tr>
+    <tr><th>taking, 3 lines</th><td>24</td><td>11%</td></tr>
+    <tr><th>a walk of 3 lines</th><td>214</td><td>100%</td></tr>
+  </table></div>
+  <p data-pid="69f72f">From here on, the <i>pick rate</i> is lines picked in an hour, and the <i>walking share</i> is the part of the hour spent walking. Sarah’s pick rate is three lines every 214 s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s pick rate">
+\tfrac{3}{214} \times 3600 \approx 50.5 @@ lines an hour
+\htmlClass{new}{\tfrac{100}{214} \approx 47\%} @@ walking share
+  </pre>
+  <p data-pid="c4a5b6">Studies of manual picking find the same shape: walking is about half the time, finding a quarter or less, taking the items a sixth, and setting out the rest. Pick-rate technique: <b>split each walk into setting out, walking, finding and taking; the pick rate is the lines of a walk over its total time, and a change raises the pick rate only through the share it cuts, so the largest share, nearly always walking, is attacked first.</b> A faster hand at the shelf saves only the taking share, a sixth of the hour at most.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·inde3.3.1</span><span class="ph understand">understand</span>How is a picker’s hour split into its parts, and why does speeding up the hand at the shelf raise the pick rate so little?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18inde34">
+  <h2 class="sthead"><span class="stno">18inde34</span>One Order, a Batch, a Zone, a Wave</h2>
+  <p data-pid="3acde2">Sarah’s cart is changed to hold four totes, one for each of four orders. She now picks four orders in one walk and drops each item into its order’s tote. The walk is longer, since it visits more slots, but far shorter than four walks. Setting out takes a little longer, and each line gains about 3 s to choose the right tote.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four orders in one walk">
+80 + 160 + 12 \times 18 + 12 \times 3 = 492 \text{ s} @@ set out, walk, lines, totes
+\tfrac{12}{492} \times 3600 \approx 87.8 @@ lines an hour, up from 50.5
+\htmlClass{new}{\tfrac{160}{492} \approx 33\%} @@ walking share, down from 47%
+  </pre>
+  <p data-pid="199ee6">From here on, <i>picking by the order</i> is one order a walk, and a <i>batch</i> is several orders picked in one walk, sorted into totes on the cart as she goes or sorted after. In a <i>zone</i> each picker keeps to one stretch of aisles, and each order’s tote travels past the zones on a roller conveyor: a scanner at each zone reads the tote’s label, and a pusher turns it off into the zone’s side lane only if the order has a line there. The tote goes on to the next zone when the picker pushes it back. A <i>wave</i> is a group of orders released to the floor together, timed so that they finish as the lorry for their route is due.</p>
+  <p data-pid="b34726">Order-grouping technique: <b>a batch shares one walk among several orders at the cost of sorting; zones shorten each picker’s walk to one stretch at the cost of passing or merging the order, and the slowest zone sets the pace of the whole; waves release orders in groups timed to their departures at the cost of uneven work within each group.</b> Large sites combine them: waves of batches, picked zone by zone.</p>
+  <p data-pid="b5ca8c">Zones must be balanced. If one zone holds the fast-selling items it gathers more lines than the others, its picker falls behind, and totes queue at its side lane while the other pickers wait. The cure is to move slots between zones until each zone’s lines an hour are about equal.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·inde3.4.1</span><span class="ph understand">understand</span>What does each way of grouping orders save, what does each cost, and why must the zones be balanced?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18inde35">
+  <h2 class="sthead"><span class="stno">18inde35</span>Bring the Shelf to the Picker</h2>
+  <p data-pid="84bae5">Terry’s workshop stores thousands of small spare parts in a vertical lift module: a tall steel cabinet with two stacks of trays, one at the front and one at the back, and a lift between them. On the lift rides an extractor that hooks a tray, pulls it from its shelf onto the lift, and carries it to an opening at waist height. Terry keys in a part number, the tray arrives, a pointer light marks the box on the tray, and he picks without walking or bending.</p>
+  <p data-pid="f60fe1">As each tray goes back in, it passes a light curtain, a row of light beams across the opening. The beams the load breaks give its height, and the extractor stores the tray in the gap just tall enough, the shelves being set on a ladder of supports a few centimetres apart. So the cabinet fills its height with goods, not air. A horizontal carousel does the same job by turning an oval of bins past the picker; shuttle stores send small carts along each level of a rack to fetch totes to a lift; and in some warehouses small robots drive under whole shelf units and carry them to a picking station.</p>
+  <p data-pid="b6b4e9">From here on, a <i>shelf-to-picker</i> system is any machine that brings the stored goods to a fixed station. The picker no longer walks, but now the machine’s fetch time can make him wait. Terry’s module takes about 40 s to put a tray away and bring the next; he takes about 20 s at the tray. With one module he waits 40 s in every 60. With two side by side, he picks at one while the other fetches.</p>
+  <pre class="lines" data-k="ember" data-label="this page: modules for one picker">
+\text{one module: a tray each } 40 + 20 = 60 \text{ s} @@ picker busy a third
+\text{two: a tray each } \tfrac{60}{2} = 30 \text{ s} @@ busy two thirds
+\htmlClass{new}{\text{three: } \tfrac{60}{3} = 20 \text{ s}} @@ never waits
+  </pre>
+  <p data-pid="7a36db">Shelf-to-picker technique: <b>a machine that brings goods to a fixed station removes the walking share and lets storage go high and close; each unit cycles in its fetch time plus the picking time, so the picker is kept busy by about (fetch time + picking time) / picking time units working in turn.</b> The price is the machine, its upkeep, and a rate set by the machine when it falls behind.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·inde3.5.1</span><span class="ph understand">understand</span>Why does bringing the shelf to the picker remove the walking share, and how many units does one picker need so as never to wait?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18inde36">
+  <h2 class="sthead"><span class="stno">18inde36</span>A Light at the Slot, a Light at the Cubby</h2>
+  <p data-pid="87589f">Claire runs a zone of small-parts shelving. Below every slot is a module with a lamp, a small number display and a button. When an order’s tote enters her zone and its label is read, the lamps at every slot the order needs light up, each display showing how many to take. She takes them, presses the button, the lamp goes out, and when no lamp is left the tote moves on.</p>
+  <p data-pid="1b20ad">Lighting the slot cuts the finding share: there is no list to read and no label to search for. It also cuts wrong picks, since only the right slot is lit and the count is shown. From here on, <i>pick-to-light</i> is a lamp, count and button at every slot, driven by the order. Using Sarah’s times, if finding falls from about 10 s a line to about 3 s:</p>
+  <pre class="lines" data-k="ember" data-label="this page: a lit slot, single orders">
+60 + 100 + 3 \times 3 + 24 = 193 \text{ s} @@ finding 3 s a line
+\htmlClass{new}{\tfrac{3}{193} \times 3600 \approx 56} @@ lines an hour, up from 50.5
+  </pre>
+  <p data-pid="2eef59">A <i>put wall</i> turns the lights round. Orders are picked in large batches with no sorting on the way, and the mixed totes come to a rack of open cubbies, one cubby for each order, with a light on each side. A worker scans an item; the light of the cubby whose order still needs it comes on, and the worker puts the item in. When a cubby’s order is whole, the light on the far side comes on, and a packer there takes the order out to box.</p>
+  <p data-pid="2c50e1">Light-directed technique: <b>a light at each place, driven by the order and confirmed by a button, replaces reading and searching with a single lit target; at the slot it cuts finding time and wrong picks, and at a wall of cubbies it sorts a large batch into its orders after the walk.</b> Lights cut the finding share; they do nothing for walking, so they pay most where walking is already short, as in zones and at shelf-to-picker stations.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·inde3.6.1</span><span class="ph understand">understand</span>What share of a picker’s time does a light at the slot cut, and how does a wall of lit cubbies let a batch be picked without sorting on the way?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18inde37">
+  <h2 class="sthead"><span class="stno">18inde37</span>Moves to Watch Out For</h2>
+  <p data-pid="cca38a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the snake is always longest}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it wins when lines sit deep in many aisles; compare each walk (18inde31)
+\text{the straight distance between two slots}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; pickers walk aisles: the x difference plus the shorter way round (18inde31)
+\text{a simple rule finds the shortest walk}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the rules are easy to follow; the shortest walk here is shorter than all three (18inde32)
+\text{a faster hand doubles the pick rate}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; taking is about a sixth of the hour; walking is the big share (18inde33)
+\text{more zones always pick faster}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the slowest zone sets the pace; zones must be balanced (18inde34)
+\text{one lift module keeps a picker busy}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; units in turn: fetch time plus picking time, over picking time (18inde35)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·inde3.7.1</span><span class="ph understand">understand</span>Which move above speeds up a part of the picker’s hour that is already small, and which part should be attacked first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">18·inde3.8.1</span><span class="tagq">do</span>Draw a block of parallel aisles with a cross aisle at each end, place a handful of lines on it, and find the snake, in-and-out and largest-gap walks and say which is shortest.</div>
+  <div class="chq"><span class="chid">18·inde3.8.2</span><span class="tagq">make</span>Make up an order whose lines make the in-and-out walk shorter than the snake, and another that makes the snake shorter, and say what about the lines decides it.</div>
+  <div class="chq"><span class="chid">18·inde3.8.3</span><span class="tagq">converse</span>The largest-gap walk never walks more than the in-and-out walk in a middle aisle. Decide whether it is therefore never longer than the in-and-out walk overall, and give a reason or an order that shows otherwise.</div>
+  <div class="chq"><span class="chid">18·inde3.8.4</span><span class="tagq">edge</span>Say what the largest-gap rule does when every line of an order sits in one aisle, and when every aisle holds exactly one line at the very back.</div>
+  <div class="chq"><span class="chid">18·inde3.8.5</span><span class="tagq">open</span>Rules that suit one block of aisles are still being sought for warehouses with many blocks and many cross aisles. Say what you would measure on a real floor to decide between a simple rule and a walk planned by a computer.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r18inde2.html">← 18·inde2 · can a computer improve a layout by swapping departments?</a><a href="r18inde4.html">18·inde4 · how does a drawing say how crooked a part may be? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="d428fc">Picking items for orders is <b>order picking</b>, and a line of an order is an <b>order line</b>; walking to the goods is <b>picker-to-parts</b> picking. The snake is the <b>S-shape</b> or <b>traversal</b> policy, in and out is the <b>return</b> policy, and skipping the largest stretch is the <b>largest gap</b> policy; mixing them is the <b>combined</b> or <b>composite</b> policy, and the shortest walk the <b>optimal</b> route, from the <b>travelling salesman problem</b>. The aisle distance in one block is <b>rectilinear</b> travel. Lines an hour is the <b>pick rate</b>; walking, finding, taking and setting out are <b>travel</b>, <b>search</b>, <b>extract</b> and <b>setup</b> time. One order a walk is <b>discrete</b> or <b>piece picking</b>; then <b>batch picking</b>, <b>zone picking</b> with <b>pick and pass</b>, and <b>wave picking</b>; sorting on the cart is <b>sort-while-pick</b>, after is <b>pick-then-sort</b>. Shelf-to-picker is <b>goods-to-person</b> or <b>parts-to-picker</b>; the cabinet is a <b>vertical lift module</b> (VLM), the turning oval a <b>horizontal carousel</b>, the shuttle store a kind of <b>automated storage and retrieval system</b> (AS/RS), and the robots that carry shelves <b>mobile drive units</b>. The lit slot is <b>pick-to-light</b>, and the lit cubbies a <b>put wall</b> or <b>put-to-light</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="064de6">H. Donald Ratliff and Arnon Rosenthal gave in 1983 a method that finds the shortest walk through one block of parallel aisles for any order. Kees Jan Roodbergen and René de Koster compared the routing rules in many studies around 2001. James Tompkins and co-authors, in <i>Facilities Planning</i>, gave the split of a picker’s time with walking about half. Automated storage and retrieval systems for pallets spread from the 1960s. Kiva Systems, founded by Mick Mountz, Peter Wurman and Raffaello D’Andrea in 2003, made the shelf-carrying robots, and the firm was bought by Amazon in 2012 (not yet revisited for the founding year).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

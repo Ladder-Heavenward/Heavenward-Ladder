@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>24·chme · How Do a Tank’s Level, Contents and Temperature Change Over Time?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r24eng2.html">← 24·eng2 why do new machines copy the look of old ones?</a><a href="r24inde.html">next: 24·inde how does making aluminium the anode grow its armour? →</a></p>
+  <div class="tags"><span class="tag vcls">balances</span><span class="tag chme">24·chme · chemical engineering</span></div>
+  <h1>How Do a Tank’s Level, Contents and Temperature Change Over Time?</h1>
+  <p data-pid="356a54">How do a tank’s level, contents and temperature change over time? The balances of 5chme1 and 8chme1 assumed nothing piles up: what goes in comes out. A tank that fills, drains, is blended or is heated in batches breaks that rule, and the pile-up is the whole story. This page writes the rate of pile-up for a tank’s level, for what it holds and for its heat, and solves each as a rate statement of rung 24: a draining tank by separating the variables (24f), a level, a strength or a temperature closing on its resting value (24h1), and a tank that fills while it blends by the integrating factor (24g1). Then it uses the same statements to set a level controller, to read a model from a step test, and to time a batch heated or cooled through its jacket. It builds on 15meas2’s jet speed, 13k’s tangent line, 17phys101’s washout, 24elec42’s model from a step, 8chme1’s heat content and 8chme23’s heat passing through a wall.</p>
+  <p class="gesture" data-pid="e7d4a0">Rate of pile-up equals rate in less rate out. Write that for the volume, for the mass of what is dissolved, or for the heat, and you have a rate statement. Most become “close the gap to a resting value by the same share in each equal time”, and the time for that share is the holdup over the flow that empties it. A controller chooses that time for a tank; a step test reads it, and the delay before it, from a plant; a jacket’s area and coefficient set it for a batch.</p>
+</header>
+
+<section class="class step" data-step="24chme1">
+  <h2 class="sthead"><span class="stno">24chme1</span>A Tank That Drains Through a Hole</h2>
+  <p data-pid="84e06e">Claire’s tank stands 3 m² in cross-section, filled 2 m deep, and drains through a round hole in its floor of 0.005 m². Water leaves at the jet speed √(2gh) of 15meas2, narrowed by a share of about 0.6 as the jet contracts. As the level falls, the jet slows, so the level falls ever more slowly.</p>
+  <p data-pid="673ec6">From here on, the <i>pile-up</i> of a tank is the rate at which its contents grow: the volume in each second less the volume out. For the level h, the pile-up is the area times the level’s slope.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s tank, nothing in">
+3\,h^{\prime} = -0.6 \times 0.005\sqrt{2gh} @@ pile-up = in − out
+h^{\prime} = -0.00443\sqrt{h} @@ 
+2(\sqrt{2} - \sqrt{h}) = 0.00443\,t @@ separate (24f)
+\text{empty: } t = 2\sqrt{2} \div 0.00443 \approx 640\text{ s} @@ 
+\htmlClass{new}{\text{half depth: } \approx 190\text{ s}} @@ the lower half: 450 s
+  </pre>
+  <p data-pid="e96b17">The square root of the level falls in a straight line with time, so the bottom half takes more than twice as long as the top half. If a steady flow also comes in, the level settles where the outflow through the hole matches it: for 0.01 m³ a second, at a depth where 0.6 × 0.005 × √(2gh) is 0.01, about 0.57 m.</p>
+  <p data-pid="4171eb">Drain technique: <b>write the tank’s pile-up, area times the level’s slope, as the flow in less the flow out; through a hole the flow out goes as the square root of the level, so separating the variables gives the square root falling in a straight line with time, the time to empty is twice the area times the root of the start depth over the hole’s flow factor, and with a steady inflow the level settles where outflow matches it</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·chme.1.1</span><span class="ph understand">understand</span>Why does a tank draining through a hole in its floor take longer to empty its lower half than its upper half?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24chme2">
+  <h2 class="sthead"><span class="stno">24chme2</span>A Level That Closes on Its Resting Place</h2>
+  <p data-pid="991202">Claire now runs the tank with flow in and out together, steady at 0.01 m³ a second with the level at 1.5 m, the outflow going through a valve that passes flow as the square root of the level. The feed rises by a tenth. How fast does the level move to its new place?</p>
+  <p data-pid="f723a7">Near the working level, replace the square-root law by its tangent line (13k): the outflow grows by the outflow over twice the level for each metre of rise. Then the pile-up is a steady change in feed less a multiple of the change in level, which is 24h1’s model statement.</p>
+  <pre class="lines" data-k="ember" data-label="this page: changes from the steady state">
+\tfrac{dQ}{dh} = \tfrac{0.01}{2 \times 1.5} = \tfrac{1}{300} @@ tangent line (13k)
+3\,\Delta h^{\prime} = 0.001 - \tfrac{\Delta h}{300} @@ 
+\Delta h = 0.3\,(1 - e^{-t/900}) @@ 24h1
+\htmlClass{new}{\tau = 2 \times 3 \times 1.5 \div 0.01 = 900\text{ s}} @@ twice the holdup over the flow
+  </pre>
+  <p data-pid="866408">From here on, the <i>closing time</i> of a tank is the time in which the gap to the new resting value shrinks by the factor e: after one closing time it has gone 63% of the way, after three, 95%. Claire’s level rises 0.3 m, two thirds of that in 15 minutes. A pump drawing a fixed flow out has no closing time at all: the level runs away until something stops it.</p>
+  <p data-pid="f750c5">Closing-time technique: <b>near a steady state, write the outflow’s change as the tangent line of its law; the pile-up is then a change in feed less a multiple of the change in level, so the level closes on its new resting value as e to the minus time over the closing time, the area over that multiple; for a square-root outlet it is twice the holdup over the flow</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·chme.2.1</span><span class="ph understand">understand</span>What sets how fast a tank’s level closes on a new resting value after a change in feed, and why does a tank emptied by a fixed-flow pump not settle?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24chme3">
+  <h2 class="sthead"><span class="stno">24chme3</span>A Tank That Blends While It Fills</h2>
+  <p data-pid="b8e3bf">Sarah’s blending tank holds 10 m³ of clean water. Brine of 50 kg of salt per m³ starts to flow in at 0.02 m³ a second, while the stirred, even mixture is drawn off at 0.01. The tank fills as it grows saltier. What is its strength as it fills?</p>
+  <p data-pid="97ce08">Write the pile-up of salt: the mass of salt in the tank is the volume times the strength, and it grows by the salt in less the salt out. The volume grows too, so the statement is straight in the strength but with a factor that changes with time: 24g1’s integrating factor.</p>
+  <pre class="lines" data-k="ember" data-label="this page: V = 10 + 0.01t, strength c">
+(Vc)^{\prime} = 0.02 \times 50 - 0.01\,c @@ salt: in − out
+V c^{\prime} = 1 - 0.02\,c @@ since V′ = 0.01
+(V^2 c)^{\prime} = V @@ factor V² (24g1)
+c = 50\big(1 - (10 \div V)^2\big) @@ c = 0 at the start
+\htmlClass{new}{V = 20:\ c = 37.5\text{ kg/m}^3} @@ after 1000 s
+  </pre>
+  <p data-pid="b06b1d">With flow in and out equal, the volume stays fixed and the strength closes on the feed’s strength with closing time the volume over the flow, 17phys101’s washout run toward the feed. The holdup of a stirred tank thus smooths every change in its feed: a sharp jump in comes out as a gentle climb. That is why plants put blending tanks ahead of units that dislike sudden changes.</p>
+  <p data-pid="04232f">Contents technique: <b>write the pile-up of the dissolved mass as the volume times the strength, growing by the flow in times the feed strength less the flow out times the tank’s own strength; with a fixed volume the strength closes on the feed’s with closing time the volume over the flow, and with a changing volume the statement is straight and the integrating factor solves it</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·chme.3.1</span><span class="ph understand">understand</span>How does the balance on the dissolved mass in a stirred tank change when its volume changes as it fills, and what solves it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24chme4">
+  <h2 class="sthead"><span class="stno">24chme4</span>Tight Level, or a Level That Soaks Up the Swings</h2>
+  <p data-pid="a37799">Joy’s column is fed from a surge drum 4 m² in cross-section. The flow arriving at the drum jumps by up to 0.02 m³ a second when the unit before it changes. The column runs best when its feed changes slowly. The drum’s level may swing 0.8 m either side of its middle without alarm. A controller sets the drum’s outflow valve from the level.</p>
+  <p data-pid="348719">Let the controller add to the outflow a multiple G of the level’s rise above its set point. Then a jump in feed gives 24h1’s statement again, with closing time the area over G. The level settles above set point by the jump over G, and the outflow climbs to match the feed with that closing time.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s drum, a jump of 0.02 m³/s">
+4\,\Delta h^{\prime} = 0.02 - G\,\Delta h @@ 
+G = 0.02 \div 0.8 = 0.025\text{ m}^2/\text{s} @@ use the whole band
+\tau = 4 \div 0.025 = 160\text{ s} @@ outflow climbs slowly
+\htmlClass{new}{G = 0.4:\ \tau = 10\text{ s},\ \text{rise } 5\text{ cm}} @@ tight: outflow copies inflow
+  </pre>
+  <p data-pid="406580">From here on, <i>tight level control</i> holds the level close and passes every change straight on, as a reactor whose holdup must stay fixed needs; <i>averaging level control</i> lets the level use its whole band so the outflow changes as gently as the drum allows, as a surge drum should. Joy sets G so the largest jump just fills the band: the column feed now changes sixteen times more gently than with tight control. The level stays off its set point after a jump, on purpose; a drum’s job is to absorb.</p>
+  <p data-pid="fd391f">Level technique: <b>with an outflow set as a multiple of the level’s rise, a jump in feed raises the level by the jump over the multiple, and the outflow follows with closing time the area over the multiple; for tight control choose a large multiple, and for averaging choose the smallest that keeps the largest expected jump inside the allowed band, giving the gentlest outflow the drum can buy</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·chme.4.1</span><span class="ph understand">understand</span>How does the choice of controller strength decide whether a vessel holds its level tightly or smooths the flow it passes on?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24chme5">
+  <h2 class="sthead"><span class="stno">24chme5</span>A Delay, Then a Climb: A Model From One Step</h2>
+  <p data-pid="55e7c0">Mike’s heat exchanger warms a stream, and the temperature is read 30 m down a pipe 0.1 m across, carrying 0.004 m³ a second. A change at the exchanger cannot be seen at the sensor until the stream has travelled the pipe. From here on, the <i>dead time</i> of a plant is the time after a change during which the reading does not move at all.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the pipe’s share of the dead time">
+\text{pipe volume} = \pi \times 0.05^2 \times 30 \approx 0.236\text{ m}^3 @@ 
+\htmlClass{new}{0.236 \div 0.004 \approx 59\text{ s}} @@ volume over flow
+  </pre>
+  <p data-pid="062156">Mike opens the steam valve by 10% more and records. Nothing for a while, then a climb that closes on a level 15 °C higher. He models it as a delay followed by one tank-like closing (24h1): for times after the dead time θ, the rise is the final rise times one less e to the minus the time past θ over a closing time τ. Two readings fix θ and τ: the times at which the rise reaches 28.3% and 63.2% of its final value, a third of a closing time and one closing time after the delay.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s step test">
+1 - e^{-1/3} \approx 0.283,\ \ 1 - e^{-1} \approx 0.632 @@ 
+4.25\,^\circ\text{C at } 100\text{ s},\ 9.48\,^\circ\text{C at } 160\text{ s} @@ read from the record
+\tau = 1.5\,(160 - 100) = 90\text{ s} @@ 
+\htmlClass{new}{\theta = 160 - 90 = 70\text{ s},\ \ K = 1.5\,^\circ\text{C per }\%} @@ gain: rise over step
+  </pre>
+  <p data-pid="683d3b">24elec42 read a model from the tangent at the steepest point and counted stages; this two-point fit is quicker and leans less on one slope. A controller can act no faster than the dead time lets it see, so the ratio of θ to τ says how hard the loop will be to hold: Mike’s is near 0.8, a hard loop. Moving the sensor to the exchanger’s outlet cuts 59 s of it, and the gain table of 24elec43 then gives firmer settings. Delay-model technique: <b>step the input, read the final rise over the step as the gain, and the times at which the rise passes 28.3% and 63.2%; the closing time is one and a half times their gap and the dead time the later time less the closing time; cut transport delay by placing sensors close, since the dead time over the closing time sets how tightly the loop can hold</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·chme.5.1</span><span class="ph understand">understand</span>How do two readings from a step test give a plant’s dead time and closing time, and why does a large dead time make control harder?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24chme6">
+  <h2 class="sthead"><span class="stno">24chme6</span>Heating a Batch Through a Steam Jacket</h2>
+  <p data-pid="3eb6fc">Evita heats a 5000 kg batch of a watery liquid in a stirred vessel from 20 °C to 90 °C. Steam condenses in a jacket round the vessel at 150 °C, its temperature set by its pressure (8chme2). Heat passes through the wall at a rate of the coefficient times the area times the difference in temperature (8chme23). As the batch warms, the difference shrinks and the heating slows.</p>
+  <pre class="lines" data-k="ember" data-label="this page: U = 0.6 kW/m²K, area 12 m²">
+5000 \times 4.18\,T^{\prime} = 0.6 \times 12\,(150 - T) @@ heat pile-up = heat in
+150 - T = 130\,e^{-t/2903} @@ closing time 20 900 ÷ 7.2 s
+90^\circ\text{C}: t = 2903 \ln\tfrac{130}{60} \approx 2250\text{ s} @@ about 37 minutes
+\htmlClass{new}{140^\circ\text{C}: 2903 \ln 13 \approx 7450\text{ s}} @@ the last degrees are slow
+  </pre>
+  <p data-pid="2db3bc">The closing time is the batch’s heat capacity, its mass times its heat content per degree, over the coefficient times the area. So to heat faster: hotter steam, more area or a higher coefficient. Stirring harder raises the coefficient on the batch side. Internal coils add area and, with liquid moving on both sides, a high coefficient, but they are hard to clean. A half-pipe welded round the shell takes higher pressures than a plain jacket; a jacket dimpled into the shell is cheap and light. A glass lining resists attack but passes heat poorly.</p>
+  <p data-pid="e93784">As 8chme201 warned, a larger vessel has less area for each tonne, so a batch that heats in half an hour in a small vessel takes longer in a large one, and may need coils. Jacket technique: <b>for a stirred batch heated by condensing steam at a fixed temperature, the gap to the steam temperature closes as e to the minus time over the closing time, the batch’s mass times its heat per degree over the coefficient times the area; the time to reach a temperature is that closing time times the log of the start gap over the end gap</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·chme.6.1</span><span class="ph understand">understand</span>Why does a batch heated by steam in its jacket warm ever more slowly, and what three things shorten the time?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24chme7">
+  <h2 class="sthead"><span class="stno">24chme7</span>Cooling Water That Warms as It Passes</h2>
+  <p data-pid="5f83e6">Evita then cools the same batch from 90 °C to 40 °C with water entering the jacket at 25 °C at 3 kg a second. Unlike steam, the water warms as it flows round the jacket, so it is hottest, and does least, near its exit. How much heat does it take out at each moment?</p>
+  <p data-pid="6ab723">Follow one stretch of water along the jacket’s area. Its gap to the batch temperature closes as it passes each square metre, a statement of 24h1’s kind in area in place of time: the gap shrinks as e to the minus the area passed times the coefficient over the water’s flow times its heat per degree. So the water leaves with its gap cut by that factor, and the heat it took is its flow times its heat per degree times its rise.</p>
+  <pre class="lines" data-k="ember" data-label="this page: water flow 3 × 4.18 = 12.54 kW/K">
+e^{-7.2/12.54} \approx 0.563 @@ share of gap left at exit
+12.54 \times (1 - 0.563) \approx 5.48\text{ kW/K} @@ heat per degree of gap
+20\,900\,T^{\prime} = -5.48\,(T - 25) @@ batch closes on 25 °C
+\htmlClass{new}{t = 3814 \ln\tfrac{65}{15} \approx 5600\text{ s}} @@ about 93 minutes
+  </pre>
+  <p data-pid="ec4bca">The batch behaves as if heated by a fixed jacket temperature, with the coefficient times the area replaced by the water’s flow times its heat per degree times one less that exit share. Faster water brings that nearer the full coefficient times area, but never past it, and costs pumping; slower water wastes the area near the exit. Cooling-jacket technique: <b>a medium that warms as it flows through the jacket leaves with its gap to the batch cut by e to the minus the coefficient times the area over its flow times its heat per degree; use the flow times its heat per degree times one less that share in place of the coefficient times the area, and the batch closes on the medium’s inlet temperature as before</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·chme.7.1</span><span class="ph understand">understand</span>Why does cooling water that warms as it passes through a jacket remove less heat than the wall’s coefficient times its area would suggest, and what raises it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24chme8">
+  <h2 class="sthead"><span class="stno">24chme8</span>Moves to Watch Out For</h2>
+  <p data-pid="27be7d">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the lower half drains as fast as the upper}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the root of the level falls evenly, not the level (24chme1)
+\text{a pumped-out tank settles by itself}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a fixed outflow has no closing time (24chme2)
+\text{fixed volume while the tank fills}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the volume changes; use the integrating factor (24chme3)
+\text{tight control on a surge drum}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; every swing passes to the next unit (24chme4)
+\text{the delay is part of the closing time}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; nothing moves in the dead time; fit them apart (24chme5)
+\text{cooling water acts like the full } UA\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it warms as it passes; use the exit share (24chme7)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·chme.8.1</span><span class="ph understand">understand</span>Which move above forgets that a tank’s level changes only by the difference between what enters and what leaves, and what does that give?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">24·chme.9.1</span><span class="tagq">do</span>Drain a bottle through a hole in its cap, log the level against time, and check whether the square root of the level falls in a straight line.</div>
+  <div class="chq"><span class="chid">24·chme.9.2</span><span class="tagq">make</span>Make up a surge drum, its band and the largest expected jump in its feed, set an averaging controller, and find how gently the outflow then changes.</div>
+  <div class="chq"><span class="chid">24·chme.9.3</span><span class="tagq">converse</span>A plant that is a delay followed by one tank-like closing climbs fastest just after its delay. Decide whether every record that climbs fastest just after a pause must come from such a plant, and give a reason.</div>
+  <div class="chq"><span class="chid">24·chme.9.4</span><span class="tagq">edge</span>Say what the cooling-jacket rule gives when the water flows very fast, and when it barely flows, and what each means for the batch.</div>
+  <div class="chq"><span class="chid">24·chme.9.5</span><span class="tagq">open</span>A batch whose liquid thickens as it reacts changes its coefficient as it goes, and no simple rule fits all such batches. Say what you would measure to predict its heating time.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r24eng2.html">← 24·eng2 · why do new machines copy the look of old ones?</a><a href="r24inde.html">24·inde · how does making aluminium the anode grow its armour? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="b51b35">The pile-up is the <b>accumulation</b> term of an <b>unsteady-state</b> or <b>transient</b> <b>mass balance</b> and <b>energy balance</b>. The draining law is <b>Torricelli’s law</b>, its 0.6 the <b>discharge coefficient</b> from the <b>vena contracta</b>; the tangent-line step is <b>linearization</b>. The closing time is the <b>time constant</b> τ of a <b>first-order system</b> or <b>first-order lag</b>; holdup over flow is the <b>residence time</b> or <b>space time</b>; a tank emptied by a fixed-flow pump is an <b>integrating process</b> (non-self-regulating). The tank that blends while it fills is a <b>semi-batch</b> or <b>fed-batch</b> tank, and the fixed-volume one a <b>continuous stirred tank</b> (CSTR). The controller that adds a multiple of the level’s rise is a <b>proportional controller</b> (P-only), the multiple its <b>gain</b> and the level left off set point its <b>offset</b>. Tight and averaging control are <b>tight level control</b> and <b>averaging level control</b> (also <b>surge level control</b>); the drum is a <b>surge drum</b> or <b>surge tank</b>; controllers that act harder far from set point are <b>error-squared</b> or <b>gap</b> controllers. The level is read by a <b>level sensor</b>: a <b>differential pressure transmitter</b>, <b>displacer</b>, <b>radar level gauge</b> or <b>guided wave radar</b>. The delay is <b>dead time</b> (<b>transport delay</b>, <b>time delay</b>), and a delay followed by one closing a <b>first-order-plus-dead-time</b> (FOPDT) model; the step test is a <b>bump test</b> or <b>open-loop step test</b>, and the two-point fit at 28.3% and 63.2% is <b>Smith’s method</b>; the ratio of dead time to time constant is the <b>controllability ratio</b>. The vessel is a <b>jacketed vessel</b>, with <b>conventional jacket</b>, <b>half-pipe coil jacket</b>, <b>dimple jacket</b> or <b>internal coils</b>; the coefficient is the <b>overall heat transfer coefficient</b> U; heating by condensing steam is the <b>isothermal heating medium</b> case, and cooling water warming as it passes the <b>non-isothermal medium</b> case of <b>batch heating and cooling time</b>; the vessel may be <b>glass-lined</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="16ad23">Evangelista Torricelli stated his law of efflux in 1643. The lag of a stirred tank and the first-order model were set out in the process control texts of the 1940s and 1950s, and Cecil Smith gave the two-point method in his 1972 book on digital control. Averaging level control was described by F. G. Shinskey and others from the 1960s. Methods for the heating time of jacketed batches, with steam and with a cooling medium, were given in heat transfer handbooks such as Kern’s of 1950.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

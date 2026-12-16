@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·inde2 · How Do You Order Jobs When Each Changeover Depends on the Last?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42inde.html">← 42·inde should machines be grouped by kind or by product?</a><a href="r42inde3.html">next: 42·inde3 which server should take the next customer, and which lift should come? →</a></p>
+  <div class="tags"><span class="tag vcls">planning and scheduling</span><span class="tag inde">42·inde2 · industrial engineering</span></div>
+  <h1>How Do You Order Jobs When Each Changeover Depends on the Last?</h1>
+  <p data-pid="2ce3cd">How do you order jobs when each changeover depends on the last? An extruder that has just run black plastic needs a long purge before it can run clear, but a short one the other way round. 6logi2 and 18logi4 ordered jobs whose setups did not care what came before, and 5inde6 ran paint light to dark. This page treats the order of jobs with paired changeovers as a round through every dot of a one-way graph (42c3), puts a floor under the best round, times the repeating moves of a robot loading two machines, and times a hoist carrying racks through plating tanks so that every soak stays inside its window, by finding the cycles of links that make a timetable impossible.</p>
+  <p class="gesture" data-pid="9e2f5b">Draw each job as a dot and each changeover as a one-way link marked with its time; a repeating order of jobs is a round through every dot, and the best order is the shortest round. A robot or a hoist that repeats its moves is a cycle too: write every limit on its timing as a link, and a timetable exists exactly when no cycle of links adds up to more than nothing.</p>
+</header>
+
+<section class="class step" data-step="42inde21">
+  <h2 class="sthead"><span class="stno">42inde21</span>A Round Through the Jobs</h2>
+  <p data-pid="094b7b">Jean runs a sheet extruder. Its screw melts plastic pellets and pushes the melt through a flat die onto chilled rolls. She makes four sheets each week: clear and black, each in a grade that melts cooler and a grade that melts hotter. To change, she feeds the new pellets and runs scrap until the old colour is gone, and changes the barrel’s heat.</p>
+  <p data-pid="156704">The time depends on the pair. Clear to black is quick, since a trace of clear does not show in black; black to clear is slow. Heating up is quick; cooling down is slow. So each changeover time belongs to an ordered pair of jobs.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>from row to column, min</th><th>clear cool</th><th>clear hot</th><th>black cool</th><th>black hot</th></tr>
+    <tr><th>clear cool</th><td></td><td>20</td><td>10</td><td>25</td></tr>
+    <tr><th>clear hot</th><td>45</td><td></td><td>50</td><td>10</td></tr>
+    <tr><th>black cool</th><td>60</td><td>75</td><td></td><td>20</td></tr>
+    <tr><th>black hot</th><td>100</td><td>60</td><td>45</td><td></td></tr>
+  </table></div>
+  <p data-pid="73515b">Run time is the same in any order, so the order matters only through the changeovers. Each week repeats, so an order is a round through all four jobs and back. Draw the jobs as dots and each changeover as a one-way link marked with its time: an order is a round through every dot (42c3), and its cost is the sum of its links. With four jobs there are 3 × 2 × 1 = 6 rounds.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the six rounds from clear cool">
+\text{CC, CH, BH, BC: } 20 + 10 + 45 + 60 = 135 @@ 
+\text{CC, BC, BH, CH: } 10 + 20 + 60 + 45 = 135 @@ 
+\text{CC, CH, BC, BH: } 20 + 50 + 20 + 100 = 190 @@ 
+\text{the other three: } 195,\ 195,\ 190 @@ 
+\htmlClass{new}{\text{best } 135:\ \text{one slow step of each kind}} @@ 
+  </pre>
+  <p data-pid="881ddf">Paired-changeover technique: <b>when each changeover’s time depends on the job before and the job after, draw the jobs as dots and the changeovers as one-way links marked with their times; a repeating order is a round through every dot, its changeover time the sum of its links, and the best order the shortest round; with n jobs there are (n − 1)! rounds.</b> Light to dark alone (5inde66) is not enough here: the heat must also go up and come down once, and the best rounds make each slow change exactly once.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·inde2.1.1</span><span class="ph understand">understand</span>Why is ordering jobs with paired changeovers the same as finding a shortest round through every dot, and why are the links one-way?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42inde22">
+  <h2 class="sthead"><span class="stno">42inde22</span>A Floor Under the Best Round</h2>
+  <p data-pid="08acb7">Terry’s bottling plant fills twelve drinks on one filler, with changeovers from a rinse to a full clean depending on the pair. Eleven factorial rounds, nearly forty million, are too many to list by hand. He wants a good round and a way to know how far it could be from the best.</p>
+  <p data-pid="a3f62c">Every round enters each job exactly once. So the least time on any link into a job is a floor for that entry, and the sum over the jobs of these least entries is a floor under every round. The same holds for links out of each job. On Jean’s sheets, both floors come to 85 minutes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s floor, least link into each job">
+\text{into CC: } 45,\ \text{CH: } 20,\ \text{BC: } 10,\ \text{BH: } 10 @@ 
+45 + 20 + 10 + 10 = 85 @@ no round can beat it
+\htmlClass{new}{\text{best } 135 \ge 85} @@ a floor, not the answer
+  </pre>
+  <p data-pid="97f042">For a quick round, start anywhere and always go next to the job with the quickest changeover from where you are. From clear cool that gives 10, 20, 60 and back with 45: 135, the best. On larger tables it often is not, and 42logi9’s insertions and swaps improve it. If the floor and a found round are close, the search can stop; if they are far apart, a stronger floor or a longer search is needed.</p>
+  <p data-pid="2d3e71">Many plants do not repeat a round but clear a list once, starting from whatever is on the machine now. Then the order is a path through every dot from a fixed start, with no link back to it. Floor technique: <b>the sum, over the jobs, of the least changeover into each job is a floor under every round, and so is the sum of the least changeovers out; a round found by always taking the quickest next changeover, then improved by swaps, is judged by its distance from that floor.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·inde2.2.1</span><span class="ph understand">understand</span>How is a floor under every round found from the table of changeovers, and what does a found round’s distance from it tell you?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42inde23">
+  <h2 class="sthead"><span class="stno">42inde23</span>A Robot Serving Two Machines</h2>
+  <p data-pid="472f08">Sarah’s cell turns and mills small valve bodies. A robot on a track takes a blank from the input rack, loads the lathe, takes the turned part to the mill, and puts the finished part on the output rack. Neighbouring stations are 2 s apart for the robot; each load or unload takes it 1 s. The lathe cuts for 30 s, the mill for 20 s.</p>
+  <p data-pid="55cbca">The robot repeats a fixed list of moves, and each time round one part leaves. From here on, a <i>one-part cycle</i> is such a list that loads and unloads each machine once. The simplest carries one part all the way through before fetching the next. The other loads a new blank into the lathe while the mill is still cutting the last part.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two one-part cycles">
+\text{one at a time: } 6 \cdot 1 + 6 \cdot 2 + 30 + 20 = 68 \text{ s} @@ six handlings, six steps, both cuts
+\text{overlapped: } \max(6 + 16,\ 30 + 12,\ 20 + 12) @@ 
+\htmlClass{new}{= 42 \text{ s}} @@ the lathe sets the pace
+  </pre>
+  <p data-pid="819df5">In the overlapped cycle the robot unloads the lathe, carries the part to the mill and loads it, goes to the input, brings a blank to the lathe, goes to the mill, waits, unloads it, drops the part at the output, and comes back to wait at the lathe. Its cycle is the longest of three things: the robot’s own moves with no waiting, 6 handlings and 8 steps; the lathe’s cut plus the 4 handlings and 4 steps the robot makes between unloading it and loading it again; and the mill’s, the same way. The overlapped cycle wins unless the two cuts together are shorter than 2 steps.</p>
+  <p data-pid="dc56a1">Draw the cell’s states, where the robot is and which machines hold a part, as dots, and each robot action as a link: a repeating schedule is a cycle in that graph. With m machines there are m! one-part cycles to compare. Robot-cycle technique: <b>a robot serving machines in a row repeats a cycle of moves; list each one-part cycle, time it as the longest of the robot’s own moves and, for each machine, its cutting time plus the robot’s work between unloading it and loading it again, and choose the shortest; overlapping, loading one machine while another cuts, nearly always wins.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·inde2.3.1</span><span class="ph understand">understand</span>How is the time of a robot’s repeating cycle found when machines can cut while the robot works elsewhere, and why does overlapping usually win?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42inde24">
+  <h2 class="sthead"><span class="stno">42inde24</span>A Hoist and Its Windows</h2>
+  <p data-pid="d66da2">Mike’s plating line has a load station and two tanks in a row: a cleaner and a plating tank. One hoist carries each rack, 5inde106’s hoist. A rack must soak in the cleaner between 60 and 120 s, and in the plating tank between 300 and 360 s: too short and the metal is too thin, too long and it is too thick or dull. Each tank holds one rack. A loaded move, lift, drain, travel and lower, takes 30 s; an empty move takes 10 s for each tank passed.</p>
+  <p data-pid="ced51e">From here on, a <i>window</i> is the least and the most time a rack may spend in a tank. The hoist makes three moves each cycle: load station to cleaner, cleaner to plating tank, plating tank back to the station. The order of those moves within the cycle is Mike’s choice, and it sets the cycle.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two orders of the same three moves">
+\text{in order: } 30 + 60 + 30 + 300 + 30 = 450 \text{ s} @@ one rack on the line
+\text{plating tank first: load, empty out the plater,} @@ 
+\quad \text{then move the cleaned rack in} @@ two racks on the line
+\htmlClass{new}{\text{cycle } 370 \text{ s}} @@ about a fifth faster
+  </pre>
+  <p data-pid="bc83ff">In the second order the hoist puts a new rack in the cleaner, goes to the plating tank, lifts out the rack that has soaked there for 300 s and takes it home, then fetches the cleaned rack, now 60 s in, and puts it in the plating tank. The plating tank is never empty for longer than it takes to swap racks, so its window sets a floor that no order can beat.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the plating tank’s floor">
+300 + 30 + 10 + 30 = 370 @@ soak, out, empty to the cleaner, in
+\htmlClass{new}{\text{the second order meets it}} @@ 
+  </pre>
+  <p data-pid="952d91">Window technique: <b>a hoist line must hold every rack in every tank between the least and the most time of that tank’s window; the order of the hoist’s moves within a cycle decides how many racks are on the line and the length of the cycle; no cycle can be shorter, for any tank holding one rack, than its least soak plus the hoist’s time to take a rack out and bring the next one in.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·inde2.4.1</span><span class="ph understand">understand</span>Why can changing the order of a hoist’s moves within its cycle shorten the cycle, and what sets a floor under the cycle for a tank that holds one rack?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42inde25">
+  <h2 class="sthead"><span class="stno">42inde25</span>No Cycle of Links That Gains</h2>
+  <p data-pid="592202">For a longer line Mike cannot try timings by hand. He names the start of each move: t₀ for the load, t₁ for cleaner to plater, t₂ for plater to station. Each limit says one start is at least another plus a fixed time. Write it as a link from the earlier to the later, marked with that time. A link carried into the next cycle has T taken off.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s limits, order load, out, in">
+t_2 \ge t_0 + 40,\ \ t_1 \ge t_2 + 40 @@ the hoist’s own moves
+t_0 + T \ge t_1 + 50 @@ back home for the next cycle
+90 \le t_1 - t_0 \le 150 @@ cleaner window
+330 \le t_2 + T - t_1 \le 390 @@ plating window
+  </pre>
+  <p data-pid="17af90">Follow a cycle of links and add their times. If the total is more than nothing, the limits say some start is later than itself, which cannot be. The link from t₂ to t₁ of 40 and the link from t₁ back to t₂ of 330 − T make a cycle of 370 − T. A second cycle, through the plating window’s upper limit, gives T − 500.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two cycles of links">
+t_2 \ge t_1 + 330 - T \ge t_2 + 370 - T @@ so T at least 370
+t_1 \ge t_2 + T - 390,\ t_0 \ge t_1 - 150 @@ 
+\quad t_2 \ge t_0 + 40:\ \ T - 500 \le 0 @@ so T at most 500
+\htmlClass{new}{370 \le T \le 500} @@ every T between works
+  </pre>
+  <p data-pid="916a8e">Turn every time negative and a cycle that gains becomes 42n2’s cycle with negative total, which rounds of improvement find. So for a chosen T, rounds tell whether a timetable exists, and halving between a T that fails and one that works finds the least T. With n tanks there are n! orders of the moves; each is tested this way, or the search is cut short by floors like the tank floor.</p>
+  <p data-pid="43701c">Cycle-of-links technique: <b>for a chosen order of moves and a chosen cycle time T, write every limit as a link “this start is at least that start plus a time”, taking T off any link that crosses into the next cycle; a timetable exists exactly when no cycle of links has a positive total, which 42n2’s rounds test; the least workable T is found by halving, and the best order by testing each order or cutting the search with floors.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·inde2.5.1</span><span class="ph understand">understand</span>Why does a cycle of timing links with a positive total make a timetable impossible, and how is the least workable cycle time found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42inde26">
+  <h2 class="sthead"><span class="stno">42inde26</span>Moves to Watch Out For</h2>
+  <p data-pid="4b2cb8">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{changeover A to B equals B to A}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the links are one-way; purging and heat are not symmetric (42inde21)
+\text{light to dark settles every order}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; other changes, such as heat, must also be made once each round (42inde21)
+\text{the floor is the best round}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it is only a floor; the best round may be well above it (42inde22)
+\text{carry one part through before the next}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; overlapping cuts with robot moves is nearly always shorter (42inde23)
+\text{the hoist’s moves must run in tank order}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; another order can keep more racks working and shorten the cycle (42inde24)
+\text{a longer cycle is always workable}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; an upper window limit gives a cycle of links that rules it out (42inde25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·inde2.6.1</span><span class="ph understand">understand</span>Which move above assumes a changeover costs the same in both directions, and what in a real machine makes the two directions differ?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·inde2.7.1</span><span class="tagq">do</span>Make a small table of paired changeover times for a machine you know, list every round, and find the shortest and the floor under it.</div>
+  <div class="chq"><span class="chid">42·inde2.7.2</span><span class="tagq">make</span>Make a plating line of three tanks with windows and move times, choose an order of the hoist’s moves, and write its limits as links.</div>
+  <div class="chq"><span class="chid">42·inde2.7.3</span><span class="tagq">converse</span>A timetable that keeps every limit has no cycle of links with a positive total. Decide whether every set of limits with no such cycle has a timetable, and say what you would need to show.</div>
+  <div class="chq"><span class="chid">42·inde2.7.4</span><span class="tagq">edge</span>Say what the shortest round becomes when every changeover takes the same time, and what a hoist cycle becomes when every window has no upper limit.</div>
+  <div class="chq"><span class="chid">42·inde2.7.5</span><span class="tagq">open</span>For many jobs nobody knows a quick way to find the shortest round through every dot. Say how you would decide when a found round is good enough to run, and what floor you would trust.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42inde.html">← 42·inde · should machines be grouped by kind or by product?</a><a href="r42inde3.html">42·inde3 · which server should take the next customer, and which lift should come? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="2cb757">Changeovers that depend on the pair are <b>sequence-dependent setup times</b>, and ordering jobs on one machine with them is <b>single-machine scheduling</b> to minimise <b>makespan</b>, the same as the <b>asymmetric travelling salesman problem</b>; a list cleared once is the <b>path</b> or <b>open</b> version. The least link into each job gives an <b>assignment bound</b>, part of <b>branch and bound</b>; always taking the quickest next is the <b>nearest-neighbour heuristic</b>, improved by <b>2-opt</b> and <b>insertion</b>. A grouped set of similar jobs is a <b>product family</b> or <b>colour wheel</b>, and the extruder’s change a <b>purge</b>. The robot cell is a <b>robotic cell</b> or <b>robotic flow shop</b>, its repeating list a <b>cyclic schedule</b>, a list making one part a <b>1-unit cycle</b>, and the rate the <b>throughput</b>; the two cycles are often called <b>S1</b> and <b>S2</b>. The hoist line is the <b>hoist scheduling problem</b>, its windows <b>time windows</b> or <b>processing windows</b>, a cycle making one rack a <b>1-degree cycle</b>; limits of the form “at least another plus a time” are <b>difference constraints</b>, the graph a <b>constraint graph</b>, and the test the <b>Bellman-Ford</b> check for a <b>positive cycle</b> or <b>negative cycle</b>, with <b>binary search</b> on the cycle time.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="0fa120">John Little, Katta Murty, Dura Sweeney and Caroline Karel gave branch and bound for the travelling salesman problem in 1963, and Paul Gilmore and Ralph Gomory in 1964 found a quick exact order for a machine whose changeovers depend on one setting such as a temperature. Lawrence Phillips and Paul Unger set out the hoist scheduling problem in 1976 and solved it by mathematical programming. Suresh Sethi, Chelliah Sriskandarajah, Gerhard Sorger, Jacek Blazewicz and Wieslaw Kubiak counted the m! one-part cycles of a robotic cell and timed the two-machine cycles in 1992. Haoxun Chen, Chengbin Chu and Jean-Marie Proth solved the hoist problem by testing for cycles of links in 1998.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

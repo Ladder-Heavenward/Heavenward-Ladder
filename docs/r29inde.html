@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>29·inde · How Does a Line Keep Track of Where a Part Is and Which Way It Faces?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r29phys9.html">← 29·phys9 how do spinning stars and galaxies keep their shape?</a><a href="r29concl.html">next: 29·∎ flat is one geometry among many →</a></p>
+  <div class="tags"><span class="tag vcls">assembly lines</span><span class="tag inde">29·inde · industrial engineering</span></div>
+  <h1>How Does a Line Keep Track of Where a Part Is and Which Way It Faces?</h1>
+  <p data-pid="ad8f19">How does a line keep track of where a part is and which way it faces? A housing rides a pallet, the pallet stops at a station, the station stands somewhere in the hall, and a robot beside it must put a screw in one exact hole. A camera that looks for the part reports it in its own numbers, not the robot’s. This page gives each thing its own frame, writes where one frame sits inside another as a turn and a shift, chains them down the line with 27d’s grid products, undoes them to read a part from the robot’s side, and finds the one unknown pose that every camera brings: where it sits on the hall or on the robot’s wrist.</p>
+  <p class="gesture" data-pid="0b2831">Give every body a frame and every link between bodies a pose: a turn and a shift. Chain poses by multiplying their grids, outer frame first; undo one by turning back and shifting back. Never trust a pose nobody has measured: find it by moving something known and watching what the camera sees.</p>
+</header>
+
+<section class="class step" data-step="29inde1">
+  <h2 class="sthead"><span class="stno">29inde1</span>Where a Part Sits and Which Way It Faces</h2>
+  <p data-pid="19ad95">Jean’s line machines gearbox housings. Each housing is clamped in a fixture on a steel pallet, and the pallets ride a belt conveyor from station to station. At a station a stop halts the pallet, and a lift-and-locate unit raises it off the belt onto two pins. One pin is round and fits a round hole: it fixes where the pallet sits. The other is a diamond pin in a second hole: it touches only across the line between the holes, so it fixes which way the pallet faces without fighting the round pin when the holes are a hair off their spacing.</p>
+  <p data-pid="1716a2">From here on, a <i>frame</i> is a corner point with arrows of length one at right angles, fixed to a body: one for the station, one for the pallet. The pallet’s <i>pose</i> in the station frame is the shift t from the station’s corner to the pallet’s corner and the turn θ from the station’s arrows to the pallet’s. A point known in pallet numbers is found in station numbers by turning it, then shifting it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a bolt hole, read at the station">
+p_S = R(\theta)\,p_P + t @@ turn, then shift
+R(\theta) = \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix} @@ the turn by θ (27o1)
+p_P = (120, 40),\ \theta = 90^\circ,\ t = (500, 300) @@ mm; a turntable has turned the pallet
+R\,p_P = (-40, 120) @@ 
+\htmlClass{new}{p_S = (460, 420)} @@ the hole, in station numbers
+  </pre>
+  <p data-pid="63dfdf">In space a pose is a shift of three numbers and a turn: a grid that keeps lengths with determinant 1 (27o1), an axis and an angle (27o2), so three numbers more. A body free in space has six; the pallet’s locating stops all six. Every fixture on the line is designed to fix exactly these six, no fewer, or the part can shift, and no more, or two locators fight.</p>
+  <p data-pid="94471e">Pose technique: <b>fix a frame to each body; the pose of one frame in another is a turn R, a length-keeping grid of determinant 1, and a shift t, so a point with numbers p in the inner frame has numbers Rp + t in the outer one; in space a pose holds six numbers, three of shift and three of turn, and a fixture fixes all six, no fewer and no more.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·inde.1.1</span><span class="ph understand">understand</span>What two things make up the pose of one frame in another, and how is a point’s position carried from the inner frame to the outer?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29inde2">
+  <h2 class="sthead"><span class="stno">29inde2</span>Chaining Frames Down the Line</h2>
+  <p data-pid="f28914">Jean’s station stands on a loop of conveyor, on the far side from the hall’s corner, so the station frame is turned half round in the hall frame and shifted 2000 mm along. Where is the bolt hole in hall numbers? Carry it one frame at a time: pallet to station, then station to hall.</p>
+  <p data-pid="649a86">Turn-then-shift is not a single grid product, because of the added t. So add a 1 under every point, as 29q2 did for the painter’s points, and put the turn and the shift into one grid with a row 0, 0, 1 at the foot. Then a pose acts on a point by plain multiplication, and doing one pose after another is the product of their grids (27d2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: one grid for a pose">
+T = \begin{pmatrix} R & t \\ 0 & 1 \end{pmatrix},\ \ \begin{pmatrix} p \\ 1 \end{pmatrix} \mapsto \begin{pmatrix} Rp + t \\ 1 \end{pmatrix} @@ 
+T_{HP} = T_{HS}\,T_{SP} @@ hall from station, station from pallet
+R_{HP} = R_{HS}R_{SP},\ \ t_{HP} = R_{HS}t_{SP} + t_{HS} @@ the product, read off
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: the hole in hall numbers">
+\theta_{HS} = 180^\circ,\ t_{HS} = (2000, 0) @@ the station in the hall
+\theta_{HP} = 180^\circ + 90^\circ = 270^\circ @@ turns in a plane add
+t_{HP} = (-500, -300) + (2000, 0) = (1500, -300) @@ 
+R(270^\circ)(120, 40) = (40, -120) @@ 
+\htmlClass{new}{p_H = (1540, -420)} @@ and via 29inde1: −(460, 420) + (2000, 0), the same
+  </pre>
+  <p data-pid="224650">The order matters. T_HS T_SP turns the pallet’s shift by the station’s turn; the other order turns the station’s shift by the pallet’s turn, a different pose. Turns in a plane commute with each other, but a turn and a shift do not, and in space two turns about different axes do not either (27o).</p>
+  <p data-pid="97190a">Chain technique: <b>write each pose as one grid with the turn in its corner, the shift in its last column and a row 0, 0, 1 below, and each point with a 1 added; then the pose of the innermost frame in the outermost is the product of the grids, outermost first, and a point is carried through every frame at once by that product; the order of the product cannot be swapped.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·inde.2.1</span><span class="ph understand">understand</span>Why are poses written as grids with an extra row, and why must the grids of a chain be multiplied in one order?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29inde3">
+  <h2 class="sthead"><span class="stno">29inde3</span>Seen From the Robot: Undoing a Pose</h2>
+  <p data-pid="1b4ad4">A six-axis arm beside the station must drive a screw into the hole. Its controller works in its own base frame, so the hole must be read from the robot’s side. Jean knows the robot’s pose in the hall: it was bolted down at (1500, −900), turned a quarter turn. That pose carries robot numbers to hall numbers; she needs the way back.</p>
+  <p data-pid="c2e85a">To undo turn-then-shift, shift back, then turn back. The turn back is the turned-on-its-side grid, Rᵀ (27o1), so the undoing shift is −Rᵀt, not −t.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the hole in robot numbers">
+T^{-1} = \begin{pmatrix} R^{\mathsf T} & -R^{\mathsf T}t \\ 0 & 1 \end{pmatrix} @@ check: T⁻¹T = I
+p_R = R^{\mathsf T}(p_H - t_{HR}) @@ 
+p_H - t_{HR} = (1540, -420) - (1500, -900) = (40, 480) @@ 
+\htmlClass{new}{R(-90^\circ)(40, 480) = (480, -40)} @@ the hole, as the robot sees it
+  </pre>
+  <p data-pid="7dc30c">The whole chain is T_RP = T_HR⁻¹ T_HS T_SP. Two more frames finish the job. The robot is told its tool frame, the pose of the screwdriver’s tip on its wrist, so it moves the tip and not the wrist. And points are taught in a work frame fixed to the fixture: if the fixture is moved or swapped, only the fixture’s pose is measured again, by touching three points on it, and every taught point follows.</p>
+  <p data-pid="ceee86">Undo technique: <b>the undoing of a pose with turn R and shift t has turn Rᵀ and shift −Rᵀt; a part is read in a robot’s frame by undoing the robot’s pose in the hall and chaining the rest, and the robot’s tool and the fixture each get a frame of their own, so a changed tool or a moved fixture means one pose measured again, not every point taught again.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·inde.3.1</span><span class="ph understand">understand</span>How is a pose undone, and why does the undoing shift involve the turn as well?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29inde4">
+  <h2 class="sthead"><span class="stno">29inde4</span>A Camera Fixed Over the Belt</h2>
+  <p data-pid="189bee">Further down Jean’s line, loose covers arrive on a plain belt, lying any way round. A camera looks straight down at the belt and reports each cover’s centre and turn in pixels, from its own corner. A four-axis arm picks them. From here on, <i>calibrating</i> a camera to a robot is finding the pose that carries camera numbers into robot numbers.</p>
+  <p data-pid="389244">Looking square down at a flat belt, the camera’s picture is the belt turned, shifted and scaled: every object on the belt is at one distance from the lens, so 29q1’s window shrinks everything by one factor, millimetres per pixel. So Jean has the robot set a dot at two points it knows, and the camera reads where it sees them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two dots, robot and camera">
+p_1 = (300, 200),\ p_2 = (500, 200) \text{ mm} @@ robot
+c_1 = (820, 410),\ c_2 = (820, 810) \text{ px} @@ camera
+p_2 - p_1 = (200, 0),\ \ c_2 - c_1 = (0, 400) @@ 
+s = \tfrac{200}{400} = 0.5 \text{ mm/px},\ \ \varphi = 0^\circ - 90^\circ = -90^\circ @@ scale and turn
+t = p_1 - s\,R(\varphi)\,c_1 = (300, 200) - (205, -410) @@ 
+\htmlClass{new}{t = (95, 610)} @@ check c₂: (405, −410) + t = p₂
+  </pre>
+  <p data-pid="60de75">Two dots fit any turn, scale and shift, so a third dot is the test: it would catch a picture seen in a mirror, which flips the turn’s sense. In practice many dots on a printed plate are fitted at once, the best fit over many points being rung 31’s (31b). A cover thicker than the dot sits nearer the lens and looks larger, so calibration is done at the height parts are picked at, or with a lens whose scale does not change with distance.</p>
+  <p data-pid="d8295a">Fixed-camera technique: <b>a camera looking square at a flat working plane sees it turned, shifted and scaled by one factor; set marks at points known in robot numbers and read them in the camera, take the scale from the ratio of lengths, the turn from the change of direction and the shift from one point, and test with a further point; calibrate at the working height, since a nearer object looks larger.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·inde.4.1</span><span class="ph understand">understand</span>What do two marks known to a robot and seen by a camera give, and why is a further mark still needed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29inde5">
+  <h2 class="sthead"><span class="stno">29inde5</span>A Camera on the Wrist</h2>
+  <p data-pid="3616d4">Claire’s arm carries its camera on its wrist, beside the gripper, so it can look into a bin from close up. The robot knows its wrist’s pose in its base from its joint readings. The camera reports a part’s pose in camera numbers. Between them sits one unknown pose X: the camera on the wrist, set by a bracket that nobody measured to a tenth of a millimetre.</p>
+  <p data-pid="831a24">Claire puts a printed plate still on the table and moves the wrist from one pose to another while the camera looks at the plate. The plate’s pose in the base is the same seen through either wrist pose. Write W₁ and W₂ for the wrist in the base and C₁ and C₂ for the plate in the camera. From here on, A is the wrist’s move and B the move the camera sees.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one unknown, two views">
+W_1\,X\,C_1 = W_2\,X\,C_2 @@ the plate does not move
+A = W_2^{-1}W_1,\ \ B = C_2\,C_1^{-1} @@ 
+\htmlClass{new}{A\,X = X\,B} @@ 
+  </pre>
+  <p data-pid="ef64c3">Take the turn and the shift apart. The turns give R_A R_X = R_X R_B, so if b is the axis of B, R_X b is kept by R_A: R_X carries the camera’s axis to the wrist’s axis, and the two angles agree (27o2), a check on the readings. Two moves about axes that are not parallel give two columns’ worth of R_X, and the cross product (27k3) gives the third, since a turn keeps cross products.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s two moves">
+\text{move 1: wrist axis } e_3,\ \text{camera axis } e_1 @@ 
+\text{move 2: wrist axis } e_1,\ \text{camera axis } e_2 @@ 
+R_X e_1 = e_3,\ \ R_X e_2 = e_1 @@ 
+\htmlClass{new}{R_X e_3 = e_3 \times e_1 = e_2} @@ the third column
+  </pre>
+  <p data-pid="74b1e7">The shifts give (R_A − I) t_X = R_X t_B − t_A. Here R_A − I loses every vector along A’s axis (27c1), so one move leaves t_X free along that axis; two moves with different axes leave nothing free, and elimination (27l) gives t_X. Each axis is taken with the sense that gives the angle its sign (27o3).</p>
+  <p data-pid="9c9fa1">Wrist-camera technique: <b>with a camera on a robot’s wrist and a target held still, any two wrist poses give A X = X B, where A is the wrist’s move, known from the joints, B the move the camera sees, and X the camera’s unknown pose on the wrist; the turn of X carries B’s axis to A’s axis, the angles agreeing, and the shift solves (R_A − I) t_X = R_X t_B − t_A; at least two moves about axes that are not parallel are needed, since one leaves X free along and about its axis.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·inde.5.1</span><span class="ph understand">understand</span>Why does a single move of the wrist not fix a wrist camera’s pose, and what does a second move about another axis add?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29inde6">
+  <h2 class="sthead"><span class="stno">29inde6</span>Moves to Watch Out For</h2>
+  <p data-pid="264cf9">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{turn then shift} = \text{shift then turn}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a shift done first is turned with the point; the grid product cannot be swapped (29inde2)
+T_{HP} = T_{SP}\,T_{HS}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the outermost frame comes first in the product (29inde2)
+\text{undo } (R, t) \text{ by } (R^{\mathsf T}, -t)\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the shift must be turned back too: −Rᵀt (29inde3)
+\text{camera pixels sent as robot mm}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; calibrate first: scale, turn and shift (29inde4)
+\text{calibrated at the belt, used for tall parts}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a nearer object looks larger; calibrate at the working height (29inde4)
+\text{one wrist move fixes the camera}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; one move leaves the pose free along and about its axis; take a second about another axis (29inde5)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·inde.6.1</span><span class="ph understand">understand</span>Which move above undoes a pose as if its shift could be taken back without turning it, and what is the correct undoing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">29·inde.7.1</span><span class="tagq">do</span>Choose three frames in a plane, each turned and shifted in the one before, carry a point from the innermost to the outermost by the product of their grids, then undo the chain and check that the point comes back.</div>
+  <div class="chq"><span class="chid">29·inde.7.2</span><span class="tagq">make</span>Make up a camera over a flat belt with its own scale, turn and shift, set three marks the robot knows, find the camera’s readings, and recover the calibration from two of them, testing it with the third.</div>
+  <div class="chq"><span class="chid">29·inde.7.3</span><span class="tagq">converse</span>Every pose is a grid with a length-keeping corner and a last row of zeros ending in a one. Decide whether every grid of that shape is a pose a real body can take, and give a reason.</div>
+  <div class="chq"><span class="chid">29·inde.7.4</span><span class="tagq">edge</span>Say what happens to a wrist-camera calibration as the two moves’ axes come nearly parallel, and how errors in the readings then show in the answer.</div>
+  <div class="chq"><span class="chid">29·inde.7.5</span><span class="tagq">open</span>A camera and a robot drift apart as a hall warms through the day. Say how a line could check and correct its calibration while running, without stopping for a plate, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r29phys9.html">← 29·phys9 · how do spinning stars and galaxies keep their shape?</a><a href="r29concl.html">29·∎ · flat is one geometry among many →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="949974">A frame is a <b>coordinate frame</b> or <b>reference frame</b>, and a pose is <b>position and orientation</b>, together the <b>pose</b>; turn and shift together make a <b>rigid transformation</b>, the turn a <b>rotation matrix</b>, and the poses in space form the <b>special Euclidean group</b> SE(3), with six <b>degrees of freedom</b>. Fixing all six is the <b>3-2-1 principle</b> of <b>fixture</b> design; the diamond pin is a <b>relieved</b> or <b>diamond locating pin</b>; the pallet line is a <b>pallet transfer system</b> with a <b>lift and locate</b> unit. The grid with the extra row is a <b>homogeneous transformation matrix</b> and the added 1 makes <b>homogeneous coordinates</b>. The robot’s frames are the <b>base frame</b>, the <b>tool frame</b> with its <b>tool centre point</b> (TCP), and the <b>user frame</b> or <b>work object</b>. Finding the camera’s pose is <b>camera calibration</b>, here its <b>extrinsic</b> part; a fixed camera is <b>eye-to-hand</b> and a wrist camera <b>eye-in-hand</b>; A X = X B is the <b>hand-eye calibration problem</b>, the printed plate a <b>calibration target</b>, and a lens whose scale does not change with distance <b>telecentric</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="88f3b6">August Möbius introduced homogeneous coordinates in 1827. Jacques Denavit and Richard Hartenberg gave a standard way to chain the frames of a jointed arm in 1955. Larry Roberts used homogeneous coordinates to relate a camera’s picture to solid objects in 1963. The first industrial robot, the Unimate, went to work on a car plant line in 1961. Yiu Cheung Shiu and Shaheen Ahmad, and separately Roger Tsai and Reimar Lenz, set out and solved A X = X B for wrist cameras in 1989.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

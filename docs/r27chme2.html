@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>27·chme2 · Which Valve Should Control Which Reading?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r27chme.html">← 27·chme how can a plant estimate what it cannot measure?</a><a href="r27concl.html">next: 27·∎ the rung’s conclusion →</a></p>
+  <div class="tags"><span class="tag vcls">control</span><span class="tag chme">27·chme2 · chemical engineering</span></div>
+  <h1>Which Valve Should Control Which Reading?</h1>
+  <p data-pid="e811f8">Which valve should control which reading? A blender has two feed valves and must hold both its flow and its strength; a column has five valves and five readings to hold; and each valve moves several readings at once. Pair them badly and the loops fight, or one turns round and runs away when its neighbour is put in hand. This page finds the pairing from the grid of steady gains: the gain of a loop with the other loops open and with them closed, the ratio of the two for every pair at once from the grid’s undoing, and the rules that read it. It then pairs a column’s valves, levels and pressure first, faces the two purities that pull on each other, and ends with a controller that plans moves for all its valves together from a model, and makes only the first. It works in 27d’s grids as maps, 27g2’s undoing by smaller determinants, 27e4’s flattening and 27j2’s magnifier, with 26chme1’s inner loops and 27chme1’s tray temperatures.</p>
+  <p class="gesture" data-pid="a925b4">Write each reading’s steady answer to each valve as a grid. For a candidate pair, compare the gain with every other loop open to the gain with every other loop holding its reading: the ratio says how much the others change this loop. Pair where the ratio is positive and near one, never where it is negative, and beware a grid so near to flat that every ratio is large. When no pairing is good, stop pairing: predict every reading from the past moves of every valve, and plan the next moves of all of them together.</p>
+</header>
+
+<section class="class step" data-step="27chme21">
+  <h2 class="sthead"><span class="stno">27chme21</span>Two Valves, Two Readings, Four Gains</h2>
+  <p data-pid="2bc31c">Jean’s blender mixes a strong stream at half strength with water, to send out 10 m³/h at a tenth strength: 2 of strong stream and 8 of water. She must hold both the total flow and the strength, with two valves. Each valve moves both readings: one more m³/h of either adds one to the flow, and the strong stream raises the strength while the water lowers it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s steady gains">
+F = F_1 + F_2,\ \ x = \tfrac{0.5\,F_1}{F_1 + F_2} @@ strong, water
+\tfrac{\Delta x}{\Delta F_1} \approx \tfrac{0.5 - 0.1}{10} = 0.04 @@ a small change of F₁
+\tfrac{\Delta x}{\Delta F_2} \approx \tfrac{0 - 0.1}{10} = -0.01 @@ a small change of F₂
+\htmlClass{new}{K = \begin{pmatrix} 1 & 1 \\ 0.04 & -0.01 \end{pmatrix}} @@ rows F, x; columns F₁, F₂
+  </pre>
+  <p data-pid="070b48">Suppose she holds the flow with the strong valve. With the strength loop open, a move of the strong valve changes the flow by 1. With the strength loop closed on the water valve, holding x at a tenth, the water must follow the strong stream four for one, and the flow changes by 5. The other loop has multiplied this loop’s gain by five.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one loop, the other open and closed">
+\text{flow by } F_1:\ \text{open } 1,\ \text{closed } 5 @@ F₂ = 4F₁ to hold x
+\text{flow by } F_2:\ \text{open } 1,\ \text{closed } 1.25 @@ F₁ = F ÷ 5 to hold x
+\htmlClass{new}{\lambda = \tfrac{\text{open}}{\text{closed}}:\ 0.2 \text{ and } 0.8} @@ 
+  </pre>
+  <p data-pid="7d7fe1">From here on, a pair’s <i>pairing ratio</i> λ is its gain with the other loops open over its gain with them closed and holding their readings. A ratio of 1 means the other loops leave this one alone. Jean holds the flow with the water valve, the larger stream, and the strength with the strong valve.</p>
+  <p data-pid="b7b898">Open-and-closed technique: <b>write each reading’s steady answer to each valve as a grid of gains; for a candidate pair, compare its gain with every other loop open to its gain with every other loop holding its reading; their ratio says how much the other loops change this one, and a ratio near 1 marks a pair the others leave alone.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·chme2.1.1</span><span class="ph understand">understand</span>What does it mean for the other loops to change a loop’s gain, and what pairing ratio marks a pair they leave alone?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27chme22">
+  <h2 class="sthead"><span class="stno">27chme22</span>Every Ratio at Once From the Undoing</h2>
+  <p data-pid="6e3e48">Jean’s friend Mike has a unit with four valves and four readings, and does not want to work sixteen cases by hand. With every reading but yᵢ held at zero by its loop, the readings are yᵢ times the iᵗʰ basis list, so the valves are K⁻¹ times that list (27d3): valve j moves by the (j, i) entry of K⁻¹ times yᵢ. So the closed gain from valve j to reading i is one over that entry.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the pairing ratios as a grid">
+u = K^{-1} y,\ \ y = y_i\,e_i @@ all other readings held
+\text{closed gain} = \tfrac{1}{(K^{-1})_{ji}} @@ 
+\lambda_{ij} = k_{ij}\,(K^{-1})_{ji} @@ open over closed
+\htmlClass{new}{\textstyle\sum_j \lambda_{ij} = (K K^{-1})_{ii} = 1} @@ each row adds to 1
+  </pre>
+  <p data-pid="5f47fe">Each column adds to 1 the same way, from K⁻¹K = I. Changing the units of a reading or a valve scales a row or column of K and the opposite column or row of K⁻¹, so the ratios do not change. For two by two, the undoing by smaller determinants (27g2) gives one number, and the rest follow from the sums.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two by two, and Jean’s blender">
+\lambda_{11} = \tfrac{k_{11} k_{22}}{k_{11} k_{22} - k_{12} k_{21}} @@ 
+\tfrac{1 \times (-0.01)}{-0.01 - 0.04} = 0.2 @@ 
+\htmlClass{new}{\Lambda = \begin{pmatrix} 0.2 & 0.8 \\ 0.8 & 0.2 \end{pmatrix}} @@ as footing 1 found
+  </pre>
+  <p data-pid="c60864">Ratio-grid technique: <b>the pairing ratio of reading i with valve j is the gain k_ij times the (j, i) entry of the undoing of the gain grid; the grid of ratios has every row and every column adding to 1, does not change with units, and for two by two is k₁₁k₂₂ over the determinant, the other three following from the sums.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·chme2.2.1</span><span class="ph understand">understand</span>Why does each row of the grid of pairing ratios add to one, and why do the ratios not depend on units?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27chme23">
+  <h2 class="sthead"><span class="stno">27chme23</span>Pairs to Choose and Pairs to Avoid</h2>
+  <p data-pid="bd5669">Randy’s evaporator boils water from a feed with steam. Its two valves are steam and feed, and its two readings the product’s strength and the vapour boiled off. In scaled units more steam raises both, more feed weakens the product and barely cuts the vapour. The pairing that looks natural, strength by steam, has a negative ratio.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s evaporator">
+K = \begin{pmatrix} 0.4 & -0.6 \\ 1.0 & -0.1 \end{pmatrix} @@ rows strength, vapour
+\det K = -0.04 + 0.6 = 0.56 @@ 
+\lambda_{11} = \tfrac{-0.04}{0.56} \approx -0.07 @@ strength by steam
+\htmlClass{new}{\lambda_{12} \approx 1.07} @@ strength by feed
+  </pre>
+  <p data-pid="6dea6f">A negative ratio means the loop’s gain changes sign when the other loop opens or its valve hits a stop. Its remembered part (24elec4) then pushes the wrong way and runs to a limit. So Randy holds strength with the feed and vapour with the steam, ratios near 1. A ratio between 0 and 1 means closing the others raises this loop’s gain, so it is set more gently; a ratio above 1 means they cut it, and they pull against each other.</p>
+  <p data-pid="e11be4">A ratio far above 1 warns of more. Then k₁₁k₂₂ nearly equals k₁₂k₂₁: the gain grid nearly flattens (27e4), the valves move the readings almost along one line, and 27j2’s magnifier is large, so small errors in the gains become large errors in the moves. Steady gains are not the whole story either: a pair whose valve acts through a long delay is a poor pair even with a good ratio.</p>
+  <p data-pid="6f99b5">Pairing-rule technique: <b>pair each reading with a valve whose pairing ratio is positive and near 1; never pair on a negative ratio, since the loop turns round when the others open or stop; set loops with ratios between 0 and 1 more gently, and treat ratios far above 1 as a grid near flattening, where loops fight and small errors in the gains are magnified; then check that each chosen valve acts on its reading without a long delay.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·chme2.3.1</span><span class="ph understand">understand</span>What goes wrong when a loop is paired on a negative pairing ratio, and what does a very large ratio warn of?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27chme24">
+  <h2 class="sthead"><span class="stno">27chme24</span>First the Levels and the Pressure</h2>
+  <p data-pid="f76611">Claire’s column has five valves: the reflux back to the top, the top product drawn from the drum, the steam to the reboiler, the foot product, and the cooling to the condenser. It has five readings to hold: the drum’s level, the sump’s level, the pressure, and the purity at each end. The levels and the pressure must be held first, or the column empties or floods, and how they are held decides which valves are left for the purities.</p>
+  <p data-pid="ddd884">The pressure is held by the condenser’s cooling almost always. The two levels each take one valve. The two left over set the purities. Each choice is a scheme, named by the two valves left for the purities.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>scheme</th><th>drum level</th><th>sump level</th><th>top purity</th><th>foot purity</th></tr>
+    <tr><th>reflux and boil</th><td>top product</td><td>foot product</td><td>reflux</td><td>steam</td></tr>
+    <tr><th>top product and boil</th><td>reflux</td><td>foot product</td><td>top product</td><td>steam</td></tr>
+    <tr><th>reflux and foot</th><td>top product</td><td>steam</td><td>reflux</td><td>foot product</td></tr>
+  </table></div>
+  <p data-pid="fc191c">The product flows set the split directly by the balance of the whole column: what goes out at the top over what comes in fixes how the feed’s light part is shared out. So a scheme that sets a product flow straight away moves the purities at once, while one that sets reflux and steam moves the product flows only through the levels. A level is held by the largest flow into or out of its drum, so on a column with much reflux, the drum’s level goes to the reflux.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the split from the whole column">
+F = D + B,\ \ F z = D x_D + B x_B @@ total and light part
+\htmlClass{new}{\tfrac{D}{F} = \tfrac{z - x_B}{x_D - x_B}} @@ the split fixes the purities together
+  </pre>
+  <p data-pid="5b301e">Column-scheme technique: <b>hold a column’s pressure with the condenser and each level with a large flow at its drum first, and give the two valves left to the two purities; the scheme is named by those two valves, and a scheme that sets a product flow directly sets the split, since the share drawn at the top over the feed fixes the two purities together.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·chme2.4.1</span><span class="ph understand">understand</span>Why must a column’s levels and pressure be paired before its purities, and why does setting a product flow move both purities at once?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27chme25">
+  <h2 class="sthead"><span class="stno">27chme25</span>Holding Both Ends Pure</h2>
+  <p data-pid="4dad96">Joy studies a column that parts methanol from water, from a well-known model fitted to a pilot column. Reflux and steam are left for the two purities. In steady gains, from pounds a minute of each valve to mole percent of methanol at each end:</p>
+  <pre class="lines" data-k="ember" data-label="this page: a column’s two purities">
+K = \begin{pmatrix} 12.8 & -18.9 \\ 6.6 & -19.4 \end{pmatrix} @@ rows top, foot
+\lambda_{11} = \tfrac{-248.3}{-248.3 + 124.7} \approx 2.01 @@ top by reflux
+\htmlClass{new}{\Lambda = \begin{pmatrix} 2.01 & -1.01 \\ -1.01 & 2.01 \end{pmatrix}} @@ 
+  </pre>
+  <p data-pid="d01d28">Top by reflux and foot by steam is the only allowed pairing, and its ratio of 2 says the two loops pull against each other: each valve moves both ends. The model also carries delays from one to seven minutes. On columns that make very pure products the same ratio runs to tens, and the grid is near flat (footing 3).</p>
+  <p data-pid="543d81">So most plants hold one end tightly, often by a corrected tray temperature (27chme1), and let the other end ride, set by a ratio of reflux to feed or of steam to feed and trimmed by hand or by a slow loop. Where both ends matter, the choices are schemes with ratios of flows, which lower the pairing ratio, a decoupler that adds to each valve the move that cancels its effect on the other end, or a controller that plans both valves together (footings 6 and 7).</p>
+  <p data-pid="884541">Two-ends technique: <b>holding both purities of a column with two loops pairs the two valves left after the levels with the two ends, but each valve moves both ends, so the pairing ratio is above 1 and grows with purity; hold one end tightly and let the other ride on a ratio of flows, or lower the interaction with flow-ratio schemes or a decoupler, or plan both valves together.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·chme2.5.1</span><span class="ph understand">understand</span>Why do two loops holding both ends of a column pull against each other, and what do most plants do instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27chme26">
+  <h2 class="sthead"><span class="stno">27chme26</span>Predicting the Readings From Past Moves</h2>
+  <p data-pid="d3d407">Sarah’s column is run by a controller that plans. First it needs a model. She steps each valve once, as in 24elec42, and records each reading every minute after the step. From here on, the list of a reading’s answers to one unit step of one valve, minute by minute, is its <i>step list</i> s₁, s₂, s₃, and so on, until it settles.</p>
+  <p data-pid="a83a68">Small answers add (27d): the reading’s future is the sum of the step lists of all past moves, each scaled by its size and shifted by its age. Sarah’s steam valve and top reading have the step list 0.2, 0.5, 0.8, 0.9, 1.0, and she moved the steam by 2 a minute ago. With no further moves, the reading’s future is already set.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the future of past moves">
+\text{step list: } 0.2,\ 0.5,\ 0.8,\ 0.9,\ 1.0 @@ minutes 1 to 5
+\text{move } 2,\ \text{one minute old} @@ 
+\text{now } 2 \times 0.2 = 0.4 @@ 
+\htmlClass{new}{\text{next: } 1.0,\ 1.6,\ 1.8,\ 2.0} @@ the free future
+  </pre>
+  <p data-pid="f47b6e">For several valves and readings, each reading’s free future is the sum over all valves, and the effect of the coming moves is a grid made from the step lists times the list of those moves, a straight map as in 27d1. Each minute the reading is compared with what the model predicted for that minute, and the miss is added to all of its future, so the model need not be perfect.</p>
+  <p data-pid="5bd044">Step-list technique: <b>record each reading’s answer to a unit step of each valve, minute by minute; predict each reading’s future as the sum of the step lists of every past move, each scaled by its size and shifted by its age, add the effect of coming moves as a grid of step lists times the list of moves, and correct the whole prediction each minute by the latest miss.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·chme2.6.1</span><span class="ph understand">understand</span>Why does a reading’s future depend on every past move and not only the latest, and how does each minute’s miss enter the prediction?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27chme27">
+  <h2 class="sthead"><span class="stno">27chme27</span>Plan Many Moves, Make Only the First</h2>
+  <p data-pid="938a23">Sarah’s controller wants the top reading at 3.0 three minutes from now. The free future there is 1.8. A move made now reaches that point through the third entry of the step list. In the simplest plan, one move is chosen to put the reading on target at that one point.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one move for one point">
+1.8 + 0.8\,\Delta u = 3.0 @@ free future plus the move’s share
+\htmlClass{new}{\Delta u = \tfrac{1.2}{0.8} = 1.5} @@ 
+  </pre>
+  <p data-pid="a30f7b">A real controller plans several moves of every valve over a stretch of future, chosen to keep all readings as near their targets as it can over the whole stretch, within each valve’s limits of travel and speed and each reading’s limits. If the steam valve has only 1.0 of travel left, the plan takes what it can and asks the reflux, through its own step lists, to make up the rest. The best fit over the stretch is a closest point, carried by rung 31 (31b4); with limits it becomes a search inside a fenced region, met on later rungs.</p>
+  <p data-pid="84971f">Then it makes only the first move of the plan. A minute later it reads the plant, corrects the prediction by the miss, and plans again from there. From here on, such a controller is a <i>planning controller</i>. It usually sits above the ordinary loops, its moves being set points for flow loops as in 26chme1, and it is often told to push the plant against its limits where the margin is best.</p>
+  <p data-pid="02d95d">Planning technique: <b>choose the coming moves of all valves together so that the predicted readings stay as near their targets as they can over a stretch of future, within the limits of every valve and reading; make only the first move, read the plant a step later, correct the prediction and plan again, so the model’s errors and new disturbances are met at every step.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·chme2.7.1</span><span class="ph understand">understand</span>Why does a planning controller make only the first of the moves it plans, and how does it handle a valve that reaches its limit?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27chme28">
+  <h2 class="sthead"><span class="stno">27chme28</span>Moves to Watch Out For</h2>
+  <p data-pid="4e6a3f">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{pair each reading with its largest gain}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; judge by the ratio of open to closed gain (27chme21)
+\lambda < 0 \text{, so only a small interaction}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the loop turns round when the others open; never pair there (27chme23)
+\text{pair the purities before the levels}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; levels and pressure first; they decide which valves are left (27chme24)
+\text{two tight loops on a very pure column}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a large ratio: they fight; hold one end tightly, let the other ride (27chme25)
+\text{predict from the latest move alone}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; every past move still adds its shifted step list (27chme26)
+\text{carry out the whole plan of moves}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; make the first, read the plant, plan again (27chme27)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·chme2.8.1</span><span class="ph understand">understand</span>Which move above treats a negative pairing ratio as harmless, and what happens to that loop when its neighbour is opened?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">27·chme2.9.1</span><span class="tagq">do</span>Take a two by two grid of steady gains, find all four pairing ratios from the determinant and the sums, choose a pairing, and check it by finding one loop’s gain with the other open and with it closed.</div>
+  <div class="chq"><span class="chid">27·chme2.9.2</span><span class="tagq">make</span>Make up a three by three grid of gains whose obvious pairing down the middle has a negative ratio, and find a pairing whose ratios are all positive.</div>
+  <div class="chq"><span class="chid">27·chme2.9.3</span><span class="tagq">converse</span>A grid whose ratios are all near one has loops that barely touch one another. Decide whether loops that barely touch one another in steady gains must also barely touch while they move, and give a reason.</div>
+  <div class="chq"><span class="chid">27·chme2.9.4</span><span class="tagq">edge</span>Say what happens to the pairing ratios as a two by two gain grid approaches flattening, and what that means for the valves’ moves.</div>
+  <div class="chq"><span class="chid">27·chme2.9.5</span><span class="tagq">open</span>A planning controller is only as good as its step lists, and a plant drifts. Say how you would tell, while the controller runs, that a step list has gone wrong, without stepping the plant by hand.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r27chme.html">← 27·chme · how can a plant estimate what it cannot measure?</a><a href="r27concl.html">27·∎ · the rung’s conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="910db9">The grid of steady gains is the <b>steady-state gain matrix</b>, the choice of pairs <b>input-output pairing</b> or <b>control structure selection</b>, and the grid of pairing ratios the <b>relative gain array</b> (RGA), Λ = K ∘ (K⁻¹)ᵀ, with ∘ the <b>element-wise</b> or <b>Schur product</b>; the rule of pairing near 1 and never on a negative is <b>Bristol’s pairing rule</b>, and a test of the sign of det K over the product of the paired gains the <b>Niederlinski index</b>. A large RGA goes with a large <b>condition number</b> and an <b>ill-conditioned</b> plant. Holding levels and pressure is <b>inventory control</b>, the purities <b>composition control</b> or <b>quality control</b>; the schemes are the <b>LV</b>, <b>DV</b> and <b>LB</b> configurations, named by reflux L, top product D, boilup V and foot product B, and the flow-ratio ones such as <b>(L/D)(V/B)</b>. Holding both ends is <b>dual composition control</b>, and one end <b>one-point control</b>; the cancelling addition is a <b>decoupler</b>. The methanol and water model is the <b>Wood and Berry column</b>. The planning controller is <b>model predictive control</b> (MPC); the step lists are a <b>step-response model</b> or <b>finite step response</b>, their grid the <b>dynamic matrix</b>, and the form of it <b>dynamic matrix control</b> (DMC); the stretch of future is the <b>prediction horizon</b>, the moves planned the <b>control horizon</b>, the point aimed at a <b>coincidence point</b>, making only the first move the <b>receding horizon</b>, and the correction by the latest miss the <b>output bias</b> or <b>feedback correction</b>. With limits the plan is a <b>quadratic program</b>, and the layer above that chooses targets a <b>steady-state optimiser</b> or <b>real-time optimisation</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="796ea1">Edgar Bristol introduced the relative gain array in 1966, and Witold Niederlinski his index in 1971. R. K. Wood and M. W. Berry published their column model in 1973. Jacques Richalet and his colleagues described model predictive heuristic control in 1976 and 1978, and Charles Cutler and Brian Ramaker of Shell described dynamic matrix control in 1979 and 1980; by the 1990s such controllers ran on most large refineries. F. Greg Shinskey’s Distillation Control of 1977 set out the column schemes still in use, and Sigurd Skogestad and Manfred Morari studied their pairing ratios in the 1980s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

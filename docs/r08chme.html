@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8·chme · How Much Heat Does a Stream Carry In and Out?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r08meas6.html">← 8·meas6 what is in a weather station?</a><a href="r08chme2.html">next: 8·chme2 which rules of thumb size a plant in an afternoon? →</a></p>
+  <div class="tags"><span class="tag vcls">balances</span><span class="tag chme">8·chme · chemical engineering</span></div>
+  <h1>How Much Heat Does a Stream Carry In and Out?</h1>
+  <p data-pid="1e4408">How much heat does a stream carry in and out? A heater warms a stream of water, steam condenses in a coil, hot condensate hisses into a vessel at lower pressure, an effluent tank warms as acid meets alkali, an old datasheet gives its figures in units nobody on the plant uses, and a rule for a channel’s flow hides units in its number. Each is a balance box like 5chem101’s, kept in energy instead of kilograms: every kilogram that crosses the edge carries its heat content with it, and a table says how much. This page reads each with 7phys2’s energy and 7phys6’s power, 8meas5’s temperatures, 8bio51’s straight line between two known rows, 8chem’s cancelling of acid and base, 5j5’s units changed by multiplying by one, 8phys8’s units check and 8i2’s fractional powers. 11chem4 and 17mech9 use the same steam table again, and 13chem2 follows the warming of a reactor further.</p>
+  <p class="gesture" data-pid="9bf910">Draw the box, list the streams, and give each its flow and its heat content from a table counted from one agreed zero. Heat put in is heat carried out less heat carried in. Add a reaction’s heat as one more line. Before trusting any figure, make its units agree, and remember that a fitted rule holds only in the units it was fitted in.</p>
+</header>
+
+<section class="class step" data-step="8chme1">
+  <h2 class="sthead"><span class="stno">8chme1</span>The Heat Content a Stream Carries</h2>
+  <p data-pid="ab4175">Mike’s plant warms 2 kg of water each second from 20 °C to 80 °C in an electric heater. Draw a box round the heater (5chem101). Water crosses in, water crosses out, and the heater’s energy crosses in through the wires. Energy is neither made nor lost inside (7phys2), and nothing piles up while the flows are steady.</p>
+  <p data-pid="734a71">Each kilogram that crosses the edge brings energy with it: the energy stored in it, and the push it took to shove it in against the water already there. Tables list the two together. From here on, a stream’s <i>heat content</i> is that energy for each kilogram, counted from an agreed zero; the steam tables count from liquid water at its freezing point.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s heater, per second">
+\text{water at } 20\ ^\circ\text{C}:\ 83.9 \text{ kJ/kg} @@ from the table
+\text{water at } 80\ ^\circ\text{C}:\ 334.9 \text{ kJ/kg} @@ 
+2 \times (334.9 - 83.9) = 502 \text{ kJ/s} @@ 
+\htmlClass{new}{= 502 \text{ kW}} @@ a kilojoule each second is a kilowatt (7phys6)
+  </pre>
+  <p data-pid="e17918">Only differences entered, so the agreed zero dropped out. Changes in a stream’s speed and height also carry energy, but for most plant streams they are tiny beside heat, and are left out. From here on, a unit’s <i>duty</i> is the heat it puts in or takes out each second.</p>
+  <p data-pid="fbac01">Stream-balance technique: <b>for a box with steady flows, the heat put in equals the sum, over the streams leaving, of flow times heat content, less the same sum over the streams entering; read every heat content from tables counted from one agreed zero, and leave out changes of speed and height, which are small beside heat for most plant streams</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·chme.1.1</span><span class="ph understand">understand</span>Why does a balance on a flowing stream use the heat content each kilogram carries, and why does the table’s agreed zero not change the answer?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8chme2">
+  <h2 class="sthead"><span class="stno">8chme2</span>Reading a Steam Table</h2>
+  <p data-pid="00170e">Claire heats the same water with steam instead. Steam at 10 bar enters a coil in the water, gives up its heat, and leaves as hot liquid at the same pressure through a valve that passes liquid and holds steam back. A steam table lists, for each pressure, the temperature at which water boils and the heat content of the liquid and of the steam at that temperature.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>pressure, bar</th><th>boils at, °C</th><th>liquid, kJ/kg</th><th>steam, kJ/kg</th><th>heat to boil, kJ/kg</th></tr>
+    <tr><td>1.013</td><td>100.0</td><td>419</td><td>2676</td><td>2257</td></tr>
+    <tr><td>5</td><td>151.8</td><td>640</td><td>2748</td><td>2108</td></tr>
+    <tr><td>10</td><td>179.9</td><td>763</td><td>2778</td><td>2015</td></tr>
+  </table></div>
+  <p data-pid="86589b">From here on, the <i>heat to boil</i> at a pressure is the steam’s heat content less the liquid’s. Each kilogram of Claire’s steam leaves as liquid at 763, so it gives 2778 less 763.</p>
+  <pre class="lines" data-k="ember" data-label="this page: steam for Mike’s duty">
+2778 - 763 = 2015 \text{ kJ/kg} @@ the heat to boil at 10 bar
+502 \div 2015 \approx 0.249 \text{ kg/s} @@ 
+\htmlClass{new}{\approx 900 \text{ kg of steam an hour}} @@ 
+  </pre>
+  <p data-pid="4518b0">Between rows, read along the straight line through the two nearest (8bio51). Liquid water holds 209.3 kJ/kg at 50 °C and 251.1 at 60 °C, so at 55 °C it holds about 230.2, halfway. The heat to boil falls as the pressure rises, so higher steam gives less heat for each kilogram; plants use the lowest-pressure steam that is still hot enough for the job.</p>
+  <p data-pid="137eaa">Steam-table technique: <b>a saturated steam table lists, for each pressure, the boiling temperature and the heat content of liquid and of steam; steam that condenses to liquid at its own pressure gives the heat to boil, the difference of the two, so the steam needed is the duty over that difference; between rows, read along the straight line through the two nearest rows</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·chme.2.1</span><span class="ph understand">understand</span>Why does condensing steam give the difference of two columns of the table, and why does higher-pressure steam give less heat for each kilogram?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8chme3">
+  <h2 class="sthead"><span class="stno">8chme3</span>Hot Liquid That Flashes</h2>
+  <p data-pid="27d05c">Jean collects the hot liquid from Claire’s coil, 900 kg an hour at 10 bar, and lets it into a vessel at 1.013 bar. It holds 763 kJ/kg, but liquid at that pressure can hold no more than 419. Part of it boils at once, and the vessel fills with steam.</p>
+  <p data-pid="649a44">Draw a box round the vessel. No heat is added, so the heat content in equals the heat content out. Call the share that turns to steam x.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s vessel, per kilogram in">
+763 = 2676\,x + 419\,(1 - x) @@ steam and liquid at 1.013 bar
+763 - 419 = (2676 - 419)\,x @@ 
+x = 344 \div 2257 \approx 0.152 @@ 
+\htmlClass{new}{0.152 \times 900 \approx 137 \text{ kg of steam an hour}} @@ 
+  </pre>
+  <p data-pid="06f912">Jean pipes that steam to a tank heater that needs only low-pressure steam, instead of letting it blow off from a vent. From here on, <i>flashing</i> is the boiling of part of a hot liquid when its pressure drops.</p>
+  <p data-pid="11792c">Flash technique: <b>when hot liquid drops to a lower pressure in a box with no heat added, the heat content in equals the heat content out, so the share that turns to steam is the liquid’s heat content coming in, less the liquid’s at the low pressure, over the heat to boil at the low pressure</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·chme.3.1</span><span class="ph understand">understand</span>Why does part of a hot liquid turn to steam when its pressure drops, and how does a balance with no heat added give the share?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8chme4">
+  <h2 class="sthead"><span class="stno">8chme4</span>A Reaction’s Heat Joins the Balance</h2>
+  <p data-pid="3c2d77">Evita runs an effluent tank. Waste water with acid in it flows in at 10 m³ an hour, 0.2 mol of acid in each litre, and caustic soda is dosed to cancel it (8chem). Each mole of water made as a strong acid meets a strong base gives out about 57 kJ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s tank, per hour">
+10\,000 \text{ L} \times 0.2 \text{ mol/L} = 2000 \text{ mol} @@ litres times molarity (5chem22)
+2000 \times 57 = 114\,000 \text{ kJ} @@ given out
+114\,000 \div 3600 \approx 31.7 \text{ kW} @@ 
+  </pre>
+  <p data-pid="541459">From here on, a reaction’s <i>heat of reaction</i> is the heat taken in for each unit amount reacted, listed with reactants and products at one agreed temperature; a reaction that gives heat out has a heat of reaction below zero. In the box it is one more line: heat given out counts as heat put in.</p>
+  <p data-pid="f5ca87">With no cooler, the heat warms the water. From Mike’s table, water gains about 251 kJ/kg over 60 degrees, about 4.18 kJ/kg for each degree. 114 000 kJ spread over 10 000 kg is 11.4 kJ/kg, so the water leaves about 2.7 °C warmer. Waste ten times as strong would leave 27 °C warmer, and a cooler would be needed to hold it at the temperature the drain allows; that cooler’s duty is the reaction’s heat less what the streams may carry away warmer.</p>
+  <p data-pid="7acb18">Reaction-heat technique: <b>add to a box’s balance the heat a reaction gives out, the amount reacted times the size of the heat of reaction for each unit amount, as one more heat coming in, or as heat going out when the reaction takes heat in; the cooler or heater then carries the difference between that and the change in the streams’ heat content</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·chme.4.1</span><span class="ph understand">understand</span>How does the heat a reaction gives out enter a balance on a box, and what then sets the duty of the cooler?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8chme5">
+  <h2 class="sthead"><span class="stno">8chme5</span>An Old Datasheet in Other Units</h2>
+  <p data-pid="1ce8e6">Randy finds an old datasheet for a heater from an American maker. It gives the duty as 1 700 000 British thermal units an hour and quotes a steam table in British thermal units for each pound. A British thermal unit is 1.055 kJ and a pound is 0.4536 kg. Each unit is changed by multiplying by a fraction worth one (5j5).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the factors, and one row checked">
+1 \tfrac{\text{Btu}}{\text{lb}} = \tfrac{1.055 \text{ kJ}}{0.4536 \text{ kg}} = 2.326 \tfrac{\text{kJ}}{\text{kg}} @@ 
+\text{steam at } 212\ ^\circ\text{F}:\ 1150.5 \times 2.326 \approx 2676 @@ the 100 °C row
+\text{liquid at } 212\ ^\circ\text{F}:\ 180.2 \times 2.326 \approx 419 @@ matches too
+  </pre>
+  <p data-pid="6c28b9">One row Randy already knows has come out right, so the whole table and his factor agree, zero included: the old table also counts from liquid water at its freezing point. Tables counted from different zeros must never be mixed in one balance.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the duty">
+1\,700\,000 \times 1.055 = 1\,793\,500 \text{ kJ/h} @@ 
+\htmlClass{new}{1\,793\,500 \div 3600 \approx 498 \text{ kW}} @@ near Mike’s 502
+  </pre>
+  <p data-pid="9555e2">A temperature rise moves by the size of the degree alone (8meas55): a rise of 9 °F is a rise of 5 °C, not of 9 less 32 over 1.8. Unit-change technique: <b>change each unit in a figure by multiplying by a fraction worth one built from the definitions; check a whole table by converting a row whose value you already know; and change a temperature difference by the ratio of the degree sizes alone, never by the shift of zero</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·chme.5.1</span><span class="ph understand">understand</span>Why is a whole table checked by converting a row you already know, and why does a temperature difference change by the size of the degree alone?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8chme6">
+  <h2 class="sthead"><span class="stno">8chme6</span>A Rule Whose Number Hides Units</h2>
+  <p data-pid="c87c80">Terry measures the cooling water returning to the plant as it spills over a sharp-edged plate, a weir, across the full width of a channel. The flow is read from the width L of the plate and the height H of the water above its edge, by a rule fitted to many trials: Q = 1.84 L H^{3/2}, with Q in m³/s and L and H in metres. An American handbook gives the same rule as 3.33 L H^{3/2}, in feet.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s weir">
+L = 2 \text{ m},\ H = 0.25 \text{ m} @@ 
+H^{3/2} = 0.25 \times \sqrt{0.25} = 0.125 @@ a fractional power (8i2)
+1.84 \times 2 \times 0.125 = 0.46 \text{ m}^3/\text{s} @@ 
+\htmlClass{new}{3.33 \times 2 \times 0.125 \approx 0.83\,?} @@ feet rule, metres put in: wrong
+  </pre>
+  <p data-pid="24ccc9">Check the units (8phys8). The left side is m³/s. On the right, L times H^{3/2} is m^{5/2}, so the 1.84 must carry m^{1/2}/s. A rule like this, fitted to trials, hides units in its number, and is true only in the units it was fitted in.</p>
+  <pre class="lines" data-k="ember" data-label="this page: moving the number to metres">
+3.33 \tfrac{\text{ft}^{1/2}}{\text{s}} \times \left(\tfrac{0.3048 \text{ m}}{1 \text{ ft}}\right)^{1/2} @@ 
+= 3.33 \times 0.552 @@ 
+\htmlClass{new}{\approx 1.84 \tfrac{\text{m}^{1/2}}{\text{s}}} @@ the metric rule
+  </pre>
+  <p data-pid="f98845">A balance like footing 1’s needs no such care: kg/s times kJ/kg is kJ/s whatever the size of the units, so long as every term in a sum has the same units. Units-check technique: <b>in a rule that follows from the physics, every added term has the same units and both sides agree; a rule fitted to trials hides units in its number, so it holds only in the units it was fitted in, and its number is moved to new units by converting each quantity in it and collecting the factors</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·chme.6.1</span><span class="ph understand">understand</span>Why does a rule fitted to trials give a wrong answer in other units, and how is its number found for the new units?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8chme7">
+  <h2 class="sthead"><span class="stno">8chme7</span>Moves to Watch Out For</h2>
+  <p data-pid="2ffb9d">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{duty} = 2 \times 334.9\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the duty is the heat carried out less the heat carried in (8chme1)
+\text{each kg of steam gives } 2778 \text{ kJ}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it leaves as liquid holding 763; it gives the difference (8chme2)
+\text{higher pressure, more heat per kg}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the heat to boil falls as the pressure rises (8chme2)
+x = \tfrac{763 - 419}{2676}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; divide by the heat to boil, 2676 less 419 (8chme3)
+\text{a rise of } 9\ ^\circ\text{F} = \tfrac{9 - 32}{1.8}\ ^\circ\text{C}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a rise changes by the size of the degree alone: 5 °C (8chme5)
+3.33\,L\,H^{3/2} \text{ with metres}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a fitted rule holds only in its own units (8chme6)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·chme.7.1</span><span class="ph understand">understand</span>Which move above treats a temperature difference as if it were a temperature, and what is the right way to change its unit?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">8·chme.8.1</span><span class="tagq">do</span>Choose a stream, its temperatures in and out, and a steam pressure from the table; find the steam needed, and the share of its hot liquid that would flash if let down to the lowest pressure in the table.</div>
+  <div class="chq"><span class="chid">8·chme.8.2</span><span class="tagq">make</span>Make up a rule fitted in one set of units, give it in another, and check both by putting one case through each.</div>
+  <div class="chq"><span class="chid">8·chme.8.3</span><span class="tagq">converse</span>In a box with no heat added and no reaction, the heat content in equals the heat content out. Decide whether equal heat content in and out means that no heat was added, and give a reason.</div>
+  <div class="chq"><span class="chid">8·chme.8.4</span><span class="tagq">edge</span>Say what happens to the heat to boil as the steam pressure rises toward the point where liquid and steam stop differing, and what that means for heating with very high-pressure steam.</div>
+  <div class="chq"><span class="chid">8·chme.8.5</span><span class="tagq">open</span>Heat contents in tables are known only to a few parts in ten thousand, and big streams are often the difference of bigger ones. Say how errors in table values carry into a plant’s balance, and which streams you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r08meas6.html">← 8·meas6 · what is in a weather station?</a><a href="r08chme2.html">8·chme2 · which rules of thumb size a plant in an afternoon? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="bd984e">Heat content for each kilogram is <b>specific enthalpy</b>, and the push to shove a kilogram in is <b>flow work</b>. A box with streams crossing it is an <b>open system</b> or <b>control volume</b>, and its balance the <b>steady-flow energy equation</b>, a form of the <b>first law of thermodynamics</b>; the agreed zero is the <b>reference state</b>, for steam tables liquid water at the <b>triple point</b>. The tables are <b>steam tables</b>, the boiling temperature the <b>saturation temperature</b>, liquid and steam there <b>saturated liquid</b> and <b>saturated vapour</b>, and the heat to boil the <b>latent heat</b> or <b>enthalpy of vaporization</b>. The valve that passes liquid and holds steam is a <b>steam trap</b>, the liquid <b>condensate</b>, the boiling on a drop of pressure <b>flash evaporation</b>, the steam made <b>flash steam</b> and the vessel a <b>flash vessel</b>; reading between rows is <b>linear interpolation</b>. A unit’s duty is its <b>heat duty</b>. The heat of reaction is the <b>enthalpy of reaction</b>, at agreed conditions the <b>standard enthalpy of reaction</b>; a reaction that gives heat out is <b>exothermic</b>, one that takes it in <b>endothermic</b>, and for acid and base it is the <b>enthalpy of neutralization</b>. Adding heats of steps to get the heat of the whole is <b>Hess’s law</b>. The old unit is the <b>British thermal unit</b> (Btu), with the <b>pound</b> and the <b>degree Fahrenheit</b>. A rule whose terms all share units is <b>dimensionally homogeneous</b>; a rule fitted to trials is an <b>empirical formula</b> with a <b>dimensional constant</b>. The weir is a <b>rectangular sharp-crested weir</b> and its rule the <b>Francis formula</b>. The point where liquid and steam stop differing is the <b>critical point</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="1f28b6">Joseph Black measured the heat taken up in melting and boiling without a change of temperature, the latent heats, around 1761. Germain Hess showed in 1840 that a reaction’s heat is the same however many steps it is taken in. Rudolf Clausius stated the first law in its modern form in 1850. The word enthalpy was coined in the early twentieth century and is credited to Heike Kamerlingh Onnes. Richard Mollier drew charts of steam’s heat content in 1904, Hugh Callendar published steam tables in 1915, and the tables now used are the international formulation of 1997. Joseph Fourier set out the idea of the dimensions of a quantity in 1822. James B. Francis published his weir trials at Lowell, Massachusetts in 1855.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

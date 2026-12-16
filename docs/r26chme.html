@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>26·chme · How Do an Inner Loop, a Selector and a Predictor Help a Slow Loop?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r26phys5.html">← 26·phys5 why does glass slow light more for blue?</a><a href="r26concl.html">next: 26·∎ the rung’s conclusion →</a></p>
+  <div class="tags"><span class="tag vcls">control</span><span class="tag chme">26·chme · chemical engineering</span></div>
+  <h1>How Do an Inner Loop, a Selector and a Predictor Help a Slow Loop?</h1>
+  <p data-pid="114b1e">How do an inner loop, a selector and a predictor help a slow loop? 24·elec built a controller that pushes by the gap and remembers it (24elec3, 24elec4), 24elec4 tuned one by experiment (24elec42, 24elec43), and 26elec8 showed how far the gain can go before a loop swings. A plant’s loops are slower and more tangled: a reactor’s batch answers in tens of minutes, one controller may need two valves, a column must be kept off its limits, and an analyser reads a minute late. This page builds the schemes plants use: a fast loop inside a slow one, one output shared between a heating and a cooling valve, a selector that hands the valve to whichever controller asks for less, a selector among many readings, a delay written as a factor in the transform, a model running beside the plant that takes the delay out of the loop, and a controller built from the model’s undoing. It works in rung 24’s transforms (24i, 24j), 26a’s turn e to the iθ, 26elec82’s turn margin and 5chme32’s loop drawings and fail positions.</p>
+  <p class="gesture" data-pid="4d9a7c">Catch a disturbance where it enters, before the slow reading feels it. Let a single controller drive two valves in turn, or let two controllers share one valve and the more careful one win, but keep the loser from running away while it waits. And when the reading is late, do not turn the gain up against the lateness: run a model beside the plant, feed back what the model says the reading will be, and let the controller work on that.</p>
+</header>
+
+<section class="class step" data-step="26chme1">
+  <h2 class="sthead"><span class="stno">26chme1</span>A Fast Loop Inside a Slow One</h2>
+  <p data-pid="5dd54c">Randy runs a stirred reactor with a cooling jacket. A valve sets the cooling water into the jacket, and the batch’s temperature answers it slowly, over about twenty minutes, because the heat must cross the wall and the whole batch. The site’s cooling water warms through the afternoon, and its pressure drops whenever another unit opens a valve on the same main. With one loop from batch temperature to valve, each such change warms the jacket, then the batch, and only then does the controller act.</p>
+  <p data-pid="6d9b28">So Randy puts a second thermometer on the jacket outlet and a second controller on it. That inner controller moves the valve to hold the jacket at its set point. The batch controller no longer moves the valve: its output is the inner loop’s set point. From here on, the <i>outer loop</i> is the slow one on the reading that matters and the <i>inner loop</i> is the fast one whose set point it sets.</p>
+  <p data-pid="2b1247">Model the jacket as one lag of time scale τ₂ and gain k₂ from the valve, with the disturbance d entering through the same lag. The inner controller pushes by its gap with gain c (24elec3). Then by 24i3 and 24j:</p>
+  <pre class="lines" data-k="ember" data-label="this page: the jacket with its own loop">
+(\tau_2 s + 1)\,J = k_2 U + d @@ jacket, valve and disturbance
+U = c\,(J_{sp} - J) @@ push by the gap
+J = \tfrac{c k_2\,J_{sp} + d}{\tau_2 s + 1 + c k_2} @@ 
+\htmlClass{new}{\text{time scale } \tfrac{\tau_2}{1 + c k_2},\ \ d \text{ cut by } 1 + c k_2} @@ at rest (24j4)
+  </pre>
+  <p data-pid="a47c8b">Randy’s jacket has τ₂ of 2 min and c k₂ of 4. Its loop settles on a time scale of 0.4 min and leaves a fifth of each disturbance, and none once the inner controller also remembers its gap (24elec4). The batch, twenty minutes slow, barely notices. The inner loop must settle several times faster than the outer one, or the two fight; it is tuned first, with the outer loop left in hand, and then the outer loop is tuned with the inner one closed. The same scheme sits under almost every level and temperature loop on a plant: the outer controller sets a flow, and a flow loop holds it against changes in the pump’s pressure and a sticking valve.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s jacket">
+\tau_2 = 2,\ c k_2 = 4:\ \tfrac{2}{5} = 0.4 \text{ min} @@ 
+\htmlClass{new}{\text{a warming of } 5^\circ\text{C} \to 1^\circ\text{C at the jacket}} @@ before the batch feels it
+  </pre>
+  <p data-pid="a44d5a">Cascade technique: <b>when a disturbance enters near the valve, measure a reading it moves first, close a fast inner loop on that reading, and let the slow outer controller set the inner loop’s set point; the inner loop cuts the disturbance by one plus its loop gain and speeds its own part by the same factor before the outer reading feels it; it must settle several times faster than the outer loop, and it is tuned first.</b> An inner loop does nothing for a disturbance that enters beyond it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·chme.1.1</span><span class="ph understand">understand</span>Why must the inner loop of a cascade be much faster than the outer, and what kind of disturbance does it fail to help?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26chme2">
+  <h2 class="sthead"><span class="stno">26chme2</span>One Output, Two Valves</h2>
+  <p data-pid="9b724e">Evita’s batch reactor must be warmed with steam to start the reaction, then cooled with water once the reaction gives off heat. One temperature controller drives both. Its output m runs from 0 to 100 percent; the lower half works the cooling valve and the upper half the steam valve, and at the middle both are shut.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one output split in two">
+0 \le m \le 50:\ \text{cooling} = 100 - 2m @@ full open at 0
+50 \le m \le 100:\ \text{steam} = 2m - 100 @@ full open at 100
+\htmlClass{new}{m = 50:\ \text{both shut}} @@ the split point
+  </pre>
+  <p data-pid="772a5e">From here on, this is a <i>split range</i>. Three cares make it work. First, a small band round the split where both valves stay shut, so steam and water never flow together and fight. Second, the gains: a percent of steam valve may move the batch several times faster than a percent of water valve, so a controller tuned on one side swings or crawls on the other; the split point is moved so that each valve’s share of the range matches its gain, or the controller carries a different gain on each side. Third, the fail positions of 5chme32: the water valve opens and the steam valve shuts on a loss of air.</p>
+  <p data-pid="3fee65">Split-range technique: <b>when one reading must be pushed both ways, or needs more than one valve can give, let one controller’s output work one valve over part of its range and the other over the rest, with a small band between where both are shut; share the range so the gain seen by the controller is about the same on each side, and choose each valve’s fail position for its own safe side.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·chme.2.1</span><span class="ph understand">understand</span>Why does a split range need a band where both valves are shut, and why is the split point not always at the middle?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26chme3">
+  <h2 class="sthead"><span class="stno">26chme3</span>The Lower Ask Wins</h2>
+  <p data-pid="039e1c">Terry’s column is boiled by a reboiler whose steam valve is set by a temperature controller near the foot. Too much steam drives so much vapour up that the trays flood, outside 9chme41’s window, and the first sign is the pressure drop across the trays. So Terry adds a second controller on that pressure drop, with its set point just below flooding, and sends both outputs to a low selector: the valve gets the smaller of the two.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two asks, one valve">
+u = \min(u_T,\ u_{\Delta P}) @@ the low selector
+\text{normal: } u_T < u_{\Delta P} @@ temperature runs the valve
+\htmlClass{new}{\text{near flooding: } u_{\Delta P} < u_T} @@ the override takes the valve
+  </pre>
+  <p data-pid="17951a">From here on, the second controller is an <i>override</i>. While it is not chosen, its own gap stays open, since nothing it does reaches the plant, and its remembered part (24elec4) keeps adding that gap until its output sits at 100 percent. When flooding nears, it must first unwind all that before it asks for less than the other, so it takes over late. The cure is to build each controller’s remembered part on the valve signal actually chosen.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a remembered part built on the chosen signal">
+u = G e + \tfrac{1}{T_i s + 1}\,u_{\text{sel}} @@ each controller
+\text{chosen: } u_{\text{sel}} = u,\ \ u\,\tfrac{T_i s}{T_i s + 1} = G e @@ 
+u = G\big(1 + \tfrac{1}{T_i s}\big)e @@ the usual two parts (24i3)
+\htmlClass{new}{\text{not chosen: } u \to u_{\text{sel}} + G e} @@ waits just beside the valve
+  </pre>
+  <p data-pid="08b61f">Override technique: <b>to keep a plant off a limit, give the limit its own controller and pass the outputs through a selector that sends the safer ask to the valve, the lower or the higher as the limit needs; build each controller’s remembered part on the chosen signal, not its own output, so a controller that is not chosen waits at the chosen signal plus its gain times its gap and takes over at once when its gap closes.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·chme.3.1</span><span class="ph understand">understand</span>Why does a controller that is not chosen by a selector run its output to a limit, and how is it kept close to the valve’s signal?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26chme4">
+  <h2 class="sthead"><span class="stno">26chme4</span>The Hottest of Many Readings</h2>
+  <p data-pid="cc08a9">Joy’s reactor is a long tube packed with catalyst grains, with a row of thermometers down its length. The hottest point moves down the bed as the catalyst ages, and it is the hottest point that must stay below the catalyst’s limit. So a high selector passes the largest of the readings to the controller that sets the coolant, and the loop always holds the hottest point, wherever it is.</p>
+  <pre class="lines" data-k="ember" data-label="this page: choosing among readings">
+T_c = \max(T_1, T_2, \dots, T_n) @@ the hottest
+\text{mid}(a, b, c) = a + b + c - \max - \min @@ the middle of three
+\htmlClass{new}{\text{one reading failed high or low: mid ignores it}} @@ 
+  </pre>
+  <p data-pid="0d7cea">A high selector has a weakness: one thermometer that fails high takes the loop with it. So a reading that matters is often measured three times, and the middle of the three is passed on; one failing either way is outvoted, and the gap between the three flags it for repair.</p>
+  <p data-pid="27430a">Reading-selector technique: <b>when the reading that matters may lie at any of several points, pass the highest or lowest of them to one controller so it always holds the worst point; when one reading is too important to trust to one instrument, measure it three times and pass the middle, so one failure either way is ignored, and watch the spread to find the failure.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·chme.4.1</span><span class="ph understand">understand</span>What does a high selector among several readings guard against, what makes it fragile, and how does a middle-of-three selector help?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26chme5">
+  <h2 class="sthead"><span class="stno">26chme5</span>A Delay Is a Turn With No Size</h2>
+  <p data-pid="78f2d7">Claire blends a strong stream with water at a tee, and the analyser that reads the blend’s strength stands 30 m down the pipe. At 0.5 m/s the blend takes a minute to get there. Whatever the valve does, the reading shows it a minute later. From here on, that minute is the <i>delay</i> θ: the reading is the strength at the tee θ earlier.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the transform of a delay">
+Y(s) = \textstyle\int_\theta^\infty e^{-st}\,x(t - \theta)\,dt @@ nothing before θ (24i1)
+= \textstyle\int_0^\infty e^{-s(v + \theta)}\,x(v)\,dv @@ put v = t − θ
+\htmlClass{new}{Y(s) = e^{-\theta s}\,X(s)} @@ a delay is a factor
+  </pre>
+  <p data-pid="3f7888">On the chart of 26elec82 a loop is read at s = iω. There the delay has size 1 and turn −θω (26a3): it leaves the size alone and takes away turn, more at every higher pace, without end. With only the pipe in the loop and a gain g, the loop reaches a half turn at ω = π over θ with its size still g, so any gain of 1 or more swings. A lag in the loop helps the size fall before the turn runs out, but the delay always eats the turn margin, and 26elec84’s late correction is the same thing seen in time.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the pipe alone in the loop">
+L(i\omega) = g\,e^{-i\theta\omega} @@ 
+\theta\omega = \pi \text{ at } \omega = \tfrac{\pi}{\theta} @@ half a turn
+\htmlClass{new}{|L| = g:\ \text{steady only if } g < 1} @@ 
+  </pre>
+  <p data-pid="0cd7c1">Delay technique: <b>a reading that shows the process θ late has transform e to the minus θs times the undelayed one; at s = iω this keeps the size and takes away θω of turn, without limit as the pace rises, so a delay eats the turn margin and forces a lower gain the longer it is compared with the process’s own time scale.</b> Shortening the pipe or moving the analyser helps more than any tuning.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·chme.5.1</span><span class="ph understand">understand</span>Why does a delay in a loop leave every size alone and still force the gain down?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26chme6">
+  <h2 class="sthead"><span class="stno">26chme6</span>A Model Running Beside the Plant</h2>
+  <p data-pid="7db75a">Claire cannot move her analyser. So she runs a model inside the controller: from each valve move it computes the strength at the tee at once, with the lag G̃ of the blend, and also that same strength θ later. She feeds back the reading plus the model’s strength now less the model’s delayed strength. When the model is right, the reading and the delayed model cancel, and the controller sees the strength at the tee, with no delay.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the delay taken out of the loop">
+\text{fed back: } Y + \tilde G U - \tilde G e^{-\theta s} U @@ 
+Y = G e^{-\theta s} U,\ \tilde G = G:\ \text{fed back} = G U @@ model right
+U = C\,(R - G U) @@ the controller C
+\htmlClass{new}{Y = \tfrac{C G}{1 + C G}\,e^{-\theta s}\,R} @@ the delay outside the loop
+  </pre>
+  <p data-pid="540705">So C is tuned as if there were no pipe, and the blend answers a new set point exactly as that loop would, a minute late. From here on, the model and its feed back are a <i>predictor</i>. Two limits stay. A disturbance at the tee still shows only after θ, and the controller can answer it no sooner. And if the model’s delay or gain is wrong, part of the delay comes back inside the loop, so a predictor is tuned more gently than a perfect model would allow and its model is checked against step tests (24elec42).</p>
+  <p data-pid="ef3966">Predictor technique: <b>run a model of the process without its delay and with it beside the plant, and feed back the reading plus the undelayed model less the delayed model; when the model is right the delay leaves the loop, the controller is tuned for the process without it, and the answer is the undelayed answer, θ late; disturbances are still seen only after θ, and errors in the model bring the delay back, so tune with margin.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·chme.6.1</span><span class="ph understand">understand</span>What does a predictor feed back to the controller, and what can it not do about a disturbance?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26chme7">
+  <h2 class="sthead"><span class="stno">26chme7</span>A Controller Built From the Model’s Undoing</h2>
+  <p data-pid="f90e41">Mike runs a steam heater on a process stream. A step test, read as in 24elec42, gives the outlet temperature’s answer to the steam valve as a gain K of 2 °C per percent, one lag τ of 10 min and a delay θ of 2 min. He runs the model beside the plant and feeds back only its miss, the reading less the model. If the model is right and nothing disturbs, the miss is 0 and the controller Q works in the open on the set point. So he builds Q from the model’s undoing: it undoes the lag, cannot undo the delay, since that would need the future, and adds a filter of a time λ he chooses.</p>
+  <pre class="lines" data-k="ember" data-label="this page: undo the lag, keep the delay">
+\tilde G = \tfrac{K e^{-\theta s}}{\tau s + 1} @@ the model
+Q = \tfrac{\tau s + 1}{K}\cdot\tfrac{1}{\lambda s + 1} @@ undoing and filter
+\htmlClass{new}{Y = \tilde G Q R = \tfrac{e^{-\theta s}}{\lambda s + 1}\,R} @@ one lag of time λ, after the delay
+  </pre>
+  <p data-pid="9b25f8">Written as an ordinary controller on the gap, Q fed back through the model is C = Q over 1 − G̃Q. Put e to the minus θs as its tangent line 1 − θs (13k), and C is a push by the gap and the remembered gap (24elec4), with settings read straight off the model and λ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the settings from the model">
+1 - \tilde G Q \approx 1 - \tfrac{1 - \theta s}{\lambda s + 1} = \tfrac{(\lambda + \theta)s}{\lambda s + 1} @@ 
+C \approx \tfrac{\tau s + 1}{K(\lambda + \theta)\,s} @@ 
+= \tfrac{\tau}{K(\lambda + \theta)}\big(1 + \tfrac{1}{\tau s}\big) @@ gain, and reset time τ
+\htmlClass{new}{\lambda = 2:\ G = \tfrac{10}{2 \times 4} = 1.25,\ T_i = 10} @@ % per °C, min
+  </pre>
+  <p data-pid="9fc43c">One knob is left, λ, the time scale Mike asks of the closed loop. A small λ is brisk and trusts the model; a λ near the delay or longer is calmer and forgives a wrong model. That one knob, in place of 24elec43’s table, is why plants favour this way of setting a controller.</p>
+  <p data-pid="8108cf">Model-undoing technique: <b>run a model beside the plant and feed back only its miss; build the controller from the undoing of the model’s lag, keep its delay, and add a filter whose time λ is the closed loop’s chosen time scale, so a right model gives one lag of time λ after the delay; for one lag and a delay this is a push by the gap and the remembered gap with gain τ over K(λ + θ) and reset time τ, and λ near θ or above it buys forgiveness of a wrong model.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·chme.7.1</span><span class="ph understand">understand</span>Why can a controller built from a model undo the lag but not the delay, and what does the one remaining setting trade?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26chme8">
+  <h2 class="sthead"><span class="stno">26chme8</span>Moves to Watch Out For</h2>
+  <p data-pid="f8de69">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{tune the outer loop, then the inner}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the inner loop is tuned first, then the outer with it closed (26chme1)
+\text{inner loop as slow as the outer}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it must settle several times faster, or the two fight (26chme1)
+\text{steam and water both open at the split}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; leave a band at the split where both are shut (26chme2)
+\text{the waiting controller keeps its own reset}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it runs to a limit and takes over late; build it on the chosen signal (26chme3)
+\text{raise the gain to beat the delay}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the delay eats the turn margin; the gain must come down (26chme5)
+\text{the predictor removes the delay}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it moves the delay outside the loop; the answer still comes θ late (26chme6)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·chme.8.1</span><span class="ph understand">understand</span>Which move above expects a model running beside the plant to make the answer arrive sooner, and what does such a model really change?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">26·chme.9.1</span><span class="tagq">do</span>Choose a slow outer process and a fast inner one, model each as one lag, and find how much an inner loop that pushes by its gap cuts a disturbance entering the inner part and how much faster it makes that part.</div>
+  <div class="chq"><span class="chid">26·chme.9.2</span><span class="tagq">make</span>Make up a reactor that one controller must both heat and cool, with valves of unequal gain, and lay out a split of the controller’s range that gives it about the same gain on each side.</div>
+  <div class="chq"><span class="chid">26·chme.9.3</span><span class="tagq">converse</span>An inner loop helps an outer one when the disturbance enters near the valve. Decide whether adding an inner loop must always help the outer loop, and give a reason.</div>
+  <div class="chq"><span class="chid">26·chme.9.4</span><span class="tagq">edge</span>Say what a predictor does when its model’s delay is a little too long, and when it is a little too short, and which error you would rather make.</div>
+  <div class="chq"><span class="chid">26·chme.9.5</span><span class="tagq">open</span>A selector hands a valve from one controller to another without a jump only if the waiting controller tracks the chosen signal. Say how you would test, on a running plant, that every waiting controller in a scheme tracks, and what you would record.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r26phys5.html">← 26·phys5 · why does glass slow light more for blue?</a><a href="r26concl.html">26·∎ · the rung’s conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="edeeef">A fast loop inside a slow one is <b>cascade control</b>; the outer controller is the <b>primary</b> or <b>master</b>, the inner the <b>secondary</b> or <b>slave</b>, and the inner loop’s set point a <b>remote set point</b>. One output working two valves is <b>split-range control</b>, the band where both are shut a <b>dead band</b>, and a split moved off the middle an <b>uneven split</b>; a controller with a different gain on each side uses <b>gain scheduling</b>. A controller that takes the valve near a limit is <b>override control</b> or <b>constraint control</b>, and the selector a <b>low signal selector</b> or <b>high signal selector</b>. The running away of an unchosen controller is <b>reset windup</b> or <b>integral windup</b>, and building its remembered part on the chosen signal is <b>external reset feedback</b>, one form of <b>anti-reset windup</b>. Holding the highest of many readings is <b>auctioneering control</b>, and passing the middle of three a <b>median selector</b> or <b>mid-of-three</b> selection. The delay is <b>dead time</b>, <b>time delay</b> or <b>transport delay</b>, and a model of one lag and a delay a <b>first-order plus dead time</b> (FOPDT) model. The model that takes the delay out of the loop is the <b>Smith predictor</b>. Feeding back only the model’s miss and building the controller from its undoing is <b>internal model control</b> (IMC), the filter the <b>IMC filter</b>, and the settings it gives <b>IMC tuning</b> or <b>lambda tuning</b>; a refined set of rules of the same kind is <b>SIMC</b>. Writing e to the minus θs by a ratio of polynomials is a <b>Padé approximation</b>; its tangent line is the simplest form.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="7c553b">Otto J. M. Smith published the predictor that bears his name in 1957. Carlos García and Manfred Morari set out internal model control in 1982, and Daniel Rivera, Manfred Morari and Sigurd Skogestad turned it into settings for a push by the gap, its memory and its rate in 1986; Skogestad gave the SIMC rules in 2003. F. Greg Shinskey’s books from 1967 on spread override control and external reset feedback through the process industries. Cascade loops were in common use in refineries and chemical plants by the 1940s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·inde11 · How Many Bottles a Minute Can a Filling Line Fill and Cap?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r05inde10.html">← 5·inde10 how long does it take to plate a part?</a><a href="r05inde12.html">next: 5·inde12 how many moulds an hour can a foundry line make? →</a></p>
+  <div class="tags"><span class="tag vcls">process machines</span><span class="tag inde">5·inde11 · industrial engineering</span></div>
+  <h1>How Many Bottles a Minute Can a Filling Line Fill and Cap?</h1>
+  <p data-pid="dde677">How many bottles a minute can a filling line fill and cap? A drinks plant runs bottles and cans in single file through a row of machines joined by conveyors: one unloads empties, one rinses them, one fills, one closes, one labels, one packs. Every machine is a carousel that works on many containers at once while it turns. This page finds a rotary filler’s rate from its heads, its turning speed and its fill time, sets the twist a capper puts on a screw cap, follows a can lid as rollers fold it onto the can, and shows why the machines around the filler are built faster than the filler itself.</p>
+  <p class="gesture" data-pid="ac1a81">A carousel machine’s rate is its heads times its turns a minute; the slowest job on each head, done in its share of a turn, caps the turns. Then ask which machine the line is built around, and give every machine on either side of it enough extra speed, and every conveyor enough room, that it can catch up after a stop without the key machine ever waiting.</p>
+</header>
+
+<section class="class step" data-step="5inde111">
+  <h2 class="sthead"><span class="stno">5inde111</span>Heads Times Turns: The Rotary Filler</h2>
+  <p data-pid="d0b853">Mike runs a filler for soft drinks. A screw with a widening thread spaces the bottles out, and a starwheel, a wheel with pockets round its edge, hands each one onto the carousel under a filling valve. Mike’s carousel has 60 valves. Each bottle rides round once with its valve: it is lifted against the valve, the bottle is filled with gas to the same pressure as the tank, the drink runs in, the pressure is let off, and a second starwheel takes the full bottle away.</p>
+  <p data-pid="f022b5">Getting the bottle on and off takes a quarter of a turn, so the drink can only run in during the other three quarters. From here on, the <i>fill share</i> is the share of a turn in which a head can fill. Mike’s drink takes 4 seconds to run in.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s filler">
+4 \div \tfrac34 = \tfrac{16}{3} \approx 5.3 \text{ s a turn} @@ the shortest turn
+60 \div \tfrac{16}{3} = 11.25 \text{ turns a minute} @@ the most turns
+\htmlClass{new}{60 \times 11.25 = 675 \text{ bottles a minute}} @@ heads times turns
+  </pre>
+  <p data-pid="81fc27">Rotary-filler technique: <b>a rotary filler’s rate is its heads times its turns a minute, and its turns can be no faster than the fill share over the fill time; so the most it can fill is heads times fill share over fill time</b>. A larger bottle fills slower, so the same filler runs slower on it. To go faster with the same drink, a maker adds heads, on a wider carousel, or speeds the flow through each valve.</p>
+  <p data-pid="2fa413">Fillers differ in how they measure. A level filler stops when the drink reaches a vent tube, so every bottle looks equally full. A volume filler meters each dose with a piston or a flow meter, and a weigh filler stands each container on its own scale; these sell by exact amount rather than by look.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·inde11.1.1</span><span class="ph understand">understand</span>How do a rotary filler’s heads, fill share and fill time set the containers it fills in a minute, and what can a maker change to go faster?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5inde112">
+  <h2 class="sthead"><span class="stno">5inde112</span>A Set Twist: The Chuck Capper</h2>
+  <p data-pid="162a1f">Joy runs the capper next to Mike’s filler. Caps are tipped into a hopper, turned right way up by a spinning sorter, and slide down a chute to a pick-off. The capper is a second carousel of heads. Each head lowers a chuck, a cup that grips the cap, onto a bottle and spins it. A magnetic clutch in the head slips when the twist reaches its setting, so every cap is tightened the same.</p>
+  <p data-pid="3e6b71">A twist is measured as a push times its distance from the turning centre, in newton-metres, the same product that balances a steelyard (5meas33). Joy’s caps are 28 mm across and set to 1.4 N·m. At the rim, 14 mm or 0.014 m from the centre, that twist is a push of 100 N round the edge.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s caps">
+1.4 \div 0.014 = 100 \text{ N} @@ push at the rim
+675 \div 18 = 37.5 \text{ turns a minute} @@ an eighteen-head capper
+1.0 \div 1.4 \approx 71\% @@ removal over application
+  </pre>
+  <p data-pid="7fc8d9">Capping technique: <b>a capper tightens each cap to a set twist, the application torque, held by a slipping clutch; a sampled bottle is later opened on a gauge to read the removal torque, which must lie in a set band, low enough to open by hand and high enough to stay sealed</b>. The removal torque is usually below the application torque, because the liner beds in and the plastic relaxes, so Joy checks removal some time after capping. Too little twist leaks; too much strips the thread or cracks the cap.</p>
+  <p data-pid="bd3c74">Not every closure is screwed. A crown cap on a beer bottle is pressed and crimped by a die, so it has no twist to set. A roll-on cap is a plain aluminium shell that rollers press into the bottle’s own thread on the line, as can seamers do next.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·inde11.2.1</span><span class="ph understand">understand</span>How is the twist on a screw cap set on the line and checked afterwards, and why is the twist to open a cap usually less than the twist that closed it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5inde113">
+  <h2 class="sthead"><span class="stno">5inde113</span>Rollers That Fold a Can Shut</h2>
+  <p data-pid="d6604d">Randy runs the seamer of a can line. A filled can rides up on a lifter plate, a lid drops onto it, and a seaming chuck presses the lid down. Two small rollers then close on the rim in turn while the can spins. The first roller curls the lid’s edge under the can’s flange; the second presses the curl flat and tight. From here on, a <i>double seam</i> is the folded joint they make: five layers of metal, three from the lid and two from the can, with a thin film of sealing compound between.</p>
+  <p data-pid="2d3661">Randy’s seamer has 18 heads and closes 1800 cans a minute, so its turret turns 100 times a minute. The lid sits on the can for only a fraction of a second before it is seamed, and a puff of gas under the lid pushes air out of the top of the can.</p>
+  <p data-pid="d9ec41">Seams are checked by cutting. Every few hours, a can from each head is opened and the seam is torn apart or sawn through and viewed under a lens. The tester measures the seam’s thickness and width, the length of the can’s hook and the lid’s hook, and the overlap: how far the two hooks run side by side inside the seam.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one seam, and the cans between checks">
+1.2 \div 2.5 = 48\% @@ overlap over inside seam length
+1800 \times 60 \times 4 = 432\,000 @@ cans in four hours
+\htmlClass{new}{432\,000 \div 18 = 24\,000 \text{ a head}} @@ before the next teardown
+  </pre>
+  <p data-pid="e34fa4">Seaming technique: <b>two rollers in turn fold the lid’s edge and the can’s flange into a double seam; its quality is judged by tearing down a can from every head at set intervals and comparing the overlap share, hooks and thickness with set limits</b>. Since one head can drift on its own, checks are made head by head, and a seam outside the limits holds back every can made since the last good check.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·inde11.3.1</span><span class="ph understand">understand</span>How do the two rollers of a seamer form a double seam, and why are seams checked head by head at set intervals?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5inde114">
+  <h2 class="sthead"><span class="stno">5inde114</span>Faster on Both Sides: The Line’s Speed Profile</h2>
+  <p data-pid="de79cc">Jean plans a new bottling line around a filler rated at 600 bottles a minute. The filler is the dearest machine and the hardest to stop and restart, so it is the one that must never wait. She rates the machines on either side faster, the further from the filler the faster, and joins them by conveyors that can hold a store of bottles.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>machine</th><th>rated speed, share of filler’s</th><th>bottles a minute</th></tr>
+    <tr><th>unloader</th><td>130%</td><td>780</td></tr>
+    <tr><th>rinser</th><td>115%</td><td>690</td></tr>
+    <tr><th>filler and capper</th><td>100%</td><td>600</td></tr>
+    <tr><th>labeller</th><td>110%</td><td>660</td></tr>
+    <tr><th>packer</th><td>120%</td><td>720</td></tr>
+    <tr><th>pallet stacker</th><td>130%</td><td>780</td></tr>
+  </table></div>
+  <p data-pid="487f07">From here on, a line’s <i>speed profile</i> is this pattern, lowest at the key machine and rising on both sides, a V drawn across the line. Why: when the labeller stops for 2 minutes, the filler runs on and its bottles pile up on the conveyor between. When the labeller restarts, it can only clear the pile with its spare speed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the labeller stops for two minutes">
+600 \times 2 = 1200 \text{ bottles} @@ the store must hold them
+660 - 600 = 60 \text{ a minute} @@ spare speed to clear them
+1200 \div 60 = 20 \text{ minutes} @@ to catch up
+\htmlClass{new}{1200 \div (720 - 600) = 10 \text{ minutes}} @@ at 120% instead
+  </pre>
+  <p data-pid="796f96">Speed-profile technique: <b>build the line around one key machine; rate each machine faster the further it stands from the key machine, and give each conveyor room for the bottles of a usual stop; a machine catches up after a stop in the store’s bottles over its spare speed</b>. Sensors along each conveyor read how full it is and speed each machine up or down, so the filler sees a steady stream. The beat of 5logi21 and the scarce machine of 5logi26 are the same idea: the line’s rate is the key machine’s rate, and everything else serves it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·inde11.4.1</span><span class="ph understand">understand</span>Why are the machines on either side of a filling line’s key machine rated faster than it, and how do the spare speed and the conveyor store set how long the line takes to recover from a stop?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5inde115">
+  <h2 class="sthead"><span class="stno">5inde115</span>Moves to Watch Out For</h2>
+  <p data-pid="d571c4">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{double the turning speed, any fill time}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the fill time over the fill share caps the turns (5inde111)
+\text{tighter is always better}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; too much twist strips threads or cracks caps (5inde112)
+\text{removal torque} = \text{application torque}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the liner beds in and the plastic relaxes; removal is usually lower (5inde112)
+\text{check one seam, approve every head}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; each head can drift alone; tear down one can from every head (5inde113)
+\text{every machine at the filler’s speed}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; with no spare speed a stopped machine never catches up (5inde114)
+\text{the store refills at the labeller’s full rate}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it clears only at its spare speed over the filler’s (5inde114)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·inde11.5.1</span><span class="ph understand">understand</span>Which move above leaves a machine next to the key machine with no way to catch up after a stop, and what profile fixes it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">5·inde11.6.1</span><span class="tagq">do</span>Choose a number of heads, a fill share and a fill time, and find the most a rotary filler can fill in a minute; then find the turns a minute a capper with a chosen number of heads must make to keep up.</div>
+  <div class="chq"><span class="chid">5·inde11.6.2</span><span class="tagq">make</span>Make a speed profile for a line of your own with five machines around one key machine, and find how long each neighbour takes to catch up after a stop of a chosen length.</div>
+  <div class="chq"><span class="chid">5·inde11.6.3</span><span class="tagq">converse</span>A line built around one key machine runs at that machine’s rate. Decide whether the slowest rated machine on a line must always be the key machine, and say what else could hold the line back.</div>
+  <div class="chq"><span class="chid">5·inde11.6.4</span><span class="tagq">edge</span>Let the spare speed of a machine next to the key machine shrink toward nothing. Say what happens to its catch-up time after a stop, and what that does to the store its conveyor needs.</div>
+  <div class="chq"><span class="chid">5·inde11.6.5</span><span class="tagq">open</span>Engineers still argue how much spare speed and how much conveyor store a line should have, since both cost money. Say what you would record on a running line to choose them, and how you would know your choice was best.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r05inde10.html">← 5·inde10 · how long does it take to plate a part?</a><a href="r05inde12.html">5·inde12 · how many moulds an hour can a foundry line make? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="24b7e9">The filler is a <b>rotary filler</b> or <b>monoblock</b> with <b>filling valves</b>, fed by a <b>timing screw</b> (infeed worm) and <b>starwheels</b>; filling under gas pressure is <b>counter-pressure filling</b>, and the kinds are <b>level fillers</b>, <b>volumetric</b> (piston or <b>flow meter</b>) fillers and <b>net weight fillers</b>. The capper is a <b>chuck capper</b> with a <b>magnetic clutch</b>, fed by a <b>cap sorter</b>; twist is <b>torque</b>, the set value the <b>application torque</b> and the opening value the <b>removal torque</b>. Crown caps go on with a <b>crowner</b>; roll-on caps are <b>ROPP</b> (roll-on pilfer-proof) closures. The seamer is a <b>can seamer</b> with <b>first and second operation rolls</b>, a <b>seaming chuck</b> and <b>base plate</b>; the joint is a <b>double seam</b> with <b>body hook</b>, <b>cover hook</b>, <b>overlap</b> and <b>actual overlap percentage</b>, checked by <b>seam teardown</b>; the gas is <b>undercover gassing</b>. The speed profile is the <b>V-curve</b> of a packaging line, the key machine the <b>bottleneck</b> or <b>constraint</b>, and the conveyor store <b>accumulation</b>, on <b>accumulation tables</b> or <b>buffer conveyors</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="b0d02e">William Painter patented the crown cork in 1892 and built machines to apply it. Nicolas Appert published food preserving in sealed containers in 1810, and Peter Durand patented the tin can in 1810. The double seam came into wide use on can lines in the early 1900s. The V-curve grew out of bottling and brewing line practice in the later 1900s; this page names no first author for it (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

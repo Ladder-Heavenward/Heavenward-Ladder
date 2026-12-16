@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9·inde5 · How Is a Powder Sorted by Size, or Grown Into Granules?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r09inde4.html">← 9·inde4 how do you scale up a mixer?</a><a href="r09inde6.html">next: 9·inde6 how thick a coat does dipping or pouring leave? →</a></p>
+  <div class="tags"><span class="tag vcls">process machines</span><span class="tag inde">9·inde5 · industrial engineering</span></div>
+  <h1>How Is a Powder Sorted by Size, or Grown Into Granules?</h1>
+  <p data-pid="dfe42c">How is a powder sorted by size, or grown into granules? A quarry must take the dust out of its sand, a cement works must send only fine grains on and the coarse back to the mill, and a detergent plant must turn a dusty powder into granules that pour, dissolve and do not puff up as dust. 8chme7 measured sizes and met the shaking screen and the spinning cone; 8chme4 grew balls on a tilted pan and in a turning drum. This page asks why a screen lets near-size grains ride over, how big a deck must be, how rising and spinning air sort dry powders, and how a fast mixer grows granules. It uses 9h’s steps that multiply, 9e5’s powers and 8f’s roots.</p>
+  <p class="gesture" data-pid="9034c7">For a sorter, find the chance each grain has at each try, or the air speed that just holds a grain up, and write how it changes with size as a power law. For a grower, count how many times the grains must join to reach the size wanted, since each joining multiplies the mass.</p>
+</header>
+
+<section class="class step" data-step="9inde51">
+  <h2 class="sthead"><span class="stno">9inde51</span>Each Bounce a Chance</h2>
+  <p data-pid="fbcb05">Randy’s crushed stone runs over a deck of woven wire with square openings 10 mm wide, the wires 2 mm thick (8chme72). A 4 mm stone falls through almost at once; an 8 mm stone may bounce along the whole deck. Each time a stone lands on an opening it passes only if it lands well clear of the wires: its middle must fall in a smaller square, the opening less the stone’s width, out of the square of one opening and one wire.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the chance at one landing">
+\text{chance} = \left(\tfrac{10 - d}{10 + 2}\right)^2 @@ a square (9e5)
+d = 4:\ \left(\tfrac{6}{12}\right)^2 = 0.25 @@ 
+d = 8:\ \left(\tfrac{2}{12}\right)^2 = \tfrac{1}{36} \approx 0.028 @@ near size: tiny
+d \geq 10:\ 0 @@ never passes
+  </pre>
+  <p data-pid="1e2843">From here on, a grain’s <i>landing chance</i> is its share of passing at one landing. The share still on the deck after each landing is the share before times one less the landing chance, a step that multiplies (9h1). On Randy’s deck a stone lands about 20 times.</p>
+  <pre class="lines" data-k="ember" data-label="this page: share left on the deck">
+\text{left after } n = (1 - c)^n @@ steps that multiply (9h1)
+4 \text{ mm}: 0.75^{20} \approx 0.003 @@ all but gone
+\htmlClass{new}{8 \text{ mm}: \left(\tfrac{35}{36}\right)^{20} \approx 0.57} @@ more than half ride over
+40 \text{ landings}: \left(\tfrac{35}{36}\right)^{40} \approx 0.32 @@ twice the deck
+  </pre>
+  <p data-pid="85a93e">Landing-chance technique: <b>a grain passes an opening at one landing with a chance equal to the opening less the grain’s width, over the opening plus the wire, squared; the share of a size left on the deck after n landings is one less that chance, to the power n; so small grains pass at once, grains near the opening ride over in large shares, and doubling the landings only squares the share left.</b> That is why a deck’s catch share (8chme72) falls short of one, and why openings are chosen a little wider than the cut size wanted.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·inde5.1.1</span><span class="ph understand">understand</span>Why do grains just smaller than a screen’s opening so often ride over it, and what does lengthening the deck do to the share that rides over?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9inde52">
+  <h2 class="sthead"><span class="stno">9inde52</span>How Big a Deck</h2>
+  <p data-pid="a80d0d">Randy needs a second deck to pass 120 t of undersize an hour through 10 mm openings. Screen makers publish a table of what one square metre of deck passes for each opening, in good conditions; for 10 mm, say 28 t an hour. Each way his stone differs from good conditions multiplies that by a factor from the table: much oversize crowding the deck, few very fine grains, a lower deck under another one, no water sprays.</p>
+  <p data-pid="135418">From here on, a deck’s <i>base rate</i> is the makers’ tonnes an hour for each square metre, and a <i>correction</i> is one of the factors. The area needed is the undersize to pass, over the base rate times every correction.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s lower deck">
+\text{corrections: } 0.9,\ 0.7,\ 0.9 @@ oversize, few fines, lower deck
+28 \times 0.9 \times 0.7 \times 0.9 \approx 15.9 \text{ t/h a m}^2 @@ factors multiply
+\tfrac{120}{15.9} \approx 7.6 \text{ m}^2 @@ area needed
+\htmlClass{new}{1.8 \times 4.8 = 8.64 \text{ m}^2 \geq 7.6} @@ the next size made
+  </pre>
+  <p data-pid="118b90">Decks are made about two and a half to three times as long as wide: the width spreads the load so the layer of stone stays thin, and the length gives the near-size grains their landings. Too narrow a deck piles stone deep at the far end, where the fines cannot reach the wire. A screen bought small cannot be fixed by shaking harder.</p>
+  <p data-pid="9a0ea0">Deck-sizing technique: <b>take the makers’ base rate for the opening, multiply it by a correction for each way the feed and the duty differ from the table’s, and divide the undersize to pass by the result for the area; choose a deck about two and a half to three times as long as wide, at or above that area, so the layer stays thin and the near-size grains get their landings.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·inde5.2.1</span><span class="ph understand">understand</span>How is a screen deck’s area found from the makers’ table, and why are the corrections multiplied rather than added?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9inde53">
+  <h2 class="sthead"><span class="stno">9inde53</span>Rising Air Lifts the Fine Grains</h2>
+  <p data-pid="332a25">Claire’s quarry crushes rock to sand for concrete, and the sand carries too much dust: grains under 0.075 mm, which make concrete need more water. Screening that fine is slow and the dry wire blinds (8chme72). So the sand falls down a tall chamber whose walls zigzag, while a fan draws air up through it. At each bend the falling sand crosses the air stream again. Fine grains are carried up to a cyclone and a bag filter; the clean sand falls out at the foot through a turning valve that keeps the air in.</p>
+  <p data-pid="2515f9">A small grain falls through still air at a steady speed that goes as its width squared (9bio43) and grows with its density. A stone grain 0.075 mm wide falls at about 0.45 m a second. From here on, the <i>lifting speed</i> is the air’s upward speed, and the <i>air cut</i> is the grain size that just hangs in it: smaller rise, larger fall.</p>
+  <pre class="lines" data-k="ember" data-label="this page: setting the air cut">
+\text{fall speed} \propto d^2 \Rightarrow d_{\text{cut}} \propto \sqrt{u} @@ run backwards (9f4)
+u = 0.45 \text{ m/s}:\ d_{\text{cut}} = 0.075 \text{ mm} @@ 
+\text{cut } 0.1 \text{ mm}: u \times \left(\tfrac{0.1}{0.075}\right)^2 \approx u \times 1.78 @@ 
+\htmlClass{new}{u \approx 0.8 \text{ m/s}} @@ a stronger fan setting
+  </pre>
+  <p data-pid="77ca85">The air sorts by density too. A grain of a lighter mineral falls like a heavier grain that is narrower by the square root of the density ratio, so light flakes go up with the dust at sizes the stone would not. The cut is never sharp: grains bounce off the walls and some fines ride down stuck to sand, so each bend gives one more try, as a screen’s landings do.</p>
+  <p data-pid="6961f8">Rising-air technique: <b>let a dry powder fall against rising air; a grain hangs where its fall speed equals the air speed, and since small grains fall at a speed going as width squared and with density, the cut size goes as the square root of the air speed and a lighter grain is cut larger by the square root of the density ratio; zigzag walls give the grains many tries, and the fines are caught downstream in a cyclone and filter.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·inde5.3.1</span><span class="ph understand">understand</span>Why does doubling the rising air speed less than double the size of grain it carries away, and why does a light grain go up at a size a heavy one would not?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9inde54">
+  <h2 class="sthead"><span class="stno">9inde54</span>A Spinning Cage Sets the Cut</h2>
+  <p data-pid="32260e">Sarah’s cement works grinds clinker in a ball mill in a loop (8chme74), and the sorter is a cage spun on an upright shaft inside a round housing: a ring of upright blades, 2.5 m across, turning about 150 times a minute. Air carrying the ground cement is drawn inward between the blades to the middle and on to a bag filter, where the product is caught. Grains are flung outward by the spinning blades while the air drags them in: fine grains follow the air, coarse ones are thrown back to the wall, fall down a cone, and return to the mill.</p>
+  <p data-pid="1f9f34">From here on, a <i>cage sorter</i> is such a machine. The fling grows as the turns squared, as in 8chme73’s cone, while the air’s inward drag is the same; worked through, the cut size at a fixed air flow goes as one over the turns.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a finer cement">
+d_{\text{cut}} \propto \tfrac{1}{n} @@ at a fixed air flow
+150 \text{ turns/min}:\ d_{\text{cut}} = 32 \text{ µm} @@ 
+\text{wanted } 24 \text{ µm}: n = 150 \times \tfrac{32}{24} @@ run backwards
+\htmlClass{new}{n = 200 \text{ turns a minute}} @@ 
+  </pre>
+  <p data-pid="4561ec">That is why designers moved from older sorters with fixed vanes to the spinning cage: the cut is set by the motor’s speed, changed by a dial while the plant runs, and it is sharper. A finer cut sends more back, so the loop ratio of 8chme74 rises and the mill makes less product an hour; the cut is chosen with the mill.</p>
+  <p data-pid="a7bd70">Cage-sorter technique: <b>draw powder-laden air inward through a spinning cage of blades, so fines follow the air to a filter and coarse grains are thrown out and returned; at a fixed air flow the cut size goes as one over the turns, so the cut is set by the motor’s speed while running, and a finer cut raises the flow sent back to the mill.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·inde5.4.1</span><span class="ph understand">understand</span>How does a spinning cage sorter set its cut size, and what happens to the mill in its loop when the cut is made finer?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9inde55">
+  <h2 class="sthead"><span class="stno">9inde55</span>Granules Grown in a Fast Mixer</h2>
+  <p data-pid="d057ce">Jean’s plant makes washing powder. The dry ingredients are a fine dust about 0.05 mm across, which cakes, puffs up and dissolves into lumps. She grows them into granules about 0.5 mm across in a fast mixer: a closed bowl with three blades sweeping its floor at a few hundred turns a minute, and a small chopper on the side wall turning many times faster to break lumps. A liquid that binds is sprayed onto the moving powder.</p>
+  <p data-pid="37c829">Wet grains stick where they meet, and granules grow by joining. When two equal granules join, the mass doubles and the width grows by the cube root of 2, about 1.26 (8f4). Each round of joining multiplies the width by the same factor, a step that multiplies (9h1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: rounds of joining">
+\text{width} \times 10 \Rightarrow \text{mass} \times 10^3 = 1000 @@ a cube (9e5)
+2^{10} = 1024 \approx 1000 @@ doubling rounds
+\htmlClass{new}{\text{about } 10 \text{ rounds of joining}} @@ 
+1.26^{10} \approx 10 @@ check: width times ten
+  </pre>
+  <p data-pid="e8118a">From here on, a <i>fast granulator</i> is such a mixer. As the granules grow and pack, the mass grows stiff and the blade motor draws more power; Jean stops each batch at a set rise in power, the same each time, rather than at a clock time. Too much liquid turns the batch into paste, too little leaves dust, so the liquid share is held in a narrow band. The wet granules pass a coarse screen and dry on a bed of rising warm air.</p>
+  <p data-pid="87194c">Fast-granulator technique: <b>grow a fine powder into granules in a closed bowl with fast floor blades and a side chopper while a binding liquid is sprayed on; granules grow by joining, each round multiplying the width by the cube root of the mass gained, so tenfold width needs about ten rounds of doubling; stop each batch at a set rise in motor power, hold the liquid share in a narrow band, then screen and dry.</b> A tilted pan or turning drum (8chme43, 8chme45) is gentler and slower; the fast mixer makes dense granules in minutes.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·inde5.5.1</span><span class="ph understand">understand</span>Why are about ten rounds of joining needed to make a granule ten times as wide as the powder grain, and why is a fast granulator stopped by its motor power?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9inde56">
+  <h2 class="sthead"><span class="stno">9inde56</span>Moves to Watch Out For</h2>
+  <p data-pid="33c1d0">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{openings exactly the cut size}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; near-size grains ride over; choose them a little wider (9inde51)
+\text{twice the deck, half the near-size left}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the share left is squared, not halved (9inde51)
+\text{add the corrections to the base rate}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each correction multiplies the base rate (9inde52)
+\text{double the air for twice the cut size}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the cut goes as the square root of air speed: four times (9inde53)
+\text{faster cage for a coarser product}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the cut goes as one over the turns; slow it down (9inde54)
+\text{stop the granulator by the clock}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; stop it at a set rise in motor power (9inde55)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·inde5.6.1</span><span class="ph understand">understand</span>Which move above treats a screen’s share of near-size grains as if lengthening the deck halved it, and what does lengthening actually do?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">9·inde5.7.1</span><span class="tagq">do</span>Choose a screen opening, a wire thickness and a grain size, find its landing chance, and the share still on the deck after a chosen number of landings.</div>
+  <div class="chq"><span class="chid">9·inde5.7.2</span><span class="tagq">make</span>Make up a base rate, three corrections and an undersize to pass, and find the area and a deck shape that serves it.</div>
+  <div class="chq"><span class="chid">9·inde5.7.3</span><span class="tagq">converse</span>A grain cut by rising air is small or light. Decide whether a grain that is carried up must be smaller than one that falls, and give a reason.</div>
+  <div class="chq"><span class="chid">9·inde5.7.4</span><span class="tagq">edge</span>Say what happens to the landing chance as a grain’s width comes close to the opening, and what that means for the number of landings needed.</div>
+  <div class="chq"><span class="chid">9·inde5.7.5</span><span class="tagq">open</span>Nobody can yet predict, from the powder and the liquid alone, how big granules will grow in a fast granulator. Say what you would measure on a small bowl to guess how a large one will behave.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r09inde4.html">← 9·inde4 · how do you scale up a mixer?</a><a href="r09inde6.html">9·inde6 · how thick a coat does dipping or pouring leave? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="d3cded">The landing chance is the <b>probability of passage</b>, its square formula due to Gaudin, and the share left after many tries the basis of <b>probability screening</b>; the screen’s opening is the <b>aperture</b>, the wire’s share the <b>open area</b>, and machines built on it are <b>probability screens</b> or <b>sizers</b>. The base rate and corrections are the <b>basic capacity</b> and <b>correction factors</b> of the <b>VSMA method</b> of screen sizing: for <b>oversize</b>, <b>half-size</b>, <b>deck position</b>, <b>wet screening</b> and others; the layer at the discharge is the <b>bed depth</b>. Sorting by rising air is <b>air classification</b> or <b>elutriation</b>, the zigzag chamber a <b>zigzag classifier</b>, dedusting sand <b>dedusting</b> of <b>manufactured sand</b>, the fall speed the <b>terminal velocity</b> given by <b>Stokes’ law</b>, the turning valve a <b>rotary airlock</b>, and grains that fall alike <b>equal-settling particles</b>. The cage sorter is a <b>dynamic classifier</b>, <b>rotor cage classifier</b> or <b>high-efficiency separator</b>; older fixed-vane machines are <b>static classifiers</b>, and in a cement works it is the <b>separator</b> of the finish mill. The fast granulator is a <b>high-shear granulator</b> or <b>high-shear mixer granulator</b>, its blades the <b>impeller</b> and <b>chopper</b>, the process <b>wet granulation</b>, joining <b>coalescence</b>, stopping by power the <b>power consumption end point</b>, and the drying bed a <b>fluid bed dryer</b>; continuous detergent lines use <b>ploughshare</b> and <b>pin mixers</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="a7d93b">A. M. Gaudin set out the probability that a particle passes a square aperture in his Principles of Mineral Dressing of 1939. Fredrik Mogensen built screens on probability in Sweden in the 1950s. George Gabriel Stokes gave the settling speed of a small sphere in 1851. Rotor cage separators of high efficiency spread through cement works from the late 1970s and 1980s. High-shear granulators came into wide use from the 1960s and 1970s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

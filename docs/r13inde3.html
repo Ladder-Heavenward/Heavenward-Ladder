@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13·inde3 · How Many Cranes, Forklifts or Robot Carts Does a Plant Need?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r13inde2.html">← 13·inde2 how should a machine axis speed up and slow down?</a><a href="r13inde4.html">next: 13·inde4 how are cartons packed and pallets wrapped at the end of a line? →</a></p>
+  <div class="tags"><span class="tag vcls">layout and handling</span><span class="tag inde">13·inde3 · industrial engineering</span></div>
+  <h1>How Many Cranes, Forklifts or Robot Carts Does a Plant Need?</h1>
+  <p data-pid="c27839">How many cranes, forklifts or robot carts does a plant need? Every plant moves loads: pallets from the end of a line to the store, coils from a bay to a press, cartons from the trucks that bring them to the trucks that take them away. Each vehicle or crane can make only so many trips an hour, and each trip is legs of travel, speeding up and slowing down, plus the time to pick up and set down. This page times a trip, turns trips per hour into a fleet, finds the pull in a crane’s rope while its load speeds up and the power its hoist draws, and sizes a cross-dock’s doors and floor from the rates of loads in and out. It uses 13inde2’s three-part move, 13phys5’s force and acceleration, 13mech2’s force times speed, 13mech3’s climbing power and 12phys12’s strands sharing a load. Timing a stacker crane in a high rack store is rung 16’s, in 16mech2.</p>
+  <p class="gesture" data-pid="b6fb32">Count the time a vehicle is busy, not only the time it carries. A trip is every leg, empty and loaded, plus picking up and setting down; trips times that time is the work, and the fleet is the work over what one vehicle can give in an hour, rounded up. For a crane, the rope carries the load’s weight plus its mass times its acceleration, and the hoist’s power is that force times the lifting speed. For a dock, the floor’s stock changes at the rate in less the rate out.</p>
+</header>
+
+<section class="class step" data-step="13inde31">
+  <h2 class="sthead"><span class="stno">13inde31</span>One Trip, Timed Leg by Leg</h2>
+  <p data-pid="9feaea">Joy’s packing line ends in a station where finished pallets wait. Robot carts with forks carry each one 120 m to the store and drive back empty. Each cart runs at up to 1.5 m/s and speeds up and slows at 0.5 m/s², gently, so a tall pallet does not slide on the forks. At each end it spends 30 s lining up, lifting or lowering, and checking.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one of Joy’s trips">
+\tfrac{120}{1.5} + \tfrac{1.5}{0.5} = 83 \text{ s} @@ one leg, three-part (13inde21)
+30 + 83 + 30 + 83 = 226 \text{ s} @@ pick, carry, set down, return
+\htmlClass{new}{\text{loaded only } 83 \text{ of } 226 \text{ s}} @@ about a third of the trip
+  </pre>
+  <p data-pid="9cf009">Each leg is a three-part move, as an axis on a machine is: distance over top speed plus top speed over acceleration. Bends, crossings and doors add legs of their own, each with its slowing and speeding up again, so a plant measures a route by driving it.</p>
+  <p data-pid="35180a">From here on, a <i>trip time</i> is the time one vehicle is busy with one load, from leaving to be free again. Trip technique: <b>a trip time is the sum of every leg’s three-part time, loaded and empty, plus the time to pick up and to set down; on short routes the handling and the speeding up and slowing down, not the top speed, take most of it.</b> Robot carts follow a wire under the floor, a painted or taped line, reflectors read by a turning laser, or the walls and columns themselves; the last kind can steer round an obstacle, the others wait for it to move.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·inde3.1.1</span><span class="ph understand">understand</span>What makes up a vehicle’s trip time, and why does raising its top speed help so little on a short route?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13inde32">
+  <h2 class="sthead"><span class="stno">13inde32</span>Trips per Hour Into a Fleet</h2>
+  <p data-pid="a486d4">Joy’s line makes 40 pallets an hour. Each cart is away charging or being checked a fifth of the time, and on a busy floor carts wait for one another at crossings, which she allows for as a tenth on every trip.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s fleet">
+40 \times 226 = 9040 \text{ s of work an hour} @@ trips times trip time
+9040 \times 1.1 \approx 9944 \text{ s} @@ waiting at crossings
+3600 \times 0.8 = 2880 \text{ s} @@ what one cart gives in an hour
+\htmlClass{new}{\tfrac{9944}{2880} \approx 3.45:\ \ 4 \text{ carts}} @@ always round up
+  </pre>
+  <p data-pid="98e229">Four carts are busy about 86% of the time they are free to work. Three would fall behind by about half a cart’s work every hour, and pallets would pile up at the line. If carts could take empty pallets back to the line on the return leg, that leg would do work too, and the fleet would serve two jobs for the price of one.</p>
+  <p data-pid="25d704">Fleet technique: <b>the fleet is the trips per hour times the trip time, times an allowance for waiting, over the seconds in an hour times the share of the hour each vehicle is free to work, rounded up.</b> The same count sizes a crew of forklifts with drivers; their share of the hour allows for breaks and the drivers’ other tasks, and for a forklift charging or changing its battery.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·inde3.2.1</span><span class="ph understand">understand</span>How is a fleet of vehicles sized from the trips a plant needs, and why must the answer always be rounded up?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13inde33">
+  <h2 class="sthead"><span class="stno">13inde33</span>The Rope’s Pull While the Load Speeds Up</h2>
+  <p data-pid="70e2b6">Terry runs an overhead crane in a bay where steel coils of 10 t are stored. Two girders span the bay on wheels that run along rails high on each wall; a trolley runs across the girders; the hoist on the trolley winds a wire rope on a drum. The rope runs down and up four times through pulleys in the hook block and the trolley, so four strands share the load (12phys12).</p>
+  <p data-pid="36febc">Lifting at a steady speed, the strands together carry just the weight. Speeding up the lift, they also give the load its acceleration (13phys5), so the pull is the mass times g plus the acceleration. Terry’s hoist reaches its speed of 0.13 m/s in 1 s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s coil, 10 000 kg">
+10\,000 \times (9.8 + 0.13) = 99\,300 \text{ N} @@ a gentle start: 1% more
+\tfrac{99\,300}{4} \approx 24\,800 \text{ N per strand} @@ four strands
+\tfrac{0.13}{0.02} = 6.5 \text{ m/s}^2 @@ slack rope snatched tight in 0.02 s
+\htmlClass{new}{10\,000 \times (9.8 + 6.5) = 163\,000 \text{ N}} @@ two thirds more than the weight
+  </pre>
+  <p data-pid="b00008">Rope-pull technique: <b>the rope carries the load’s mass times g plus its upward acceleration, shared among its strands; a gentle start adds little, but a load snatched up by a rope that was slack adds a great deal, and so does stopping a load that is being lowered.</b> So hoists take up slack at a slow creeping speed first, their drives raise the speed along a ramp, and the rope is chosen to break at several times the most it will carry.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·inde3.3.1</span><span class="ph understand">understand</span>Why does a gentle start add little to a hoist rope’s pull while a slack rope snatched tight adds a great deal?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13inde34">
+  <h2 class="sthead"><span class="stno">13inde34</span>Hoist Power, and Lifts per Hour</h2>
+  <p data-pid="b7d74a">The hoist’s motor must give the rope force times the lifting speed, 13mech2’s force times speed and 13mech3’s climbing power, plus what the gears and drum lose. At full speed the force is the weight; during the speed-up it is a little more, and the power peaks as the speed-up ends.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s hoist">
+98\,000 \times 0.13 \approx 12\,700 \text{ W} @@ steady lift
+99\,300 \times 0.13 \approx 12\,900 \text{ W} @@ end of the speed-up
+\htmlClass{new}{\tfrac{12\,900}{0.85} \approx 15\,200 \text{ W}} @@ gears and drum: 0.85
+  </pre>
+  <p data-pid="262b14">Each lift is a cycle: hook on, lift 6 m, trolley 10 m, girders 40 m, lower 6 m, unhook, and go back. Each move is a three-part move (13inde21); the trip back runs the trolley and girders at once, so the slower of the two sets that time.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one of Terry’s lifts">
+\tfrac{6}{0.13} + \tfrac{0.13}{0.13} \approx 47 \text{ s} @@ lift, and as long to lower
+\tfrac{10}{0.5} + \tfrac{0.5}{0.25} = 22,\ \ \tfrac{40}{1.33} + \tfrac{1.33}{0.3} \approx 35 @@ trolley, girders
+60 + 47 + 22 + 35 + 47 + 40 + 35 = 286 \text{ s} @@ hooking 60 s, unhooking 40 s
+\htmlClass{new}{\tfrac{3600}{286} \approx 12.6 \text{ lifts an hour}} @@ about 12 whole lifts
+  </pre>
+  <p data-pid="4f9836">Hoist technique: <b>a hoist’s power is the rope force times the lifting speed over the drive’s efficiency, the force being the weight plus the mass times the acceleration; its lifts per hour are the hour over a cycle of three-part moves plus hooking and unhooking.</b> The hoist runs about a third of each cycle; cranes are rated by that running share and by their starts per hour, since a motor that starts often runs hot. If one crane cannot give the lifts the bay needs, the count of cranes follows the fleet rule of 13inde32, but two cranes on one pair of rails can never pass each other.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·inde3.4.1</span><span class="ph understand">understand</span>How are a hoist’s power and a crane’s lifts per hour found, and what limits adding a second crane to the same rails?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13inde35">
+  <h2 class="sthead"><span class="stno">13inde35</span>Straight Across the Dock</h2>
+  <p data-pid="5591a9">Sarah runs a cross-dock for a parts distributor. Trucks from makers back up to doors along one side of a long, narrow building; their pallets are sorted on the floor by where they are going and loaded straight into trucks at doors along the other side. Nothing goes onto a rack, and most pallets leave within a few hours. At the morning peak 6 trucks an hour arrive, each with 26 pallets.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s inbound doors">
+26 \times 1 \text{ min} + 14 \text{ min} = 40 \text{ min} @@ unload, plus backing in and out
+6 \times \tfrac{40}{60} = 4 \text{ doors always busy} @@ trucks per hour times hours each
+\htmlClass{new}{\text{build } 5} @@ trucks come in bunches
+  </pre>
+  <p data-pid="5c7455">Outbound trucks are different. Each is filled as pallets for its town come off many inbound trucks, so it stands at its door for hours. Sarah’s outbound trucks each stand 2 hours, and 6 an hour leave.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s outbound doors">
+6 \times 2 = 12 \text{ doors always busy} @@ 
+\htmlClass{new}{\text{three times the inbound doors}} @@ filled slowly, by many
+  </pre>
+  <p data-pid="abdfb1">Door technique: <b>a dock needs the trucks per hour times the hours each truck holds a door, for each side, with a margin for bunching; outbound trucks, filled from many inbound ones, hold their doors far longer, so a cross-dock usually has more outbound doors than inbound.</b> A long, narrow building with the two sides facing keeps each forklift’s trip across short; the forklifts that carry pallets across are counted by 13inde32’s fleet rule, and the busiest destinations are given the doors straight opposite the busiest makers.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·inde3.5.1</span><span class="ph understand">understand</span>How is a cross-dock’s count of doors found for each side, and why do outbound trucks usually need more doors?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13inde36">
+  <h2 class="sthead"><span class="stno">13inde36</span>A Floor That Fills and Empties</h2>
+  <p data-pid="4979ea">Sarah’s inbound trucks arrive from 6 to 10 in the morning, 156 pallets an hour. Outbound loading runs from 7 in the morning to 3 in the afternoon at 78 pallets an hour. Between, the pallets wait in lanes painted on the floor, one lane for each town. The pallets on the floor change at the rate in less the rate out: that is the slope of the floor’s stock at each instant.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the floor’s stock S">
+6 \text{ to } 7:\ S\prime = 156,\ \ S = 156 @@ nothing leaving yet
+7 \text{ to } 10:\ S\prime = 156 - 78 = 78,\ \ S = 390 @@ in faster than out
+10 \text{ to } 3:\ S\prime = -78,\ \ S = 390 - 5 \times 78 = 0 @@ only out
+\htmlClass{new}{\text{fullest at } 10:\ 390 \text{ pallets}} @@ where in stops being faster than out
+  </pre>
+  <p data-pid="9b26a1">Each pallet on the floor takes about 2 m² with its share of the aisles, so Sarah needs about 780 m² of lanes. If the outbound loading started at 6 and ran at 78 an hour until 2, the floor would fill at 78 an hour for four hours and peak at 312 pallets; if makers spread their arrivals over eight hours, the floor would hardly fill at all.</p>
+  <p data-pid="687e05">From here on, the <i>floor stock</i> is the count of loads waiting between in and out. Floor technique: <b>the slope of the floor stock is the rate in less the rate out; the stock rises while in is faster and falls while out is faster, so it is greatest at the instant the out rate overtakes the in rate, and the floor is sized for that peak.</b> Shaping the timetables of trucks in and out to keep the two rates close keeps the peak, and the floor, small. Rung 14 reads such peaks from slopes for any curve.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·inde3.6.1</span><span class="ph understand">understand</span>When is a dock floor fullest, and how can the timetables of trucks in and out be changed to make that peak smaller?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13inde37">
+  <h2 class="sthead"><span class="stno">13inde37</span>Moves to Watch Out For</h2>
+  <p data-pid="d87cd5">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{fleet} = \text{trips} \times \text{loaded travel time}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; add the empty leg, handling and waiting, and divide by the share each vehicle is free (13inde32)
+\text{fleet} = 3.45, \text{ so } 3 \text{ vehicles}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; three fall behind every hour and loads pile up; round up (13inde32)
+\text{double the top speed, halve the trip}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; handling and speeding up and slowing down do not shrink; a short trip barely changes (13inde31)
+\text{rope pull} = \text{weight while lifting}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; add mass times acceleration, a great deal when a slack rope is snatched (13inde33)
+\text{as many outbound doors as inbound}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; outbound trucks stand while filled from many inbound ones (13inde35)
+\text{size the floor for a day of pallets}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; size it for the peak, where the out rate overtakes the in rate (13inde36)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·inde3.7.1</span><span class="ph understand">understand</span>Which move above counts only the time a vehicle spends carrying, and what does the footing it cites add back?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">13·inde3.8.1</span><span class="tagq">do</span>Choose a route, a vehicle’s top speed and acceleration, handling times and trips per hour, and size the fleet with an allowance for waiting and charging.</div>
+  <div class="chq"><span class="chid">13·inde3.8.2</span><span class="tagq">make</span>Make up a morning’s timetable of trucks in and out for a cross-dock, draw the floor stock against time from its slopes, and find the peak.</div>
+  <div class="chq"><span class="chid">13·inde3.8.3</span><span class="tagq">converse</span>A floor is fullest when the out rate overtakes the in rate. Decide whether every instant when the two rates are equal is a peak, and say what else it could be.</div>
+  <div class="chq"><span class="chid">13·inde3.8.4</span><span class="tagq">edge</span>Say what the rope-pull rule gives as the time to snatch a slack rope tight shrinks towards nothing, and what in a real rope and crane keeps the pull from growing without limit.</div>
+  <div class="chq"><span class="chid">13·inde3.8.5</span><span class="tagq">open</span>Robot carts that share narrow aisles block one another, and the waiting allowance grows as more carts are added, in a way no simple rule gives. Say how you would find the fleet size beyond which adding a cart gives no more trips, and what you would measure.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r13inde2.html">← 13·inde2 · how should a machine axis speed up and slow down?</a><a href="r13inde4.html">13·inde4 · how are cartons packed and pallets wrapped at the end of a line? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="22cfe4">A robot cart is an <b>automated guided vehicle</b> (AGV), and one that steers by the walls and columns an <b>autonomous mobile robot</b> (AMR); they come as <b>tuggers</b>, <b>unit-load</b> carriers and <b>forklift AGVs</b>, guided by a <b>wire</b>, <b>magnetic tape</b>, <b>laser reflectors</b> or <b>natural features</b>, and ruled by a <b>fleet manager</b> doing <b>traffic control</b>. The share each vehicle is free is its <b>availability</b>, the share busy its <b>utilisation</b>, and charging during pauses is <b>opportunity charging</b>. An overhead crane is a <b>bridge crane</b> or <b>EOT crane</b> (electric overhead travelling), with <b>runway rails</b>, <b>bridge girders</b>, <b>end trucks</b>, a <b>trolley</b> and a <b>hoist</b>; the strands are the <b>falls</b> or <b>parts of line</b>, their threading the <b>reeving</b>, and a snatched rope a <b>snatch load</b>, allowed for by a <b>dynamic factor</b>; the rope’s margin is its <b>design factor</b>, and cranes are rated in <b>duty classes</b> (FEM, ISO 4301, CMAA). Moving loads straight from inbound to outbound is <b>cross-docking</b>; the lanes are <b>staging lanes</b>, the doors <b>dock doors</b> with <b>dock levellers</b>, and the building shapes <b>I</b>, <b>L</b>, <b>T</b> and <b>X</b> docks.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="5672da">Barrett Electronics built the first robot cart in 1953, a towing tractor that followed a wire overhead, later one in the floor. The Clark company built an early powered truck for moving loads round its own works in 1917, and the forklift and the wooden pallet grew up together in the 1920s to 1940s. Sampson Moore of Liverpool is said to have built the first electric overhead crane in 1876. Cross-docking was in use among trucking firms in the United States by the 1930s, and large retailers made it famous in the 1980s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

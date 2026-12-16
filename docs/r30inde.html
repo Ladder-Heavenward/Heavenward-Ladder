@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·inde · How Much Does a Buffer Between Two Unreliable Machines Gain?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30stat9.html">← 30·stat9 how do you find order hidden in a table?</a><a href="r30inde2.html">next: 30·inde2 why does an inspector miss more faults late in a shift? →</a></p>
+  <div class="tags"><span class="tag vcls">assembly lines</span><span class="tag inde">30·inde · industrial engineering</span></div>
+  <h1>How Much Does a Buffer Between Two Unreliable Machines Gain?</h1>
+  <p data-pid="187933">How much does a buffer between two unreliable machines gain? On a bottling line a filler feeds a labeller, and each stops now and then for a jam, a reel change or a fallen bottle. Joined by a short conveyor, a stop at either stops both. Between them stands an accumulation table, a wide moving deck that soaks up bottles when the labeller stops and gives them back when it restarts. This page finds what two machines give tied together and kept fully apart, how much of a stop a table of a given size hides, using 30m2’s wait that forgets, why the machine after the table must run faster, how to find the machine that sets the line’s pace from how long each waits, and how a task longer than the line’s beat is shared among stations side by side.</p>
+  <p class="gesture" data-pid="a30bfd">Bound the answer first: tied together, every stop is lost; kept apart, each machine keeps only its own. A buffer sits between these, and it hides a stop only while its stock or its room lasts, and only if it has been emptied or filled again since the last one. Then find the one machine the line waits on, and spend there.</p>
+</header>
+
+<section class="class step" data-step="30inde1">
+  <h2 class="sthead"><span class="stno">30inde1</span>Two Machines Tied Together, and Kept Apart</h2>
+  <p data-pid="e13294">Joy runs a bottling line. The filler, a carousel of valves that fills 300 bottles a minute, is the costly machine and sets the pace. The labeller after it can run at 360 a minute. The filler runs on average 50 minutes between stops, and a stop lasts on average 5. The labeller runs 40 minutes between stops, and a stop lasts 4. Each alone is up 50 of every 55 minutes, by 27logi7’s uptime.</p>
+  <p data-pid="c8eddd">Tied by a short conveyor, a stop at either stops both. A machine standing still does not jam, so stops come only in running time: in each running minute, one fiftieth of a filler stop of 5 minutes and one fortieth of a labeller stop of 4. So each running minute brings two tenths of a minute standing.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the line’s share running">
+\tfrac{5}{50} + \tfrac{4}{40} = 0.2 @@ minutes stopped per minute running
+\text{tied: } \tfrac{1}{1 + 0.2} \approx 0.833 @@ 15 000 bottles an hour
+\text{apart: } \tfrac{1}{1 + 0.1} \approx 0.909 @@ the filler’s own stops only
+\htmlClass{new}{\text{at most } 0.909 - 0.833 \approx 0.076} @@ what any buffer can gain
+  </pre>
+  <p data-pid="1094b8">Multiplying the two uptimes, 0.909 × 0.909 ≈ 0.826, would count stops of a machine that was already standing still, so it comes out a little low. Kept fully apart, by a buffer that never runs out of stock or room, the labeller’s stops never reach the filler, and the line runs at the filler’s own uptime.</p>
+  <p data-pid="835bf0">Bounds technique: <b>for two machines in a row, tied with no buffer, the line runs a share 1/(1 + D₁/U₁ + D₂/U₂) of the time, with U the average running time between stops and D the average stop; kept fully apart by a buffer that never empties or fills, it runs at the slower machine’s own share; the gap between the two is the most a buffer can gain.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·inde.1.1</span><span class="ph understand">understand</span>What do two machines give when tied together and when kept fully apart, and why does multiplying their uptimes come out low?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30inde2">
+  <h2 class="sthead"><span class="stno">30inde2</span>How Long a Stop the Table Hides</h2>
+  <p data-pid="9a3269">Joy’s table is nearly empty in normal running, since the labeller is faster. When the labeller stops, the filler keeps filling onto the table until its room for 1500 bottles is full: 5 minutes. A labeller stop shorter than that costs the filler nothing. A longer one costs the filler the excess.</p>
+  <p data-pid="9bd18b">Say stops last a forgetful time, as 30m2’s waits do, with average D. The chance a stop outlasts the cover T is e to the minus T/D. And having lasted T, it still has an average D to go (30m2), so the average loss per stop is that chance times D.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the table’s cover">
+T = \tfrac{1500}{300} = 5 \text{ min},\ \ D = 4 @@ 
+P(\text{stop} > T) = e^{-5/4} \approx 0.287 @@ 
+\text{loss per stop} = 4 \times 0.287 \approx 1.15 \text{ min} @@ 
+\tfrac{1}{1 + 0.1 + 1.15/40} \approx 0.886 @@ about 15 950 an hour
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: a table twice the size">
+T = 10:\ 4\,e^{-2.5} \approx 0.33 \text{ min} @@ 
+\tfrac{1}{1 + 0.1 + 0.33/40} \approx 0.902 @@ about 16 240 an hour
+\htmlClass{new}{\text{gains: } 0.053, \text{ then } 0.016} @@ the second 1500 earns a third as much
+  </pre>
+  <p data-pid="0779cc">Each added stretch of table hides only the stops still running when it is reached, and those thin out by the same share every stretch. So the gain of a buffer falls off fast, and a buffer is sized where its last metre stops paying for its floor space. When the stops are short and frequent, like part-to-part wobble in time, the room between the machines is 30logi43’s waiting room that holds only a few, and its chain gives the answer exactly.</p>
+  <p data-pid="887be3">Cover technique: <b>a buffer that a machine fills at speed v while the next is stopped covers a stop for T = room ÷ v; if stops last a forgetful time of average D, a stop outlasts the cover with chance e^(−T/D), and the average loss per stop is D e^(−T/D); so each added stretch of buffer gains less than the one before.</b> The same holds for stock that keeps a later machine fed through an earlier one’s stop.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·inde.2.1</span><span class="ph understand">understand</span>Why does a buffer’s gain shrink as it is made larger, and what does a forgetful stop length have to do with it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30inde3">
+  <h2 class="sthead"><span class="stno">30inde3</span>The Table Must Empty Again</h2>
+  <p data-pid="935f5e">Footing 2 took the table to be empty at every labeller stop. After a stop of 4 minutes it holds 1200 bottles, and the labeller clears them only at its speed less the filler’s: 60 a minute. That takes 20 minutes, and with stops every 40 minutes of running on average, the next stop may come first and find less room.</p>
+  <pre class="lines" data-k="ember" data-label="this page: time to clear after an average stop">
+360 - 300 = 60 \text{ a minute}:\ \tfrac{1200}{60} = 20 \text{ min} @@ 
+P(\text{next stop first}) = 1 - e^{-20/40} \approx 0.39 @@ 
+420 - 300 = 120 \text{ a minute}:\ 10 \text{ min} @@ 
+\htmlClass{new}{1 - e^{-10/40} \approx 0.22} @@ a faster labeller keeps the room ready
+  </pre>
+  <p data-pid="4de5d8">So the machines after the filler are chosen faster than it, and the machines before it, the depalletiser that sets bottles on the line and the rinser, faster too, so the table before the filler stays full. Plotted along the line, the speeds dip to the filler and rise either side. Photo-eyes along each table see how full it is, and the conveyor controls slow a machine that is running too far ahead.</p>
+  <p data-pid="777fab">Recovery technique: <b>a buffer hides a stop only if it was emptied (or refilled) since the last one, and it recovers at the difference in speed of the machines either side; so the machines after the key machine run faster than it and those before it faster too, and the margin is chosen so that recovery is usually done before the next stop comes.</b> A buffer between two machines of equal speed never recovers by itself.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·inde.3.1</span><span class="ph understand">understand</span>Why must the machine after a buffer run faster than the one before it, and what decides how much faster?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30inde4">
+  <h2 class="sthead"><span class="stno">30inde4</span>Finding the Machine the Line Waits On</h2>
+  <p data-pid="63f912">Joy’s full line has five machines. Its controls log, for each, the share of time it was blocked, finished but unable to pass a bottle on, and starved, ready but with nothing to work on. A blocked machine is waiting on something after it; a starved one on something before it.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>machine</th><th>blocked</th><th>starved</th></tr>
+    <tr><td>depalletiser</td><td>30%</td><td>never: it is first</td></tr>
+    <tr><td>rinser</td><td>22%</td><td>4%</td></tr>
+    <tr><td>filler</td><td>5%</td><td>3%</td></tr>
+    <tr><td>labeller</td><td>2%</td><td>12%</td></tr>
+    <tr><td>packer</td><td>never: it is last</td><td>25%</td></tr>
+  </table></div>
+  <p data-pid="66df77">Between each pair of neighbours draw an arrow. If the first is blocked more than the second is starved, the trouble lies later: point the arrow down the line. Otherwise point it up the line. The machine the arrows point at from both sides is the one the line waits on, and here it is also the machine that waits least.</p>
+  <pre class="lines" data-k="ember" data-label="this page: arrows between neighbours">
+30 > 4,\ \ 22 > 3:\ \rightarrow\ \rightarrow @@ into the filler
+5 < 12,\ \ 2 < 25:\ \leftarrow\ \leftarrow @@ back to the filler
+\htmlClass{new}{\text{the filler sets the pace}} @@ waits 8% of the time
+  </pre>
+  <p data-pid="642db9">From here on, the <i>pace-setter</i> is that machine. An hour gained there is an hour gained for the line; an hour gained anywhere else is lost in more blocking or starving (5logi26). The pace-setter can move with the product or the shift, so the shares are logged over several shifts, and arrows from small differences are checked as 30s does before money is spent.</p>
+  <p data-pid="f31704">Pace-setter technique: <b>log each machine’s share of time blocked and starved; between each pair of neighbours point an arrow down the line if the first is blocked more than the second is starved, and up the line otherwise; the machine the arrows meet at sets the line’s pace, and only gains there raise output.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·inde.4.1</span><span class="ph understand">understand</span>How do the blocked and starved shares of neighbouring machines point to the machine that sets a line’s pace?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30inde5">
+  <h2 class="sthead"><span class="stno">30inde5</span>Stations Side by Side to Keep the Beat</h2>
+  <p data-pid="27205b">Evita’s line assembles washing machines to a beat of 60 seconds (5logi21). Every machine must run a test cycle, filling, spinning and draining, that takes 150 seconds and cannot be split. No one station can keep the beat. So she puts testers side by side: a diverter sends each machine to the next tester in turn, and a merge gathers them back onto the line.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how many testers">
+\lceil 150 / 60 \rceil = 3 \text{ testers} @@ 
+\text{each gets one machine every } 3 \times 60 = 180 \text{ s} @@ 150 s fits
+\text{each up } 0.95:\ P(\text{all } 3 \text{ up}) = 0.95^3 \approx 0.857 @@ independent (30f2)
+  </pre>
+  <p data-pid="7024ae">Side-by-side stations have a second gain: one tester down of three takes a third off the station’s rate instead of stopping it. But with exactly three, one down puts the line behind the beat about one seventh of the time. A fourth tester changes that.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one spare">
+P(\text{at least } 3 \text{ of } 4 \text{ up}) = 0.95^4 + 4(0.95^3)(0.05) @@ two of the cases (30l1)
+= 0.815 + 0.171 @@ 
+\htmlClass{new}{\approx 0.986} @@ behind the beat about 1.4% of the time
+  </pre>
+  <p data-pid="c5af56">Side-by-side technique: <b>a task of time t that cannot be split, on a line with beat c, is given ⌈t/c⌉ stations side by side, each fed every ⌈t/c⌉-th unit by a diverter and joined back by a merge, so each has that many beats for one unit; with stations up independently, the chance enough are up is counted by 30l1, and a spare station is added where falling behind the beat costs more than the station.</b> A task that can be split is split instead (5logi21).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·inde.5.1</span><span class="ph understand">understand</span>When is a task given stations side by side, and how does a spare station change the chance of keeping the beat?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30inde6">
+  <h2 class="sthead"><span class="stno">30inde6</span>Moves to Watch Out For</h2>
+  <p data-pid="4e0bf7">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{tied line} = \text{uptime} \times \text{uptime}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a stopped machine does not jam; add stops per running minute (30inde1)
+\text{twice the table, twice the gain}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; each stretch hides only the stops still running: the gain shrinks (30inde2)
+\text{equal speeds either side of the table}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the table never empties again; run the next machine faster (30inde3)
+\text{the machine blocked most sets the pace}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a blocked machine waits on a later one; follow the arrows (30inde4)
+\text{speed up any machine to raise output}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only gains at the pace-setter reach the line (30inde4)
+\text{three testers for a three-beat test, no spare}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; one down puts the line behind the beat (30inde5)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·inde.6.1</span><span class="ph understand">understand</span>Which move above reads the machine that waits most for later machines as the one setting the pace, and how is the pace-setter found instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·inde.7.1</span><span class="tagq">do</span>Choose running times and stop lengths for two machines, find the share running when tied and when kept apart, then find the buffer room that recovers half the gap between them.</div>
+  <div class="chq"><span class="chid">30·inde.7.2</span><span class="tagq">make</span>Make up a line of several machines with blocked and starved shares that point to a pace-setter in the middle, and then change one share so the arrows point elsewhere.</div>
+  <div class="chq"><span class="chid">30·inde.7.3</span><span class="tagq">converse</span>The pace-setter is the machine that waits least. Decide whether the machine that waits least must always be the pace-setter, and give a reason.</div>
+  <div class="chq"><span class="chid">30·inde.7.4</span><span class="tagq">edge</span>Say what a buffer gains as the stops of the machine it guards against become very short, and what happens as they become very long.</div>
+  <div class="chq"><span class="chid">30·inde.7.5</span><span class="tagq">open</span>Stop lengths on real lines are rarely forgetful: many are short and a few are very long. Say how the cover technique would change, and what you would log first to find out.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30stat9.html">← 30·stat9 · how do you find order hidden in a table?</a><a href="r30inde2.html">30·inde2 · why does an inspector miss more faults late in a shift? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="c931ca">A line of machines joined by conveyors is a <b>transfer line</b> or <b>flow line</b>, the store between them a <b>buffer</b>, and the bottle store an <b>accumulation table</b> or <b>accumulation conveyor</b>. Running time between stops is <b>mean time between failures</b> (MTBF) or mean uptime, stop length <b>mean time to repair</b> (MTTR), and the share running the line’s <b>efficiency</b> or <b>availability</b>. A stopped machine that cannot fail has <b>operation-dependent failures</b>. Finding the throughput of a <b>two-machine line with a finite buffer</b> is a classic problem of <b>manufacturing systems engineering</b>, with exact answers for <b>exponential</b> stops. The speeds that dip to the key machine and rise either side are the <b>V-curve</b> or <b>V-graph</b> of packaging line design. Blocked and starved are <b>blocking</b> and <b>starvation</b>; the pace-setter is the <b>bottleneck</b> or <b>constraint</b>, the arrows the <b>arrow method</b> or <b>turning point</b> method of <b>bottleneck detection</b>, and a pace-setter that moves a <b>shifting bottleneck</b>. Side-by-side stations are <b>parallel stations</b> or <b>paralleling</b> in <b>assembly line balancing</b>, the spare an <b>N + 1</b> arrangement.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="a2f4d0">Henry Ford’s plant ran a moving assembly line from 1913. John Buzacott worked out how buffers raise the output of transfer lines in 1967, and Stanley Gershwin gathered the methods for lines of many machines in 1994. Eliyahu Goldratt made the constraint the centre of plant improvement in 1984. Methods for finding a bottleneck from blocking and starving were set out by Christoph Roser and others from 2001 and by Lin Li and others in 2009. No first source is settled here for the V-curve of line speeds.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8·chme7 · How Does a Spinning Cone or a Screen Sort Particles by Size?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r08chme6.html">← 8·chme6 how are rocks crushed and ground to powder?</a><a href="r08chme8.html">next: 8·chme8 how is food cooked by squeezing, baking, frying or pressure? →</a></p>
+  <div class="tags"><span class="tag vcls">flow and solids handling</span><span class="tag chme">8·chme7 · chemical engineering</span></div>
+  <h1>How Does a Spinning Cone or a Screen Sort Particles by Size?</h1>
+  <p data-pid="fb51d3">How does a spinning cone or a screen sort particles by size? A crusher or a mill makes a spread of sizes, and the plant wants only some of them: stone in set sizes for concrete, grains fine enough for the next step, the coarse ones sent back to be broken again. This page reads a size spread with a stack of sieves, sorts coarse stuff on shaking screens, sorts fine grains out of a slurry by spinning it in a cone, and closes a mill and its sorter into a loop. Each is worked with 5j’s ratios, 8f’s square roots, 5chem101’s balance box, 8chme54’s throwing speed and 8chme6’s mills.</p>
+  <p class="gesture" data-pid="f70af8">Measure the spread first: how much passes each opening. Then sort: a screen for coarse grains, a spinning cone for fine ones in water. Neither cuts sharp, so ask what share of each size goes each way. Last, put the sorter in a loop with the mill, and find the flow going round from a balance on one size.</p>
+</header>
+
+<section class="class step" data-step="8chme71">
+  <h2 class="sthead"><span class="stno">8chme71</span>A Stack of Sieves Reads the Sizes</h2>
+  <p data-pid="7b6feb">Sarah checks the product of her ore mill (8chme62). She dries a 500 g sample and pours it on the top of a stack of test sieves, woven wire with square openings, each opening about 1.41 times the one below, the square root of 2 (8f), so each sieve’s opening area is twice the next. The stack is shaken for a quarter of an hour, and what rests on each sieve and in the pan beneath is weighed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s sample, grams resting on each">
+212 \text{ µm}: 40;\ 150: 85;\ 106: 100;\ 75: 90 @@ 
+\text{pan}: 185;\ \text{total } 500 @@ 
+\text{passing } 212: \tfrac{460}{500} = 92\%;\ 150: 75\% @@ 
+\text{passing } 106: 55\%;\ 75: 37\% @@ 
+  </pre>
+  <p data-pid="edf403">From here on, the <i>passing curve</i> is the share of the mass finer than each opening. The four-fifths size of 8chme63 lies between 150 µm, where 75% passes, and 212 µm, where 92% does. Read it by a straight line between the two.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the four-fifths size">
+\tfrac{80 - 75}{92 - 75} = \tfrac{5}{17} \approx 0.29 @@ of the way up
+\htmlClass{new}{150 + 0.29 \times 62 \approx 168 \text{ µm}} @@ 
+  </pre>
+  <p data-pid="2936f4">Sieve-test technique: <b>shake a weighed, dried sample through a stack of sieves whose openings step by about the square root of 2, weigh what each holds, and turn the weights into the share passing each opening, adding up from the pan; read any share’s size, such as the four-fifths size, by a straight line between the two sieves round it.</b> Grains finer than the finest sieve are measured another way, by how they scatter light or settle.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·chme7.1.1</span><span class="ph understand">understand</span>How is a passing curve built from the weights on a stack of sieves, and how is a size between two sieves read from it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8chme72">
+  <h2 class="sthead"><span class="stno">8chme72</span>Shaking Screens on the Plant</h2>
+  <p data-pid="8fdef4">Randy’s crushed stone (8chme61) must be sold in sizes: under 5 mm, 5 to 10 mm, 10 to 20 mm. It runs over a vibrating screen: two or three decks of woven wire, punched plate or rubber panels stacked one above the other, sloped down at about 15° to 25°, and shaken by weights spinning off-centre on a shaft. The shaking lifts the stones so each meets the deck many times as it travels; the largest stay on the top deck, and each deck below takes the next size.</p>
+  <p data-pid="0c05d7">A screen never sorts perfectly. Stones much smaller than the openings fall through at once, but those near the opening’s size take many tries, and some ride off the end with the oversize. From here on, a screen’s <i>catch share</i> is the undersize that passed over the undersize that was fed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the 10 mm deck">
+\text{fed } 400 \text{ t/h},\ 30\% \text{ under } 10 \text{ mm} = 120 \text{ t/h} @@ 
+\text{passed } 108 \text{ t/h} @@ 
+\htmlClass{new}{\tfrac{108}{120} = 90\%;\ 12 \text{ t/h of fines ride over}} @@ the catch share
+  </pre>
+  <p data-pid="35bf1a">A longer or wider deck, a thinner layer of stone or openings a little larger than the cut size raise the catch share; overloading lowers it. Fine damp grains stick and block the openings, so fines are screened wet, under sprays. Below about a millimetre screens grow slow and fragile, and fine grains in water are sorted by spinning instead (8chme73).</p>
+  <p data-pid="e494b3">Screening technique: <b>sort coarse solids by size over sloped, shaken decks stacked from coarse to fine; judge a deck by its catch share, the undersize passed over the undersize fed, which falls as the load rises and as grains near the opening size crowd the deck; screen sticky fines wet, and below about a millimetre sort by spinning.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·chme7.2.1</span><span class="ph understand">understand</span>Why does a screen never pass all of the undersize fed to it, and what raises or lowers its catch share?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8chme73">
+  <h2 class="sthead"><span class="stno">8chme73</span>Spinning Slurry in a Cone</h2>
+  <p data-pid="aa7b3b">Sarah’s mill slurry is pumped into a hydrocyclone: a short tube on top of a long cone, fed from the side so the slurry whirls round. Coarse and heavy grains are flung out to the wall and spiral down to a small opening at the tip of the cone. Fine grains and most of the water turn inward and leave upward through a pipe set into the middle of the top.</p>
+  <p data-pid="b81f59">The fling outward is the speed squared over the radius, compared with gravity’s 10 as at 8chme54’s pulley. A smaller cone gives a far stronger fling at the same speed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two cones, slurry at 6 m/s">
+r = 0.25:\ \tfrac{36}{0.25} = 144,\ \approx 14 \text{ times gravity} @@ 
+\htmlClass{new}{r = 0.05:\ \tfrac{36}{0.05} = 720,\ \approx 72 \text{ times}} @@ 
+  </pre>
+  <p data-pid="e7b54d">From here on, the <i>cut size</i> is the size of grain with even chances of going either way. The cut is not sharp, and some fine grains go down with the water that leaves at the tip. Sarah’s cone sends each size down by these shares:</p>
+  <pre class="lines" data-k="ember" data-label="this page: share of each size sent down">
+300 \text{ µm}: 98\%;\ 150: 80\% @@ 
+\htmlClass{new}{75: 50\%} @@ the cut size
+38: 25\%;\ \text{finest}: 20\% @@ carried down with the water
+  </pre>
+  <p data-pid="128ad4">Cone technique: <b>spin a slurry in a cone so coarse grains go to the wall and out of the tip while fine grains and most water leave from the middle of the top; the fling is the speed squared over the radius, so narrower cones cut finer but pass less, and many are set side by side (5chme66); the cut size is the size split evenly, the cut is never sharp, and the water sent down the tip carries a share of the fines with it.</b> A larger tip opening sends more water and fines down; one too small chokes.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·chme7.3.1</span><span class="ph understand">understand</span>Why does a narrower spinning cone cut finer, and why do some of the finest grains still leave with the coarse?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8chme74">
+  <h2 class="sthead"><span class="stno">8chme74</span>A Mill and Its Sorter in a Loop</h2>
+  <p data-pid="f138fe">Sarah’s ball mill (8chme62) empties into a tank, and a pump sends the slurry to her cones. The fine top stream is the product; the coarse tip stream goes back into the mill. Draw a balance box round mill and cones together (5chem101): new ore goes in and the top stream comes out, so in a steady run the top stream equals the new feed. From here on, the <i>loop ratio</i> is the tip stream sent back over the new feed.</p>
+  <p data-pid="db2e8c">Sarah finds it from one size alone. She has samples of the cones’ feed, top stream and tip stream checked for the share finer than 75 µm. Fine grains in equal fine grains out, so the feed share times the feed equals the top share times the top stream plus the tip share times the tip stream.</p>
+  <pre class="lines" data-k="ember" data-label="this page: shares finer than 75 µm">
+\text{feed } 30\%,\ \text{top } 70\%,\ \text{tip } 15\% @@ 
+f\,(U + O) = u\,U + o\,O @@ a balance on one size
+\tfrac{U}{O} = \tfrac{o - f}{f - u} = \tfrac{40}{15} \approx 2.67 @@ same change to both sides (5g)
+\htmlClass{new}{200 \text{ t/h new}:\ 533 \text{ back},\ 733 \text{ through the mill}} @@ 
+  </pre>
+  <p data-pid="c934ad">Why send so much round? In one pass, a mill must grind until its coarsest grain is fine enough, and by then the fines have been ground far finer than needed, at the steep cost of 8chme63. In a loop the fines leave as soon as they are made, and the mill works mostly on coarse grains. Loop ratios of two to four are usual; the mill and pump are sized for the whole flow through them. Crushers run in loops with screens the same way.</p>
+  <p data-pid="1f9b8d">Closed-loop technique: <b>send a mill’s output to a sorter, take the fine stream as product and return the coarse to the mill; a box round both shows the product equals the new feed, and a balance on the share of one size in the sorter’s feed, fine stream and coarse stream gives the loop ratio as the fine share less the feed share over the feed share less the coarse share; size the mill for the new feed times one plus that ratio.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·chme7.4.1</span><span class="ph understand">understand</span>Why does a mill in a loop with a sorter waste less energy than a mill used in one pass, and how is the loop ratio found from a balance on one size?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8chme75">
+  <h2 class="sthead"><span class="stno">8chme75</span>Moves to Watch Out For</h2>
+  <p data-pid="08c0e5">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{read the size off the nearest sieve}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; read it by a straight line between the two sieves round it (8chme71)
+\text{every bit of undersize passes the screen}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; near-size grains ride over; judge the catch share (8chme72)
+\text{load the screen harder for more output}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the catch share falls as the load rises (8chme72)
+\text{a wider cone for a finer cut}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the fling is speed squared over radius; narrower cones cut finer (8chme73)
+\text{the cone’s cut is sharp}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; fines leave with the water at the tip (8chme73)
+\text{the flow sent round is lost product}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a box round mill and sorter: product equals new feed (8chme74)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·chme7.5.1</span><span class="ph understand">understand</span>Which move above forgets that a sorter’s cut is never sharp, and what carries the misplaced grains the wrong way?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">8·chme7.6.1</span><span class="tagq">do</span>Make up the weights resting on a stack of sieves, build the passing curve, and read the four-fifths size.</div>
+  <div class="chq"><span class="chid">8·chme7.6.2</span><span class="tagq">make</span>Make up the shares of one size in a sorter’s feed, fine stream and coarse stream, and find the loop ratio and the flow through the mill for a chosen new feed.</div>
+  <div class="chq"><span class="chid">8·chme7.6.3</span><span class="tagq">converse</span>A narrower spinning cone cuts finer. Decide whether a cone that cuts finer must be narrower, and say what else could move the cut.</div>
+  <div class="chq"><span class="chid">8·chme7.6.4</span><span class="tagq">edge</span>Say what happens to the loop ratio as the share of a size in the coarse stream comes close to its share in the feed, and what that says about the sorter.</div>
+  <div class="chq"><span class="chid">8·chme7.6.5</span><span class="tagq">open</span>No rule predicts, for a new slurry, exactly what share of each size a spinning cone will send down. Say what you would measure on a small test cone to find it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r08chme6.html">← 8·chme6 · how are rocks crushed and ground to powder?</a><a href="r08chme8.html">8·chme8 · how is food cooked by squeezing, baking, frying or pressure? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="a4f96a">The sieve test is <b>sieve analysis</b> or a <b>gradation test</b>, the stack a <b>sieve stack</b> of <b>test sieves</b> to standards such as <b>ISO 3310</b> and <b>ASTM E11</b>, the step of √2 the <b>Tyler series</b>, and the passing curve the <b>particle size distribution</b> or <b>cumulative passing</b> curve; very fine grains are sized by <b>laser diffraction</b> or <b>sedimentation</b>. The shaken screen is a <b>vibrating screen</b>, single- or <b>multi-deck</b>, the openings its <b>aperture</b>, the weights an <b>unbalanced motor</b> or <b>exciter</b>; what passes is the <b>undersize</b> and what rides over the <b>oversize</b>, the catch share the <b>screening efficiency</b>, near-size grains <b>near-size particles</b>, and blocked openings <b>blinding</b> or <b>pegging</b>. The spinning cone is a <b>hydrocyclone</b>: the side inlet the <b>tangential inlet</b>, the top stream the <b>overflow</b> leaving by the <b>vortex finder</b>, the tip stream the <b>underflow</b> through the <b>apex</b> or <b>spigot</b>; the cut size is the <b>d50</b> or <b>cut point</b>, the table of shares the <b>partition curve</b> or <b>Tromp curve</b>, the fines carried with the water the <b>bypass</b> or <b>short circuit</b>, and a choked tip <b>roping</b>. A mill with a sorter in a loop runs in <b>closed-circuit grinding</b>, against <b>open-circuit</b>; the loop ratio is the <b>circulating load</b>, its finding from one size the <b>two-product formula</b>, and grinding finer than needed <b>overgrinding</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="9a8179">The hydrocyclone was patented by E. Bretney in 1891, and came into wide use after the Dutch State Mines adopted it for coal washing in the 1940s. W. S. Tyler’s company set out its sieve series stepping by the square root of 2 in 1910. Closed-circuit grinding with classifiers spread through ore mills in the early twentieth century, with the rake classifier of John Van Nostrand Dorr from 1904.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

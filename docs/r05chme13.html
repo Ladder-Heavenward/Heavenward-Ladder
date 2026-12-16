@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·chme13 · How Does a Fuel Cell Stack Handle Its Water and Heat?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r05chme12.html">← 5·chme12 how are ores sorted by weight, magnet or charge?</a><a href="r05chme14.html">next: 5·chme14 how is alumina refined and titanium won? →</a></p>
+  <div class="tags"><span class="tag vcls">materials and energy</span><span class="tag chme">5·chme13 · chemical engineering</span></div>
+  <h1>How Does a Fuel Cell Stack Handle Its Water and Heat?</h1>
+  <p data-pid="5c8fd4">How does a fuel cell stack handle its water and heat? A forklift, a bus, an office block and a power station can each run on cells that join a fuel to the oxygen of the air without a flame. Every such cell makes water and heat as it works, and where they appear, and how they are carried away, decides what the stack is built of and where it can be used. This page opens the low-warmth stack layer by layer, counts its water and its air with 5chem6’s mole ratios, follows its heat to the radiator with 5cvl1’s factors, then sets the hot ceramic cell and three other families beside it.</p>
+  <p class="gesture" data-pid="cc862d">Ask what carries the charge across the cell. That fixes the warmth the cell runs at, which side the water is made on, and whether it leaves as liquid or steam. Then count: water made per kilogram of fuel, air blown per kilogram of oxygen needed, heat per kilogram of fuel, and design the plates, felts, humidifier and coolant loop to carry each away.</p>
+</header>
+
+<section class="class step" data-step="5chme131">
+  <h2 class="sthead"><span class="stno">5chme131</span>A Sandwich With a Wet Sheet in the Middle</h2>
+  <p data-pid="e16894">Randy’s warehouse runs its forklifts on hydrogen. Under each seat is a stack: a few hundred thin cells laid face to face like slices of a loaf, joined in a row so their pushes add. Each cell is a sandwich of layers.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one cell, from the hydrogen side to the air side">
+\text{plate: hydrogen channels} @@ spreads the fuel
+\text{felt of carbon fibre} @@ spreads gas, lets water out
+\text{carbon dusted with platinum} @@ splits the hydrogen
+\htmlClass{new}{\text{wet plastic sheet}} @@ passes positive hydrogen only
+\text{carbon dusted with platinum} @@ joins it to oxygen
+\text{felt of carbon fibre} @@ 
+\text{plate: air channels} @@ spreads the air
+  </pre>
+  <p data-pid="4f1f00">Hydrogen gives up its electrons at the catalyst on its side. The electrons run out through the plates and the forklift’s motor. The positive parts left behind cross the sheet, which is thinner than paper and lets through nothing else: no electrons and almost no gas. On the air side they meet oxygen and the returning electrons, and make water.</p>
+<div class="eqline c6" data-tex="\mathrm{2\,H_2 + O_2 \to 2\,H_2O}\ \text{(made on the air side)}"></div>
+  <p data-pid="f8c9a5">Each plate serves two cells: one face carries air for one cell, the other face hydrogen for the next, and cooling water runs in channels between. From here on, a <i>shared plate</i> is such a plate. Current passes straight through the stack from plate to plate, so no wires join the cells.</p>
+  <p data-pid="433c20">Stack technique: <b>a low-warmth fuel cell stack is a row of thin cells, each a wet sheet that passes only positive hydrogen, with a catalyst layer and a gas-spreading felt on each face and shared plates between neighbours carrying fuel, air and coolant; the hydrogen is split on one side, the oxygen joins on the other, and the water is made on the air side.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·chme13.1.1</span><span class="ph understand">understand</span>What does each layer of a low-warmth fuel cell do, and on which side of the sheet is the water made?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5chme132">
+  <h2 class="sthead"><span class="stno">5chme132</span>Keeping the Sheet Wet but Not Drowned</h2>
+  <p data-pid="4a4cdf">Randy’s largest stack uses 1 kg of hydrogen an hour. Count the oxygen it takes and the water it makes, with the mole ratios of the change (5chem6).</p>
+  <pre class="lines" data-k="ember" data-label="this page: one hour of the stack">
+1000 \text{ g} \div 2 = 500 \text{ mol } \mathrm{H_2} @@ moles from mass (5chem4)
+\tfrac12 \times 500 \times 32 = 8000 \text{ g } \mathrm{O_2} @@ one oxygen for two hydrogens
+\htmlClass{new}{500 \times 18 = 9000 \text{ g water}} @@ all of it on the air side
+  </pre>
+  <p data-pid="64458b">The sheet carries the positive parts only while it is wet. Dry, it carries them badly, warms and can crack. Yet liquid water must not fill the felt and channels, or the oxygen cannot reach the catalyst and the cell’s push sags. From here on, a cell is <i>flooded</i> when liquid water blocks its gas paths, and <i>dried out</i> when its sheet holds too little water to carry the charge.</p>
+  <p data-pid="7f8a09">The designers steer between the two with four tools. A humidifier wets the incoming air, often a box where the wet outgoing air hands its water through a sheet to the dry incoming air. The felt is treated with a plastic that sheds water, so liquid beads and moves on. More air is blown than the oxygen needs, so the extra sweeps vapour out. And the channels are shaped so the gas pushes drops along.</p>
+  <pre class="lines" data-k="ember" data-label="this page: air for one hour">
+\text{oxygen needed: } 8 \text{ kg} @@ 
+8 \div 0.23 \approx 35 \text{ kg air} @@ air is about 23% oxygen by mass
+\htmlClass{new}{2 \times 35 = 70 \text{ kg air blown}} @@ twice the need
+  </pre>
+  <p data-pid="8bee16">From here on, the <i>air ratio</i> is the air blown divided by the air the oxygen needs. The hydrogen side has its own trouble: nitrogen and water creep back through the sheet and pile up in hydrogen channels that have no outlet, so a valve opens now and then to let them out, a purge as in 5chem102.</p>
+  <p data-pid="635c7b">Water technique: <b>a low-warmth fuel cell makes a fixed mass of water for each mass of hydrogen, all on the air side; the sheet must stay wet to carry charge, yet liquid must not block the gas paths, so the incoming gas is wetted, the felts shed liquid, air is blown at an air ratio above one to sweep vapour out, and what piles up on the hydrogen side is purged.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·chme13.2.1</span><span class="ph understand">understand</span>Why must the sheet of a low-warmth fuel cell be kept wet, why must liquid water still be kept out of its gas paths, and how do designers steer between the two?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5chme133">
+  <h2 class="sthead"><span class="stno">5chme133</span>Taking Away Half the Energy as Heat</h2>
+  <p data-pid="c0dabd">Evita drives a hydrogen bus. A kilogram of hydrogen gives about 120 MJ when it joins oxygen to make steam, and her stack turns about half of that into electrical work. The rest becomes heat, made inside the cells. Count it as an activity times a factor (5cvl1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bus at 1 kg of hydrogen an hour">
+1 \text{ kg} \times 120 \text{ MJ per kg} = 120 \text{ MJ} @@ energy in
+50\% \text{ of } 120 = 60 \text{ MJ} @@ as work, to the motor
+\htmlClass{new}{120 - 60 = 60 \text{ MJ of heat}} @@ to be carried away
+  </pre>
+  <p data-pid="f80ace">A diesel engine sends much of its heat out of the exhaust pipe, hundreds of degrees hot. The stack’s exhaust is only warm moist air, so nearly all its heat goes to the coolant. And the stack runs at about 60 to 80 °C, so on a hot day the coolant is only a little warmer than the air it must shed its heat to. A small warmth gap needs a large radiator, so the bus carries larger radiators and fans than a diesel bus of the same power.</p>
+  <p data-pid="81d321">The coolant runs through every shared plate, and the plates at the two ends of the stack differ by the whole stack’s push. Water with salts dissolved in it carries current, which would leak through the coolant and eat the plates. So the coolant is water with its salts taken out, and a filter in the loop keeps taking out what the pipes add.</p>
+  <p data-pid="5a91f6">Even warmth matters as much as total heat: a hot cell dries out, a cool one floods (5chme132). The coolant flow is set so it warms only a few degrees across the stack. How the share turned into work falls as more current is drawn is carried by 7chem3 and 33chem4.</p>
+  <p data-pid="71b14b">Heat technique: <b>a low-warmth fuel cell turns about half its fuel’s energy into work and the rest into heat inside the cells; almost none leaves in the cool exhaust, so a coolant through the plates must carry it all to a radiator across only a small warmth gap; the coolant must carry no dissolved salts, and its flow keeps every cell at nearly the same warmth.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·chme13.3.1</span><span class="ph understand">understand</span>Why does a low-warmth fuel cell need a large radiator, and why must its coolant be kept free of dissolved salts?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5chme134">
+  <h2 class="sthead"><span class="stno">5chme134</span>A Hot Ceramic Cell That Makes Its Own Hydrogen</h2>
+  <p data-pid="0a86e9">Mike’s office block makes its power and hot water with a cabinet of solid oxide cells running on mains gas. Each cell’s middle layer is a thin ceramic. It carries oxygen’s negative part, not hydrogen’s positive part, and only when hot, at about 600 to 1000 °C. So oxygen crosses from the air side, and the water is made on the fuel side, as steam. Such a cell cannot flood or dry out.</p>
+  <p data-pid="b6a707">The heat lets the cell take a fuel other than hydrogen. Methane mixed with steam over nickel on the fuel side breaks into hydrogen and carbon monoxide, and the cell uses both. The breaking takes in heat, which helps cool the stack. Its steam comes from the fuel side’s own exhaust: part of the exhaust is sent round again, a recycle as in 5chem102. From here on, <i>reforming inside the cell</i> is breaking a fuel into hydrogen on the fuel side of a hot cell.</p>
+  <p data-pid="93ac5b">Not all the fuel is used on one pass through the cells. What is left is burned just after them, and that flame heats the incoming air. The hot exhaust then heats the building’s water.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cabinet’s energy, per 100 MJ of gas">
+\approx 55 \text{ MJ} @@ as electrical work
+\approx 30 \text{ MJ} @@ as hot water
+\approx 15 \text{ MJ} @@ lost up the flue
+\htmlClass{new}{55 + 30 = 85\% \text{ put to use}} @@ 
+  </pre>
+  <p data-pid="c7958f">The ceramic pays for its warmth. Heated fast it cracks, so it starts over hours. The cells, seals and plates must all swell by the same share as they warm, and each cycle from cold to hot wears them. So these cells suit steady work in buildings and power stations, not cars.</p>
+  <p data-pid="29f006">Hot-ceramic technique: <b>a solid oxide cell carries oxygen’s negative part through a ceramic only when hot, so its water is made as steam on the fuel side and it cannot flood; the warmth lets methane be broken with steam inside the cell, which also cools it, and the hot exhaust heats water or air; slow starts and cracking on warming and cooling keep it to steady duty.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·chme13.4.1</span><span class="ph understand">understand</span>Why can a solid oxide cell not flood, why can it run on methane, and why is it kept for steady work?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5chme135">
+  <h2 class="sthead"><span class="stno">5chme135</span>Three Other Families and Their Warmths</h2>
+  <p data-pid="38a63e">Jean is choosing cells for a gas-fired works that wants power and heat. Besides the two families above, three more are built, each named by what carries charge between its sides.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>family</th><th>carries charge</th><th>warmth</th><th>spoiled by</th><th>used for</th></tr>
+    <tr><th>alkaline</th><td>hydroxide, in potassium hydroxide solution</td><td>about 60 to 90 °C</td><td>carbon dioxide, which turns the liquid to carbonate</td><td>spacecraft, sites with pure oxygen</td></tr>
+    <tr><th>phosphoric acid</th><td>positive hydrogen, in acid held in a ceramic felt</td><td>about 150 to 200 °C</td><td>sulfur; takes a little carbon monoxide</td><td>power and heat for buildings</td></tr>
+    <tr><th>molten carbonate</th><td>carbonate, in molten salts held in a ceramic felt</td><td>about 650 °C</td><td>sulfur; needs carbon dioxide fed to the air side</td><td>large stationary power</td></tr>
+    <tr><th>low-warmth sheet</th><td>positive hydrogen, in a wet plastic sheet</td><td>about 60 to 80 °C</td><td>carbon monoxide, sulfur</td><td>vehicles, forklifts</td></tr>
+    <tr><th>solid oxide</th><td>oxygen’s negative part, in a ceramic</td><td>about 600 to 1000 °C</td><td>sulfur</td><td>buildings, power stations</td></tr>
+  </table></div>
+  <p data-pid="8baac4">The molten carbonate cell uses up carbon dioxide on its air side and gives it back on its fuel side, so the fuel-side exhaust is burned and its carbon dioxide piped round to the air side. The alkaline cell needs the opposite: carbon dioxide kept out entirely, so it is fed pure oxygen or air scrubbed clean.</p>
+  <p data-pid="7654da">The warmth decides the rest. Below about 200 °C the changes need platinum and a clean fuel; above about 600 °C nickel serves and methane can be reformed inside. Hot cells start slowly, cool ones quickly. The phosphoric acid cell’s water leaves as steam, so it does not flood, and its waste heat is warm enough to raise steam for a building.</p>
+  <p data-pid="5d8d4d">Family technique: <b>a fuel cell family is named by what carries charge between its sides, and that fixes its warmth window; the window fixes the catalyst, the fuels it takes, what spoils it, where and how its water leaves and how fast it starts, so the family is chosen to suit the fuel and the duty.</b> For Jean’s steady gas-fired works, the hot families fit; for a forklift, the low-warmth sheet.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·chme13.5.1</span><span class="ph understand">understand</span>How does the substance that carries charge in a fuel cell family fix its warmth, and what does the warmth then decide?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5chme136">
+  <h2 class="sthead"><span class="stno">5chme136</span>Moves to Watch Out For</h2>
+  <p data-pid="e8d11f">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{more water always helps the sheet}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; liquid floods the gas paths: wet the gas, shed the liquid (5chme132)
+\text{air blown} = \text{air the oxygen needs}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the extra air sweeps out water vapour; blow at a ratio above one (5chme132)
+\text{cool exhaust, so little heat}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the heat stays in the cells and the coolant must carry it all (5chme133)
+\text{tap water as stack coolant}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; dissolved salts let current leak through the coolant (5chme133)
+\text{solid oxide stack for a car started cold}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but it warms over hours and cracks with cycling (5chme134)
+\text{alkaline cell fed plain air}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; carbon dioxide spoils the liquid; scrub the air or feed oxygen (5chme135)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·chme13.6.1</span><span class="ph understand">understand</span>Which move above treats the extra air blown through a low-warmth fuel cell as waste, and what does that extra air do?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">5·chme13.7.1</span><span class="tagq">do</span>Choose the hydrogen a stack uses in an hour and an air ratio, and find the water it makes and the air it must blow.</div>
+  <div class="chq"><span class="chid">5·chme13.7.2</span><span class="tagq">make</span>Make up a low-warmth stack whose sheet dries out near the air inlet and floods near the air outlet, and say which of the water tools you would change at each end.</div>
+  <div class="chq"><span class="chid">5·chme13.7.3</span><span class="tagq">converse</span>A flooded cell gives a sagging push. Decide whether a sagging push means a cell is flooded, and give a reason.</div>
+  <div class="chq"><span class="chid">5·chme13.7.4</span><span class="tagq">edge</span>Say what happens to the water in a low-warmth cell as the load falls towards nothing, and as it rises to the most the stack can give.</div>
+  <div class="chq"><span class="chid">5·chme13.7.5</span><span class="tagq">open</span>Say what a cell would need in order to run without platinum yet start as fast as a vehicle needs, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r05chme12.html">← 5·chme12 · how are ores sorted by weight, magnet or charge?</a><a href="r05chme14.html">5·chme14 · how is alumina refined and titanium won? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="711a88">The low-warmth cell is the <b>proton-exchange membrane fuel cell</b> (PEMFC, also polymer electrolyte membrane), its sheet the <b>membrane</b>, commonly a perfluorosulfonic acid such as <b>Nafion</b>; the catalyst layers and membrane together are the <b>membrane electrode assembly</b> (MEA), the felts the <b>gas diffusion layers</b>, and the shared plates <b>bipolar plates</b>. Flooded and dried out are <b>flooding</b> and <b>membrane dehydration</b>, together <b>water management</b>; the water-shedding plastic is <b>PTFE</b>, the box humidifier a <b>membrane humidifier</b>, the air ratio the <b>cathode stoichiometry</b> or <b>lambda</b>, the hydrogen side the <b>anode</b> and the air side the <b>cathode</b>, and the hydrogen outlet valve the <b>anode purge</b> of a <b>dead-ended anode</b>; water creeping back is <b>back-diffusion</b>. The heat side is <b>thermal management</b>; the coolant is <b>deionized water</b> or a low-conductivity glycol mix kept clean by an <b>ion-exchange filter</b>. The 120 MJ is hydrogen’s <b>lower heating value</b>. The hot ceramic cell is the <b>solid oxide fuel cell</b> (SOFC), its ceramic usually <b>yttria-stabilized zirconia</b>; reforming inside is <b>internal reforming</b> of <b>steam methane reforming</b>, the share used per pass the <b>fuel utilization</b>, the burner the <b>afterburner</b>, and power with heat <b>combined heat and power</b>. The other families are the <b>alkaline fuel cell</b> (AFC), the <b>phosphoric acid fuel cell</b> (PAFC) and the <b>molten carbonate fuel cell</b> (MCFC); the ceramic felt is the <b>electrolyte matrix</b>. How the push falls with current is the <b>polarization curve</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="18fa90">William Grove showed a gas battery that joined hydrogen and oxygen to give current in 1839. Francis Thomas Bacon built practical alkaline cells from the 1930s to 1959, and alkaline cells powered the Apollo spacecraft. Thomas Grubb and Leonard Niedrach at General Electric developed the membrane cell around 1955 to 1958, and it flew on the Gemini spacecraft; the Nafion membrane came from DuPont in the 1960s. Walther Nernst used zirconia that conducts when hot in a lamp in 1897; Emil Baur and Hans Preis ran an early solid oxide cell in 1937. G. H. J. Broers and J. A. A. Ketelaar worked on molten carbonate cells in the 1950s, and phosphoric acid cells were the first sold for buildings, in the 1990s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·chme20 · How Does an Ammonia Plant Loop Its Gas?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r05chme19.html">← 5·chme19 how much hydrogen does an electrolyser make per kilowatt-hour?</a><a href="r05chme21.html">next: 5·chme21 in what order should the columns go? →</a></p>
+  <div class="tags"><span class="tag vcls">reactors and catalysis</span><span class="tag chme">5·chme20 · chemical engineering</span></div>
+  <h1>How Does an Ammonia Plant Loop Its Gas?</h1>
+  <p data-pid="a6f2d8">How does an ammonia plant loop its gas? Hydrogen and nitrogen pass over a hot catalyst, and only a small share of them turns into ammonia on each pass. So the plant cools the gas until the ammonia drops out as a liquid, and sends the rest round again, under high pressure, hour after hour. 5chem102 taught recycle and purge in general. This page builds the real loop: its converter, chiller, separator, circulator and purge, a balance in which the gas shrinks as it reacts, and the reasons for each piece of equipment. Then it ships hydrogen as ammonia, or soaked into an oil, and cracks it back out, and runs a second loop of the same shape that makes methanol.</p>
+  <p class="gesture" data-pid="84f4d7">In a loop, solve the whole plant first, then the reactor, as in 5chem102. Count in moles for the reaction and check in kilograms, since the moles shrink and the mass does not. Choose each unit for the job the loop needs: something to react, something to take the product out, something to push the rest round, and a bleed for what never reacts.</p>
+</header>
+
+<section class="class step" data-step="5chme201">
+  <h2 class="sthead"><span class="stno">5chme201</span>A Loop That Shrinks Its Gas</h2>
+  <p data-pid="448e3a">Joy runs the loop of an ammonia plant. Fresh gas arrives from the plant’s front end at 100 kmol an hour: hydrogen and nitrogen three to one, 74.25 and 24.75, with 1 kmol of argon, an idle gas in 5chem102’s sense that came in with the air. The change, as the flowsheet needs it: </p>
+<div class="eqline c6" data-tex="\mathrm{N_2 + 3\,H_2 \to 2\,NH_3}"></div>
+  <p data-pid="8af9ee">The fresh gas joins the loop gas, and a large compressor called the circulator pushes it through the converter, a tall steel vessel full of catalyst. Leaving it, the gas is cooled by water, then by a chiller boiling liquid ammonia, until most of the ammonia condenses. A separator drains the liquid off as product. A small stream of the rest is bled off as the purge, and the circulator sends the remainder round again. Joy keeps the purge at one part argon in ten.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the whole plant, then the converter, per hour">
+\text{argon: } 1 = 0.1\,P @@ so P = 10
+\mathrm{H_2}\text{ used: } 74.25 - 6.75 = 67.5 @@ the purge holds 6.75
+\mathrm{NH_3} \text{ made: } 67.5 \cdot \tfrac23 = 45 @@ mole ratios (5chem6)
+\tfrac15 \text{ of the } \mathrm{H_2} \text{ in reacts: } 337.5 @@ so recycle H₂ is 263.25
+\htmlClass{new}{R = 263.25 \div 0.675 = 390} @@ recycle, kmol per hour
+  </pre>
+  <p data-pid="1a17dd">The loop gas is nearly five times the fresh gas, which is why the circulator is a machine of its own. The moles shrink: 100 kmol in, 10 of purge and 45 of ammonia out, because four molecules make two. The mass does not: 881.5 kg of fresh gas against 116.5 kg of purge and 765 kg of ammonia. Loop technique: <b>solve the whole plant first for the purge and the product, then the converter for the recycle; count the reaction in moles and check the balance in mass, since a reaction that joins molecules shrinks the moles but never the mass</b>.</p>
+  <p data-pid="b4d827">Real loops leave a little ammonia in the recycled gas, a few percent, because the chiller cannot condense all of it. The purge is not wasted: a membrane or cold box takes its hydrogen back to the loop, and the rest is burned as fuel at the front end.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·chme20.1.1</span><span class="ph understand">understand</span>In a loop where the reaction joins molecules, why do the moles in and out not match while the masses do, and in what order are the boxes solved?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5chme202">
+  <h2 class="sthead"><span class="stno">5chme202</span>Beds, Quench and Steam: Inside the Converter</h2>
+  <p data-pid="dc2dfd">Joy’s converter works at about 150 to 250 times the pressure of the air and between 400 and 500 °C. Its catalyst is iron, made from magnetite ore with small amounts of potassium, aluminium and calcium oxides added, in pellets packed into three or four beds one above another.</p>
+  <p data-pid="6fd451">The reaction gives off heat, and a hotter bed holds less ammonia when it settles. So the gas is cooled between beds: in older converters by mixing in cold gas, the quench; in newer ones by exchangers that warm the incoming gas or raise high-pressure steam. That steam drives the turbines of the compressors, so the plant feeds much of its own power from its own heat.</p>
+  <p data-pid="9d9a37">Higher pressure makes more ammonia on each pass, and rung 25 (25chem3) shows why a mixture pushed together settles further toward the side with fewer molecules. But each step of pressure costs compressor power and thicker vessels. The pressure is chosen where the two costs balance. Where the fresh gas joins matters too. Traces of water and carbon dioxide spoil the iron catalyst, so many loops add the fresh gas just before the chiller: the condensing liquid ammonia washes those traces out before the gas reaches the converter.</p>
+  <p data-pid="b3ae21">Converter technique: <b>split the catalyst into beds and take the heat out between them, as steam where possible, so each bed stays in the range where the catalyst is fast and the ammonia it can hold is high; choose the pressure where the gain per pass balances the cost of compression, and add the fresh gas where the product can scrub its poisons</b>. The front end that makes the fresh gas reforms natural gas with steam, adds air for the nitrogen, shifts the carbon monoxide to hydrogen and carbon dioxide, washes the carbon dioxide out and turns the last traces into methane.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·chme20.2.1</span><span class="ph understand">understand</span>Why is a converter’s catalyst split into beds with cooling between them, and what sets the pressure at which the loop runs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5chme203">
+  <h2 class="sthead"><span class="stno">5chme203</span>Hydrogen Shipped as Ammonia</h2>
+  <p data-pid="123c9f">Terry must ship hydrogen made by sun and wind from a desert coast to a port far away. Liquid hydrogen must be kept near 20 degrees above the coldest possible and holds only about 71 kg in a cubic metre. Ammonia turns liquid at −33 °C, or at room temperature under about ten times the pressure of the air, as cooking gas does, and is about 682 kg a cubic metre.</p>
+  <pre class="lines" data-k="ember" data-label="this page: hydrogen in a cubic metre">
+\mathrm{NH_3}: \tfrac{3}{17} \approx 17.6\% \text{ hydrogen} @@ by mass
+0.176 \cdot 682 \approx 120 \text{ kg} @@ in liquid ammonia
+\htmlClass{new}{120 \div 71 \approx 1.7} @@ times liquid hydrogen
+  </pre>
+  <p data-pid="048096">So a cubic metre of liquid ammonia carries about 1.7 times the hydrogen of a cubic metre of liquid hydrogen, in tanks and ships the fertiliser trade already has. At the far port a cracker runs the loop’s change backwards: ammonia is heated to 500 to 900 °C in tubes packed with a nickel or ruthenium catalyst and splits into nitrogen and hydrogen. The hydrogen is cleaned in pressure swing adsorption beds, which hold back everything else, and any ammonia left is washed out with water.</p>
+  <p data-pid="02e403">Cracking takes heat, often from burning part of the gas, so some of the hydrogen shipped is spent getting the rest out. Ammonia is also a toxic gas, handled with sealed systems and detectors. Carrier technique: <b>to ship hydrogen, bind it into a liquid that holds more hydrogen in a cubic metre and stores warmer, then pay at the far end for the heat and the equipment to release and clean it</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·chme20.3.1</span><span class="ph understand">understand</span>What does a hydrogen carrier gain by holding hydrogen in a liquid, and what does it cost to get the hydrogen back at the far end?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5chme204">
+  <h2 class="sthead"><span class="stno">5chme204</span>Hydrogen Soaked Into an Oil</h2>
+  <p data-pid="c22761">Sarah ships hydrogen another way. At the sending end it is added to toluene, a liquid like petrol, over a catalyst; the toluene takes up three hydrogen molecules and becomes methylcyclohexane, another liquid. The tanker carries that liquid at room temperature and normal pressure, like any oil.</p>
+  <pre class="lines" data-k="ember" data-label="this page: hydrogen carried by the oil">
+\mathrm{C_7H_8 + 3\,H_2 \to C_7H_{14}} @@ toluene to its loaded form
+92 + 6 = 98 \text{ g} @@ a mole of each
+\htmlClass{new}{6 \div 98 \approx 6.1\%} @@ hydrogen, by mass
+  </pre>
+  <p data-pid="bf2cf2">At the far end the loaded liquid is heated to about 300 °C over a platinum catalyst, gives its hydrogen back, and becomes toluene again, which sails home to be loaded once more. From here on, such a liquid is an <i>oil carrier</i>: a liquid that is loaded with hydrogen and unloaded over and over.</p>
+  <p data-pid="bfc2bd">Oil-carrier technique: <b>an oil carrier is easy to store and ship in the tanks and pipes oil already uses, but holds a smaller share of hydrogen than ammonia and needs heat to unload, and its oil must go home again</b>. Choosing between the carriers is a sum of costs: the plant at each end, the heat to unload, the ships, and for the oil, the return trip.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·chme20.4.1</span><span class="ph understand">understand</span>How does an oil carrier differ from ammonia as a way to ship hydrogen, both in what it holds and in what must happen after it is unloaded?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5chme205">
+  <h2 class="sthead"><span class="stno">5chme205</span>Methanol: The Same Loop, Another Gas</h2>
+  <p data-pid="c73001">Jean runs a methanol plant. Its gas is hydrogen with carbon monoxide and carbon dioxide, made from natural gas, and its loop has the same shape as Joy’s: a converter, a cooler where crude methanol and water condense, a separator, a circulator and a purge. The catalyst is copper with zinc oxide on alumina, and the loop runs at 50 to 100 times the pressure of the air and 200 to 300 °C, gentler than ammonia’s.</p>
+  <p data-pid="3926fb">The flowsheet needs only the hydrogen each carbon gas takes: two for each carbon monoxide, three for each carbon dioxide, one of which leaves as water. From here on, the gas’s <i>hydrogen fit</i> is its hydrogen, less its carbon dioxide, over its carbon monoxide and carbon dioxide together. Just over 2 fits exactly.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the hydrogen fit, per 100 kmol">
+\mathrm{H_2}\ 72,\ \mathrm{CO}\ 15,\ \mathrm{CO_2}\ 8 @@ from a steam reformer
+\tfrac{72 - 8}{15 + 8} = \tfrac{64}{23} \approx 2.8 @@ too much hydrogen
+\tfrac{64 - x}{23 + x} = 2 @@ add x of carbon dioxide
+\htmlClass{new}{64 - x = 46 + 2x,\ x = 6} @@ kmol of carbon dioxide
+  </pre>
+  <p data-pid="a8b0d7">Without the extra carbon dioxide, the spare hydrogen builds up in the loop and leaves by the purge, burned as fuel. Copper catalyst spoils if it runs hot, so many converters are tubes of catalyst standing in boiling water, which holds them at one even temperature and raises steam. The crude methanol goes to two distillation columns: one takes off light gases, the other the water. Hydrogen-fit technique: <b>a loop that turns two reactant gases into one product needs them in the ratio of its change; measure the fit of the fresh gas, add the short reactant to reach it, or let the purge carry the excess</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·chme20.5.1</span><span class="ph understand">understand</span>What does the hydrogen fit of a methanol plant’s gas measure, and what are the two ways to deal with a gas that has too much hydrogen?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5chme206">
+  <h2 class="sthead"><span class="stno">5chme206</span>Moves to Watch Out For</h2>
+  <p data-pid="d66efa">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{moles in} = \text{moles out round the loop}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; four molecules make two; balance moles by the change, check by mass (5chme201)
+\text{start with the converter box}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the whole plant sets the purge first, then the converter sets the recycle (5chme201)
+\text{one deep bed, no cooling}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the heat drives the bed past where it holds much ammonia; cool between beds (5chme202)
+\text{the highest pressure the steel allows}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; each step costs compression and steel; stop where the gain stops paying (5chme202)
+\text{ammonia carries less than liquid hydrogen}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a cubic metre of it holds more hydrogen (5chme203)
+\text{methanol gas: the more hydrogen the better}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; beyond the fit the spare hydrogen only leaves by the purge (5chme205)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·chme20.6.1</span><span class="ph understand">understand</span>Which move above forgets that a reaction can change the number of molecules, and what balance should be checked instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">5·chme20.7.1</span><span class="tagq">do</span>Choose a fresh gas with some idle gas, a share of hydrogen reacted on each pass and a limit on idle gas in the purge, and find the purge, the ammonia made and the recycle; then check the balance in mass.</div>
+  <div class="chq"><span class="chid">5·chme20.7.2</span><span class="tagq">make</span>Make up a reformer gas with too little hydrogen for methanol, and say what you could add or take away to bring its hydrogen fit to the mark.</div>
+  <div class="chq"><span class="chid">5·chme20.7.3</span><span class="tagq">converse</span>A loop with more pressure makes more product on each pass. Decide whether a loop with more product on each pass must be running at a higher pressure, and name other things that could cause it.</div>
+  <div class="chq"><span class="chid">5·chme20.7.4</span><span class="tagq">edge</span>Let the share of hydrogen reacted on each pass shrink toward nothing while the product stays the same. Say what happens to the recycle, the circulator and the chiller.</div>
+  <div class="chq"><span class="chid">5·chme20.7.5</span><span class="tagq">open</span>Whether hydrogen is best shipped as a liquid, as ammonia or in an oil carrier is still argued. Say which costs you would add up to decide for one route between two ports, and which you could not yet know.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r05chme19.html">← 5·chme19 · how much hydrogen does an electrolyser make per kilowatt-hour?</a><a href="r05chme21.html">5·chme21 · in what order should the columns go? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="9b1f62">The loop is the <b>ammonia synthesis loop</b> of the <b>Haber process</b> or <b>Haber-Bosch process</b>; the vessel is the <b>ammonia converter</b>, the circulator the <b>recycle compressor</b>, and cooling between beds is <b>quench</b> or <b>interbed cooling</b>. The catalyst is <b>promoted iron</b> made from <b>magnetite</b>, and the poisons are <b>catalyst poisons</b>. The front end is <b>steam reforming</b>, <b>secondary reforming</b>, the <b>water-gas shift reaction</b>, <b>carbon dioxide scrubbing</b> and <b>methanation</b>; the gas is <b>syngas</b>. Taking hydrogen out of the purge is <b>purge gas recovery</b>. Why pressure helps is <b>Le Chatelier’s principle</b> (25chem3). Ammonia as a ship fuel or carrier is an <b>ammonia economy</b> route; splitting it is <b>ammonia cracking</b>, and the cleaning beds do <b>pressure swing adsorption</b>. An oil carrier is a <b>liquid organic hydrogen carrier</b> (LOHC); toluene and <b>methylcyclohexane</b> are one pair, <b>dibenzyltoluene</b> another, and loading and unloading are <b>hydrogenation</b> and <b>dehydrogenation</b>. Methanol from syngas is <b>methanol synthesis</b> over a <b>copper/zinc oxide/alumina catalyst</b>; the hydrogen fit is the <b>stoichiometric number</b> or <b>module</b>, and the boiling-water reactor is an <b>isothermal tubular reactor</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="660ddc">Fritz Haber made ammonia from hydrogen and nitrogen over a catalyst at high pressure in 1909, and Carl Bosch at BASF scaled it up; the first plant, at Oppau, opened in 1913. Alwin Mittasch led the search through thousands of catalysts that found promoted iron. BASF made methanol from syngas at high pressure in 1923, and ICI brought the low-pressure copper catalyst process in 1966. The toluene and methylcyclohexane pair was proposed as a hydrogen carrier in the 1980s and shipped across an ocean in a demonstration in 2020.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13·inde5 · How Long Does a Machine Tool Take to Cut a Part?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r13inde4.html">← 13·inde4 how are cartons packed and pallets wrapped at the end of a line?</a><a href="r13concl.html">next: 13·∎ conclusion →</a></p>
+  <div class="tags"><span class="tag vcls">process planning</span><span class="tag inde">13·inde5 · industrial engineering</span></div>
+  <h1>How Long Does a Machine Tool Take to Cut a Part?</h1>
+  <p data-pid="b4e688">How long does a machine tool take to cut a part? A planner who quotes a price, books a machine or balances a cell needs the minutes each part spends on a lathe, a drill or a mill, and the power each cut asks of the spindle motor. This page finds the spindle’s turns from the speed the cutting edge may run at, the cutting time from the length to cut over the feed rate, the metal removed each minute, and the power from force times speed (13mech2). It uses 5c12’s π, 5mech36’s lever product, 13n1’s units of a rate and 13j’s chains of rates, and builds on 5inde16’s lathe with a bar feeder.</p>
+  <p class="gesture" data-pid="71537f">Start at the cutting edge. The tool’s maker gives the speed at which the edge may meet the metal and the thickness of metal it may take each turn or each tooth. From those, the spindle’s turns, the feed rate along the part and the minutes to cut follow by multiplying and dividing. Then the metal removed each minute is a cross-section times a speed, and every cubic millimetre removed costs about the same energy, so the power is that energy times the removal rate.</p>
+</header>
+
+<section class="class step" data-step="13inde51">
+  <h2 class="sthead"><span class="stno">13inde51</span>Cutting Speed Sets the Spindle’s Turns</h2>
+  <p data-pid="be5d80">Terry turns steel shafts 50 mm across on a computer-run lathe. The part spins in the chuck and a carbide tip, clamped in the turret, cuts a thin layer as it moves along. The tip’s maker says how fast the steel may run past the edge: 200 m a minute. Faster wears the tip out quickly; slower wastes time and can tear the surface.</p>
+  <p data-pid="15a534">From here on, the <i>cutting speed</i> is the speed of the metal past the edge. Each turn carries the surface once round, π times the width (5c12), so the turns a minute are the cutting speed over that way round.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s shaft">
+N = \tfrac{v}{\pi D} @@ turns a minute
+= \tfrac{200\,000 \text{ mm/min}}{\pi \times 50 \text{ mm}} @@ metres to millimetres (13n3)
+\htmlClass{new}{N \approx 1273 \text{ turns a minute}} @@ 
+  </pre>
+  <p data-pid="609012">When the tip faces the end of a bar, moving in toward the centre, the width under the edge shrinks. At fixed turns the cutting speed falls with it, so the lathe raises its turns as the tip moves in, holding the cutting speed steady, until the spindle reaches its top speed near the centre.</p>
+  <pre class="lines" data-k="ember" data-label="this page: facing at a steady 200 m a minute">
+D = 50:\ N \approx 1273 @@ 
+D = 20:\ N \approx 3183 @@ 
+\htmlClass{new}{D = 5:\ N \approx 12\,700 > 4000} @@ held at the spindle’s top
+  </pre>
+  <p data-pid="a8d215">Spindle-speed technique: <b>the turns a minute are the cutting speed over π times the width under the edge; the cutting speed is chosen for the tool and the metal, so a wider part turns slower, and a machine that holds the cutting speed steady raises its turns as the width shrinks, up to its top speed.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·inde5.1.1</span><span class="ph understand">understand</span>Why must a spindle turn faster as the width under the cutting edge shrinks, and what stops it near the centre?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13inde52">
+  <h2 class="sthead"><span class="stno">13inde52</span>Turning Time: Length Over Feed Rate</h2>
+  <p data-pid="7e68c5">Terry’s tip moves along the shaft 0.25 mm for every turn. From here on, the <i>feed</i> is that advance per turn, and the <i>feed rate</i> the advance per minute: the feed times the turns a minute, a rate built from two rates (13n1). The cutting time for one pass is the length to cut over the feed rate.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one pass of 200 mm">
+f N = 0.25 \times 1273 \approx 318 \text{ mm/min} @@ feed rate
+\tfrac{200}{318} \approx 0.63 \text{ min} @@ 
+\htmlClass{new}{\approx 38 \text{ s a pass}} @@ 
+  </pre>
+  <p data-pid="330ceb">Terry must take the shaft from 50 mm down to 42 mm. Each pass cuts 2 mm off the radius, so 4 mm off the width: two roughing passes. A finishing pass follows at a finer feed for a smooth surface. Between passes the tip runs back at the fast traverse, and the turret indexes to the next tool.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s cycle">
+2 \times 38 \text{ s} @@ roughing
++ 200 \div (0.1 \times 1500) \times 60 \approx 80 \text{ s} @@ finishing at 0.1 mm a turn
++ 20 \text{ s} @@ traverse and tool change
++ 10 \text{ s} @@ bar fed and part off
+\htmlClass{new}{\approx 186 \text{ s}:\ \text{about 19 parts an hour}} @@ 
+  </pre>
+  <p data-pid="cdc1ec">From here on, the <i>cycle time</i> is the whole time from one finished part to the next. The cutting is only part of it; shortening the rest by quicker tool changes and loading pays as well as cutting faster.</p>
+  <p data-pid="2cd78e">Cycle-time technique: <b>the feed rate is the feed per turn times the turns a minute, and one pass takes its length over the feed rate; the cycle time adds every pass, roughing at a coarse feed and finishing at a fine one, plus the traverse, tool changes and loading that cut nothing.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·inde5.2.1</span><span class="ph understand">understand</span>How is the time for one pass found from the feed and the turns, and what else belongs in the time for a whole part?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13inde53">
+  <h2 class="sthead"><span class="stno">13inde53</span>Metal Removed Each Minute, and the Power It Takes</h2>
+  <p data-pid="b3ae9a">On each roughing pass Terry’s tip takes a band 2 mm deep. From here on, the <i>depth of cut</i> is that band’s depth. Ahead of the edge, the uncut metal has a cross-section of the feed by the depth, and it meets the edge at the cutting speed. So the volume removed each minute is that cross-section times the cutting speed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s roughing pass">
+Q = v\,f\,d @@ removal rate
+= 200\,000 \times 0.25 \times 2 @@ mm/min times mm times mm
+\htmlClass{new}{= 100\,000 \text{ mm}^3 \text{ a minute}} @@ 100 cm³ a minute
+  </pre>
+  <p data-pid="c6994a">Shearing steel into chips takes about the same energy for each cubic millimetre, about 2.5 J for Terry’s steel; aluminium takes well under half that. From here on, that energy per volume is the <i>cutting energy</i>. The power is the energy each second, and force times speed is the same power (13mech2), which gives the force on the tip.</p>
+  <pre class="lines" data-k="ember" data-label="this page: power and force">
+P = 2.5 \times \tfrac{100\,000}{60} \approx 4170 \text{ W} @@ cutting energy times removal rate
+F = \tfrac{P}{v} = \tfrac{4170}{3.33} \approx 1250 \text{ N} @@ 200 m/min is 3.33 m/s
+\htmlClass{new}{4170 \div 0.8 \approx 5.2 \text{ kW}} @@ motor, losing a fifth on the way
+  </pre>
+  <p data-pid="c0bda9">Removal technique: <b>the volume removed each minute is the cutting speed times the feed times the depth; the power at the edge is the cutting energy per volume times the removal rate, and also the cutting force times the cutting speed, so either one gives the other; the motor must supply that power plus what the drive loses.</b> A planner who wants a shorter cycle raises the removal rate until the motor’s power, or the part’s stiffness, sets the limit.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·inde5.3.1</span><span class="ph understand">understand</span>How is the volume of metal removed each minute found, and how does it set the power a cut needs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13inde54">
+  <h2 class="sthead"><span class="stno">13inde54</span>Drilling: The Twist and the Push</h2>
+  <p data-pid="9ec8e0">Sarah drills 10 mm holes in steel brackets on a pillar drill with a power feed. A twist drill has two cutting lips that slice the bottom of the hole, two spiral grooves that carry the chips up, and a short chisel edge at the centre that does not cut well but scrapes and pushes. Her drill may run at 25 m a minute at its rim, with a feed of 0.2 mm a turn.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the drill’s turns and removal">
+N = \tfrac{25\,000}{\pi \times 10} \approx 796 \text{ turns a minute} @@ footing 1
+fN \approx 159 \text{ mm/min} @@ how fast the hole deepens
+Q = \tfrac{\pi \times 10^2}{4} \times 159 \approx 12\,500 \text{ mm}^3\text{/min} @@ circle’s area (5c12) times feed rate
+  </pre>
+  <p data-pid="673711">From here on, the <i>torque</i> is the drill’s twisting effort: the force on each lip times its distance from the axis, 5mech36’s lever product. A force F at radius r moves 2πr each turn, so its power is F times 2πrN, which is the torque times 2πN (13mech2). So the torque is the power over 2πN.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s torque">
+P = 2.5 \times \tfrac{12\,500}{60} \approx 520 \text{ W} @@ cutting energy (footing 3)
+2\pi N = 2\pi \times \tfrac{796}{60} \approx 83.4 \text{ a second} @@ 
+\htmlClass{new}{\text{torque} \approx \tfrac{520}{83.4} \approx 6.2 \text{ N m}} @@ 
+  </pre>
+  <p data-pid="7da130">Write the same steps with letters and N cancels: the torque is the cutting energy times the width squared times the feed, over eight. A drill twice as wide needs four times the torque; turning it faster does not change the torque, only the power. The push along the axis, the <i>thrust</i>, comes mostly from the chisel edge, and grows with the width and the feed. Drilling a small pilot hole first takes the chisel edge out of the work and cuts the thrust sharply.</p>
+  <p data-pid="7142b0">Drilling technique: <b>a drill’s removal rate is the area of the hole times the feed rate; its power is the cutting energy times that rate, and its torque the power over 2π times the turns a second, which comes to the cutting energy times the width squared times the feed over eight, whatever the turns; the thrust comes mostly from the chisel edge and grows with width and feed.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·inde5.4.1</span><span class="ph understand">understand</span>Why does a drill’s torque not change with its turning speed, and what part of the drill makes most of the push along its axis?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13inde55">
+  <h2 class="sthead"><span class="stno">13inde55</span>Milling: Width, Depth and Table Feed</h2>
+  <p data-pid="aa3d6e">Mike faces the top of a steel block 300 mm long on a milling machine. The cutter is a disc 80 mm across with six carbide inserts round its edge; it spins while the table carries the block under it. Each insert takes 0.15 mm as it passes. The cut is 60 mm wide and 3 mm deep.</p>
+  <p data-pid="4d31bc">From here on, the <i>feed per tooth</i> is the table’s advance while one tooth passes. The table feed is the feed per tooth times the teeth times the turns a minute. The removal rate is the width times the depth times the table feed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s cut at 200 m a minute">
+N = \tfrac{200\,000}{\pi \times 80} \approx 796 @@ turns a minute
+0.15 \times 6 \times 796 \approx 716 \text{ mm/min} @@ table feed
+Q = 60 \times 3 \times 716 \approx 129\,000 \text{ mm}^3\text{/min} @@ 
+\htmlClass{new}{P \approx 2.5 \times \tfrac{129\,000}{60} \approx 5.4 \text{ kW}} @@ at the cutter
+  </pre>
+  <p data-pid="3391bb">The cutter must travel the block’s length plus its own width to enter and leave the cut, so the time is 380 mm over 716 mm a minute, about 32 seconds. Mike’s spindle motor gives 7.5 kW, of which 6.4 kW reaches the cutter. That caps the table feed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the fastest feed the motor allows">
+716 \times \tfrac{6.4}{5.4} \approx 850 \text{ mm/min} @@ power grows with feed
+\htmlClass{new}{380 \div 850 \times 60 \approx 27 \text{ s}} @@ the shortest pass
+  </pre>
+  <p data-pid="9a7a27">Milling technique: <b>the table feed is the feed per tooth times the teeth times the turns a minute; the removal rate is the width times the depth times the table feed, and the spindle power the cutting energy times that rate, which is also the cutting force times the cutting speed; the pass travels the part’s length plus the cutter’s entry and exit, and the motor’s power caps the feed.</b> The cutting speed that costs least, balancing faster cutting against tools worn out sooner, needs a tool life rule; 35·stat carries that.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·inde5.5.1</span><span class="ph understand">understand</span>How do the feed per tooth, the width and the depth of a milling cut set its time and its power, and what caps the table feed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13inde56">
+  <h2 class="sthead"><span class="stno">13inde56</span>Moves to Watch Out For</h2>
+  <p data-pid="1e125a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{same turns for every width}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the cutting speed is π D N; a narrower part needs more turns (13inde51)
+\text{cutting time} = \text{cycle time}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; traverse, tool changes and loading belong in the cycle (13inde52)
+\text{faster turns, so less power}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; power is cutting energy times removal rate, which grows with the turns (13inde53)
+\text{drill twice as wide, twice the torque}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; torque goes as the width squared: four times (13inde54)
+\text{run the drill faster for more torque}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; torque does not change with the turns, only the power (13inde54)
+\text{pass length} = \text{part length}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the cutter must also enter and leave: add its width (13inde55)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·inde5.6.1</span><span class="ph understand">understand</span>Which move above forgets that the cutter or tool must travel, or wait, beyond the cutting itself, and what should be added?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">13·inde5.7.1</span><span class="tagq">do</span>Choose a metal, a part width, a length and a depth to take off, and plan the passes on a lathe: find the turns, the feed rate, the cutting time, the removal rate and the power of each pass.</div>
+  <div class="chq"><span class="chid">13·inde5.7.2</span><span class="tagq">make</span>Make up a milling cut whose power just matches a motor you choose, giving the cutter, the teeth, the feed per tooth, the width and the depth.</div>
+  <div class="chq"><span class="chid">13·inde5.7.3</span><span class="tagq">converse</span>A larger removal rate needs more power. Decide whether a cut that draws more power must be removing metal faster, and give a reason.</div>
+  <div class="chq"><span class="chid">13·inde5.7.4</span><span class="tagq">edge</span>Let the width under a facing tool shrink toward nothing at a steady cutting speed. Say what the turns would have to do, and what the cutting speed does once the spindle reaches its top.</div>
+  <div class="chq"><span class="chid">13·inde5.7.5</span><span class="tagq">open</span>Cutting energy per volume grows a little as chips get thinner. Say how you would measure it on your own machine across feeds, and how sure you could be of the time you then quote.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r13inde4.html">← 13·inde4 · how are cartons packed and pallets wrapped at the end of a line?</a><a href="r13concl.html">13·∎ · conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="0bb4e6">Running speed past the edge is <b>cutting speed</b> or <b>surface speed</b>, the turns the <b>spindle speed</b> (rpm), and holding cutting speed steady while facing <b>constant surface speed</b> (CSS). Advance per turn is <b>feed per revolution</b>, per minute the <b>feed rate</b>, and the band’s depth the <b>depth of cut</b>. Together these are <b>speeds and feeds</b>. The whole time is <b>cycle time</b>, the time that cuts nothing <b>non-productive time</b> or <b>idle time</b>, the fast moves <b>rapid traverse</b>. The volume removed each minute is the <b>material removal rate</b> (MRR), and the energy per volume the <b>specific cutting energy</b> or <b>unit power</b>; the force on the tip is the <b>cutting force</b>. The drill is a <b>twist drill</b> with <b>lips</b>, <b>flutes</b> and a <b>chisel edge</b>; its twisting effort is <b>torque</b> and its push <b>thrust force</b>, and <b>point thinning</b> or a <b>pilot hole</b> lowers the thrust. The milling cutter here is a <b>face mill</b> with <b>indexable inserts</b>; the feed per tooth is also called <b>chip load</b>, the width the <b>radial depth</b> or <b>width of cut</b>, the depth the <b>axial depth</b>, and the extra travel <b>approach</b> and <b>overtravel</b>. The lathe is a <b>CNC lathe</b> or <b>turning centre</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="9237ec">Henry Maudslay built an all-metal screw-cutting lathe with a slide rest around 1800. Stephen Morse patented the twist drill in the 1860s. Joseph Brown built the universal milling machine in 1862 (not yet revisited). Frederick Taylor and Maunsel White developed high-speed steel around 1900, and Taylor’s long study of cutting speeds was published as <i>On the Art of Cutting Metals</i> in 1906. Machines run by numbers on tape were built in the early 1950s, from work by John Parsons.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

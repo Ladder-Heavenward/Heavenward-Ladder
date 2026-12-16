@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>16·inde · How Can a Robot Work Safely Beside a Person?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r16meas9.html">← 16·meas9 how do you measure gravity?</a><a href="r16inde2.html">next: 16·inde2 how do welding robots join a car body? →</a></p>
+  <div class="tags"><span class="tag vcls">assembly lines</span><span class="tag inde">16·inde · industrial engineering</span></div>
+  <h1>How Can a Robot Work Safely Beside a Person?</h1>
+  <p data-pid="22eeaf">How can a robot work safely beside a person? An industrial arm is fast and strong, so for decades it worked behind a fence, and a gate that opened stopped it. Plants now want people and robots side by side: a person refills a bin while the robot keeps picking, or hands it a part. This page sizes a fenced workcell by its reach, its payload and its cycle time, the last from 16phys1’s area under a speed trace; follows a robot that picks jumbled parts with a camera; finds how far away a scanner must stop it, its braking distance again an area under speed; and caps the speed of a robot built to touch a person, by 16phys4’s spring and the energy ½mv².</p>
+  <p class="gesture" data-pid="438928">A distance is the area under a speed trace, and a stop is not instant: the robot travels while the sensor reacts and again while it brakes, and the person walks on all that time. Add those areas and the zone is large. Make the robot slow and light instead, and keep the energy it can hand over, ½mv², under a limit, and it may share the space with no zone at all.</p>
+</header>
+
+<section class="class step" data-step="16inde1">
+  <h2 class="sthead"><span class="stno">16inde1</span>A Fenced Workcell: Reach, Payload and Cycle Time</h2>
+  <p data-pid="fff442">Mike’s plant packs boxes of tiles onto pallets. A six-axis arm stands on the floor between the end of a conveyor and two pallet places. Electric motors with gearboxes turn each joint: the base swings, the shoulder and elbow lift, and three wrist joints aim the gripper, a vacuum plate that lifts a box from above. A steel mesh fence surrounds it. The gate has a switch that stops the arm when it opens, and the pallet places are guarded by light curtains, rows of beams that stop the arm when broken.</p>
+  <p data-pid="5f9cb3">From here on, a <i>workcell</i> is one robot, or a few, with its tooling, its feed and output, and its guarding, laid out as one station of a line. Three figures size it. Reach: the farthest the wrist reaches is at most the arm’s link lengths added, the bound for a straight arm; which points inside it the wrist reaches at each angle is rung 27’s work (27mech2). Payload: every joint must hold the turning effect of the load about it, weight times distance (12phys). The wrist joint is the weakest, so the maker gives a load chart: the mass allowed falls as the load’s centre moves away from the wrist.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s arm">
+1.1 + 1.2 + 0.25 = 2.55 \text{ m} @@ links added: the most reach
+\text{wrist holds } 50 \text{ N m} @@ from the maker’s chart
+\tfrac{50}{9.8 \times 0.2} \approx 25 \text{ kg} @@ load centre 0.2 m out
+\htmlClass{new}{\tfrac{50}{9.8 \times 0.4} \approx 12.7 \text{ kg}} @@ twice as far: half the load
+  </pre>
+  <p data-pid="9841da">Cycle time: each move speeds up at a steady rate a, runs at top speed V, and slows at a. The distance is the area under the speed trace (16phys1). Each slope takes time V/a and covers V²/2a, so a move of length L takes L/V + V/a, and the cycle adds the moves and the gripper’s waits.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one box">
+2 \times \tfrac{V^2}{2a} = \tfrac{2^2}{8} = 0.5 \text{ m} @@ on the two slopes, V = 2, a = 8
+\tfrac{1.6 - 0.5}{2} + 2 \times \tfrac{2}{8} = 1.05 \text{ s} @@ a move of 1.6 m
+2 \times 1.05 + 2 \times 0.3 = 2.7 \text{ s} @@ out and back, grip and release
+\htmlClass{new}{\tfrac{60}{2.7} \approx 22 \text{ boxes a minute}} @@ 
+  </pre>
+  <p data-pid="ffa1c5">Workcell technique: <b>size a robot cell by its reach, at most the link lengths added; its payload, the mass whose weight times its distance from each joint that joint can hold, read from the maker’s load chart; and its cycle time, the moves’ times found as the areas under their speed traces, plus the waits; and fence it, with switches on every way in, wherever a person could reach the arm.</b> A longer arm reaches more but holds less at its tip, and a short move never reaches top speed, so many short moves cost more time than their lengths suggest.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·inde.1.1</span><span class="ph understand">understand</span>How are a robot cell’s reach, payload and cycle time found, and why does a short move take longer than its length over the top speed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16inde2">
+  <h2 class="sthead"><span class="stno">16inde2</span>Picking Jumbled Parts by Camera</h2>
+  <p data-pid="e144ff">Claire’s plant assembles small pumps. Screws, seals and plastic housings arrive loose in bags. A bowl that vibrates and walks parts up a spiral track through shaped gates sorts one part type well, but each bowl is cut for one part. Claire’s line changes part every week.</p>
+  <p data-pid="322dc1">So the parts are tipped onto a flat plate, lit from below. Small drives under the plate shake it so the parts spread out and flip. A camera above sees each part’s outline and the computer picks out those lying the right way up and with space round them; a fast four-axis arm takes those, then the plate is shaken again. For bigger parts piled in a deep bin, a camera that also measures depth builds a map of the heap, and the computer chooses a part whose top is clear and which the gripper can reach without hitting the bin’s walls.</p>
+  <p data-pid="d35728">From here on, a <i>flexible feeder</i> is such a shaken plate with a camera, ready for a new part by a new program and a new gripper, not new tooling. Its rate is set by how many pickable parts each look finds.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s feeder">
+\text{pick } 0.6 \text{ s},\ \text{shake and look } 1.5 \text{ s} @@ 
+\text{pickable each look: } 3 @@ on average
+\htmlClass{new}{0.6 + \tfrac{1.5}{3} = 1.1 \text{ s a part}} @@ the shake shared by three picks
+  </pre>
+  <p data-pid="2587c3">Flexible-feeding technique: <b>feed loose parts by spreading them on a plate or in a bin, finding the ones that can be gripped with a camera, and picking them by robot; each part costs one pick plus the shake and look shared among the parts each look finds, so the feeder is tuned to show more pickable parts per look.</b> A bowl feeder is faster for one part at high volume; the flexible feeder wins when parts change.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·inde.2.1</span><span class="ph understand">understand</span>What does a flexible feeder trade against a bowl cut for one part, and what sets the time per part it delivers?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16inde3">
+  <h2 class="sthead"><span class="stno">16inde3</span>Stopping Before a Person Arrives</h2>
+  <p data-pid="5a46d1">Claire’s operator must refill the feeder while the robot runs. A fence would block her. Instead a laser scanner near the floor sweeps a beam round and measures the distance to anything in a zone drawn on its map. When a leg enters the zone, the scanner tells the robot’s safety controller, which stops the arm.</p>
+  <p data-pid="b73bc0">From here on, the <i>stopping zone</i> is the zone that must be clear for the arm to run. Its depth must cover everything that moves before the arm stands still. The person walks on through the whole stop. The arm runs on at full speed while the scanner and controller react, then brakes. Braking does not go at one steady rate, so its distance is the area under the measured speed trace (16phys1), found by 16j’s slanted tops.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a stop measured every 0.1 s">
+v:\ 2.0,\ 1.7,\ 1.1,\ 0.5,\ 0 \text{ m/s} @@ from a stopping test
+0.1 \times (\tfrac{2.0}{2} + 1.7 + 1.1 + 0.5 + 0) @@ slanted tops (16j)
+= 0.43 \text{ m} @@ braking distance
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: the depth of the zone">
+1.6 \times (0.1 + 0.4) = 0.8 \text{ m} @@ walking speed, whole stop
+2.0 \times 0.1 = 0.2 \text{ m} @@ arm during the reaction
+0.43 \text{ m} @@ arm while braking
+1.2 \text{ m} @@ reach in past a beam at ankle height
+\htmlClass{new}{0.8 + 0.2 + 0.43 + 1.2 \approx 2.6 \text{ m}} @@ 
+  </pre>
+  <p data-pid="0dca80">Separation technique: <b>the zone that must be clear is the person’s speed times the whole stopping time, plus the arm’s speed times the reaction time, plus the arm’s braking distance, the area under its measured speed trace, plus an allowance for a limb reaching past the sensor.</b> A slower arm shrinks two of the four terms, so many cells have two zones: an outer one that slows the arm and an inner one that stops it. Watching the person and the arm continuously, the controller can shrink the zone as the arm slows.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·inde.3.1</span><span class="ph understand">understand</span>What terms make up the distance a sensor must keep a person from a robot, and why is the braking term an area under a speed trace?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16inde4">
+  <h2 class="sthead"><span class="stno">16inde4</span>Touching Safely: Light, Slow and Soft</h2>
+  <p data-pid="a3c671">Jean’s line fits dashboards. A robot holds each heavy dashboard in place while Jean fastens it, with no zone at all: the arm is built to touch. It is light, its covers are rounded and padded, and each joint has a sensor for its turning effect, so the controller feels an unexpected push and stops or backs off at once.</p>
+  <p data-pid="6b41d8">From here on, a <i>sharing robot</i> is an arm built and set up to work in contact with people. If it does touch a hand, the hand and its padding act as a spring (16phys4): the arm’s energy of motion goes into squeezing the spring, so the peak push grows with speed. The mass that counts is less than either mass alone: one over the sum of one over the hand’s mass and one over the arm’s moving mass.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why speed sets the push">
+\tfrac12 m v^2 = \tfrac12 k x^2 @@ all the energy into the spring (16phys4)
+x = v\sqrt{\tfrac{m}{k}} @@ how far it squeezes
+\htmlClass{new}{F = kx = v\sqrt{mk}} @@ the peak push
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: the speed limit for a hand">
+m = \tfrac{1}{1/0.6 + 1/10} \approx 0.57 \text{ kg} @@ hand 0.6 kg, arm 10 kg
+k = 75\,000 \text{ N/m},\ \ F \le 280 \text{ N} @@ from the standard’s table
+\htmlClass{new}{v \le \tfrac{280}{\sqrt{0.57 \times 75\,000}} \approx 1.35 \text{ m/s}} @@ 
+\tfrac12 \times 0.57 \times 1.35^2 \approx 0.52 \text{ J} @@ the energy handed over
+  </pre>
+  <p data-pid="375b9c">Contact-limit technique: <b>a robot may touch a person only if the energy it can hand over, ½mv² with the mass that counts, stays under the limit for the part of the body it could touch; treating that part as a spring, the peak push is the speed times the square root of the mass times the stiffness, so the speed limit is the allowed push over that square root.</b> A push that pins a hand against a table is worse than a glancing touch, since nothing gives way, so its allowed force is lower and the cell is laid out to leave no place where a hand can be trapped. The limits are lowest for the head, where the cell is laid out so that no touch is planned.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·inde.4.1</span><span class="ph understand">understand</span>Why does a robot’s speed limit for touching a person depend on both its moving mass and the softness of what it touches, and why is a pinning touch judged more strictly than a glancing one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16inde5">
+  <h2 class="sthead"><span class="stno">16inde5</span>Moves to Watch Out For</h2>
+  <p data-pid="1eff32">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{reach} = \text{links added, everywhere}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; that is only the straight-arm bound; the wrist reaches less at most angles (16inde1)
+\text{move time} = \tfrac{L}{V}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; add V over a for the two slopes; short moves never reach top speed (16inde1)
+\text{braking distance} = \text{speed} \times \text{stop time}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; take the area under the measured speed trace (16inde3)
+\text{the person stands still while it stops}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the person walks on through the whole stopping time (16inde3)
+\text{half the speed, half the push}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; right for the push, but the energy falls to a quarter; check both limits (16inde4)
+\text{a pinning touch is as safe as a glancing one}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; nothing gives way when a hand is trapped, so the allowed force is lower (16inde4)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·inde.5.1</span><span class="ph understand">understand</span>Which move above takes a braking distance as speed times stopping time, and what would the measured speed trace give instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">16·inde.6.1</span><span class="tagq">do</span>Choose a robot’s speed, reaction time and a measured braking trace, and find the depth of the zone a scanner must keep clear; then find how much it shrinks if the arm is slowed to a quarter of that speed.</div>
+  <div class="chq"><span class="chid">16·inde.6.2</span><span class="tagq">make</span>Lay out a cell where a person loads parts and a robot unloads them, and say where you would use a fence, a light curtain, a scanner zone or a sharing robot, and why.</div>
+  <div class="chq"><span class="chid">16·inde.6.3</span><span class="tagq">converse</span>A safe speed keeps the peak push under its limit. Decide whether a push under its limit means the speed was safe, and what else the energy limit adds.</div>
+  <div class="chq"><span class="chid">16·inde.6.4</span><span class="tagq">edge</span>Say what happens to the speed limit for touching as the stiffness of what is touched grows very large, and what that says about hard tools carried by a sharing robot.</div>
+  <div class="chq"><span class="chid">16·inde.6.5</span><span class="tagq">open</span>Limits for contact are set from tests that cannot cover every person, part of the body or angle of touch. Say what you would measure to make the limits less uncertain, and what a designer should do until then.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r16meas9.html">← 16·meas9 · how do you measure gravity?</a><a href="r16inde2.html">16·inde2 · how do welding robots join a car body? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="364879">A workcell is a <b>robot cell</b> or <b>robotic work cell</b>; the arm is an <b>articulated robot</b> or <b>six-axis industrial robot</b>, its gripper an <b>end effector</b> or <b>end-of-arm tooling</b>, its vacuum plate a <b>vacuum gripper</b>, and its job here <b>palletising</b>. Reach and payload are the robot’s <b>reach</b> and <b>rated payload</b>, shown on its <b>load diagram</b>; the speed trace of a move is a <b>trapezoidal velocity profile</b>. The fence is <b>perimeter guarding</b>, the gate switch an <b>interlock</b>, and the beams a <b>safety light curtain</b>. The vibrating bowl is a <b>vibratory bowl feeder</b>; the flexible feeder is a <b>flexible parts feeder</b>, and picking from a heap by camera <b>bin picking</b>, a use of <b>machine vision</b> with <b>3D vision</b>; the fast four-axis arm is a <b>SCARA</b> robot. The scanner is a <b>safety laser scanner</b>; the stopping zone is the <b>protective separation distance</b> or <b>minimum distance</b>, the walking speed the <b>approach speed</b>, the limb allowance the <b>intrusion distance</b>, and changing the zone with speed <b>speed and separation monitoring</b>. A sharing robot is a <b>collaborative robot</b> or <b>cobot</b>, and limiting its touch <b>power and force limiting</b>; a glancing touch is <b>transient contact</b>, a pinning one <b>quasi-static contact</b> or clamping, and the mass that counts the <b>effective mass</b> or <b>reduced mass</b>. The rules are ISO 10218 for industrial robots, ISO/TS 15066 for collaborative ones, and ISO 13855 for the placing of protective devices.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="8623ad">George Devol patented a programmable arm in 1954, and with Joseph Engelberger built the Unimate, first used on a General Motors line in 1961. Victor Scheinman designed the electric Stanford arm in 1969. Hiroshi Makino developed the SCARA arm at Yamanashi University in the late 1970s. J. Edward Colgate and Michael Peshkin of Northwestern University coined the word cobot for a robot made to work with people, in 1996. Universal Robots sold its first collaborative arm in 2008. ISO/TS 15066, with its table of force and pressure limits for parts of the body, was published in 2016.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

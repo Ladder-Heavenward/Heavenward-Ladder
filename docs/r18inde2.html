@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>18·inde2 · Can a Computer Improve a Layout by Swapping Departments?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r18inde.html">← 18·inde how high should a bench be, and how far should a worker reach?</a><a href="r18inde3.html">next: 18·inde3 which way should a picker walk through the aisles? →</a></p>
+  <div class="tags"><span class="tag vcls">layout and handling</span><span class="tag inde">18·inde2 · industrial engineering</span></div>
+  <h1>Can a Computer Improve a Layout by Swapping Departments?</h1>
+  <p data-pid="29291d">Can a computer improve a layout by swapping departments? 5logi5 scored a row of rooms by trips times distance and swapped two at a time while the score fell. On a real floor the departments sit on a plan, each at a point, and trucks drive along aisles at right angles. This page finds each department’s point and the aisle distance between them, lets a program try every swap and take the best, sets the whole as the problem of putting n departments in n sites, bounds its best answer from below, and then sizes the aisles from a fork truck’s turning circle and the racks, bays and staging lanes from the pallets they hold. It uses rung 18’s coordinates, distances and circles.</p>
+  <p class="gesture" data-pid="5b7b57">Turn every department into a point and every move into a distance along the aisles; then the layout is a number, and a swap is a change in that number. A swap that lowers it is taken, but a layout no swap improves is only a local best, so compare it with a bound that no layout can beat.</p>
+</header>
+
+<section class="class step" data-step="18inde21">
+  <h2 class="sthead"><span class="stno">18inde21</span>Each Department as a Point, and the Distance Along the Aisles</h2>
+  <p data-pid="56fb6a">Claire plans a small fabrication shop in a building 60 m by 40 m. It has five departments, each a bay 20 m square: a store (S), machining (M), welding (W), assembly (A) and dispatch (D). The sixth bay holds offices. Every day she counts the pallet loads a fork truck carries between each pair, both ways together.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>pair</th><th>S W</th><th>S A</th><th>S D</th><th>M A</th><th>W A</th><th>W D</th><th>A D</th></tr>
+    <tr><th>loads a day</th><td>25</td><td>40</td><td>30</td><td>30</td><td>25</td><td>40</td><td>25</td></tr>
+  </table></div>
+  <p data-pid="926e41">From here on, a department’s <i>centre</i> is the average point of its floor: for a rectangle, where its diagonals meet, the midpoint of each (18g3). For a department of two rectangles, it is the average of their centres weighted by their areas (5stat6).</p>
+  <pre class="lines" data-k="ember" data-label="this page: an L-shaped weld shop">
+40 \times 20 \text{ about } (20, 10):\ 800 \text{ m}^2 @@ 
+20 \times 20 \text{ about } (10, 30):\ 400 \text{ m}^2 @@ 
+\htmlClass{new}{\Big(\tfrac{800 \cdot 20 + 400 \cdot 10}{1200},\ \tfrac{800 \cdot 10 + 400 \cdot 30}{1200}\Big) \approx (16.7,\ 16.7)} @@ weighted by area
+  </pre>
+  <p data-pid="a52ee1">Trucks drive along aisles that run across and along the building, so the distance between two centres is the run across plus the run along, not the straight line of 18a2. From here on, that is the <i>aisle distance</i>. It is never less than the straight distance, by the triangle inequality (18b2), and equal only when the two centres lie on one aisle line.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two centres, two distances">
+(50, 10) \text{ to } (10, 30) @@ welding to assembly, first plan
+|50 - 10| + |10 - 30| = 60 @@ aisle distance
+\htmlClass{new}{\sqrt{40^2 + 20^2} \approx 44.7} @@ straight, through the walls
+  </pre>
+  <p data-pid="edd1ea">Centre technique: <b>place each department by its centre, the area-weighted average of the centres of the rectangles it is made of; measure between centres by the aisle distance, the run across plus the run along, when trucks follow aisles at right angles; then a layout’s cost is the sum over every pair of loads times aisle distance, the trip score of 5logi5 on a plan.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·inde2.1.1</span><span class="ph understand">understand</span>How is a department reduced to one point, and why is the distance between two such points measured along the aisles rather than straight?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18inde22">
+  <h2 class="sthead"><span class="stno">18inde22</span>Try Every Swap, Take the Best, Repeat</h2>
+  <p data-pid="ecce56">Claire’s first plan puts the store, machining and welding along the bottom row at (10, 10), (30, 10) and (50, 10), and assembly and dispatch above the first two at (10, 30) and (30, 30). Its cost is 7800 load-metres a day. A program tries each of the ten swaps of two departments and works out each new cost.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the program’s rounds">
+\text{start: } 7800 @@ S, M, W below; A, D above
+\text{round 1: swap M, D} \to 6300 @@ best of ten
+\text{round 2: swap M, A} \to 6100 @@ best of ten
+\htmlClass{new}{\text{round 3: no swap below } 6100} @@ the program stops
+  </pre>
+  <p data-pid="8b292e">From here on, a <i>local best</i> is a layout that no swap of two departments improves. Each round takes the swap that saves most, not the first one that saves anything. Claire’s bays are all one size, so two departments simply trade centres. Where areas differ, the program swaps only departments of equal area or with a shared wall, estimates the saving as if they traded centres, then redraws both shapes, finds their true centres and checks the cost again before keeping the swap.</p>
+  <p data-pid="682f0b">Swap-search technique: <b>score the layout from the centres; try every swap of two departments that are equal in area or share a wall, estimating each new cost as if they traded centres; take the swap that saves most, redraw, rescore from the true centres, and repeat until no swap saves; the result is a local best, so run again from other starting layouts and keep the cheapest.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·inde2.2.1</span><span class="ph understand">understand</span>Why does a program that keeps taking the best swap stop at a layout that may not be the best, and what does it do when departments differ in area?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18inde23">
+  <h2 class="sthead"><span class="stno">18inde23</span>Every Department in Every Site</h2>
+  <p data-pid="b24a16">Claire wants to know whether 6100 is the best her five bays allow. Five departments go into five sites in 5! = 120 ways (4k11), each with its own cost. From here on, the <i>placing problem</i> is: given the loads between every pair of departments and the distance between every pair of sites, put one department in each site so that the sum of loads times distances is least.</p>
+<div class="eqline c6" data-tex="\text{cost} = \textstyle\sum_{i&lt;j} f_{ij}\, d_{p(i)\,p(j)}"></div>
+  <p data-pid="790b8b">Here f is the loads, d the distances and p the placing. The count of placings, n!, outgrows every power of n, and for twenty departments it is more than two million million million. So a bound is worth having. Her seven loads, from most to least, are set against the ten site distances, from least to most, and the seven smallest products added.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a bound below every placing">
+40, 40, 30, 30, 25, 25, 25 @@ loads, most first
+20, 20, 20, 20, 20, 40, 40, \ldots @@ site distances, least first
+800 + 800 + 600 + 600 + 500 + 1000 + 1000 @@ 
+\htmlClass{new}{= 5300 < 6100} @@ the bound
+  </pre>
+  <p data-pid="26d953">Why it holds: every placing gives each loaded pair a different pair of sites. If a larger load sits on a longer distance than a smaller load, trading their distances cannot raise the sum, since f₁ ≥ f₂ and d₁ ≥ d₂ give f₁d₂ + f₂d₁ ≤ f₁d₁ + f₂d₂. Trade until the loads and distances run in opposite orders, and the sum is the bound. The gap of 800 says a better layout may exist. Claire starts the program again from assembly in the middle of the bottom row, and it finds 5300: store and dispatch on the left, machining on the right, welding above assembly. It meets the bound, so nothing beats it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why trading distances helps">
+(f_1 - f_2)(d_1 - d_2) \ge 0 @@ both differences one sign
+\htmlClass{new}{f_1 d_2 + f_2 d_1 \le f_1 d_1 + f_2 d_2} @@ multiply out and collect
+  </pre>
+  <p data-pid="e02c33">Placing technique: <b>to place n departments in n sites, the cost is the sum over pairs of loads times the distance between their sites; there are n! placings, too many to try for any large n; a lower bound is the sum of the loads, largest first, times the site distances, smallest first; a layout that meets the bound is the best, and one that does not leaves a gap that only better searching or a better bound can close.</b> Exact answers for a few dozen departments still take very long searches.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·inde2.3.1</span><span class="ph understand">understand</span>What lower bound holds for every way of placing departments in sites, and what does it prove when a found layout meets it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18inde24">
+  <h2 class="sthead"><span class="stno">18inde24</span>Aisle Width From the Truck’s Turning Circle</h2>
+  <p data-pid="7048a6">Mike plans the pallet racks for the shop’s store. A counterbalance fork truck steers by its rear wheels, so when it turns it swings about a point on the line of its front axle, and its rear corner sweeps a circle about that point. To put a load into a rack it must turn square to the rack face within the aisle.</p>
+  <p data-pid="f751cf">From here on, the <i>turning radius</i> is the radius of the circle swept by the truck’s outermost rear corner. Squared to the rack with its load at the rack face, the truck’s turning point stands the axle-to-fork distance plus the load’s length out from the rack. As it turns away to drive along the aisle, the rear corner swings round to the far side, out to the turning radius beyond that point.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a counterbalance truck with a pallet">
+\text{turning radius } 2.0 \text{ m} @@ from the maker
+\text{front axle to fork face } 0.45 \text{ m} @@ 
+\text{pallet length } 1.2 \text{ m},\ \text{clearance } 0.2 \text{ m} @@ 
+\htmlClass{new}{2.0 + 0.45 + 1.2 + 0.2 = 3.85 \text{ m}} @@ the aisle
+  </pre>
+  <p data-pid="e6ee54">A reach truck carries its load back between two legs, so its fork face sits behind the front wheels and its aisle is about 2.7 to 2.9 m. A truck whose forks alone turn on a head at the top of the mast need not turn in the aisle at all and works in about 1.6 to 1.8 m, but it costs more and needs a guide rail or wire in the floor.</p>
+  <p data-pid="3ccb4d">Aisle technique: <b>a truck turning into a rack swings about its turning point, and its rear sweeps a circle of the turning radius; the aisle must hold that radius, plus the distance from the turning point forward to the fork face, plus the load’s length, plus a clearance; trucks that pull the load back between their legs, or turn only their forks, work in narrower aisles at a higher price.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·inde2.4.1</span><span class="ph understand">understand</span>Which lengths add up to the width of an aisle in which a fork truck turns into a rack, and why does each one count?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18inde25">
+  <h2 class="sthead"><span class="stno">18inde25</span>Bays, Modules and Staging Lanes</h2>
+  <p data-pid="0696ae">Mike’s racks hold pallets 0.8 m wide and 1.2 m deep. A rack bay is the space between two uprights, with beams across; pallets stand on the beams with a gap of 75 mm at each side, between pallets and next to the uprights. The racks stand back to back in pairs, with a narrow gap between the pairs for air and sprinkler water.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one bay and one module">
+3 \times 0.8 + 4 \times 0.075 = 2.7 \text{ m} @@ beam for three pallets
+\text{module} = 0.1 + 1.2 + 3.85 + 1.2 + 0.1 = 6.45 \text{ m} @@ across: half gap, rack, aisle, rack, half gap
+\tfrac{2 \times 3 \times 5}{6.45 \times 2.8} \approx 1.7 @@ pallets a m², five levels
+\htmlClass{new}{\text{reach truck: } \tfrac{30}{5.4 \times 2.8} \approx 2.0} @@ aisle 2.8 m
+  </pre>
+  <p data-pid="dcb4dd">From here on, a <i>module</i> is the strip of floor that repeats across the store: one aisle and the two rack faces it serves. Narrowing the aisle from 3.85 m to 2.8 m stores a fifth more on the same floor, which pays only if the dearer trucks cost less than the floor saved.</p>
+  <p data-pid="7faa80">At the dock, loads wait on the floor in lanes behind each door. A trailer 13.6 m long carries 33 such pallets, three across and eleven deep, so each door needs a lane for 33. With 10 cm gaps a pallet takes about 1.3 m by 0.9 m; four across fit a door spacing of 4 m, and 33 need nine rows.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one staging lane">
+9 \times 1.3 \approx 11.7 \text{ m deep} @@ four across, nine rows
+\htmlClass{new}{11.7 + 3.85 \approx 15.6 \text{ m from the dock face}} @@ with the truck aisle behind
+  </pre>
+  <p data-pid="596b5f">Module technique: <b>size a rack bay from the pallets on its beams plus the side gaps, a module from the aisle plus the two rack depths plus the gaps between racks, and read storage as pallet places per square metre of module; size a staging lane at each door for one trailer’s load at the floor space of a pallet with its gaps, plus a truck aisle behind; then trade aisle width against the cost of narrower-aisle trucks.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·inde2.5.1</span><span class="ph understand">understand</span>How is a store’s floor sized from a rack bay, a module and a staging lane, and what does narrowing the aisle trade?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18inde26">
+  <h2 class="sthead"><span class="stno">18inde26</span>Moves to Watch Out For</h2>
+  <p data-pid="f5f334">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{distance} = \text{straight line between centres}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; trucks follow aisles at right angles; use the run across plus the run along (18inde21)
+\text{no swap helps, so this layout is the best}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it is a local best; start again elsewhere and compare with a bound (18inde23)
+\text{bound} < \text{found cost, so a better layout exists}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a bound only says nothing is lower; the gap may lie in the bound (18inde23)
+\text{aisle} = \text{truck width} + \text{load width}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a truck turning into a rack needs its turning radius, axle to fork face, load length and a clearance (18inde24)
+\text{narrowest aisle always best}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; more pallets a square metre, but dearer trucks and guides (18inde25)
+\text{swap unequal departments by trading centres}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; only equal or bordering ones; redraw and find the true centres before keeping it (18inde22)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·inde2.6.1</span><span class="ph understand">understand</span>Which move above takes a local best for the best, and what two things would show whether it is?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">18·inde2.7.1</span><span class="tagq">do</span>Draw a shop of five or six departments on coordinates, count the loads between them, find the centres and the aisle distances, and run the swap search by hand for two rounds.</div>
+  <div class="chq"><span class="chid">18·inde2.7.2</span><span class="tagq">make</span>Make a store plan for a stated number of pallet places: choose the truck, size the aisle, the bays and the modules, and size the staging lanes for the doors.</div>
+  <div class="chq"><span class="chid">18·inde2.7.3</span><span class="tagq">converse</span>A layout that meets the lower bound is the best. Say whether the best layout must always meet the bound, and find a small case that shows it.</div>
+  <div class="chq"><span class="chid">18·inde2.7.4</span><span class="tagq">edge</span>Find what the swap search does when two departments have no loads with any others, and what that says about where they should go.</div>
+  <div class="chq"><span class="chid">18·inde2.7.5</span><span class="tagq">open</span>Large placing problems are still solved only approximately. Say how you would judge, for a real plant, whether the time spent searching for a better layout is worth what it could save.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r18inde.html">← 18·inde · how high should a bench be, and how far should a worker reach?</a><a href="r18inde3.html">18·inde3 · which way should a picker walk through the aisles? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="075a7d">The swap search is <b>CRAFT</b>, the <b>Computerized Relative Allocation of Facilities Technique</b>, a <b>pairwise exchange</b> or <b>steepest descent</b> method; the table of loads is the <b>from-to chart</b>, a centre is a <b>centroid</b>, and the aisle distance is the <b>rectilinear</b> or <b>Manhattan distance</b>. A local best is a <b>local optimum</b>. The placing problem is the <b>quadratic assignment problem</b>, and the sorted-products bound is a simple form of the <b>Gilmore-Lawler bound</b>, resting on the <b>rearrangement inequality</b>. A counterbalance truck is a <b>counterbalance forklift</b>, its aisle for stacking square to the rack the <b>right-angle stacking aisle width</b>, a reach truck a <b>reach truck</b>, and a truck that turns only its forks a <b>turret truck</b> working in a <b>very narrow aisle</b>. A rack is <b>adjustable pallet racking</b>, its gap between back-to-back rows the <b>flue space</b>, and the waiting area at a door the <b>staging area</b>. The whole subject is <b>facility layout</b> or <b>plant layout study</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="75d4fa">Tjalling Koopmans and Martin Beckmann stated the placing problem in 1957, for setting plants in places. Gordon Armour and Elwood Buffa published the swap search in 1963, and it became CRAFT with Thomas Vollmann in 1964. Paul Gilmore in 1962 and Eugene Lawler in 1963 gave the bounds from sorting. Sartaj Sahni and Teofilo Gonzalez showed in 1976 that even a close approximation to the best placing is as hard as the hardest search problems. Fork trucks with lifting masts spread through factories and stores in the 1920s and after, and the wooden pallet with them.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

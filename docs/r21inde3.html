@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·inde3 · How Much Can a Conveyor Carry?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21inde2.html">← 21·inde2 how hard may someone push a cart or squeeze a tool?</a><a href="r21inde4.html">next: 21·inde4 how does a recycling plant sort a mixed stream? →</a></p>
+  <div class="tags"><span class="tag vcls">layout and handling</span><span class="tag inde">21·inde3 · industrial engineering</span></div>
+  <h1>How Much Can a Conveyor Carry?</h1>
+  <p data-pid="425965">How much can a conveyor carry? A quarry belt, a screw under a cement silo, a bucket elevator in a feed mill and a shaking trough under a foundry’s castings each move a steady stream, and each has a limit set by its parts: how much load sits on each metre, how fast it runs, and what force the drive must give to lift it and to beat the rubbing. This page adds the forces as arrows (21phys1), splits weight along a slope (21phys2), uses the pull of turning, v²/r (21phys3), and the thrown path (21phys6), with 9inde26’s load per metre and 12mech26’s ramp wound round a screw.</p>
+  <p class="gesture" data-pid="b14e88">Capacity is the load on each metre times the speed. Power is the force along the path times the speed: the weight’s part up the slope, and a share of everything that presses on the rollers. Where the stream turns or is shaken, ask what pull the load needs to follow the machine, and what part of its weight can give it; where the weight cannot, the load leaves and flies.</p>
+</header>
+
+<section class="class step" data-step="21inde31">
+  <h2 class="sthead"><span class="stno">21inde31</span>Load per Metre Times Speed</h2>
+  <p data-pid="319304">Mike runs a belt conveyor that carries crushed stone from a quarry’s crusher to its stockpile. A rubber belt, with layers of fabric inside to carry the pull, rides on sets of three rollers, from here on <i>idlers</i>. The two side rollers of each set tilt up at 35°, so the belt sags into a trough, and the stone heaps up above the trough’s edges. A motor and gearbox turn the head pulley, which drives the belt; the tail pulley turns it back, and a weight hung on a pulley in the return run keeps the belt taut.</p>
+  <p data-pid="ae83e9">Each second the belt carries the stone lying on a length of belt equal to its speed. The stone’s cross-section is set by the belt’s width, the trough’s angle and how steeply the heap stands, and makers tabulate it. Mike’s belt is 1 m wide.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s belt">
+A \approx 0.1 \text{ m}^2 @@ cross-section, from the table
+A\,v = 0.1 \times 2.5 = 0.25 \text{ m}^3/\text{s} @@ belt at 2.5 m/s
+0.25 \times 1600 = 400 \text{ kg/s} @@ stone heaped at 1600 kg/m³
+\htmlClass{new}{400 \times 3600 = 1440 \text{ t/h}} @@ 
+  </pre>
+  <p data-pid="5ae7cb">From here on, the <i>load per metre</i> is the mass on each metre of belt: the mass rate over the speed, here 400 over 2.5, or 160 kg/m. For boxes or parcels at a steady spacing the count is simpler: they pass at the speed over the spacing, so a belt at 1.5 m/s with a parcel every 0.75 m passes two a second.</p>
+  <p data-pid="e0ac9f">A faster belt carries more, but stone bounces and spills where it is loaded, fine dust blows off, and the belt and idlers wear faster, so stone belts are rarely run much past a few metres a second; a wider belt or a deeper trough is the other way up.</p>
+  <p data-pid="c36b73">Belt-capacity technique: <b>a belt carries a volume each second equal to its load’s cross-section times its speed, and a mass equal to that times the bulk density; the load per metre is the mass rate over the speed; units at a steady spacing pass at the speed over the spacing; capacity is raised by a wider belt, a deeper trough or a faster belt, the speed being held down by spillage, dust and wear.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·inde3.1.1</span><span class="ph understand">understand</span>What sets how many tonnes an hour a belt carries, and why is a wider or deeper belt often chosen over a faster one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21inde32">
+  <h2 class="sthead"><span class="stno">21inde32</span>Power to Lift and to Roll</h2>
+  <p data-pid="52a745">Mike’s belt runs 200 m and rises 20 m, so the sine of its angle is 0.1. Draw the arrows on the stone (21phys7): its weight splits into a part along the belt, pulling it back down, and a part across it, pressing on the idlers (21phys2). The belt must pull the stone up against the first part.</p>
+  <p data-pid="a1a0ea">Every idler also resists: its bearings turn, the belt flexes over each set, and the stone heaves as it passes. Designers lump these into a share of the weight pressing on the idlers, from here on the <i>roll share</i>, about 0.02 for a well-kept belt. What presses is the stone’s across part, plus the belt’s two runs and the turning parts of the idlers, about 60 kg for each metre of conveyor here.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the pull at the head pulley">
+q\,L\,g = 160 \times 200 \times 9.8 = 313\,600 \text{ N} @@ stone on the belt
+\text{lift: } 313\,600 \times 0.1 \approx 31\,400 \text{ N} @@ the part along
+\text{roll: } 0.02 \times 200 \times 9.8 \times (159 + 60) @@ q cos θ plus moving parts
+\approx 8\,600 \text{ N} @@ 
+\htmlClass{new}{(31\,400 + 8\,600) \times 2.5 = 100 \text{ kW}} @@ pull times speed
+  </pre>
+  <p data-pid="ab57bd">The lift alone is 400 kg/s times g times the 20 m rise, 78 kW, the same answer by energy. The belt’s own weight is lifted on the top run and lowered on the return, so it adds only to the rubbing. Through a gearbox and coupling that keep about 0.9 of the motor’s power, the motor must give 111 kW, and Mike fits the next size up, 132 kW, which also gives the extra to start a loaded belt.</p>
+  <p data-pid="ba81f0">The slope has its own limit. A lump slides back when the tangent of the angle passes its grip (21phys2), but round lumps roll back sooner, so crushed stone is rarely carried up more than about 18°. Steeper lifts need belts with cleats or walls, or the buckets of footing 4.</p>
+  <p data-pid="8c52d0">Belt-power technique: <b>the drive’s pull is the load’s weight part along the slope, q L g sin θ, plus the roll share of everything pressing on the idlers, f L g (q cos θ + the moving parts per metre); the power is that pull times the speed, divided by the drive’s efficiency; the lift part times the speed equals the mass rate times g times the rise, and the belt’s own weight adds only to the rubbing, since it goes up one run and down the other.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·inde3.2.1</span><span class="ph understand">understand</span>Which arrows does the drive of a rising belt have to match, and why is the belt’s own weight not counted as lifted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21inde33">
+  <h2 class="sthead"><span class="stno">21inde33</span>A Ramp Wound Round a Shaft: the Screw Conveyor</h2>
+  <p data-pid="e5d18c">Joy’s plant draws cement from the bottom of a silo to a mixer through a screw conveyor: a steel helix, from here on the <i>flight</i>, welded round a pipe shaft, turning in a U-shaped trough with a cover. Bearings hung from the trough hold the long shaft every few metres. The trough is filled only to a set share, so the cement does not bury those bearings, and the drive sits at the outlet end, so the shaft is pulled, not pushed.</p>
+  <p data-pid="cfb2a0">Each turn moves the filled part of one pitch of trough forward by one pitch. The flight here is 0.3 m across on a shaft of 0.09 m, with a pitch equal to its width, turning once a second, and the trough is filled to 0.3.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s screw">
+\tfrac{\pi}{4}(0.3^2 - 0.09^2) \approx 0.0643 \text{ m}^2 @@ the ring the flight sweeps
+0.0643 \times 0.3 \times 0.3 \times 1 \approx 0.0058 \text{ m}^3/\text{s} @@ fill, pitch, turns
+\htmlClass{new}{0.0058 \times 3600 \times 1.2 \approx 25 \text{ t/h}} @@ cement at 1.2 t/m³
+  </pre>
+  <p data-pid="493987">Why does the cement move along at all? Unroll the flight at a radius r: it is a ramp rising one pitch p over a length 2πr, so it leans at an angle α with tan α = p/(2πr). The flight pushes a grain square to its face, and rubbing on the face tilts that push by the angle whose tangent is the grip (21phys7). The grain, held from turning by its weight and the trough, is the nut of 12mech26’s screw jack, and the exact rule that page left to rung 21 is the share of the work that moves it along.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the flight’s lean, grip 0.5, so φ ≈ 26.6°">
+\text{share} = \tfrac{\tan\alpha}{\tan(\alpha + \varphi)} @@ 
+\text{rim: } \tan\alpha = \tfrac{0.3}{2\pi \times 0.15},\ \alpha \approx 17.7^\circ:\ 0.33 @@ 
+\text{shaft: } \alpha \approx 46.7^\circ:\ 0.32 @@ 
+\htmlClass{new}{\text{best at } \alpha = 45^\circ - \tfrac{\varphi}{2} \approx 31.7^\circ:\ 0.38} @@ slope of the share is 0 (21l3)
+  </pre>
+  <p data-pid="340acd">So two thirds of the shaft’s work goes into dragging cement round and rubbing it on the trough. That is why a screw draws far more power than the move needs, and why it mixes as it carries. Tilt the screw upward and more cement falls back over the flight, so makers cut the capacity steeply for a tilt; flights of half the pitch are used on steep runs and under bins, where a screw that takes an even bite along its length draws the bin down evenly and feeds at a rate set by its turns.</p>
+  <p data-pid="423696">Screw-conveyor technique: <b>a screw moves the filled share of one pitch of its trough forward each turn, so its volume rate is the swept ring times the fill share times the pitch times the turns per second; at radius r the flight leans at tan α = p/(2πr), and with the grip’s angle φ only tan α / tan(α + φ) of the shaft’s work moves the load along, the rest dragging it round; screws are chosen because they are closed, simple and meter by their turns, and their capacity falls when tilted.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·inde3.3.1</span><span class="ph understand">understand</span>What fixes how much a screw conveyor moves in one turn, and why does the lean of its flight decide how much of the shaft’s work is spent moving the load along?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21inde34">
+  <h2 class="sthead"><span class="stno">21inde34</span>Buckets Flung Over the Head Pulley</h2>
+  <p data-pid="21abe3">Claire’s feed mill lifts wheat 30 m in a bucket elevator: a belt with steel buckets bolted on at a steady spacing runs up and down inside a tall casing. At the bottom, the buckets scoop the grain from a pit; at the top they turn over a driven head pulley and empty into a spout. A belt cannot carry grain straight up; buckets can.</p>
+  <p data-pid="ae5524">The buckets here hold 2.5 litres, filled to 0.75, every 0.3 m. The head pulley is 0.6 m across and turns once a second, so the belt runs at 2π times 0.3, about 1.88 m/s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: capacity, buckets at a spacing">
+\tfrac{1.88}{0.3} \approx 6.3 \text{ buckets a second} @@ speed over spacing
+6.3 \times 2.5 \times 0.75 \approx 11.8 \text{ L/s} @@ 
+\htmlClass{new}{11.8 \times 3.6 \times 0.75 \approx 32 \text{ t/h}} @@ wheat at 0.75 t/m³
+  </pre>
+  <p data-pid="b6553e">The grain in a bucket rides round the head pulley at r = 0.4 m from its centre, where the bucket’s load sits. To follow that circle it needs a pull of v²/r toward the centre (21phys3). The bucket can push the grain outward but cannot pull it in; only the weight’s part toward the centre can, g cos θ at an angle θ past the top. Where that falls short, the grain leaves. From here on, the <i>throw ratio</i> is v²/(gr).</p>
+  <pre class="lines" data-k="ember" data-label="this page: where the wheat leaves">
+v = 2\pi \times 0.4 \times 1 \approx 2.51 \text{ m/s} @@ at the load
+\tfrac{v^2}{g r} = \tfrac{6.31}{9.8 \times 0.4} \approx 1.61 > 1 @@ thrown at the top
+\text{drop at } 0.5 \text{ m out: } \tfrac{9.8 \times 0.25}{2 \times 6.31} \approx 0.19 \text{ m} @@ thrown path (21phys6)
+\htmlClass{new}{\text{ratio } 1:\ \tfrac{1}{2\pi}\sqrt{\tfrac{g}{r}} \approx 0.79 \text{ turns a second}} @@ the slowest that throws
+  </pre>
+  <p data-pid="f7403b">Above a ratio of 1, the grain flies off the top of the turn, and the spout’s lip is set under its thrown path. Below 1, it stays until cos θ falls to the ratio, at 60° past the top for a ratio of one half, and then spills down. Slow elevators that work this way use buckets set close together with fronts that act as chutes for the next one, and suit grains that must not be broken. Too fast, and grain overshoots the spout or is flung back down the casing.</p>
+  <p data-pid="5587b7">Bucket-discharge technique: <b>an elevator carries the bucket volume times its fill times the speed over the spacing; round the head pulley the load at radius r needs v²/r toward the centre, which only the weight’s part g cos θ can give, so it leaves where g cos θ falls below v²/r: at the top, on a thrown path, when the throw ratio v²/(gr) passes 1, and at cos θ = v²/(gr) past the top when it does not; the head speed is chosen for the discharge, and the spout set under the path.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·inde3.4.1</span><span class="ph understand">understand</span>Why does the load leave a bucket where the weight’s part toward the centre falls below the pull the turn needs, and how does the head speed decide where that happens?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21inde35">
+  <h2 class="sthead"><span class="stno">21inde35</span>A Trough That Throws</h2>
+  <p data-pid="60bdde">Terry’s foundry carries hot castings, still crusted with sand, from the shakeout on a vibrating conveyor: a steel trough on leaf springs that all lean at β = 30° from the deck, shaken by a crank along the line of the springs. The trough moves forward and up, then back and down, so a stroke has a part along the deck and a part across it. Nothing rolls or rubs under the load, sharp or hot parts cannot cut or burn a belt, and sand falls through screens in the deck.</p>
+  <p data-pid="b260ce">The trough moves A sin ωt along the springs’ line, with A half the stroke, so its part across the deck is A sin β sin ωt. Taking the slope twice (21g), its acceleration across is −Aω² sin β sin ωt. A casting rests on the deck only while the deck can push it; when the deck drops away faster than gravity can follow, the casting is left in the air. From here on, the <i>throw number</i> is the deck’s greatest downward acceleration over g.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s trough, half-stroke 4 mm at 12.5 Hz">
+\omega = 2\pi \times 12.5 \approx 78.5 \text{ /s} @@ 
+A\omega^2 \sin\beta = 0.004 \times 6169 \times 0.5 \approx 12.3 \text{ m/s}^2 @@ 
+\Gamma = \tfrac{12.3}{9.8} \approx 1.26 @@ throw number
+\text{leaves at } \sin\omega t = \tfrac{1}{1.26}:\ \omega t \approx 0.92 @@ arcsin (21m2)
+\htmlClass{new}{A\omega\cos\beta\cos\omega t \approx 0.17 \text{ m/s}} @@ forward speed at take-off
+  </pre>
+  <p data-pid="89373e">At take-off the casting carries the trough’s forward speed at that moment, about 0.17 m/s, ten metres a minute, a fair guess at how fast the stream moves. Below a throw number of 1 the part never leaves and moves only if it slips on the deck; makers run conveyors from just above 1 to about 3, since a hard shake lands parts at random points of the cycle and the stream grows rough and loud. An electromagnetic feeder shaking at 50 Hz has four times the ω, so it gets the same throw from a sixteenth of the stroke.</p>
+  <p data-pid="1723cf">Throw technique: <b>a trough shaken A sin ωt along a line at β to its deck accelerates across the deck by up to Aω² sin β, so a part leaves the deck when sin ωt reaches 1/Γ, with Γ = Aω² sin β / g, the throw number, using g cos α for a deck tilted at α; it takes off with the trough’s forward speed Aω cos β cos ωt at that moment, which estimates the conveying speed; for the same throw the stroke goes as one over the square of the frequency.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·inde3.5.1</span><span class="ph understand">understand</span>When does a part on a shaken trough leave the deck, and why does the same throw need a much shorter stroke at a higher frequency?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21inde36">
+  <h2 class="sthead"><span class="stno">21inde36</span>Moves to Watch Out For</h2>
+  <p data-pid="3daa33">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{capacity} = \text{width} \times \text{speed} \times \text{density}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the load’s cross-section counts, set by the trough and the heap (21inde31)
+\text{drive power} = \text{lift power}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the roll share of everything on the idlers adds a fifth or more (21inde32)
+\text{the belt’s own weight is lifted too}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it goes up one run and down the other; it adds only rubbing (21inde32)
+\text{screw output} = \text{full bore} \times \text{pitch} \times \text{turns}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the trough is filled to a share, and the shaft takes its room (21inde33)
+\text{faster head pulley, cleaner discharge}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; past the throw ratio the grain overshoots; set the spout under the path (21inde34)
+\text{harder shake, faster stream}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a high throw number lands parts at random points of the cycle (21inde35)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·inde3.6.1</span><span class="ph understand">understand</span>Which move above prices a conveyor’s drive as if only the lift mattered, and what else must the drive pay for?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·inde3.7.1</span><span class="tagq">do</span>Choose a bulk material, a belt width and a rise, find the speed that carries a rate you set, and find the motor size, with a roll share and drive efficiency of your choosing.</div>
+  <div class="chq"><span class="chid">21·inde3.7.2</span><span class="tagq">make</span>Make up a screw conveyor with a flight width, a shaft and a pitch, and find the lean of its flight at the rim and at the shaft and the share of work that moves the load at each.</div>
+  <div class="chq"><span class="chid">21·inde3.7.3</span><span class="tagq">converse</span>A grain that is thrown at the top of a head pulley has a throw ratio above one. Decide whether a throw ratio above one is enough to make a bucket empty cleanly into its spout, and give a reason.</div>
+  <div class="chq"><span class="chid">21·inde3.7.4</span><span class="tagq">edge</span>Say what happens to a vibrating conveyor’s stream as its throw number falls toward one, and what happens to a rising belt’s power as its slope approaches the angle where lumps roll back.</div>
+  <div class="chq"><span class="chid">21·inde3.7.5</span><span class="tagq">open</span>A screw spends much of its work dragging the load round. Say how you would measure how much of a screw’s power goes into moving the load along, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21inde2.html">← 21·inde2 · how hard may someone push a cart or squeeze a tool?</a><a href="r21inde4.html">21·inde4 · how does a recycling plant sort a mixed stream? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="dc85a0">The machine of footings 1 and 2 is a <b>belt conveyor</b> with a <b>troughed belt</b> on <b>carrying idlers</b> and <b>return idlers</b>; the side rollers’ angle is the <b>troughing angle</b>, the heap’s the <b>surcharge angle</b>, the weight that keeps the belt taut a <b>gravity take-up</b>, and the head pulley the <b>drive pulley</b>. The roll share is the <b>artificial friction coefficient</b> f of the standards <b>DIN 22101</b> and <b>ISO 5048</b>, and design tables for capacity come also from <b>CEMA</b>. Ribbed belts for steep runs are <b>cleated belts</b> and <b>sidewall belts</b>. The machine of footing 3 is a <b>screw conveyor</b> or <b>auger</b>, its helix the <b>flighting</b>, its lean the <b>helix angle</b> or <b>lead angle</b>, the grip’s angle the <b>friction angle</b>, the bearings <b>hanger bearings</b>, the fill share the <b>trough loading</b>, and the share of work the <b>efficiency of a power screw</b>; one under a bin is a <b>screw feeder</b>. Footing 4’s machine is a <b>bucket elevator</b>, its casing the <b>leg</b>, its bottom the <b>boot</b>; throwing at the top is <b>centrifugal discharge</b>, spilling from close-set buckets <b>continuous discharge</b>, and the throw ratio relates to the <b>pole distance</b>, gr²/v². Footing 5’s is a <b>vibratory conveyor</b> or <b>vibrating feeder</b>, its springs <b>leaf springs</b> set at a <b>throw angle</b>, and Γ the <b>throw number</b> or <b>machine number</b>; one driven by an unbalanced shaft is a <b>brute-force</b> conveyor, one by a magnet an <b>electromagnetic vibratory feeder</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="086ac2">The screw for lifting water is credited to Archimedes in the third century BC. Oliver Evans built a flour mill in Delaware in the 1780s in which bucket elevators and screw conveyors moved the grain with no hand carrying. Thomas Robins designed troughed belt conveyors in the 1890s, first for ore handling, and Richard Sutcliffe put belt conveyors underground in coal mines in Britain about 1905.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·inde · How Long Does a Rotary Table Rest at Each Station?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21chme.html">← 21·chme why does powder stick in a hopper?</a><a href="r21inde2.html">next: 21·inde2 how hard may someone push a cart or squeeze a tool? →</a></p>
+  <div class="tags"><span class="tag vcls">assembly lines</span><span class="tag inde">21·inde · industrial engineering</span></div>
+  <h1>How Long Does a Rotary Table Rest at Each Station?</h1>
+  <p data-pid="b9fcbb">How long does a rotary table rest at each station? An automatic assembler for small parts is often a round table carrying nests, with a work station at each stop round its rim: one feeds a part, one presses, one screws, one checks, one unloads. The table turns one step, rests while every station works, and turns again. This page splits each cycle into the turn and the rest, finds the angles of the slotted wheel that has turned such tables for a century and how fast it swings, replaces it with a cam that turns the table smoothly, chooses between a round table, a straight line and a loop, and times the arm that picks each part up and sets it in its nest.</p>
+  <p class="gesture" data-pid="ecef45">A cycle is a turn plus a rest, and the slowest station sets the rest. Make the turn short without a knock: read its angles with sine and cosine, its speed and acceleration as slopes. Then ask how many stations, how big the parts, and whether every station must wait for the slowest; and fit every move that touches the nest inside the rest.</p>
+</header>
+
+<section class="class step" data-step="21inde1">
+  <h2 class="sthead"><span class="stno">21inde1</span>Index, Then Dwell</h2>
+  <p data-pid="215350">Mike’s plant builds small electric switches on a round table with eight nests and eight stations. The table turns an eighth of a turn, from here on the <i>index</i>, then stands locked while every station does its job, from here on the <i>dwell</i>. Station 1 drops a base into the nest, station 3 presses a contact in, station 5 screws a cover on, station 7 tests the switch, station 8 lifts it off.</p>
+  <p data-pid="74a937">Every station works at once, on a different switch, so the dwell must be as long as the slowest station needs. Mike’s slowest is the screwing station at 1.6 s. The index takes 0.6 s, and no station can work while the table moves.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s switch table">
+\text{cycle} = 0.6 + 1.6 = 2.2 \text{ s} @@ index plus dwell
+3600 / 2.2 \approx 1636 \text{ switches an hour} @@ one off at each cycle
+\htmlClass{new}{\text{split screwing: } 0.6 + 1.0 = 1.6 \text{ s}} @@ 2250 an hour
+  </pre>
+  <p data-pid="bfc497">Splitting the slowest job between two stations, one starting the screw and one driving it home, raises the rate by more than a third. Every switch still visits every station, so the table gives the same switch once per cycle whatever the number of stations.</p>
+  <p data-pid="c76792">Index-dwell technique: <b>a rotary indexing table’s cycle is its index time plus its dwell; every station works during the same dwell, so the dwell is set by the slowest station, and the rate is one part per cycle; to go faster, shorten the index or split the slowest job across two stations.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·inde.1.1</span><span class="ph understand">understand</span>Why does the slowest station set the dwell of an indexing table, and what two ways shorten its cycle?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21inde2">
+  <h2 class="sthead"><span class="stno">21inde2</span>The Slotted Wheel and Its Pin</h2>
+  <p data-pid="7a9c44">Joy maintains an older table turned by a slotted wheel. A driving disc turns steadily, and a pin on it, at radius a, enters one of the wheel’s six slots, swings the wheel a sixth of a turn, and leaves. While the pin is out, a raised curved lip on the disc sits in a hollow on the wheel and holds it still. From here on, the <i>slotted wheel</i> is this pair: driver and wheel.</p>
+  <p data-pid="005dc6">The pin must slide into the slot along the slot, or it would strike its side. So at entry the slot points at the pin, and the crank from the driver’s centre meets the slot at a right angle. The two centres, distance c apart, and the pin make a right triangle whose angle at the wheel is half the wheel’s step, π over n for n slots (21b5).</p>
+  <pre class="lines" data-k="ember" data-label="this page: a wheel with n slots">
+a = c\,\sin\tfrac{\pi}{n} @@ the pin’s radius
+\text{driver turns } \pi - \tfrac{2\pi}{n} \text{ while engaged} @@ the angle at the driver, twice
+\text{index share} = \tfrac{n - 2}{2n} @@ of each driver turn
+\htmlClass{new}{n = 6:\ \tfrac{4}{12} = \tfrac13} @@ n = 4: a quarter
+  </pre>
+  <p data-pid="85f247">Joy’s driver turns at 20 turns a minute, so each cycle takes 3 s: 1 s of index and 2 s of dwell. She cannot change that share without changing the number of slots; more slots give a longer share of index, never a shorter one.</p>
+  <p data-pid="c82034">Slot-angle technique: <b>for a slotted wheel of n slots, the pin enters along the slot, so the pin radius is the centre distance times sin(π/n), the driver turns through π − 2π/n while it drives, and the index is (n − 2)/(2n) of each driver turn, a quarter for four slots and a third for six; the share is fixed by the number of slots.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·inde.2.1</span><span class="ph understand">understand</span>Why must the pin of a slotted wheel enter along the slot, and what does that fix about the share of each turn spent indexing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21inde3">
+  <h2 class="sthead"><span class="stno">21inde3</span>How Fast the Slotted Wheel Swings</h2>
+  <p data-pid="4351de">Joy wants to know how fast the table swings. Put the crank angle α at zero when the pin points straight at the wheel’s centre, halfway through the index. The pin sits at a sin α across and a cos α along the line of centres, so the wheel’s angle β has a tangent of the across part over what is left of the line (21c3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the wheel’s angle">
+\tan\beta = \frac{a\sin\alpha}{c - a\cos\alpha} @@ 
+\alpha \text{ at entry} = \tfrac{\pi}{2} - \tfrac{\pi}{n}:\ \tan\beta = \tan\tfrac{\pi}{n} @@ a check, using a = c sin(π/n)
+\alpha \text{ small}:\ \beta \approx \tfrac{a}{c - a}\,\alpha @@ sin h / h → 1 (21f3)
+  </pre>
+  <p data-pid="69fb28">So at mid-index the wheel turns a/(c − a) times as fast as the driver. Its average over the index is its step over the driver’s angle, 2/(n − 2) times the driver’s. For six slots the peak is twice the average; for four, almost two and a half times.</p>
+  <pre class="lines" data-k="ember" data-label="this page: peak and average swing">
+n = 6:\ \tfrac{a}{c} = \tfrac12,\ \text{peak } 1,\ \text{average } \tfrac12 @@ times the driver
+\htmlClass{new}{n = 4:\ \tfrac{a}{c} \approx 0.707,\ \text{peak } 2.41,\ \text{average } 1} @@ 
+  </pre>
+  <p data-pid="d125a8">At entry the wheel starts from rest, but its acceleration jumps at once from nothing to its largest value: a sudden jump that 15mech3 heard as a knock. Slotted-wheel technique: <b>the wheel’s angle obeys tan β = a sin α / (c − a cos α); it starts and ends each index at rest, peaks at mid-index at a/(c − a) times the driver’s speed, and its acceleration jumps at entry and exit, so it knocks at speed; that limits slotted wheels to light, slow tables.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·inde.3.1</span><span class="ph understand">understand</span>Where in its index does a slotted wheel move fastest, and why does it knock as the pin enters even though it starts from rest?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21inde4">
+  <h2 class="sthead"><span class="stno">21inde4</span>A Cam That Turns the Table</h2>
+  <p data-pid="8dc2e5">Mike’s table is turned by a cam indexer. A steadily turning input shaft carries a cam shaped like a ridge wound round a drum. Rollers stand round the face of the output disc, which carries the table, and two of them always straddle the ridge. Where the ridge runs straight round the drum, the rollers are held still: the dwell. Where it twists across, it pushes the next roller along: the index.</p>
+  <p data-pid="365f0e">The designer chooses how much of each input turn the twist takes, any share, and its shape, by the method of 15mech4: choose the acceleration over the index and add up areas to get speed and angle. A smooth choice, with no jump in acceleration at either end (15mech5), runs quietly. The rollers are pressed against the ridge from both sides, so the table has no play at the stations.</p>
+  <p data-pid="a601f7">Shortening the index is not free. The table’s angle runs the same shape in less time. If the index time halves, every slope against time doubles, and the slope of the slope four times over (21l1). So the peak acceleration, and with it the twist the drive must give the table, grows as one over the index time squared.</p>
+  <pre class="lines" data-k="ember" data-label="this page: an eighth of a turn, on a smooth cam law">
+\text{peak acceleration} = C\,\tfrac{\Theta}{T^2} @@ Θ the step, T the index time
+C \approx 5.5,\ \Theta = \tfrac{\pi}{4},\ T = 0.6:\ \approx 12 \text{ rad/s}^2 @@ 
+\htmlClass{new}{T = 0.3:\ \approx 48 \text{ rad/s}^2} @@ four times
+  </pre>
+  <p data-pid="e9ded7">Cam-indexer technique: <b>a cam on a steadily turning input drives rollers on the output: a straight stretch of ridge holds the table locked for the dwell and a twisted stretch turns it for the index, in any share of the input turn and along a chosen smooth law; since the peak acceleration grows as one over the index time squared, the index is made only as short as the drive and the table’s parts can bear.</b> Where the dwell must change from job to job, a servo motor turns the table on a programmed law instead.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·inde.4.1</span><span class="ph understand">understand</span>What does a cam indexer let a designer choose that a slotted wheel does not, and why does halving the index time ask so much more of the drive?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21inde5">
+  <h2 class="sthead"><span class="stno">21inde5</span>Dial, Line or Carousel</h2>
+  <p data-pid="2841dd">Sarah must choose a machine to build a door lock of twenty parts, needing twenty-four stations. On a round dial each station takes a stretch of rim, from here on its <i>pitch</i>. With n stations at pitch p the rim is np, so the radius is np over 2π (21a3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: a dial big enough for the stations">
+n = 12,\ p = 0.3 \text{ m}:\ r = \tfrac{3.6}{2\pi} \approx 0.57 \text{ m} @@ 
+n = 24:\ r \approx 1.15 \text{ m} @@ twice the radius
+\htmlClass{new}{\text{area of floor} \times 4} @@ and a far heavier table
+  </pre>
+  <p data-pid="6e77b0">So Sarah looks at the other two layouts. On a straight line, the parts ride on carriers; either a beam lifts every carrier one pitch at once, from here on a <i>synchronous</i> line, or each carrier rides a belt and waits in a short queue at each station, an <i>asynchronous</i> line. Carriers must come back to the start, under the line or beside it. A carousel joins the line into a long loop, with stations down both straight sides and the carriers coming round the ends by themselves.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>layout</th><th>stations</th><th>when a station stops</th><th>best for</th></tr>
+    <tr><th>dial</th><td>few, up to about a dozen or two</td><td>all stop</td><td>small parts, short cycles</td></tr>
+    <tr><th>synchronous line</th><td>many</td><td>all stop</td><td>one product, even jobs</td></tr>
+    <tr><th>asynchronous line or carousel</th><td>many</td><td>others run on from their queues</td><td>uneven jobs, hand stations mixed in</td></tr>
+  </table></div>
+  <p data-pid="71af8f">Layout technique: <b>a dial packs few stations round a rim of length n times the pitch and moves them all at once, so it suits small parts and short cycles; for many stations, or large parts, a straight line or a closed loop of carriers is used, moved all together if the jobs are even, or each on its own with short queues between stations if they are uneven, so that a stop at one station does not stop the rest.</b> Sarah chooses a carousel with queues, since two of her stations are worked by hand.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·inde.5.1</span><span class="ph understand">understand</span>What limits the number of stations on a round dial, and when should carriers be moved each on its own rather than all together?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21inde6">
+  <h2 class="sthead"><span class="stno">21inde6</span>A Pick-and-Place Move, Timed</h2>
+  <p data-pid="f22f22">Randy sets up the arm that loads bases onto Mike’s table. It grips a base at the end of a feed track, lifts 30 mm, slides 120 mm across, lowers 30 mm into the nest, lets go, lifts out and slides back. Each axis is driven by a servo motor that accelerates at up to 10 m/s² and runs at up to 1 m/s. 13elec4 timed a placing machine by its rate; here each move is timed from its stroke.</p>
+  <p data-pid="c021dd">Speed against time is a rise, a flat top, a fall; the distance is the area under it (rung 15). A short stroke never reaches the top speed, so its speed is a triangle. A long one runs flat in the middle. The arm also needs a short time to stop shaking at the end of a long move, from here on its <i>settle</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s strokes">
+s \ge \tfrac{v^2}{a}:\ t = \tfrac{s}{v} + \tfrac{v}{a} @@ flat top
+s < \tfrac{v^2}{a}:\ t = 2\sqrt{s/a} @@ triangle
+\text{slide } 0.12 \text{ m}:\ 0.12 + 0.1 = 0.22 \text{ s} @@ 
+\text{lift } 0.03 \text{ m}:\ 2\sqrt{0.003} \approx 0.11 \text{ s} @@ 
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: what must fit in the dwell">
+\text{settle } 0.05 + \text{down } 0.11 @@ 
+\quad + \text{ let go } 0.08 + \text{up } 0.11 = 0.35 \text{ s} @@ inside the nest
+\htmlClass{new}{0.35 \le 1.6} @@ the rest overlaps the index
+  </pre>
+  <p data-pid="512ed0">Pick-and-place technique: <b>time each stroke from its length, top speed and acceleration, t = s/v + v/a if it reaches top speed and 2√(s/a) if it does not, then add the grip, the release and the settle; the moves that reach into the nest must fit inside the dwell, and the rest of the cycle, picking and travelling, can run while the table indexes.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·inde.6.1</span><span class="ph understand">understand</span>How is the time of a single stroke found from its length, top speed and acceleration, and which parts of a pick-and-place cycle must fall inside the dwell?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21inde7">
+  <h2 class="sthead"><span class="stno">21inde7</span>Moves to Watch Out For</h2>
+  <p data-pid="73dc5d">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{cycle} = \text{dwell only}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; no station works while the table moves; add the index (21inde1)
+\text{more slots, so a shorter index share}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the share (n − 2)/(2n) grows with n (21inde2)
+\text{wheel turns at the average speed throughout}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it peaks at mid-index at a/(c − a) of the driver (21inde3)
+\text{index halved, drive twice as hard}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; acceleration grows as one over the time squared: four times (21inde4)
+\text{one synchronous line for uneven hand jobs}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; every stop stops all; queues let others run on (21inde5)
+\text{whole pick-and-place cycle fitted in the dwell}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; only the moves in the nest need the dwell (21inde6)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·inde.7.1</span><span class="ph understand">understand</span>Which move above treats a slotted wheel as if it turned the table at one steady speed, and where does the wheel actually move fastest?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·inde.8.1</span><span class="tagq">do</span>Choose a number of slots, a centre distance and a driver speed for a slotted wheel, and find its pin radius, its index and dwell times and its peak swing speed.</div>
+  <div class="chq"><span class="chid">21·inde.8.2</span><span class="tagq">make</span>Make a speed against time plan for one stroke of a pick-and-place arm that reaches top speed, and check that the area under it gives the stroke.</div>
+  <div class="chq"><span class="chid">21·inde.8.3</span><span class="tagq">converse</span>A slotted wheel with more slots spends a larger share of each turn indexing. Decide whether a table that spends a larger share indexing must have more slots, thinking of cam indexers, and give a reason.</div>
+  <div class="chq"><span class="chid">21·inde.8.4</span><span class="tagq">edge</span>Say what happens to a slotted wheel’s index share and pin radius as the number of slots grows without bound, and what happens with only two slots.</div>
+  <div class="chq"><span class="chid">21·inde.8.5</span><span class="tagq">open</span>Every station of a dial waits for the slowest. Say how you would choose which jobs to put at which stations of an assembler so that no station waits long, and what makes the choice hard.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21chme.html">← 21·chme · why does powder stick in a hopper?</a><a href="r21inde2.html">21·inde2 · how hard may someone push a cart or squeeze a tool? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="ff9aa1">The table is a <b>rotary indexing table</b> or <b>dial table</b>, its step the <b>index</b> and its rest the <b>dwell</b>; the whole machine is a <b>rotary transfer machine</b> or <b>dial assembly machine</b>. The slotted wheel is the <b>Geneva drive</b> or <b>Maltese cross</b>, its lip and hollow the <b>locking disc</b> and <b>locking surface</b>, and the motion <b>intermittent motion</b>. The cam indexer is a <b>roller gear cam</b> or <b>globoidal cam indexer</b>, with a <b>barrel cam</b> and <b>cam followers</b>, also made as a <b>parallel indexer</b>; the cam’s smooth laws include the <b>modified sine</b> and <b>cycloidal</b> motion, the number C the <b>acceleration coefficient</b>, and the pressing of rollers from both sides <b>preload</b>, which removes <b>backlash</b>. A servo-turned table is a <b>direct-drive rotary table</b>. Lines are <b>inline transfer</b> machines; a beam that moves every carrier at once is a <b>walking beam</b>, giving <b>synchronous transfer</b>; carriers on a belt with queues are <b>pallets</b> on a <b>free transfer</b> or <b>non-synchronous</b> system with <b>buffers</b>; a loop is a <b>carousel</b> or <b>oval track</b>. The stretch of rim is the <b>station pitch</b>. The arm is a <b>pick-and-place unit</b>, its speed plan a <b>trapezoidal velocity profile</b>, a triangle when top speed is not reached, and the stopping of the shake the <b>settling time</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="b9b455">The Geneva drive is named after its use in Swiss watches as a <b>Geneva stop</b>, which limits how far a mainspring can be wound; when it was first used is not known. From the 1890s it moved film one frame at a time in cine projectors. Ransom Olds ran a fixed assembly line for cars from 1901, and Henry Ford’s plant at Highland Park started a moving assembly line in 1913. George Devol applied for a patent on a programmable transfer arm in 1954, and the first such arm, the Unimate, went to work in 1961.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

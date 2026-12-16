@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>25·inde · Why Does a Line Run Faster When the Part Never Stops or Turns?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r25strc2.html">← 25·strc2 how do vaults and domes stand without bending?</a><a href="r25concl.html">next: 25·∎ the rung’s conclusion →</a></p>
+  <div class="tags"><span class="tag vcls">assembly lines</span><span class="tag inde">25·inde · industrial engineering</span></div>
+  <h1>Why Does a Line Run Faster When the Part Never Stops or Turns?</h1>
+  <p data-pid="ca9159">Why does a line run faster when the part never stops or turns? A can line fills two thousand cans a minute, while a table that stops at every station manages a small share of that. The difference is a design intent: once a part is moving at the line’s speed and facing the right way, keep it so, from station to station, and bring the work to the part rather than the part to a halt. This page sets out that intent and the rules that follow from it: the rate as speed over pitch, the price of every stop and start, handoffs with no speed between part and carrier, machines that work on the part while it moves, and the cost of finding a part’s facing again once it is lost. It reads motion and facing as numbers in the plane of the floor (25a, 25f1) and draws on 21inde1’s index and dwell, 13inde42’s cartons that never stop, 13inde41’s peak acceleration, 13inde21’s shortest move, 16inde7’s slips and blows, 16inde42’s cut on the run and 5inde111’s rotary filler.</p>
+  <p class="gesture" data-pid="37cdb0">Write a part’s velocity and its facing as two numbers in the plane. A good line leaves both unchanged from the first station to the last. Then the rate is the speed over the pitch, nothing is lost to braking and starting, every handoff meets the part at its own velocity, every tool rides along while it works, and no one has to find which way the part faces again.</p>
+</header>
+
+<section class="class step" data-step="25inde1">
+  <h2 class="sthead"><span class="stno">25inde1</span>Design Intent: Keep the Part’s Motion and Facing</h2>
+  <p data-pid="b88ac2">Joy follows one bottle through a drinks plant: rinser, filler, capper, labeller, packer. On a well-built line it enters at a steady speed, stands upright with its seam to one side, and leaves the same way. Each machine meets it moving, works on it moving, and hands it on moving. Nothing on the line exists to start it, stop it, or turn it back the right way.</p>
+  <p data-pid="797111">Read the plant floor as the plane of 25a: a point is a number z, the bottle’s velocity a number v whose size is its speed and whose direction is its heading, and its facing a number f of size 1 that says which way its seam points. Turning a direction by an angle is multiplying by a number of size 1 (25f1). From here on, the part’s <i>conserved vector</i> is the pair v and f, taken against the path the part rides along.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the line should leave unchanged">
+v = s\,u,\ \ |u| = 1 @@ speed s along heading u
+f,\ \ |f| = 1 @@ facing
+\text{along the path: } v \text{ and } f \text{ kept} @@ the design intent
+\htmlClass{new}{\text{a bend turns } u \text{ and } f \text{ together}} @@ still kept against the path
+  </pre>
+  <p data-pid="74fb0d">A bend in the path turns heading and facing by the same factor, so against the path nothing has changed, at the price of the pull v²/r toward the bend’s centre (21phys3). Every other change of v costs a force and a time; every lost f costs a search. The rest of this page prices those costs. Conserved-vector technique: <b>lay out a line so that each part’s velocity and facing, taken against its path, stay unchanged from the first station to the last; treat every stop, start, slip or loss of facing as a cost to be justified, and bring the work to the moving part</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·inde.1.1</span><span class="ph understand">understand</span>What does a line keep unchanged when it keeps a part’s motion and facing, and why does a smooth bend in the path not break it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25inde2">
+  <h2 class="sthead"><span class="stno">25inde2</span>The Rate Is Speed Over Pitch</h2>
+  <p data-pid="c96de1">Claire’s can line carries cans 66 mm across, touching, through the filler at 2000 a minute. A part that never stops passes any point at the line’s speed, and parts are spaced one pitch apart, so the number passing each second is the speed over the pitch. From here on, the <i>pitch</i> is the distance from one part to the next along the path.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s cans">
+\text{rate} = \tfrac{s}{p} @@ parts a second
+\tfrac{2000}{60} \approx 33.3\text{ a second} @@ 
+\htmlClass{new}{s = 33.3 \times 0.066 \approx 2.2\text{ m/s}} @@ the line’s speed
+  </pre>
+  <p data-pid="48c59f">Set beside 21inde1’s table, whose rate is one over its index plus its dwell, the moving line’s rate has no time in it at all: the work time sets only how long each machine must be, the speed times the time each job takes, as 5inde111’s filler showed with heads times turns. To go faster, run faster or close the pitch; the jobs stay the same length in time and the machines grow. Where parts sit at a wider pitch on one stretch than another, the speed must change in the same ratio, or parts pile up or spread out.</p>
+  <p data-pid="3bddd0">Rate technique: <b>on a line where parts never stop, the rate is the speed over the pitch; the time a job takes sets the length of the machine that does it, the speed times that time, not the rate; and wherever the pitch changes, the speed must change in the same ratio</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·inde.2.1</span><span class="ph understand">understand</span>Why is the rate of a moving line set by its speed and pitch alone, and where does the time each job takes show up instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25inde3">
+  <h2 class="sthead"><span class="stno">25inde3</span>Moving Without Stopping, Against Stop and Go</h2>
+  <p data-pid="8a9b49">Evita packs cartons 0.2 m apart. Her old machine moves each carton one pitch, stops it 0.3 s while a tool folds a flap, and moves it on. Driving at 5 m/s² up and down, the shortest one-pitch move is 13inde21’s peak profile.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one pitch, stop and go">
+t_m = 2\sqrt{p/a} = 2\sqrt{0.2/5} = 0.4\text{ s} @@ speed up, slow down
+\text{cycle} = 0.4 + 0.3 = 0.7\text{ s} @@ 
+\text{rate} \approx 86\text{ a minute} @@ 
+t_m = 0.2\text{ s needs } a = 4p/t_m^2 = 20\text{ m/s}^2 @@ twice as fast, four times the push
+  </pre>
+  <p data-pid="5ea0fe">Her new machine never stops the cartons. Each folding tool rides on a chain beside the carton for 0.3 s, guided sideways by a fixed track as 13inde42 described, and runs back on the return side. At 0.5 m/s the rate is 2.5 a second, 150 a minute, and nothing along the path speeds up or slows down.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the same job on the move">
+\text{rate} = 0.5 \div 0.2 = 2.5\text{ a second} @@ speed over pitch
+\htmlClass{new}{\text{tool rides } 0.5 \times 0.3 = 0.15\text{ m}} @@ the job’s length on the line
+  </pre>
+  <p data-pid="7ec63b">Stop-and-go is cheaper to build and to change over, and suits heavy parts at a slow rate, or jobs that need the part held dead still. Above that, its rate is capped by the push the drive and the part can take, which grows as the square of the rate (13inde41). Continuous-motion technique: <b>a stop-and-go machine spends part of every cycle moving the part a pitch, a time that falls only as the root of a larger push; a continuous machine spends none, its tools riding along the part for the job’s time, so for high rates choose continuous motion and accept a longer machine with more moving tools</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·inde.3.1</span><span class="ph understand">understand</span>What caps the rate of a machine that stops the part at every station, and what does a machine that never stops it pay instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25inde4">
+  <h2 class="sthead"><span class="stno">25inde4</span>The Price of Each Stop</h2>
+  <p data-pid="1e80d2">Mike’s assembly line moves car bodies on skids, 800 kg each with the skid, at 0.3 m/s. An older stretch stops each body at ten stations, braking and starting at 0.5 m/s². Each stop throws the body’s moving energy into the brakes, and the drive must give it back to start again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one stop, one body">
+\tfrac{1}{2} m s^2 = \tfrac{1}{2} \times 800 \times 0.3^2 = 36\text{ J} @@ into the brakes
+\text{braking and starting: } \tfrac{2s}{a} = 1.2\text{ s over } \tfrac{s^2}{a} @@ 
+\text{at speed that stretch takes } \tfrac{s}{a} = 0.6\text{ s} @@ 
+\htmlClass{new}{\text{lost: } \tfrac{s}{a} = 0.6\text{ s a stop}, \ 6\text{ s a body}} @@ ten stops
+  </pre>
+  <p data-pid="d4c6d4">The energy is small: 360 J a body, which a drive that feeds its braking back into the supply can mostly recover. The time is not: six seconds lost in every body’s pass, before the dwell itself, and the line’s cycle must cover it. With a one-minute cycle that is a tenth of the line’s time spent changing speed. Each stop also means a blow or a squeeze at the stop (16inde71), wear on brakes and chains, and a part that must be found and fixed again before work starts.</p>
+  <p data-pid="67f6e1">Stop-price technique: <b>each stop and start costs the time the speed over the braking rate, beyond what the same stretch would take at speed, and throws away half the mass times the speed squared unless the drive recovers it; count both for every stop a part makes, add the wear and the refixing, and remove stops where their sum is large</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·inde.4.1</span><span class="ph understand">understand</span>What does each stop and start of a part cost in time and in energy, and which usually matters more?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25inde5">
+  <h2 class="sthead"><span class="stno">25inde5</span>Handoffs With No Speed Between</h2>
+  <p data-pid="a05c4c">Randy’s bottles leave a straight belt at 1 m/s and enter a star wheel: a turning plate with 12 pockets round its rim at 0.1 m apart. 16inde73 found that a part landing on a faster belt slides and wears; 16inde75 matched a feed’s share along the line. Here both size and direction must match where the bottle changes carrier, so read velocities as numbers in the plane.</p>
+  <p data-pid="041c2d">A point at position z from the centre of a wheel turning at ω moves at speed ω|z| square to its radius (21phys3): its velocity is z turned by a quarter, times ω, which is iωz (25f1). Where the pocket meets the belt, straight below the centre, z is −iR.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the pocket where it meets the belt">
+R = \tfrac{12 \times 0.1}{2\pi} \approx 0.191\text{ m} @@ pitch circle
+w = i\omega z = i\omega(-iR) = \omega R @@ along the belt
+w - v = \omega R - 1 = 0 \Rightarrow \omega \approx 5.24\text{ /s} @@ no speed between
+\htmlClass{new}{\text{rate} = 1 \div 0.1 = 10 \text{ a second on both}} @@ 50 turns a minute
+  </pre>
+  <p data-pid="f64131">The difference w − v must be zero in both size and direction at the moment of handoff, so the pocket’s path must touch the belt’s line there, not cross it; and the wheel’s pitch must equal the belt’s, or speed over pitch differs and bottles are missed or crowded. Between two wheels the touching pockets turn opposite ways with equal ωR. A timing screw ahead of the wheel, its groove widening to one pitch, sets the bottles to that pitch before they arrive. Handoff technique: <b>at every handoff make the receiving carrier’s velocity equal the part’s in size and direction, w − v = 0, by having the carrier’s path touch the part’s there and match its speed and pitch; a turning carrier at radius R moves at ωR square to the radius, so ωR is set to the line speed</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·inde.5.1</span><span class="ph understand">understand</span>Why must a handoff match a part’s velocity in direction as well as size, and how is a turning wheel set to do so?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25inde6">
+  <h2 class="sthead"><span class="stno">25inde6</span>Tools That Ride With the Part</h2>
+  <p data-pid="219d1e">Sarah’s line cuts a steel strip running at 3 m/s into sheets 3 m long with a pair of turning drums, each carrying a knife round a circle 2 m long. 16inde42 priced the cut’s work; here the motion is the question. During the cut the knife must move with the strip, with no speed between (footing 5), or the edge tears and the strip buckles ahead of it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one cut a second">
+\text{one drum turn per sheet: } 3 \div 3 = 1\text{ s} @@ 
+\text{average knife speed} = 2 \div 1 = 2\text{ m/s} @@ 
+\text{at the cut: } 3\text{ m/s} @@ matched to the strip
+\htmlClass{new}{\text{so the drum slows below } 2 \text{ between cuts}} @@ and speeds up again
+  </pre>
+  <p data-pid="c9cdbd">Only for sheets exactly the drum’s circle in length can the drum turn steadily. For longer sheets it slows between cuts; for shorter, it hurries. Its motion is a table of its angle against the strip’s length run, as in 13inde23, with a stretch at matched speed through the cut and smooth joins either side. A shear that cannot match for long sheets runs on a carriage that speeds up beside the strip, cuts, and returns. A rotary filler (5inde111) is the same idea turned round: each filling head rides on the wheel with its bottle for the whole fill. So do rotary presses that make tablets, rotary dies that cut labels, and the chain of cutters in a wrapping machine.</p>
+  <p data-pid="b11282">Riding-tool technique: <b>to work on a moving part, carry the tool with it at matched velocity for the job’s time, on a turning wheel, a chain or a carriage; where the tool’s own cycle length differs from the pitch, vary its speed between jobs by a smooth table so it is matched through every job and averages one pitch a cycle</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·inde.6.1</span><span class="ph understand">understand</span>Why must a cutter that works on a moving strip change speed between cuts unless the sheet length equals its own cycle length?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25inde7">
+  <h2 class="sthead"><span class="stno">25inde7</span>Keeping Facing Once It Is Won</h2>
+  <p data-pid="0724ec">Jean assembles small brackets that can rest on a bench four ways, only one of them right for the press. From the moulding machine they fall into a tote, so every bracket must have its facing found again: tipped into a bowl that vibrates them up a spiral track, past ledges and notches that knock back every bracket not in the one right facing.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a bowl that passes one facing in four">
+\text{rate out} = \text{rate up the track} \times \tfrac{1}{4} @@ 
+\text{the press takes } 60 \text{ a minute} @@ 
+\htmlClass{new}{\text{the track must carry } 240 \text{ a minute}} @@ three quarters fall back
+  </pre>
+  <p data-pid="acc04a">Read the facing as a number f of size 1. A part found at f must be turned by f₀ over f to reach the wanted f₀; since f times its flip is 1 (25a3), that is f₀ times the flip of f. Doing so takes a sensing step to learn f and a turning step to apply the factor, or a bowl that rejects and tries again. A camera and robot (16inde12) can turn any facing right, at the cost of a camera, a robot and its cycle. Every one of these is work that adds nothing to the bracket.</p>
+  <pre class="lines" data-k="ember" data-label="this page: turning a found facing to the wanted one">
+f \cdot \tfrac{f_0}{f} = f_0 @@ 
+\htmlClass{new}{\tfrac{f_0}{f} = f_0\,\bar f \text{ when } |f| = 1} @@ one turn, read from f
+  </pre>
+  <p data-pid="bab3fe">The cheaper road is never to lose it. Jean has the moulding robot place each bracket into a tray of shaped pockets, from here on a <i>nest tray</i>, which carries the facing the mould gave it to the press. Parts may also stay on the strip they were cut from (16inde43), on a tape, or in fixtures on carriers (21inde5). Facing technique: <b>once a part’s facing is known, carry it in something that holds it, a nest, a strip, a tape or a fixture, rather than letting it fall loose; a loose part must have its facing sensed and turned by the factor from the found facing to the wanted one, or be passed only when it lands right, so a feeder must carry the rate wanted over the share that lands right</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·inde.7.1</span><span class="ph understand">understand</span>Why does losing a part’s facing cost more than keeping it, and what share of parts must a feeder carry when only some land the right way?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25inde8">
+  <h2 class="sthead"><span class="stno">25inde8</span>Moves to Watch Out For</h2>
+  <p data-pid="cb1d2f">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{faster jobs, so a faster continuous line}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; its rate is speed over pitch; job time sets machine length (25inde2)
+\text{halve the index time for twice the rate}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it takes four times the push, and the dwell is untouched (25inde3)
+\text{a stop costs only its dwell}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; braking and starting add the speed over the braking rate each time (25inde4)
+\text{matched speed, crossing paths}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; w − v must be zero in direction too; the paths must touch (25inde5)
+\text{a drum shear at steady speed for any length}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only for sheets equal to its circle; otherwise vary its speed between cuts (25inde6)
+\text{tip parts into a tote, sort them later}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; facing lost must be found again at a cost; keep it in a nest (25inde7)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·inde.8.1</span><span class="ph understand">understand</span>Which move above treats a handoff as safe when the speeds match but the directions do not, and what must the handoff meet instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">25·inde.9.1</span><span class="tagq">do</span>Watch a moving line, at work or in a film, and list each place a part stops, changes speed or loses its facing; then say what each costs.</div>
+  <div class="chq"><span class="chid">25·inde.9.2</span><span class="tagq">make</span>Make up a stop-and-go machine with a pitch, a push and a dwell, find its rate, and design a continuous machine of the same pitch and job time that runs faster; say how long it must be.</div>
+  <div class="chq"><span class="chid">25·inde.9.3</span><span class="tagq">converse</span>A handoff with no velocity between part and carrier causes no slip. Decide whether a handoff that causes no slip must have had no velocity between them, and give a reason.</div>
+  <div class="chq"><span class="chid">25·inde.9.4</span><span class="tagq">edge</span>Say what happens to the rate and to the push of a stop-and-go machine as its dwell is made ever shorter, and what then limits it.</div>
+  <div class="chq"><span class="chid">25·inde.9.5</span><span class="tagq">open</span>Some jobs, such as a weld that must cure or a test that needs the part dead still, seem to need a stop. Say how you would decide whether such a job could be done on the move, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r25strc2.html">← 25·strc2 · how do vaults and domes stand without bending?</a><a href="r25concl.html">25·∎ · the rung’s conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="e2c3d5">The conserved vector is this ladder’s own name for a design intent, not a standard term; it gathers <b>continuous flow</b>, <b>one-piece flow</b> and <b>orientation control</b>. The rate is <b>throughput</b> and the pitch the <b>pitch</b> or <b>product spacing</b>; stop-and-go is <b>intermittent motion</b> or <b>indexing</b>, and moving without stopping <b>continuous motion</b>. Feeding braking energy back is <b>regenerative braking</b>. A handoff with no speed between is a <b>zero relative velocity</b> or <b>synchronised transfer</b>; the turning plate is a <b>star wheel</b> or <b>starwheel</b>, its circle the <b>pitch circle</b>, and the screw that spaces bottles a <b>timing screw</b> or <b>feed screw</b>. A cutter that rides with the strip is a <b>flying shear</b>, the drum kind a <b>rotary shear</b> or <b>drum shear</b>, its speed table an <b>electronic cam</b> profile; the rotary machines are <b>rotary fillers</b>, <b>rotary tablet presses</b> and <b>rotary die cutters</b>. Finding facing again is <b>part orientation</b> or <b>part feeding</b>, done by a <b>vibratory bowl feeder</b> with <b>orienting tooling</b> that rejects parts back to the bowl, or by <b>vision-guided robotics</b> (<b>bin picking</b>); keeping it is done by <b>nest trays</b>, <b>pallets</b> and <b>fixtures</b>, <b>carrier strips</b> and <b>tape and reel</b> packaging.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="259261">This page’s design intent was set down for the ladder as a principle in 2026. The moving assembly line ran at Ford’s Highland Park works in 1913. Rotary bottle fillers and star wheels came into use with high-speed bottling in the early 1900s, and flying shears for cutting running strip in the rolling mills of the 1920s and 1930s. Vibratory bowl feeders spread from the 1950s, and parts on tape and reel with electronic assembly from the 1970s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

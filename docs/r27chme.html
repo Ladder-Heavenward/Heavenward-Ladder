@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>27·chme · How Can a Plant Estimate What It Cannot Measure?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r27strc.html">← 27·strc how do plies at angles share a load?</a><a href="r27chme2.html">next: 27·chme2 which valve should control which reading? →</a></p>
+  <div class="tags"><span class="tag vcls">control</span><span class="tag chme">27·chme · chemical engineering</span></div>
+  <h1>How Can a Plant Estimate What It Cannot Measure?</h1>
+  <p data-pid="240cae">How can a plant estimate what it cannot measure? The quantity a plant is paid for is usually a purity, a share converted or a strength, and the quantity it can read every second is a temperature, a pressure or a flow. A laboratory sample answers hours late; an analyser on the plant answers minutes late; a stack’s strength must be reported every hour of every day. This page builds the estimates and the instruments that close that gap: a tray temperature corrected for pressure standing in for purity, a line fitted to laboratory results and kept honest by each new one, a share converted read from a heat balance, a gas chromatograph in a shelter with its sample line, a pH probe that lives in a pipe, and a stack monitor whose strengths are corrected to a set oxygen and turned into kilograms an hour. It uses 13stat2’s best line, 8chme1’s heat balance, 21meas121 and 21meas122’s chromatograph, 13meas6’s pH probe, 16meas64 and 16meas66’s gas analysers, 26chme4’s middle of three and 26chme5’s delay.</p>
+  <p class="gesture" data-pid="63e379">Find a fast reading that moves with the slow one, correct it for what else moves it, and fit the link to laboratory results, checking each new result against the estimate made when its sample was drawn. Where the link must be measured directly, bring the sample to the analyser quickly, count its cycle time as delay, and check it every day against a known gas or buffer. On a stack, state each strength dry and at a set oxygen before comparing it with a limit, but use the strength as measured when counting kilograms.</p>
+</header>
+
+<section class="class step" data-step="27chme1">
+  <h2 class="sthead"><span class="stno">27chme1</span>A Tray Temperature Stands In for Purity</h2>
+  <p data-pid="419329">Sarah’s column splits a light part from a heavy one, and the top product must carry less than one percent of the heavy part. The laboratory tests it twice a shift. Between tests she watches a temperature. At a fixed pressure a two-part liquid boils at a temperature set by its shares (23chem, 9chme71), so on a tray where the shares change, the temperature tells the shares.</p>
+  <p data-pid="161647">Not every tray serves. Near the top the liquid is nearly pure and its temperature barely moves; she compares the temperature along the column between two steady runs with slightly different purities, and picks the tray where the difference is largest. From here on, that is the <i>sensitive tray</i>.</p>
+  <p data-pid="de156b">The column’s pressure also moves the boiling temperature, and the pressure swings a few kPa as the condenser’s cooling changes. So she subtracts the pressure’s share, using the slope of boiling temperature against pressure on that tray, read from the column model: on her tray, 0.25 °C per kPa.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s corrected tray temperature">
+T_{pc} = T - 0.25\,(P - 100) @@ P in kPa
+T = 79.6,\ P = 104 @@ 
+\htmlClass{new}{T_{pc} = 79.6 - 1.0 = 78.6\ ^\circ\text{C}} @@ what the shares alone would give
+  </pre>
+  <p data-pid="408da6">Tray-temperature technique: <b>to follow a column’s purity between laboratory tests, read the temperature on the tray whose temperature changes most when the split changes, and subtract the pressure’s effect with the slope of boiling temperature against pressure there, so that what is left moves with the shares alone; a corrected temperature is the commonest estimate of a column’s purity.</b> With three or more parts the temperature no longer fixes the shares, and the estimate holds only while the feed’s make-up stays near its usual.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·chme.1.1</span><span class="ph understand">understand</span>Why must a tray temperature be corrected for pressure before it can stand in for purity, and how is the tray chosen?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27chme2">
+  <h2 class="sthead"><span class="stno">27chme2</span>A Line Fitted to Laboratory Results</h2>
+  <p data-pid="2e4631">Sarah now turns her corrected temperature into a purity. Over two weeks she pairs each laboratory result with the corrected temperature at the moment the sample was drawn, and fits the best line (13stat2).</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>corrected °C</th><th>78.0</th><th>78.5</th><th>79.0</th><th>79.5</th><th>80.0</th></tr>
+    <tr><td>heavy part, %</td><td>0.42</td><td>0.61</td><td>0.79</td><td>1.02</td><td>1.16</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: the fitted line">
+\bar T = 79.0,\ \ \bar y = 0.80 @@ the means
+b = \tfrac{0.945}{2.5} = 0.378 @@ % per °C (13stat2)
+\hat y = 0.80 + 0.378\,(T_{pc} - 79.0) @@ 
+\htmlClass{new}{T_{pc} = 78.6:\ \hat y \approx 0.65\%} @@ every second, between tests
+  </pre>
+  <p data-pid="602f14">From here on, an estimate computed every second from readings the plant has is a <i>soft sensor</i>. It drifts: trays foul, the feed changes, the thermometer ages. So each new laboratory result corrects it. The result for a sample drawn at ten arrives at half past eleven, and must be compared with the estimate made at ten, not the one showing when the result arrives. A share of the miss is added to a running correction, so one bad result cannot throw the estimate far.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one result folded in">
+\text{at draw: } \hat y = 0.70,\ \text{laboratory: } 0.85 @@ 
+\text{correction} \mathrel{+}= 0.3 \times (0.85 - 0.70) @@ a share of the miss
+\htmlClass{new}{\text{correction rises by } 0.045\%} @@ 
+  </pre>
+  <p data-pid="9ae4c7">A fitted line is trusted only inside the readings it was fitted on, here 78 to 80 °C; outside them the estimate is flagged. A fit on several readings at once, such as two tray temperatures and the reflux, is carried by rung 31’s best fit as a shadow (31b4).</p>
+  <p data-pid="e2ee97">Fitted-estimate technique: <b>pair each laboratory result with the plant’s readings at the moment its sample was drawn, fit the best line, and compute the estimate continuously; correct it by a share of each new miss, comparing the result with the estimate made when the sample was drawn, and flag the estimate whenever the readings leave the range it was fitted on.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·chme.2.1</span><span class="ph understand">understand</span>Why must a laboratory result be compared with the estimate made when its sample was drawn, and why add only a share of the miss?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27chme3">
+  <h2 class="sthead"><span class="stno">27chme3</span>A Share Converted, Read From the Heat</h2>
+  <p data-pid="92b330">Joy’s reactor runs a reaction that gives off heat, cooled by water through a jacket. Nothing on it reads how much of the feed has reacted. But each kilogram converted gives off a known heat, and the cooling water carries it away, so the heat balance of 8chme1 gives the rate of conversion every second.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the heat carried off">
+Q = \dot m\,c\,\Delta T = 10 \times 4.18 \times 6 @@ kg/s, kJ/kg °C, °C
+Q \approx 251 \text{ kW} @@ 
+\text{converted} = \tfrac{251}{500} \approx 0.50 \text{ kg/s} @@ 500 kJ per kg converted
+\htmlClass{new}{\text{share converted} = \tfrac{0.50}{0.60} \approx 0.84} @@ of 0.60 kg/s fed
+  </pre>
+  <p data-pid="9a4b57">The balance must count what else adds or takes heat: the stirrer’s power, heat lost through the lagging, and any difference in warmth between the feed and the product. These are found once, in a run with no reaction, and kept as fixed terms. From here on, an estimate computed from a balance rather than a fitted line is a <i>balance estimate</i>. It holds over any range the balance holds, but it is only as good as its flow and temperature readings, so the thermometers are matched to each other and checked.</p>
+  <p data-pid="5fa0ab">Balance-estimate technique: <b>where a quantity is tied to readings by a mass or heat balance, compute it from the balance, adding fixed terms found in a run without the reaction for stirring, losses and feed warmth; such an estimate holds wherever the balance does, needs no fit, and is only as good as the readings in it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·chme.3.1</span><span class="ph understand">understand</span>What does a balance estimate need that a fitted estimate does not, and where does it hold that a fitted one may not?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27chme4">
+  <h2 class="sthead"><span class="stno">27chme4</span>A Chromatograph in a Shelter</h2>
+  <p data-pid="2d2c48">Jean’s plant reads its column feed’s make-up with a gas chromatograph like 21meas121’s, built for the plant: it lives in a ventilated shelter near the column, runs one analysis every five minutes without a person, and sends each result to the control room. A tap on the process line draws the sample through a tube to the shelter, where a filter, a pressure reducer and a heated box bring it to the state the analyser needs. A valve with a filled loop injects a fixed volume, columns in a hot oven part it, a heated-wire detector (21meas122) reads each part, and a second valve sends the heavy parts back out of the column early so the cycle stays short.</p>
+  <p data-pid="c901af">Every step adds delay. The sample takes time to travel, so the long run from tap to shelter carries a large flow that returns to a lower pressure point of the process, and the analyser draws its small sample from that fast loop near the shelter. Then the result appears only at the end of each cycle and is held until the next.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the sample tube’s delay">
+V = \pi\,(0.002)^2 \times 30 \approx 0.38 \text{ L} @@ 30 m of 4 mm bore
+0.5 \text{ L/min}:\ 0.75 \text{ min} @@ the analyser’s own flow
+5 \text{ L/min}:\ 0.075 \text{ min} @@ a fast loop
+\htmlClass{new}{\text{delay} \approx \text{travel} + \text{one cycle}} @@ about 5 min here
+  </pre>
+  <p data-pid="01a52d">A loop closed on the result sees that delay (26chme5), so analysers often trim a faster loop, such as the corrected tray temperature, or feed a predictor (26chme6). Each day the analyser runs a gas of known make-up, and the result goes on a chart like 15stat23’s, so a drift is caught before the plant follows it.</p>
+  <p data-pid="5cb078">Plant-analyser technique: <b>an analyser on the plant needs a sample system as much as an analyser: a fast loop from tap to shelter to cut the travel time, conditioning to bring the sample to the analyser’s state, and an injection valve; its result comes once a cycle and is held, so a loop closed on it sees the travel plus about a cycle of delay; check it daily with a known sample and chart the check.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·chme.4.1</span><span class="ph understand">understand</span>Where does a plant analyser’s delay come from, and how does a fast loop cut part of it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27chme5">
+  <h2 class="sthead"><span class="stno">27chme5</span>A pH Probe That Lives in a Pipe</h2>
+  <p data-pid="faa3c2">Evita’s effluent plant neutralises an acid stream in stirred tanks (5chme221), with base dosed by the pH in each tank. Her probes are 13meas6’s glass and reference pair, built for the plant. Each sits in a holder that can be drawn out through a seal into a chamber where it is rinsed, cleaned and checked, and pushed back, without emptying the tank. The glass fouls with oil and scale, and the reference’s junction clogs or lets the process in, so the slope and offset drift (13meas63).</p>
+  <p data-pid="14f441">The probe’s step for each tenfold change grows with absolute temperature, so a thermometer in the probe corrects it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the step at a warm tank">
+59.16 \text{ mV at } 298 \text{ K} @@ each pH unit
+59.16 \times \tfrac{333}{298} \approx 66.1 \text{ mV} @@ at 60 °C
+\htmlClass{new}{\text{uncorrected: off by about a ninth}} @@ away from pH 7
+  </pre>
+  <p data-pid="d9aaa0">Near neutral a small change of dose moves the pH a long way, so a failed probe can run the dosing pump to its limit. Evita puts three probes in the last tank and passes the middle of three (26chme4), and the spread between them tells her which to clean. She checks each against two buffers on a fixed round, more often where it fouls fastest.</p>
+  <p data-pid="5062db">Plant-pH technique: <b>mount a plant pH probe in a holder that can be withdrawn for cleaning and checking without stopping the process, correct its step for temperature, check its slope and offset against two buffers on a round set by how fast it fouls, and where the dosing depends on it, use three probes and pass the middle, watching the spread for a failing one.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·chme.5.1</span><span class="ph understand">understand</span>Why does a pH loop near neutral need more than one probe, and what does the spread between probes tell?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27chme6">
+  <h2 class="sthead"><span class="stno">27chme6</span>A Sample Drawn From the Stack</h2>
+  <p data-pid="5cf796">Terry’s refinery boiler must report the sulphur dioxide, nitrogen oxides, carbon monoxide and dust leaving its stack every hour. A probe through the stack wall draws gas through a ceramic filter, and a line heated to about 180 °C carries it to a cabinet, hot enough that no water condenses on the way and takes the sulphur dioxide with it. In the cabinet a chiller drops the water out, and the dry gas passes infrared and ultraviolet analysers for the three gases (16meas64) and a paramagnetic or zirconia cell for oxygen (16meas66). Dust is read in the stack itself by the light it scatters, and the gas flow by ultrasonic pulses timed across the stack.</p>
+  <p data-pid="ab47c1">From here on, this is a <i>stack monitor</i>. Its readings are evidence, so its checks are fixed. Every day it runs a gas with none of the pollutant and a gas of known strength, and the drift of each must stay inside a set limit. Every year a separate team measures the stack by a reference method alongside, and the monitor’s readings must match within a set share.</p>
+  <p data-pid="da9fdf">Stack-monitor technique: <b>draw stack gas through a filter and a heated line to a cabinet, dry it in a chiller, and read each gas with an analyser chosen for it, with oxygen alongside, dust and flow measured in the stack itself; check zero and span each day against known gases and the whole system each year against a reference measurement, since the readings are reported as evidence.</b> Some monitors read the gas hot and wet, or across the stack with a beam, and skip the chiller.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·chme.6.1</span><span class="ph understand">understand</span>Why is a stack sample line heated, and what checks keep a stack monitor’s readings fit to report?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27chme7">
+  <h2 class="sthead"><span class="stno">27chme7</span>Strengths at a Set Oxygen, Then Kilograms an Hour</h2>
+  <p data-pid="9dda58">Terry’s boiler reads 150 mg of nitrogen oxides per cubic metre of dry gas at 9 percent oxygen, and its limit is written at 3 percent oxygen. Extra air would water the gas down and lower the strength without cutting any pollution, so strengths are compared at a set oxygen: each is scaled as if the extra air were taken out.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one strength, restated">
+C_{\text{dry}} = \tfrac{C_{\text{wet}}}{1 - w} @@ w the water share, if read wet
+C_{\text{ref}} = C\,\tfrac{21 - O_{\text{ref}}}{21 - O_{\text{meas}}} @@ oxygen in percent
+\htmlClass{new}{150 \times \tfrac{21 - 3}{21 - 9} = 225 \text{ mg/m}^3} @@ compared with the limit
+  </pre>
+  <p data-pid="9af447">The kilograms leaving the stack are another matter. They come from the strength as measured, dry, times the dry gas flow, both brought to the same normal temperature and pressure by the gas law; the oxygen correction plays no part, since the extra air really was there.</p>
+  <pre class="lines" data-k="ember" data-label="this page: kilograms an hour">
+80 \text{ m}^3\text{/s at } 150\ ^\circ\text{C} \times \tfrac{273}{423} \approx 51.6 @@ to 0 °C, near open air’s pressure
+\times (1 - 0.12) \approx 45.4 \text{ m}^3\text{/s dry} @@ 
+\htmlClass{new}{150 \times 45.4 \approx 6800 \text{ mg/s} \approx 24.5 \text{ kg/h}} @@ 
+  </pre>
+  <p data-pid="16affa">Reference-oxygen technique: <b>to compare a stack strength with its limit, state it on dry gas and scale it to the set oxygen by 21 less the set oxygen over 21 less the measured oxygen, so extra air neither hides nor adds pollution; to count the mass leaving, multiply the dry strength as measured by the dry gas flow, both at the same normal conditions, with no oxygen correction.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·chme.7.1</span><span class="ph understand">understand</span>Why is a stack strength scaled to a set oxygen before it is compared with a limit, but not when the mass leaving is counted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27chme8">
+  <h2 class="sthead"><span class="stno">27chme8</span>Moves to Watch Out For</h2>
+  <p data-pid="a6cb78">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{tray temperature read as purity, pressure aside}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; pressure moves the boiling point too; subtract its share (27chme1)
+\text{the fitted line used beyond its range}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it holds only inside the readings it was fitted on; flag the rest (27chme2)
+\text{the result checked against today’s estimate}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; compare with the estimate made when the sample was drawn (27chme2)
+\text{the analyser’s figure is the present}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; it is the sample of a cycle and a tube’s travel ago (27chme4)
+C_{\text{meas}} \text{ compared with a limit at another oxygen}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; scale it to the set oxygen first (27chme7)
+\text{kilograms from the oxygen-scaled strength}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; mass uses the strength as measured, times the dry flow (27chme7)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·chme.8.1</span><span class="ph understand">understand</span>Which move above compares a late laboratory result with the wrong estimate, and which estimate is the right one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">27·chme.9.1</span><span class="tagq">do</span>Take a set of paired readings and laboratory results, fit the best line, and fold in a few later results by a share of each miss, comparing each with the estimate made at its draw.</div>
+  <div class="chq"><span class="chid">27·chme.9.2</span><span class="tagq">make</span>Make up a sample line, a fast loop and an analyser cycle, and find the delay a loop closed on the analyser would see, and how much a larger fast-loop flow would save.</div>
+  <div class="chq"><span class="chid">27·chme.9.3</span><span class="tagq">converse</span>A stack strength corrected to a set oxygen goes up when more air is added. Decide whether a corrected strength that falls must mean less pollution is leaving, and give a reason.</div>
+  <div class="chq"><span class="chid">27·chme.9.4</span><span class="tagq">edge</span>Say what happens to a tray-temperature estimate of purity when the product becomes very pure, and what a plant then does instead.</div>
+  <div class="chq"><span class="chid">27·chme.9.5</span><span class="tagq">open</span>A fitted estimate drifts as a plant ages. Say how you would decide, from the record of misses alone, that it needs fitting again rather than only correcting, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r27strc.html">← 27·strc · how do plies at angles share a load?</a><a href="r27chme2.html">27·chme2 · which valve should control which reading? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="613025">An estimate computed from readings the plant has is a <b>soft sensor</b>, <b>virtual sensor</b> or <b>inferential measurement</b>, and control on it <b>inferential control</b>. The sensitive tray is the <b>control tray</b>, and the correction for pressure a <b>pressure-compensated temperature</b>. The running correction from laboratory results is a <b>bias update</b>, and pairing each result with the readings at its draw <b>time stamping</b> or <b>sample alignment</b>. A fitted estimate is <b>data-driven</b>; a balance estimate is <b>first-principles</b> or <b>model-based</b>, and the heat-balance form for a reactor <b>calorimetric estimation</b> or <b>reaction calorimetry</b>. Analysers on the plant are <b>process analysers</b> or <b>online analysers</b>, and the field <b>process analytical chemistry</b> or <b>process analytical technology</b> (PAT). The plant chromatograph is a <b>process gas chromatograph</b>, its shelter an <b>analyser house</b>, the sample line a <b>sample transport system</b> with a <b>fast loop</b> or <b>bypass loop</b>, the cabinet a <b>sample conditioning system</b>, the early dump of heavy parts <b>backflush</b>, and the time between results the <b>cycle time</b>. The withdrawable holder is a <b>retractable assembly</b>, and the correction of the step <b>temperature compensation</b> by the <b>Nernst slope</b>. A stack monitor is a <b>continuous emissions monitoring system</b> (CEMS); the drawn kind is <b>extractive</b>, read hot <b>hot-wet</b>, dried <b>cold-dry</b>, and across the stack <b>in situ</b>. The daily checks are <b>zero and span drift</b> checks, the yearly one a <b>relative accuracy test audit</b> (RATA) in the United States or <b>QAL2</b> calibration under the European standard EN 14181; the set oxygen is the <b>reference oxygen</b>, and normal conditions <b>normal cubic metres</b> (Nm³). Nitrogen oxides are also read by <b>chemiluminescence</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="80aeef">Archer Martin and Richard Synge shared the Nobel Prize in Chemistry in 1952 for partition chromatography, and Anthony James and Archer Martin described gas chromatography in 1952; chromatographs were put on refinery streams from the late 1950s. Max Cremer found the glass electrode’s voltage in 1906, Fritz Haber and Zygmunt Klemensiewicz made it a measuring tool in 1909, and Arnold Beckman sold the first pH meter in 1934. Continuous emissions monitors became required on large United States power plants under the acid rain rules that followed the Clean Air Act amendments of 1990. The words soft sensor came into use in the 1990s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

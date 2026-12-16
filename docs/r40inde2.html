@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>40·inde2 · How Do You Say What a System Must Do Before You Design It?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r40inde.html">← 40·inde how is the route a part takes through the shop written down?</a><a href="r40concl.html">next: 40·∎ writing for the machine →</a></p>
+  <div class="tags"><span class="tag vcls">projects and systems</span><span class="tag inde">40·inde2 · industrial engineering</span></div>
+  <h1>How Do You Say What a System Must Do Before You Design It?</h1>
+  <p data-pid="201196">How do you say what a system must do before you design it? A plant that buys a new line, a powder-coating line, a bottling line, a cell of presses, must tell its suppliers what the line is for long before anyone draws a conveyor or sizes a burner. This page writes the ways the line will be used as runs with a before and an after, turns them into promises that join at every hand-over between machines, chooses for each promise how it will be shown kept, and maps the line’s functions as arrows that answer “how?” one way and “why?” the other.</p>
+  <p class="gesture" data-pid="f15598">A requirement is a promise of the shape 40f1 wrote for programs: if this holds before, that holds after. Read each scenario as such a run; check that each machine’s after implies the next machine’s before; name the cheapest way to show each promise kept; and ask “how?” and “why?” along every function until each one ties back to the purpose.</p>
+</header>
+
+<section class="class step" data-step="40inde21">
+  <h2 class="sthead"><span class="stno">40inde21</span>Scenarios Before Shapes</h2>
+  <p data-pid="9ad291">Claire’s plant makes steel shelving and is buying a powder-coating line. An overhead chain conveyor will carry hooks of parts through a spray washer, a drying oven, a spray booth where guns charge the powder so it clings to the earthed steel, and a cure oven where the powder melts and sets. Before any supplier draws a machine, Claire writes down how the line will be used.</p>
+  <p data-pid="206054">She writes each use as a short story with a start and an end. From here on, a <i>scenario</i> is one such story: what holds before, the steps the line and its people take, and what must hold after. The normal run is one scenario. So are the morning start, a change of colour, a fault, and the end of the shift.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two of Claire’s scenarios">
+\{\text{ovens at heat, hooks loaded}\} @@ before
+\quad \text{wash, dry, spray, cure, unload} @@ the normal run
+\{\text{parts cured, cool to handle}\} @@ after
+\{\text{line running}\}\ \text{power lost} @@ a fault
+\htmlClass{new}{\{\text{no part cured short is shipped}\}} @@ what must hold after
+  </pre>
+  <p data-pid="4580e0">Each scenario reads like 40f1’s triple, with a stretch of plant work in place of a program. The fault scenario turns up needs nobody would list from the normal run: the conveyor must record which hooks were inside the cure oven when the power went, so those parts can be checked or recoated.</p>
+  <p data-pid="897089">Scenario technique: <b>before designing a system, write each way it will be used, by each kind of user, as a scenario: what holds before, the steps the system and its people take, and what must hold after; cover start, normal running, changes, faults and stopping, so that the scenarios together describe every run the system must support.</b> The requirements are then drawn from the scenarios, and every requirement should trace back to at least one.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·inde2.1.1</span><span class="ph understand">understand</span>What three parts does each scenario have, and why must the scenarios include faults and changes as well as the normal run?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40inde22">
+  <h2 class="sthead"><span class="stno">40inde22</span>Promises That Join at the Hand-Overs</h2>
+  <p data-pid="c0a23c">From the normal run Claire writes requirements for each machine. Each is a promise with a before and an after: if parts arrive with no more than a film of rinse water, the drying oven sends them out dry. A supplier quotes back a promise of its own.</p>
+  <p data-pid="f09561">A supplier likes a strong before, a narrow band of conditions, and a weak after. Claire likes the opposite. By 40f4’s consequence step, a supplier’s promise meets her requirement when her before implies theirs and their after implies hers. A washer promised only for parts below 30 kg does not meet a requirement for parts up to 40 kg.</p>
+  <p data-pid="edf744">Machines in a row join by 40f3’s sequence step: the washer’s after must imply the drying oven’s before. The statement in the middle is an interface requirement, a promise about what passes from one machine to the next. Claire checks the joins on paper and finds one that fails.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s chain of promises">
+\{P\}\ \text{wash}\ \{R\},\ \ \{R\}\ \text{dry}\ \{S\} @@ sequence (40f3)
+S:\ \text{dry, at up to } 110\,^\circ\text{C} @@ the oven’s after
+\text{booth needs: dry, below } 40\,^\circ\text{C} @@ the booth’s before
+\htmlClass{new}{S \not\Rightarrow \text{booth’s before}} @@ add a cooling zone
+  </pre>
+  <p data-pid="e1fcc8">Hot parts would melt powder in the guns’ cloud before it settles evenly, so she adds a stretch of conveyor through moving air between the oven and the booth, with its own promise: parts in at up to 110 °C, out below 40 °C. Interface technique: <b>write each requirement as “if this holds before, that holds after”; a part’s promise meets a requirement when the requirement’s before implies the part’s and the part’s after implies the requirement’s; parts in a row meet the whole when each one’s after implies the next one’s before, and those in-between statements are the interface requirements.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·inde2.2.1</span><span class="ph understand">understand</span>When does a supplier’s promise meet a buyer’s requirement, and how are the promises of machines in a row checked against each other?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40inde23">
+  <h2 class="sthead"><span class="stno">40inde23</span>Four Ways to Show a Promise Is Kept</h2>
+  <p data-pid="1a59e9">Each of Claire’s promises needs a way to show it is kept, chosen now, so the supplier prices it in. Some are shown by looking: the guard rails are fitted and the hooks hang at the drawn spacing. Some by working out: the conveyor drive is strong enough. Some by doing: one operator changes colour in under 15 minutes. Some by measuring under set conditions: the cure oven holds every part at 180 °C for 10 minutes.</p>
+  <p data-pid="905303">The drive is shown by calculation, since running a fully loaded trial before the line is built is not possible. The chain, its trolleys and a full load of parts weigh 10 tonnes, and the rolling trolleys resist with a pull of about 3 hundredths of the weight they carry. The loops up and down into the ovens lift as much as they lower, so on balance friction is what the drive pulls against.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the drive, by analysis">
+F \approx 0.03 \times 10\,000 \times 9.8 \approx 2.9 \text{ kN} @@ rolling pull
+v = 2 \text{ m/min} \approx 0.033 \text{ m/s} @@ line speed
+F v \approx 98 \text{ W} @@ power at the chain
+\htmlClass{new}{\text{drive } 0.75 \text{ kW: ample margin}} @@ for start-up and cold grease
+  </pre>
+  <p data-pid="85ebcb">The cure is shown by test: a recorder rides through the oven with wire probes clipped to parts on the heaviest and lightest hooks, and its trace is checked against the stated time and temperature. Then coated panels are tested for thickness, grip and hardness. The colour change is a demonstration: watched and timed, pass or fail, with no instrument beyond a clock.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>promise</th><th>shown by</th><th>why that way</th></tr>
+    <tr><th>guards fitted, hook spacing</th><td>inspection</td><td>seen or measured on the finished line</td></tr>
+    <tr><th>drive strong enough</th><td>analysis</td><td>a full trial is not possible in advance</td></tr>
+    <tr><th>colour change in time</th><td>demonstration</td><td>done once and watched</td></tr>
+    <tr><th>cure time and temperature</th><td>test</td><td>measured against a stated limit</td></tr>
+  </table></div>
+  <p data-pid="eb2422">Verification technique: <b>for each promise choose, before building, how it will be shown kept: inspection, looking at or measuring the finished thing; analysis, calculation or a model, where a trial is too costly or not yet possible; demonstration, running it and watching that it works; test, running it under set conditions and measuring against a stated limit; choose the cheapest way that would still catch a broken promise, and list every promise with its way in one table.</b> Showing the promises kept is not the same as showing they were the right promises; that is checked against the scenarios, with the people who will run the line.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·inde2.3.1</span><span class="ph understand">understand</span>What are the four ways of showing a promise is kept, and when is calculation chosen over a trial?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40inde24">
+  <h2 class="sthead"><span class="stno">40inde24</span>Ask How to the Right, Why to the Left</h2>
+  <p data-pid="676828">Claire’s team wants to cut the cure oven’s cost and first asks what it is for. They write each function as a verb and a noun: protect shelves, coat surface, cure powder, heat parts, blow hot air, burn gas. Then they lay them in a row, the purpose at the left, and draw an arrow from each function to the one that answers “how?”.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the chain of functions">
+\text{protect shelves} \xrightarrow{\text{how}} \text{coat surface} @@ 
+\quad \xrightarrow{\text{how}} \text{cure powder} \xrightarrow{\text{how}} \text{heat parts} @@ 
+\quad \xrightarrow{\text{how}} \text{blow hot air} \xrightarrow{\text{how}} \text{burn gas} @@ 
+\htmlClass{new}{\text{right to left, each arrow answers why}} @@ 
+  </pre>
+  <p data-pid="b89953">Read back, each arrow must answer “why?”: why burn gas? to blow hot air. If a link reads true one way and false the other, a function is missing or misplaced. Functions that happen at the same time as one on the chain, such as carry parts while heating them, are written above or below it, off the chain. Like 40f3’s sequence, the arrows compose: every function on the right ties, step by step, to the purpose on the left.</p>
+  <p data-pid="67f591">Now the team asks of each function whether another “how?” would serve. Heat parts could be done by infrared lamps facing the parts, which warm the surface without warming the air first; a short lamp zone at the oven’s entry lets the hot-air zone be shorter. The purpose has not changed; one arrow has a new answer.</p>
+  <p data-pid="6efa89">How-why technique: <b>write each function as a verb and a noun; put the purpose at the left and, moving right, ask “how?” of each function to find the next; check each arrow backwards by asking “why?”; put functions that happen at the same time above or below the chain; then every function on the chain ties to the purpose, and each can be answered another way without losing it, while a function with no place on any chain serves nothing.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·inde2.4.1</span><span class="ph understand">understand</span>What do the two directions of a function chain answer, and how does the chain show which functions could be done another way?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40inde25">
+  <h2 class="sthead"><span class="stno">40inde25</span>Moves to Watch Out For</h2>
+  <p data-pid="4cbaa6">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{only the normal run written as a scenario}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; faults, changes, start and stop turn up needs the normal run hides (40inde21)
+\text{supplier’s before is narrower, so it meets ours}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; ours must imply theirs; a narrower before covers less (40inde22)
+\text{each machine kept its promise, so the line works}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; each after must also imply the next machine’s before (40inde22)
+\text{the drive is shown by a full trial before building}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; what cannot yet be run is shown by analysis (40inde23)
+\text{every promise shown by test}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; choose the cheapest way that would still catch a broken promise (40inde23)
+\text{ask why to the right, how to the left}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; how leads away from the purpose, why leads back to it (40inde24)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·inde2.5.1</span><span class="ph understand">understand</span>Which move above checks each machine alone, and what must also be checked where one machine hands its work to the next?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">40·inde2.6.1</span><span class="tagq">do</span>Choose a machine you know and write three scenarios for it, each with a before, its steps and an after, including one fault.</div>
+  <div class="chq"><span class="chid">40·inde2.6.2</span><span class="tagq">make</span>Make a table of requirements for a small line, each with the way it will be shown kept and a reason for that way.</div>
+  <div class="chq"><span class="chid">40·inde2.6.3</span><span class="tagq">converse</span>A chain of functions reads true from left to right by asking how. Decide whether it must also read true from right to left by asking why, and give a case where one direction holds and the other fails.</div>
+  <div class="chq"><span class="chid">40·inde2.6.4</span><span class="tagq">edge</span>Say what a requirement with a before that is always false would promise, and why a supplier might be glad to sign it.</div>
+  <div class="chq"><span class="chid">40·inde2.6.5</span><span class="tagq">open</span>Nobody has a sure way to know that a set of scenarios covers every run a system will meet. Say how you would decide when to stop writing scenarios, and what you would accept as enough.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r40inde.html">← 40·inde · how is the route a part takes through the shop written down?</a><a href="r40concl.html">40·∎ · writing for the machine →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="887066">Writing the uses first is a <b>concept of operations</b> (<b>ConOps</b>), and each story is an <b>operational scenario</b> or <b>use case</b>; requirements are written as <b>“shall” statements</b>, each traced to its source by <b>requirements traceability</b>. A promise with a before and an after is a <b>precondition</b> and a <b>postcondition</b>, and writing parts this way is <b>design by contract</b>; the in-between statements are <b>interface requirements</b>, kept in an <b>interface control document</b>. The four ways are the verification methods <b>inspection, analysis, demonstration and test</b> (<b>IADT</b>), listed in a <b>verification matrix</b> or <b>verification cross-reference matrix</b>, and carried out partly at the maker’s works, the <b>factory acceptance test</b> (<b>FAT</b>), and partly on site, the <b>site acceptance test</b> (<b>SAT</b>). Checking the promises is <b>verification</b> and checking they were the right ones is <b>validation</b>. The chain of functions is a <b>FAST diagram</b> (<b>Function Analysis System Technique</b>), its left end the <b>higher-order function</b>, its first function the <b>basic function</b>, the line of how and why the <b>critical path</b>, functions at the same time <b>when</b> or <b>supporting functions</b>, and its edges <b>scope lines</b>; it belongs to <b>value engineering</b>. The powder line has an <b>overhead conveyor</b>, a <b>pretreatment washer</b>, a <b>dry-off oven</b>, an <b>electrostatic spray booth</b> and a <b>cure oven</b>, checked by an <b>oven profile recorder</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="23ec00">Lawrence Miles worked out value analysis at General Electric in the 1940s. Charles Bytheway of Sperry Rand devised the FAST diagram and presented it to the Society of American Value Engineers in 1965. Tony Hoare gave the before and after triple for programs in 1969, and Bertrand Meyer named design by contract in the 1980s for the Eiffel language. Barry Boehm put verification and validation as “are we building the product right?” and “are we building the right product?” in 1979. IEEE 1362, a guide to writing a concept of operations document, was published in 1998.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>46·inde2 · How Do You Keep Track of Which Version Was Built and What Connects to What?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r46inde.html">← 46·inde how do the machines on a line share one record of every unit?</a><a href="r46inde3.html">next: 46·inde3 how do you follow a batch from raw material to shelf? →</a></p>
+  <div class="tags"><span class="tag vcls">projects and systems</span><span class="tag inde">46·inde2 · industrial engineering</span></div>
+  <h1>How Do You Keep Track of Which Version Was Built and What Connects to What?</h1>
+  <p data-pid="98a025">How do you keep track of which version was built and what connects to what? A new bottling line is a filler, a capper, a labeller, a case packer, a palletiser and the conveyors between them, each from a different maker, each with drawings, control programs and settings that keep changing until the day the line runs. This page freezes an agreed version and lets it move only by approved changes, merges changes made apart, checks what was built against what was approved, writes each joint between two machines once for both sides, sets every joint in one grid, and lets no change cross a joint without both sides. 7eng2 drew systems and their grid of who feeds whom (7eng28); this page keeps them under change, with rung 46’s lists of counters (46e3), merges (46l2) and two-phase commit (46f1).</p>
+  <p class="gesture" data-pid="840ba1">Give every item that matters a name and one owner, and let it move only by approved changes, each an arrow from one agreed version to the next. Changes that touch different items merge in any order; changes that touch the same item need one ruling. Write every joint once, for both sides, and let the grid show any joint that has only one side.</p>
+</header>
+
+<section class="class step" data-step="46inde21">
+  <h2 class="sthead"><span class="stno">46inde21</span>A Baseline and the Changes Drawn From It</h2>
+  <p data-pid="6a4c3e">Jean runs the project for a new juice bottling line. At the design review the team freezes the layout drawing, each machine’s drawings, the list of conveyor speeds and the first issue of every control program, each at one named version. From here on, a <i>baseline</i> is such a set of named items, each at one version, approved together.</p>
+  <p data-pid="966a49">After that nothing changes by a quiet edit. Anyone who wants a change writes a request naming the items it touches and why. One board, with engineering, production, quality and maintenance at the table, approves or refuses it. An approved change is an arrow from one agreed version of the whole line to the next.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the line’s first changes">
+B_0:\ \text{layout C, speed list } 1,\ \ldots @@ the baseline
+\text{change } 1:\ \text{labeller } 300 \text{ mm downstream} @@ room for a camera
+B_0 \to B_1:\ \text{layout D} @@ approved
+\text{change } 2:\ \text{camera added to the line} @@ 
+\htmlClass{new}{B_1 \to B_2:\ \text{layout E, camera program } 1} @@ a chain of arrows
+  </pre>
+  <p data-pid="40b572">Baseline technique: <b>name every item whose form matters and give each one owner, freeze a set of them at one version each as a baseline, and allow a change only by a written request naming the items it touches, approved by one board; each approved change is an arrow from one agreed version of the whole to the next, and any version is its baseline followed by the chain of approved changes that reaches it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·inde2.1.1</span><span class="ph understand">understand</span>What is a baseline, and why is every later version a baseline followed by a chain of approved changes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46inde22">
+  <h2 class="sthead"><span class="stno">46inde22</span>Two Changes Made Apart</h2>
+  <p data-pid="421a98">Two makers draft changes from version B₂ in the same week. The conveyor maker’s change 7 raises the infeed speed and edits the conveyor program. The labeller maker’s change 8 edits the labeller program and its drawing. The two touch different items, so applying 7 then 8 gives the same line as 8 then 7, and they merge at once.</p>
+  <p data-pid="d430ae">Then the capper maker’s change 9 lowers the same infeed speed for its own starwheel. Changes 7 and 9 both touch the speed list and differ, so the order matters: whichever comes last wins. The board must rule one value, or replace both with one combined change, before either is released.</p>
+  <pre class="lines" data-k="ember" data-label="this page: which pairs merge">
+7:\ \{\text{speed list, conveyor program}\} @@ 
+8:\ \{\text{labeller program, labeller drawing}\} @@ no item shared
+7 \text{ then } 8 = 8 \text{ then } 7 @@ merge at once
+9:\ \{\text{speed list}\} @@ shares an item with 7
+\htmlClass{new}{7 \text{ then } 9 \neq 9 \text{ then } 7} @@ the board must rule
+  </pre>
+  <p data-pid="e503a7">Each item has one owner, who raises its version by one at each approved change, so each item’s versions form one chain, as one machine’s events do. A version of the whole line is then a list of item versions, and 46e3’s comparison tells a later version from one made apart.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two versions compared">
+(\text{layout},\ \text{speeds},\ \text{labeller}) = (5,\ 3,\ 1) @@ the plant’s copy
+(5,\ 2,\ 2) @@ the labeller maker’s copy
+3 > 2 \text{ but } 1 < 2 @@ neither is below the other
+\htmlClass{new}{\text{made apart: merge before release}} @@ as in 46e3
+  </pre>
+  <p data-pid="bee4c8">Merge-of-changes technique: <b>two changes drawn from the same version each touch a set of items; if the sets do not meet, the changes give one result in either order and merge at once; if they meet, the order matters and the board must rule one order or one combined change before either is released; and a list of item versions, each raised only by the item’s one owner, shows one version later than another exactly when no entry is smaller, and two versions made apart when each has an entry larger.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·inde2.2.1</span><span class="ph understand">understand</span>When do two changes drawn from the same version merge at once, and how does a list of item versions show that two versions were made apart?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46inde23">
+  <h2 class="sthead"><span class="stno">46inde23</span>What Was Built Against What Was Approved</h2>
+  <p data-pid="ca7503">At the labeller maker’s works the machine runs a factory test, and on site the whole line runs again. During setting up, a fitter moves a photo-eye 40 mm to see clear bottles better, and a programmer edits a delay in the labeller program. Both fixes work. Neither is on any approved version.</p>
+  <p data-pid="db9462">So before the line is handed over, Jean’s team checks the line as built against the latest approved version, item by item. Each control program is read back from its controller and its check number compared with the approved copy. Each drawing is walked against the machine. Every difference either becomes a change request, approved after the fact, or is taken back out.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the check before handover">
+\text{labeller program: check number differs} @@ edited on site
+\text{photo-eye } 40 \text{ mm from drawing} @@ moved on site
+\text{both written up as change } 14 @@ approved
+\htmlClass{new}{\text{as built} = B_6} @@ now the drawings tell the truth
+  </pre>
+  <p data-pid="d0e6bb">From here on, a line’s <i>as-built record</i> is the approved version that matches the line as it stands. A fix left off it costs nothing today and much later, when a maintainer replaces the photo-eye where the drawing says.</p>
+  <p data-pid="82f014">Built-against-approved technique: <b>before a machine or line is handed over, and after any work on it, compare it item by item with the latest approved version, reading back each program and checking its check number, and walking each drawing against the machine; turn every difference into an approved change or remove it, so that the as-built record and the line agree.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·inde2.3.1</span><span class="ph understand">understand</span>Why must every fix made while setting up a machine be checked against the approved version before handover, and what happens to each difference found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46inde24">
+  <h2 class="sthead"><span class="stno">46inde24</span>One Agreed Page for Both Sides of a Joint</h2>
+  <p data-pid="a3dbd6">The labeller comes from one maker and the conveyor that feeds it from another. Each must design its half of the joint between them: the height and width of the conveyor chain where bottles hand over, the signals each sends the other, the air and power the labeller draws. If each writes its own half, two halves drawn from two sources may not meet.</p>
+  <p data-pid="9ebb42">So the two makers write one document together, and both sign it. It lists every exchange across the joint as an arrow from one side to the other, with its kind, its form, its values and what each side does when it is missing. From here on, an <i>interface page</i> is that one agreed document for one joint.</p>
+  <pre class="lines" data-k="ember" data-label="this page: part of the labeller to conveyor page">
+\text{chain top } 1000 \pm 2 \text{ mm},\ \text{width } 82.5 \text{ mm} @@ mechanical
+\text{labeller} \to \text{conveyor: “running”, 24 V} @@ on means running
+\text{conveyor} \to \text{labeller: “room downstream”} @@ off stops the infeed
+\text{air } 6 \text{ bar},\ \text{power } 400 \text{ V} @@ utilities
+\htmlClass{new}{\text{a broken wire reads “off”: stop}} @@ safe when missing
+  </pre>
+  <p data-pid="0f07bf">Each signal is chosen so that “on” means all is well. Then a broken wire or a dead sender reads as “off” and stops the labeller, as in 7eng35. Each side designs to the page, and neither may change it alone.</p>
+  <p data-pid="18bf78">Interface-page technique: <b>for each pair of parts that exchange anything, write one document agreed and signed by both sides, listing every exchange as an arrow from one to the other with its kind, form and values and what each side does when it is missing, choosing each signal so that its loss reads as the safe state; each side designs to that page, and neither may change it alone, so the two halves of every arrow come from one source.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·inde2.4.1</span><span class="ph understand">understand</span>Why is the joint between two parts written once and signed by both sides, and why should losing a signal read as the safe state?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46inde25">
+  <h2 class="sthead"><span class="stno">46inde25</span>A Grid of Every Joint</h2>
+  <p data-pid="9f72e4">Jean’s line has seven parts: the filler, the capper, the labeller, the case packer, the palletiser, the conveyors and the line controller. 7eng28 set parts down the side and across the top and marked who feeds whom. Jean’s grid puts each part on the corner-to-corner line, lets the row send and the column receive, and writes in each cell the number of the interface page that covers it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the grid’s checks">
+7 \times 6 = 42 \text{ cells off the line} @@ each a decision
+\text{every mark has a page; every page a mark} @@ 
+\text{labeller} \to \text{conveyors: page } 11 @@ the labeller’s row
+\text{conveyors} \to \text{labeller: empty} @@ the mirror cell
+\htmlClass{new}{\text{one-sided: the labeller cannot be stopped}} @@ found at once
+  </pre>
+  <p data-pid="dddc8e">The labeller tells the conveyors it is running, but nothing tells the labeller that the conveyor beyond it is full. That needs a mark in the mirror cell, and the empty cell shows it before any steel is cut. An empty cell is fine only if someone has decided there is nothing to send.</p>
+  <p data-pid="d7c281">N-squared technique: <b>set the parts on the corner-to-corner line of a square grid, let the row send and the column receive, and write in each cell the number of the interface page that covers it; check all n(n − 1) cells off the line as decisions, every mark against a page and every page against a mark, and each mark against its mirror cell, so that an exchange that needs an answer but has only one side shows at once.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·inde2.5.1</span><span class="ph understand">understand</span>What does each cell of a grid of joints stand for, and how does comparing a cell with its mirror show a one-sided link?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46inde26">
+  <h2 class="sthead"><span class="stno">46inde26</span>No Change Crosses a Joint Alone</h2>
+  <p data-pid="70ad64">The labeller maker asks to move its “running” and “room downstream” signals from wires onto the line’s network. The change touches only the labeller’s program, so it seems the labeller maker’s own business. But the labeller’s row and column in the grid name page 11, to the conveyors, and page 15, to the line controller.</p>
+  <p data-pid="05af25">So each interface page is an item under the baseline, and the change is released only when the owner of every other side has agreed, as each machine votes before a commit in 46f1. The conveyor maker votes yes. The line controller’s owner votes no until the network’s message for “room downstream” also reads as stop when the network drops.</p>
+  <pre class="lines" data-k="ember" data-label="this page: change 17">
+\text{labeller row and column: pages } 11,\ 15 @@ every joint it may break
+\text{conveyor maker: yes} @@ 
+\text{line controller: no, until loss reads stop} @@ one side refuses
+\text{change 17 rewritten, both say yes} @@ 
+\htmlClass{new}{\text{pages } 11,\ 15 \text{ raised with the program}} @@ one approved arrow
+  </pre>
+  <p data-pid="6286d6">Interface-change technique: <b>make every interface page an item under the baseline; when a change touches a part, read that part’s row and column in the grid to find every page it may break, and release the change only when the owner of each other side has agreed, raising those pages with it, so no side learns of a change to its joint after it is built.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·inde2.6.1</span><span class="ph understand">understand</span>How does a grid of joints show who must agree to a change, and why is a change released only when every other side has agreed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46inde27">
+  <h2 class="sthead"><span class="stno">46inde27</span>Moves to Watch Out For</h2>
+  <p data-pid="86c10d">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{changes on different items, ruled in order}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; allowed, but they merge at once in either order; the board need rule only changes that share an item (46inde22)
+\text{more changes in all, so the later version}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; later only when no item version is smaller; otherwise the two were made apart (46inde22)
+\text{fixed on site, the drawing updated some day}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; every difference becomes an approved change or comes out before handover (46inde23)
+\text{each maker writes its own half of the joint}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; one page signed by both sides, so both halves come from one source (46inde24)
+\text{an empty cell means no joint}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; every cell is a decision, and a mark with an empty mirror may be one-sided (46inde25)
+\text{only the labeller’s program, so only its maker signs}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; its row and column name every joint it may break, and each other side must agree (46inde26)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·inde2.7.1</span><span class="ph understand">understand</span>Which move above treats a version with more changes as later, and what comparison decides it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">46·inde2.8.1</span><span class="tagq">do</span>Choose a few items and a few changes drawn from one version, say which pairs merge at once and which need a ruling, and write the list of item versions after each.</div>
+  <div class="chq"><span class="chid">46·inde2.8.2</span><span class="tagq">make</span>Make up a joint between two machines on a line and write its interface page: every exchange, its kind, form and values, and what each side does when it is missing.</div>
+  <div class="chq"><span class="chid">46·inde2.8.3</span><span class="tagq">converse</span>Changes that touch different items give one result in either order. Decide whether two changes that give one result in either order must touch different items, and give an example either way.</div>
+  <div class="chq"><span class="chid">46·inde2.8.4</span><span class="tagq">edge</span>Say what the grid and the interface pages should hold for a part that sends and receives nothing at all, and for a part that exchanges something with every other.</div>
+  <div class="chq"><span class="chid">46·inde2.8.5</span><span class="tagq">open</span>Large projects keep the baseline in a shared store that many makers edit. Say how far merging could be left to a program without a board, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r46inde.html">← 46·inde · how do the machines on a line share one record of every unit?</a><a href="r46inde3.html">46·inde3 · how do you follow a batch from raw material to shelf? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="e2571a">Keeping versions under approved change is <b>configuration management</b>, set out in the standards <b>EIA-649</b> and <b>ISO 10007</b>. A named item is a <b>configuration item</b>, naming them <b>configuration identification</b>, and the frozen set a <b>baseline</b>, often a functional, an allocated and a product baseline in turn. A request is an <b>engineering change request</b>, an approved change an <b>engineering change order</b> or <b>notice</b>, and the board a <b>change control board</b>; the whole flow is <b>change control</b>. Recording which version holds is <b>configuration status accounting</b>; in software the merges are <b>version control</b>, with <b>branches</b>, <b>merges</b> and <b>merge conflicts</b>. Checking the built line is a <b>configuration audit</b>, functional and physical; the tests are the <b>factory acceptance test</b> and <b>site acceptance test</b>, marked-up drawings are <b>redlines</b>, and the agreed record the <b>as-built</b> drawings. The interface page is an <b>interface control document</b> (ICD), often preceded by an <b>interface requirements document</b> and kept by an <b>interface control working group</b>. Signals that read safe when lost are <b>fail-safe</b> or <b>normally energised</b>. The grid is an <b>N² chart</b>, close kin of the <b>design structure matrix</b>; a list of all joints is an <b>interface register</b>, and the whole practice <b>interface management</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="e73052">Configuration management grew up in the large aerospace programmes of the 1950s and 1960s, and was written as general standards in the 1990s, ISO 10007 in 1995 and EIA-649 in 1998. Marc Rochkind wrote the first widely used program for keeping versions of source files, SCCS, at Bell Labs in 1972. Robert Lano described the N² chart in 1977, and Donald Steward the design structure matrix in 1981.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

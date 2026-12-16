@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·inde5 · Where on a Line Should Parts Be Checked, and by What Machine?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30inde4.html">← 30·inde4 how do you know a blend is mixed and every pack is full?</a><a href="r30concl.html">next: 30·∎ size and chance add over countably many pieces →</a></p>
+  <div class="tags"><span class="tag vcls">quality</span><span class="tag inde">30·inde5 · industrial engineering</span></div>
+  <h1>Where on a Line Should Parts Be Checked, and by What Machine?</h1>
+  <p data-pid="7cf248">Where on a line should parts be checked, and by what machine? A modern line checks many parts as they pass, at full speed, with no person looking: a camera reads every cap and label, another guides a robot to each part on a moving belt and measures it, and a sealed chamber tests every housing for a leak. Each station makes mistakes both ways, passing some bad parts and throwing out some good ones, and each costs money and time. This page builds the camera station and its lighting, sets the line between good and bad with a stated chance of each mistake, guides a robot and measures a part by camera, turns 21meas28’s falling pressure into a station that keeps pace with the line, and decides where along the line each station pays. It reads each with 30s3’s two kinds of error, 30l3’s chance of at least one, 30q’s intervals, 30g’s averages and 30comp5’s pictures.</p>
+  <p class="gesture" data-pid="b19b9d">A check is a measurement followed by a choice, and both can be wrong. Make the measurement good: freeze the motion, light the fault so it stands out, calibrate pixels to millimetres. Then place the cut between good and bad knowing what each mistake costs and how often each will happen, and place the station where a fault is still cheap to throw away and not yet hidden.</p>
+</header>
+
+<section class="class step" data-step="30inde51">
+  <h2 class="sthead"><span class="stno">30inde51</span>A Camera Station on a Moving Line</h2>
+  <p data-pid="2ba6ee">Claire’s bottling line runs bottles past at a metre a second. After the capper, each bottle breaks the beam of a photo-eye, which tells a camera to take one picture while a ring of lights flashes. The picture shows the cap from above and the side: is it there, is it straight, is the band under it whole?</p>
+  <p data-pid="0d72b1">The bottle moves while the picture is taken, so the picture smears. The camera sees a strip 100 mm wide on 1000 pixels, a tenth of a millimetre each. The smear must stay under one pixel.</p>
+  <pre class="lines" data-k="ember" data-label="this page: freezing the bottle">
+\text{smear} = \text{speed} \times \text{exposure} @@ 
+\tfrac{0.1 \text{ mm}}{1000 \text{ mm/s}} = 100\ \mu\text{s} @@ longest exposure
+\htmlClass{new}{\text{flash } 50\ \mu\text{s}} @@ bright and short
+  </pre>
+  <p data-pid="314497">The light is chosen for the fault. A panel behind the bottle shows its outline and the fill level black on white. A ring at a low angle catches the raised edge of a broken band and leaves flat surfaces dark. A white dome over a shiny cap lights it evenly from all sides, so no glare hides a dent. The rejecter, a puff of air from a nozzle, stands 600 mm on; a wheel on the belt counts its travel, and each bottle’s verdict rides along in memory until its count reaches the nozzle.</p>
+  <p data-pid="1f925b">From here on, a <i>camera station</i> is a camera, lens, light, trigger and rejecter set on a line to judge every part.</p>
+  <p data-pid="1a6e86">Camera-station technique: <b>trigger a picture as each part reaches a set place, keep the exposure under the pixel size over the line speed, usually with a short flash, choose the light so the fault stands out, behind for outlines, low and sideways for raised edges, a dome for shiny curves, and carry each verdict with the part by counting belt travel until it reaches the rejecter.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·inde5.1.1</span><span class="ph understand">understand</span>Why must a camera on a moving line expose for less than one pixel’s travel, and how is the light chosen for the fault sought?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30inde52">
+  <h2 class="sthead"><span class="stno">30inde52</span>Where to Draw the Line Between Good and Bad</h2>
+  <p data-pid="977028">Claire’s station gives each cap a score: the number of dark pixels in the band, after splitting light from dark at a grey level (30comp51). Whole bands score low and broken bands high, but each kind scatters. From a thousand good caps and a hundred broken ones she finds two bells.</p>
+  <pre class="lines" data-k="ember" data-label="this page: good average 20, width 4; broken 40, width 6">
+\text{cut } 30:\ P(\text{good out}) = P(Z > 2.5) \approx 0.006 @@ 
+P(\text{broken in}) = P(Z < -1.67) \approx 0.048 @@ 
+\htmlClass{new}{\text{cut } 28:\ 0.023 \text{ and } 0.023} @@ more good out, fewer broken in
+  </pre>
+  <p data-pid="140eff">Moving the cut trades one error for the other, as in 30s3. Throwing out a good bottle costs its value; passing a broken band may cost a recall. Claire chooses the cut that makes the average cost per bottle least, given how often bands break.</p>
+  <p data-pid="afb21a">The station also checks the fill level, the label’s place, the print and six other things. A good bottle is thrown out if any check fails it, so its chance of surviving is the product (30l3).</p>
+<div class="eqline c6" data-tex="1 - (1 - 0.006)^{10} \approx 0.058"></div>
+  <p data-pid="5ee282">Cut-setting technique: <b>score each part, find the scores of known good and known bad parts, and set the cut where the chance of throwing out good times its cost plus the chance of passing bad times its cost is least; when a part faces many checks, a good part is thrown out with chance one less the product of its chances of passing each, so each check must be set much stricter than the line’s overall allowance.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·inde5.2.1</span><span class="ph understand">understand</span>Why does moving the cut on a score always trade one kind of error for the other, and how do many checks on one part add up?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30inde53">
+  <h2 class="sthead"><span class="stno">30inde53</span>A Camera That Guides a Robot</h2>
+  <p data-pid="722195">Evita’s line feeds plastic caps lying any way up on a belt to a robot that picks them and places them on bottles. A camera above the belt sees each cap and finds where it is and which way it points: its centre from the average of its pixels’ places, and its turn from how those pixels spread (30comp58).</p>
+  <p data-pid="21dba2">The camera reports pixels; the robot moves in millimetres. So Evita lays a card printed with a grid of dots, of known spacing, under the camera, and the software finds the scale, the turn and the bend of the lens that carry pixels to the belt’s millimetres. Then the robot touches three dots, so the camera’s millimetres become the robot’s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one cap, found and caught">
+(412,\ 230) \text{ px} \times 0.25 = (103,\ 57.5) \text{ mm} @@ at the picture
+2400 \text{ counts} \times 0.05 \text{ mm} = 120 \text{ mm} @@ belt travel since
+\htmlClass{new}{\text{pick at } (223,\ 57.5) \text{ mm}} @@ turned to the cap’s angle
+  </pre>
+  <p data-pid="add271">The belt keeps moving while the robot reaches, so the counting wheel on the belt tells the robot how far each cap has gone since its picture. From here on, <i>camera guidance</i> is finding a part’s place and turn by camera and passing it to a machine.</p>
+  <p data-pid="93039f">Camera-guidance technique: <b>find each part’s centre and turn from its pixels, carry pixels to millimetres by a calibration from a grid of known spacing, tie the camera’s millimetres to the robot’s by touching known points, and on a moving belt add the travel counted since the picture; then the robot can pick parts that arrive in no fixed place or turn.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·inde5.3.1</span><span class="ph understand">understand</span>What two calibrations does a camera need before it can guide a robot, and what must be added when the parts move on a belt?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30inde54">
+  <h2 class="sthead"><span class="stno">30inde54</span>A Camera That Measures</h2>
+  <p data-pid="203104">Randy’s line grinds steel pins 8.00 mm across, allowed 0.05 mm either way. A camera station measures every pin from its shadow against a lit panel. Each pixel spans 0.02 mm, but an edge is a ramp of grey over several pixels, and fitting a curve to the ramp places the edge to a tenth of a pixel.</p>
+  <p data-pid="fbe1aa">An ordinary lens makes a near pin look larger than a far one. Randy’s station uses a lens that sees only rays parallel to its axis, so a pin’s size in the picture does not change as it rolls a little nearer or farther. A gauge pin of known size, checked against gauge blocks, is measured each shift to keep the scale true.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one pin measured 30 times">
+S = 0.004 \text{ mm} @@ from the repeats (30q2)
+6S = 0.024 \text{ mm} @@ almost all of its readings
+\htmlClass{new}{\tfrac{0.024}{0.10} = 24\%} @@ of the allowed band
+  </pre>
+  <p data-pid="e4b124">A quarter of the band is taken up by the station’s own scatter, so a pin near the edge may be judged either way. Plants commonly want under a tenth and accept up to about three tenths with care. From here on, the <i>gauge share</i> is six times a measuring station’s repeat spread over the width of the allowed band.</p>
+  <p data-pid="8c0551">Vision-measuring technique: <b>measure a part’s edges in a backlit picture, place each edge to a fraction of a pixel by fitting its grey ramp, use a lens that sees parallel rays so size does not change with distance, keep the scale true with a known part, and judge the station by its gauge share, six times its repeat spread over the allowed band.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·inde5.4.1</span><span class="ph understand">understand</span>Why does a measuring camera use a lens that sees only parallel rays, and how is its repeat spread judged against the part’s allowed band?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30inde55">
+  <h2 class="sthead"><span class="stno">30inde55</span>A Leak Test That Keeps Pace</h2>
+  <p data-pid="e48d99">Randy’s plant also casts aluminium pump housings, and some have hidden pores. 21meas28 read a leak from a falling pressure over a minute. His line gives each housing 20 s, so the station must decide in a few seconds.</p>
+  <p data-pid="dc3ef2">The station clamps the housing on rubber seals and runs four steps: fill with air, settle, test, vent. Air warms as it is pumped in and then cools against the metal, so the pressure falls even without a leak; the settle step waits until most of that fall is over. To cancel what is left, a sealed, leak-free twin volume is filled at the same time, and a gauge reads only the difference between the two.</p>
+  <pre class="lines" data-k="ember" data-label="this page: housing 0.5 L, largest leak allowed">
+Q_{\max} = 5 \times 10^{-4} \text{ Pa m}^3/\text{s} @@ 
+\Delta p = \tfrac{Q\,t}{V} = \tfrac{5 \times 10^{-4} \times 4}{5 \times 10^{-4}} = 4 \text{ Pa} @@ in a 4 s test (21meas28)
+\text{good parts}:\ 0.8 \text{ Pa},\ \text{width } 0.6 @@ settling left over
+\htmlClass{new}{\text{cut } 4:\ 5.3 \text{ widths above good}} @@ almost no good out
+  </pre>
+  <p data-pid="8bc1ec">Cutting the test to 2 s halves the drop a leaking part makes, to 2 Pa, but not the scatter of good parts, so the cut falls to 2 widths above good: about one good housing in forty is thrown out. The station is checked each shift with a good master part and with a fitted hole of known leak.</p>
+  <p data-pid="3b0a3e">Leak-station technique: <b>clamp the part, fill, settle, test and vent; the drop allowed is the largest leak allowed times the test time over the volume; read it against a leak-free twin volume filled together, so warmth changes cancel; shorter tests shrink the drop but not the scatter of good parts, raising the false rejects; check the station with a master part and a known leak.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·inde5.5.1</span><span class="ph understand">understand</span>Why does a leak station read the difference against a leak-free twin volume, and what does shortening the test time do to its errors?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30inde56">
+  <h2 class="sthead"><span class="stno">30inde56</span>Where Along the Line a Check Pays</h2>
+  <p data-pid="afc6d1">Randy’s housings are cast, machined, leak tested, painted and built into pumps. A leak test after painting would miss pores that paint has sealed for now; one after assembly would find a leak only when the pump must be taken apart. So the station sits after machining, which opens pores, and before painting, which hides them.</p>
+  <p data-pid="52346c">Whether a check pays at all is a matter of averages (30g1). Let p be the share of faulty parts, c the cost of checking one, and E the cost if a faulty part goes on. If the check catches a share of the faulty parts and throws out a share of the good, each part’s average saving is weighed against c.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one housing, on average">
+p = 0.02,\ \text{caught } 0.98,\ E = 40 @@ 
+0.02 \times 0.98 \times 40 = 0.78 @@ saved
+0.98 \times 0.006 \times 12 + 0.30 = 0.37 @@ good thrown out, plus the check
+\htmlClass{new}{0.78 > 0.37:\ \text{check every part}} @@ 
+  </pre>
+  <p data-pid="e381b5">If the share faulty fell to a tenth as much, the saving would drop to 0.08 and the check would not pay on every part; a sampling plan (30logi93) or a check of the process would do. From here on, a <i>check point</i> is a place on a line where every part is judged.</p>
+  <p data-pid="d6cd6f">Check-point technique: <b>place a check right after the step that makes the fault and before any step that hides it or adds much value; check every part when the share faulty times the share caught times the cost of an escape exceeds the cost of checking plus the cost of good parts thrown out, and otherwise sample or watch the process instead.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·inde5.6.1</span><span class="ph understand">understand</span>Why should a check sit after the step that causes a fault and before the step that hides it, and when does checking every part stop paying?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30inde57">
+  <h2 class="sthead"><span class="stno">30inde57</span>Moves to Watch Out For</h2>
+  <p data-pid="0e4a31">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{longer exposure for a brighter picture}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the part smears past a pixel; flash brighter and shorter instead (30inde51)
+\text{move the cut and lose nothing}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; every cut trades good thrown out against bad passed (30inde52)
+\text{each check rejects few, so the part survives}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the chances of passing multiply across checks (30inde52)
+\text{pixels straight to robot millimetres}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; calibrate on a grid, then tie the camera to the robot (30inde53)
+\text{shorter leak test, same errors}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the leak’s drop shrinks but the good parts’ scatter does not (30inde55)
+\text{leak test after painting}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; paint can seal a pore for now: test before the step that hides it (30inde56)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·inde5.7.1</span><span class="ph understand">understand</span>Which move above places a check after the step that hides the fault, and where should it go instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·inde5.8.1</span><span class="tagq">do</span>Choose the scores of good and bad parts as two bells and the cost of each kind of mistake, and find the cut that makes the average cost per part least.</div>
+  <div class="chq"><span class="chid">30·inde5.8.2</span><span class="tagq">make</span>Make up a line of steps and a fault that one step makes and another hides, and place a check point, stating whether to check every part or to sample.</div>
+  <div class="chq"><span class="chid">30·inde5.8.3</span><span class="tagq">converse</span>A good part passes a leak test. Decide whether a part that passes a leak test must be free of leaks, and give a reason.</div>
+  <div class="chq"><span class="chid">30·inde5.8.4</span><span class="tagq">edge</span>Say what happens to a camera station’s two kinds of error as the line speeds up and the exposure must shorten, and what limits how fast it can run.</div>
+  <div class="chq"><span class="chid">30·inde5.8.5</span><span class="tagq">open</span>A station that learns its cut from examples may judge new kinds of fault badly. Say how you would show such a station is fit to judge a line, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30inde4.html">← 30·inde4 · how do you know a blend is mixed and every pack is full?</a><a href="r30concl.html">30·∎ · size and chance add over countably many pieces →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="6b7192">A camera station judging parts is <b>automated optical inspection</b> (AOI), and cameras with their software on machines <b>machine vision</b>; the picture is taken by an <b>area-scan</b> or <b>line-scan camera</b>, set off by a <b>trigger</b>, often with a <b>strobe</b>. Lighting from behind is <b>backlighting</b>, low and sideways <b>dark-field</b> or <b>low-angle lighting</b>, and the dome <b>diffuse dome</b> or <b>cloudy-day lighting</b>; carrying verdicts by belt count is <b>encoder tracking</b> with a <b>shift register</b>. The two errors are <b>false rejects</b> (false calls) and <b>escapes</b> (false accepts), the cut a <b>threshold</b>. Camera guidance is <b>vision-guided robotics</b>, its calibrations <b>camera calibration</b> and <b>hand-eye calibration</b>, and picking from a moving belt <b>conveyor tracking</b>. The centre and turn come from <b>image moments</b>. Fitting the grey ramp is <b>sub-pixel edge detection</b>, the parallel-ray lens a <b>telecentric lens</b>, and the gauge share a <b>gauge repeatability</b> or <b>gauge R&amp;R</b> percentage. The leak station is a <b>pressure decay</b> or <b>differential pressure decay</b> tester, its twin volume the <b>reference volume</b>, its master part a <b>master</b>, and its known hole a <b>calibrated leak</b>. Placing check points is <b>inspection allocation</b> or <b>inspection station location</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="544259">Automated optical inspection of printed circuit boards spread in the 1980s, and machine vision on lines grew with cheap computers through that decade. The telecentric lens is older: Ernst Abbe described telecentric light paths in the 1870s. Placing inspection stations along a line as a cost problem was studied by G. F. Lindsay and A. B. Bishop in 1964.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

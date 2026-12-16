@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·chme4 · Why Does a Many-Pass Exchanger Need a Correction?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17chme3.html">← 17·chme3 how does a plate exchanger pack so much area, and how is it cleaned?</a><a href="r17chme5.html">next: 17·chme5 how are very pure silicon and metal powders made? →</a></p>
+  <div class="tags"><span class="tag vcls">heat transfer</span><span class="tag chme">17·chme4 · chemical engineering</span></div>
+  <h1>Why Does a Many-Pass Exchanger Need a Correction?</h1>
+  <p data-pid="2903fe">Why does a many-pass exchanger need a correction? A pipe inside a pipe runs two streams truly against each other, and its mean temperature gap comes out of rung 17’s logarithm. A plant needs hundreds of square metres, not a few, so it packs hundreds of tubes into a shell and turns the tube stream back on itself. Then part of the exchanger runs with the flow, not against it, and the mean gap shrinks by a share that must be worked out. This page builds the pipe in a pipe, finds its log-mean gap as an area under one over the gap (17a, 16d), opens up the shell-and-tube exchanger and the three letters that name its type, works the correction share, and puts fins where a coefficient is poor. It uses 8chme1’s heat balance, 8chme23’s exchanger sized by a typical coefficient, 8chme113’s fan cooler, 13mech22’s resistances in a row and 17g’s powers and logs.</p>
+  <p class="gesture" data-pid="346a35">Run the streams against each other where you can, and take the true mean of the end gaps, the difference over the log of the ratio. When the tubes turn back inside one shell, multiply that mean by a correction share read from the two temperature ratios; if it falls below about four fifths, add shells in series rather than area. Name the shell by its front head, its shell and its rear head, chosen for cleaning and for growth with heat, and fin only the side whose coefficient is poor.</p>
+</header>
+
+<section class="class step" data-step="17chme41">
+  <h2 class="sthead"><span class="stno">17chme41</span>Two Pipes, One Inside the Other</h2>
+  <p data-pid="39d147">Jean must cool 0.5 kg/s of a light oil from 120 °C to 60 °C with cooling water that comes in at 25 °C and may leave at 45 °C. The duty is small, so she uses the plainest exchanger there is: a pipe inside a larger pipe. Oil runs in the inner pipe one way; water runs in the ring between the pipes the other way.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s duty and her water (8chme1)">
+0.5 \times 2.0 \times (120 - 60) = 60\text{ kW} @@ oil, 2.0 kJ per kg per degree
+60 \div (4.18 \times 20) \approx 0.72\text{ kg/s} @@ water warming 20 degrees
+\text{hot end: } 120 - 45 = 75 @@ oil in meets water out
+\htmlClass{new}{\text{cold end: } 60 - 25 = 35} @@ oil out meets water in
+  </pre>
+  <p data-pid="cfd290">The pipes come as hairpins: two straight legs, each about 6 m long, joined by a return bend, with the inner pipe sealed through glands at the ends so it can be drawn out for cleaning. Hairpins are bolted one after another until there is enough area. Because the two streams truly run against each other, the water may leave hotter than the oil leaves, which no single shell with turning tubes can quite do.</p>
+  <p data-pid="460fb0">From here on, a <i>pipe-in-pipe exchanger</i> is such a run of hairpins. Plants choose it for small duties, up to a few tens of square metres; for very high pressure, since small pipes hold pressure with thin walls; and where the streams must cross over in temperature. For more area it grows long and costly, and a shell of many tubes wins.</p>
+  <p data-pid="1e1cd4">Pipe-in-pipe technique: <b>for a small duty, run one stream in an inner pipe and the other in the ring round it, in opposite directions, adding hairpin sections in series until the area is enough; find the duty by the heat balance and the gaps at the two ends, and turn to a shell of many tubes when the area runs past a few tens of square metres</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chme4.1.1</span><span class="ph understand">understand</span>Why is a pipe-in-pipe exchanger the natural choice for a small duty at high pressure, and why does it give way to a shell of many tubes as the area grows?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chme42">
+  <h2 class="sthead"><span class="stno">17chme42</span>The Log-Mean Gap, an Area Under One Over the Gap</h2>
+  <p data-pid="4ec7af">8chme23 sized an exchanger with the plain average of the end gaps and left the true mean to rung 17. Jean’s coefficient, oil to water, is about 300 W per m² per degree. A thin slice of the exchanger passes a little heat, and needs area in proportion to that heat over the gap where it sits.</p>
+  <p data-pid="a4045e">Each stream’s temperature changes in step with the heat passed, since its heat per degree is fixed (8chme1). So their difference, the gap, also changes in step with the heat: in a straight line from 75 at one end to 35 at the other, while 60 kW passes. The area is the sum of the slices, an area under one over the gap (16d), and that is a logarithm (17a).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s area, slice by slice">
+dA = \frac{dQ}{U\,\Delta T} @@ area for a slice of heat
+dQ = \tfrac{60}{40}\,d(\Delta T) = 1.5\,d(\Delta T) @@ kW per degree of gap
+A = \frac{1500}{300}\int_{35}^{75}\frac{d(\Delta T)}{\Delta T} @@ 
+= 5 \ln\tfrac{75}{35} = 5 \times 0.762 \approx 3.81\text{ m}^2 @@ 
+\htmlClass{new}{\text{mean gap} = \tfrac{75 - 35}{\ln(75/35)} \approx 52.5} @@ not the plain 55
+  </pre>
+  <p data-pid="2a0bd2">In general the same working gives the duty as U times the area times the difference of the end gaps over the log of their ratio. One hairpin with an inner pipe 48 mm across and two legs of 6 m has about 1.8 m² of outside area, so Jean needs a little over two: she bolts up three. The plain average, 55, would have given 3.64 m², about five in a hundred short. Rung 19 (19mech2) carries this further, to flow both ways and to the share of the most heat that could pass.</p>
+<div class="eqline c6" data-tex="Q = U A\,\frac{\Delta T_1 - \Delta T_2}{\ln(\Delta T_1/\Delta T_2)}"></div>
+  <p data-pid="597493">Log-mean technique: <b>when two streams run against each other, the gap between them changes in step with the heat passed, so the area is an area under one over the gap; the mean gap to use is the difference of the end gaps over the natural log of their ratio, always a little below their plain average</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chme4.2.1</span><span class="ph understand">understand</span>Why does the gap between two streams running against each other change in step with the heat passed, and how does that make the mean gap a logarithm?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chme43">
+  <h2 class="sthead"><span class="stno">17chme43</span>Hundreds of Tubes in a Shell</h2>
+  <p data-pid="cfcf01">Terry’s refinery needs 400 m² to heat a crude stream with a hot product. In hairpins like Jean’s that is over two hundred of them. Instead he buys a shell-and-tube exchanger: a bundle of straight tubes 25 mm across and 6 m long, their ends fixed in thick drilled plates called tube plates, slid into a steel shell. One stream runs through the tubes, the other through the shell round them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s bundle">
+\pi \times 0.025 \times 6 \approx 0.47\text{ m}^2 @@ outside area of one tube
+400 \div 0.47 \approx 850\text{ tubes} @@ 
+\text{one pass: } 0.2\text{ m}^3/\text{s} \div 0.27\text{ m}^2 \approx 0.75\text{ m/s} @@ flow over the tubes’ bore
+\htmlClass{new}{\text{two passes: } \approx 1.5\text{ m/s}} @@ half the tubes each way
+  </pre>
+  <p data-pid="d7e4e3">At the ends, heads collect the tube stream. A plate across the head can send the stream down half the tubes and back through the other half: two tube passes, or four, or more. Each doubling of the passes doubles the speed in the tubes, which raises the coefficient, but the stream also travels twice as far, so the pressure lost rises about eightfold. Designers aim for about 1 to 2.5 m/s of water in tubes.</p>
+  <p data-pid="c89f03">On the shell side, plates called baffles, each a disc with about a quarter cut away, stand across the bundle at spacings of a fifth to a whole shell width. They turn the shell stream back and forth across the tubes, raising its speed and its coefficient, and hold the long tubes against shaking. From here on, a <i>tube pass</i> is one trip of the tube stream along the bundle.</p>
+  <p data-pid="1966bc">Which stream goes where: in the tubes, the one that fouls, since tubes are easier to clean; the one that eats steel, since only the tubes and heads need costly alloy; the one at high pressure, since small tubes hold it cheaply; and cooling water. In the shell, a thick oil or a condensing vapour. Shell-and-tube technique: <b>pack the area as a bundle of tubes in a shell; set the tube speed by the number of passes, against a pressure loss that rises far faster; set the shell-side speed by baffles across the bundle; and put the dirty, corrosive or high-pressure stream in the tubes</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chme4.3.1</span><span class="ph understand">understand</span>What do tube passes and baffles each do to a shell-and-tube exchanger, and what does each cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chme44">
+  <h2 class="sthead"><span class="stno">17chme44</span>Three Letters Name the Exchanger</h2>
+  <p data-pid="91801a">Terry’s crude is dirty, and at times his tubes run 100 degrees hotter than the shell round them. Steel grows about 12 millionths of its length for each degree. Tubes 6 m long that run 100 degrees hotter than their shell try to grow 7 mm more than it. If both tube plates are welded to the shell, that difference must be taken by the tubes, the shell or the welds.</p>
+<div class="eqline c6" data-tex="12 \times 10^{-6} \times 100 \times 6000\text{ mm} \approx 7.2\text{ mm}"></div>
+  <p data-pid="d4761a">Makers name each design with three letters from a common standard. The first is the front head: A, a channel with a flat cover that bolts off so the tubes can be cleaned without breaking the pipework; B, a domed bonnet, cheaper. The second is the shell: E, one pass; F, two passes split by a long baffle; J, flow in at the middle and out at both ends; K, a wide kettle with a space above the bundle for vapour to leave a boiling liquid; X, straight across. The third is the rear head, and it settles growth and cleaning.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>rear head</th><th>grows freely?</th><th>clean the shell side?</th><th>cost</th></tr>
+    <tr><td>L, M, N: tube plates fixed to the shell</td><td>no</td><td>no, only by chemicals</td><td>least</td></tr>
+    <tr><td>U: tubes bent into a U, one tube plate</td><td>yes</td><td>yes, the bundle pulls out</td><td>low, but the bends are hard to clean inside</td></tr>
+    <tr><td>S, T: a floating head on the free tube plate</td><td>yes</td><td>yes, the bundle pulls out</td><td>most</td></tr>
+  </table></div>
+  <p data-pid="f1a94c">So a clean pair at a small temperature difference takes a BEM; a clean, high-pressure tube stream a BEU; Terry’s dirty crude, hot product and large difference an AES. A kettle reboiler at a column’s foot is an AKT or AKU. Type-letter technique: <b>name a shell-and-tube exchanger by its front head, shell and rear head; fixed tube plates are cheapest but cannot take a large difference in growth or be cleaned outside the tubes, so a hot, dirty or widely different pair takes a U-tube or a floating head</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chme4.4.1</span><span class="ph understand">understand</span>Why does a large temperature difference between tubes and shell, or a dirty shell-side stream, rule out tube plates fixed to the shell?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chme45">
+  <h2 class="sthead"><span class="stno">17chme45</span>When the Tubes Turn Back: the Correction Share</h2>
+  <p data-pid="fb3c01">Terry’s next exchanger, one shell pass and two tube passes, heats crude from 30 °C to 60 °C with a product that cools from 150 °C to 90 °C. In the first tube pass the crude runs against the shell stream; in the second it runs with it. Running with the stream, the gap closes faster, so the mean gap is less than the log-mean gap of pure counterflow. From here on, the <i>correction share</i> F is the true mean gap over that log-mean gap.</p>
+  <p data-pid="93d6ac">F depends on two ratios. R is the hot stream’s fall over the cold stream’s rise. P is the cold stream’s rise over the most it could rise, the gap between the two inlets. For one shell pass and any even number of tube passes, F follows the rule below, which uses only rung 17’s logs and roots. Where it comes from needs a statement tying each pass’s temperature to its own slope, rung 24’s; designers read it from a chart.</p>
+  <pre class="lines" data-k="ember" data-label="this page: R, P and F for Terry’s exchanger">
+R = \tfrac{150 - 90}{60 - 30} = 2,\quad P = \tfrac{60 - 30}{150 - 30} = 0.25 @@ 
+S = \sqrt{R^2 + 1} = \sqrt5 \approx 2.236 @@ 
+\text{top} = S \ln\tfrac{1 - P}{1 - RP} = 2.236 \ln 1.5 \approx 0.907 @@ 
+\text{bottom} = (R - 1)\ln\tfrac{2 - P(R + 1 - S)}{2 - P(R + 1 + S)} @@ 
+= \ln\tfrac{2 - 0.191}{2 - 1.309} = \ln 2.618 \approx 0.962 @@ 
+\htmlClass{new}{F = 0.907 \div 0.962 \approx 0.94} @@ 
+  </pre>
+  <p data-pid="d070d6">The log-mean gap of the end gaps, 90 and 60, is 30 over ln 1.5, about 74; the true mean is 0.94 times that, about 70, so the shell needs about six in a hundred more area. Now push the crude to 90 °C while the product cools to 80 °C, so the cold outlet ends above the hot outlet: R is about 1.17, P is 0.5, and F falls to about 0.69. Near there F drops steeply, so a small error in a temperature swings it widely; push the cold outlet further above the hot outlet and the rule has no answer at all, and one shell cannot do the job.</p>
+  <p data-pid="b3059a">Designers keep F above about 0.75 to 0.8. Below that they do not add area: they put two or more shells in series, each with its own passes, which brings the whole closer to counterflow, or use a two-pass F shell. Correction technique: <b>for a shell whose tubes turn back, multiply the counterflow log-mean gap by a correction share F found from R, the hot fall over the cold rise, and P, the cold rise over the inlet gap; keep F above about four fifths, and where it falls lower add shells in series rather than area</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chme4.5.1</span><span class="ph understand">understand</span>What do the two temperature ratios measure, and why is a low correction share answered with more shells rather than more area?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chme46">
+  <h2 class="sthead"><span class="stno">17chme46</span>Fins Where the Coefficient Is Poor</h2>
+  <p data-pid="bf9201">Claire’s fan cooler (8chme113) blows air over tubes wrapped in thin aluminium fins. Inside, a hot liquid gives a coefficient of about 1000 W per m² per degree; outside, the air gives about 50. The two sides are resistances in a row (13mech22), so the poor air side sets the whole unless its area is made far larger. The fins make it so, but a fin is cooler at its tip than at its root, so not every square metre of fin works fully.</p>
+  <p data-pid="c806c1">From here on, a fin’s <i>working share</i> is the heat it passes over the heat it would pass if it were all at its root’s temperature. For a thin straight fin it is the rule below, with tanh written by rung 17’s exponential. Why it follows that rule is again a statement tying temperature to its slopes, rung 24’s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s fins, 0.4 mm thick and 15 mm tall">
+m^2 = \tfrac{2h}{k\,t} = \tfrac{2 \times 50}{200 \times 0.0004} = 1250 @@ aluminium, k about 200
+mL = 35.4 \times 0.015 \approx 0.53 @@ 
+\tanh mL = \tfrac{e^{2mL} - 1}{e^{2mL} + 1} = \tfrac{2.886 - 1}{2.886 + 1} \approx 0.485 @@ 
+\text{working share} = 0.485 \div 0.53 \approx 0.92 @@ 
+\htmlClass{new}{\text{steel fins: } mL \approx 1.12,\ \text{share} \approx 0.72} @@ k about 45
+  </pre>
+  <p data-pid="d896f1">So the air side counts as its bare tube area plus the working share times the fin area. Aluminium, which conducts heat four times as well as steel, keeps the share high, so air coolers wear aluminium fins wound or pressed onto steel tubes. Fins go only where the coefficient is poor: on gas or air, or a thick oil. Low fins rolled out of a tube’s own wall serve inside a shell; straight fins along the inner pipe serve a pipe-in-pipe exchanger with gas in the ring.</p>
+  <p data-pid="8cfcbf">Fin technique: <b>add fins on the side whose coefficient is poor, since the sides are resistances in a row; count the fin area at its working share, tanh mL over mL, with m squared equal to twice the coefficient over the metal’s conductivity times the fin’s thickness; choose a good conductor and short fins to keep that share high</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chme4.6.1</span><span class="ph understand">understand</span>Why are fins put only on the side with the poor coefficient, and what makes a fin’s working share high or low?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chme47">
+  <h2 class="sthead"><span class="stno">17chme47</span>Moves to Watch Out For</h2>
+  <p data-pid="cf5476">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{mean gap} = \text{plain average of the ends}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the true mean is the difference over the log of the ratio, a little lower (17chme42)
+\text{two tube passes: pressure loss doubles}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; twice the speed and twice the path: about eight times (17chme43)
+\text{fixed tube plates for a hot, dirty pair}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the bundle cannot grow freely or be pulled to clean; take a U-tube or floating head (17chme44)
+\text{use the counterflow log mean for a two-pass shell}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; part of it runs with the flow; multiply by F (17chme45)
+F = 0.7:\ \text{just add area}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; F is steep and unsure there; add shells in series (17chme45)
+\text{fin the side with the good coefficient}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the poor side sets the row of resistances (17chme46)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chme4.7.1</span><span class="ph understand">understand</span>Which move above treats a shell whose tubes turn back as if its streams ran wholly against each other, and what does the right rule do instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·chme4.8.1</span><span class="tagq">do</span>Take the inlet and outlet temperatures of an exchanger, work out its two ratios and its correction share for one shell pass and two tube passes, and say how much area the correction adds.</div>
+  <div class="chq"><span class="chid">17·chme4.8.2</span><span class="tagq">make</span>Make a table of the correction share against the cold stream’s rise share, for one fixed ratio of falls and rises, and mark where it falls below four fifths.</div>
+  <div class="chq"><span class="chid">17·chme4.8.3</span><span class="tagq">converse</span>Two streams that run wholly against each other give a correction share of one. Decide whether a correction share of one proves that the streams run wholly against each other, and give a reason.</div>
+  <div class="chq"><span class="chid">17·chme4.8.4</span><span class="tagq">edge</span>Say what happens to the log-mean gap as the two end gaps become equal, and why the plain gap is then the right one to use.</div>
+  <div class="chq"><span class="chid">17·chme4.8.5</span><span class="tagq">open</span>Shells with helical baffles, twisted tubes or rods in place of plates claim more heat for less pressure lost. Say what you would measure on a working exchanger to decide whether such a bundle is worth its price.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17chme3.html">← 17·chme3 · how does a plate exchanger pack so much area, and how is it cleaned?</a><a href="r17chme5.html">17·chme5 · how are very pure silicon and metal powders made? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="c8425c">The pipe-in-pipe exchanger is the <b>double-pipe heat exchanger</b> or <b>hairpin heat exchanger</b>; the log-mean gap is the <b>logarithmic mean temperature difference</b> (LMTD), and the streams run in <b>countercurrent flow</b> or <b>counterflow</b>. The shell exchanger is the <b>shell-and-tube heat exchanger</b>, with <b>tube bundle</b>, <b>tubesheets</b>, <b>channel</b> or <b>bonnet</b>, <b>pass partition plates</b>, <b>tube passes</b> and <b>segmental baffles</b> with a <b>baffle cut</b> and <b>baffle spacing</b>; the tube stream is the <b>tube side</b> and the other the <b>shell side</b>. The three letters are the <b>TEMA type designation</b> of the <b>Tubular Exchanger Manufacturers Association</b> standards, with front heads A and B, shells E, F, J, K and X, and rear heads L, M, N (<b>fixed tubesheet</b>), U (<b>U-tube</b>), S (<b>split-ring floating head</b>) and T (<b>pull-through floating head</b>); the K shell is a <b>kettle reboiler</b>. The growth with heat is <b>thermal expansion</b>, taken in a fixed design by a shell <b>expansion joint</b>. The correction share is the <b>LMTD correction factor</b> F, the ratio R the <b>heat capacity rate ratio</b> and P the <b>thermal effectiveness</b> or <b>temperature effectiveness</b>; a cold outlet above the hot outlet is a <b>temperature cross</b>, and one shell pass with two tube passes is a <b>1-2 exchanger</b>. The fan cooler is an <b>air-cooled heat exchanger</b>, its fins <b>extended surfaces</b>, the working share the <b>fin efficiency</b>, the whole finned side’s share the <b>overall surface efficiency</b>, and fins rolled from the tube wall <b>low-finned tubes</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="5b096b">The logarithmic mean temperature difference was in engineering use by the end of the nineteenth century, with Franz Grashof among those credited with it. R. A. Bowman, A. C. Mueller and W. M. Nagle gathered the correction factors for multipass and crossflow exchangers in 1940, building on work by Nagle and by A. J. V. Underwood in the early 1930s. The Tubular Exchanger Manufacturers Association was founded in 1939 and published its first standards in 1941. D. R. Harper and W. B. Brown worked out the heat of cooling fins in 1922, and K. A. Gardner published the fin efficiency charts in 1945.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

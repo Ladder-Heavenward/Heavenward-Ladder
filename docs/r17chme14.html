@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·chme14 · Which Reactor Gives the Most of the Wanted Product?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17chme13.html">← 17·chme13 how is hydrogen made from natural gas?</a><a href="r17chme15.html">next: 17·chme15 how do you correct raoult's law for mixtures that misbehave? →</a></p>
+  <div class="tags"><span class="tag vcls">reactors and catalysis</span><span class="tag chme">17·chme14 · chemical engineering</span></div>
+  <h1>Which Reactor Gives the Most of the Wanted Product?</h1>
+  <p data-pid="118d41">Which reactor gives the most of the wanted product? A plant rarely runs one change alone. The product may go on to something worthless, or the feed may have two ways to go, only one of them wanted. Then the shape of the reactor, and how its contents mix, decide what share of the feed becomes money. This page sets a stirred tank beside a tube, first for a product that over-reacts and then for a side change that competes, asks what happens when the tank’s contents never mix down to the molecule, and finally bends the tube back on itself. It uses 17chem’s first-order and second-order falls, 17cvl’s stay time, rung 17’s exponential and log with their slopes (17b, 17f), rung 16’s areas and strip sums (16c, 16j), 17chem7’s hotter reactions and 5chem8’s yield.</p>
+  <p class="gesture" data-pid="abb569">Ask what the wanted product dislikes. If it over-reacts, do not mix new feed with old product: use a tube and stop at the best time. If a side change competes, keep the feed strong when the wanted change has the higher order, weak when it has the lower. Unmixed clumps help a change above first order and harm one below. Sending part of a tube’s outlet back moves it toward a tank.</p>
+</header>
+
+<section class="class step" data-step="17chme141">
+  <h2 class="sthead"><span class="stno">17chme141</span>Tank or Tube When the Product Over-Reacts</h2>
+  <p data-pid="bb8a7d">Joy’s plant turns a feed into a wanted product in a liquid, but the product itself goes on to a worthless tar. Both changes are first order (17chem3): the feed is used at 0.5 of itself each minute, the product at 0.1. She can use a stirred tank, whose contents are kept even and leave as they are, or a long jacketed tube, in which each slice moves along as a small batch, never mixing with the slices ahead or behind. From here on, a <i>tube reactor</i> is such a tube, and the <i>stay time</i> of either is its volume over its flow (17cvl5).</p>
+  <p data-pid="cf7ab9">In the tube a slice’s feed falls as e to the minus 0.5t. Its product grows by what the feed gives and falls by what it loses, and the formula below has that slope, as 17f’s slopes check. The product is greatest where its slope is zero: where 0.5 e to the minus 0.5t equals 0.1 e to the minus 0.1t.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the tube, per unit of feed">
+B = \tfrac{k_1}{k_2 - k_1}\,(e^{-k_1 t} - e^{-k_2 t}) @@ product at time t
+t = \tfrac{\ln(k_1/k_2)}{k_1 - k_2} = \tfrac{\ln 5}{0.4} \approx 4.0 @@ minutes
+\htmlClass{new}{B \approx 0.67,\ \ \text{feed left } e^{-2.0} \approx 0.13} @@ 
+  </pre>
+  <p data-pid="725b9b">In the tank, at steady state, each kind’s flow in equals its flow out plus what changes inside. The feed balance gives the feed left; the product balance, made from feed and lost to tar, gives the product. Setting the product’s slope in the stay time to zero gives the best stay time, one over the square root of the two rates multiplied.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the tank, per unit of feed">
+A = \tfrac{1}{1 + k_1\tau},\quad B = \tfrac{k_1\tau}{(1 + k_1\tau)(1 + k_2\tau)} @@ 
+\tau = 1/\sqrt{0.05} \approx 4.5 @@ minutes
+\htmlClass{new}{B \approx 0.48,\ \ \text{feed left} \approx 0.31} @@ 
+  </pre>
+  <p data-pid="94d632">From here on, the <i>yield</i> is product made over feed fed, as in 5chem8, and the <i>keep share</i> is product made over feed used. The tube gives a yield of 0.67 and keeps 0.77 of what it uses; the tank only 0.48 and 0.69, because it mixes fresh feed with product that has waited long, and some product stays long enough to spoil. Over-react technique: <b>when the wanted product goes on to a waste, use a tube or a batch, not a stirred tank, and stop at the time where the product’s slope is zero; the tube’s best time is the log of the rates’ ratio over their difference, the tank’s one over the root of their product, and the tube gives more at either best</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chme14.1.1</span><span class="ph understand">understand</span>Why does a stirred tank give less of a product that over-reacts than a tube does, even at its own best stay time?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chme142">
+  <h2 class="sthead"><span class="stno">17chme142</span>Tank or Tube When a Side Change Competes</h2>
+  <p data-pid="6ea625">Evita’s feed has two ways to go: a first-order change to the wanted product, and a second-order side change that joins two feed molecules into a waste. At strength C, the wanted change runs at k₁C and the side change at k₂C², so of each bit of feed used, the share that becomes product is k₁ over k₁ plus k₂C. Here k₂ over k₁ is 1 litre a mole. Her feed comes in at 2 mol/L and she wants nine tenths of it used.</p>
+  <p data-pid="f4ea3f">A stirred tank runs at its outlet strength, 0.2 mol/L, all through, so every bit of feed is used at that strength. A tube runs from 2 down to 0.2, so its keep share is the average of the share over that range of strength: an area, found by 17b’s log.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s feed, 90% used">
+\text{share at } C:\ \tfrac{1}{1 + C} @@ 
+\text{tank: } 0.9 \times \tfrac{1}{1.2} = 0.75 @@ yield
+\text{tube: } \tfrac12 \int_{0.2}^{2} \tfrac{dC}{1 + C} = \tfrac12 \ln\tfrac{3}{1.2} @@ 
+\htmlClass{new}{\text{tube yield} \approx 0.46} @@ the tank wins
+  </pre>
+  <p data-pid="3f5a2c">Here the side change has the higher order, so it is hurt most by a weak feed, and the tank, always weak, wins. Turn the orders round and the tube or a batch wins. Plants keep a feed weak by a stirred tank, by thinning with solvent or a recycled stream, by feeding one partner slowly into a kettle of the other, or by adding it at many points along a tube; they keep it strong by a tube or batch, no thinning, and, for gases, higher pressure. Heat favours whichever change has the higher barrier, by 17chem7’s exponential law.</p>
+  <p data-pid="3f8a1d">Competing-change technique: <b>write the share of feed used that becomes product at each strength; if the wanted change has the higher order, keep the feed strong with a tube or batch, and if the lower, keep it weak with a stirred tank, thinning or slow feeding; the tank’s keep share is the share at its outlet strength, the tube’s the average of the share over its range of strength, and heat favours the change with the higher barrier</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chme14.2.1</span><span class="ph understand">understand</span>How does the order of a wanted change, against that of a side change, decide between a stirred tank and a tube?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chme143">
+  <h2 class="sthead"><span class="stno">17chme143</span>Clumps That Never Mix</h2>
+  <p data-pid="046780">Mike’s plant feeds a thick syrup in drops into a stirred tank. In a thin liquid, stirring blends new feed to the molecule within seconds. In a thick syrup each drop keeps to itself: it reacts as a tiny batch, and leaves when the stirring carries it out. From here on, a feed is <i>clumped</i> when its parcels never swap molecules, and <i>mixed to the molecule</i> when they do at once.</p>
+  <p data-pid="bdab20">A clump’s stay time still spreads as in any stirred tank: the share of parcels still inside after time t is e to the minus t over τ (17cvl5). So the clumped tank’s outlet is the area under each parcel’s batch result, weighted by how many parcels leave at each time. For a first-order change the area can be found exactly (16c), and matches the tank mixed to the molecule. For a second-order change it cannot be found by antiderivatives at this rung, but strip sums (16j) give it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one stay time, kC₀τ = 1 for second order">
+\int_0^\infty e^{-kt}\,\tfrac{1}{\tau}e^{-t/\tau}\,dt = \tfrac{1}{1 + k\tau} @@ first order: the same
+\text{mixed: } (1 - X)^2 = X,\ X \approx 0.382 @@ second order
+\text{clumped: } X = 1 - \int_0^\infty \tfrac{e^{-s}}{1 + s}\,ds @@ 
+\htmlClass{new}{X \approx 0.404} @@ by strip sums; tube 0.5
+  </pre>
+  <p data-pid="61d744">Why? Above first order, a strong parcel reacts faster than its share, so keeping parcels strong, unmixed with spent liquid, helps; below first order, clumping harms; at first order it does nothing. A second meaning matters more on plants: where a feed enters, it is strong until mixed, so a fast side change of higher order eats the product there. Plants feed into the impeller’s stream, through jets or fixed-blade mixers (8chme31), or in thin layers (8chme182), so mixing beats the change.</p>
+  <p data-pid="3a4619">Clump technique: <b>a stirred tank whose parcels never mix gives the area of each parcel’s batch result weighted by the stay-time spread, the same as full mixing at first order, more above it and less below it; and where two changes compete at a feed point, mix the feed in faster than the side change can run</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chme14.3.1</span><span class="ph understand">understand</span>Why does keeping parcels unmixed in a stirred tank help a change of order above one, harm one below, and leave one of first order unchanged?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chme144">
+  <h2 class="sthead"><span class="stno">17chme144</span>A Tube That Sends Part of Its Outlet Back</h2>
+  <p data-pid="3bf19e">Randy’s tube reactor has a pump that sends part of its outlet back to its inlet. From here on, the <i>send-back ratio</i> R is the flow sent back over the product flow. The fresh feed and the returned stream mix, so the tube sees a weaker inlet, and, carrying R + 1 times the flow, each slice stays only τ over R + 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a first-order change, 90% used">
+k\tau = (R + 1)\,\ln\tfrac{C_0 + R\,C_f}{(R + 1)\,C_f} @@ 
+R = 0:\ \ln 10 \approx 2.30 @@ a plain tube
+R = 1:\ 2\ln 5.5 \approx 3.41 @@ 
+R = 4:\ 5\ln 2.8 \approx 5.15 @@ 
+\htmlClass{new}{R \to \infty:\ \tfrac{C_0}{C_f} - 1 = 9} @@ a stirred tank
+  </pre>
+  <p data-pid="9521c7">The last row comes from 17a’s log bounds: with u the log’s argument less one, ln(1 + u) lies between u over 1 + u and u, and as R grows both ends times R + 1 close on C₀ over C_f less one. So the send-back walks a tube toward a stirred tank, and for an ordinary change it needs more volume.</p>
+  <p data-pid="9b02a3">Why pay for it, then? A change sped by its own product runs fastest once some product is there, so sending product back starts it off, as in a fermenter or a sewage works returning its sludge (17cvl35). A large flow through an outside cooler keeps a hot change even, as in 8chme205’s loop. And in the laboratory, a test reactor with a large send-back changes the liquid little on each pass, so it acts as a tank at one strength, and the rate is read straight off as the change over the stay time.</p>
+  <p data-pid="3b98df">Send-back technique: <b>a tube with part of its outlet sent back sees a mixed, weaker inlet and a shorter stay per pass; for a first-order change the stay time needed is R + 1 times the log of the mixed inlet over the outlet, rising from the tube’s to the stirred tank’s as R grows; use it for a change its own product speeds, to carry heat out, or to read rates in the laboratory</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chme14.4.1</span><span class="ph understand">understand</span>Why does sending more and more of a tube’s outlet back make it act like a stirred tank, and when is that worth the extra volume?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chme145">
+  <h2 class="sthead"><span class="stno">17chme145</span>Moves to Watch Out For</h2>
+  <p data-pid="08ad46">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{over-reacting product: use a tank}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; mixing new feed with old product spoils more; use a tube (17chme141)
+\text{stay longer for more product}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; past the best time the product spoils faster than it is made (17chme141)
+\text{side change higher order: run strong}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a weak feed hurts the higher order most; keep it weak (17chme142)
+\text{add the second partner all at once}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; feed it slowly to keep it weak where the side change has the higher order (17chme142)
+\text{clumping always helps}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only above first order; below it harms, at first order it does nothing (17chme143)
+\text{send-back shrinks any reactor}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; for an ordinary change it needs more volume, up to a tank’s (17chme144)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chme14.5.1</span><span class="ph understand">understand</span>Which move above forgets that a weak feed hurts the change of higher order most, and what layout does the right rule give?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·chme14.6.1</span><span class="tagq">do</span>Choose two first-order rates for a product that over-reacts, and find the best stay time, yield and keep share in a tube and in a stirred tank.</div>
+  <div class="chq"><span class="chid">17·chme14.6.2</span><span class="tagq">make</span>Make a plan for a plant where the wanted change is second order and the side change first order, naming the reactor, how the feed enters and how strong it is kept.</div>
+  <div class="chq"><span class="chid">17·chme14.6.3</span><span class="tagq">converse</span>Full mixing to the molecule and clumping give the same outlet for a first-order change. Decide whether two mixing states that give the same outlet must be running a first-order change, and give a reason.</div>
+  <div class="chq"><span class="chid">17·chme14.6.4</span><span class="tagq">edge</span>Say what a tube with a send-back ratio of zero is, what it becomes as the ratio grows without end, and what the stay time needed does in between.</div>
+  <div class="chq"><span class="chid">17·chme14.6.5</span><span class="tagq">open</span>Most real tanks lie between clumped and mixed to the molecule. Say what you would measure on a working tank to decide where between them it lies.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17chme13.html">← 17·chme13 · how is hydrogen made from natural gas?</a><a href="r17chme15.html">17·chme15 · how do you correct raoult's law for mixtures that misbehave? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="13e1d6">The stirred tank is a <b>continuous stirred-tank reactor</b> (CSTR), the tube a <b>plug flow reactor</b> (PFR), and its stay time the <b>space time</b> or <b>residence time</b>. A product that over-reacts is in <b>consecutive</b> or <b>series reactions</b>, two ways for one feed <b>parallel</b> or <b>competing reactions</b>; together, <b>multiple reactions</b>. The yield is the <b>yield</b>, the keep share the <b>selectivity</b> (overall), and the share at each strength the <b>instantaneous selectivity</b>; the choosing is part of <b>chemical reactor design</b>. Feeding one partner slowly is <b>semibatch operation</b>. The stay-time spread is the <b>residence time distribution</b> E(t); clumped flow is <b>complete segregation</b>, read by the <b>segregated flow model</b>, mixed to the molecule is <b>maximum mixedness</b>, and the subject is <b>micromixing</b>; the strip-sum integral is the <b>exponential integral</b>. Fast competing changes at a feed point are studied with <b>Bourne’s test reactions</b>, such as the <b>Villermaux-Dushman reaction</b>. The tube with send-back is a <b>recycle reactor</b>, R the <b>recycle ratio</b>; a change its product speeds is <b>autocatalytic</b>; the laboratory test reactors are the <b>Berty reactor</b> and the <b>spinning basket reactor</b>, called <b>gradientless</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="80f37a">Kenneth Denbigh set out the choice of reactor for multiple reactions in the 1940s and 1950s. Peter Danckwerts defined the stay-time spread in 1953 and degrees of segregation in 1958, and Thomas Zwietering gave maximum mixedness in 1959. Octave Levenspiel’s textbook of 1962 spread the rules for choosing reactor and recycle. John Bourne and his students built test reactions for mixing in the 1980s and 1990s, and J. M. Berty described his internal-recycle reactor in 1974.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·inde3 · How Fast Does Fixing Faults Make a New Machine Reliable?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17inde2.html">← 17·inde2 how much force squeezes metal through a die?</a><a href="r17concl.html">next: 17·∎ conclusion →</a></p>
+  <div class="tags"><span class="tag vcls">reliability and maintenance</span><span class="tag inde">17·inde3 · industrial engineering</span></div>
+  <h1>How Fast Does Fixing Faults Make a New Machine Reliable?</h1>
+  <p data-pid="a9c6ab">How fast does fixing faults make a new machine reliable? A new design of machine stops often at first, and each stop traced to a design fault and fixed makes the next one rarer. This page draws the hours between stops on log paper, where the gains fall on a straight line (17eng5), reads the failure rate now from that line by a slope, clears out the weak few before shipping by running every unit for a while and by cycling it hot and cold, shares a reliability target among the machines of a line, and prices the claims a warranty will bring. Every curve on it is a power or an exponential of rung 17, and 5inde14’s work orders are where its counts come from.</p>
+  <p class="gesture" data-pid="013d6b">Count failures against running hours, and take logs. A power becomes a straight line, a product of chances becomes a sum of rates, and a share that falls by a steady factor becomes a straight fall. Then ask of every number which hours it averages over: the whole trial, or now.</p>
+</header>
+
+<section class="class step" data-step="17inde31">
+  <h2 class="sthead"><span class="stno">17inde31</span>Hours Between Stops, on Log Paper</h2>
+  <p data-pid="b40b0f">Joy runs the trial of a new case erector at its maker’s works: the machine that pulls flat card blanks from a magazine, opens each with suction cups, folds the bottom flaps and seals them with hot glue. Every stop caused by the design, a cup that drops a blank or a flap guide that jams, is logged against the running hours, traced to its cause and fixed before the run goes on.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>running hours so far</th><th>design stops so far</th><th>hours a stop so far</th></tr>
+    <tr><td>100</td><td>10</td><td>10</td></tr>
+    <tr><td>400</td><td>20</td><td>20</td></tr>
+    <tr><td>1600</td><td>40</td><td>40</td></tr>
+  </table></div>
+  <p data-pid="53e729">From here on, the <i>running average</i> is the hours run so far over the stops so far. Each time Joy’s hours are multiplied by four, her running average doubles: equal factors give equal factors, which is a power (17c). Take logs of both, and the points fall on a straight line, as 17eng5 drew vehicles on log paper.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the case erector’s line">
+\ln m = \ln K + \alpha \ln t @@ a power, through logs (17c)
+\alpha = \tfrac{\ln 20 - \ln 10}{\ln 400 - \ln 100} = \tfrac{\ln 2}{\ln 4} @@ the slope on log paper
+\alpha = 0.5,\ \ K = \tfrac{10}{100^{0.5}} = 1 @@ 
+\htmlClass{new}{m = t^{0.5}\ \text{hours a stop}} @@ the running average
+  </pre>
+  <p data-pid="cabb46">The slope α is the growth slope. Trials in which every cause is chased and fixed at once have shown slopes of about 0.4 to 0.6; a trial where faults are only logged and patched shows 0.2 or less. A slope near 0 says the fixes are not reaching the causes.</p>
+  <p data-pid="4b1bce">Growth-line technique: <b>while design faults are found and fixed during running, the running average of hours per failure grows as a power of the running hours, so on log paper it is a straight line; its slope, the rise in the log of the average over the rise in the log of the hours, measures how well the fixing goes, and a slope near zero says the fixes miss the causes.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·inde3.1.1</span><span class="ph understand">understand</span>Why does a power law between running hours and the running average of hours per failure become a straight line on log paper, and what does the line’s slope say about the fixing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17inde32">
+  <h2 class="sthead"><span class="stno">17inde32</span>The Rate Now, Read From the Slope</h2>
+  <p data-pid="f25e14">Joy’s running average mixes the first weeks with the last, so the case erector now is better than its 40 hours a stop. From here on, the <i>stop count</i> N(t) is the number of design stops in the first t hours. Her line gives N as t over the running average, and the stops an hour now are its slope. 17i1 finds that slope by taking ln first.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the stop count and its slope">
+N = \tfrac{t}{t^{0.5}} = t^{0.5} @@ the stop count
+\ln N = 0.5 \ln t \Rightarrow \tfrac{N^{\prime}}{N} = \tfrac{0.5}{t} @@ ln first (17i1)
+t = 1600:\ N^{\prime} = \tfrac{0.5 \times 40}{1600} = 0.0125 @@ stops an hour
+\htmlClass{new}{\tfrac{1}{N^{\prime}} = 80 \text{ hours a stop now}} @@ twice the running average
+  </pre>
+  <p data-pid="e52f6b">In general N = λt<sup>β</sup>, with β one less the growth slope. Taking ln, N′/N = β/t, so the hours a stop now are the running average over β. A β below 1 means the machine is getting better; β = 1 is the steady rate of 17stat95, with no growth; above 1 it is wearing out.</p>
+<div class="eqline c6" data-tex="\tfrac{1}{N^{\prime}} = \tfrac{t}{\beta N} = \tfrac{m}{\beta}"></div>
+  <p data-pid="b1f336">Joy’s buyer asks for 200 hours a stop now. At the same growth slope, the hours now are 2t<sup>0.5</sup>, and setting that equal to 200 finds the trial’s length.</p>
+  <pre class="lines" data-k="ember" data-label="this page: hours of trial to the target">
+2\,t^{0.5} = 200 @@ hours a stop now
+t^{0.5} = 100,\ \ t = 10\,000 @@ 
+\htmlClass{new}{10\,000 - 1600 = 8400 \text{ more hours}} @@ at this growth slope
+  </pre>
+  <p data-pid="36dd1e">Rate-now technique: <b>write the failure count as λt<sup>β</sup>, with β one less the growth slope; by taking ln, its slope is βN/t, so the hours per failure now are the running average over β, larger than the average whenever the machine is improving; solve that for t, by logs, to find how many more hours of trial reach a target.</b> Fitting λ and β to the times of single failures, rather than to a drawn line, uses rung 30’s most likely values.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·inde3.2.1</span><span class="ph understand">understand</span>Why are the hours per failure now larger than the running average while a machine is improving, and how is the length of trial to a target found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17inde33">
+  <h2 class="sthead"><span class="stno">17inde33</span>Running Every Unit Before It Ships</h2>
+  <p data-pid="d81fe3">Evita’s plant makes the control boards for conveyor drives. Returns show that a few boards in each hundred carry a flaw, a cracked solder joint or a weak capacitor, and fail within days; the rest last for decades. Each kind fails at its own steady rate, so the share of each still working after t hours is e<sup>−t/θ</sup>, with θ its mean life (17stat95).</p>
+  <pre class="lines" data-k="ember" data-label="this page: two kinds of board">
+\text{weak: } 2 \text{ in } 100,\ \ \theta_w = 50 \text{ h} @@ 
+\text{sound: } \theta_s = 200\,000 \text{ h} @@ 
+\text{weak left after } b \text{ h: } 0.02\,e^{-b/50} @@ a steady rate (17stat95)
+  </pre>
+  <p data-pid="071f16">From here on, <i>burn-in</i> is running every unit, powered and loaded, for a set time b before it ships. Evita’s boards go into racks in a warm room, each driving a dummy load while a computer watches it. A board that fails is pulled and repaired or scrapped.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a burn-in of 200 hours">
+0.02 \times e^{-4} \approx 0.02 \times 0.018 = 0.00037 @@ weak share shipped
+1 - e^{-200/200\,000} \approx 0.001 @@ sound boards lost
+b = 50 \ln \tfrac{0.02}{0.0005} = 50 \ln 40 \approx 184 \text{ h} @@ for 5 in 10 000
+\htmlClass{new}{2 \text{ in } 100 \to 4 \text{ in } 10\,000} @@ weak boards shipped
+  </pre>
+  <p data-pid="295fca">Each mean life of the weak kind cuts their share by a factor e, so each extra hour buys less. The sound boards lose 1 in 1000 to burn-in, and the rest leave as good as they went in: at a steady rate, the share that lasts the next hours does not depend on how many hours have passed (17j1). Burn-in technique: <b>when a small weak share p of units fails at a steady rate with a short mean life θ and the rest with a long one, running every unit for a time b before it ships leaves a weak share p e<sup>−b/θ</sup>, so b = θ ln(p/r) brings it down to a target r; the sound units lose only about b over their mean life, and, failing at a steady rate, they ship as good as new.</b></p>
+  <p data-pid="4f85ab">A unit whose life ends by wearing out does lose life to burn-in. The falling then rising failure rate of a mixed group, and how far burn-in should run against it, is rung 24’s (24stat23).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·inde3.3.1</span><span class="ph understand">understand</span>Why does running every unit for a while before shipping cut the weak share by an exponential factor, and why does it cost a unit with a steady failure rate nothing of its future?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17inde34">
+  <h2 class="sthead"><span class="stno">17inde34</span>Hot, Cold and Shaken: Screening by Stress</h2>
+  <p data-pid="b18c52">Terry screens the boards for a packaging machine in two steps. A chamber blows air that swings between −40 °C and 85 °C, about 15 °C a minute, so every joint grows and shrinks; then a shaker table vibrates each board at random for ten minutes. In each swing, a flawed solder joint cracks with chance 0.3, and the swings do not remember each other, so the chances multiply (5stat4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: swings to leave one flaw in a hundred">
+\text{flaws left after } n \text{ swings: } 0.7^{n} @@ chance-product (5stat4)
+0.7^{n} \le 0.01 \iff n \ln 0.7 \le \ln 0.01 @@ ln rises (17a2)
+n \ge \tfrac{\ln 0.01}{\ln 0.7} = \tfrac{-4.61}{-0.357} \approx 12.9 @@ ln 0.7 < 0 turns the order
+\htmlClass{new}{13 \text{ swings, about } 6 \text{ hours}} @@ against days of burn-in
+  </pre>
+  <p data-pid="b65d10">From here on, a <i>stress screen</i> is a short spell of swings of warmth and of shaking given to every unit in place of long running. It finds faults that running hours bring out slowly: joints, loose fixings, cracked parts. The stresses must stay well inside what a sound unit bears. So the limits are first found on a few units by raising the stress in steps until they fail, and the screen is then run many times over on a sound unit to show it does no harm.</p>
+  <p data-pid="21ca64">Stress-screen technique: <b>replace hours of steady running by swings of warmth and by random shaking, which give a flaw a chance q of showing in each swing; n swings leave a share (1 − q)<sup>n</sup> of the flaws, so n = ln r / ln(1 − q) swings bring it to a target r, rounded up, with the order turned because ln(1 − q) is negative; keep every stress inside what a sound unit has been shown to bear many times over.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·inde3.4.1</span><span class="ph understand">understand</span>How many swings of a stress screen leave a chosen share of flaws, and why must the inequality be turned when it is solved by logs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17inde35">
+  <h2 class="sthead"><span class="stno">17inde35</span>A Target Shared Among the Machines of a Line</h2>
+  <p data-pid="636eaa">Mike writes the order for a new bottling line: a filler, a capper, a labeller and a case packer in a row, with no room between them to store bottles. If any machine stops, the line stops. He wants the line to run an eight-hour shift without a stop with chance 0.9. The machines stop or not on their own, so the line’s chance is the product of theirs (5stat4). With steady rates each chance is e<sup>−λt</sup>, and multiplying exponentials adds their powers (17e), so the rates add.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the line’s allowed rate">
+e^{-\lambda_1 t} \cdots e^{-\lambda_4 t} = e^{-(\lambda_1 + \cdots + \lambda_4)t} @@ adding becomes multiplying (17e)
+e^{-8\lambda} = 0.9 \Rightarrow \lambda = \tfrac{-\ln 0.9}{8} @@ 
+\htmlClass{new}{\lambda \approx 0.0132 \text{ stops an hour}} @@ for the whole line
+  </pre>
+  <p data-pid="ba8501">From here on, <i>allocation</i> is sharing a whole line’s allowed rate among its machines. Mike weights each machine by its rate on lines of the same kind already running, so the hardest machine is given the largest share.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>machine</th><th>present rate, an hour</th><th>weight</th><th>allowed rate</th><th>hours a stop</th></tr>
+    <tr><th>filler</th><td>0.010</td><td>0.5</td><td>0.0066</td><td>152</td></tr>
+    <tr><th>capper</th><td>0.004</td><td>0.2</td><td>0.0026</td><td>380</td></tr>
+    <tr><th>labeller</th><td>0.004</td><td>0.2</td><td>0.0026</td><td>380</td></tr>
+    <tr><th>case packer</th><td>0.002</td><td>0.1</td><td>0.0013</td><td>760</td></tr>
+    <tr><th>line</th><td>0.020</td><td>1</td><td>0.0132</td><td>76</td></tr>
+  </table></div>
+  <p data-pid="adb997">Today’s lines run a shift with chance e<sup>−0.16</sup> ≈ 0.85, so each machine must come down by the same factor, about two thirds. Other weights serve too: the count of parts or drives in each machine, or an equal share each, which in chances gives every machine the fourth root of 0.9. A machine that cannot be improved cheaply is given its present rate first, and the rest is shared among the others.</p>
+  <p data-pid="12e240">Allocation technique: <b>for machines in a row, each needed, the chance the whole runs a time t is the product of the machines’ chances, so with steady rates the rates add; turn the whole target into an allowed rate by a log, −ln R over t, and share that rate among the machines by weights adding to one, taken from present rates, part counts or how hard each is to improve.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·inde3.5.1</span><span class="ph understand">understand</span>Why do failure rates add for machines in a row when their chances of running multiply, and how are the weights for sharing a target chosen?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17inde36">
+  <h2 class="sthead"><span class="stno">17inde36</span>Claims Within the Warranty</h2>
+  <p data-pid="418d68">Claire’s firm sells 5000 gearmotors for conveyors with a two-year warranty. Field records show a steady failure rate with a mean life of 25 years in service. A failed unit costs the firm about 150 to collect, repair and return. Two promises are common: replace a unit once if it fails, and repair it free every time it fails inside the warranty.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two years, two promises">
+1 - e^{-2/25} = 1 - e^{-0.08} \approx 0.077 @@ share failing once
+5000 \times 0.077 \approx 385 \text{ claims} @@ replace once
+\lambda w = \tfrac{2}{25} = 0.08:\ \ 400 \text{ claims} @@ repair each time
+\htmlClass{new}{400 \times 150 = 60\,000,\ 12 \text{ a unit}} @@ held aside at sale
+  </pre>
+  <p data-pid="820699">A repaired unit with a steady rate is as good as new, so it can fail again; repairs arrive at the rate λ for the whole warranty, and the count a unit is λw, the stop count of 17inde32 with β = 1. That is always more than the share failing once, since 1 − e<sup>−x</sup> is less than x (17a3). A third year raises the repair claims to 600, so it costs 30 000 more, which sets the least the firm should charge for it.</p>
+  <p data-pid="eddbfa">The weak share of 17inde33 comes back almost whole inside any warranty, since its mean life is days. Shipping 2 weak in 100 would add about 100 claims to the 400; burn-in that leaves 4 in 10 000 adds 2.</p>
+  <p data-pid="475ffc">Warranty technique: <b>with a steady failure rate λ and a warranty of length w, a promise to replace once brings back a share 1 − e<sup>−λw</sup> of the units, and a promise to repair every failure brings λw claims a unit, the larger; multiply by units sold and cost a claim to find what to hold aside at sale, and add the weak share shipped, nearly all of which comes back inside the warranty.</b> Lives that end by wearing out need the curves of rung 24 (24stat2).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·inde3.6.1</span><span class="ph understand">understand</span>Why does a promise to repair every failure inside a warranty bring more claims than a promise to replace once, and what must be added for a weak share shipped?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17inde37">
+  <h2 class="sthead"><span class="stno">17inde37</span>Moves to Watch Out For</h2>
+  <p data-pid="e3ef1e">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{running average } 40 \text{ h, so } 40 \text{ h a stop now}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the rate now is the slope of the count; the hours now are the average over β (17inde32)
+\text{growth slope read on plain paper}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a power is a straight line only on log paper; take the slope of the logs (17inde31)
+\text{twice the burn-in, twice the weak caught}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the weak share falls by a factor e each weak mean life, so each hour buys less (17inde33)
+0.7^{n} \le 0.01 \iff n \le 12.9\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; ln 0.7 < 0, so dividing by it turns the order: n ≥ 12.9 (17inde34)
+\text{line chance} = \text{average of machine chances}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; every machine must run, so the chances multiply and the rates add (17inde35)
+\text{repair claims a unit} = 1 - e^{-\lambda w}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a repaired unit can fail again; repairs bring λw claims a unit (17inde36)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·inde3.7.1</span><span class="ph understand">understand</span>Which move above solves an inequality by logs without watching the sign, and what does the right answer say about the number of swings?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·inde3.8.1</span><span class="tagq">do</span>From a log of failures against running hours in a fixing trial, draw the running average on log paper, read the growth slope, and find the hours per failure now.</div>
+  <div class="chq"><span class="chid">17·inde3.8.2</span><span class="tagq">make</span>Make a burn-in plan for a product with a weak share: choose its length from a target for the weak share shipped, and count the sound units it costs.</div>
+  <div class="chq"><span class="chid">17·inde3.8.3</span><span class="tagq">converse</span>Steady rates make the rates of machines in a row add. Show that the converse does not hold: find machines whose chances of lasting multiply but whose rates are not steady, and say what adds in place of the rates.</div>
+  <div class="chq"><span class="chid">17·inde3.8.4</span><span class="tagq">edge</span>Say what the rate-now rule gives as the growth slope comes near zero and as it comes near one, and why a slope near one is never met in a real trial.</div>
+  <div class="chq"><span class="chid">17·inde3.8.5</span><span class="tagq">open</span>A fixing trial costs money every hour it runs. Say how you would decide when more hours of trial cost more than the warranty claims they would save, and what you would need to know that the trial itself cannot tell you.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17inde2.html">← 17·inde2 · how much force squeezes metal through a die?</a><a href="r17concl.html">17·∎ · conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="64ba99">A fixing trial is <b>test, analyse and fix</b>, and its improvement is <b>reliability growth</b>. The running average is the <b>cumulative mean time between failures</b>, the growth line on log paper the <b>Duane plot</b> or <b>Duane model</b>, and its slope the <b>growth rate</b> α. The stop count λt<sup>β</sup> is the <b>Crow-AMSAA model</b>, a <b>power-law nonhomogeneous Poisson process</b>, and the hours a stop now the <b>instantaneous mean time between failures</b>. Burn-in is <b>burn-in</b>; the weak share are <b>early failures</b> or <b>infant mortality</b> in a <b>mixed population</b>. A stress screen is <b>environmental stress screening</b>, by <b>thermal cycling</b> and <b>random vibration</b>; raising the stress in steps to find the limits is the <b>highly accelerated life test</b>, and the screen built from it the <b>highly accelerated stress screen</b>; showing the screen does no harm is <b>proof of screen</b>. Allocation is <b>reliability allocation</b> or <b>apportionment</b>: by present rates the <b>ARINC method</b>, by equal shares <b>equal apportionment</b>, by parts the <b>complexity</b> or <b>feasibility of objectives</b> methods. A steady rate is a <b>constant failure rate</b>, with the <b>exponential distribution</b>. Replace-once is a <b>one-time free replacement</b>, and repair-every-time a <b>non-renewing free-replacement warranty</b>, whose expected claims are the <b>renewal function</b>; the money held aside is the <b>warranty reserve</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="99cf10">James T. Duane of General Electric published the straight line on log paper in 1964, from trials of electrical and mechanical equipment for aircraft. Larry H. Crow gave the power-law count and its fitting in 1974. Burn-in grew up in the making of transistors and chips in the 1960s; stress screening by swings of warmth and shaking spread through electronics in the 1970s and 1980s, and Gregg K. Hobbs developed the step-raised tests from the late 1970s. Wallace R. Blischke and D. N. Prabhakar Murthy gathered the cost models of warranties in the 1990s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

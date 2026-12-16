@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·inde4 · How Do You Plan Stock Down a Chain of Warehouses?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42inde3.html">← 42·inde3 which server should take the next customer, and which lift should come?</a><a href="r42inde5.html">next: 42·inde5 how do you share the work fairly along a line? →</a></p>
+  <div class="tags"><span class="tag vcls">supply chain and inventory</span><span class="tag inde">42·inde4 · industrial engineering</span></div>
+  <h1>How Do You Plan Stock Down a Chain of Warehouses?</h1>
+  <p data-pid="8818ad">How do you plan stock down a chain of warehouses? A maker’s goods leave the factory for a central warehouse, go by lorry to regional warehouses, and from there to branches that sell them. Drawn as dots and links, the chain is a tree (42b) hung from the factory, with goods flowing down the links and orders flowing up. This page plans each branch’s needs week by week and passes them up the tree, each shifted by its link’s travel time; it decides on which dots of the tree to keep 14logi4’s stock kept back so the total is least; it shows why orders swing more than sales as they climb the tree; and it moves the decision to reorder up a link, from the customer to the supplier, with the sales data travelling the same way. 14logi5’s two stores sharing one shelf are the seed of the second footing.</p>
+  <p class="gesture" data-pid="e34a75">Plan at the leaves, where the sales are, and pass the planned orders up each link, earlier by the link’s travel time. Keep the stock kept back where pooling makes it cheapest, and remember that a square root rewards covering a wait wholly or not at all. Orders are not sales: send the sales themselves up the tree, and let the one who makes the goods decide when to send them.</p>
+</header>
+
+<section class="class step" data-step="42inde41">
+  <h2 class="sthead"><span class="stno">42inde41</span>Needs Passed Up the Tree</h2>
+  <p data-pid="cfb267">Randy plans stock for a paint maker. Its central warehouse C feeds a regional warehouse R by lorry in 2 weeks, and R feeds two branch depots, B1 and B2, in 1 week each. The links, factory to C to R to B1 and B2, form a tree; the branches are its ends (42b1). Each branch has a forecast of sales by week, its stock on hand, a stock kept back below which it will not plan to fall (14logi4), and a lot size, the lorry load it orders in.</p>
+  <p data-pid="a8f9e7">For each week Randy takes last week’s stock, subtracts the forecast, and, if the result would fall below the stock kept back, plans a lot to arrive that week. Then he moves each planned arrival earlier by the link’s travel time: that is the week the order must leave. From here on, the <i>planned release</i> is that order, set in the week it must be sent.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>week</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+    <tr><th>B1 forecast</th><td>40</td><td>40</td><td>40</td><td>40</td><td>40</td></tr>
+    <tr><th>B1 stock at end</th><td>60</td><td>20</td><td>40</td><td>60</td><td>20</td></tr>
+    <tr><th>B1 releases, lots of 60</th><td></td><td>60</td><td>60</td><td></td><td></td></tr>
+    <tr><th>B2 forecast</th><td>25</td><td>25</td><td>25</td><td>25</td><td>25</td></tr>
+    <tr><th>B2 stock at end</th><td>35</td><td>10</td><td>35</td><td>10</td><td>35</td></tr>
+    <tr><th>B2 releases, lots of 50</th><td></td><td>50</td><td></td><td>50</td><td></td></tr>
+    <tr><th>R needs: the branches’ releases</th><td></td><td>110</td><td>60</td><td>50</td><td></td></tr>
+    <tr><th>R stock at end, from 150</th><td>150</td><td>40</td><td>100</td><td>50</td><td>50</td></tr>
+    <tr><th>R releases to C, lots of 120</th><td>120</td><td></td><td></td><td></td><td></td></tr>
+  </table></div>
+  <p data-pid="66fa9c">B1 starts at 100 and keeps 20 back; B2 starts at 60 and keeps 10 back. R keeps 30 back, so in week 3 it would fall to −20 and needs a lot of 120, sent from C two weeks earlier, in week 1. The branches sell a steady 65 a week between them; R sees 110, 60 and 50; C sees 120 at once and nothing more. The plan is redone every week as sales come in, and the releases of the next few weeks tell the lorry planners and the factory what is coming.</p>
+  <p data-pid="1003c3">Tree-planning technique: <b>at each end of the distribution tree, run its stock forward week by week, stock less forecast, planning a lot to arrive whenever the stock would fall below what is kept back; set each planned arrival earlier by the link’s travel time to get its release; the releases of a dot’s children, added week by week, are that dot’s needs, and the same run is made at each dot up to the root, again each week</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·inde4.1.1</span><span class="ph understand">understand</span>How do the needs of a warehouse higher in the tree come from the plans of the dots below it, and why is each order set earlier than the week its goods are needed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42inde42">
+  <h2 class="sthead"><span class="stno">42inde42</span>Where to Keep the Stock Kept Back</h2>
+  <p data-pid="b07e3c">Randy’s firm has a central warehouse and four branches. Each branch sells on average 100 tins a week, with a spread of 30 (42logi105’s width), and the branches’ weeks rise and fall independently. Goods take 4 weeks from the factory to the centre and 1 week from the centre to a branch. Each branch must have stock on the shelf in 95 weeks of 100: about 1.65 widths above the average, read from the bell.</p>
+  <p data-pid="106b0f">Spreads add as squares (42logi106), so over t weeks a branch’s spread is 30√t, and the four branches together have a weekly spread of 30√4 = 60, not 120: 14logi5’s pooling. From here on, a dot’s <i>covered wait</i> is the time it must cover from its own stock: the time its supplier takes to promise goods, plus travel in, less the time it promises its own customers.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three places for Randy’s stock kept back">
+\text{centre none: each branch covers } 5 \text{ wk} @@ 
+4 \times 1.65 \times 30\sqrt5 \approx 443 @@ all at the branches
+\text{centre covers } 4 \text{ wk: } 1.65 \times 60\sqrt4 \approx 198 @@ pooled spread
+\text{branches cover } 1 \text{ wk: } 4 \times 1.65 \times 30 \approx 198 @@ 
+\htmlClass{new}{198 + 198 = 396} @@ least of the three
+\text{centre covers } 2 \text{ of } 4\text{: } 140 + 343 = 483 @@ half and half is worst
+  </pre>
+  <p data-pid="8ff875">Keeping stock at the centre wins because the centre sees the four branches pooled. Covering half the centre’s wait is worse than either extreme, because a square root rises fastest near zero: a dot that covers a little of its wait pays dearly for it. Larger trees are searched dot by dot from the ends upward, each dot choosing its promise to its children. Stock at the centre is often cheaper to hold, too, having not yet paid for the last lorry; but it is a week further from the customer.</p>
+  <p data-pid="253749">Placement technique: <b>give each dot of the tree a promised time to its children; its covered wait is its supplier’s promised time plus travel in, less its own promise, and its stock kept back is the cover factor times its pooled spread times the square root of its covered wait; choose the promises, with the ends promising nothing to customers, so that the total stock kept back, at the cost of holding it, is least; a dot usually does best to cover all of its wait or none of it</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·inde4.2.1</span><span class="ph understand">understand</span>Why does keeping stock at a central dot of the tree need less of it than keeping it all at the ends, and why is covering only part of a dot’s wait seldom best?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42inde43">
+  <h2 class="sthead"><span class="stno">42inde43</span>Orders Swing More Than Sales</h2>
+  <p data-pid="7bd485">Claire manages a shop that sells about 100 tins a week. Each week she orders enough to replace what sold and to bring her shelf to a target of two weeks of last week’s sales. Her sales go 100, then 110, 90 and 100.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s orders, sales plus the change of target">
+110 + (220 - 200) = 130 @@ after a week of 110
+90 + (180 - 220) = 50 @@ after a week of 90
+100 + (200 - 180) = 120 @@ after a week of 100
+\htmlClass{new}{\text{sales from } 90 \text{ to } 110;\ \text{orders from } 50 \text{ to } 130} @@ four times the swing
+  </pre>
+  <p data-pid="1cefdd">Her branch sees only her orders, forecasts from them, and does the same, so its orders to the regional warehouse swing more again. Lots make it worse: footing 1’s steady 65 a week reached the centre as 120 in one week and nothing after. So do price offers that pull a month’s buying into one week, and orders padded when goods are short and cancelled when they arrive. From here on, the <i>swing up the tree</i> is this growth of the ups and downs of orders, link by link, away from the sales.</p>
+  <p data-pid="f8497f">Swing technique: <b>a dot that forecasts from the orders it receives, sets a target from the forecast and orders sales plus the change of target, passes up more swing than it sees; lots, price offers and padded orders add more; the swing grows at each link up the tree, and the cure is to send the end sales themselves up the tree, smooth the targets, and order in smaller, steadier lots</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·inde4.3.1</span><span class="ph understand">understand</span>Why do orders swing more than sales as they pass up a chain of warehouses, and what kind of information stops the growth?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42inde44">
+  <h2 class="sthead"><span class="stno">42inde44</span>The Supplier Places the Order</h2>
+  <p data-pid="8e7bf6">Sarah plans for a maker of washing powder that supplies a grocery chain’s regional warehouse. Each night the chain sends her, by an agreed electronic message, the warehouse’s stock and every shop’s till sales of the day. In return she decides what to ship, inside limits written in the contract: never below 4 days of sales and never above 10.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s daily check, sales about 500 cases a day">
+\text{min } 4 \times 500 = 2000,\ \ \text{max } 10 \times 500 = 5000 @@ the agreed band
+3600 - 2 \times 500 = 2600 @@ stock when a lorry sent now arrives
+5000 - 2600 = 2400 \ge 1800 @@ room for one full lorry
+\htmlClass{new}{\text{ship one lorry: } 2600 + 1800 = 4400} @@ inside the band
+  </pre>
+  <p data-pid="2ea062">The link between warehouse and maker is the same; what moves along it has changed. Goods still go down. The sales go up, unswung, every day, and the decision to reorder has moved up the link to the supplier. From here on, <i>supplier-held reordering</i> is this arrangement. Sarah plans her factory from the till sales, not from lumpy orders, ships full lorries, and is judged by the share of days the warehouse stayed inside the band. The chain saves the work of ordering. Sometimes the maker owns the stock until it is sold, and then it has every reason not to overfill.</p>
+  <p data-pid="558b8f">A looser form shares the plan without moving the decision. Each side makes its own forecast for each item and week; a computer compares them, and the planners talk only about the items where the two differ by more than an agreed share. They settle one forecast that both use: the chain for its orders, the maker for its production. Supplier technique: <b>move the reorder decision up the link from customer to supplier, inside an agreed band of stock, and send the customer’s daily stock and end sales up the same link, so the supplier plans from sales, not orders, and fills its lorries; or keep the decision where it is and share it instead, comparing both sides’ forecasts and settling the differences that pass an agreed share</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·inde4.4.1</span><span class="ph understand">understand</span>What travels along the link between customer and supplier when the supplier holds the reorder decision, and why does that damp the swing of orders?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42inde45">
+  <h2 class="sthead"><span class="stno">42inde45</span>Moves to Watch Out For</h2>
+  <p data-pid="1d0ee2">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{order in the week the goods are needed}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; set each release earlier by the link’s travel time (42inde41)
+\text{the regional need is the branches’ sales}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it is their planned releases, in lots (42inde41)
+\text{stock kept back: the sum of the branches’}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; pooled spreads add as squares; the centre needs less (42inde42)
+\text{cover half of every dot’s wait}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the square root makes part cover dear; all or none (42inde42)
+\text{forecast from the orders you receive}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; orders carry swing the sales do not; use the end sales (42inde43)
+\text{supplier decides, so send no data}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the decision needs the sales and stock sent up the same link (42inde44)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·inde4.5.1</span><span class="ph understand">understand</span>Which move above plans from orders rather than from sales, and why does that matter more the higher a dot sits in the tree?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·inde4.6.1</span><span class="tagq">do</span>Draw a small distribution tree, choose forecasts, starting stocks, stock kept back, lots and travel times, and run the weekly plan from the ends to the root.</div>
+  <div class="chq"><span class="chid">42·inde4.6.2</span><span class="tagq">make</span>Make up a chain of three dots, each ordering sales plus the change of a target, feed it a short run of steady sales with one change, and follow the swing up the chain.</div>
+  <div class="chq"><span class="chid">42·inde4.6.3</span><span class="tagq">converse</span>Pooling the ends’ spreads at a central dot lowers the stock kept back. Decide whether it would still do so if the ends’ sales always rose and fell together.</div>
+  <div class="chq"><span class="chid">42·inde4.6.4</span><span class="tagq">edge</span>Say what the best place for the stock kept back becomes when the travel time from centre to ends is nothing, and when the supplier to the centre promises goods at once.</div>
+  <div class="chq"><span class="chid">42·inde4.6.5</span><span class="tagq">open</span>How to place stock kept back on a network in which a dot has more than one supplier, so that the goods do not flow down a tree, is still studied. Describe what you would add to the tree method and why it gets harder.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42inde3.html">← 42·inde3 · which server should take the next customer, and which lift should come?</a><a href="r42inde5.html">42·inde5 · how do you share the work fairly along a line? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="dfa1ed">Planning by week down a distribution tree is <b>distribution requirements planning</b> (DRP), widened to lorries and labour as <b>distribution resource planning</b> (DRP II); the tree is the <b>bill of distribution</b>, the forecast the <b>gross requirements</b>, the stock run the <b>projected available balance</b>, and moving orders earlier is <b>lead-time offsetting</b> to give <b>planned order releases</b>. Placing stock kept back on the tree is <b>multi-echelon inventory optimization</b>; each level is an <b>echelon</b>, the promised time a <b>service time</b>, the covered wait the <b>net replenishment time</b>, and the method with fixed promises the <b>guaranteed-service model</b>, against the <b>stochastic-service model</b>; pooling is <b>risk pooling</b>, and the all-or-none result an <b>extreme-point property</b>. The swing up the tree is the <b>bullwhip effect</b> or <b>Forrester effect</b>, played in class as the <b>beer distribution game</b>; its four causes are <b>demand signal processing</b>, <b>order batching</b>, <b>price fluctuation</b> and <b>rationing and shortage gaming</b>. Supplier-held reordering is <b>vendor-managed inventory</b> (VMI), close kin of <b>continuous replenishment</b>; stock the maker owns until sold is <b>consignment stock</b>; the nightly messages are <b>electronic data interchange</b> (EDI) of <b>point-of-sale data</b>. The shared forecast is <b>collaborative planning, forecasting and replenishment</b> (CPFR), its flagged items <b>exceptions</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="f4e60a">André Martin set out distribution requirements planning in the 1970s and wrote its standard book in 1983. Andrew Clark and Herbert Scarf analysed stock on a chain of levels in 1960; Kenneth Simpson placed stock kept back on a serial chain in 1958, and Stephen Graves and Sean Willems extended the guaranteed-service method to trees and networks in 2000. Jay Forrester described the swing of orders in his industrial dynamics of 1958 to 1961, and Hau Lee, V. Padmanabhan and Seungjin Whang named its four causes in 1997. Walmart and Procter and Gamble made supplier-held reordering famous in the late 1980s, and the Voluntary Interindustry Commerce Standards association published the CPFR guidelines in 1998.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

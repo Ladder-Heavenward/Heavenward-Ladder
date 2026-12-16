@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·inde10 · How Long Does It Take to Plate a Part?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r05inde9.html">← 5·inde9 how does a paper machine make kilometres of sheet an hour?</a><a href="r05inde11.html">next: 5·inde11 how many bottles a minute can a filling line fill and cap? →</a></p>
+  <div class="tags"><span class="tag vcls">process machines</span><span class="tag inde">5·inde10 · industrial engineering</span></div>
+  <h1>How Long Does It Take to Plate a Part?</h1>
+  <p data-pid="106d02">How long does it take to plate a part? A plating shop lays a thin coat of nickel, copper, zinc or another metal on steel and brass parts by passing a direct current through a tank of metal salt dissolved in water. The coat is sold by its thickness, and the time a part spends in the tank sets how many parts a line can do in a shift. This page turns 5chme191’s charge count into a plating time, finds the share of the current that really lays metal, sees why corners plate thick and holes plate thin and how a small test cell shows it, sizes the rectifier and the copper bars that feed a tank, and follows the parts through barrel and rack lines.</p>
+  <p class="gesture" data-pid="44dde7">Count charge, not time: a thickness needs a fixed charge on each square decimetre, and the time is that charge over the current density, divided by the share of the current that lays metal. Then ask where on the part the current goes, and what the line must supply: amperes from the rectifier, volts across the tank and its bars, and enough tank places for the slowest step.</p>
+</header>
+
+<section class="class step" data-step="5inde101">
+  <h2 class="sthead"><span class="stno">5inde101</span>Charge Into Metal</h2>
+  <p data-pid="a0d52f">Terry runs a nickel tank. The parts hang from a bar and are joined to the negative side of the supply; slabs of nickel in baskets of titanium hang along the tank sides, joined to the positive side. Current carries nickel off the slabs, through the bath, and onto the parts. The given from 5chme191, earned at 7chem3: a mole of electrons is 26.8 ampere-hours. Nickel is about 58.7 g a mole, and each nickel atom laid down takes two electrons, so 26.8 Ah lays half a mole, about 29.4 g.</p>
+  <p data-pid="194b42">Coats are measured in micrometres, thousandths of a millimetre, and parts in square decimetres: a square of 10 cm by 10 cm. Nickel weighs 8.9 g a cubic centimetre. From here on, a tank’s <i>current density</i> is the current over the area of parts in it, in amperes per square decimetre.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one ampere-hour of nickel">
+29.4 \div 26.8 \approx 1.10 \text{ g per Ah} @@ per ampere-hour
+1.10 \div 8.9 \approx 0.123 \text{ cm}^3 @@ its volume
+0.123 \div 100 \text{ cm}^2 = 0.00123 \text{ cm} @@ spread on one dm²
+\htmlClass{new}{\approx 12.3\ \mu\text{m per A h per dm}^2} @@ the nickel figure
+  </pre>
+  <p data-pid="7f9aae">Terry’s order is 10 micrometres on parts plated at 4 amperes a square decimetre. Each hour lays 4 times 12.3, about 49 micrometres, so 10 micrometres takes 10 ÷ 49 of an hour, about 12 minutes, if every bit of current lays nickel. Plating-time technique: <b>each metal lays a fixed thickness per ampere-hour on each square decimetre, from its mass per mole of electrons over its density; the time for a coat is the thickness over that figure times the current density</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·inde10.1.1</span><span class="ph understand">understand</span>How does the charge passed set the thickness of a plated coat, and why does doubling the current density halve the plating time?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5inde102">
+  <h2 class="sthead"><span class="stno">5inde102</span>The Share of Charge That Lays Metal</h2>
+  <p data-pid="9a31a3">Joy weighs a test panel of 1 dm² before and after 30 minutes at 4 A/dm² in Terry’s tank. The count says 2 Ah should lay 2.20 g of nickel. She finds 2.09 g. The rest of the charge made hydrogen gas at the part, which bubbles off and lays nothing.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s panel">
+4 \times \tfrac12 = 2 \text{ Ah} @@ current times hours
+2 \times 1.10 = 2.20 \text{ g} @@ the count
+2.09 \div 2.20 = 0.95 = 95\% @@ the share that laid metal
+\htmlClass{new}{12 \div 0.95 \approx 12.6 \text{ minutes}} @@ Terry’s coat, corrected
+  </pre>
+  <p data-pid="c52bde">From here on, a bath’s <i>current efficiency</i> is the metal it lays over the metal the charge would lay if all went to metal. Current-efficiency technique: <b>divide the counted plating time by the current efficiency; measure the efficiency by weighing a panel of known area after a known charge</b>.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>bath</th><th>current efficiency, about</th><th>so</th></tr>
+    <tr><th>acid copper</th><td>near 100%</td><td>time is close to the count</td></tr>
+    <tr><th>nickel</th><td>95%</td><td>a few minutes more</td></tr>
+    <tr><th>chromium from chromic acid</th><td>15 to 25%</td><td>four to seven times the count</td></tr>
+  </table></div>
+  <p data-pid="84731f">A bath’s efficiency falls when it is run at too high a current density or when its chemistry drifts, so shops check it by panel and adjust the bath. Low efficiency costs twice: longer in the tank, and more electricity per gram.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·inde10.2.1</span><span class="ph understand">understand</span>What happens to the charge that does not lay metal, and how is a bath’s current efficiency measured and used to correct a plating time?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5inde103">
+  <h2 class="sthead"><span class="stno">5inde103</span>Plating Into the Corners</h2>
+  <p data-pid="9b53f7">Randy plates a bracket with a deep inside corner. The outside edges, nearest the nickel slabs, come out thick; the inside corner, far from the slabs and shaded by the bracket’s own walls, comes out thin. Current takes the easiest path, and the bath is easier to cross where the gap is short. From here on, a bath’s <i>throwing power</i> is how evenly it plates near and far places on the same part.</p>
+  <p data-pid="512509">One test puts a cathode plate 5 times as far from the slab as another, with the same current supply to both, and weighs the metal on each. If the near plate gets 3 times the metal of the far one, the bath did better than the distances alone; if it gets 5 times, it threw nothing.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one way to score it">
+\text{distances } 5:1,\ \ \text{metal } 3:1 @@ near plate over far
+\tfrac{5 - 3}{5 + 3 - 2} = \tfrac26 \approx 33\% @@ the score
+\htmlClass{new}{\text{metal } 5:1 \to 0\%,\ \ 1:1 \to 100\%} @@ no throw, perfect throw
+  </pre>
+  <p data-pid="373b37">A Hull cell shows the same thing on one panel. It is a small box shaped so that its panel lies slanted to the slab: one end close, the other far. After a few minutes at a set current, the panel shows the bath’s look at every current density at once, burnt and rough at the near end, dull or bare at the far end, bright in the useful band between. A printed scale reads the current density along it. Throwing-power technique: <b>the current density, and so the coat, is highest on the edges and points nearest the slabs; test a bath’s throw by comparing metal at two distances or reading a Hull cell panel, and even out a part with shields, extra slabs near its recesses, and spare metal strips that take the excess at its edges</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·inde10.3.1</span><span class="ph understand">understand</span>Why do edges plate thicker than recesses, and how do a two-distance test and a Hull cell panel show a bath’s throwing power?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5inde104">
+  <h2 class="sthead"><span class="stno">5inde104</span>Rectifiers and Copper Bars</h2>
+  <p data-pid="098c9e">Evita equips a new nickel tank holding 250 dm² of parts at a time, run at 4 A/dm². A rectifier, a cabinet of transformer and power electronics, turns the factory’s alternating current into a steady direct current. Plating needs many amperes at few volts: the bath, the slabs and the contacts take about 6 volts.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s tank">
+250 \times 4 = 1000 \text{ A} @@ area times current density
+1000 \times 6 = 6000 \text{ W} = 6 \text{ kW} @@ amperes times volts
+1000 \div 2 = 500 \text{ mm}^2 @@ copper at 2 A a mm²
+\htmlClass{new}{\text{rectifier: } 1250 \text{ A},\ 12 \text{ V}} @@ with room to spare
+  </pre>
+  <p data-pid="95aca7">Copper bars carry the current from the rectifier to the tank and back. A given that rung 7 earns: each ampere through a copper bar 1 mm² across and 1 m long loses about 0.017 volts, and the loss falls in proportion as the bar gets thicker (5j3). Evita’s bars run 10 m each way, 20 m in all, at 500 mm².</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bars’ loss">
+0.017 \times 1000 \times 20 \div 500 = 0.68 \text{ V} @@ lost in the bars
+0.68 \div 6.68 \approx 10\% @@ of the rectifier’s volts
+  </pre>
+  <p data-pid="006d4c">Rectifier technique: <b>a tank’s current is its area of parts times the current density, its power is that current times the tank voltage plus the bars’ loss; keep the rectifier close and the bars thick, and tanks in a row share one current, so their voltages add</b>. Plating tanks usually each have their own rectifier, since each needs its own current density. A metal refinery puts dozens of identical cells in a row on one rectifier, so one current passes through all and the volts add up, as 5chme191’s stack does.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·inde10.4.1</span><span class="ph understand">understand</span>How are a plating tank’s current, voltage and rectifier size found, and why does the copper between rectifier and tank matter?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5inde105">
+  <h2 class="sthead"><span class="stno">5inde105</span>Barrels for Small Parts, Racks for Large</h2>
+  <p data-pid="5f6280">Sarah plates zinc onto screws. Hanging thousands of screws one by one would take all day, so she pours a load into a barrel: a six-sided drum of plastic with holes in its walls, which turns slowly in the bath. Cables inside the drum, the danglers, touch the tumbling heap and carry the current to it. Each screw spends only part of the time on the outside of the heap, where it plates, so a barrel runs at a low current density and its coat takes longer than on a rack.</p>
+  <p data-pid="df9818">Large or delicate parts, which would dent each other in a barrel, go on racks: frames of copper coated in plastic, with springy bare tips that grip each part at a hidden spot. The rack is lowered into the tank, and every part plates the whole time. Barrel-or-rack technique: <b>tumble many small sturdy parts in a barrel, where current density is low and contacts are by chance; hang large, delicate or finely finished parts on racks, where each part has its own contact and sees the full current density</b>.</p>
+  <p data-pid="51f6b4">Sarah’s barrel holds 30 kg of screws, with 0.5 dm² of surface for each 10 g screw. So a load has 3000 screws and 1500 dm² of surface, which at an average of 0.5 A/dm² needs 750 A.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a barrel load">
+30\,000 \div 10 = 3000 \text{ screws} @@ grams over grams
+3000 \times 0.5 = 1500 \text{ dm}^2 @@ surface in the load
+\htmlClass{new}{1500 \times 0.5 = 750 \text{ A}} @@ the rectifier’s current
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·inde10.5.1</span><span class="ph understand">understand</span>When should parts be plated in a turning barrel and when on a rack, and why does a barrel plate more slowly?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5inde106">
+  <h2 class="sthead"><span class="stno">5inde106</span>Hoists Tank to Tank, Paced by the Slowest Step</h2>
+  <p data-pid="781690">Claire’s rack line is a row of tanks: soak clean, rinse, electroclean, rinse, acid dip, rinse, nickel, two rinses, hot rinse and dryer. Racks hang from flight bars, and a hoist running on rails above the tanks lifts each bar, lets it drain, carries it to the next tank and lowers it, on a programmed timetable.</p>
+  <p data-pid="2293d0">The line must deliver one rack every 3 minutes, its beat (5logi21). Most tanks need a minute or two, but nickel needs 15 minutes. A tank that holds one rack can only pass one every 15 minutes, so the nickel tank is made long enough for several racks, which the hoist puts in at one end and takes out at the other.</p>
+  <pre class="lines" data-k="ember" data-label="this page: places in the nickel tank">
+15 \div 3 = 5 \text{ places} @@ time in the tank over the beat
+\htmlClass{new}{20 \times 60 \div 3 = 400 \text{ racks a day}} @@ a twenty hour day
+  </pre>
+  <p data-pid="0c7f18">Tank-places technique: <b>each step needs as many rack places as its time in the tank divided by the line’s beat, rounded up; the hoist must make every move it owes in one beat, or a second hoist is added</b>. Rinses come in pairs that flow against the racks: clean water enters the last rinse, overflows into the one before and leaves from the first, so the same water rinses twice and the plating salts carried out on the parts are cut down.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·inde10.6.1</span><span class="ph understand">understand</span>How does a plating line’s beat set the number of places each tank needs, and what limits how fast the hoist can serve the line?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5inde107">
+  <h2 class="sthead"><span class="stno">5inde107</span>Moves to Watch Out For</h2>
+  <p data-pid="cb22f9">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{double the time, double the current density}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; time is in inverse proportion to current density (5inde101)
+\text{all the current lays metal}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; divide by the current efficiency; some makes hydrogen (5inde102)
+\text{the same thickness everywhere on the part}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; edges near the slabs plate thicker; check the throw (5inde103)
+\text{a long thin bar is fine at any current}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the bar’s loss rises with length and current; thicken it (5inde104)
+\text{put delicate parts in a barrel to save time}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; tumbling dents them and contacts are by chance; rack them (5inde105)
+\text{one place in the slowest tank}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; places are time in the tank over the beat, rounded up (5inde106)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·inde10.7.1</span><span class="ph understand">understand</span>Which move above forgets that some of the charge makes gas instead of metal, and how is that share found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">5·inde10.8.1</span><span class="tagq">do</span>Choose a metal, a coat thickness, a current density and a current efficiency, and find the plating time; then find the rectifier current for a load of parts of a chosen area.</div>
+  <div class="chq"><span class="chid">5·inde10.8.2</span><span class="tagq">make</span>Make up a rack line with a cleaning, an acid and a plating step of different times, pick a beat, and find the places each tank needs and the racks the line makes in a shift.</div>
+  <div class="chq"><span class="chid">5·inde10.8.3</span><span class="tagq">converse</span>More charge on a square decimetre lays a thicker coat. Decide whether a thicker coat on one spot of a part must mean more charge passed in all, and say what the throwing power has to do with it.</div>
+  <div class="chq"><span class="chid">5·inde10.8.4</span><span class="tagq">edge</span>Let the current density rise higher and higher in one bath. Say what happens to the plating time, to the current efficiency and to the look of the coat at the edges, as a Hull cell panel would show.</div>
+  <div class="chq"><span class="chid">5·inde10.8.5</span><span class="tagq">open</span>Shops look for baths that plate recesses as thick as edges with no shields or extra slabs. Say what such a bath would change on a line, and how you would prove a claim that one throws perfectly.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r05inde9.html">← 5·inde9 · how does a paper machine make kilometres of sheet an hour?</a><a href="r05inde11.html">5·inde11 · how many bottles a minute can a filling line fill and cap? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="12c2b9">The technique is <b>electroplating</b>; the parts are the <b>cathode</b>, the slabs the <b>anodes</b> in <b>anode baskets</b>, and the supply a <b>rectifier</b>. The fixed charge count is <b>Faraday’s laws of electrolysis</b> with the <b>Faraday constant</b> (7chem3); current density is quoted in <b>A/dm²</b> or amperes per square foot. Current efficiency is also <b>cathode efficiency</b> or <b>Faradaic efficiency</b>. Throwing power is measured in the <b>Haring and Blum cell</b>, and the score shown is the <b>Field formula</b>; the slanted test box is the <b>Hull cell</b>. Spare strips at edges are <b>thieves</b> or <b>robbers</b>, extra slabs are <b>auxiliary anodes</b>, and covers are <b>shields</b>. The copper bars are <b>busbars</b>. The drum is a <b>plating barrel</b> with <b>dangler contacts</b>; the frames are <b>plating racks</b> (jigs). A hoist line is an <b>automatic plating line</b> with <b>flight bars</b>, and pairs of rinses flowing against the work are <b>counterflow rinsing</b>, cutting <b>drag-out</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="0aab47">Luigi Brugnatelli plated gold in 1805 using Volta’s pile. Michael Faraday published his laws of electrolysis in 1833 and 1834. George and Henry Elkington patented a practical electroplating process in Birmingham in 1840. Richard Hull described his cell in 1939. Haring and Blum described their throwing power cell in 1923.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>
