@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>43·math5 · How Do You Count the Primes Inside a Number?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r43math4.html">← 43·math4 how do you compute with a continued fraction?</a><a href="r43math6.html">next: 43·math6 how do you find every whole solution? →</a></p>
+  <div class="tags"><span class="tag vcls">number theory</span><span class="tag math">43·math5 · mathematics</span></div>
+  <h1>How Do You Count the Primes Inside a Number?</h1>
+  <p data-pid="358ad6">How do you count the primes inside a number? 43g3 counted the power of a prime in a factorial by its multiples, as 4math117 did for the zeros of 100!. This page keeps the same books for other numbers: a choosing count, read off the digits of its parts in base p; a power less a power, which gains a factor of p only when its exponent does; and the middle choosing count, read prime by prime, which forces a prime between any number and its double. Then it finds the primes in the bottoms of the numbers Bₖ of 23math12 and in the top of a sum of reciprocals, multiplies two lists divisor by divisor, stores divisor counts in one sum, and gives whole numbers a slope.</p>
+  <p class="gesture" data-pid="987dee">Read a number by its prime list (4j18) and keep separate books for each prime: the power of p in a product is the sum of the powers, and in a quotient the difference. Each footing finds a quick way to fill in one prime’s line of the books without ever writing the number out.</p>
+</header>
+
+<section class="class step" data-step="43math51">
+  <h2 class="sthead"><span class="stno">43math51</span>Carries in Base p</h2>
+  <p data-pid="85c704">Claire picks a team of 5 from 12 players: 792 ways (4k12). She wants the power of 2 in that count without multiplying anything out. The count is 12! over 5! times 7!, and 43g3 gives the power of a prime in each factorial by counting multiples.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the 2s and the 3s in 792">
+2:\ \ 10 - 3 - 4 = 3 @@ in 12!, 5!, 7! (43g3)
+3:\ \ 5 - 1 - 2 = 2 @@ 
+5 = 101_{\text{two}},\ 7 = 111_{\text{two}}:\ 3 \text{ carries} @@ add in columns (4i12)
+5 = 12_{\text{three}},\ 7 = 21_{\text{three}}:\ 2 \text{ carries} @@ 
+\htmlClass{new}{792 = 2^3 \cdot 3^2 \cdot 11} @@ the books agree
+  </pre>
+  <p data-pid="e55e59">Why the carries: the power of p is a sum over j of ⌊(m + n)/pʲ⌋ − ⌊m/pʲ⌋ − ⌊n/pʲ⌋, and each term is 0 or 1. It is 1 exactly when the last j digits of m and of n, read in base p (4i6), add to pʲ or more: when the j-th column carries. Carry-count technique: <b>the power of a prime p in the choosing count of m + n things taken m at a time is the number of carries when m and n are added in base p.</b></p>
+  <p data-pid="161e96">Joy wants only the remainder of a choosing count on the clock of a prime, and here the digits work one column at a time. On the clock of p, (1 + x)ᵖ = 1 + xᵖ, since p divides every inner choosing count (43p4). So (1 + x)ᵐ is a product of (1 + x to the pⁱ) to the power of m’s i-th digit, and each power of x comes from one choice of digits, since a numeral is unique (4i10).</p>
+  <pre class="lines" data-k="ember" data-label="this page: 23 choose 7 on the clock of 5">
+23 = 43_{\text{five}},\ \ 7 = 12_{\text{five}} @@ 
+\tbinom41 \tbinom32 = 4 \cdot 3 = 12 \equiv 2 @@ one column at a time
+\htmlClass{new}{\tbinom{23}{7} = 245\,157 \equiv 2 \pmod 5} @@ checked
+  </pre>
+  <p data-pid="f4d9e6">Digit-product technique: <b>on the clock of a prime p, the choosing count of m things taken n at a time is the product, column by column, of the choosing counts of the base-p digits of m and n; a column whose lower digit is larger gives 0.</b> So p divides the count exactly when some column of n has a digit larger than m’s, which is when adding n to m − n carries.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math5.1.1</span><span class="ph understand">understand</span>How does adding two numbers in base p count the power of p in a choosing count, and how do the base-p digits give its remainder on the clock of p?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math52">
+  <h2 class="sthead"><span class="stno">43math52</span>One More Factor at Each Multiple of p</h2>
+  <p data-pid="41c110">Mike’s meter rolls to 999 999 999. He asks how many 3s are in its prime list. 4math117 saw a pattern in the 3s of 4ⁿ − 1 and left the proof to this rung. Here 9 nines is 10⁹ − 1, and 3 divides 10 − 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the 3s in 10ⁿ − 1">
+9 = 3^2 @@ n = 1
+999 = 3^3 \cdot 37 @@ n = 3
+999\,999\,999 = 3^4 \cdot 12\,345\,679 @@ n = 9
+\htmlClass{new}{\text{power of } 3 = 2 + \text{power of } 3 \text{ in } n} @@ 
+  </pre>
+  <p data-pid="819a81">Lift technique: <b>if p is an odd prime that divides a − b but neither a nor b, then the power of p in aⁿ − bⁿ is the power of p in a − b plus the power of p in n.</b> For p = 2 and n even, the power of 2 in a + b joins the sum and 1 comes off. Two facts prove it, one for an n that p does not divide and one for n = p; every n is built from those.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two facts">
+a^n - b^n = (a - b)(a^{n-1} + \cdots + b^{n-1}) @@ 
+a^{n-1} + \cdots + b^{n-1} \equiv n\,b^{n-1} \pmod p @@ a ≡ b
+a = b + c,\ \ p \mid c:\ \ a^{p-1-i}b^i \equiv b^{p-1} + (p - 1 - i)cb^{p-2} @@ mod p²; two-term power (4k15)
+\textstyle\sum_i \equiv p\,b^{p-1} + c\,b^{p-2}\,\tfrac{p(p-1)}{2} \equiv p\,b^{p-1} @@ p odd: the last term holds p²
+\htmlClass{new}{n = p:\ \text{exactly one more } p;\ \ p \nmid n:\ \text{none}} @@ repeat along n’s prime list
+  </pre>
+  <p data-pid="395c36">Sarah lists 2ⁿ − 1 and marks the primes that appear for the first time. Every n brings a new one, except n = 6. A new prime q has 2 of order n on the clock of q (43e1), so n divides q − 1 (43d). New-prime technique, held in trust: <b>for whole a > b ≥ 1 sharing nothing and n ≥ 2, aⁿ − bⁿ has a prime factor that divides no aᵏ − bᵏ with k below n, except for 2⁶ − 1, and for n = 2 when a + b is a power of 2.</b> Its proof is longer than this page.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the new primes of 2ⁿ − 1">
+3,\ 7,\ 5,\ 31,\ -,\ 127,\ 17,\ 73,\ 11,\ 23 \cdot 89,\ 13 @@ n = 2 to 12
+2^6 - 1 = 63 = 3^2 \cdot 7 @@ nothing new
+\htmlClass{new}{\text{new } q:\ q \equiv 1 \pmod n} @@ so the hour [1] of every clock holds endlessly many primes
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math5.2.1</span><span class="ph understand">understand</span>When does one more factor of an odd prime appear in a power less a power, and why must a prime that first appears at a given exponent be one more than a multiple of it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math53">
+  <h2 class="sthead"><span class="stno">43math53</span>A Prime Between Any Number and Its Double</h2>
+  <p data-pid="e54e53">Terry’s table of records has a prime number of slots, and when it fills she doubles it and takes a prime near the double. Is there always a prime between a number and its double? 43g3 fenced the middle choosing count from below; this footing reads its books prime by prime.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the primes in 2n choose n, sorted">
+p \le \sqrt{2n}:\ \ p^k \le 2n @@ 43g3; at most √(2n) such primes
+\sqrt{2n} \lt p \le \tfrac{2n}{3}:\ \ \text{power at most } 1 @@ p² > 2n
+\textstyle\prod_{p \le x} p \lt 4^x @@ induction on x (43g.6.1, 43h1)
+\tfrac{2n}{3} \lt p \le n:\ \ \text{power } 2 - 2 = 0 @@ p and 2p on top; 3p > 2n
+\htmlClass{new}{n \lt p \le 2n:\ \text{the primes sought}} @@ each divides once
+  </pre>
+  <p data-pid="f8db70">With n = 25, 50 choose 25 is 2³ · 3² · 7² · 13 · 29 · 31 · 37 · 41 · 43 · 47. The primes 17, 19 and 23, between two thirds of 25 and 25, are missing, as the books say, and the primes from 29 to 47 all lie between 25 and 50.</p>
+  <pre class="lines" data-k="ember" data-label="this page: if no prime lay between n and 2n">
+\tfrac{4^n}{2n + 1} \le \tbinom{2n}{n} \le (2n)^{\sqrt{2n}} \cdot 4^{2n/3} @@ 43g3 below; the books above
+\tfrac{n}{3}\ln 4 \le \ln(2n + 1) + \sqrt{2n}\,\ln(2n) @@ ln of both sides (17c)
+\text{false for every } n \ge 468 @@ the left grows like n, the right like √n ln n
+2, 3, 5, 7, 13, 23, 43, 83, 163, 317, 631 @@ each prime below twice the one before
+\htmlClass{new}{n \lt 468:\ \text{the next prime of the list is in reach}} @@ 
+  </pre>
+  <p data-pid="2c5587">Between technique: <b>for every whole n ≥ 1 there is a prime p with n < p ≤ 2n.</b> The proof sorts the primes of the middle choosing count into four bands, bounds the first three from above, and finds the count too large unless the fourth band holds a prime; a short list of primes settles the small cases.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math5.3.1</span><span class="ph understand">understand</span>Why can no prime between two thirds of a number and the number itself divide the middle choosing count, and how does that force a prime between a number and its double?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math54">
+  <h2 class="sthead"><span class="stno">43math54</span>Primes in the Top of a Sum of Reciprocals</h2>
+  <p data-pid="170ec8">Mike fills a tank from six taps; tap j alone takes j hours. Together they fill 1 + ½ + ⋯ + ⅙ = 49/20 tanks an hour, and 49 is 7². With four taps the sum is 25/12, and 25 is 5². A fraction whose bottom shares nothing with p is an hour of the clock of p: its top times the undo of its bottom (43b2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: why p² divides the top">
+\tfrac1j + \tfrac1{p - j} = \tfrac{p}{j(p - j)} @@ pair the taps
+\tfrac{1}{j(p - j)} \equiv -\tfrac{1}{j^2} \pmod p @@ p − j ≡ −j
+\textstyle\sum_{j \lt p} \tfrac1{j^2} \equiv \sum_{k \lt p} k^2 = \tfrac{(p - 1)p(2p - 1)}{6} @@ undo matches the units (43b2)
+\equiv 0 \pmod p \text{ for } p \ge 5 @@ 6 is a unit
+\htmlClass{new}{2H = p \cdot p \cdot (\text{a fraction with no } p \text{ below})} @@ 
+  </pre>
+  <p data-pid="829679">Reciprocal-sum technique: <b>for every prime p ≥ 5, the top of 1 + ½ + ⋯ + 1/(p − 1), in lowest terms, is a multiple of p².</b> With ten taps the top is 7381 = 11² · 61. A count of the same kind shows that 2p choose p is 2 more than a multiple of p³; that is held in trust here, and a standing question asks for its first step.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math5.4.1</span><span class="ph understand">understand</span>Why does the top of the sum of reciprocals up to one less than a prime hold that prime twice, and why do the smallest primes fail it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math55">
+  <h2 class="sthead"><span class="stno">43math55</span>Primes in the Bottoms of the Lowered Numbers</h2>
+  <p data-pid="3c1fc2">Randy wants the sum of the twelfth powers by 23math12’s lowering, and meets B₁₂ = −691/2730. Its bottom is 2 · 3 · 5 · 7 · 13: the primes p for which p − 1 divides 12. B₁₀ = 5/66 has bottom 2 · 3 · 11, and 1, 2 and 10 are the divisors of 10 that are one less than a prime.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one prime’s line of the books">
+\textstyle\sum_{j \lt p} j^k \equiv -1 \text{ if } (p - 1) \mid k,\ \text{else } 0 @@ little (43d1); a full hand and a geometric sum (43e4)
+\textstyle\sum_{j \lt p} j^k = p\,B_k + (\text{terms with } p^2, p^3, \ldots) @@ 23math12 with n = p
+\htmlClass{new}{p\,B_k \equiv -1 \text{ or } 0 \pmod p} @@ p once in the bottom, or not at all
+B_{12} + \tfrac12 + \tfrac13 + \tfrac15 + \tfrac17 + \tfrac1{13} = 1 @@ checked
+  </pre>
+  <p data-pid="0c0cff">Bottom technique: <b>for even k, Bₖ plus the sum of 1/p over the primes p with p − 1 dividing k is a whole number; so the bottom of Bₖ is the product of those primes, each once.</b> The lines prove it one prime at a time, given that the later terms of 23math12’s sum carry no p in their bottoms once the powers of p are counted; that step is an induction on k, held in trust here.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math5.5.1</span><span class="ph understand">understand</span>Which primes divide the bottom of a lowered number of even index, and how does a sum of powers on the clock of a prime decide each one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math56">
+  <h2 class="sthead"><span class="stno">43math56</span>Multiplying Lists Divisor by Divisor</h2>
+  <p data-pid="1c47fb">Sarah sets 12 chairs out in a rectangle of equal rows: 1 by 12, 2 by 6, 3 by 4, 4 by 3, 6 by 2, 12 by 1. Six ways, one for each divisor d of 12 with 12/d as its partner. From here on, the <i>divisor product</i> of two lists f and g is the list f ⋆ g whose n-th member is the sum, over the divisors d of n, of f(d) times g(n/d).</p>
+  <pre class="lines" data-k="ember" data-label="this page: divisor products already met">
+(1 \star 1)(n) = \text{number of divisors} @@ Sarah’s rectangles
+(\mathrm{id} \star 1)(n) = \text{sum of divisors} @@ id(n) = n
+(\varphi \star 1)(n) = n @@ divisor-sum (43e3)
+\htmlClass{new}{(\mu \star 1)(n) = [n = 1]} @@ the divisor sign (23math6)
+  </pre>
+  <p data-pid="d8038d">The divisor product turns about and regroups, since both sides of each rule sum over the ways to write n as a product of two or three numbers. The list [n = 1] changes nothing. So 23math6’s undoing is one line: if b = a ⋆ 1, then b ⋆ μ = a ⋆ (1 ⋆ μ) = a. With 43e3 it gives φ = id ⋆ μ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: endless sums multiply the same way">
+\textstyle\sum_n \frac{(f \star g)(n)}{n^s} = \sum_d \frac{f(d)}{d^s} \sum_e \frac{g(e)}{e^s} @@ n = de; swap the sums (22e6)
+\zeta(s)^2 = \textstyle\sum_n \frac{\text{divisors of } n}{n^s} @@ f = g = 1
+\htmlClass{new}{\tfrac{1}{\zeta(s)} = \textstyle\sum_n \frac{\mu(n)}{n^s} = \prod_p (1 - p^{-s})} @@ the prime product (43g2)
+  </pre>
+  <p data-pid="394950">Divisor-product technique: <b>the divisor product of lists turns about and regroups, has [n = 1] as its do-nothing list, and turns the sums of f(n)/nˢ and g(n)/nˢ into their product; if f and g keep products of numbers that share nothing, so does f ⋆ g, since a divisor of mn splits into one of m and one of n (43c1).</b> So the sum of the divisors of n is the product, over its prime powers pᵉ, of 1 + p + ⋯ + pᵉ.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math5.6.1</span><span class="ph understand">understand</span>What is the divisor product of two lists, and why does it turn endless sums of the lists over powers into their product?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math57">
+  <h2 class="sthead"><span class="stno">43math57</span>Storing Divisor Counts in One Sum</h2>
+  <p data-pid="12a3cc">Jean lays paving stones in equal rows and counts the ways for each number of stones. She wants the storing function (23j) of those counts. Rows of length k give the stone counts k, 2k, 3k and on, and those terms add to qᵏ/(1 − qᵏ) by the geometric sum (22e). Every way is one row length with one number of rows.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s storing function">
+\textstyle\sum_{k \ge 1} \frac{q^k}{1 - q^k} = \sum_k \sum_{j \ge 1} q^{kj} @@ geometric sums, |q| < 1
+= q + 2q^2 + 2q^3 + 3q^4 + 2q^5 + 4q^6 + \cdots @@ collect equal powers (22e6)
+\htmlClass{new}{\text{coefficient of } q^n = \text{number of divisors of } n} @@ 
+  </pre>
+  <p data-pid="54ec51">Divisor-storing technique: <b>for |q| < 1 and any list a with |aₖ| at most a power of k, the sum of aₖ qᵏ/(1 − qᵏ) over k equals the sum of bₙ qⁿ over n, where bₙ = (a ⋆ 1)(n) is the sum of a_d over the divisors d of n.</b> Each choice of a list fixes one storing function of a divisor sum.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three choices of the list a">
+a_k = k:\ \ q + 3q^2 + 4q^3 + 7q^4 + \cdots @@ sums of divisors
+a_k = \mu(k):\ \ \textstyle\sum_k \mu(k)\frac{q^k}{1 - q^k} = q @@ [n = 1] (23math6)
+\htmlClass{new}{a_k = \varphi(k):\ \ \textstyle\sum_k \varphi(k)\frac{q^k}{1 - q^k} = \frac{q}{(1 - q)^2}} @@ b = n (43e3); the slope of the geometric sum
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math5.7.1</span><span class="ph understand">understand</span>How does a sum of terms with one less a power in the bottom store the sums of a list over the divisors of each number?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math58">
+  <h2 class="sthead"><span class="stno">43math58</span>A Slope for Whole Numbers</h2>
+  <p data-pid="b2fcf2">Terry’s puzzle gives every whole number a slope. Every prime has slope 1, and the product rule of 13c holds: (ab)′ = a′b + ab′. From here on, the <i>number slope</i> n′ is the slope these two rules give. Then 1′ = (1 · 1)′ = 2 · 1′, so 1′ = 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: some number slopes">
+6\prime = 2\prime \cdot 3 + 2 \cdot 3\prime = 3 + 2 = 5 @@ 
+4\prime = 2 + 2 = 4,\ \ 27\prime = 3 \cdot 9 + 3 \cdot 6 = 27 @@ 
+12\prime = 4\prime \cdot 3 + 4 \cdot 3\prime = 12 + 4 = 16 @@ 
+\htmlClass{new}{(pq)\prime = p + q} @@ two primes
+  </pre>
+  <p data-pid="b79aba">Number-slope technique: <b>if n is the product of the prime powers pᵢ to the eᵢ, then n′ = n times the sum of eᵢ/pᵢ.</b> The share n′/n adds over products as ln does (17c), so the formula obeys the product rule; and the two rules force it, by induction on the length of n’s prime list, which is unique (4j18).</p>
+  <pre class="lines" data-k="ember" data-label="this page: which numbers are their own slope">
+n\prime = n \iff \textstyle\sum e_i/p_i = 1 @@ 
+\textstyle\sum_i e_i \frac{P}{p_i} = P,\ \ P = p_1 \cdots p_r @@ multiply by the primes
+\text{on the clock of } p_j:\ e_j \tfrac{P}{p_j} \equiv 0 \Rightarrow p_j \mid e_j @@ P/pⱼ is a unit (43b2)
+\htmlClass{new}{e_j \ge p_j,\ \text{so one prime only}:\ n = p^p} @@ 4, 27, 3125, …
+  </pre>
+  <p data-pid="450bb9">Slope 1 belongs exactly to the primes, and the product of two primes has slope their sum. So asking whether every even number from 6 on is the slope of a product of two odd primes asks whether it is a sum of two odd primes: a question nobody has settled.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math5.8.1</span><span class="ph understand">understand</span>What two rules define the slope of a whole number, how is it read off the prime list, and which numbers are their own slope?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math59">
+  <h2 class="sthead"><span class="stno">43math59</span>Moves to Watch Out For</h2>
+  <p data-pid="8c0d55">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{power of } p \text{ in a choosing count} = \text{digit sum}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it is the number of carries when the two parts are added in base p (43math51)
+\text{power of } 3 \text{ in } 10^n - 1 = 2n\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; one more 3 only at each multiple of 3 in n: 2 plus the power of 3 in n (43math52)
+\text{every prime up to } 2n \text{ divides } \tbinom{2n}{n}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; primes between two thirds of n and n divide it twice on top and twice below (43math53)
+\tfrac{1}{\zeta(s)} = \textstyle\sum_n \frac{1}{n^s}\ \text{with signs alternating}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the signs are the divisor sign μ, and numbers with a square factor get 0 (43math56)
+(a + b)\prime = a\prime + b\prime\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only the product rule is given; 2′ + 3′ = 2 but 5′ = 1 (43math58)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math5.9.1</span><span class="ph understand">understand</span>Which move above reads a prime’s power in a power less a power as growing with every step of the exponent, and what is the true rule?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">43·math5.10.1</span><span class="tagq">do</span>Find the power of a prime of your choice in a choosing count of your choice by counting carries, and check it against the factorial counts.</div>
+  <div class="chq"><span class="chid">43·math5.10.2</span><span class="tagq">make</span>Use the pairing of the reciprocal-sum technique to show that twice a prime, choose the prime, is two more than a multiple of the prime squared.</div>
+  <div class="chq"><span class="chid">43·math5.10.3</span><span class="tagq">converse</span>The digit-product technique says when a prime divides a choosing count. Turn it round: find every row of the choosing table in which no inner count is divisible by a given prime, and say what the row number must look like in base p.</div>
+  <div class="chq"><span class="chid">43·math5.10.4</span><span class="tagq">edge</span>The lift technique needs an odd prime. Work out the power of two in a power less a power, for even and for odd exponents, and find where the rule for odd primes breaks.</div>
+  <div class="chq"><span class="chid">43·math5.10.5</span><span class="tagq">open</span>Whether every even number past the smallest few is the number slope of a product of two odd primes is unsettled. Check it as far as you can by hand, and say what a proof would have to show about the primes below a given even number.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r43math4.html">← 43·math4 · how do you compute with a continued fraction?</a><a href="r43math6.html">43·math6 · how do you find every whole solution? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="e89ccd">The carry-count technique is <b>Kummer’s</b> result on binomial coefficients, and the digit-product technique <b>Lucas’s</b>; the power of a prime in a number is its <b>p-adic valuation</b> v_p(n), and the count of 43g3 is <b>Legendre’s formula</b>. The lift technique is <b>lifting the exponent</b>, or LTE, and the new-prime technique <b>Zsigmondy’s</b> result; a new prime is a <b>primitive prime divisor</b>, and for b = 1 the result is <b>Bang’s</b>. The between technique is <b>Bertrand’s postulate</b>, and the proof here <b>Erdős’s</b>; the list of primes each below twice the last is <b>Landau’s trick</b>. The reciprocal sums are the <b>harmonic numbers</b>, and the reciprocal-sum technique is <b>Wolstenholme’s</b>; the numbers Bₖ are the <b>Bernoulli numbers</b>, and the bottom technique is the <b>von Staudt-Clausen</b> result. The divisor product is the <b>Dirichlet convolution</b>, the sums of f(n)/nˢ are <b>Dirichlet series</b>, lists that keep products of numbers sharing nothing are <b>multiplicative functions</b>, and the sum of divisors is σ(n). The divisor-storing sum is a <b>Lambert series</b>. The number slope is the <b>arithmetic derivative</b>, and the unsettled question is <b>Goldbach’s</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="ca0900">Adrien-Marie Legendre gave the factorial count in 1808. Ernst Kummer found the carries in 1852, and Édouard Lucas the digit products in 1878. A. S. Bang proved the new-prime result for b = 1 in 1886 and Karl Zsigmondy in general in 1892. Joseph Bertrand checked the between statement up to three million in 1845; Pafnuty Chebyshev proved it in 1852, Srinivasa Ramanujan gave a simpler proof in 1919, and Paul Erdős, aged nineteen, the proof used here in 1932. Joseph Wolstenholme proved his result in 1862. Karl von Staudt and Thomas Clausen found the bottoms of the Bernoulli numbers separately in 1840. August Möbius introduced his sign in 1832. Johann Heinrich Lambert studied his series in 1771. E. J. Barbeau wrote on the arithmetic derivative in 1961. Christian Goldbach asked his question in a letter to Leonhard Euler in 1742.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

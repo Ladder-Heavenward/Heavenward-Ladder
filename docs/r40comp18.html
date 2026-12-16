@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>40·comp18 · How Does a Chip Keep Programs in Their Own Rooms?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r40comp17.html">← 40·comp17 who gets the processor next?</a><a href="r40comp19.html">next: 40·comp19 how does a disk remember where files are? →</a></p>
+  <div class="tags"><span class="tag vcls">operating systems</span><span class="tag comp">40·comp18 · computing</span></div>
+  <h1>How Does a Chip Keep Programs in Their Own Rooms?</h1>
+  <p data-pid="7036da">How does a chip keep programs in their own rooms? 40comp25 put a wall between programs: only the operating system touches the hardware, and each process sees its own made-up addresses through 39comp5’s tables. This page looks at the bricks of that wall. It builds an address out of two numbers, passes a call’s values by sliding a window over a ring of registers, shares one copy of memory between processes until one of them writes, tests whether a chip can host a whole second operating system as a guest, and writes down who may touch what, as a table and as a ladder of levels. It uses 36comp5’s sixteens, 4i6’s split with a remainder, 40d’s stack, 39comp5’s page tables and 6e1’s orders.</p>
+  <p class="gesture" data-pid="875d6a">Every access goes through something the program cannot change: a sum the chip does, a table the kernel keeps, a trap that hands control to the kernel. Share what nobody writes, copy only at the first write, and make every touch of the machine’s own state trap. Then write the rights down once, as a table or as levels, and check every access against them.</p>
+</header>
+
+<section class="class step" data-step="40comp181">
+  <h2 class="sthead"><span class="stno">40comp181</span>Two Numbers Make One Address</h2>
+  <p data-pid="66526a">A desk computer chip of 1978 had registers too short for its reach: each held sixteen places in twos, enough to name 65 536 bytes, yet the chip had twenty address wires and reached a million. It made each address from two registers. One, the base, was shifted four places, which is one digit in sixteens (36comp5); the other, the offset, was added on.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two numbers, one address, in sixteens">
+\text{address} = \text{base} \times 16 + \text{offset} @@ shift one digit, then add
+\text{1234 and 0010}:\ 12340 + 0010 = 12350 @@ 
+\text{1235 and 0000}:\ 12350 + 0000 = 12350 @@ the same cell
+\htmlClass{new}{\text{FFFF and 0010}:\ 100000 \to 00000} @@ six digits, five wires’ worth
+  </pre>
+  <p data-pid="2e54d0">Many pairs name one cell: raise the base by one and lower the offset by sixteen, and the sum stays. A cell high enough in memory has 4096 such pairs, one for each base whose offset still fits in four digits. And the largest pair, FFFF and FFFF, sums to 10FFEF, past the twenty wires; the chip dropped the sixth digit and wrapped round to the bottom of memory. Later chips with a twenty-first wire kept a switch to copy the wrap, because some old programs counted on it.</p>
+  <p data-pid="dd38e5">A program whose code fits in one stretch of 65 536 bytes can keep the base fixed and pass only offsets, which are short. One that spans many stretches must carry both numbers in every pointer. From here on, a <i>near pointer</i> is an offset alone and a <i>far pointer</i> is a base and an offset together; a choice of which to use for code and for data is a <i>memory plan</i>.</p>
+  <p data-pid="b92285">Segment technique: <b>an address made of a base shifted by a fixed count of places plus an offset reaches further than either number alone; many pairs name the same cell, so two pointers are equal only after both are turned into one address, and the sum wraps when it outgrows the address wires.</b> Later chips read the base as a row number in a table the kernel keeps, holding the room’s start, its length and who may enter: the same sum, now with a wall round it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp18.1.1</span><span class="ph understand">understand</span>Why can many different pairs of base and offset name the same cell, and what happens when the sum is too big for the address wires?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp182">
+  <h2 class="sthead"><span class="stno">40comp182</span>A Ring of Register Windows</h2>
+  <p data-pid="ad5d73">Sarah’s drawing program calls a routine to draw a shape, which calls one to draw a line, which calls one to light a point, each handing the next a few values. 40d passed such values on the stack in memory, so every call writes them out and every callee reads them back.</p>
+  <p data-pid="f773ab">Some chips keep a ring of register windows instead, say eight. Each window has registers that come in from the caller, registers of its own, and registers that go out to the next callee. Neighbouring windows overlap: the caller’s out registers are the callee’s in registers. A call does not copy its values; it moves the window one place round the ring, and the values are already where the callee looks.</p>
+  <pre class="lines" data-k="ember" data-label="this page: windows round a ring of eight">
+\text{call: window } w \to \text{remainder of } (w+1) \div 8 @@ round the ring (4i6)
+\text{return: window } w \to \text{remainder of } (w+7) \div 8 @@ one place back
+\text{out of } w = \text{in of } w+1 @@ the values do not move
+\htmlClass{new}{\text{eight windows hold seven calls}} @@ one kept back as a guard
+  </pre>
+  <p data-pid="13bb7d">One window is kept back: the newest call’s outs overlap the next window’s ins, and if that window held the oldest call, its values would be written over. So a ring of eight holds seven calls. An eighth nested call spills the oldest window to the stack in memory; a return to a spilled call fills it back. A chain of calls ten deep spills three windows on the way down and fills three on the way up; a program that bounces up and down across the edge spills and fills on every bounce.</p>
+  <p data-pid="b22cdd">Window technique: <b>a ring of k overlapping windows lets a call pass values by moving one place round the ring, with no copying; k − 1 nested calls fit, each call deeper than that spills the oldest window to memory, and each return past what the ring holds fills one back.</b> The price comes at 40comp22’s switch: every window in use belongs to the process and must be saved with it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp18.2.1</span><span class="ph understand">understand</span>How does an overlapping ring of register windows pass a call’s values without copying, and when must a window be written out to memory?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp183">
+  <h2 class="sthead"><span class="stno">40comp183</span>Share Until Someone Writes</h2>
+  <p data-pid="f90f0d">Claire’s machine starts a new process as a copy of an old one: same code, same data, then the copy goes its own way. The old process has 1000 pages. Copying them all takes time and room, and the copy often throws most of them away at once to run some other program.</p>
+  <p data-pid="e3a0a2">Instead the kernel gives the copy a page table (39comp5) that points at the same real pages, and marks every shared page, in both tables, as read only. Beside each real page it keeps a count of how many tables point at it. Reading costs nothing extra. The first write to a shared page traps into the kernel, which copies that one page, points the writer’s table at the copy with writing allowed, and lowers the count on the old page. A page whose count has fallen to one is simply marked writable again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a copy that writes thirty pages">
+\text{copy made: } 1000 \text{ pages, each count } 2 @@ nothing copied
+30 \text{ first writes}: 30 \text{ pages copied} @@ one trap each
+\text{the copy then loads a new program} @@ its counts fall back
+\htmlClass{new}{970 \text{ page copies saved}} @@ 
+  </pre>
+  <p data-pid="889c4a">Copy-at-write technique: <b>let users share one copy of data, marked read only, with a count of users beside it; copy a page only at the first write to it while its count is above one, so the work done is one copy per page written, not one per page shared.</b> From here on, this is <i>copying at the first write</i>. 40comp19 uses the same trick for whole disks.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp18.3.1</span><span class="ph understand">understand</span>Why does marking shared pages read only let a copy of a process cost almost nothing until it writes, and what does the count beside each page decide?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp184">
+  <h2 class="sthead"><span class="stno">40comp184</span>A Guest Operating System Under Trap and Act</h2>
+  <p data-pid="48f806">Terry wants to run a second operating system as a guest on his laptop, beside his own. The guest’s kernel expects to run in kernel mode (40comp25) and to set the address tables itself. It must not: then it could reach outside its room. So the host runs the guest kernel in user mode, and a small host program, the monitor, keeps a pretend machine state for the guest.</p>
+  <p data-pid="f7fdd7">From here on, a <i>machine-touching</i> instruction is one that reads or changes the mode, the address tables or anything else of the machine’s own state, or acts differently by mode. A <i>trapping</i> instruction is one that, run in user mode, stops and hands control to the kernel. The plan works when every machine-touching instruction traps: the monitor then acts out its effect on the guest’s pretend state and lets the guest go on. Every other instruction runs at full speed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the test, as sets">
+T = \text{machine-touching instructions} @@ 
+R = \text{instructions that trap in user mode} @@ 
+T \subseteq R \Rightarrow \text{trap and act works} @@ 
+\htmlClass{new}{T \setminus R \neq \varnothing \Rightarrow \text{it fails}} @@ one is enough to fail
+  </pre>
+  <p data-pid="6f143d">The common desk chip failed the test for years: among other cases, an instruction that sets the flags, run in user mode, silently ignored the flag that turns interrupts on and off instead of trapping, so a guest kernel that cleared it went on believing a falsehood. Hosts got round it by rewriting such instructions before running them, or by changing the guest; later chips added a mode for guests in which every such instruction traps.</p>
+  <p data-pid="42b685">Trap-and-act technique: <b>a chip can host guest operating systems by running them unprivileged and acting out every trap exactly when the set of instructions that touch the machine’s state is inside the set of instructions that trap without privilege; one instruction outside it breaks the plan.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp18.4.1</span><span class="ph understand">understand</span>Which two sets of instructions does the test for hosting a guest compare, and why is a single instruction in one but not the other enough to break it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp185">
+  <h2 class="sthead"><span class="stno">40comp185</span>A Table of Who May Do What</h2>
+  <p data-pid="79faf7">Evita’s family shares one computer. Joy may read and change the household budget; Randy may read it; both may read the photos; only Evita may change the backup settings. Written out, that is a table: one row for each person, one column for each thing, and in each cell the rights.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th></th><th>budget</th><th>photos</th><th>backup settings</th></tr>
+    <tr><th>Evita</th><td>read, write</td><td>read, write</td><td>read, write</td></tr>
+    <tr><th>Joy</th><td>read, write</td><td>read</td><td></td></tr>
+    <tr><th>Randy</th><td>read</td><td>read</td><td></td></tr>
+  </table></div>
+  <p data-pid="6385e9">The table is mostly empty, so it is kept in pieces. Cut it by columns and each thing carries a list of who may use it: to take Randy’s rights away, strike him from the lists. Cut it by rows and each person carries tickets for the things they may use: to hand a right on, hand over the ticket, but to take it back, every copy must be found. When many people share the same rights, give the rights to a job, such as “parent”, and put people in jobs: the table shrinks to two small ones.</p>
+  <p data-pid="1d6488">A program that holds rights of its own and acts on a name a caller gives it can be fooled. A shared tool that may write its own record file is asked to put a caller’s output in a file named by the caller; the caller names the tool’s record file, and the tool overwrites it with its own rights. From here on, a <i>fooled helper</i> is such a program. If the caller must hand over a ticket instead of a name, the tool can use only the caller’s rights, and the trick fails.</p>
+  <p data-pid="201bb0">Rights-table technique: <b>write who may do what as a table of people against things; keep it by columns as a list on each thing, easy to revoke, or by rows as tickets held by each person, easy to pass on; group people by job when many share rights; and let a program act on another’s behalf only with the other’s ticket, never its own rights.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp18.5.1</span><span class="ph understand">understand</span>What do the two ways of cutting a rights table make easy and hard, and how does handing over a ticket instead of a name stop a helper from being fooled?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp186">
+  <h2 class="sthead"><span class="stno">40comp186</span>Levels: No Reading Up, No Writing Down</h2>
+  <p data-pid="52f6eb">Jean’s firm labels every document public, internal or secret, and gives every worker a clearance on the same ladder. A worker may read a document only at or below their clearance. That alone does not keep secrets: a program run by a cleared worker could copy a secret document into a public one.</p>
+  <p data-pid="9f2180">So a second rule binds writing. A process running at a level may write only at or above it. Then nothing read at secret can be written at public, by the worker or by any program they run.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two rules for secrecy">
+\text{read } d \text{ only if } \text{level}(d) \preccurlyeq \text{level}(p) @@ no reading up
+\text{write } d \text{ only if } \text{level}(p) \preccurlyeq \text{level}(d) @@ no writing down
+\htmlClass{new}{\text{data flows only upward}} @@ so secrets stay up
+  </pre>
+  <p data-pid="cfdfea">Add labels for projects, and a level becomes a rung with a set of projects. One level is below another when its rung is not higher and its set is a part of the other’s set. That is 6e1’s kind of order: secret with one project and secret with another are not compared at all, so neither may read the other. To keep data clean rather than secret, turn both rules over: a process may not read below its level, so it is not fed dirty data, and may not write above it, so it cannot spoil cleaner data.</p>
+  <p data-pid="500fc9">Levels technique: <b>give every subject and object a level in a partial order; for secrecy allow reading only at or below one’s level and writing only at or above it, so information flows only upward; for cleanness reverse both rules.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp18.6.1</span><span class="ph understand">understand</span>Why is “no reading up” not enough on its own to keep secrets, and how do the rules change when the aim is clean data instead of secret data?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp187">
+  <h2 class="sthead"><span class="stno">40comp187</span>Moves to Watch Out For</h2>
+  <p data-pid="887c90">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{different base, so a different cell}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; many pairs name one cell; turn both into one address first (40comp181)
+\text{eight windows hold eight calls}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; one window is kept back as a guard; eight hold seven (40comp182)
+\text{copy every page when a process is copied}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; share them read only and copy each at its first write (40comp183)
+\text{most instructions trap, so it can host guests}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; every machine-touching one must trap; one outside breaks it (40comp184)
+\text{revoke a ticket by striking a list}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; lists sit on things, tickets travel with people; each copy must be found (40comp185)
+\text{no reading up keeps every secret}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a program can still copy down; writing down must be barred too (40comp186)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp18.7.1</span><span class="ph understand">understand</span>Which move above relies on most instructions trapping, and what must hold of every instruction instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">40·comp18.8.1</span><span class="tagq">do</span>Take an address in sixteens and list three pairs of base and offset that name it, then find the smallest base that can reach it.</div>
+  <div class="chq"><span class="chid">40·comp18.8.2</span><span class="tagq">make</span>Make a rights table for a small club with a few members and a few shared things, cut it into lists on things and into tickets for members, and say which cut makes removing a member easier.</div>
+  <div class="chq"><span class="chid">40·comp18.8.3</span><span class="tagq">converse</span>Copying at the first write saves work when few pages are written. Decide whether it ever costs more than copying everything at once, and say when.</div>
+  <div class="chq"><span class="chid">40·comp18.8.4</span><span class="tagq">edge</span>Let a ring of register windows hold only two windows. Say what every call and return then costs, and compare it with passing values on the stack.</div>
+  <div class="chq"><span class="chid">40·comp18.8.5</span><span class="tagq">open</span>A partial order of levels lets data flow only upward, yet a program can still signal a secret by how long it takes or how much memory it uses. Say what would have to be measured to know whether a level wall leaks, and why that is hard.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r40comp17.html">← 40·comp17 · who gets the processor next?</a><a href="r40comp19.html">40·comp19 · how does a disk remember where files are? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="32b1b1">Two numbers making one address is <b>x86 memory segmentation</b> in <b>real mode</b>; the base is the <b>segment</b>, near and far pointers keep those names, the memory plans are the <b>memory models</b> (tiny, small, compact, medium, large, huge), the wrap is the <b>A20 line</b> switch and its gate, and the later table of rooms is <b>protected mode</b> with its <b>descriptor tables</b>. The ring is <b>register windows</b>, with <b>window overflow</b> and <b>underflow</b> traps. Copying at the first write is <b>copy-on-write</b>, the usual way to <b>fork</b> a process. Trap and act is <b>trap-and-emulate</b>, the monitor a <b>virtual machine monitor</b> or <b>hypervisor</b>, and the set test the <b>Popek and Goldberg virtualization requirements</b>; machine-touching instructions are <b>sensitive</b> and trapping ones <b>privileged</b>, and rewriting is <b>binary translation</b>, changing the guest <b>paravirtualization</b>, and the guest mode <b>hardware-assisted virtualization</b>. The rights table is the <b>access control matrix</b>, its columns <b>access control lists</b>, its rows <b>capabilities</b>, jobs <b>role-based access control</b>, and the fooled helper the <b>confused deputy problem</b>. The levels are <b>multilevel security</b>: <b>Bell-LaPadula model</b> for secrecy, with its <b>simple security property</b> and <b>star property</b>, and <b>Biba</b> for integrity; the order of levels is a <b>lattice</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="f30bb5">Intel’s 8086 of 1978 made addresses from a segment and an offset; the 80286 of 1982 added protected mode. Register windows came from the Berkeley RISC chips of David Patterson and Carlo Séquin about 1980 and passed into Sun’s SPARC. Copy-on-write paging was used for fork in Unix systems of the 1980s (not yet revisited). Gerald Popek and Robert Goldberg set out the test in 1974; John Robin and Cynthia Irvine counted seventeen sensitive x86 instructions that do not trap in 2000. Butler Lampson described the access matrix in 1971; David Bell and Leonard LaPadula wrote their model in 1973 and Kenneth Biba his in 1977; Norm Hardy named the confused deputy in 1988; David Ferraiolo and Richard Kuhn proposed role-based access control in 1992.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

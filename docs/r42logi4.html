@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·logi4 · How Can One Cut in a Network Make a Choice?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42logi3.html">← 42·logi3 which few nodes can reach a whole network?</a><a href="r42logi5.html">next: 42·logi5 how does the simplex walk get faster? →</a></p>
+  <div class="tags"><span class="tag vcls">routing and transport</span><span class="tag logi">42·logi4 · logistics</span></div>
+  <h1>How Can One Cut in a Network Make a Choice?</h1>
+  <p data-pid="e66da0">How can one cut in a network make a choice? 42f found the smallest cut between a source and a sink as a fact about how much a network carries. Turned round, a cut is a choice: the dots on the source’s side are the ones kept, the rest are dropped, and the cut’s capacity is what the choice costs. This page picks the most profitable set of jobs that respects “this job needs that tool” by one smallest cut, labels every point of a scanned drawing as ink or paper by another, stores the smallest cut between every pair of dots of a network in one tree built from a few flow runs, and finds the smallest cut anywhere in a network by merging dots, with no source or sink named. It ends with a cutting question that no flow answers: the fewest arrows to take out of a one-way graph so that no cycle is left. It spends 42f1’s flow-under-cut, 42f3’s bottleneck, 42·logi.2’s untouched cut, 42n1’s forward order and 41h3’s questions with no known fast method.</p>
+  <p class="gesture" data-pid="923520">Make each yes-or-no choice a dot, put the things that pay on links from the source and the things that cost on links to the sink, and make every rule that must never be broken a link too wide ever to be cut. Then the smallest cut is the cheapest choice, and the bottleneck technique finds it. When the choice is “which arrows to drop so no cycle is left”, no such network exists that anyone knows of: bound the answer from both sides instead.</p>
+</header>
+
+<section class="class step" data-step="42logi41">
+  <h2 class="sthead"><span class="stno">42logi41</span>Jobs That Need Tools</h2>
+  <p data-pid="351018">Sarah runs a workshop and can take any of three jobs. Job A pays 10 and needs tools X and Y; job B pays 8 and needs tool Y; job C pays 5 and needs tool Z. Tool X costs 4 to hire, Y costs 7 and Z costs 6. A tool once hired serves every job that needs it. Which jobs should she take?</p>
+  <pre class="lines" data-k="ember" data-label="this page: the choices, listed">
+A:\ 10 - 4 - 7 = -1 @@ needs X and Y
+B:\ 8 - 7 = 1 @@ needs Y
+C:\ 5 - 6 = -1 @@ needs Z
+\htmlClass{new}{A, B:\ 18 - 11 = 7} @@ they share Y: best
+  </pre>
+  <p data-pid="852bd8">Listing every set of jobs doubles with each job. Instead build a network. The source s has a link to each job with capacity its pay; each tool has a link to the sink t with capacity its cost; each job has a link to each tool it needs with a capacity larger than everything else, say 100. A cut S that holds s holds Sarah’s choice: the jobs and tools on s’s side. No cut worth having crosses a 100 link, so every job in S has its tools in S.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cut that chooses A and B">
+S = \{s, A, B, X, Y\} @@ the jobs taken and their tools
+c(S) = 5 + 4 + 7 = 16 @@ s to C, X to t, Y to t
+\text{pushes: } 4,\ 6,\ 1,\ 5 \text{ make a flow of } 16 @@ A to X, A to Y, B to Y, C to Z
+\htmlClass{new}{23 - 16 = 7} @@ all pay less the smallest cut
+  </pre>
+  <p data-pid="7b4bf2">From here on, a set of dots is <i>closed</i> when every arrow of “needs” from a dot in the set ends in the set. The cut’s capacity counts the pay of each job left out and the cost of each tool hired, so it is the total of all pay less the profit of the choice: a small cut is a large profit. The flow of 16 proves no cut is smaller, by 42f1.</p>
+  <p data-pid="c6f8d4">Closed-set technique: <b>to choose a closed set of largest total weight, link the source to each dot of positive weight with that weight as capacity, link each dot of negative weight to the sink with the weight’s size as capacity, and give every arrow of “needs” a capacity no cut can afford; the source’s side of a smallest cut is a best closed set, and its weight is the total of the positive weights less the smallest cut.</b> A quarry is planned the same way: a block of rock can be lifted only once the blocks above it are lifted, and each block’s worth, ore less the cost of lifting, is a weight.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi4.1.1</span><span class="ph understand">understand</span>Why does a link too wide to cut make the source’s side of every cheap cut a closed set, and why is a small cut a large profit?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42logi42">
+  <h2 class="sthead"><span class="stno">42logi42</span>Ink or Paper, Point by Point</h2>
+  <p data-pid="df4618">Jean scans a pencil drawing. Each point of the scan has a darkness, and a few specks of dust make paper look dark here and there. She wants each point labelled ink or paper, trusting the darkness but also expecting neighbours to agree. Three points in a row have darkness 9, 4 and 8 out of 10.</p>
+  <p data-pid="4aa301">Give each labelling a cost. A point labelled ink pays 10 less its darkness; labelled paper, it pays its darkness. Each pair of neighbours with different labels pays a further 3. Labelling each point alone by its darkness gives ink, paper, ink.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two labellings">
+\text{ink, paper, ink: } 1 + 4 + 2 + 3 + 3 = 13 @@ two changes of label
+\text{ink, ink, ink: } 1 + 6 + 2 = 9 @@ no change
+\htmlClass{new}{\text{the middle point is ink}} @@ a smallest cut finds it
+  </pre>
+  <p data-pid="fa4727">From here on, the <i>label cost</i> of a labelling is the total of what each point pays for its label plus what each disagreeing pair pays. Make a network: s stands for ink and t for paper. Link s to each point with its cost as paper, the point to t with its cost as ink, and each pair of neighbours both ways with the pair’s cost. A cut S labels the points in S ink: a point in S cuts its link to t, a point outside cuts its link from s, and a disagreeing pair cuts one of its two links. So a cut’s capacity is the label cost of its labelling.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the network">
+s \to p_1, p_2, p_3:\ 9,\ 4,\ 8 @@ cost as paper
+p_1, p_2, p_3 \to t:\ 1,\ 6,\ 2 @@ cost as ink
+p_1 \leftrightarrow p_2,\ \ p_2 \leftrightarrow p_3:\ 3 @@ each way
+\htmlClass{new}{S = \{s, p_1, p_2, p_3\}:\ 1 + 6 + 2 = 9} @@ the smallest cut
+  </pre>
+  <p data-pid="836ac6">Two-label technique: <b>when each point takes one of two labels, each point pays for its label and each pair pays a cost of at least 0 only when its labels differ, the labelling of least total cost is the source’s side of a smallest cut in the network with a link from the source worth each point’s second-label cost, a link to the sink worth its first-label cost, and links both ways between each pair worth the pair’s cost.</b> A pair that paid less for differing than for agreeing would need a link of capacity below 0, and then no cut answers; with three or more labels, a cut swaps one label in at a time and the result is near best, not always best.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi4.2.1</span><span class="ph understand">understand</span>How does a cut’s capacity count both what each point pays for its label and what neighbours pay for disagreeing, and what kind of pair cost breaks the method?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42logi43">
+  <h2 class="sthead"><span class="stno">42logi43</span>One Tree for Every Pair</h2>
+  <p data-pid="d4d67a">Randy manages a network of cables between five offices a, b, c, d, e. Each cable carries so much both ways: a to b 4, a to c 2, b to c 3, b to d 2, c to d 1, c to e 1, d to e 5. For every pair of offices he wants the most that can pass between them, which is their smallest cut (42f3). Ten pairs ask for ten flow runs.</p>
+  <p data-pid="00953f">From here on, the <i>pair cut</i> λ(u, w) of two dots is the capacity of a smallest cut that parts them. Any cut that parts u from w parts some third dot v from one of them, so λ(u, w) is at least the smaller of λ(u, v) and λ(v, w). Used along any path of dots, that says the pair cuts never fall below the weakest step.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four runs, one tree">
+b\text{ to }a:\ 6,\ \text{side } \{a\} @@ hang c, d, e on b
+c\text{ to }b:\ 7,\ \text{side } \{c\} @@ 
+d\text{ to }b:\ 4,\ \text{side } \{d, e\} @@ hang e on d
+e\text{ to }d:\ 6,\ \text{side } \{e\} @@ 
+\htmlClass{new}{\text{tree: } ab\ 6,\ bc\ 7,\ bd\ 4,\ de\ 6} @@ four links for ten pairs
+  </pre>
+  <p data-pid="98d2d0">The runs go in order: hang every office on a; for each office in turn, find a smallest cut between it and the office it hangs on, write that cut’s capacity on the link between them, and move onto it every later office that hangs on the same one and lies on its side of the cut. Read the tree: λ(a, e) is the least link on the path a, b, d, e, which is 4, and cutting the link bd parts {d, e} from the rest with capacity 4, a smallest cut for every pair it parts.</p>
+  <p data-pid="c8fcb5">Pair-tree technique: <b>the smallest cuts between all pairs of n dots of a network with links both ways can be stored in a tree on the same dots, found by n − 1 flow runs, in which the pair cut of any two dots is the least capacity on the tree path between them, and the two sides of that least link make a smallest cut for them; so there are at most n − 1 different pair cuts.</b> That the runs above always build such a tree is held in trust, as stated; that the pair cut is at least the weakest step was proved above.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi4.3.1</span><span class="ph understand">understand</span>Why is the smallest cut between two dots at least the smaller of their smallest cuts to any third dot, and how is a pair’s smallest cut read from the tree?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42logi44">
+  <h2 class="sthead"><span class="stno">42logi44</span>The Smallest Cut Anywhere, by Merging</h2>
+  <p data-pid="995f43">Randy next wants the weakest place in the whole network: the smallest cut that parts any two offices, no source or sink named. The tree of 42logi43 holds it as its least link, but there is a way with no flows at all. Start from any office and grow a list: each time, add the office most strongly cabled to those already listed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the first round">
+a;\ \text{then } b\ (4),\ c\ (2 + 3),\ d\ (2 + 1) @@ most strongly cabled to the list
+\text{last: } e,\ \text{its cables } 1 + 5 = 6 @@ record 6
+\text{merge } d, e:\ \ b\ 2,\ c\ 2 @@ cables added
+\text{round two: last } \{d, e\},\ 2 + 2 = 4 @@ record 4
+\text{rounds three and four: } 7,\ 6 @@ merging as before
+\htmlClass{new}{\text{least record } 4:\ \{d, e\} \text{ against the rest}} @@ the same as the tree
+  </pre>
+  <p data-pid="591b8e">From here on, a <i>tightest-first list</i> is a list of the dots grown by adding, each time, the dot with the most capacity to the dots already listed. Its last two dots are special: the cut that sets the last dot alone against the rest is a smallest cut between those two. Either a smallest cut of the whole network parts them, and the round has found it, or it does not, and merging them into one dot loses nothing.</p>
+  <p data-pid="fadf60">Merge-cut technique: <b>build a tightest-first list, record the capacity of the last dot’s links as a cut, and merge the last two dots into one, adding their links to each other dot; after n − 1 rounds, the least record is a smallest cut of the whole network.</b> That the last dot alone is a smallest cut between the last two is held in trust, as stated. Each round costs about what one nearest-first run costs with a heap (42o2), so the whole is about n such runs and no flow at all.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi4.4.1</span><span class="ph understand">understand</span>What is special about the last two dots of a tightest-first list, and why may they be merged once the round’s cut is recorded?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42logi45">
+  <h2 class="sthead"><span class="stno">42logi45</span>Fewest Arrows to Break Every Cycle</h2>
+  <p data-pid="5c4e0a">Evita judges a baking contest by tasting cakes in pairs and drawing an arrow from the winner to the loser. Cake P beat Q, Q beat R, R beat P, Q beat S, S beat P and R beat S. She wants a ranking with as few pairs ranked against her tastings as possible.</p>
+  <p data-pid="ae9d2f">From here on, a <i>cycle breaker</i> is a set of arrows whose removal leaves no cycle. A ranking is a list of the cakes; the arrows that point back up the list form a cycle breaker, since arrows that all point down make no cycle. And any cycle breaker gives such a list: what is left has a forward order (42n1), and only the removed arrows can point back. So the fewest arrows against a ranking is the smallest cycle breaker.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s ranking">
+\text{every cycle here uses } P \to Q @@ P beat only Q
+\text{remove it: } Q, R, S, P @@ a forward order
+\text{by wins, ties one way: } R, Q, P, S @@ R and Q won two each
+\htmlClass{new}{1 \text{ against, not } 3} @@ ties broken badly
+  </pre>
+  <p data-pid="d3a547">Cycle-breaker technique: <b>the fewest arrows of a one-way graph that some ranking of its dots points backwards is the size of its smallest cycle breaker; any ranking or its reverse points at most half the arrows backwards, and cycles that share no arrow need one removed arrow each, so a ranking is proved best when its backward arrows are as few as some set of cycles sharing no arrow.</b> No known method finds the smallest cycle breaker fast on every graph; it is one of the questions of 41h3, even when every pair of dots has one arrow, so in practice a ranking by wins is improved by moving one dot at a time to its best place.</p>
+  <p data-pid="d06738">Dropping dots instead of arrows asks the same: the fewest cakes to set aside so that the rest have no cycle. Here setting P aside is enough, and it too is one of 41h3’s questions.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi4.5.1</span><span class="ph understand">understand</span>Why does every ranking’s set of backward arrows break every cycle, and what proves that a ranking has the fewest possible?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42logi46">
+  <h2 class="sthead"><span class="stno">42logi46</span>Moves to Watch Out For</h2>
+  <p data-pid="b76aa0">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{cap each “needs” link at the tool’s cost}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a cut could then cross it and take a job without its tool; it must be too wide to cut (42logi41)
+\text{best profit} = \text{smallest cut}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the profit is the total of the positive weights less the smallest cut (42logi41)
+\text{let differing neighbours earn a reward}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a reward needs a capacity below 0, and then no cut answers (42logi42)
+\text{every pair needs its own flow run}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; n − 1 runs build a tree that holds every pair’s cut (42logi43)
+\text{the last dot alone is the smallest cut anywhere}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; only between the last two; keep the least record over all rounds (42logi44)
+\text{rank by wins, and it has fewest backward}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; ties and cycles let a ranking by wins point several arrows back (42logi45)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi4.6.1</span><span class="ph understand">understand</span>Which move above takes the smallest cut itself for the best profit, and what must be taken away from what to get the profit?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·logi4.7.1</span><span class="tagq">do</span>Choose a few jobs and tools of your own, some tools shared, build the network of the closed-set technique, and find the smallest cut by pushing flow. Check it against a list of every closed set.</div>
+  <div class="chq"><span class="chid">42·logi4.7.2</span><span class="tagq">make</span>Make a small grid of points with darknesses of your own, set the cost of disagreeing neighbours, and find the labelling of least cost by a smallest cut. Raise the disagreeing cost until every point takes one label.</div>
+  <div class="chq"><span class="chid">42·logi4.7.3</span><span class="tagq">converse</span>The tree holds every pair’s smallest cut. Show that the least of all the pair cuts is the smallest cut of the whole network, and that it sits on the tree as its least link.</div>
+  <div class="chq"><span class="chid">42·logi4.7.4</span><span class="tagq">edge</span>Find a network with links both ways in which two different trees each store every pair’s smallest cut correctly. Which choice in the runs made them differ?</div>
+  <div class="chq"><span class="chid">42·logi4.7.5</span><span class="tagq">open</span>No fast method is known for the smallest cycle breaker on every one-way graph, and none is expected. Find the best share of the smallest you can promise by a fast method on graphs of your choosing, and say what stands in the way of a better promise.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42logi3.html">← 42·logi3 · which few nodes can reach a whole network?</a><a href="r42logi5.html">42·logi5 · how does the simplex walk get faster? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="d2f4e7">A closed set is a <b>closure</b>, and choosing the best one is the <b>closure problem</b>; the jobs and tools are the <b>project selection problem</b>, and the quarry is <b>open-pit mine planning</b>, with the <b>ultimate pit</b> as its answer. The two-label technique is <b>graph cut optimization</b>, or <b>graph cuts</b> in image segmentation; the label cost is an <b>energy</b>, the pair cost a <b>smoothness term</b> of the kind called <b>submodular</b>, and swapping one label in at a time is <b>alpha-expansion</b>. The pair cut is the <b>minimum cut</b> or <b>local edge connectivity</b> between two vertices, the tree is the <b>Gomory-Hu tree</b> or <b>cut tree</b>, and the runs in order are <b>Gusfield’s algorithm</b>. The tightest-first list is a <b>maximum adjacency ordering</b>, and the merge-cut technique is the <b>Stoer-Wagner algorithm</b> for the <b>global minimum cut</b>. A cycle breaker is a <b>feedback arc set</b>, the cakes set aside a <b>feedback vertex set</b>, a contest with one arrow between every pair a <b>tournament</b>, and its ranking with fewest backward arrows a <b>Slater ranking</b> or <b>minimum feedback arc set in tournaments</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="15be5f">Helmut Lerchs and Ingo Grossmann planned open pits by a graph method in 1965. Michel Balinski and J. M. W. Rhys gave the cut form of project selection in 1970, and Jean-Claude Picard the closure problem in general in 1976. D. M. Greig, B. T. Porteous and Allan Seheult labelled two-tone pictures by smallest cuts in 1989; Yuri Boykov, Olga Veksler and Ramin Zabih gave alpha-expansion in 2001, and Vladimir Kolmogorov and Zabih said in 2004 which costs a cut can carry. Ralph Gomory and T. C. Hu gave the cut tree in 1961; Dan Gusfield gave the runs without merging in 1990. Hiroshi Nagamochi and Toshihide Ibaraki found the smallest cut without flows in 1992, and Mechthild Stoer and Frank Wagner gave the simple merging form in 1994. Richard Karp listed the cycle breaker among his hard questions in 1972; Patrick Slater asked for the best ranking of a tournament in 1961, and Noga Alon showed in 2006 that it stays hard there.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

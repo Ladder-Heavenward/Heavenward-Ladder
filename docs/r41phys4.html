@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>41·phys4 · How Do Physicists Compute With Strange Numbers?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r41phys3.html">← 41·phys3 how far apart are two quantum states?</a><a href="r41phys5.html">next: 41·phys5 can you look without disturbing? →</a></p>
+  <div class="tags"><span class="tag vcls">quantum</span><span class="tag phys">41·phys4 · physics</span></div>
+  <h1>How Do Physicists Compute With Strange Numbers?</h1>
+  <p data-pid="9f79c0">How do physicists compute with strange numbers? 35·phys gave a wave law and a spring’s ladder, 38·phys gave turnings and the sign an electron pair takes in a swap, and 41·phys gave the qubit and its grids. Many quantum sums are still too hard done head on. This page builds seven tools that make them easy: two springs that carry any turning, a picture of a state over place and push together, a board of zigzag paths, grids whose squares are the energy rule, time turned a quarter so that waves become heat, a bell integral that trades a square for a line, and symbols that change sign when swapped, whose bell integral gives a determinant.</p>
+  <p class="gesture" data-pid="d2580c">Swap the hard object for an easy one that obeys the same rules. Check the rules first, by brackets, by squares, by signs; then compute in the easy form, where the sum is a count of rungs, a sum of paths or a bell integral, and carry the answer back.</p>
+</header>
+
+<section class="class step" data-step="41phys41">
+  <h2 class="sthead"><span class="stno">41phys41</span>Two Springs Make a Turning</h2>
+  <p data-pid="d528f3">Claire sends a pulse of light of one colour holding three photons. Each photon shakes level or upright, 31phys21’s pair of turning numbers, so each shaking is its own spring of light with 35phys5’s ladder, one rung per photon. A plate that turns the shaking moves photons from one ladder to the other and keeps their total. 31phys28 read such light by four brightnesses: the whole and three differences. Those three differences behave as the three parts of a turning (38phys27).</p>
+  <p data-pid="686188">From here on, the <i>add move</i> a† and the <i>take move</i> a are 35phys5’s raising move and its partner, each scaled by 1/√2: a† = (x − d/dx)/√2 and a = (x + d/dx)/√2, in the spring’s own units. Write D for d/dx. Since D moves across the product as −D (33h1), a moves across as a† (31d1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the add and take moves">
+(x + D)(x - D)\varphi = x^2\varphi - \varphi^{\prime\prime} + \varphi @@ (xφ)′ = φ + xφ′
+(x - D)(x + D)\varphi = x^2\varphi - \varphi^{\prime\prime} - \varphi @@ 
+aa^\dagger - a^\dagger a = \tfrac12 \cdot 2 = 1 @@ the ½ from the two scalings
+a^\dagger a = H - \tfrac12 @@ so a†a counts the rung n (35phys5)
+\|a^\dagger u_n\|^2 = \langle u_n, aa^\dagger u_n\rangle = n + 1 @@ a moves across to a†
+\htmlClass{new}{a^\dagger u_n = \sqrt{n+1}\,u_{n+1}} @@ and a uₙ = √n uₙ₋₁
+  </pre>
+  <p data-pid="ed5bda">Now take two springs, a for level and b for upright. Their moves swap with each other’s. Set J₊ = a†b, which passes one photon from upright to level, J₋ = b†a, and J_z = ½(a†a − b†b). Then J_x = (J₊ + J₋)/2 and J_y = (J₊ − J₋)/(2i).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the brackets of two springs">
+[a^\dagger b,\ b^\dagger a] = a^\dagger a\,bb^\dagger - b^\dagger b\,aa^\dagger @@ a’s moves swap with b’s
+= a^\dagger a(b^\dagger b + 1) - b^\dagger b(a^\dagger a + 1) @@ aa† = a†a + 1
+= a^\dagger a - b^\dagger b = 2J_z @@ 
+\htmlClass{new}{[J_x, J_y] = iJ_z} @@ and round in turn: 29l3’s turns, times i
+n = 3:\ (3,0), (2,1), (1,2), (0,3) @@ Claire’s pulse: four ways to share
+\htmlClass{new}{J_z = \tfrac32, \tfrac12, -\tfrac12, -\tfrac32} @@ the four members of turning 3/2
+  </pre>
+  <p data-pid="bdb9bb">Two-spring technique: <b>with two springs’ add and take moves, a†b, b†a and ½(a†a − b†b) obey the brackets of a turning; the states with n quanta shared between the two springs are the 2j + 1 members of the turning j = n/2, so any turning can be worked with springs, and turning it is passing quanta from one spring to the other.</b> One photon is a turning of ½: 41phys1’s qubit. Three photons are a turning of 3/2, and a plate turns all three together.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·phys4.1.1</span><span class="ph understand">understand</span>What does the two-spring technique say, and why do the states that share a fixed number of quanta between two springs form one turning?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41phys42">
+  <h2 class="sthead"><span class="stno">41phys42</span>A Picture Over Place and Push</h2>
+  <p data-pid="8a27bb">Terry’s lab makes light pulses that each hold exactly one photon, and reads the field of each many times at many settings. From the readings it draws one picture over place and push of the light’s spring (35phys5). The picture is a hill with a pit in the middle, and the bottom of the pit lies below zero.</p>
+  <p data-pid="e5e37c">From here on, the <i>place-push picture</i> of a state ψ is W(x, p) = (1/πħ)∫ψ̄(x + y)ψ(x − y)e^(2ipy/ħ) dy: the transform (32e) of the wave times its flip at mirrored points. Totalled over p it gives |ψ(x)|²; totalled over x it gives the chance density of push. In the spring’s units, ħ = 1:</p>
+  <pre class="lines" data-k="ember" data-label="this page: the spring’s two lowest rungs">
+u_0 = \pi^{-1/4}e^{-x^2/2}:\ u_0(x+y)u_0(x-y) = \tfrac{e^{-x^2-y^2}}{\sqrt\pi} @@ 
+W_0 = \tfrac1\pi e^{-x^2}\cdot\tfrac{1}{\sqrt\pi}\int e^{-y^2}e^{2ipy}dy @@ 
+= \tfrac1\pi e^{-x^2 - p^2} \ge 0 @@ the bell is its own transform (32e2)
+u_1 = \sqrt2\,\pi^{-1/4}x\,e^{-x^2/2}:\ u_1u_1 = \tfrac{2(x^2 - y^2)}{\sqrt\pi}e^{-x^2-y^2} @@ at x ± y
+W_1(0, 0) = \tfrac1\pi\cdot\tfrac{2}{\sqrt\pi}\int (-y^2)e^{-y^2}dy @@ 
+\htmlClass{new}{= \tfrac1\pi\cdot\tfrac{2}{\sqrt\pi}\cdot\big(-\tfrac{\sqrt\pi}{2}\big) = -\tfrac1\pi} @@ ∫y²e^(−y²) dy = √π/2, by parts (26n3)
+  </pre>
+  <p data-pid="3039f5">No chance can be below zero, so the picture is not the chance of a place and a push together; only its totals along lines are chances. Readings combine in it by a product that is not the plain one: f ⋆ g = fg + (iħ/2)(∂ₓf ∂ₚg − ∂ₚf ∂ₓg) + terms in ħ² and higher. When the energy is a square in x and in p, as for a spring, the higher terms vanish, and the picture turns round the origin at the spring’s pace, carried as the points of a swinging body are.</p>
+  <p data-pid="9bebeb">Place-push technique: <b>a state is pictured over place and push by the transform of ψ̄(x + y)ψ(x − y) over y; its totals along place or along push are the true chance densities, but the picture itself can dip below zero, as it does at the centre of every odd rung of a spring; readings combine in it by a twisted product whose first correction is ħ times the bracket of the old mechanics, so for energies that are squares the picture moves exactly as old points do.</b> A dip below zero is a sign that no old picture of points can stand in for the state.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·phys4.2.1</span><span class="ph understand">understand</span>What does the place-push technique say, and why can the picture not be read as the chance of a place and a push at once?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41phys43">
+  <h2 class="sthead"><span class="stno">41phys43</span>Zigzag Paths on a Board</h2>
+  <p data-pid="27de44">Randy draws a board, time down the rows and place across, each square a tick ε long and a light-tick wide. A particle on a line moves one square right or one square left each tick, always at light speed, and may turn back at any square. Each path earns a factor iεm at every corner, in units where c = ħ = 1. The amount to reach a square moving right, ψ_R, is the sum over every path that does; ψ_L likewise. Two ticks out and back to the start moving right takes one path with two corners: (iεm)² = −ε²m².</p>
+  <pre class="lines" data-k="ember" data-label="this page: one step of the board, then its limit">
+\psi_R(x, t+\varepsilon) = \psi_R(x-\varepsilon, t) + i\varepsilon m\,\psi_L(x-\varepsilon, t) @@ go on, or turn
+\psi_L(x, t+\varepsilon) = \psi_L(x+\varepsilon, t) + i\varepsilon m\,\psi_R(x+\varepsilon, t) @@ 
+\partial_t\psi_R + \partial_x\psi_R = im\,\psi_L @@ first order in ε
+\partial_t\psi_L - \partial_x\psi_L = im\,\psi_R @@ 
+(\partial_t - \partial_x)(\partial_t + \partial_x)\psi_R = -m^2\psi_R @@ feed the second into the first
+\htmlClass{new}{e^{i(kx - \omega t)}:\ \omega^2 = k^2 + m^2} @@ E² = p² + m² (29phys7)
+  </pre>
+  <p data-pid="70bb93">With ħω = E and ħk = p (35phys2), the board’s waves obey the energy rule of fast particles. With no corners every path runs straight at light speed; the mass is how often the paths turn back.</p>
+  <p data-pid="3a0bf8">Zigzag technique: <b>a particle on a line can be computed as a sum over paths that move at light speed and turn back at chosen squares, each path weighted by iεm for every corner; the two sums, one for each direction of travel, change by a first-order step rule whose square is the wave law of a body of mass m, with energy E² = p²c² + m²c⁴.</b> The board works only on a line; in space the corners need grids, which footing 4 builds.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·phys4.3.1</span><span class="ph understand">understand</span>What does the zigzag technique say, and where does the mass enter a sum of paths that all move at light speed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41phys44">
+  <h2 class="sthead"><span class="stno">41phys44</span>A Square Root of the Energy Rule</h2>
+  <p data-pid="4fe06c">Electrons in a fast beam obey E² = p²c² + m²c⁴ (29phys7), but 35phys2’s wave law is first order in time, and so wants E itself, not its square. Evita reads the board of footing 3 as a law of that kind. With p = −i d/dx, it is i∂ₜψ = Hψ for the pair ψ = (ψ_R, ψ_L), with H = pA − mB, where A has rows (1, 0), (0, −1) and B has rows (0, 1), (1, 0). Since A² = B² = I and AB + BA = 0, H² = (p² + m²)I.</p>
+  <p data-pid="4e7eb0">In space the push has three parts, so four grids α₁, α₂, α₃, β are needed, each squaring to I and each pair of them changing sign when swapped. No grids of two rows do it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why two rows are too few">
+\beta\alpha\beta = -\alpha\beta\beta = -\alpha @@ swap, then β² = I
+s(\alpha) = s(\beta\alpha\beta) = -s(\alpha) \Rightarrow s(\alpha) = 0 @@ middle sums swap (27n4)
+\textstyle\sum c_i\alpha_i = 0 \Rightarrow \alpha_j\sum + \sum\alpha_j = 2c_jI = 0 @@ so the grids are free
+\text{middle sum } 0 \text{ in two rows: dimension } 3 @@ 27b3
+\htmlClass{new}{\text{at most three such grids of two rows}} @@ the three named below
+\htmlClass{new}{\beta = \begin{pmatrix}I & 0\\ 0 & -I\end{pmatrix},\ \alpha_k = \begin{pmatrix}0 & \sigma_k\\ \sigma_k & 0\end{pmatrix}} @@ four rows work
+  </pre>
+  <p data-pid="f9fb08">Here σ₁, σ₂, σ₃ are the three grids of two rows with rows (0, 1), (1, 0); (0, −i), (i, 0); and (1, 0), (0, −1), which square to I and change sign when swapped. Then (α · p + βm)² = (p² + m²)I, so the stretches of the energy grid are ±√(p² + m²), each twice (27m5). The minus energies are read as the electron’s partner of opposite charge; the doubling is the electron’s spin of ½ (38phys1), which comes out without being put in.</p>
+  <p data-pid="33353d">Square-root technique: <b>to write a first-order wave law for E² = p²c² + m²c⁴, take E = c α · p + βmc² with four grids that each square to I and that change sign when any two are swapped; grids of two rows hold at most three such, so four rows are needed, and the stretches of the energy grid are ±√(p²c² + m²c⁴), each twice, giving a particle and its partner, each with two spin states.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·phys4.4.1</span><span class="ph understand">understand</span>Why must the four grids of the square-root technique change sign when swapped, and why are grids of two rows too small?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41phys45">
+  <h2 class="sthead"><span class="stno">41phys45</span>Time Turned a Quarter</h2>
+  <p data-pid="63c97f">Jean wants the lowest energy of a well that no one can solve by hand. 33chem26 found such energies with walkers that wander and copy by a fading-time statement. Here is where that statement comes from: turn the time of 35phys2’s law a quarter of the way round the plane.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the wave law in turned time">
+t = -i\tau:\ \ \partial_t = i\,\partial_\tau @@ 
+i\hbar \cdot i\,\partial_\tau\psi = H\psi @@ 
+\hbar\,\partial_\tau\psi = -H\psi @@ a fading-time statement
+H = -\tfrac{\hbar^2}{2m}\partial_x^2:\ \ \partial_\tau\psi = \tfrac{\hbar}{2m}\partial_x^2\psi @@ heat spreading (33a1)
+\psi = \textstyle\sum c_n u_n e^{-E_n\tau/\hbar} @@ each shape fades at its own rate (33a3)
+\htmlClass{new}{\psi \to c_0 u_0 e^{-E_0\tau/\hbar}} @@ the lowest lasts longest
+  </pre>
+  <p data-pid="a21daf">For a spring started as u₀ + u₁, the second part falls behind the first by e^(−ωτ), since its energy is ħω higher: by ωτ = 5 it is 0.007 of the first. The rate at which the whole fades is the lowest energy. Each path’s turning e^(−iEt/ħ) becomes a weight e^(−Eτ/ħ) that is never below zero, so a sum of paths becomes a sum of chances, which random walkers can sample.</p>
+  <p data-pid="0b46cb">Turned-time technique: <b>putting t = −iτ turns the wave law into ħ∂_τψ = −Hψ, a spreading law like heat’s; every shape then fades as e^(−Eτ/ħ), so any start not at right angles to the lowest shape tends to it, and the rate of fading reads off the lowest energy.</b> Turned time is a tool for computing; no clock runs in it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·phys4.5.1</span><span class="ph understand">understand</span>What does the turned-time technique turn the wave law into, and why does any start tend to the lowest shape?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41phys46">
+  <h2 class="sthead"><span class="stno">41phys46</span>Trading a Square for a Line</h2>
+  <p data-pid="a07db9">Mike models a magnet of N small magnets, each up or down, σ = ±1, every pair pulling together with strength J/N. The energy is −(J/2N)M², with M = Σσ, and each setting has weight e^(−E/kT) (30phys). The square ties every small magnet to every other, so the sum over settings does not split.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a square traded for a line">
+-\tfrac{s^2}{2a} + sx = -\tfrac{(s - ax)^2}{2a} + \tfrac a2x^2 @@ complete the square
+\int e^{-\frac{(s - ax)^2}{2a}}ds = \sqrt{2\pi a} @@ the bell’s total (30j1), slid
+\htmlClass{new}{e^{\frac a2x^2} = \tfrac{1}{\sqrt{2\pi a}}\int e^{-\frac{s^2}{2a} + sx}\,ds} @@ for a above 0
+  </pre>
+  <p data-pid="a28ff2">Take x = M and a = K/N, with K = J/kT. Then e^(sM) is a product of e^(sσ) over the small magnets: each sits alone in a field s, and its two settings total 2 cosh s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s magnet">
+Z \propto \int e^{-\frac{Ns^2}{2K}}(2\cosh s)^N ds @@ the sum over settings now splits
+= \int e^{N(\ln 2\cosh s - s^2/2K)}\,ds @@ a narrowing hill (26n6)
+\text{top: } \tanh s = s/K @@ slope of the power zero
+\htmlClass{new}{\text{a top off } 0 \text{ exactly when } K \gt 1} @@ tanh rises at slope 1, then bends
+  </pre>
+  <p data-pid="e89a6b">Square-trading technique: <b>a square in a power, e^((a/2)x²), equals a bell integral over a new number s of e^(−s²/2a + sx), in which x appears only to the first power; so sums tied together by a square split into independent pieces inside one integral, and for many pieces the integral is ruled by its top.</b> For Mike’s magnet the top leaves zero, and the small magnets agree, once kT falls below J.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·phys4.6.1</span><span class="ph understand">understand</span>What does the square-trading technique trade, and why does it let a sum of many tied pieces split?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41phys47">
+  <h2 class="sthead"><span class="stno">41phys47</span>Numbers That Square to Nothing</h2>
+  <p data-pid="55686d">Two electrons cannot share one state: their joint state changes sign in a swap (38phys1). Sarah wants numbers that carry that sign themselves. From here on, <i>swap-sign symbols</i> θ₁, θ₂, … are symbols with θᵢθⱼ = −θⱼθᵢ; so θᵢ² = 0. Ordinary numbers swap with them freely, and a product of two symbols swaps freely with everything.</p>
+  <p data-pid="5960f7">Every power sum in one symbol stops: f(θ) = u + vθ. The integral is fixed by asking it to be straight and unchanged by a slide θ → θ + η: ∫dθ 1 = 0 and ∫dθ θ = 1, with dθ itself swapping sign past symbols. For a pair θ, θ̄:</p>
+  <pre class="lines" data-k="ember" data-label="this page: one pair">
+e^{-a\bar\theta\theta} = 1 - a\,\bar\theta\theta @@ the power sum stops: (θ̄θ)² = 0
+\int d\bar\theta\,d\theta\ \bar\theta\theta = \int d\bar\theta\,(-\bar\theta) = -1 @@ dθ passes θ̄ with a sign
+\htmlClass{new}{\int d\bar\theta\,d\theta\ e^{-a\bar\theta\theta} = a} @@ ordinary pairs: π/a (26n3)
+  </pre>
+  <p data-pid="7aedc3">For n pairs and a grid A, the exponential of −Σθ̄ᵢAᵢⱼθⱼ keeps only its term with every symbol once; reordering it gives each shuffle its sign, and the integral is det A (27e2). Here is the check for A with rows (0, c), (d, 0):</p>
+  <pre class="lines" data-k="ember" data-label="this page: two pairs">
+S = -c\,\bar\theta_1\theta_2 - d\,\bar\theta_2\theta_1 @@ 
+e^S \to \tfrac12S^2 = cd\,\bar\theta_1\theta_2\bar\theta_2\theta_1 @@ the two cross terms are equal
+= -cd\,(\bar\theta_1\theta_1)(\bar\theta_2\theta_2) @@ three swaps
+\htmlClass{new}{\int = -cd \cdot (-1)(-1) = -cd = \det A} @@ each pair gives −1
+  </pre>
+  <p data-pid="da1767">Swap-sign technique: <b>symbols that change sign when swapped square to nothing, so every power sum in them stops; with ∫dθ 1 = 0 and ∫dθ θ = 1, the bell integral of e^(−θ̄Aθ) over n pairs is det A, where ordinary numbers give πⁿ/det A, so sums over states of electrons, which change sign in a swap, become determinants.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·phys4.7.1</span><span class="ph understand">understand</span>What does the swap-sign technique give for a bell integral, and how does it differ from the bell integral over ordinary numbers?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41phys48">
+  <h2 class="sthead"><span class="stno">41phys48</span>Moves to Watch Out For</h2>
+  <p data-pid="5ca1c3">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+aa^\dagger = a^\dagger a\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; taking then adding differs from adding then taking by 1: aa† − a†a = 1 (41phys41)
+W(x, p) \lt 0 \text{ is a chance below zero}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only the picture’s totals along lines are chances; the picture is not one (41phys42)
+\text{paths on the board slower than light}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; every step is at light speed; the mass is the rate of corners (41phys43)
+\text{three grids of two rows for space}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; with the energy term four grids are needed, and two rows hold at most three (41phys44)
+e^{-\frac a2x^2} \text{ traded with the same real } s\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the bell needs a minus sign: trade with e^(isx), or the integral runs off (41phys46)
+\int d\bar\theta\,d\theta\ e^{-a\bar\theta\theta} = \tfrac1a\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; that is the ordinary pair’s shape; swap-sign symbols give a (41phys47)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·phys4.8.1</span><span class="ph understand">understand</span>Which move above reads a value of the place-push picture below zero as a chance, and what in the picture is a chance?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">41·phys4.9.1</span><span class="tagq">do</span>Using two springs, write the three parts of a turning on the states that share two quanta, as grids of three rows, and check one of their brackets by multiplying the grids.</div>
+  <div class="chq"><span class="chid">41·phys4.9.2</span><span class="tagq">make</span>Make up a short stretch of the zigzag board, count every path to one square by hand with its corner factors, and check the count against the step rule.</div>
+  <div class="chq"><span class="chid">41·phys4.9.3</span><span class="tagq">converse</span>The bell integral over swap-sign symbols gives a determinant. Decide whether every determinant arises that way, and whether a grid with no undoing gives an integral of zero.</div>
+  <div class="chq"><span class="chid">41·phys4.9.4</span><span class="tagq">edge</span>Find what the square-trading technique gives when the strength of the pull falls to zero, and when the number of small magnets is very small, so the narrowing hill is not narrow.</div>
+  <div class="chq"><span class="chid">41·phys4.9.5</span><span class="tagq">open</span>Turned time makes the paths of most systems into positive weights, but for many electrons the swap sign makes the weights of both signs and the sampling fails. Say what is known about why that failure is hard to avoid, and what you would try.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r41phys3.html">← 41·phys3 · how far apart are two quantum states?</a><a href="r41phys5.html">41·phys5 · can you look without disturbing? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="580e57">The add and take moves are the <b>creation and annihilation operators</b>, also called <b>ladder operators</b>; their bracket is the <b>canonical commutation relation</b>. Building a turning from two springs is the <b>Jordan map</b> or <b>Schwinger’s oscillator model of angular momentum</b>, and the three differences of 31phys28 are the <b>Stokes parameters</b>. The place-push picture is the <b>Wigner function</b> (a <b>quasiprobability distribution</b>), the twisted product the <b>Moyal product</b> or <b>star product</b>, its bracket the <b>Moyal bracket</b>, and the whole method <b>phase-space formulation</b> of quantum mechanics; reading the field of light at many settings is <b>homodyne tomography</b>. The board is the <b>Feynman checkerboard</b>; its limit is the <b>Dirac equation</b> in one dimension, and the squared law the <b>Klein-Gordon equation</b>. The four grids are the <b>Dirac matrices</b> or <b>gamma matrices</b>, the three of two rows the <b>Pauli matrices</b>, the grid rule a <b>Clifford algebra</b>, the four-part wave a <b>Dirac spinor</b>, and the partner the <b>positron</b>, the first <b>antiparticle</b>. Turned time is <b>imaginary time</b>, the turn a <b>Wick rotation</b>, and the walkers <b>diffusion Monte Carlo</b>; the failure of the open question is the <b>numerical sign problem</b>. Trading a square for a line is the <b>Hubbard-Stratonovich transformation</b>, the new number an <b>auxiliary field</b>, the magnet the <b>Curie-Weiss model</b>, and its top the <b>mean-field equation</b>. Swap-sign symbols are <b>Grassmann numbers</b>, and their integral the <b>Berezin integral</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="b779ac">Pascual Jordan built turnings from pairs of springs in 1935, and Julian Schwinger worked the method out in 1952. Eugene Wigner gave the place-push picture in 1932; Hilbrand Groenewold gave the twisted product in 1946 and José Enrique Moyal its bracket in 1949. Single-photon light was found to dip below zero in that picture by Alexander Lvovsky and others in 2001. Richard Feynman set the board as an exercise in the book he wrote with Albert Hibbs in 1965. Paul Dirac wrote his equation in 1928, and Carl Anderson found the positron in cosmic rays in 1932. Gian-Carlo Wick turned time in 1954. Ruslan Stratonovich traded the square in 1957 and John Hubbard in 1959. Hermann Grassmann set out his algebra in 1844, and Felix Berezin built its integral in the 1960s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

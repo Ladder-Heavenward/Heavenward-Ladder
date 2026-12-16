@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·chem6 · When Does a Group Get Swapped and When Does It Leave?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42chem5.html">← 42·chem5 how do you turn a c=o into a c=c or a small ring?</a><a href="r42chem7.html">next: 42·chem7 how do you hang new groups on a benzene ring? →</a></p>
+  <div class="tags"><span class="tag vcls">organic chemistry</span><span class="tag chem">42·chem6 · chemistry</span></div>
+  <h1>When Does a Group Get Swapped and When Does It Leave?</h1>
+  <p data-pid="a8224e">When does a group get swapped and when does it leave? 42chem2 swapped one partner of a carbon for another by two paths, one step or two (42chem23), and made and spent a double bond (42chem27). Here the rewrites compete. The same base that could swap a group can take a hydrogen instead and make a C=C. The leaving group, the base, the liquid round them and the shape of the molecule decide which wins, which carbon gets what, and whether a handed carbon keeps its hand or flips. The page also ferries an ion from water into oil, breaks a chain in three, and swaps groups on a benzene ring, which cannot be reached from behind.</p>
+  <p class="gesture" data-pid="fb7dcc">At a carbon carrying a leaving group, the attacker either joins that carbon or takes a hydrogen from the carbon next door. Readily giving attackers on an uncrowded carbon swap; strong, crowded bases on a crowded carbon take the hydrogen. Then ask which hydrogen: the one lined up opposite the leaving group, or the one on the same side when the leaving group takes it itself. And for every swap, ask which bond to the handed carbon broke, and from which face the newcomer came.</p>
+</header>
+
+<section class="class step" data-step="42chem61">
+  <h2 class="sthead"><span class="stno">42chem61</span>Swapping One Group, Keeping or Flipping the Hand</h2>
+  <p data-pid="445ba2">Evita has one hand of 2-octanol, an OH on the second carbon of a chain of eight, a handed carbon (20chem3). She wants four things made from it, and for each she must know whether that carbon keeps its hand or flips. OH is a poor leaving group: it would leave as OH⁻, a strong base. So every route first turns the oxygen into something that leaves well, or leaves the handed carbon alone.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four routes from one alcohol">
+\text{Na, then CH}_3\text{I: R-O-CH}_3 @@ C-O untouched: kept
+\text{PPh}_3,\ \text{CBr}_4:\ \text{R-Br} @@ Br from behind: flipped
+\text{PPh}_3,\ \text{azo ester, acid: R-O-COR}^\prime @@ from behind: flipped
+\htmlClass{new}{\text{SOCl}_2\text{, no base: R-Cl}} @@ Cl from the front: kept
+  </pre>
+  <p data-pid="9a7728">The phosphorus routes make the oxygen into O-P⁺, which leaves as a very steady P=O; the newcomer comes in from behind, in one step, and the carbon flips like 42chem25’s umbrella. In the ether route the alcohol’s oxygen is itself the giver, and its bond to the handed carbon never breaks. Thionyl chloride turns the OH into O-S(O)Cl, which falls apart so that the chlorine it carried is delivered to the same face the oxygen leaves from: the hand is kept. Add a base that frees chloride ions, and they come from behind instead, and the hand flips.</p>
+  <p data-pid="66eb35">Hand-keeping technique: <b>for every swap at a handed carbon, ask which bond breaks and where the newcomer comes from: if the handed carbon’s own bond is untouched, the hand is kept; one step from behind flips it; a group delivered to the same face as the leaving group keeps it; and a waiting positive carbon gives both hands (42chem25).</b></p>
+  <p data-pid="cafbcb">Other swaps follow the same rules. Sodium iodide in acetone turns a chloride or bromide into an iodide, because sodium chloride and bromide do not dissolve in acetone and fall out, pulling the balance over. Cyanide swaps a halide for C≡N, one carbon longer. An amine with three carbons on its nitrogen swaps onto a halide to make a salt with four. A phosphite swaps onto a halide, then loses one of its own carbons, to give 42chem52’s phosphonate. Antimony fluoride swaps fluorine for chlorine on carbons holding several chlorines, where a one-step swap from behind cannot reach.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·chem6.1.1</span><span class="ph understand">understand</span>How do you tell, for a swap at a handed carbon, whether the carbon keeps its hand or flips?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42chem62">
+  <h2 class="sthead"><span class="stno">42chem62</span>Joining Acids to Alcohols and Amines</h2>
+  <p data-pid="24d64e">Joy makes the smell of banana, an ester, by warming acetic acid with isoamyl alcohol and a little sulfuric acid. The swap is at the acid’s carbonyl carbon: its OH leaves, the alcohol’s oxygen arrives. Every step can run backwards, so the mixture stops partway, as 25·chem’s reactions do, until she uses one partner in excess or takes the water away as it forms.</p>
+  <pre class="lines" data-k="ember" data-label="this page: an ester by acid and heat">
+\text{CH}_3\text{COOH} + \text{HO-R} \rightleftharpoons \text{CH}_3\text{COOR} + \text{H}_2\text{O} @@ 
+\text{H}^+\ \text{on the C=O: a better taker} @@ the acid’s job
+\text{add, then lose H}_2\text{O} @@ add, then expel (42·chem4)
+\htmlClass{new}{\text{water removed: all ester}} @@ the balance follows
+  </pre>
+  <p data-pid="235e63">Acyl-swap technique: <b>to join an acid to an alcohol or amine, make the acid’s OH a better leaving group in a way the rest of the molecule can stand: strong acid with water removed for sturdy molecules; a carbodiimide with a pyridine helper at room temperature for fragile ones; a mixed anhydride with a crowded acid chloride to join a chain’s own two ends into a large ring; an acid chloride with an amine in water and base, the base taking up the HCl.</b></p>
+  <p data-pid="52df38">Three cousins reach the same kind of carbon from other directions. A nitrile and an alcohol in dry HCl give an imino ester, which water turns into an ester. A crowded alcohol in strong acid gives a waiting positive carbon (42chem23), which a nitrile’s nitrogen attacks, and water then gives an amide. And an acid with bromine and a little phosphorus tribromide takes one bromine on the carbon next to its C=O, ready for a swap of 42chem61.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·chem6.2.1</span><span class="ph understand">understand</span>Why must an acid’s OH be made into a better leaving group before an alcohol or amine can take its place, and how is the method chosen?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42chem63">
+  <h2 class="sthead"><span class="stno">42chem63</span>Bare Ion or Wrapped Ion</h2>
+  <p data-pid="fd67ec">Claire runs sodium cyanide with 1-bromobutane, a one-step swap (42chem23). In ethanol it takes hours. In dimethyl sulfoxide the same swap is over in minutes. The cyanide and the bromide are the same; only the liquid round them has changed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one swap, two liquids">
+\text{ethanol: O-H}\cdots\text{CN}^- @@ H on O wraps the anion
+\text{DMSO: S=O}\cdots\text{Na}^+ @@ O’s pairs hold the cation
+\text{CN}^-\ \text{in DMSO: bare} @@ nothing holds it
+\htmlClass{new}{\text{a bare giver: far faster}} @@ its pair is free
+  </pre>
+  <p data-pid="2e9bf2">From here on, a <i>wrapping liquid</i> has hydrogens on oxygen or nitrogen that it lends to an anion’s pairs, and a <i>bare-leaving liquid</i> has strong pairs to hold a cation but no such hydrogen to lend. A wrapped anion must shed its wrapping before it can give its pair, so a wrapping liquid slows one-step swaps. The same liquid speeds the two-step path, since it wraps the leaving anion and steadies the waiting positive carbon (42chem23).</p>
+  <p data-pid="66587f">Solvent-class technique: <b>for a one-step swap by an anion, choose a bare-leaving liquid; for a two-step swap, or to calm a giver that would attack too much, choose a wrapping liquid; and when no single liquid dissolves both partners, mix two that dissolve in each other.</b></p>
+  <p data-pid="28bc66">A liquid can also be made from two solids. Choline chloride and urea each melt far above boiling water; ground together in the right share they melt near room temperature, at the low point of a chart like 12·chem’s, each lowering the other’s freezing point as 21chem31’s join-and-leave technique says. Such mixes dissolve salts and metal oxides cheaply. At the cold end, a mix of a ring ether, an open ether and pentane stays pourable down to about −110 °C, so carbon-metal reagents can be made and used where they would otherwise fall apart.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·chem6.3.1</span><span class="ph understand">understand</span>Why does a liquid that lends hydrogens to an anion slow a one-step swap and speed a two-step one, and how can two solids make a liquid?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42chem64">
+  <h2 class="sthead"><span class="stno">42chem64</span>Ferrying an Ion Into Oil</h2>
+  <p data-pid="94abc4">Terry stirs 1-chlorooctane with a solution of sodium cyanide in water. The two liquids lie in layers, the chloride in the oil and the cyanide in the water, and nothing happens for days. He adds a pinch of tetrabutylammonium bromide, a nitrogen holding four chains of four carbons, and within hours the oil holds the nitrile.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the ferry’s round trip">
+\text{water: Q}^+\text{X}^- + \text{CN}^- \to \text{Q}^+\text{CN}^- @@ trade at the face
+\text{Q}^+\text{CN}^-\ \text{crosses into the oil} @@ grease outside
+\text{oil: Q}^+\text{CN}^- + \text{R-Cl} \to \text{R-CN} @@ a one-step swap (42chem23)
+\htmlClass{new}{\text{Q}^+\text{Cl}^-\ \text{back to the water}} @@ and round again
+  </pre>
+  <p data-pid="0c4242">Q⁺ is the greasy cation, made by 42chem61’s swap of an amine onto a halide. A charged ion will not enter oil, but Q⁺ with an anion beside it is uncharged as a whole and wrapped in grease, so the pair shares itself into the oil as 17chem131’s uncharged form does. In the oil nothing lends the cyanide a hydrogen, so it arrives bare (42chem63) and attacks fast.</p>
+  <p data-pid="c6ecb4">Ferry technique: <b>when an ionic reagent stays in water and its partner in oil, add a little of a salt whose cation is wrapped in grease; it trades anions at the face between the layers, carries the reagent’s anion into the oil as an uncharged pair, and comes back with the leaving anion, round and round, so a small amount serves the whole batch.</b></p>
+  <p data-pid="72ff32">Write the cycle as a loop of four stations, the trade, the crossing, the swap and the return, and check that every ion is somewhere at every station. A chain of ether oxygens that wraps a potassium or sodium ion does the same job from the other side: it hides the cation in grease and drags its anion along. The ferry must be greasy enough to enter the oil and not so greasy that it never comes back.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·chem6.4.1</span><span class="ph understand">understand</span>How does a greasy cation let an anion in water react with a molecule in oil, and why does a small amount serve the whole batch?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42chem65">
+  <h2 class="sthead"><span class="stno">42chem65</span>Swap, or Take a Hydrogen</h2>
+  <p data-pid="0d316c">Mike warms 2-bromobutane with sodium ethoxide in ethanol. Some ethoxide swaps for the bromine, as in 42chem23. Most of it takes a hydrogen from a carbon next door instead, and the bromine leaves at the same moment: but-2-ene forms, with a little but-1-ene.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one base, two jobs">
+\text{EtO}^- \to \text{C-Br}:\ \text{an ether} @@ swap
+\text{EtO}^- \to \text{H-C-C-Br}:\ \text{C=C} @@ loss, one step
+\text{rate} = k[\text{EtO}^-][\text{RBr}] @@ both meet (42chem23)
+\htmlClass{new}{\text{but-2-ene} > \text{but-1-ene}} @@ more carbons on the C=C
+  </pre>
+  <p data-pid="804fdb">The one-step loss runs best when the hydrogen and the bromine point in opposite directions along the C-C bond, in one plane, a staggered shape of 21·chem’s turns. The C-H pair then slides in as the C-Br pair leaves. On a crowded carbon the bromine leaves first, alone, as on 42chem23’s two-step path, and the waiting positive carbon either takes the base or loses a neighbouring H⁺: the rate then depends on the bromide only.</p>
+  <p data-pid="df1e7a">Loss technique: <b>a base at a carbon with a leaving group may swap or take a neighbouring hydrogen; strong, crowded bases, crowded carbons and heat favour taking the hydrogen; in one step the hydrogen must be lined up opposite the leaving group; and when several hydrogens can go, the C=C with more carbons round it forms most.</b></p>
+  <p data-pid="beaf8e">A double bond holds more steadily with carbons round it than with hydrogens, much as a positive carbon does (42chem28), so the more crowded alkene wins whenever both can form. In a puckered six-ring, opposite and in one plane means both on the axis (9chem25): a leaving group on the rim cannot leave in one step until the ring flips and puts it on the axis.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·chem6.5.1</span><span class="ph understand">understand</span>What decides whether a base swaps for a leaving group or takes a neighbouring hydrogen, and which hydrogen it takes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42chem66">
+  <h2 class="sthead"><span class="stno">42chem66</span>Adding Across a Double Bond</h2>
+  <p data-pid="8f368f">Sarah bubbles hydrogen bromide through propene and gets 2-bromopropane, not 1-bromopropane. She then adds bromine to cyclohexene and gets only the dibromide with its two bromines on opposite faces of the ring.</p>
+  <pre class="lines" data-k="ember" data-label="this page: HBr on propene">
+\text{CH}_3\text{CH=CH}_2 + \text{H}^+ @@ H⁺ to the end carbon
+\text{CH}_3\overset{+}{\text{C}}\text{H-CH}_3 @@ charge where more carbons are (42chem28)
+\htmlClass{new}{+\ \text{Br}^- \to \text{CH}_3\text{CHBr-CH}_3} @@ Br where the charge was
+  </pre>
+  <p data-pid="298be2">Bromine adds another way. Its first atom takes the C=C’s pair and gives back one of its own, so it bridges both carbons in a three-ring holding a positive bromine. The bridge blocks one face. The bromide that follows must come from the other face, from behind one carbon, as in a one-step swap (42chem25), and the ring opens with the two bromines on opposite faces.</p>
+  <pre class="lines" data-k="ember" data-label="this page: bromine on cyclohexene">
+\text{Br}_2 + \text{C=C} \to \text{C-Br}^+\text{-C} + \text{Br}^- @@ a bridge, a three-ring
+\htmlClass{new}{\text{Br}^-\ \text{from the far face}} @@ opposite faces
+  </pre>
+  <p data-pid="e34aee">Addition technique: <b>adding a small molecule across a C=C is a loss run backwards (42chem27): the part that arrives first, as a taker, goes where it leaves the positive charge on the carbon with more carbons round it; the giver follows to that carbon; and when the first part bridges both carbons, the second must come from the opposite face.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·chem6.6.1</span><span class="ph understand">understand</span>When a small molecule adds across a double bond, how do you predict which carbon gets which part, and from which face the second part comes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42chem67">
+  <h2 class="sthead"><span class="stno">42chem67</span>The Less Crowded Alkene and the Same-Side Hydrogen</h2>
+  <p data-pid="eb65dc">Randy wants but-1-ene, the less crowded alkene, from 2-aminobutane. He swaps three methyls onto the nitrogen with methyl iodide (42chem61), trades the iodide for hydroxide with silver oxide, and heats. Trimethylamine leaves, and the C=C forms mostly at the end of the chain.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a bulky leaving group">
+\text{R-NH}_2 + 3\,\text{CH}_3\text{I} \to \text{R-N}^+(\text{CH}_3)_3 @@ large and charged
+\text{HO}^-\ \text{takes the easiest H} @@ the end carbon’s, least crowded
+\htmlClass{new}{\text{but-1-ene} > \text{but-2-ene}} @@ the reverse of 42chem65
+  </pre>
+  <p data-pid="8bec1d">In other losses the leaving group takes the hydrogen itself. An amine oxide, a xanthate ester or a selenoxide on one carbon reaches round to a hydrogen on the next through a ring of five or six atoms, and both leave together from the same side. No base is needed, only warmth, but the hydrogen must be on the same face as the leaving group. An alcohol is made into such a selenium group, then oxidised, to remove water gently.</p>
+  <p data-pid="7d3e01">When the hydrogen sits beside a C=O, the order can reverse. The base takes the hydrogen first, leaving an anion whose charge is spread onto the oxygen (31chem5), and only then does the leaving group go. Even OH⁻, which never leaves a plain carbon, leaves this way, and the C=C forms beside the C=O.</p>
+  <p data-pid="3a3460">Leaving-geometry technique: <b>read the alkene from the geometry of the loss: a one-step loss by base needs the hydrogen opposite the leaving group and gives the more crowded alkene, unless the base or the leaving group is bulky; a leaving group that takes the hydrogen itself needs it on the same side and gives whichever alkene that allows; a hydrogen made acidic by a neighbouring C=O goes first, and the leaving group after.</b> On a puckered six-ring the same rule, run backwards, opens a three-ring so that the two new groups stand on the axis, opposite each other, before any flip.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·chem6.7.1</span><span class="ph understand">understand</span>How does the geometry between a hydrogen and a leaving group decide which alkene forms, and when does the hydrogen leave first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42chem68">
+  <h2 class="sthead"><span class="stno">42chem68</span>A Chain That Breaks in the Middle</h2>
+  <p data-pid="6bc6cd">Jean has two fused rings, a six and a six sharing a bond, with an O⁻ on one carbon and a sulfonate leaving group two carbons away, the shared bond between them lined up opposite the leaving group. In base the shared bond breaks, and the two rings become a single ring of ten, holding a C=O and a C=C.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two rings become one">
+\text{O}^-\text{-C}_1\text{-C}_2\text{-C}_3\text{-LG} @@ giver, middle bond, leaving group
+\text{O=C}_1\quad \text{C}_2\text{=C}_3\quad \text{LG}^- @@ three arrows in a row
+\htmlClass{new}{\text{C}_1\text{-C}_2\ \text{is gone}} @@ one ring of ten
+  </pre>
+  <p data-pid="fc1a58">Three-way break technique: <b>when a giver sits at one end of a short chain and a leaving group at the other, with the middle bond lined up opposite the leaving group, three arrows run in a row: the giver’s pair makes a new double bond, the middle bond’s pair makes another, and the leaving group goes; the chain breaks in the middle.</b></p>
+  <p data-pid="50b6cf">Draw it with 42chem22’s arrows and count the gaps after each. The middle bond must lie opposite the leaving group for the same reason as in a one-step loss (42chem65). The break is a way to make middle-sized rings, which are hard to close directly (21chem52): make two small rings first, then break the bond they share.</p>
+  <p data-pid="45cd35">A ring ketone with an epoxide beside it breaks the same way once its C=O is made into a sulfonyl hydrazone (42chem53): the hydrazone’s nitrogen pushes, the epoxide’s C-O bond pulls, nitrogen gas and a sulfinate leave, and the ring opens to a chain holding a C≡C at one place and a C=O at another. With plain hydrazine the same start does not break: it loses nitrogen, and the old C=O carbon becomes one end of a C=C with the OH one carbon along.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·chem6.8.1</span><span class="ph understand">understand</span>What must a chain carry, and how must it be lined up, for a bond in its middle to break, and why does that help make middle-sized rings?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42chem69">
+  <h2 class="sthead"><span class="stno">42chem69</span>Swapping a Group on a Ring</h2>
+  <p data-pid="033220">Terry heats 4-fluorobenzonitrile, a benzene ring holding F with C≡N opposite, with sodium methoxide, and gets 4-methoxybenzonitrile. A ring carbon cannot be reached from behind, since behind it lies the ring itself, so 42chem23’s one-step swap is impossible. The methoxide adds first, and the fluoride leaves after.</p>
+  <pre class="lines" data-k="ember" data-label="this page: add, then expel, on a ring">
+\text{CH}_3\text{O}^-\ \text{adds at C-F} @@ that carbon now has four partners
+-\ \text{on C}_2, \text{C}_4, \text{C}_6 @@ handed round (31chem5)
+\text{C}_4\text{ holds C}\equiv\text{N, which takes it} @@ a pulling group
+\htmlClass{new}{\text{F}^-\ \text{leaves: the ring is whole}} @@ the newcomer where F was
+  </pre>
+  <p data-pid="c4c9de">Write the added ring’s gap statements as 31chem5 did for benzene: the minus charge can be written on three carbons, the two next to the attacked one and the one opposite it. A group that pulls electrons, a C≡N, a C=O or a ring nitrogen, at one of those places takes the charge and speeds the attack. Fluorine, the poorest leaving group in a one-step swap, is best here: it makes its carbon the readiest taker, and its own leaving is not the slow step.</p>
+  <p data-pid="075995">Ring-swap technique: <b>on a ring, choose the route from the groups already there: with a pulling group next to or opposite the leaving group, add then expel, and the newcomer lands where the leaving group was; with no pulling group and a very strong base, a hydrogen and the leaving group are lost from neighbouring carbons to make a strained triple bond in the ring, and the newcomer lands on either of its two carbons; with neither, a chain of single electrons started by light can do the swap.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: the strained route">
+\text{Ph-Cl} + \text{NH}_2^- \to \text{a ring C}\equiv\text{C} @@ H and Cl from neighbours
+\htmlClass{new}{\text{NH}_2\ \text{on either carbon}} @@ half where Cl was
+  </pre>
+  <p data-pid="9b9783">Cousins of the first route: sodium amide puts NH₂ next to the nitrogen of pyridine, and a hydride leaves; some rings open and close again round the newcomer; a carbon anion that carries its own leaving group swaps for a hydrogen next to or opposite a pulling group; cyanide on a nitro ring puts an acid on the next carbon and the nitro group is lost; and a ring can walk from an oxygen to a nitrogen of the same molecule by adding, then expelling, within itself.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·chem6.9.1</span><span class="ph understand">understand</span>How do the groups already on a ring decide which route swaps a group on it, and where the newcomer lands by each route?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42chem610">
+  <h2 class="sthead"><span class="stno">42chem610</span>Moves to Watch Out For</h2>
+  <p data-pid="e3e478">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{OH leaves well if heated enough}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; OH⁻ is a strong base and a poor leaving group; first make the oxygen into something steadier (42chem61)
+\text{every swap at a handed carbon flips it}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; an untouched C-O bond, or a group delivered to the same face, keeps the hand (42chem61)
+\text{faster in water, since water dissolves salts}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; water wraps the anion and slows a one-step swap; choose a bare-leaving liquid (42chem63)
+\text{H on the rim leaves with Br on the rim}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a one-step loss needs both on the axis, opposite each other (42chem65)
+\text{H}^+\ \text{goes to the carbon with more carbons}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; H⁺ goes where it leaves the charge on the carbon with more carbons (42chem66)
+\text{F leaves worst, so a fluoro ring never swaps}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; on a ring the newcomer adds first and fluoride leaves after; the add is the slow step (42chem69)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·chem6.10.1</span><span class="ph understand">understand</span>Which move above carries a rule of the one-step swap onto a ring, and what is different about the order of steps there?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·chem6.11.1</span><span class="tagq">do</span>Choose a base, a liquid and a temperature to turn a crowded bromide into an alkene with little swapping, and say which alkene forms.</div>
+  <div class="chq"><span class="chid">42·chem6.11.2</span><span class="tagq">make</span>Draw the ferry cycle for a reaction of your own choosing between a salt in water and a halide in oil, and mark where each ion is at each station.</div>
+  <div class="chq"><span class="chid">42·chem6.11.3</span><span class="tagq">converse</span>A one-step loss needs the hydrogen opposite the leaving group. Say whether a loss that gives one shape of alkene from one shape of start must have run in one step, and what other evidence would tell.</div>
+  <div class="chq"><span class="chid">42·chem6.11.4</span><span class="tagq">edge</span>Take a carbon with a leaving group and no hydrogen on any neighbouring carbon, and say which of the page’s routes are left to it.</div>
+  <div class="chq"><span class="chid">42·chem6.11.5</span><span class="tagq">open</span>Chemists still debate how often the add-then-expel route on a ring really runs in one step with no waiting middle. Say what you would measure to tell the two apart, and why the answer may differ from ring to ring.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42chem5.html">← 42·chem5 · how do you turn a c=o into a c=c or a small ring?</a><a href="r42chem7.html">42·chem7 · how do you hang new groups on a benzene ring? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="cfc7cf">A swap at a carbon is a <b>nucleophilic substitution</b>, and a loss an <b>elimination</b>. The alcohol to ether route is the <b>Williamson ether synthesis</b>; the phosphine and CBr₄ route the <b>Appel reaction</b>; the phosphine, azo ester (<b>DEAD</b>, diethyl azodicarboxylate) and acid route the <b>Mitsunobu reaction</b>; thionyl chloride’s front-face delivery <b>SNi</b>; the flip <b>Walden inversion</b>. Iodide in acetone is the <b>Finkelstein reaction</b>, cyanide on a halide the <b>Kolbe nitrile synthesis</b>, an amine onto a halide the <b>Menshutkin reaction</b>, a phosphite onto a halide the <b>Michaelis-Arbuzov reaction</b>, and antimony fluoride the <b>Swarts fluorination</b>. Acid and alcohol with acid are the <b>Fischer-Speier esterification</b>; the carbodiimide route (DCC with DMAP) the <b>Steglich esterification</b>; the crowded acid chloride route the <b>Yamaguchi esterification</b>; an acid chloride and amine in water and base the <b>Schotten-Baumann reaction</b>. The nitrile and alcohol route is the <b>Pinner reaction</b>, the nitrile and positive carbon route the <b>Ritter reaction</b>, and the bromination next to the C=O the <b>Hell-Volhard-Zelinsky halogenation</b>. A wrapping liquid is a <b>protic solvent</b>, a bare-leaving liquid a <b>polar aprotic solvent</b>, a second liquid added to dissolve a partner a <b>cosolvent</b>, the two-solid liquid a <b>deep eutectic solvent</b>, and the cold three-liquid mix the <b>Trapp mixture</b>. The ferry is a <b>phase-transfer catalyst</b>, often a <b>quaternary ammonium salt</b> such as <b>Aliquat 336</b>; the ether chain that wraps a cation is <b>tris(2-(2-methoxyethoxy)ethyl)amine</b> (TDA-1), a cousin of the <b>crown ethers</b>. The one-step loss is <b>E2</b>, the two-step loss <b>E1</b>, opposite and in one plane <b>antiperiplanar</b>, and the more crowded alkene winning <b>Zaitsev’s rule</b>. H⁺ to the carbon that leaves the steadier charge is <b>Markovnikov’s rule</b>, the bridge a <b>bromonium ion</b>, and opposite faces <b>anti addition</b>. The bulky route to the less crowded alkene is the <b>Hofmann elimination</b>; the same-side losses are <b>syn eliminations</b> (Ei): the amine oxide <b>Cope reaction</b>, the xanthate <b>Chugaev elimination</b>, the <b>selenoxide elimination</b> and, from an alcohol, the <b>Grieco elimination</b>. The hydrogen-first loss is <b>E1cB</b>, and the three-ring opening on the axis the <b>Fürst-Plattner rule</b>. The break in the middle is the <b>Grob fragmentation</b>, the epoxy ketone hydrazone route the <b>Eschenmoser fragmentation</b>, and the plain hydrazine route the <b>Wharton reaction</b>. On a ring, add then expel is <b>nucleophilic aromatic substitution</b> (SNAr) through a <b>Meisenheimer complex</b>; the strained triple bond is <b>benzyne</b>, an <b>aryne</b>; the chain of single electrons <b>SRN1</b>; ring opening and closing <b>ANRORC</b>; the carbon anion route <b>vicarious nucleophilic substitution</b>; NH₂ onto pyridine the <b>Chichibabin reaction</b>; cyanide on a nitro ring the <b>von Richter reaction</b>; and the walk within a molecule the <b>Smiles rearrangement</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="f3c7f6">Alexander Williamson made ethers this way in 1850, and Paul Walden found the flip in 1896. Vladimir Markovnikov gave his rule in 1870 and Alexander Zaitsev his in 1875; August Wilhelm von Hofmann studied the loss from ammonium salts from 1851. Christopher Ingold and Edward Hughes named the one-step and two-step losses with the swaps in the 1920s and 1930s, and Irving Roberts and George Kimball proposed the bromine bridge in 1937. Lev Chugaev reported the xanthate loss in 1899, Arthur Cope the amine oxide loss in 1949, and Paul Grieco his selenium route in 1976; Albert Fürst and Placidus Plattner gave their rule in 1949. Cyril Grob studied the break in the middle from 1955, Albert Eschenmoser reported his in 1967, and P. S. Wharton his in 1961. Emil Fischer and Arthur Speier described acid esterification in 1895; Carl Schotten and Eugen Baumann gave their method in 1883 and 1884; Wolfgang Steglich published his in 1978 and Masaru Yamaguchi his in 1979. Hans Finkelstein reported the iodide swap in 1910, Rolf Appel his route in 1975 and Oyo Mitsunobu his in 1967. Nikolai Menshutkin studied amines on halides in 1890; August Michaelis in 1898 and Aleksandr Arbuzov in 1906 found the phosphite route. Frédéric Swarts made fluorides with antimony fluoride from 1892. Adolf Pinner reported his route in 1877 and John Ritter his in 1948. Charles Starks named phase-transfer catalysis in 1971, building on work by Mieczysław Mąkosza in the 1960s. Andrew Abbott and colleagues reported choline chloride and urea as a liquid in 2003. Jakob Meisenheimer described the added ring in 1902; John D. Roberts showed the strained triple bond by labelled carbon in 1953; Joseph Bunnett proposed the single-electron chain in 1970; Aleksei Chichibabin found the amination in 1914; Victor von Richter his reaction in 1871; and Samuel Smiles his walk in the early 1930s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

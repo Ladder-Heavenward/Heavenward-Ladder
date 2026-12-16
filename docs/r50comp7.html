@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>50·comp7 · How Does an Instrument’s Layout Shape What It Plays?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r50comp6.html">← 50·comp6 can a tune be written as data?</a><a href="r50comp8.html">next: 50·comp8 how is a line of verse counted? →</a></p>
+  <div class="tags"><span class="tag vcls">algorithms</span><span class="tag comp">50·comp7 · computing</span></div>
+  <h1>How Does an Instrument’s Layout Shape What It Plays?</h1>
+  <p data-pid="79538f">How does an instrument’s layout shape what it plays? A guitar retuned by one string suddenly plays chords with one finger, a small harmonica gives chords for free and hides some notes of its scale, and a road cut with grooves plays a tune to a passing car. Each layout puts notes in places: frets, holes, keys or stretches of road. Once the notes have places, choosing what to play becomes arithmetic on the clock of twelve (50f1), a lookup in a table, or a cheapest path through a graph (42n). This page retunes strings, reads a harmonica’s holes and bends, chooses fingers by a best route, lays notes on a grid where every chord keeps one shape, and spaces grooves so a road sings.</p>
+  <p class="gesture" data-pid="28d17b">Write the layout down as data: a list of open notes, a table of holes, a grid of steps, a spacing. Then every question about what can be played is a sum on the clock of twelve or a search through that data. Change the layout and the same sums give different answers, which is why players retune, redesign keys and argue about layouts.</p>
+</header>
+
+<section class="class step" data-step="50comp71">
+  <h2 class="sthead"><span class="stno">50comp71</span>Strings Tuned Another Way</h2>
+  <p data-pid="8f1852">Mike’s guitar has six strings, tuned from the lowest to E, A, D, G, B and E. Each fret raises a string by one hour (50·eng.1). He turns the lowest string down two hours to D, and finds that one finger laid across the lowest three strings at any fret now plays a firm, open chord of root, fifth and octave.</p>
+  <pre class="lines" data-k="ember" data-label="this page: open strings in hours, and the gaps">
+\text{usual: } 4\ 9\ 2\ 7\ 11\ 4 @@ gaps 5, 5, 5, 4, 5
+\text{lowest down two: } 2\ 9\ 2\ 7\ 11\ 4 @@ gaps 7, 5, 5, 4, 5
+\text{fret } k \text{ on the lowest three: } 2{+}k,\ 9{+}k,\ 2{+}k @@ root, fifth, root
+\htmlClass{new}{\text{usual tuning: } 4{+}k,\ 9{+}k,\ 2{+}k} @@ root, fourth, seventh: no chord
+  </pre>
+  <p data-pid="0a8468">A tuning is a list of open notes, or the first note and a list of gaps. The note at fret k on a string is its open note plus k, on the clock of twelve. So to play a wanted note on a string, fret (wanted − open) mod 12. Retune a string and every chord shape that used it must be recomputed on that string alone.</p>
+  <p data-pid="fd7246">Tune all six strings to the notes of one major chord, D, G, D, G, B, D, and the open strings sound that chord. A finger laid flat across all six at fret k slides every string up k hours, so it plays the major chord k hours higher (50o2’s slide). Every major chord is now one finger.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a tuning that is a chord">
+2\ 7\ 2\ 7\ 11\ 2 @@ the set {7, 11, 2}
+\text{fret } k:\ \{7{+}k,\ 11{+}k,\ 2{+}k\} @@ a major chord on 7 + k
+\htmlClass{new}{k = 5:\ \{0, 4, 7\}} @@ home of the white keys (50e2)
+  </pre>
+  <p data-pid="cbc59f">Retuning technique: <b>write a tuning as the open note of each string; the note at fret k is the open note plus k on the clock of twelve, so a wanted note is fretted at (wanted − open) mod 12, and every chord shape must be recomputed string by string after a retuning; a tuning whose open strings form a chord turns that chord, slid to every fret, into a one-finger bar.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·comp7.1.1</span><span class="ph understand">understand</span>How is the fret for a wanted note found on a retuned string, and why does a tuning whose open strings make a chord give one-finger chords?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50comp72">
+  <h2 class="sthead"><span class="stno">50comp72</span>Ten Holes, Two Notes Each</h2>
+  <p data-pid="524bdd">Sarah plays a small harmonica in the key of hour 0. It has ten holes, and each hole has two reeds: one sounds when she blows, the other when she draws breath in. The layout is a fixed table.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>hole</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr>
+    <tr><th>blow</th><td>0</td><td>4</td><td>7</td><td>0</td><td>4</td><td>7</td><td>0</td><td>4</td><td>7</td><td>0</td></tr>
+    <tr><th>draw</th><td>2</td><td>7</td><td>11</td><td>2</td><td>5</td><td>9</td><td>11</td><td>2</td><td>5</td><td>9</td></tr>
+  </table></div>
+  <p data-pid="e18d5d">Blowing on holes 1 to 3 gives 0, 4, 7, the home chord. Drawing on holes 1 to 4 gives 2, 7, 11, the way-back chord (50i1). So the layout plays the two most used chords with no choosing at all. The price is in the scale: in the low holes 5 and 9 are missing, and in the high holes 11 is missing; the middle holes 4 to 7 hold all seven notes.</p>
+  <p data-pid="654295">Sarah fills the gaps by bending. With the tongue and throat she pulls the higher of a hole’s two notes down toward the lower: in the low holes the draw note bends, in the high holes the blow note. A bend can reach each hour strictly between the two notes of the hole, and no lower.</p>
+  <pre class="lines" data-k="ember" data-label="this page: which bend gives each missing note">
+\text{hole } 2:\ 4 \text{ and } 7 \Rightarrow 6,\ 5 @@ gives the missing 5
+\text{hole } 3:\ 7 \text{ and } 11 \Rightarrow 10,\ 9,\ 8 @@ gives the missing 9
+\text{hole } 10:\ 9 \text{ and } 0 \Rightarrow 11,\ 10 @@ gives the missing 11
+\htmlClass{new}{\text{hole } 1:\ 0 \text{ and } 2 \Rightarrow 1} @@ a note not in the key
+  </pre>
+  <p data-pid="c4c304">Reed-layout technique: <b>read an instrument with two notes a hole from its layout table: list the notes each stretch of holes holds, find the scale notes missing from each, and supply a missing note by bending the higher note of some hole down toward the lower, which reaches each hour strictly between them; a layout that puts the most used chords on neighbouring holes pays for them in missing scale notes.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·comp7.2.1</span><span class="ph understand">understand</span>How is the layout table of an instrument with two notes a hole read to find its chords and its missing notes, and which bends can supply a missing note?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50comp73">
+  <h2 class="sthead"><span class="stno">50comp73</span>Fingers Chosen by a Best Route</h2>
+  <p data-pid="3cfbc9">Sarah plays eight white keys rising from hour 0 to hour 0 an octave up, with one hand. Each note gets one of five fingers, thumb 1 to little finger 5. The next finger on the next key costs nothing. Passing the thumb under after the middle finger costs 1; after the fourth finger, 2. Anything else makes the hand jump, at 3.</p>
+  <p data-pid="4b2080">Lay the choices out as a graph: one dot for each note and each finger, eight layers of five, with a link from every dot in one layer to every dot in the next, its length the cost of that move. A fingering is a route from the first layer to the last, and the best fingering is a shortest route (42n1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the counts">
+5^8 = 390\,625 \text{ fingerings} @@ routes (4k9)
+8 \times 5 = 40 \text{ dots},\ 7 \times 25 = 175 \text{ links} @@ the graph
+c(i, f) = \min_g \big(c(i{-}1, g) + \ell(g, f)\big) @@ one forward pass (42n2)
+\htmlClass{new}{1\,2\,3\,1\,2\,3\,4\,5:\ \text{cost } 1} @@ the best, and the only one
+  </pre>
+  <p data-pid="76e12a">The layers come in time order, so one forward pass settles every dot (42n1’s forward order): each dot keeps the cheapest cost of reaching it and the dot it came from. Looking at 175 links replaces trying 390,625 fingerings. Changing fingers on a held key is one more kind of link, inside a layer; a redesigned set of keys, as on some flutes, changes the lengths on the links and so the best route.</p>
+  <p data-pid="4c1bd0">Best-fingering technique: <b>for a run of notes, make one dot for each note and each finger, link every finger on one note to every finger on the next with the cost of that move, and find the cheapest route by one forward pass over the notes; the route is the best fingering, found by looking at each link once instead of at every fingering.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·comp7.3.1</span><span class="ph understand">understand</span>How does choosing fingers for a run of notes become a cheapest route through a graph, and why is one forward pass enough?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50comp74">
+  <h2 class="sthead"><span class="stno">50comp74</span>A Keyboard With One Shape for Every Chord</h2>
+  <p data-pid="227464">Jean plays a button keyboard laid out as a grid. One step to the right raises the note 2 hours; one step up and to the right raises it 7 hours, a fifth. On it, every major chord is the same little triangle of buttons, in every key.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the grid, a button at (a, b)">
+\text{note} = 2a + 7b @@ two fixed steps
+\text{major: } (0,0),\ (2,0),\ (0,1) @@ 0, 4, 7
+\text{minor: } (0,0),\ (-2,1),\ (0,1) @@ 0, 3, 7
+\htmlClass{new}{\text{shift by } (p, q):\ \text{every note} + 2p + 7q} @@ same shape, slid (50o2)
+  </pre>
+  <p data-pid="7c0432">Moving a whole shape by (p, q) adds 2p + 7q to every note in it, so it slides the chord without changing its gaps. On a piano that fails: the chord 0, 4, 7 is three white keys, and slid up 2 hours it needs a black key in the middle, so the hand changes shape.</p>
+  <p data-pid="873d86">Every gap d is some move (a, b) with 2a + 7b = d, since 2 and 7 share no divisor but 1 (4j13’s plus-only combination). A semitone is (−3, 1), an octave (−1, 2). Steps of 2 and 4 would never make an odd gap: the two steps must share no divisor but 1.</p>
+  <p data-pid="9a5d18">Same-shape technique: <b>lay notes on a grid by two fixed steps, so the note at (a, b) is a·s + b·t; then every chord and every tune keeps one shape wherever it starts, since a move adds the same amount to every note, and every gap is reachable as a move exactly when s and t share no divisor but 1.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·comp7.4.1</span><span class="ph understand">understand</span>Why does a grid laid out by two fixed steps give every chord one shape, and when can every gap be reached on it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50comp75">
+  <h2 class="sthead"><span class="stno">50comp75</span>A Road That Plays a Tune</h2>
+  <p data-pid="a5dbd9">Randy’s town cuts grooves across a road so that a car crossing them at the posted speed of 60 km an hour hears a tune through its tyres. Each groove gives one bump, so the bumps come at the speed divided by the spacing. That is 37a4’s rule with the spacing in the place of the wavelength.</p>
+  <pre class="lines" data-k="ember" data-label="this page: spacing for the note at 262 a second">
+60 \text{ km/h} \approx 16.7 \text{ m/s} @@ 
+d = \tfrac{v}{f} = \tfrac{16.7}{262} \approx 0.064 \text{ m} @@ about 6.4 cm
+\htmlClass{new}{\text{one spacing per note}} @@ the tune is a list of spacings
+  </pre>
+  <p data-pid="1baed3">Driven slower, every note drops by the same ratio of speeds. Equal ratios are equal steps (37b3), so the whole tune slides down by the same number of hours: it stays in tune with itself and moves to a lower key, and it plays slower too (50l1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: at 50 km an hour">
+r = \tfrac{50}{60} = \tfrac56 @@ every frequency times r
+12 \log_2 \tfrac56 \approx -3.16 @@ hours (50d)
+\htmlClass{new}{\text{about three hours lower}} @@ same tune, another key
+  </pre>
+  <p data-pid="e7c72f">Groove technique: <b>grooves spaced d apart, crossed at speed v, sound at f = v/d, so each note of a tune is cut as the spacing v/f for the chosen speed; at another speed every note moves by the same ratio, so the tune keeps its shape and slides by 12 log₂ of the ratio of speeds, in hours, and a spacing worked out for the wrong speed puts every note out by its own error.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·comp7.5.1</span><span class="ph understand">understand</span>How are grooves spaced to sound a chosen note at a set speed, and what happens to the tune when they are crossed more slowly?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50comp76">
+  <h2 class="sthead"><span class="stno">50comp76</span>Moves to Watch Out For</h2>
+  <p data-pid="4ea6cb">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{retune one string, keep every chord shape}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the retuned string’s frets all move, so its part of each shape must be recomputed (50comp71)
+\text{every scale note is on the harmonica unbent}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the low holes lack two scale notes and the high holes one, supplied by bends (50comp72)
+\text{take the cheapest finger for each next note}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a cheap move now can force a costly jump later; take the cheapest whole route (50comp73)
+\text{any two steps reach every gap}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only steps that share no divisor but 1 do (50comp74)
+\text{spacing} = \tfrac{f}{v}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the bumps come at speed over spacing, so the spacing is speed over frequency (50comp75)
+\text{slower, so each note goes off by its own amount}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; every note moves by the same ratio, so the tune slides as a whole (50comp75)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·comp7.6.1</span><span class="ph understand">understand</span>Which move above chooses each step by its own cost alone, and why can that miss the best whole choice?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">50·comp7.7.1</span><span class="tagq">do</span>Choose a tuning of your own for a six-string instrument, list its gaps, and find the frets for one major chord in it.</div>
+  <div class="chq"><span class="chid">50·comp7.7.2</span><span class="tagq">make</span>Make a layout table for a small instrument with two notes per hole that puts two chords of your choice on neighbouring holes, and list which scale notes it leaves out.</div>
+  <div class="chq"><span class="chid">50·comp7.7.3</span><span class="tagq">converse</span>On a grid laid out by two fixed steps, every chord keeps one shape. Decide whether a layout on which every chord keeps one shape must be such a grid.</div>
+  <div class="chq"><span class="chid">50·comp7.7.4</span><span class="tagq">edge</span>Say what the best-route method gives when every move costs the same, and what it gives when a single note must be played by a single finger.</div>
+  <div class="chq"><span class="chid">50·comp7.7.5</span><span class="tagq">open</span>There is no agreed best layout for a keyboard with one shape for every chord. Propose what a layout should make short and what it may make long, and say how you would compare two layouts on real music.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r50comp6.html">← 50·comp6 · can a tune be written as data?</a><a href="r50comp8.html">50·comp8 · how is a line of verse counted? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="98d91f">Tunings are <b>guitar tunings</b>: the usual one is <b>standard tuning</b>, the lowest string down two hours is <b>drop D</b>, D A D G A D is <b>DADGAD</b>, a tuning to a major chord is an <b>open tuning</b> (here <b>open G</b>), a finger laid across all strings is a <b>barre</b>, the root, fifth and octave are a <b>power chord</b>, and a whole tuning lowered is, for example, <b>C tuning</b>; replacing the lower strings by thinner ones an octave up is <b>Nashville tuning</b>. Sarah’s harmonica is a <b>diatonic harmonica</b> in <b>Richter tuning</b>; blowing and drawing are <b>blow</b> and <b>draw</b> notes, and pulling a note down is a <b>bend</b>; playing in the key of the draw chord is <b>cross harp</b>. Choosing fingers is <b>fingering</b>, changing fingers on a held key is <b>finger substitution</b>, and the cheapest route is found by <b>dynamic programming</b>; the redesigned flute keys are the <b>Boehm system</b>. A grid with one shape for every chord is a <b>generalized</b> or <b>isomorphic keyboard</b>; Jean’s steps of 2 and 7 are the <b>Wicki and Hayden</b> layout. A road with grooves is a <b>musical road</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="169655">Richter tuning is named for Joseph Richter, a maker said to have settled the layout in the 1820s. Theobald Boehm built his redesigned flute in 1832 and his metal flute in 1847. Kaspar Wicki patented his button layout in 1896, and Brian Hayden came to the same layout in the 1950s. Paul von Jankó built a keyboard of six rows in 1882. The first musical road was cut in Denmark in 1995 by Steen Krarup Jensen and Jakob Freud-Magnus; Japan has built many since the 2000s, and a road in California opened in 2008.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

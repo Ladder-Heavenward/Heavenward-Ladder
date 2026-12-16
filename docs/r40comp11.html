@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>40·comp11 · How Does a Program Become Machine Code?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r40comp10.html">← 40·comp10 how does a compiler make a program faster?</a><a href="r40comp12.html">next: 40·comp12 what does a language do behind your back? →</a></p>
+  <div class="tags"><span class="tag vcls">programming languages</span><span class="tag comp">40·comp11 · computing</span></div>
+  <h1>How Does a Program Become Machine Code?</h1>
+  <p data-pid="aeaf2d">How does a program become machine code? 40l did it by hand for 39j’s machine, one accumulator and seven kinds of instruction. A real chip has many registers, ways of naming a cell through a register, instructions that do several things at once, and instructions that wait for one another. This page names operands in more ways, counts the registers a sum needs, covers a tree of operations with instructions at least cost, orders instructions so none waits, rewrites tests as early exits, jumps once through a table instead of testing many times, runs a program as a list of routine addresses, joins pieces compiled apart, searches every short program for the shortest, and runs the same steps backwards, from numbers to words to shapes, to read a program nobody wrote down.</p>
+  <p class="gesture" data-pid="20968f">Treat the program as a tree and the machine as a set of tiles, each with a cost, and choose the cheapest cover. Count before choosing: registers, tests, turns, moves. Every step must keep 40j’s runs, so each choice is between programs with the same runs, and the count decides.</p>
+</header>
+
+<section class="class step" data-step="40comp111">
+  <h2 class="sthead"><span class="stno">40comp111</span>Ways to Name an Operand</h2>
+  <p data-pid="ddafa4">In 39j’s LOAD 91 the 91 is an address: load what cell 91 holds. To walk a list, 39j4 had to rewrite its own instruction with each new address. Real machines name an operand in five ways.</p>
+  <pre class="lines" data-k="ember" data-label="this page: five ways to name an operand">
+\text{the number itself: } 91 @@ A takes 91
+\text{a register: } R_2 @@ A takes what R₂ holds
+\text{a cell: } [91] @@ A takes what cell 91 holds, as on 39j
+\text{through a register: } [R_2] @@ the cell whose address R₂ holds
+\htmlClass{new}{\text{base plus index times size: } [R_1 + R_2 \times s]} @@ for lists of records
+  </pre>
+  <p data-pid="2f65b6">Joy keeps a list of plant records from cell 40, three cells each: height, width, pot. The height of record i, counting from 0, is at 40 + 3i + 0. With 40 in R₁ and i in R₂, one instruction loads it, and stepping R₂ walks the list with no instruction rewritten.</p>
+  <pre class="lines" data-k="ember" data-label="this page: record 4’s height">
+40 + 3 \times 4 + 0 = 52 @@ base, index times size, field
+\text{LOAD } [R_1 + R_2 \times 3],\ R_1 = 40,\ R_2 = 4 @@ 
+\htmlClass{new}{\text{width: } [R_1 + 1 + R_2 \times 3] = 53} @@ a field is a fixed offset
+  </pre>
+  <p data-pid="9ce32b">Operand technique: <b>an operand may be named as the number itself, a register, a cell, the cell whose address a register holds, or a base plus an index times a size; a list of records of size s from base b puts field f of record i at b + s i + f, so array and record reads compile to one instruction each, and walking a list is stepping a register.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp11.1.1</span><span class="ph understand">understand</span>Why does naming a cell through a register let a program walk a list without rewriting itself, and where is a field of a record found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp112">
+  <h2 class="sthead"><span class="stno">40comp112</span>Fewest Registers for a Sum</h2>
+  <p data-pid="549147">Randy compiles (a + b) × (c − (d + e)) for a machine whose operations work only on registers. Each part must be held in a register while the other is worked out. How many registers does the whole need?</p>
+  <p data-pid="3c0f42">Label the tree from its leaves up. A leaf needs one register. A node whose two children need different numbers needs the larger: work out the needier child first, hold its answer in one register, and the other child has the rest. A node whose children need the same number needs one more, since one answer is held while the other is worked out with all of them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: labels from the leaves up">
+a + b:\ 1, 1 \to 2;\quad d + e:\ 1, 1 \to 2 @@ 
+c - (d + e):\ 1, 2 \to 2 @@ d + e first, then c
+\htmlClass{new}{(a + b) \times (\ldots):\ 2, 2 \to 3} @@ three registers
+  </pre>
+  <p data-pid="c1916d">Order matters. Working out c first holds it in one register while d + e takes two more, three for a part that needs two.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the order inside c − (d + e)">
+d + e \text{ first: } 2,\ \text{then } c \text{ with } 1 \text{ held} @@ two at most
+\htmlClass{new}{c \text{ first: } 1 \text{ held},\ \text{then } d + e \text{ needs } 2} @@ three at most
+  </pre>
+  <p data-pid="064564">Fewest-register technique: <b>label an expression tree from its leaves up, a leaf needing one register and a node needing the larger of its children’s numbers if they differ and one more if they are equal; working out the needier child first evaluates the whole in exactly its label’s registers, and no order does it in fewer.</b> If the machine has fewer registers than the label, some answers are stored in cells and loaded again.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp11.2.1</span><span class="ph understand">understand</span>Why does a node whose children need equal numbers of registers need one more, and why is the needier child worked out first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp113">
+  <h2 class="sthead"><span class="stno">40comp113</span>Covering a Tree With Instruction Tiles</h2>
+  <p data-pid="d3b5c7">Claire’s compiler must load a list item, x[i], and the tree is: load from (base + (i × 4)). Her machine has several instructions that could do parts of it, each a tile that covers some nodes, with a cost in turns.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the tiles and their costs">
+\text{multiply } R \times R:\ 3 @@ 
+\text{shift left by } 2\ (\text{times } 4):\ 1 @@ 
+\text{add } R + R:\ 1;\quad \text{load } [R]:\ 1 @@ 
+\text{load } [R + R \times 4]:\ 1 @@ covers the load, the add and the multiply
+  </pre>
+  <p data-pid="1e3ba6">From the leaves up, keep for each node the least cost of having its value in a register: for each tile that fits with its top at the node, the tile’s cost plus the least costs of the nodes left hanging below it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: least cost at each node">
+i \times 4:\ \min(3, 1) = 1 @@ the shift
+\text{base} + (\ldots):\ 1 + 1 = 2 @@ add, over the shift
+\text{load:}\ \min(1 + 2,\ 1 + 0) = 1 @@ the big tile leaves only base and i
+\htmlClass{new}{\text{one instruction, cost } 1} @@ against three for the small tiles
+  </pre>
+  <p data-pid="41b3ce">Tile technique: <b>describe each instruction as a tile that covers a small piece of the operation tree with a cost, and find the cheapest cover from the leaves up: each node’s least cost is the least, over the tiles that fit with their top at that node, of the tile’s cost plus the least costs of the nodes left below it; the table is filled once per node and gives the cheapest cover of the whole tree.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp11.3.1</span><span class="ph understand">understand</span>How is a node’s least cost found from the tiles that fit there, and why must the nodes below be costed first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp114">
+  <h2 class="sthead"><span class="stno">40comp114</span>Ordering Instructions So None Waits</h2>
+  <p data-pid="660a68">On Sarah’s chip a load’s value is ready three turns after the load starts; an instruction that needs it sooner waits. She has two loads and two adds, each add using one load.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two orders, the same runs">
+\text{LOAD a; ADD; LOAD b; ADD} @@ each add waits two turns
+1 + 2 + 1 + 1 + 2 + 1 = 8 \text{ turns} @@ 
+\text{LOAD a; LOAD b; wait; ADD; ADD} @@ by 40c4 the loads may trade
+\htmlClass{new}{5 \text{ turns}} @@ the second load fills the wait
+  </pre>
+  <p data-pid="9719b9">Two instructions may trade places when neither writes what the other reads or writes, 40c4’s rule, so the waits are filled with work that does not depend on them. In a loop the same idea starts the next turn’s load during this turn’s add, so the turns overlap like a line of workers (39comp4).</p>
+  <p data-pid="5ec47d">A last pass slides a window over two or three instructions and replaces known waste. STORE x followed by LOAD x loads what A already holds, so the load can go. A jump to the very next line does nothing.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a window of two">
+\text{STORE x; LOAD x} \to \text{STORE x} @@ A already holds x
+\htmlClass{new}{\text{JMP next line} \to \text{nothing}} @@ 
+  </pre>
+  <p data-pid="272911">Ordering technique: <b>reorder instructions, within 40c4’s rule that two may trade only when neither writes what the other reads or writes, so that the wait after each slow instruction is filled by others that do not need its result; in a loop, start the next turn’s slow work during this turn’s; and slide a small window over the result, replacing known wasteful runs by shorter ones with the same effect.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp11.4.1</span><span class="ph understand">understand</span>What fills the wait after a slow instruction, and what rule decides which instructions may move into it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp115">
+  <h2 class="sthead"><span class="stno">40comp115</span>Early Exits, Subtotals, and Ladders of Tests</h2>
+  <p data-pid="e6c183">Evita’s routine checks three things before it works: the input is there, it is not empty, it is in range. Written as ifs inside ifs, the work sits three deep and each failure is handled far from its test. Written as early exits, each test leaves at once when it fails, and the work sits at the left.</p>
+  <pre class="lines" data-k="ember" data-label="this page: nested tests and early exits">
+\text{if p: if q: if r: work} @@ three deep
+\text{if not p: leave; if not q: leave} @@ 
+\htmlClass{new}{\text{if not r: leave; work}} @@ the same runs, by 40b1 on each test
+  </pre>
+  <p data-pid="3e795c">Evita’s shop list is sorted by shop. She prints a subtotal each time the shop changes from one line to the next, so one pass gives every shop’s total, and the last shop’s total is printed after the last line, where no change comes. A chain of tests in order, if this, else if that, takes the first that holds; when the tests overlap the order is the meaning, and when they do not, the commonest first takes the fewest tests.</p>
+  <pre class="lines" data-k="ember" data-label="this page: subtotals on a sorted list">
+\text{shop } 1, 1, 2, 2, 2, 3 @@ sorted by shop
+\text{print at each change: after lines } 2, 5 @@ 
+\htmlClass{new}{\text{and after the last line}} @@ for shop 3
+  </pre>
+  <p data-pid="1cbbef">Exit-and-break technique: <b>rewrite tests nested inside tests as a row of early exits, each leaving when its test fails, with the same runs and the work at the top level; on a list sorted by a key, print a subtotal whenever the key changes from one line to the next and once more at the end; and in a chain of tests taken in order, the order is the meaning when tests overlap, and the commonest first saves tests when they do not.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp11.5.1</span><span class="ph understand">understand</span>Why does a sorted list let one pass give every group’s subtotal, and what must be done after the last line?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp116">
+  <h2 class="sthead"><span class="stno">40comp116</span>One Jump Through a Table</h2>
+  <p data-pid="aacd15">Mike’s program takes one of eight actions by a number v from 0 to 7. A chain of tests checks v = 0, then v = 1, and so on: the last action waits for eight tests. Instead, keep a table of eight jump instructions, one to each action, and jump once to the table’s entry v.</p>
+  <p data-pid="0fb8c3">On 39j’s machine an indexed jump is made with 39j4’s self-rewriting: a cell named go holds 600 + T, the number of the instruction JMP T, where T is the table’s first cell. Add v, store the result where the next instruction will be fetched, and run it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: an indexed jump on 39j’s machine">
+\text{LOAD v; ADD go; STORE here} @@ go holds 600 + T
+\text{here: (written above) } = \text{JMP } T + v @@ 
+T + v:\ \text{JMP action}_v @@ one jump per action
+\htmlClass{new}{\text{a test that } v < 8 \text{ first}} @@ or the jump lands outside the table
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: tests counted, eight actions equally often">
+\text{chain: } \tfrac{1 + 2 + \cdots + 8}{8} = 4.5 \text{ tests} @@ on average
+\htmlClass{new}{\text{table: one range test, one jump}} @@ whatever v is
+  </pre>
+  <p data-pid="597e87">Jump-table technique: <b>when a choice is made by a small whole number, keep a table of jumps, one per case, and jump once through the entry the number picks, after one test that it lies in the table’s range; a chain of k tests costs about (k + 1)/2 tests on average when the cases are equally common, the table two steps whatever k is, at the cost of a cell for every number in the range.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp11.6.1</span><span class="ph understand">understand</span>Why does a table of jumps cost the same whatever case is chosen, and why must the number be tested against the table’s range first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp117">
+  <h2 class="sthead"><span class="stno">40comp117</span>A List of Routine Addresses</h2>
+  <p data-pid="f1bfb6">Terry writes a small language for a toy robot. He compiles each program not to machine numbers but to a list of addresses of routines he wrote once: push a number, add, move forward. A three-line inner loop runs the list.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the inner loop">
+\text{fetch the address at place } p @@ 
+p \leftarrow p + 1 @@ 
+\htmlClass{new}{\text{jump to it; each routine ends: back to the loop}} @@ 39j2’s fetch-run, one level up
+  </pre>
+  <p data-pid="0ce01c">The compiled list is short, one address per operation and no operand names, since the routines take their inputs from a pile. That is a pile machine. A register machine names its operands in each instruction, so it needs fewer instructions and fewer moves, but each instruction is longer.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a × b + c × d, counted">
+\text{pile: PUSH a; PUSH b; MUL; PUSH c;} @@ 
+\quad \text{PUSH d; MUL; ADD}:\ 7,\ 13 \text{ pile moves} @@ each operation takes two, gives one
+\text{registers: LOAD R1,a; MUL R1,b;} @@ 
+\htmlClass{new}{\quad \text{LOAD R2,c; MUL R2,d; ADD R1,R2}:\ 5} @@ four reads of cells
+  </pre>
+  <p data-pid="5c6465">Address-list technique: <b>a program compiled to a list of routine addresses is run by an inner loop that fetches the next address, moves on and jumps to it, each routine jumping back when done; it is compact and easy to carry to a new machine, at the cost of the inner loop’s turns; and the same sum costs more instructions and moves on a pile machine than on a register machine, whose instructions are fewer but longer.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp11.7.1</span><span class="ph understand">understand</span>What does the inner loop of a list of routine addresses do at each turn, and what does a pile machine trade against a register machine?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp118">
+  <h2 class="sthead"><span class="stno">40comp118</span>Joining Pieces Compiled Apart</h2>
+  <p data-pid="986f06">Jean compiles her main program and her square routine separately. Each piece was counted from cell 0, as 40a3’s first pass counts, and main calls square without knowing where it will sit. Each piece leaves a table of the names it defines, with their places, and a table of holes, places where it used a name it does not define.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two pieces joined">
+\text{main at } 0 \text{ to } 29;\ \text{square at } 30 @@ placed end to end
+\text{square: 30; hole in main: CALL square} @@ patched to CALL 30
+\text{in square: JMP back } (607) @@ back was 7 from its own start
+\htmlClass{new}{607 \to 637} @@ every address inside square moves by 30
+  </pre>
+  <p data-pid="0d6840">So joining is 40a’s two passes again, over pieces: first place each piece and fill the table of names; then patch each hole and move each inside address by its piece’s start. A piece can avoid the second patch by jumping by a distance from the current instruction, jump on 5, and reaching data by a distance too, so it runs wherever it is put. Two routines called area for different types get longer names, one per type, so one table can hold both.</p>
+  <p data-pid="3b3d6f">Joining technique: <b>pieces compiled apart each carry a table of the names they define and of the holes where they use names they do not; a joiner places the pieces, gives each name its final address, fills every hole, and moves every address inside a piece by the piece’s start; code that names places by their distance from the current instruction needs no moving and runs wherever it is put.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp11.8.1</span><span class="ph understand">understand</span>What two tables does each piece carry, and why does code that names places by distance need no patching?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp119">
+  <h2 class="sthead"><span class="stno">40comp119</span>Trying Every Short Program</h2>
+  <p data-pid="b99ffa">Joy wants the shortest program for 39j’s machine that leaves three times cell x in A. Try every sequence of one instruction, then of two, then of three, in order, and stop at the first that works: it is the shortest, because every shorter one was tried.</p>
+  <p data-pid="72000e">Limit the instructions to those that can matter: load, add and take away, each with cell x or a spare cell t, and store to t only. That is seven, so there are 7 sequences of length one, 49 of length two and 343 of length three. Each is tested on a few inputs, which throws out nearly all, and a survivor is checked on every input a cell can hold.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the search">
+7^1 + 7^2 = 56 \text{ sequences: none works} @@ 
+\text{length } 3:\ \text{LOAD x; ADD x; ADD x} @@ tests on a few inputs pass
+\text{checked on all } 1000 \text{ values of x} @@ within the wrap of 39j.6.2
+\htmlClass{new}{\text{shortest: three instructions}} @@ 
+  </pre>
+  <p data-pid="f1fa0f">The count grows as 7 to the length, so the search reaches only tiny functions, but there it finds tricks no person wrote, and those are added to footing 4’s window of known waste.</p>
+  <p data-pid="df351c">Shortest-program technique: <b>to find the shortest program for a tiny function, try every sequence of instructions in order of length, test each on a few inputs and check any survivor on all, and stop at the first that passes; it is shortest because every shorter sequence was tried, and the work grows as the number of instructions to the power of the length.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp11.9.1</span><span class="ph understand">understand</span>Why is the first program found the shortest, and why are candidates tested on a few inputs before being checked on all?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp1110">
+  <h2 class="sthead"><span class="stno">40comp1110</span>Reading a Program Back</h2>
+  <p data-pid="5b9652">Sarah has only the numbers of an old program and wants to read it. 40a1’s table runs both ways, so each number reads back as one line. But nothing marks a cell as an instruction (39j1): read in order, cell 92 of 40l’s program, which holds the number 1, reads as STOP. So she follows the jumps from the start, reading only cells a run can reach.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 40l’s numbers, read back">
+193, 391, 190, 511 \to \text{LOAD 93; STORE 91; LOAD 90; JZ 11} @@ 
+\text{in order, cell } 92 = 001 \to \text{STOP} @@ data read as code
+\text{following jumps: cells } 0 \text{ to } 11 \text{ only} @@ 
+\htmlClass{new}{\text{blocks, arrows, a back arrow: a while}} @@ 40comp101’s block map, then 40b’s shapes
+  </pre>
+  <p data-pid="154d46">From the lines, 40comp101’s block map gives arrows; a back arrow into a guard is a while, a skip over a block an if, and the shapes of 40b are rebuilt. The names are gone, so cells get made-up names. To make a product that does the same as one already sold without copying its code, one team reads the product and writes down only what it does; a second team, which never sees the code, builds from that writing alone. A circuit board is read the same way, layer by layer, tracing each copper path between pins to rebuild its diagram.</p>
+  <p data-pid="05713d">Reading-back technique: <b>turn numbers back into lines by the assembler’s table run backwards, reading only the cells reached by following jumps from the start, since nothing marks a cell as code; then cut the lines into blocks and arrows and rebuild whiles from back arrows and ifs from skips, giving made-up names; and to rebuild a product without copying it, let one team write down what it does and a second, which never sees the code, build from that alone.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp11.10.1</span><span class="ph understand">understand</span>Why must a disassembler follow jumps instead of reading every cell in order, and how does a second team keep from copying the code?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp1111">
+  <h2 class="sthead"><span class="stno">40comp1111</span>Moves to Watch Out For</h2>
+  <p data-pid="872b8a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{LOAD 91 loads the number 91}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; on 39j it loads what cell 91 holds; the number itself is another way of naming (40comp111)
+\text{work out the left child first, always}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the needier child first, or one register too many (40comp112)
+\text{cover the tree with the smallest tiles}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal, but one large tile may cost less than several small (40comp113)
+\text{move a load past an add that reads it}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; two instructions trade only when neither writes what the other reads (40comp114)
+\text{print a subtotal at each change, and stop}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the last group has no change after it; print it at the end (40comp115)
+\text{jump through the table without a test}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a number outside the range jumps outside the table (40comp116)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp11.11.1</span><span class="ph understand">understand</span>Which move above leaves out a check that the table’s index lies in range, and what happens without it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">40·comp11.12.1</span><span class="tagq">do</span>Choose an expression tree with five leaves, label it with the registers each node needs, and write the order of working that uses exactly the label’s registers.</div>
+  <div class="chq"><span class="chid">40·comp11.12.2</span><span class="tagq">make</span>Make up a machine with a few tiles and costs, and an operation tree on which the cheapest cover uses a large tile at the top and small ones below, and fill its table of least costs.</div>
+  <div class="chq"><span class="chid">40·comp11.12.3</span><span class="tagq">converse</span>A program cut down to early exits runs as the nested one does. Decide whether every chain of tests in order can be rewritten as a table of jumps, and give a reason.</div>
+  <div class="chq"><span class="chid">40·comp11.12.4</span><span class="tagq">edge</span>Say what a table of jumps costs when the choice numbers are spread thinly over a wide range, and what a compiler might do instead.</div>
+  <div class="chq"><span class="chid">40·comp11.12.5</span><span class="tagq">open</span>Searching every short program finds the shortest only for tiny functions. Say how the search might be cut down for longer ones without losing the shortest, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r40comp10.html">← 40·comp10 · how does a compiler make a program faster?</a><a href="r40comp12.html">40·comp12 · what does a language do behind your back? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="8df709">The ways of naming operands are <b>addressing modes</b>: <b>immediate</b>, <b>register</b>, <b>direct</b> or <b>absolute</b>, <b>register indirect</b>, and <b>indexed</b> or <b>base plus scaled index</b>. The register labels are <b>Sethi-Ullman numbers</b> or <b>Ershov numbers</b>, and the method the <b>Sethi-Ullman algorithm</b>. Covering a tree with tiles is <b>instruction selection</b> by <b>tree tiling</b>, done bottom up by a table in <b>bottom-up rewrite systems</b> (BURS). Filling waits is <b>instruction scheduling</b>, overlapping loop turns <b>software pipelining</b>, and the sliding window <b>peephole optimisation</b>. Early exits are <b>guard clauses</b>, subtotals at each change <b>control break</b> processing, a chain of tests an <b>if-else ladder</b>, and the table of jumps a <b>branch table</b> or <b>jump table</b>, as used for a <b>switch statement</b>. A list of routine addresses is <b>threaded code</b>, its inner loop <b>NEXT</b>; a made-up machine of this kind is a <b>p-code machine</b>, and the pile machine a <b>stack machine</b>. Pieces compiled apart are <b>object files</b>, joined by a <b>linker</b> and placed by a <b>loader</b>; the tables are the <b>symbol table</b> and <b>relocation</b> entries, distance-named code is <b>position-independent code</b>, and the longer names <b>name mangling</b>. Trying every short program is <b>superoptimisation</b>. Reading numbers back is <b>disassembly</b>, following jumps <b>recursive traversal</b> against a <b>linear sweep</b>, rebuilding shapes <b>decompilation</b>, the two teams <b>clean-room design</b>, reading a board <b>PCB reverse engineering</b>, and keeping a model and its code in step both ways <b>round-trip engineering</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="8e0ca5">Ravi Sethi and Jeffrey Ullman published register labelling in 1970, after Andrey Ershov’s numbering of 1958. William McKeeman described peephole optimisation in 1965. Alfred Aho, Mahadevan Ganapathi and Steven Tjiang gave tree tiling by tables in 1989, and Eduardo Pelegrí-Llopart and Susan Graham bottom-up rewrite systems in 1988. B. Ramakrishna Rau and colleagues developed software pipelining around 1981. James Bell described threaded code in 1973, and the UCSD Pascal system made p-code widely known in the late 1970s. Henry Massalin coined superoptimisation in 1987. Clean-room design was used to rebuild the IBM PC’s start-up program in the early 1980s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

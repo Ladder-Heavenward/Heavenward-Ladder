@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>49·comp5 · Can a Script or a Language Be Designed?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r49comp4.html">← 49·comp4 how does a machine line up two languages?</a><a href="r49comp6.html">next: 49·comp6 can sound changes be put in order? →</a></p>
+  <div class="tags"><span class="tag vcls">data and databases</span><span class="tag comp">49·comp5 · computing</span></div>
+  <h1>Can a Script or a Language Be Designed?</h1>
+  <p data-pid="754092">Can a script or a language be designed? Most scripts and languages grew with no plan, but some were made on purpose: a way to spell Russian names in Latin letters, a keyboard code for thousands of Chinese characters, a hand that keeps up with speech, a language of a few hundred words, a language that parses like logic. This page treats each as a design problem in rung 49’s terms. Count the units (49n1), code them on few keys or strokes with the commonest shortest (49stat1), settle clashes by chance (49comp1), keep word building regular (49d), and test what can still be said (49o2).</p>
+  <p class="gesture" data-pid="e0cd90">Count first, then code. A map from one set of marks to another can be undone only when it is one-to-one. A code is quick when its commonest items are shortest, and a clash is cheap when the words around it settle it. A grammar with no exceptions is quick to learn and pays somewhere else: in longer phrases, in phrases that blur, or in rules a speaker must hold exactly.</p>
+</header>
+
+<section class="class step" data-step="49comp51">
+  <h2 class="sthead"><span class="stno">49comp51</span>A Map From One Script to Another</h2>
+  <p data-pid="e876de">Sarah is writing Russian place names in Latin letters for a road atlas. Russian has 33 letters. Most go one to one: д is d, а is a, т is t. A few stand for sounds that Latin letters have no single mark for. One style spells them with pairs of letters; another with one letter and a mark above it.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>Russian letter</th><th>pair style</th><th>mark style</th></tr>
+    <tr><th>ж</th><td>zh</td><td>ž</td></tr>
+    <tr><th>ш</th><td>sh</td><td>š</td></tr>
+    <tr><th>ч</th><td>ch</td><td>č</td></tr>
+    <tr><th>х</th><td>kh</td><td>x</td></tr>
+    <tr><th>ц</th><td>ts</td><td>c</td></tr>
+  </table></div>
+  <p data-pid="c21b9e">Pairs set a trap. The word детсад, a nursery school, is дет and сад joined, so т stands next to с, and the pair style writes them “ts”. But ц is also “ts”. Read “detsad” back and nobody can say which it was. The mark style writes ц as c, so “ts” can only be т then с.</p>
+  <pre class="lines" data-k="ember" data-label="this page: reading back">
+\text{т, с} \to \text{ts};\ \ \text{ц} \to \text{ts} @@ pair style: two to one
+\text{“ts”} \to\ ? @@ no way back
+\text{т, с} \to \text{ts};\ \ \text{ц} \to \text{c} @@ mark style
+\htmlClass{new}{\text{every string reads back one way}} @@ one-to-one
+  </pre>
+  <p data-pid="6de1f9">From here on, a <i>letter map</i> writes each mark of one script as a fixed string of another, and a <i>sound map</i> writes what a speaker says, whatever marks spelled it. Japanese shows both. Its syllable marks come in rows: さ し す せ そ. A letter map keeps the row: sa, si, su, se, so. A sound map writes what English ears hear: sa, shi, su, se, so. The sound map spells じ and ぢ both “ji”, since today they are said alike, and so it cannot be undone (48a3).</p>
+  <p data-pid="14e0f0">Letter-map technique: <b>a map from one script to another can be undone exactly when it is one-to-one on whole strings: give each mark its own string, and use a pair of letters for one mark only when no other run of marks can give the same pair; a map that writes sounds may send two marks to one string, and then has no way back.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp5.1.1</span><span class="ph understand">understand</span>When can a map from one script to another be undone, and how does a pair of letters for one mark put that at risk?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49comp52">
+  <h2 class="sthead"><span class="stno">49comp52</span>Typing by Shape</h2>
+  <p data-pid="e2ca1d">Evita types Chinese on a keyboard of 26 letters. Chinese writes a mark for each word part (49n1), and some thousands are in daily use. One way in is by shape. Each character is split into at most five parts, and each part sits on one letter key: the part for sun on A, for moon on B, for tree on D. 明, bright, is sun and moon: A B. 林, woods, is tree and tree: D D.</p>
+  <pre class="lines" data-k="ember" data-label="this page: room for codes">
+24 + 24^2 + \cdots + 24^5 @@ codes of one to five keys
+\approx 8.3 \text{ million} @@ 
+\text{characters in use} \approx \text{a few thousand} @@ 
+\htmlClass{new}{\text{room is not the problem}} @@ more than a thousand codes each
+  </pre>
+  <p data-pid="3bd455">From here on, a <i>clash</i> is two items given one code. Room is plentiful, yet clashes come, because the rules take only some parts of a character: its first, its second and its last, say. Two characters that differ only in a middle part get one code, and the typist must pick from a short list, which costs a key. A rival code uses at most four keys and puts the commonest characters on one key each, 49stat1’s swap at work.</p>
+  <p data-pid="447434">Shape-code technique: <b>split each item into a few parts by fixed rules, put each part on a key, and choose the rules so that few items share a code; count the codes available against the items needed, then count the clashes, since the clashes, not the room, are the cost.</b></p>
+<div class="eqline c6" data-tex="\text{cost} = \text{keys} + \text{picks after a clash}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp5.2.1</span><span class="ph understand">understand</span>Why is room for codes rarely the problem in a code by shape, and what is the cost the design must keep small?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49comp53">
+  <h2 class="sthead"><span class="stno">49comp53</span>Typing by Sound</h2>
+  <p data-pid="649445">Mike types Chinese by sound instead. He types each syllable in Latin letters, in the official spelling of Mandarin sounds, and the machine offers characters. Mandarin has about four hundred syllables when tones are left out, and some thousands of characters, so every syllable is shared.</p>
+  <pre class="lines" data-k="ember" data-label="this page: clashes on every syllable">
+\text{common characters} \approx 3500 @@ 
+\text{syllables} \approx 400 @@ tones left out
+\htmlClass{new}{3500 / 400 \approx 9} @@ characters a syllable, on average
+  </pre>
+  <p data-pid="bc8627">A pick from nine at every syllable would be slow. So the machine reads the whole run and picks the likeliest string of characters, by 49comp1’s grid filled from a body of text, keeping only the best way to each place as 49comp23 did for cuts. “jiaoshi” is 教师, a teacher, or 教室, a classroom; the words before it decide. Japanese typing does the same: the syllable marks are typed, and the machine swaps in the likeliest characters.</p>
+<div class="eqline c6" data-tex="\text{chosen} = \text{the likeliest run, given the sounds}"></div>
+  <p data-pid="98a42a">Sound-code technique: <b>type the sounds, which few keys can spell, and let a word-chance model choose the likeliest string of characters for the whole run; a clash is settled by the words around it, and the typist picks from a list only where the model is wrong.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp5.3.1</span><span class="ph understand">understand</span>Why does typing by sound give many clashes for each syllable, and how does a model of word chances settle most of them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49comp54">
+  <h2 class="sthead"><span class="stno">49comp54</span>Strokes Sized by Use</h2>
+  <p data-pid="d7aaaa">Terry keeps notes of a talk by hand. Speech runs several times faster than ordinary handwriting, so he learns a shorthand. Three choices make it fast. The commonest sounds get the shortest strokes, 49stat1’s swap now done with pen strokes. Sounds that differ only in whether the voice hums (49b3) share one stroke, thin for no hum and thick for hum. And most vowels are left out, since a reader can guess them, as 49q3 found: “Mst ppl cn rd ths.”</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>question of 49b3</th><th>answered in the stroke by</th></tr>
+    <tr><th>where the mouth closes</th><td>the stroke’s shape and slope</td></tr>
+    <tr><th>does the voice hum</th><td>thin or thick</td></tr>
+    <tr><th>is it common</th><td>short or long</td></tr>
+  </table></div>
+  <p data-pid="76a9b2">A machine shorthand goes further. Its keys are pressed together, like a chord on a piano, and one press writes a whole syllable: keys under the left hand give the start, keys under the thumbs give the vowel, keys under the right hand give the end. That is 49c1’s start, vowel and end, one press each syllable.</p>
+<div class="eqline c6" data-tex="\text{one press} = (\text{start},\ (\text{vowel},\ \text{end}))"></div>
+  <p data-pid="b9421b">Shorthand technique: <b>give the commonest sounds or syllables the quickest strokes, let one feature of a stroke answer one of the yes-or-no questions that tell sounds apart, press a syllable’s parts at once, and leave out what a reader can guess; the price is that the notes read back only for someone who knows the language well.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp5.4.1</span><span class="ph understand">understand</span>Which choices make a shorthand fast, and what does each one take from the reader?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49comp55">
+  <h2 class="sthead"><span class="stno">49comp55</span>Few Words, and One Language in the Middle</h2>
+  <p data-pid="5c2c55">Claire runs a meeting for speakers of five languages. To put each speech straight into each other language takes a translator for every ordered pair. If every speech goes first into one go-between language and then out of it, far fewer are needed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s five languages">
+5 \times 4 = 20 @@ straight, each ordered pair
+2 \times 5 = 10 @@ in and out of a sixth
+2 \times 4 = 8 @@ if one of the five is the go-between
+\htmlClass{new}{n(n - 1) \text{ against } 2n} @@ for n languages
+  </pre>
+  <p data-pid="924c6e">Each message is now translated twice, and each translation loses something (49o1). The loss is less if the go-between is plain. One cut-down English keeps 850 words and a few fixed sentence patterns, with about eighteen verbs: “enter” becomes “go into”. Manuals for machines are written in such a cut-down language so that each sentence reads one way and a machine translates it reliably.</p>
+  <p data-pid="82da91">Go-between technique: <b>a cut-down language keeps a fixed small word list and a few sentence patterns, so that every sentence reads, or translates, one way; a go-between language cuts the translators needed among n languages from n(n − 1) to 2n, at the price of two translations for every message.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp5.5.1</span><span class="ph understand">understand</span>How does a go-between language cut the count of translators, and what does each message pay for it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49comp56">
+  <h2 class="sthead"><span class="stno">49comp56</span>A Grammar With No Exceptions</h2>
+  <p data-pid="839eae">Jean learns a language built in the 1880s to be learned fast. Every noun ends in -o, every adjective in -a, every plural adds -j, and every verb takes one ending for each time. There are no irregular verbs at all, where English keeps its irregulars among its commonest words (49d4).</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>job</th><th>ending</th><th>example</th></tr>
+    <tr><th>noun</th><td>-o</td><td>hundo, dog</td></tr>
+    <tr><th>adjective</th><td>-a</td><td>granda, big</td></tr>
+    <tr><th>plural</th><td>-j</td><td>hundoj, dogs</td></tr>
+    <tr><th>now</th><td>-as</td><td>kuras, runs</td></tr>
+    <tr><th>before</th><td>-is</td><td>kuris, ran</td></tr>
+    <tr><th>later</th><td>-os</td><td>kuros, will run</td></tr>
+  </table></div>
+  <p data-pid="5cc17f">A later built language goes the other way and keeps only about 120 words. A friend is “person good”; a car is “room moving”. The word list is learned in days. The cost shows at once: many things need phrases, and one phrase can name a car, a cart or a train.</p>
+  <p data-pid="db6a30">No-exceptions technique: <b>give each job one fixed mark, so a learner holds one rule for each job and no list; then count the cost: fewer words make longer phrases, and a phrase built from few words can name more than one thing.</b></p>
+<div class="eqline c6" data-tex="\text{fewer words} \Rightarrow \text{longer, less exact phrases}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp5.6.1</span><span class="ph understand">understand</span>What does a grammar with no exceptions save a learner, and where does a small word list make the speaker pay?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49comp57">
+  <h2 class="sthead"><span class="stno">49comp57</span>A Language Parsed Like Logic</h2>
+  <p data-pid="801bc0">Randy tries a built language whose every content word is a relation with numbered gaps, as a verb has gaps (49f) and as 2c4 wrote a claim with two gaps. Its word for going has five: who goes, to where, from where, by what route, by what means. “mi klama le zarci” is “I go to the market”, with the last three gaps left open.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one word, five gaps">
+\text{klama}(x_1, x_2, x_3, x_4, x_5) @@ goer, to, from, route, means
+\text{mi klama le zarci} @@ 
+\htmlClass{new}{\text{klama}(\text{I}, \text{market}, \_, \_, \_)} @@ open gaps stay open
+  </pre>
+  <p data-pid="13075f">Its grammar is written as a set of rules a machine can check, and built so that no string has two trees. English “Jean saw the man with the telescope” has two (49e2); here the speaker must pick one build and the words show which. The cost is a long list of exact rules and few speakers who use them freely.</p>
+  <p data-pid="c79b6c">Logic-grammar technique: <b>make every content word a relation with a fixed list of numbered gaps, and write the grammar so that every string has at most one tree; then each sentence’s claim reads off as a statement with gaps filled, with no unclear build, at the price of rules a speaker must hold exactly.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp5.7.1</span><span class="ph understand">understand</span>How does a grammar built from relations with numbered gaps keep every sentence to one reading, and what does it ask of the speaker?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49comp58">
+  <h2 class="sthead"><span class="stno">49comp58</span>Three Rules on the Last Letter</h2>
+  <p data-pid="466b64">Joy reads a built language of the 1920s that wanted its nouns to look like the Latin-based words English and French already share: creation, decision, protection. Its maker gave one rule for the second stem of every verb. Take the infinitive and remove -r or -er. If the stem now ends in a vowel, add t. If it ends in d or r, change that letter to s. Otherwise keep it as it is.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one rule, three settings">
+\text{crear} \to \text{crea} \to \text{creat-} @@ a vowel: add t
+\text{decider} \to \text{decid} \to \text{decis-} @@ d becomes s
+\text{currer} \to \text{curr} \to \text{curs-} @@ r becomes s
+\text{protecter} \to \text{protect-} @@ otherwise, keep
+\htmlClass{new}{\text{creation, decision, cursor, protection}} @@ add -ion, -or
+  </pre>
+  <p data-pid="c4e6c9">Each line is a rewrite with a setting, as 37j1 wrote one, now run on the last letter of a stem. From one verb come the noun in -ion, the doer in -or and the adjective in -iv, and they look like words a European reader already knows. A handful of verbs are listed as exceptions, so the rules leave a short list where Latin left a long one.</p>
+  <p data-pid="fbcd4f">Stem-rule technique: <b>derive the second stem of every verb by a few rewrites on its last letter, each with its setting, so that whole families of nouns and adjectives follow from the verb; then run the rules over a word list and count what is left over.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp5.8.1</span><span class="ph understand">understand</span>How do a few rewrites on the last letter of a stem build whole families of words, and how is the rule set tested?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49comp59">
+  <h2 class="sthead"><span class="stno">49comp59</span>Moves to Watch Out For</h2>
+  <p data-pid="cc110f">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{“zh” for one letter, so “zh” reads back}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only if no z can stand before an h; test every pair (49comp51)
+\text{millions of codes, so no clashes}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; rules that take only some parts give clashes; count them (49comp52)
+\text{type a syllable, take the first character}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a pick at every syllable; let the whole run choose (49comp53)
+\text{straight translation: } n(n - 1)/2\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each direction needs its own: n(n − 1) (49comp55)
+\text{no exceptions, so nothing is lost}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; fewer words make longer phrases that blur (49comp56)
+\text{decider} \to \text{decid-ion}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a stem ending in d takes s before the suffix (49comp58)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp5.9.1</span><span class="ph understand">understand</span>Which move above trusts a large count of codes, and what must be counted instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">49·comp5.10.1</span><span class="tagq">do</span>For a number of languages of your choosing, count the translators needed straight, through an outside go-between, and through one of the languages themselves.</div>
+  <div class="chq"><span class="chid">49·comp5.10.2</span><span class="tagq">make</span>Make a letter map from a script you know into Latin letters, using pairs where you must, and prove that every string reads back one way.</div>
+  <div class="chq"><span class="chid">49·comp5.10.3</span><span class="tagq">converse</span>A one-to-one letter map can be undone. Decide whether a map that can be undone on every real word of a language must be one-to-one on every string of marks.</div>
+  <div class="chq"><span class="chid">49·comp5.10.4</span><span class="tagq">edge</span>Say what a code by shape must do with a character that has more parts than the code has keys, and what that does to clashes.</div>
+  <div class="chq"><span class="chid">49·comp5.10.5</span><span class="tagq">open</span>Whether a built language with no exceptions stays without them once children grow up speaking it is not settled. Say what records would bear on it, and what a change would look like.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r49comp4.html">← 49·comp4 · how does a machine line up two languages?</a><a href="r49comp6.html">49·comp6 · can sound changes be put in order? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="b111fa">A letter map is a <b>transliteration</b> and a sound map a <b>transcription</b>; into Latin letters either is a <b>romanisation</b>. The mark style for Russian is <b>scholarly transliteration</b>, close to <b>ISO 9</b>; the Japanese sound map is <b>Hepburn</b>, the row-keeping map <b>Kunrei-shiki</b>, and the strict one that writes ぢ as di <b>Nihon-shiki</b>. A keyboard code for characters is an <b>input method</b>; the code by shape is <b>Cangjie</b>, its four-key rival <b>Wubi</b>, and typing by sound is <b>pinyin input</b>, with <b>kana to kanji conversion</b> in Japanese. A fast hand is <b>shorthand</b>: <b>Pitman</b> uses thin and thick strokes, <b>Gregg</b> curves and circles, <b>Teeline</b> letter shapes; the old Roman hand is the <b>Tironian notes</b>, and the chord machine is the <b>stenotype</b>. The cut-down English is <b>Basic English</b>, a cut-down language in general a <b>controlled natural language</b>, and the go-between a <b>pivot language</b>. The built languages are <b>constructed languages</b>: <b>Esperanto</b>, <b>Toki Pona</b>, <b>Lojban</b> with its parent <b>Loglan</b>, and <b>Occidental</b>, also called Interlingue, whose stem rule is <b>de Wahl’s rule</b>. Others named in the same breath are <b>Volapük</b>, <b>Ido</b>, <b>Interlingua</b>, <b>Ithkuil</b>, <b>Blissymbols</b>, <b>Solresol</b> and <b>Lincos</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="fe43c5">James Curtis Hepburn’s spelling of Japanese appeared in his dictionary of 1867. Chu Bong-Foo made Cangjie in 1976, and Wang Yongmin made Wubi in 1983. Isaac Pitman published his shorthand in 1837 and John Robert Gregg his in 1888; the Tironian notes are named for Marcus Tullius Tiro, in the first century before the common era. Ward Stone Ireland built a stenotype machine in 1911. Charles Kay Ogden set out Basic English in 1930. L. L. Zamenhof published Esperanto in 1887, Johann Martin Schleyer Volapük in 1879, Edgar de Wahl Occidental in 1922, and Sonja Lang Toki Pona in 2001. James Cooke Brown began Loglan in 1955, and Lojban grew from it after 1987.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

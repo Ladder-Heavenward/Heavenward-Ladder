@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>40·comp7 · How Does Data Sit in Memory?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r40comp6.html">← 40·comp6 can pancakes be sorted with one spatula?</a><a href="r40comp8.html">next: 40·comp8 how is data packed for the wire and the disk? →</a></p>
+  <div class="tags"><span class="tag vcls">data structures</span><span class="tag comp">40·comp7 · computing</span></div>
+  <h1>How Does Data Sit in Memory?</h1>
+  <p data-pid="5afafd">How does data sit in memory? Memory is one long row of numbered cells, bytes, and everything a program holds, grids, records, lines, texts and trees, has to be laid along it. Where each piece goes is a sum: a base address plus each index times a step. This page works out that sum for grids and records, the gaps a machine leaves so that each number starts where it likes, the spare bits those gaps give for free, a line that runs round a fixed ring of cells, the two ways an editor holds a text, and trees that are shared instead of copied. It spends 39n’s piles, lines and tables of slots, 39comp3’s rule that a program is fast when it walks memory in order, 4j7’s remainders and 40i’s data defined by repeating.</p>
+  <p class="gesture" data-pid="52311a">Find the address as a sum of a base and steps, and choose the steps so that the loop that runs most walks memory in order. Round each start up to the multiple the machine wants, and spend the bits that are always zero. Never move what need not move: let counters go round a ring, let a gap travel with the cursor, and share every piece that has not changed.</p>
+</header>
+
+<section class="class step" data-step="40comp71">
+  <h2 class="sthead"><span class="stno">40comp71</span>A Cell’s Address From Its Place</h2>
+  <p data-pid="c6c182">Sarah keeps a grid of 3 rows and 4 columns of numbers, each 8 bytes, in memory from address 1000. Laid row after row, a row takes 4 × 8 = 32 bytes, so moving down a row moves 32 bytes and moving along a column moves 8. Laid column after column, a column takes 3 × 8 = 24 bytes, and the steps change places. From here on, the <i>step</i> of an index is how many bytes the address moves when that index goes up by one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cell in row 2, column 1, counting from 0">
+\text{row after row}:\ 1000 + 32r + 8c @@ steps 32 and 8
+(2, 1):\ 1000 + 64 + 8 = 1072 @@ 
+\text{column after column}:\ 1000 + 8r + 24c @@ steps 8 and 24
+\htmlClass{new}{(2, 1):\ 1000 + 16 + 24 = 1040} @@ the same number, another address
+  </pre>
+  <p data-pid="13930f">A loop over every cell does the same sums either way, but 39comp3 says a program is fast when it walks memory in order. So the inner loop should run along the index whose step is smallest. A record of a grid’s base, its lengths and its steps lets a program read it in any order; swapping two steps reads the grid turned on its side with no number moved.</p>
+<div class="eqline c6" data-tex="\text{address} = b + i_1 s_1 + i_2 s_2 + \cdots + i_d s_d"></div>
+  <p data-pid="40772d">Rows need not be the same length. A row of addresses, each pointing to a row of its own, holds rows of any length, at the price of one more look for each item. The same trick with blocks of one fixed size lets a long row grow by adding a block, with no copying of all that is there, as 39n1’s doubling list must.</p>
+  <p data-pid="20f1cb">Step technique: <b>an item of a grid laid along memory sits at the base address plus the sum of each index times its step; laid row after row, the last index has the smallest step, laid column after column, the first; a loop is fast when its innermost index is the one with the smallest step, so that it walks memory in order.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp7.1.1</span><span class="ph understand">understand</span>How is the address of an item in a grid found from its indexes, and which index should the innermost loop run along?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp72">
+  <h2 class="sthead"><span class="stno">40comp72</span>Records in a Row, or a Row for Each Field</h2>
+  <p data-pid="139a8c">Evita keeps a thousand stars, each with three positions and a brightness, all 8-byte numbers, and a program adds up the brightnesses. Kept as a row of records, each star takes 32 bytes, and memory comes into the cache in lines of 64 bytes (39comp), so every line brought in carries two brightnesses and six numbers the sum does not want. Kept as four rows, one for each field, the brightnesses lie side by side.</p>
+  <pre class="lines" data-k="ember" data-label="this page: lines brought in to add the brightnesses">
+\text{records}:\ 1000 \times 32 \div 64 = 500 @@ one number in four is used
+\text{a row for each field}:\ 1000 \times 8 \div 64 = 125 @@ every number is used
+\htmlClass{new}{500 \to 125 \text{ lines}} @@ a quarter of the traffic
+  </pre>
+  <p data-pid="3d208d">The other job turns it round: a program that moves one star, reading and writing all four of its numbers, finds them in one line as a record and in four lines as four rows. The layout follows the work: fields read together should sit together.</p>
+  <p data-pid="345345">A row can also hold answers instead of data. A row of the squares of the numbers below 256, say, answers “what is the square of x?” with one look at the base plus x times the size of an answer, the same sum as a grid with one index.</p>
+  <p data-pid="7098c9">Field-row technique: <b>items with several fields may be laid as a row of records, each record’s fields together, or as a row for each field; a loop that reads one field of many items brings in only what it uses from rows of fields, and a job that reads every field of one item finds them in one place in a record; lay the data out by the work that reads it most.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp7.2.1</span><span class="ph understand">understand</span>When does a row for each field bring in less memory than a row of records, and when does a row of records win?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp73">
+  <h2 class="sthead"><span class="stno">40comp73</span>Gaps So That Each Number Starts in Place</h2>
+  <p data-pid="1c280f">Jean’s record holds a 1-byte flag, an 8-byte number, a 2-byte count and a 4-byte label, in that order. Her machine reads a number fastest, and some machines only, when it starts at a multiple of its own size, so the layout rounds each start up to the next such multiple and leaves the bytes between empty. From here on, those empty bytes are <i>padding</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: each start rounded up">
+\text{next start} = a + \big((s - a \bmod s) \bmod s\big) @@ a rounded up to a multiple of s (4j7)
+\text{flag } 0,\ \text{number } 8,\ \text{count } 16,\ \text{label } 20 @@ seven, then two, empty bytes
+\text{end at } 24 @@ a multiple of 8 already
+  </pre>
+  <p data-pid="b1c5e0">The whole record is rounded up as well, to a multiple of its largest field, so that in a row of records the number in the second record also starts at a multiple of 8. Put the largest fields first and, when every size is 1, 2, 4 or 8, each field ends at a multiple of the next one’s size, so only the end needs rounding.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the same fields, largest first">
+\text{number } 0,\ \text{label } 8,\ \text{count } 12,\ \text{flag } 14 @@ no gaps
+\text{end at } 15,\ \text{rounded to } 16 @@ one byte of padding
+\htmlClass{new}{24 \to 16 \text{ bytes a record}} @@ a third saved in every record
+  </pre>
+  <p data-pid="217a04">Padding technique: <b>place each field of a record at the next multiple of its own size, and round the record’s size up to a multiple of its largest field so that every record in a row stays in place; the size is the sum of the fields plus the padding, and putting the fields in falling order of size, when sizes are powers of two, leaves padding only at the end.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp7.3.1</span><span class="ph understand">understand</span>Why is a record’s size more than the sum of its fields, and why does putting the largest fields first waste less?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp74">
+  <h2 class="sthead"><span class="stno">40comp74</span>Spare Bits in an Address</h2>
+  <p data-pid="0a6ca0">Terry’s language keeps every value in one 8-byte cell. A large value lives in a box elsewhere in memory and the cell holds the box’s address; from here on, such a value is <i>boxed</i>. Boxes start at multiples of 8 (footing 3), so the last three bits of every box address are 0, and the last bit is free to say what the cell holds.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one bit says which">
+\text{box address}:\ 8q @@ last three bits 000
+\text{small whole number } x:\ 2x + 1 @@ last bit 1, no box
+w \bmod 2 = 1:\ x = \tfrac{w - 1}{2} @@ read back by the remainder by two (39a3)
+\htmlClass{new}{x = 5:\ 1011;\ \text{box at } 48:\ 110000} @@ the last bit tells them apart
+  </pre>
+  <p data-pid="c94e51">Sums need no unpacking: take one away from the sum of two such cells and the answer is already in the same form. The price is one bit of range: an 8-byte cell holds numbers of 63 places in twos complement (39i4), and a larger number must go back into a box.</p>
+<div class="eqline c6" data-tex="(2x + 1) + (2y + 1) - 1 = 2(x + y) + 1"></div>
+  <p data-pid="03f10d">Spare-bit technique: <b>an address of something placed at a multiple of 2ᵏ always ends in k zero bits, so those bits can carry a mark of what the cell holds; with the last bit 1 for a small whole number stored as 2x + 1 and 0 for an address, small numbers need no box, are told apart by the remainder by two, and add with one subtraction, at the cost of one bit of range.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp7.4.1</span><span class="ph understand">understand</span>Why are the last bits of an address of something placed in step always zero, and what does marking small numbers in them save?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp75">
+  <h2 class="sthead"><span class="stno">40comp75</span>A Line Round a Ring</h2>
+  <p data-pid="e00c26">Mike’s keyboard holds key presses in 8 cells until his program reads them: 39n1’s line, in a fixed number of cells. Two counters only ever go up: w, the presses written, and r, the presses read. A press goes into cell w mod 8 and is read from cell r mod 8, so the cells are used round and round like a ring and no press is ever moved.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a ring of eight cells">
+\text{write at cell } w \bmod 8;\ w \leftarrow w + 1 @@ 
+\text{read at cell } r \bmod 8;\ r \leftarrow r + 1 @@ 
+\text{waiting} = w - r @@ empty at 0, full at 8
+\htmlClass{new}{w = 13,\ r = 9:\ \text{cells } 1, 2, 3, 4} @@ four presses waiting
+  </pre>
+  <p data-pid="ae3827">Counters that wrapped at 8 would read the same when the ring is empty and when it is full; counters that keep going tell the two apart by their difference. Stepping r back before writing puts an item at the front, and stepping w back takes one from the back, so the same ring is a line open at both ends.</p>
+  <p data-pid="24ab11">Ring technique: <b>a line kept in n fixed cells counts the items written and the items read; an item goes in at the cell numbered by the written count’s remainder by n and comes out at the read count’s, the number waiting is the difference of the counts, empty at 0 and full at n, so each put and take costs a fixed number of turns and nothing moves; stepping either count back as well makes a line open at both ends.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp7.5.1</span><span class="ph understand">understand</span>How do two counters and remainders let a line run round a fixed ring of cells, and how are an empty ring and a full one told apart?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp76">
+  <h2 class="sthead"><span class="stno">40comp76</span>Holding a Text While It Is Typed</h2>
+  <p data-pid="5c3c0d">Joy types into the middle of a letter. Kept as one row of letters, each key she presses would move every letter after the cursor along by one. An editor keeps an empty stretch, a gap, in the row at the cursor. A key writes into the gap; moving the cursor moves letters from one side of the gap to the other.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a gap at the cursor">
+\text{the } \square\square\square\square\square\square \text{cat sat} @@ a gap of six at the cursor
+\text{the fat } \square\square \text{cat sat} @@ four keys: four writes
+\htmlClass{new}{\text{cursor to the end: move } 7 \text{ letters}} @@ across the gap
+  </pre>
+  <p data-pid="9623b8">A second way never changes the file at all. The text read in stays as it was; everything typed is added to the end of a second file; and the text is a list of pieces, each saying which file, where it starts and how long it is. Typing splits one piece and adds another.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a list of pieces">
+\text{original}:\ \text{the cat sat} @@ never changed
+\text{added}:\ \text{fat}\ \square @@ only ever added to
+(\text{orig}, 0, 4),\ (\text{add}, 0, 4),\ (\text{orig}, 4, 7) @@ file, start, length
+\htmlClass{new}{\text{the fat cat sat}} @@ the pieces read in order
+  </pre>
+  <p data-pid="13789b">Editor-buffer technique: <b>keep a text so that typing at the cursor costs a fixed number of turns: either hold an empty gap at the cursor, so each key writes into it and moving the cursor costs the distance moved, growing the gap as 39n1 grows a list when it fills; or keep the original text unchanged, add what is typed to a second file, and hold the text as a list of pieces of the two, so an insert splits one piece, and every older list of pieces is still a whole earlier version.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp7.6.1</span><span class="ph understand">understand</span>Why does a gap kept at the cursor make typing cheap, and what does moving the cursor cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp77">
+  <h2 class="sthead"><span class="stno">40comp77</span>Changing a Tree Without Losing the Old One</h2>
+  <p data-pid="fa4dfc">Claire keeps names in a search tree (39n3) and wants to add one while a reader goes on reading the tree as it was. She writes no node. She copies only the nodes on the path from the top down to where the new name hangs; each copy points to the new node below it and to the old side it did not change.</p>
+  <pre class="lines" data-k="ember" data-label="this page: adding to a tree of depth d">
+\text{copy the } d \text{ nodes on the path} @@ each new node points to the old side it did not change
+\text{every other node shared} @@ nothing is written
+\htmlClass{new}{\text{old top: old tree;\ new top: new tree}} @@ both readable for ever
+  </pre>
+  <p data-pid="b2de89">The same holds for 40i1’s lists: putting a number in front of a list makes one new cell that points to the old list, so the old list and the new one share every cell but one. By 40i3’s induction over the shape, a function that only makes new cells leaves every old version as it was.</p>
+<div class="eqline c6" data-tex="\text{new list} = h \text{ in front of } t,\ \ t \text{ shared}"></div>
+  <p data-pid="505fd5">Two shapes follow. A text kept as a tree whose leaves are pieces of it joins two texts with one new node and edits by copying one path. And a focus held with the path back to the top, kept as a pile of where each step came from, lets edits at the focus cost a fixed number of turns.</p>
+  <p data-pid="1686c6">Path-copy technique: <b>to change a structure built by repeating while keeping every old version readable, write nothing in place: copy only the cells on the path from the top to the change, each pointing to the parts it did not change, so a change costs the depth of the path, every other cell is shared, and each old top still reads its old version whole.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp7.7.1</span><span class="ph understand">understand</span>Why does copying only the path to a change keep the old version whole, and what does such a change cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp78">
+  <h2 class="sthead"><span class="stno">40comp78</span>One Copy of Every Tree</h2>
+  <p data-pid="fe1cb1">Randy’s program builds the tree of (x + 1) × (x + 1). Before it makes any node it looks up the node’s kind and the addresses of its parts in a table of slots (39n4). If such a node is there, it takes that address; if not, it makes the node and adds it to the table.</p>
+  <pre class="lines" data-k="ember" data-label="this page: making nodes through the table">
+\text{make}(+, x, 1):\ \text{new node at } a @@ not in the table
+\text{make}(+, x, 1) \text{ again}:\ \text{found}, a @@ no new node
+\text{make}(\times, a, a) @@ one node for x + 1, used twice
+\htmlClass{new}{\text{equal trees} \iff \text{equal addresses}} @@ shape-induction (40i4)
+  </pre>
+  <p data-pid="89325c">Why equal trees get equal addresses: by 40i4’s induction over the shape. Two equal leaves have the same key, so the table gives one address. Two equal nodes have equal parts, so by the hypothesis the same part addresses, so the same key, so one address. Then whether two trees are equal is one comparison of addresses, not a walk over both.</p>
+  <p data-pid="a07b4c">It works only because no node is ever changed after it is made (footing 7): a change to a shared node would change every tree that uses it.</p>
+  <p data-pid="064ca8">One-copy technique: <b>make every node of a tree through a table keyed on its kind and the addresses of its parts, taking the stored address when the key is there; then, by induction over the shape, equal trees have equal addresses, so each distinct tree is kept once, shared wherever it appears, and tested for equality by one comparison, provided no node is changed after it is made.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp7.8.1</span><span class="ph understand">understand</span>Why do equal trees made through a table of their parts end up at the same address, and why must no node be changed afterwards?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp79">
+  <h2 class="sthead"><span class="stno">40comp79</span>Moves to Watch Out For</h2>
+  <p data-pid="04c5c1">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{inner loop down the rows: just as fast}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal, but each look jumps a whole row and lands on a new line (40comp71)
+\text{record size} = \text{sum of the field sizes}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each field starts at a multiple of its size, and the end is rounded up (40comp73)
+\text{every number needs a box}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; small whole numbers ride in the cell, marked by a last bit of 1 (40comp74)
+\text{counts equal, so the ring is full}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; equal counts mean empty; full is a difference of n (40comp75)
+\text{a gap buffer types anywhere at no cost}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal, but moving the cursor costs the distance moved (40comp76)
+\text{change the shared node in place}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; every version that shares it changes; copy the path instead (40comp77)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp7.9.1</span><span class="ph understand">understand</span>Which move above reads two equal counters on a ring as full, and how are empty and full told apart?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">40·comp7.10.1</span><span class="tagq">do</span>Choose a record of fields of different sizes, lay it out in the order given and then largest first, and find the padding each layout wastes in a row of such records.</div>
+  <div class="chq"><span class="chid">40·comp7.10.2</span><span class="tagq">make</span>Make the record of base, lengths and steps for a grid of three indexes laid row after row, and from it a record that reads the same items column after column without moving any item.</div>
+  <div class="chq"><span class="chid">40·comp7.10.3</span><span class="tagq">converse</span>Under the one-copy technique equal trees have equal addresses. Decide whether equal trees must have equal addresses when some nodes were made without the table, and give a reason.</div>
+  <div class="chq"><span class="chid">40·comp7.10.4</span><span class="tagq">edge</span>Say what happens to a ring when its counts of items written and read grow past the largest number their cells can hold, and which ring sizes keep it right through that wrap.</div>
+  <div class="chq"><span class="chid">40·comp7.10.5</span><span class="tagq">open</span>Whether a program that never changes a cell, only makes new ones, can always run as fast as one that writes cells in place is not fully settled. Say which kind of task you would examine first, and why.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r40comp6.html">← 40·comp6 · can pancakes be sorted with one spatula?</a><a href="r40comp8.html">40·comp8 · how is data packed for the wire and the disk? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="96ad97">Row after row is <b>row-major order</b> and column after column <b>column-major order</b>; the step is the <b>stride</b>, and the record of base, lengths and strides a <b>dope vector</b>. A row of addresses of rows is an <b>Iliffe vector</b>, holding a <b>jagged array</b>, and blocks of one size under a row of addresses a <b>hashed array tree</b>. A row of records is an <b>array of structures</b> (AoS), a row for each field a <b>structure of arrays</b> (SoA) or <b>parallel arrays</b>, and laying data out by the work is <b>data-oriented design</b>; a row of ready answers is a <b>lookup table</b>. Starting each field at a multiple of its size is <b>data structure alignment</b>, the empty bytes <b>padding</b>, and reordering to save them <b>structure packing</b>. Marks in spare address bits are <b>tagged pointers</b>, a value kept in a box is <b>boxed</b>, and a small number held in the cell a <b>fixnum</b> or <b>immediate</b>. The ring is a <b>circular buffer</b> or <b>ring buffer</b>, and a line open at both ends a <b>deque</b>. The gap at the cursor is a <b>gap buffer</b>, and the list of pieces of two files a <b>piece table</b>. Structures that keep every version are <b>persistent</b> or <b>purely functional data structures</b>, made by <b>path copying</b>; a tree of pieces of text is a <b>rope</b>, and a focus with its path back a <b>zipper</b>. Making every node through a table is <b>hash consing</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="b62887">Fortran, from 1957, laid its grids column after column, and C, from the early 1970s, row after row. John Iliffe used rows of addresses in his Basic Language Machine in the early 1960s. Edward Sitarski described the hashed array tree in 1996. Gap buffers were used in early versions of the Emacs editor, and the piece table in the Bravo editor at Xerox PARC in the 1970s; Charles Crowley compared such text layouts in 1998. James Driscoll, Neil Sarnak, Daniel Sleator and Robert Tarjan made data structures persistent in general in 1986. Gérard Huet described the zipper in 1997, and Hans Boehm, Russ Atkinson and Michael Plass the rope in 1995. Eiichi Goto used hash consing for Lisp in 1974, and Andrei Ershov had used the same idea for expressions in a compiler in 1958.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

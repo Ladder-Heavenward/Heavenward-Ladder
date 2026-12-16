@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>50·comp8 · How Is a Line of Verse Counted?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r50comp7.html">← 50·comp7 how does an instrument’s layout shape what it plays?</a><a href="r50concl.html">next: 50·∎ a song makes promises and keeps them →</a></p>
+  <div class="tags"><span class="tag vcls">theory of computing</span><span class="tag comp">50·comp8 · computing</span></div>
+  <h1>How Is a Line of Verse Counted?</h1>
+  <p data-pid="b09648">How is a line of verse counted? 50r wrote an English line as weak and strong syllables and cut it into feet. Other languages count other things: French and Italian count syllables, Old English counts only stresses and checks a rule of matching sounds, and Greek and Latin count long and short. Each is a pattern that a line must match, checked place by place, like 49c2’s rules for a possible word. This page counts syllables with the rules for silent vowels and joined vowels, scans a line by its stresses and its echoes, marks syllables long or short by rule, cuts the six feet of the long Latin line and finds its break, and recognises short lines built round a fixed core.</p>
+  <p class="gesture" data-pid="1e9385">First say what the metre counts: syllables, stresses, or lengths. Then mark each syllable by the rules for that count, and match the marks against the pattern, place by place, from the start of the line. Where the pattern leaves a place free, the line may fill it either way; where it fixes a place, one wrong mark means the line does not scan.</p>
+</header>
+
+<section class="class step" data-step="50comp81">
+  <h2 class="sthead"><span class="stno">50comp81</span>Lines Counted by Syllables</h2>
+  <p data-pid="2127f6">Jean reads a French play written in verse. Every line has twelve syllables up to its last stressed one, and a break after the sixth. She counts the opening of one line aloud: “La fille de Minos et de Pasiphaë.”</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s line">
+\text{La fil le de Mi nos} @@ 1 to 6; “le” counted
+\text{et de Pa si pha ë} @@ 7 to 12
+\htmlClass{new}{6 + 6 = 12,\ \text{break after } 6} @@ stresses on 6 and 12
+  </pre>
+  <p data-pid="b0f4d2">Three rules decide the count. A silent e inside the line is counted when a consonant follows it, as “fil-le de” is. It is dropped when a vowel follows, so “elle aime” is two syllables, not three. And a silent e at the very end of the line is never counted: the count stops at the last stressed syllable.</p>
+  <p data-pid="0d17d6">Claire reads an Italian line, “Nel mezzo del cammin di nostra vita”, eleven syllables with the last stress on the tenth. Italian counts one weak syllable after the last stress, since most Italian words end with one, and names the line by that count. Where one word ends in a vowel and the next begins with one, the two are said as one syllable: “selva oscura” is “sel-va‿o-scu-ra”, four syllables.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s line">
+\text{Nel mez zo del cam min di no stra vi ta} @@ 
+1\ \ 2\ \ 3\ \ 4\ \ 5\ \ 6\ \ 7\ \ 8\ \ 9\ \ \underline{10}\ \ 11 @@ last stress on 10
+\htmlClass{new}{\text{named for } 11} @@ one weak syllable after it
+  </pre>
+  <p data-pid="e263ed">Syllable-count technique: <b>scan a line of syllable-counted verse by counting its syllables up to its last stressed one, counting a silent e only before a consonant, merging a vowel that ends one word with the vowel that begins the next, and checking that a fixed break falls after its fixed count; French names a line by the count to the last stress, Italian by that count plus one.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·comp8.1.1</span><span class="ph understand">understand</span>What rules decide how many syllables a line of syllable-counted verse has, and where does the count stop?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50comp82">
+  <h2 class="sthead"><span class="stno">50comp82</span>Lines Counted by Stresses</h2>
+  <p data-pid="a1b99e">Mike writes a line in the old English manner: “Mike met the miller in the misty dawn.” It falls into two halves at a pause. Each half has exactly two strong syllables, and the weak ones between are not counted at all.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s line, two halves">
+S\ w\ w\ S\ w @@ “MIKE met the MILler”
+w\ w\ S\ w\ S @@ “in the MISty DAWN”
+\htmlClass{new}{m,\ m \ \|\ m,\ d} @@ the sounds that open the strong syllables
+  </pre>
+  <p data-pid="7b3a3c">From here on, a <i>lift</i> is a strong syllable and a <i>dip</i> a run of weak ones, of any length. Squeezing each dip to one mark, every half-line takes one of five shapes. The first half above is S w S w; the second is w S w S.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>type</th><th>shape</th><th>reads as</th></tr>
+    <tr><th>A</th><td>S w S w</td><td>falling</td></tr>
+    <tr><th>B</th><td>w S w S</td><td>rising</td></tr>
+    <tr><th>C</th><td>w S S w</td><td>clash in the middle</td></tr>
+    <tr><th>D</th><td>S S s w</td><td>two lifts, a half-lift, a dip</td></tr>
+    <tr><th>E</th><td>S s w S</td><td>lift, half-lift, dip, lift</td></tr>
+  </table></div>
+  <p data-pid="1f8433">The halves are tied by sound. The first lift of the second half must start with the same sound as one or both lifts of the first half, and the last lift must not: “misty” matches “Mike” and “miller”, and “dawn” stands apart. A stricter tie, from Welsh verse, echoes every consonant in order: in “Bold Gomez, bowled gamely”, b, l, d, g come before the stressed vowel in each half.</p>
+  <p data-pid="22646a">Stress-count technique: <b>scan a line of stress-counted verse by finding its lifts and ignoring the length of its dips; sort each half-line by its shape of lifts and dips into one of five types; and check the sound tie: the first lift of the second half matches a lift of the first half and the last lift does not, or, in the stricter form, the consonants of one half return in order in the other.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·comp8.2.1</span><span class="ph understand">understand</span>How is a line scanned when only its stresses count, and what rule of matching sounds ties its two halves together?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50comp83">
+  <h2 class="sthead"><span class="stno">50comp83</span>Long and Short by Rule</h2>
+  <p data-pid="9368ca">Claire reads the first line of a Latin poem about a shepherd under a tree: “Tityre, tu patulae recubans sub tegmine fagi.” Latin verse counts neither syllables nor stresses but lengths: each syllable is long or short.</p>
+  <p data-pid="2ea81d">Two rules mark a syllable long. It is long by nature if its vowel is long or is two vowels said as one, like “ae”. It is long by place if its vowel is followed by two consonants, even when the second starts the next word, and “x” counts as two. Every other syllable is short. One long lasts as long as two shorts.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s line, marked">
+\text{Tī ty re | tū pa tu | lae re cu} @@ long, short, short, three times
+\text{bāns sub | teg mi ne | fā gī} @@ “ns”, “b t”, “g m” by place
+\text{long} = 2,\ \text{short} = 1 @@ counted in twos
+\htmlClass{new}{6 \times 4 = 24} @@ every foot lasts four
+  </pre>
+  <p data-pid="10267a">From here on, a <i>long</i> is a syllable marked long by nature or by place, and a <i>short</i> any other. “Sub” has a short vowel and is still long, because “b” and the “t” of “tegmine” follow it. The mark belongs to the syllable, not to the vowel.</p>
+  <p data-pid="1a41e4">Length-marking technique: <b>mark each syllable long if its vowel is long or doubled, or if two consonants follow its vowel, across a word break if need be, and short otherwise; count a long as two and a short as one, and the line’s pattern is read in those counts.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·comp8.3.1</span><span class="ph understand">understand</span>How is a syllable marked long or short, and why can a syllable with a short vowel still be long?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50comp84">
+  <h2 class="sthead"><span class="stno">50comp84</span>Six Feet and a Break</h2>
+  <p data-pid="3e842d">Claire cuts her marked line into feet. Each of the first five feet is a long and then two shorts, or a long and then a long: both last four. The sixth is a long and one more syllable. Her line runs long-short-short three times, then long-long, long-short-short, long-long.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the shapes of the long Latin line">
+\text{feet } 1 \text{ to } 4:\ \text{L S S or L L} @@ two choices each
+\text{foot } 5:\ \text{L S S, nearly always} @@ 
+\text{foot } 6:\ \text{L and one free} @@ counted as long
+\htmlClass{new}{2^4 = 16 \text{ shapes},\ 13 \text{ to } 17 \text{ syllables}} @@ 4k10
+  </pre>
+  <p data-pid="7e9a4c">A word must end inside the third foot, just after its long: “Tityre, tu patulae | recubans”. That is the line’s break. The last syllable may be short in sound and still counts as long, since the line’s end gives it time. A second kind of line pairs with this one: two halves, each long-short-short, long-short-short, long, with the break fixed between them; the two lines together make a couplet.</p>
+  <p data-pid="b23b62">Greek plays add a ban. Their spoken lines are six short-long feet taken in three pairs, and the first place of each pair is free. Where the free place of the last pair is filled by a long, a word may not end straight after it. Like the break, it is a rule about where words end, laid over the rule of lengths.</p>
+  <p data-pid="7a5b03">Six-feet technique: <b>cut a line of six feet from the left: each of the first five is a long and two shorts or two longs, the fifth nearly always the first, and the sixth a long and one free syllable counted long; then check the break, a word end just after the long of the third foot, and any ban on where words may end.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·comp8.4.1</span><span class="ph understand">understand</span>How is a line of six feet cut and checked, and why may its last syllable be short?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50comp85">
+  <h2 class="sthead"><span class="stno">50comp85</span>Short Lines Round a Fixed Core</h2>
+  <p data-pid="15a4e6">Evita reads a Greek-style poem in stanzas of four lines. She marks the lengths and finds the first three lines the same, L S L x L S S L S L L, and the fourth short, L S S L L. In every line the stretch long-short-short-long turns up.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the core in Evita’s stanza">
+\text{L S L x} \ \underline{\text{L S S L}}\ \text{S L L} @@ lines one to three
+\underline{\text{L S S L}}\ \text{L} @@ line four
+\htmlClass{new}{\text{core: L S S L}} @@ fixed in every line
+  </pre>
+  <p data-pid="3ba019">A whole family of short lines is built the same way. Before the core comes a base of two free places, each long or short, 2² = 4 fillings (4k9); after it, a short ending. Two free places, the core, then short and long make the commonest line. Drop the last short and it is the family’s closing line. Put a second core after the first, and the line grows by exactly that stretch.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the family">
+x\,x\ \ \underline{\text{L S S L}}\ \ \text{S L} @@ the commonest line
+x\,x\ \ \underline{\text{L S S L}}\ \ \text{L} @@ the closing line
+\htmlClass{new}{x\,x\ \ \underline{\text{L S S L}}\ \underline{\text{L S S L}}\ \ \text{S L}} @@ one core more
+  </pre>
+  <p data-pid="560d1b">Core technique: <b>recognise a line of this family by finding its fixed core of long-short-short-long, with a base of free places before it and a short fixed ending after; build the family’s lines by changing the ending or repeating the core, and build stanzas by fixing which lines follow which; other families are recognised the same way by their own fixed cores.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·comp8.5.1</span><span class="ph understand">understand</span>How is a line recognised by a fixed core, and how are the other lines of its family built from that core?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50comp86">
+  <h2 class="sthead"><span class="stno">50comp86</span>Moves to Watch Out For</h2>
+  <p data-pid="f9f336">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{count every written silent e}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it counts only before a consonant inside the line (50comp81)
+\text{the last lift should match too}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the first lift of the second half matches; the last does not (50comp82)
+\text{the dips must match in length}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a stress-counted line counts lifts only (50comp82)
+\text{short vowel, so short syllable}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; two consonants after it make the syllable long by place (50comp83)
+\text{the long line has a fixed count of syllables}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each of four feet may have two or three, so the count varies (50comp84)
+\text{the core may fall anywhere in the line}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the core sits after the base and before the ending (50comp85)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·comp8.6.1</span><span class="ph understand">understand</span>Which move above marks a syllable by its vowel alone, and what else must be checked?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">50·comp8.7.1</span><span class="tagq">do</span>Choose a line of syllable-counted verse in a language you know or can look up, count it by the rules for silent vowels and joined vowels, and say where its break falls.</div>
+  <div class="chq"><span class="chid">50·comp8.7.2</span><span class="tagq">make</span>Make a line of your own in the stress-counted manner, two lifts in each half, with the sound tie right, and name the type of each half.</div>
+  <div class="chq"><span class="chid">50·comp8.7.3</span><span class="tagq">converse</span>A line that matches the six-feet pattern has a fixed count of lengths. Decide whether a line with that count of lengths must match the pattern.</div>
+  <div class="chq"><span class="chid">50·comp8.7.4</span><span class="tagq">edge</span>Say what the length-marking rules give for a syllable whose short vowel is followed by one consonant and then a vowel in the next word.</div>
+  <div class="chq"><span class="chid">50·comp8.7.5</span><span class="tagq">open</span>Nobody knows exactly how long and short syllables sounded when the old poems were first spoken. Propose evidence that could tell how much longer a long syllable was, and say what it would and would not settle.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r50comp7.html">← 50·comp7 · how does an instrument’s layout shape what it plays?</a><a href="r50concl.html">50·∎ · a song makes promises and keeps them →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="dd4510">Counting syllables is <b>syllabic verse</b>; Jean’s line is an <b>alexandrine</b>, its halves <b>hemistichs</b> and its break the <b>caesura</b>; the silent e is the <b>e muet</b>, dropping it is <b>elision</b>, and a line ending on it is <b>feminine</b>. Claire’s Italian line is a <b>hendecasyllable</b>, and vowels merged across words are <b>synalepha</b>; shorter lines are the <b>decasyllable</b> and <b>octosyllable</b>. Counting stresses is <b>accentual verse</b>; Mike’s line is <b>alliterative verse</b>, lifts and dips are <b>Sievers’s five types</b> A to E, and the Welsh consonant echo is <b>cynghanedd</b>; feet that start on a stress with any number of weak syllables after are <b>sprung rhythm</b>. Counting lengths is <b>quantitative verse</b>; long and short are <b>heavy</b> and <b>light</b> syllables, long by nature and by <b>position</b>; long-short-short is a <b>dactyl</b>, long-long a <b>spondee</b>; six feet are the <b>dactylic hexameter</b>, and the paired line is the <b>pentameter</b> of the <b>elegiac couplet</b>; a free place is <b>anceps</b>, a short last syllable counted long is <b>brevis in longo</b>, and the Greek ban is <b>Porson’s law</b>. The core long-short-short-long is the <b>choriamb</b>, the free base the <b>Aeolic base</b>, the family <b>Aeolic verse</b>; its commonest line is the <b>glyconic</b>, the closing line the <b>pherecratean</b>, the line with two cores the <b>lesser Asclepiad</b>, Evita’s stanza the <b>Sapphic</b> and its short fourth line the <b>Adonic</b>. Other families built round fixed cores include the <b>dochmiac</b> and the <b>galliambic</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="799aa9">Jean’s line is from Jean Racine’s Phèdre of 1677, and the alexandrine is named after a French poem about Alexander of the 1100s. Claire’s Italian line opens Dante’s long poem of the early 1300s. Eduard Sievers set out the five types in 1885 and 1893. Gerard Manley Hopkins named sprung rhythm in the 1870s. Claire’s Latin line opens Virgil’s Eclogues of about 39 BC. Richard Porson stated his law in 1802. The Sapphic stanza is named for Sappho of Lesbos, about 600 BC, and the Asclepiad for Asclepiades of Samos.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

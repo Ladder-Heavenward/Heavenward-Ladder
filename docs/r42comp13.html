@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·comp13 · How Does a Machine Search Through Too Many Possibilities?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42comp12.html">← 42·comp12 how do you breed programs and networks?</a><a href="r42comp14.html">next: 42·comp14 how does a robot find a way round obstacles? →</a></p>
+  <div class="tags"><span class="tag vcls">algorithms</span><span class="tag comp">42·comp13 · computing</span></div>
+  <h1>How Does a Machine Search Through Too Many Possibilities?</h1>
+  <p data-pid="ac4a27">How does a machine search through too many possibilities? 7comp built answers one choice at a time, backed up at a dead end, crossed out values ahead and took the need with fewest options first. This page writes those moves as a machine runs them. It steps through every arrangement in order and finds any one by its number, writes backing up as a program that calls itself, turns every puzzle of “each exactly once” into one table with one solver, keeps a store of constraints that narrows itself, fills a crossword from its clues and crossings, and puts shredded strips of a page back in order.</p>
+  <p class="gesture" data-pid="87c0cc">Number the possibilities so that none is missed and none is tried twice. Build an answer by choices, and let the program’s own calls hold the choices, so that backing up is a return. Write the rules once, as a table or a store, and let one solver narrow them. Where the possibilities are too many to search, score the pieces in pairs and join the best first.</p>
+</header>
+
+<section class="class step" data-step="42comp131">
+  <h2 class="sthead"><span class="stno">42comp131</span>The Next Arrangement, and Any One by Its Number</h2>
+  <p data-pid="1fcd3f">Jean lists every order of the digits 1, 2, 3, 4 in dictionary order, as a phone lists codes, and wants a rule that steps from any order straight to the next. 4math59’s factorial places already number them: the count of later smaller digits, read in the places worth 3!, 2!, 1!, 0!, is the order’s place in that list, counted from 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the step after 1432">
+1\,\underline{4\,3\,2} @@ the tail 4 3 2 falls: no later order starts 1 4 3 2
+\text{swap 1 with the least larger digit after it, 2} @@ 
+2\,4\,3\,1 \to 2\,\underline{1\,3\,4} @@ turn the falling tail round
+\htmlClass{new}{1432:\ 0, 2, 1, 0 \to 5;\ \ 2134:\ 1,0,0,0 \to 6} @@ places 5 and 6 (4math59)
+  </pre>
+  <p data-pid="c05fca">Why it works: the longest falling tail is already its own last order, so the first digit that can grow is the one just before it. It grows by as little as possible, and the tail is made as small as possible by turning it round to rise.</p>
+  <p data-pid="d5e281">4math58’s plain changes list every order by swapping neighbours. If any two items may be swapped, a shorter rule lists them with one swap each: list every order of the first k − 1 items, k times over, and between those times swap item k with item 1 if k is odd, or with the item whose turn it is if k is even.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one swap each, three items">
+ABC,\ BAC @@ the first two, both orders
+\to CAB,\ ACB @@ k = 3 is odd: swap items 1 and 3
+\htmlClass{new}{\to BCA,\ CBA} @@ every order, each once
+  </pre>
+  <p data-pid="c13055">Next-order technique: <b>to step from an arrangement to the next in dictionary order, find the longest falling tail, swap the item just before it with the least larger item in the tail, and turn the tail round; an arrangement’s place in that order is its numeral in the factorial places, so any one can be reached by its number; and every arrangement can be listed with one swap each by repeating the list of the first k − 1 items k times, swapping item k between.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp13.1.1</span><span class="ph understand">understand</span>How does the longest falling tail tell which item must change to reach the next arrangement in dictionary order, and why is the tail then turned round?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp132">
+  <h2 class="sthead"><span class="stno">42comp132</span>A Search That Undoes Itself</h2>
+  <p data-pid="1c0b57">Randy wants every way to set eight queens on a chessboard so that none can take another. 7comp1 did four by hand. He writes the search as a program that calls itself (40d3), one call per row: try each column in turn; if the queen there is safe from those above, place it, call the program for the next row, and lift the queen off when that call returns.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the calls save">
+8^8 = 16\,777\,216 @@ every board with one queen a row (4k6)
+8! = 40\,320 @@ columns all different (4k11)
+2\,056 @@ safe part-boards the calls visit
+\htmlClass{new}{92 \text{ answers}} @@ 12 up to turns and flips
+  </pre>
+  <p data-pid="f35ef5">Each call keeps its own row and column on the pile (40d4), so the part-answer is exactly the calls still waiting. Backing up is just a return: the queen is lifted, and the waiting call tries its next column. The search ends because the rows left fall by one at each call (40e2), and every column of every row is tried, so no answer is missed. The order of trying is free: 7math4’s fewest-onward rule is such an order for a knight.</p>
+  <p data-pid="c4a84f">Calling-search technique: <b>write a search as a program that makes one choice, checks it against the choices so far, calls itself on what is left, and undoes the choice when the call returns; the waiting calls hold the part-answer, a return is a step back, and the search ends because what is left shrinks at each call and every option at each choice is tried in turn.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp13.2.1</span><span class="ph understand">understand</span>Why does a search written as a program that calls itself back up just by returning, and why does it end?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp133">
+  <h2 class="sthead"><span class="stno">42comp133</span>Needs as Columns, Options as Rows</h2>
+  <p data-pid="f34f23">Sarah writes one solver for number puzzles in which each digit is in every row, column and box once. 7comp4 met every need exactly once by taking the need with fewest offers first. She writes the whole puzzle as a table of 0s and 1s: a column for each need, a row for each option, a 1 where the option meets the need. An answer is a set of rows with exactly one 1 in every column.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the number puzzle as one table">
+\text{columns: } 4 \times 81 = 324 @@ a cell filled; a row, column, box has a digit
+\text{rows: } 9 \times 81 = 729 @@ digit d in a cell
+\text{each row: four 1s} @@ its cell, its row, column and box
+\htmlClass{new}{\text{answer: } 81 \text{ rows, each column once}} @@ the givens chosen first
+  </pre>
+  <p data-pid="394561">The solver is the calling search of footing 2: choose a column with the fewest 1s left, try each row with a 1 there, strike out every column that row meets and every row that clashes, call itself, and put everything back on return. To strike and restore fast, each 1 is kept in two lists that run both ways, one for its row and one for its column. Striking a 1 out joins its two neighbours round it and leaves its own links alone, so it can be put back in one step.</p>
+  <pre class="lines" data-k="ember" data-label="this page: out and back in">
+x.\text{left}.\text{right} \leftarrow x.\text{right} @@ out
+x.\text{right}.\text{left} \leftarrow x.\text{left} @@ x still knows its neighbours
+x.\text{left}.\text{right} \leftarrow x,\ \ x.\text{right}.\text{left} \leftarrow x @@ back in
+\htmlClass{new}{\text{put back in the reverse order}} @@ as the pile unwinds
+  </pre>
+  <p data-pid="378657">Cover-table technique: <b>write a puzzle of “each need met exactly once” as a table with a column per need and a row per option; search by choosing the column with fewest 1s left, trying each of its rows, striking out the columns it meets and the rows that clash, and restoring on return; keep each 1 in two-way lists so a struck 1, which still knows its neighbours, goes back in one step, in the reverse order it came out.</b> A puzzle whose cages must add or multiply to a given number fits the same table, with a row for each way to fill a cage and a column for each cage.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp13.3.1</span><span class="ph understand">understand</span>How does a puzzle where every need is met exactly once become a table of options and needs, and why must struck entries be put back in the reverse order?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp134">
+  <h2 class="sthead"><span class="stno">42comp134</span>A Store That Narrows Itself</h2>
+  <p data-pid="e0c61a">Claire’s planner keeps facts about three heights a, b, c as a store of constraints, and three rules that rewrite it. A rule that replaces constraints by simpler ones with the same answers simplifies; a rule that adds a constraint the store already implies propagates.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the rules, and the store traced">
+x \le x \iff \text{true};\ \ x \le y,\, y \le x \iff x = y @@ simplify
+x \le y,\ y \le z \implies x \le z @@ propagate
+\{a \le b,\ b \le c,\ c \le a\} + \{a \le c\} @@ from the first two
+a \le c,\ c \le a \to a = c;\ \ \{a \le b,\ b \le a\} @@ put c = a
+\htmlClass{new}{a = b = c} @@ nothing more applies
+  </pre>
+  <p data-pid="7966e2">Claire then adds sums over the reals. For x + y = 10, x − y ≥ 4 and y ≥ 1, each constraint in turn narrows the bounds of the others: y ≥ 1 gives x ≤ 9; adding the first two gives 2x ≥ 14, so x ≥ 7, and then y ≤ 3. Narrowing is cheap but can miss that a store has no answer, so the solver also checks the store, by 42g3’s one-out technique or 42p’s walk, whenever the search makes a choice; a failed check is a dead end, and the search backs up at once.</p>
+<div class="eqline c6" data-tex="x \in [7, 9],\ \ y = 10 - x \in [1, 3]"></div>
+  <p data-pid="7321bb">Constraint-store technique: <b>state a problem as constraints in a store, and let rules rewrite it, replacing constraints by simpler ones with the same answers or adding ones they imply, and narrow each unknown’s bounds from each constraint in turn, until nothing changes; check the store for an answer at each choice of a search, so that a store with none is a dead end found before any value is tried.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp13.4.1</span><span class="ph understand">understand</span>What is the difference between a rule that simplifies a store of constraints and one that propagates, and why is narrowing bounds not enough to show that a store has an answer?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp135">
+  <h2 class="sthead"><span class="stno">42comp135</span>Clues and Crossings</h2>
+  <p data-pid="0ee8a4">Evita solves a cryptic crossword. Each clue is read two ways at once: a definition of the answer at one end, and wordplay that builds the same answer from the rest. A word in the wordplay, from here on its <i>pointer</i>, says what kind of play it is: “arranged” points to the letters of a word shuffled, “some” to an answer hidden inside the words.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two clues read">
+\text{Tinsel arranged to be quiet (6)} @@ 
+\text{tinsel, shuffled} \to \text{SILENT} = \text{quiet} @@ pointer: arranged
+\text{Some cat nipped a herb (6)} @@ 
+\htmlClass{new}{\text{cat nip(ped)} \to \text{CATNIP} = \text{a herb}} @@ pointer: some
+  </pre>
+  <p data-pid="3b7e15">An answer is sure when both readings agree, and the crossings check it. Filling the grid is 7comp2’s crossing out with words as values: each slot holds the list of words that fit its length and its letters already known. Evita fills first the slot with the fewest words left (7comp4), and each letter she writes strikes out words in the slots that cross it. In a word square every slot crosses every other: BIT, ICE, TEN read the same across and down.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a word square">
+\text{B I T} @@ across 1, down 1
+\text{I C E} @@ across 2, down 2
+\htmlClass{new}{\text{T E N}} @@ across 3, down 3
+  </pre>
+  <p data-pid="a317c6">Crossing-fill technique: <b>read a cryptic clue as a definition at one end and wordplay for the same answer, its kind named by a pointer word, and accept an answer only when both readings agree; fill the grid as a search over slots, each holding the words that fit its known letters, taking the slot with fewest words left and striking out words that no longer fit the slots that cross it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp13.5.1</span><span class="ph understand">understand</span>Why is a cryptic answer accepted only when its two readings agree, and which slot should a grid search fill first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp136">
+  <h2 class="sthead"><span class="stno">42comp136</span>Strips Put Back in Order</h2>
+  <p data-pid="ee2f77">Mike’s page went through a shredder that cuts it into narrow strips, A to D, now in a heap. Each strip’s left and right edges are columns of black and white dots. A good join is one where the right edge of one strip matches the left edge of the next. From here on, a <i>join score</i> counts the dots that differ across a join: lower is better.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>right edge of</th><th>to A</th><th>to B</th><th>to C</th><th>to D</th></tr>
+    <tr><th>A</th><td></td><td>4</td><td>1</td><td>5</td></tr>
+    <tr><th>B</th><td>3</td><td></td><td>5</td><td>1</td></tr>
+    <tr><th>C</th><td>3</td><td>0</td><td></td><td>3</td></tr>
+    <tr><th>D</th><td>1</td><td>2</td><td>3</td><td></td></tr>
+  </table></div>
+  <p data-pid="06cc4c">The best score, C then B, is a trap: C’s right edge and B’s left edge are both blank, the page’s two margins, and blank matches blank. So B, blank on the left, starts the page and C, blank on the right, ends it. Then Mike joins pairs greedily from the best score up, refusing any join that gives a strip a second neighbour on one side or closes a loop.</p>
+  <pre class="lines" data-k="ember" data-label="this page: joined greedily">
+\text{margins: B first, C last} @@ C to B set aside
+B \to D\ (1),\ D \to A\ (1),\ A \to C\ (1) @@ the best joins left
+\htmlClass{new}{B\,D\,A\,C,\ \text{total } 3} @@ the page
+  </pre>
+  <p data-pid="2e6e0c">Putting every strip in its best order is finding a cheapest path through every strip once, with the join scores as lengths: 42c3’s round of every dot, with a length on each link. No fast way to find the cheapest such path in general is known, and rung 41’s reductions show why it is hard. Greedy joining is a good start, and footing 2’s search, or swapping strips to cut the total, can improve it.</p>
+  <p data-pid="a2141b">Edge-score technique: <b>score every ordered pair of pieces by how badly the edge of one fits the edge of the next; set aside blank edges, which match each other and mark the ends; join pairs greedily from the best score up, refusing any join that gives a piece a second neighbour on one side or closes a loop; the whole is a cheapest path through every piece once, so greedy joining is a start, not a guarantee.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp13.6.1</span><span class="ph understand">understand</span>Why do blank edges have to be set aside before joining strips by their best scores, and why is greedy joining not guaranteed to give the best order?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp137">
+  <h2 class="sthead"><span class="stno">42comp137</span>Moves to Watch Out For</h2>
+  <p data-pid="9a22f9">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{next arrangement: swap the last two}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; only when the tail is not falling; find the longest falling tail first (42comp131)
+\text{copy the whole board into every call}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but undoing the one choice on return is enough (42comp132)
+\text{put struck entries back in the order they left}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; restore in the reverse order, as the pile unwinds (42comp133)
+\text{bounds narrowed, no clash, so an answer exists}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; narrowing can miss that a store has none; check the store (42comp134)
+\text{the whole clue is the definition}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a definition at one end, wordplay for the same answer in the rest (42comp135)
+\text{join the best score first, whatever it is}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; blank edges match each other; set them aside as the ends (42comp136)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp13.7.1</span><span class="ph understand">understand</span>Which move above trusts a cheap check to show that an answer exists, and what fuller check settles it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·comp13.8.1</span><span class="tagq">do</span>Write down an arrangement of your own of several different items, step to the next three in dictionary order by the falling-tail rule, and check each step against its number in the factorial places.</div>
+  <div class="chq"><span class="chid">42·comp13.8.2</span><span class="tagq">make</span>Make a small table of needs and options with exactly two answers, and run the fewest-first search on it by hand, striking out and restoring.</div>
+  <div class="chq"><span class="chid">42·comp13.8.3</span><span class="tagq">converse</span>Every answer that the store-narrowing search finds meets all the constraints. Decide whether the search, given every choice, finds every answer, and say what it needs for that.</div>
+  <div class="chq"><span class="chid">42·comp13.8.4</span><span class="tagq">edge</span>Say what a grid search should do when some slot has no word left that fits, and how the calling search of the second footing handles it.</div>
+  <div class="chq"><span class="chid">42·comp13.8.5</span><span class="tagq">open</span>A cheapest path through every piece is hard in general, yet shredded pages are often rebuilt well. Say what about real pages might make them easier than the general case, and how you would test it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42comp12.html">← 42·comp12 · how do you breed programs and networks?</a><a href="r42comp14.html">42·comp14 · how does a robot find a way round obstacles? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="18a8b1">Dictionary order is <b>lexicographic order</b>, the falling-tail rule the <b>next lexicographic permutation</b> step, and the factorial-places numeral the <b>Lehmer code</b> in the <b>factorial number system</b>. One swap each is <b>Heap’s algorithm</b>; neighbour swaps are <b>plain changes</b>, the <b>Steinhaus-Johnson-Trotter algorithm</b>. A search that calls itself and undoes its choice is <b>backtracking</b>, and the board problem the <b>eight queens puzzle</b>; the knight’s rule is <b>Warnsdorff’s rule</b>, the order of trying a <b>heuristic</b>. The table of needs and options is an <b>exact cover</b> problem, the fewest-first search <b>Algorithm X</b>, and the two-way lists <b>dancing links</b>; the number puzzle is <b>sudoku</b> and the puzzle with cages <b>KenKen</b>. The store of constraints is <b>constraint logic programming</b>, over the reals <b>CLP(R)</b>; the rewriting rules are <b>Constraint Handling Rules</b>, with <b>simplification</b> and <b>propagation</b> rules, and narrowing bounds is <b>bounds propagation</b>. In a cryptic clue the pointer is an <b>indicator</b>, the shuffled letters an <b>anagram</b> and the letters to be shuffled the <b>fodder</b>, the hidden answer a <b>hidden word</b>. A word square that reads the same four ways, as an ancient Latin one does, is a <b>Sator square</b>; related puzzles are the <b>acrostic</b>, the <b>rebus</b>, the <b>word search</b> and the <b>word polygon</b>. Rebuilding a page from strips is <b>strip-shredded document reconstruction</b>, and the cheapest path through every piece a form of the <b>travelling salesman problem</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="4a1807">Narayana Pandita gave the next-arrangement rule in the 1300s. B. R. Heap gave the one-swap list in 1963, and Derrick Lehmer used the factorial numerals for orders in 1960. Max Bezzel posed the eight queens in 1848, and Franz Nauck published all 92 answers in 1850; H. C. von Warnsdorf gave the knight’s rule in 1823. Donald Knuth named Algorithm X and dancing links in 2000, crediting the link trick to Hiroshi Hitotumatu and Kōhei Noshita in 1979. Tetsuya Miyamoto made the cage puzzle in 2004. Joxan Jaffar and Jean-Louis Lassez set out constraint logic programming in 1987, and Thom Frühwirth gave Constraint Handling Rules in 1991. Arthur Wynne published the first crossword in 1913, and cryptic clues grew up in British papers in the 1920s. Matthias Prandtstetter and Günther Raidl wrote strip reconstruction as a travelling salesman problem in 2008.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

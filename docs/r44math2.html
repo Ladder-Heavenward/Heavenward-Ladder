@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>44·math2 · How Do You Compute Inside a Ring?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r44math.html">← 44·math can checking every clock prove a whole answer?</a><a href="r44math3.html">next: 44·math3 how many points does a curve have? →</a></p>
+  <div class="tags"><span class="tag vcls">algebra</span><span class="tag math">44·math2 · mathematics</span></div>
+  <h1>How Do You Compute Inside a Ring?</h1>
+  <p data-pid="d1aeda">How do you compute inside a ring? Rung 44 builds rings by makers and rules: grids of whole numbers, words in letters with rules for swapping them, polynomials on a clock read on division by one of them. To compute in such a ring, every member needs one written form, so that two members are equal exactly when their forms agree. This page brings a grid of whole numbers to one form by whole-number row moves, decides when rewriting rules give every word one tidy form, splits a polynomial on a prime clock with the map that raises to the prime, builds a field of prime degree where the usual root recipe fails, tests when a member is whole over a ring, and finds one member of an ideal that misses several primes at once.</p>
+  <p class="gesture" data-pid="91d4cb">Pick a form, show that every member reaches it, and show that it reaches only one. Moves that can be undone keep the member; an order that cannot fall for ever makes the moves stop; and a check on the few places where two moves meet makes the end one. Where a form is a list of coefficients, the questions become straight maps (27c), and a determinant (27e) turns a map that carries a finitely made module into itself into a polynomial with top coefficient 1.</p>
+</header>
+
+<section class="class step" data-step="44math21">
+  <h2 class="sthead"><span class="stno">44math21</span>Whole-Number Row Moves</h2>
+  <p data-pid="0f94f2">Terry’s floor robot has three moves on a square-tiled floor, each made forwards or backwards as often as it likes: 2 east and 4 north, 3 east and 1 north, 1 east and 3 north. Which tiles can it reach from its dock? And would a second robot, with the moves 1 east and 1 north, 1 east and 1 south, reach the same tiles?</p>
+  <p data-pid="fbdb42">Write each move as a row of a grid. The tiles reached are the mixes of the rows with whole multipliers. A row move that can be undone over ℤ (44i2), swapping rows, adding a whole multiple of one row to another, changing a row’s sign, never changes those mixes: each new row is a mix of the old, and the move runs back. From here on, the set of whole-number mixes of a grid’s rows is its <i>reach</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the first robot">
+(1, 3),\ (2, 4),\ (3, 1) @@ put the row with lead 1 first
+(1, 3),\ (0, -2),\ (0, -8) @@ take 2 and 3 times row 1 away
+(1, 3),\ (0, 2),\ (0, 0) @@ a sign; take 4 times row 2 away
+\htmlClass{new}{(1, 1),\ (0, 2)} @@ take row 2 from row 1: 3 falls below 2
+  </pre>
+  <p data-pid="986656">Whole-stair technique: <b>by whole-number row moves alone, every grid of whole numbers becomes one in whole stair form: each row’s first entry other than 0 is positive and stands right of the row above’s, every entry above such a lead lies from 0 up to less than the lead, and rows of 0 sit at the bottom; the form has the grid’s reach, and two grids have the same reach exactly when they have the same form.</b> The moves are 44i2’s with the columns left alone: divide down a column with remainder, as 4j’s gcd recipe does, until one entry other than 0 is left in it. The form is fixed by the reach: the first lead is the least positive first entry of any member, the rows below make the members whose first entry is 0, and the reduced entries above each lead leave no choice; induction (4c) does the rest.</p>
+  <p data-pid="45b84c">The second robot’s rows (1, 1) and (1, −1) become (1, 1) and (0, 2): the same form, so the same tiles, those whose two coordinates differ by an even number. To test one tile, solve from the top down: the first entry fixes how many of row 1, and what is left must be a whole multiple of the next row. The same moves on columns solve a system of equations in whole numbers, an answer existing exactly when every division down the stair comes out whole.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two tiles">
+(5, 3) = 5\,(1, 1) - (0, 2) @@ reached
+(2, 3) = 2\,(1, 1) + (0, 1) @@ 1 is no multiple of 2: not reached
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·math2.1.1</span><span class="ph understand">understand</span>How do whole-number row moves bring a grid of whole numbers to whole stair form, and why does that form decide whether two grids reach the same mixes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44math22">
+  <h2 class="sthead"><span class="stno">44math22</span>Rules That Rewrite Words</h2>
+  <p data-pid="32eafa">Sarah has a tidy rule for words in the letters a, b, c: wherever a later letter stands just before an earlier one, swap the two. From cba she can start in two places, and both ways end at abc.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two ways from cba">
+cba \to bca \to bac \to abc @@ swap cb first
+cba \to cab \to acb \to abc @@ swap ba first
+\htmlClass{new}{\text{one end: } abc} @@ 
+  </pre>
+  <p data-pid="5bd47e">An algebra made by letters and rules is the mixes of words, multiplied by joining words, with the two sides of each rule counted equal. Sarah’s rules say ba = ab, ca = ac and cb = bc, so her algebra is the polynomials of 44a in three letters. From here on, a word is <i>tidy</i> when no rule applies to it. If every word rewrites to one tidy word, the tidy words are a basis; if two orders of rewriting can end at different tidy words, they are not.</p>
+  <p data-pid="502695">Two rules can only disagree where their left sides overlap or one sits inside the other. Diamond technique: <b>if every rule makes a word smaller in an order that cannot fall for ever, and every overlap of two left sides, and every left side inside another, rewrites to one tidy word both ways, then every word rewrites to exactly one tidy word, and the tidy words are a basis of the algebra.</b> Finitely many checks settle endlessly many words. A good order: shorter words are smaller, and among words of one length, the earlier in the dictionary; by 4h it cannot fall for ever.</p>
+  <pre class="lines" data-k="ember" data-label="this page: rules xy → y and yx → x">
+(xy)x \to yx \to x @@ rule one first
+x(yx) \to xx @@ rule two first: stuck
+\text{add } xx \to x;\ \text{likewise } yy \to y @@ x = xx in the algebra: make it a rule
+\htmlClass{new}{\text{tidy words: } 1,\ x,\ y} @@ every overlap now ends in one word
+  </pre>
+  <p data-pid="fbad73">After the repair every word of letters rewrites to its last letter, and the algebra has the basis 1, x, y. When an overlap ends at two different tidy words, their difference is 0 in the algebra, so it may be added as a new rule; then the new overlaps are checked, and so on. Rung 45 runs the same repair on polynomials in several letters.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·math2.2.1</span><span class="ph understand">understand</span>Where can two rewriting rules disagree, and what must be checked there so that every word has exactly one tidy form?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44math23">
+  <h2 class="sthead"><span class="stno">44math23</span>Splitting a Polynomial on a Clock</h2>
+  <p data-pid="80eeed">Mike is building a checksum: a message of bits is read as a polynomial on the clock of 2, divided by a fixed polynomial, and the remainder is sent along. He has picked x⁵ + x⁴ + 1 and wants to know whether it splits. It has no zero on the clock, since it is 1 at both 0 and 1, but it might still be a product of pieces of degree 2 and 3.</p>
+  <p data-pid="52f2f5">First, repeated factors: by 44j5, f has one exactly when it shares a factor with its slope. Here f′ = x⁴ on the clock of 2, and f(0) = 1, so it shares none. Now suppose f = f₁f₂⋯f_r with different unsplittable factors. Each f_i makes a field (44g2) in which the members with g^p = g are exactly the clock (44g3, 43d1). By 43c’s remainder technique, carried to polynomials by 44c’s division, each list of clock members c₁, …, c_r comes from exactly one g of degree less than f’s. So the g with g^p leaving remainder g on division by f form a space of dimension r over the clock: what the straight map g ↦ g^p − g loses (27c), found by elimination (27l).</p>
+  <pre class="lines" data-k="ember" data-label="this page: x⁵ + x⁴ + 1 on the clock of 2">
+x^5 \equiv x^4 + 1 @@ the remainder rule
+x^6 \equiv x^4 + x + 1 @@ the square of x³
+x^8 \equiv x^4 + x^3 + x^2 + x + 1 @@ the square of x⁴
+g = x^4 + x^3 + x^2:\ g^2 \equiv g @@ with 0 and 1, and g + 1: dimension 2
+\gcd(f, g) = x^2 + x + 1 @@ the remainder chain (44j1)
+\htmlClass{new}{f = (x^2 + x + 1)(x^3 + x + 1)} @@ and gcd(f, g + 1) is the cubic
+  </pre>
+  <p data-pid="297da3">Clock-split technique: <b>to split a polynomial f with no repeated factor on the clock of a prime p, find by elimination the polynomials g of degree less than f’s whose pth power leaves remainder g on division by f; the dimension of that space is the number of unsplittable factors, and for any such g that is not a constant, the greatest common factors of f with g − c, as c runs over the clock, split f.</b> Why: g^p − g is the product of the g − c, since x^p − x is the product of the x − c (43d1); f divides it, and each factor f_i divides exactly the one g − c with c its value there.</p>
+  <p data-pid="35f9ec">A second way guesses instead of solving. The greatest common factor of f with x^(p^d) − x gathers the unsplittable factors whose degree divides d, since each makes a field of p^d members in which every member z has z^(p^d) = z (44g3). For p odd, once f is a product of factors of one degree d, a randomly chosen g makes the greatest common factor of f with g^((p^d − 1)/2) − 1 catch each factor with a chance of about one half, because half the members other than 0 of a finite field of odd size are squares, as on 43f1’s prime clocks.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·math2.3.1</span><span class="ph understand">understand</span>How does the map that raises to the prime count the unsplittable factors of a polynomial on a prime clock, and how do greatest common factors then split it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44math24">
+  <h2 class="sthead"><span class="stno">44math24</span>A Root the Prime Power Cannot Reach</h2>
+  <p data-pid="f87bb2">Joy remembers that 44g2 built the field of four by putting into the clock of 2 a zero of x² + x + 1. She wants the same for the clock of 3: one polynomial whose single new zero builds a field of 27 members.</p>
+  <p data-pid="31a4ee">The usual recipe stretches a field by a pth root, a zero of x^p − a. In bottom prime p it fails. On a finite field raising to p keeps sums and products and loses only 0 (44g3), so it is a matching, and every a is already a pth power; and wherever α^p = a, the power-keeps-plus technique gives x^p − a = (x − α)^p, one zero repeated p times.</p>
+  <p data-pid="db4a98">Instead take x^p − x − a. If α is a zero, so is α + c for every c on the clock, since c^p = c (43d1) and so (α + c)^p − (α + c) = α^p − α = a. On the clock of 3, x³ − x − 1 has no zero there, because b³ − b = 0 for every b on the clock.</p>
+  <pre class="lines" data-k="ember" data-label="this page: x³ − x − 1 on the clock of 3">
+f(0) = f(1) = f(2) = 2 @@ b³ − b = 0 on the clock (43d1)
+\text{a cubic with no zero: unsplittable} @@ any split has a straight factor
+\alpha,\ \alpha + 1,\ \alpha + 2 @@ its three zeros, once one is put in
+\htmlClass{new}{\text{a field of } 3^3 = 27 \text{ members}} @@ the unsplittable-builds technique (44g2)
+  </pre>
+  <p data-pid="30ae63">Shift-root technique: <b>in a field K with bottom prime p, the polynomial x^p − x − a either has a zero b in K, when a = b^p − b, and then splits into the straight factors x − b − c for c on the clock; or it cannot be split over K at all, and one zero α stretches K by degree p, the other zeros α + 1, …, α + p − 1 coming along inside.</b> Why: a factor of degree d with 0 &lt; d &lt; p has zeros α + c₁, …, α + c_d, whose sum dα + c₁ + ⋯ + c_d is a coefficient, so lies in K; d has a reciprocal on the clock of p, so α would lie in K. With p = 2 and a = 1 it is 44g2’s x² + x + 1. Rung 47 reads the matchings of such a field with itself: the shifts α ↦ α + c.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·math2.4.1</span><span class="ph understand">understand</span>Why does shifting a zero by a member of the clock give another zero of a shift-root polynomial, and why does that make such a polynomial either split fully or not at all?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44math25">
+  <h2 class="sthead"><span class="stno">44math25</span>Members Whole Over a Ring</h2>
+  <p data-pid="c21455">Claire builds a rectangle of squares, each new square laid along the long side, so that the sides follow 4k20’s list. The long side over the short side heads for φ = (1 + √5)/2, the zero above 0 of x² − x − 1. Every power of φ is a whole mix of 1 and φ, though φ has a half in it. The powers of √5/2 instead gain a bigger bottom each time.</p>
+  <pre class="lines" data-k="ember" data-label="this page: powers">
+\varphi^2 = \varphi + 1 @@ φ is a zero of x² − x − 1
+\varphi^3 = 2\varphi + 1,\ \ \varphi^4 = 3\varphi + 2 @@ coefficients from 4k20’s list
+(\sqrt5/2)^2 = 5/4,\ \ (\sqrt5/2)^4 = 25/16 @@ the bottoms grow
+\htmlClass{new}{\text{all powers of } \varphi \text{ lie in } \mathbb Z + \mathbb Z\varphi} @@ a module made by two
+  </pre>
+  <p data-pid="f94617">From here on, a member α of a ring S that turns about and holds R is <i>whole over</i> R when it is a zero of a polynomial with top coefficient 1 and the other coefficients in R. Whole-test technique: <b>α is whole over R exactly when some module M inside S, made by finitely many members over R and holding 1, is carried into itself by multiplying by α.</b> If α is a zero of such a polynomial of degree n, take M made by 1, α, …, α^(n−1). Conversely, if makers u₁, …, u_k of M give αu_i = Σ a_ij u_j with a_ij in R, then (αI − A) times the list u is 0, so by 27g’s stand-in technique det(αI − A) u_j = 0 for each j; with 1 in M, det(αI − A) = 0, and that determinant is a polynomial in α with top coefficient 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: β = √2 + √3, on 1, √2, √3, √6">
+\beta \cdot 1 = \sqrt2 + \sqrt3 @@ row (0, 1, 1, 0)
+\beta\sqrt2 = 2 + \sqrt6,\ \ \beta\sqrt3 = 3 + \sqrt6 @@ rows (2, 0, 0, 1), (3, 0, 0, 1)
+\beta\sqrt6 = 3\sqrt2 + 2\sqrt3 @@ row (0, 3, 2, 0)
+\htmlClass{new}{\det(xI - A) = x^4 - 10x^2 + 1} @@ top coefficient 1: β is whole
+  </pre>
+  <p data-pid="a179e3">So sums and products of whole members are whole: multiplying by α + β or αβ carries into itself the module made by the products of powers of α and of β. The whole members of a field form its <i>whole part</i>. For a member of a field of finite degree over ℚ, being whole over ℤ is a test on its least polynomial (44f2): its coefficients must be whole, by 44d3’s content technique. In ℚ(√5), a + b√5 has least polynomial x² − 2ax + a² − 5b², and the whole part is exactly the whole mixes of 1 and φ. Rung 45’s projection (45g2) reaches a shape’s ring by members whole over a polynomial ring.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·math2.5.1</span><span class="ph understand">understand</span>What does it mean for a member to be whole over a ring, and how does a determinant turn a finitely made module carried into itself into a polynomial with top coefficient one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44math26">
+  <h2 class="sthead"><span class="stno">44math26</span>One Member That Misses Every Prime</h2>
+  <p data-pid="540f88">Randy draws the two axes of the plane and wants one polynomial that is 0 at the crossing but not 0 all along either axis. x vanishes along the y-axis, and y along the x-axis. Their sum does neither.</p>
+  <p data-pid="87df5b">In ring terms: the polynomials 0 at the crossing form the ideal I = (x, y) of F[x, y]. The polynomials 0 along the y-axis form (x), a prime ideal, since F[x, y]/(x) is a copy of F[y], which has no zero products (44b4); likewise (y). I lies inside neither, and the question is whether it can lie inside their union.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two primes">
+x \in I,\ \ x \notin (y) @@ misses the second prime
+y \in I,\ \ y \notin (x) @@ misses the first
+x \in (x),\ \ y \in (y) @@ each lies in the other’s prime
+\htmlClass{new}{x + y \notin (x) \cup (y)} @@ one term in a prime, one out: the sum is out
+  </pre>
+  <p data-pid="1efeb7">Miss-every-prime technique: <b>if an ideal I lies inside the union of finitely many prime ideals P₁, …, Pₙ, it lies inside one of them; so an ideal inside none of them holds a member outside all of them.</b> By induction (4c) on n. Say I lies inside no P_i. Leaving out one prime at a time, the induction gives members a_i of I outside every P_j with j ≠ i. If some a_i is outside P_i too, it misses them all. If not, each a_i is in P_i, and b = a₁ + a₂a₃⋯aₙ misses them all: for j ≥ 2, a₁ is outside P_j while the product is inside it; and the product is outside P₁, since P₁ is prime and no factor lies in it, while a₁ is inside.</p>
+  <p data-pid="239bfc">Rung 45 spends this when it cuts a shape with one equation (45g3): the equation must vanish on none of the whole pieces, and a member of the ideal outside each piece’s prime is exactly such an equation.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·math2.6.1</span><span class="ph understand">understand</span>Why must an ideal that sits inside a union of finitely many prime ideals sit inside one of them, and how does the proof build a member that misses them all?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44math27">
+  <h2 class="sthead"><span class="stno">44math27</span>Moves to Watch Out For</h2>
+  <p data-pid="1f9583">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the same reach, so the same grid}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; different grids can have one reach; compare their whole stair forms (44math21)
+\text{halve a row to make its lead } 1\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; halving cannot be undone over ℤ and changes the reach; only whole row moves keep it (44math21)
+\text{one overlap ends in one word, so every word does}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; every overlap and every left side inside another must be checked (44math22)
+\text{no zero on the clock, so } f \text{ cannot split}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; no zero rules out straight factors only; x⁵ + x⁴ + 1 is a quadratic times a cubic (44math23)
+x^p - a \text{ stretches a finite field}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; every member of a finite field is already a pth power; use x^p − x − a (44math24)
+\tfrac{1 + \sqrt5}{2} \text{ has a half, so it is not whole}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it is a zero of x² − x − 1, top coefficient 1 (44math25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·math2.7.1</span><span class="ph understand">understand</span>Which move above judges a member by how it is written rather than by the polynomial it satisfies, and what test should replace it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">44·math2.8.1</span><span class="tagq">do</span>Bring a grid of whole numbers of your choosing, with more rows than columns, to whole stair form, and say which lists its rows reach.</div>
+  <div class="chq"><span class="chid">44·math2.8.2</span><span class="tagq">make</span>Make a list of rewriting rules of your own with an overlap that ends at two different tidy words, repair it by adding rules, and list the tidy words that remain.</div>
+  <div class="chq"><span class="chid">44·math2.8.3</span><span class="tagq">converse</span>Two grids with the same whole stair form have the same reach. Prove the other direction in full: two grids with the same reach have the same whole stair form.</div>
+  <div class="chq"><span class="chid">44·math2.8.4</span><span class="tagq">edge</span>Run the clock-split technique on a polynomial with a repeated factor, say which step goes wrong, and how the greatest common factor with the slope repairs it.</div>
+  <div class="chq"><span class="chid">44·math2.8.5</span><span class="tagq">open</span>Nobody knows a method that splits every polynomial on every prime clock quickly without guessing. Say which step of the guessing method needs chance, and what a method without chance would have to put in its place.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r44math.html">← 44·math · can checking every clock prove a whole answer?</a><a href="r44math3.html">44·math3 · how many points does a curve have? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="80bba0">The reach of a grid is the <b>lattice</b> its rows make, and whole stair form is the <b>Hermite normal form</b>; 44i2’s diagonal is the <b>Smith normal form</b>. Rules that rewrite words form a <b>rewriting system</b>; a tidy word is a <b>normal form</b> or <b>irreducible word</b>; an overlap of left sides is an <b>overlap ambiguity</b> and one inside another an <b>inclusion ambiguity</b>; the diamond technique is <b>Bergman’s diamond</b> principle for algebras, and <b>Newman’s</b> diamond principle for rewriting alone; repairing by adding rules is <b>Knuth-Bendix completion</b>. An algebra made by letters and rules is given by <b>generators and relations</b>, and Sarah’s algebra is the <b>polynomial ring</b>. Splitting on a clock is <b>factorization of polynomials over finite fields</b>; the clock-split technique is <b>Berlekamp’s algorithm</b>, its space of g the <b>Berlekamp subalgebra</b>, and its grid of powers the <b>Petr-Berlekamp matrix</b>; gathering factors by degree is <b>distinct-degree factorization</b>, the guessing split is the <b>Cantor-Zassenhaus algorithm</b>, and removing repeated factors first is <b>square-free factorization</b>. Mike’s checksum is a <b>cyclic redundancy check</b>. The shift-root polynomial is an <b>Artin-Schreier polynomial</b> and the field it builds an <b>Artin-Schreier extension</b>; the pth-root recipe that fails is <b>Kummer theory</b>; bottom prime is <b>characteristic</b>, and the matchings are the <b>Galois group</b>. Whole over is <b>integral over</b>; the whole part of a field is its <b>integral closure</b>, and over ℤ in a field of finite degree its <b>ring of integers</b>; the determinant step is the <b>determinant trick</b>, a form of the <b>Cayley-Hamilton</b> result. The miss-every-prime technique is <b>prime avoidance</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="1c3be2">Charles Hermite brought grids of whole numbers to his form in 1851, and Henry Smith found the diagonal in 1861. Max Newman gave the diamond principle for rewriting in 1942; Donald Knuth and Peter Bendix published completion in 1970, and George Bergman the diamond principle for algebras in 1978. Elwyn Berlekamp published his splitting method in 1967, and David Cantor and Hans Zassenhaus the guessing method in 1981. Emil Artin and Otto Schreier studied the shift-root fields in 1927. Richard Dedekind defined the whole numbers of a field of finite degree, its ring of integers, in 1871, and Arthur Cayley stated that a grid obeys its own polynomial in 1858. W. Wesley Peterson described the cyclic checksum in 1961.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

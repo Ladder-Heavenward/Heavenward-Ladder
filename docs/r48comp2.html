@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>48·comp2 · How Can Programs Be Calculated Like Algebra?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r48now2.html">← 48·now2 is all of mathematics one theory?</a><a href="r48concl.html">next: 48·∎ arrows matter more than things →</a></p>
+  <div class="tags"><span class="tag vcls">programming languages</span><span class="tag comp">48·comp2 · computing</span></div>
+  <h1>How Can Programs Be Calculated Like Algebra?</h1>
+  <p data-pid="17dcb0">How can programs be calculated like algebra? 48comp7 wrote every walk over a list as one fold with a step, and 40comp132 fused two passes into one by a law proved once. This page takes the next steps. One law says when anything run after a fold is itself a fold. Lists are built from a seed as well as walked, and some walks need the rest of the list as well as its answer. With those laws a slow program that states the job plainly is turned, line by line, into a fast one that does the same job. Then a program’s meaning is written as a function, a loop’s meaning is the least answer of an equation, a small machine of four registers runs feeding terms, and the programs aimed at one type form a category of their own. This page uses 48comp7’s fold, 40i3’s shape-induction, 40comp13’s laws of joining, 6e1’s partial orders, 40d’s pile, 48j’s feeding terms, 48d’s products, 48f1’s freeing and 48comp6’s join.</p>
+  <p class="gesture" data-pid="b23b01">Name the pattern of the walk, and keep the step apart from it. Then prove a law about the pattern once, by shape-induction, and spend it on every program that has that pattern. A program is a value, its meaning is a function, and a loop’s meaning is the least function that its own equation allows: start from nothing and let the equation fill it in.</p>
+</header>
+
+<section class="class step" data-step="48comp21">
+  <h2 class="sthead"><span class="stno">48comp21</span>One Law for Every Fold</h2>
+  <p data-pid="5fa4fa">Jean keeps the day’s parcel weights in kilograms as a list, and her report wants the total in grams. Her program is sum, then times 1000: two walks, one over the list and one over the answer. She wants one walk. Multiplying a sum by 1000 is adding the items each multiplied by 1000, so the step can do it as it goes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the grams, in one walk">
+\text{sum} = \text{fold}(+,\ 0) @@ 48comp7
+1000 \cdot 0 = 0 @@ the start carries over
+1000 \cdot (a + y) = 1000a + 1000y @@ the step carries over
+\htmlClass{new}{(1000\,\cdot) \circ \text{sum} = \text{fold}((a, z) \mapsto 1000a + z,\ 0)} @@ one walk
+  </pre>
+  <p data-pid="8fe193">Every fold is pinned down by two lines. A function h on lists is fold(f, b) exactly when h of the empty list is b and h of a in front of ℓ is f(a, h(ℓ)), for every a and ℓ. One way is 48comp7’s definition; the other is 40i3’s shape-induction, run on the claim that h and the fold agree on ℓ. From here on, this pair of lines is the <i>fold test</i>. Run the fold test on g after fold(f, b), and the law below falls out.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the fusion law, by the fold test">
+g(\text{fold}(f, b)([\,])) = g(b) = c @@ needs g(b) = c
+g(\text{fold}(f, b)(a :: \ell)) = g(f(a, y)) @@ y is the fold of the rest
+= k(a, g(y)) @@ needs this for every a and y
+\htmlClass{new}{g \circ \text{fold}(f, b) = \text{fold}(k, c)} \quad \blacksquare @@ the fold test
+  </pre>
+  <p data-pid="8e2b91">Fold-fusion technique: <b>if g(b) = c and g(f(a, y)) = k(a, g(y)) for every item a and every answer y, then g after fold(f, b) is fold(k, c), one walk; both sides pass the fold test, which pins a fold down by its value on the empty list and its step.</b> 40comp132’s fold after each f is the case where the function runs before the fold. The law can also fail: squaring after sum is no fold of this kind, since the square of a + y is not fixed by a and the square of y alone.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">48·comp2.1.1</span><span class="ph understand">understand</span>What are the two lines of the fold test, and what two conditions on a function run after a fold let the two walks be fused into one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="48comp22">
+  <h2 class="sthead"><span class="stno">48comp22</span>Building a List From a Seed</h2>
+  <p data-pid="0941ef">Terry wants the digits of a number, last digit first, to print a cheque. He starts from the number as a seed. If the seed is 0, he stops. Otherwise he writes down its last digit and keeps the rest of the number as the next seed. The walk builds a list instead of eating one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the digits of 472">
+472 \to (2,\ 47) @@ the item, the next seed
+47 \to (7,\ 4),\quad 4 \to (4,\ 0) @@ 
+0 \to \text{stop} @@ 
+\htmlClass{new}{\text{digits}(472) = [2, 7, 4]} @@ last digit first
+  </pre>
+  <p data-pid="38ced0">From here on, unfold(p, g) is the program that takes a seed s and gives the empty list when the test p(s) holds, and otherwise works out g(s) = (a, s′) and gives a in front of unfold(p, g)(s′). It stops when some measure of the seed falls at each step, as in 40e2: here the number of digits. Terry’s countdown n, n − 1, …, 1 is another unfold, and the product of a countdown is a factorial: an unfold run into a fold. By 40comp13’s fusing, the list in between need never be built.</p>
+  <p data-pid="a127a4">An unfold after a fold eats one list and builds another. Terry turns the digits of a number in tens into its digits in twos this way: a fold with the step (d, n) ↦ 10n + d gathers the digits into one number, and an unfold with seed step n ↦ (n mod 2, n div 2) hands out the new digits.</p>
+  <pre class="lines" data-k="ember" data-label="this page: tens into twos">
+[1, 3] \text{ read in tens} \to 13 @@ fold, read from the front
+13 \to (1, 6) \to (0, 3) \to (1, 1) \to (1, 0) @@ unfold, last digit first
+\htmlClass{new}{[1, 0, 1, 1] = 13 \text{ in twos, last digit first}} @@ 1 + 4 + 8 = 13
+  </pre>
+  <p data-pid="04e410">Unfold technique: <b>every program that builds a list from a seed, one item at a time, is unfold(p, g) for a stop test p and a step g giving an item and the next seed; it stops on every seed whose measure falls at each step, a fold after an unfold walks a seed down to an answer, and an unfold after a fold turns one list into another through a single value.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">48·comp2.2.1</span><span class="ph understand">understand</span>What does an unfold need besides its seed, what makes it stop, and what does joining an unfold after a fold do?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="48comp23">
+  <h2 class="sthead"><span class="stno">48comp23</span>A Walk That Sees the Rest</h2>
+  <p data-pid="8343d4">Claire keeps a waiting list and wants, for each person on it, the list of everyone from that person to the end. A fold cannot do it: at each step it is handed the item and the answer for the rest, and the rest itself is gone. Her step needs the rest as well.</p>
+  <pre class="lines" data-k="ember" data-label="this page: every tail of a list">
+\text{para}(f, b)([\,]) = b @@ 
+\text{para}(f, b)(a :: \ell) = f(a,\ \ell,\ \text{para}(f, b)(\ell)) @@ the step also gets the rest
+\text{tails} = \text{para}((a, \ell, r) \mapsto (a :: \ell) :: r,\ [[\,]]) @@ 
+\htmlClass{new}{\text{tails}([x, y]) = [[x, y], [y], [\,]]} @@ 
+  </pre>
+  <p data-pid="411b20">From here on, a <i>fold with the rest</i> is para(f, b), as in the rows above. It is no stronger than a fold: a fold whose answers are pairs, the rest itself and the answer for it, does the same work, and its first half is the rest. But it says what the step needs, and it saves building the pairs.</p>
+  <p data-pid="4ce7e3">Building has the same twin. Claire puts a new name into a sorted list. An unfold would copy the list item by item to the end. Instead, the step may finish early: once the new name has its place, it hands back the new name and the whole rest of the list at once, untouched.</p>
+  <pre class="lines" data-k="ember" data-label="this page: putting y into a sorted list">
+\text{seed empty}: \text{give } y, \text{ finish with } [\,] @@ 
+y \le a:\ \text{give } y, \text{ finish with } a :: \ell @@ the rest handed back whole
+y > a:\ \text{give } a, \text{ next seed } \ell @@ one more step
+\htmlClass{new}{\text{insert}(3, [1, 2, 5, 8]) = [1, 2, 3, 5, 8]} @@ three steps; 5, 8 never copied
+  </pre>
+  <p data-pid="baaac6">Rest technique: <b>a fold with the rest hands its step the item, the rest itself and the answer for the rest, and is a fold of pairs written without the pairs; an unfold that may finish hands back, at any step, a whole list to end with instead of a next seed, so work stops as soon as the answer is known.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">48·comp2.3.1</span><span class="ph understand">understand</span>What does a fold with the rest give its step that a plain fold does not, and what may an unfold that may finish do at a step?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="48comp24">
+  <h2 class="sthead"><span class="stno">48comp24</span>A Fast Program Calculated From a Plain One</h2>
+  <p data-pid="4bc879">Randy runs a market stall and keeps each day’s takings less costs as a list: 3, −4, 2, −1, 4, −5. He wants the run of days in a row with the largest total. The plain program says the job in one line: list every run of days, total each run, take the largest. For n days there are about n²/2 runs, each summed in up to n steps.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the plain program">
+\text{runs} = \text{concat} \circ \text{each}(\text{inits}) \circ \text{tails} @@ the starts of every tail
+\text{best} = \max \circ \text{each}(\text{sum}) \circ \text{runs} @@ about n³/6 steps
+[2, -1, 4]: 5 @@ Randy’s best run
+\htmlClass{new}{\text{best} = 5} @@ the empty run counts 0
+  </pre>
+  <p data-pid="173edf">Four laws turn it round. Each f after concat is concat after each of each f. The largest of a joined list is the largest of the largests. Each fuses with each, by 40comp132. And + spreads over max: a + max(u, v) = max(a + u, a + v).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the calculation">
+\max \circ \text{each}(\text{sum}) \circ \text{concat} @@ 
+= \max \circ \text{each}(m_{\text{front}}) \circ \text{tails} @@ first two laws, then fuse
+m_{\text{front}} = \max \circ \text{each}(\text{sum}) \circ \text{inits} @@ best run from the front
+m_{\text{front}} = \text{fold}((a, m) \mapsto \max(0, a + m),\ 0) @@ + spreads over max
+\text{each}(\text{fold}(\ldots)) \circ \text{tails} @@ every partial answer: a scan
+\htmlClass{new}{\text{best} = \max \circ \text{scan}((a, m) \mapsto \max(0, a + m),\ 0)} @@ n steps
+  </pre>
+  <p data-pid="b99bf7">From here on, a <i>scan</i> is a fold that keeps every partial answer as it goes, so each of a fold over the tails is one scan. The fourth row is the key: a run from the front is empty, or a in front of a run from the front of the rest, so its best total is 0 or a plus the best of the rest. Read from the end, Randy’s scan gives 0, 4, 3, 5, 1, 4, and the largest is 5. A last fusion carries the largest along in the same walk.</p>
+  <p data-pid="358f68">Calculating technique: <b>write the job as a plain pipe that states it, then rewrite the pipe by laws each proved once, such as each after concat, the largest of a joined list, fusion, and an operation spreading over another, until the pipe is a single walk; every line equals the one before, so the fast program does exactly the job of the plain one.</b> Here n³/6 steps became n.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">48·comp2.4.1</span><span class="ph understand">understand</span>How does a plain program that states the job become a fast one by laws, and why must the fast one give the same answer?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="48comp25">
+  <h2 class="sthead"><span class="stno">48comp25</span>A Loop’s Meaning Is the Least Answer</h2>
+  <p data-pid="2425a6">Sarah writes a loop on whole numbers: while x ≠ 0, x ← x − 2. Its meaning should be a function from the value before to the value after. Started at 6 it ends at 0. Started at 5 or at −2 it never ends, so the function has no value there: it is a part function, defined only on some inputs.</p>
+  <p data-pid="53afb0">The loop’s meaning w must agree with one turn of the loop: w(x) = x when x = 0, and w(x) = w(x − 2) otherwise. Write F(w) for the right side, so the meaning is a w with F(w) = w. That equation has many answers: the function sending every even x ≥ 0 to 0 and every other x to 7 satisfies it, and no run ever reaches 7.</p>
+  <pre class="lines" data-k="ember" data-label="this page: start from nothing">
+w_0 = \text{defined nowhere} @@ 
+w_1 = F(w_0):\ 0 \mapsto 0 @@ ends in no turns
+w_2 = F(w_1):\ 0, 2 \mapsto 0 @@ ends within one turn
+w_k:\ 0, 2, \ldots, 2k - 2 \mapsto 0 @@ by induction (4c)
+\htmlClass{new}{w = \textstyle\bigcup_k w_k:\ \text{even } x \ge 0 \mapsto 0} @@ and nothing else
+  </pre>
+  <p data-pid="90d998">Order the part functions by “extends”: v is below w when w agrees with v wherever v is defined. That is ⊆ on their sets of pairs, a partial order (6e1). F keeps it: if v is below w then F(v) is below F(w). So if g is any answer, w₀ is below g, and each wₖ below g gives wₖ₊₁ = F(wₖ) below F(g) = g. The union of the wₖ is itself an answer, since each value of F(w) looks at only one value of w, and it is below every answer.</p>
+  <p data-pid="1de037">Least-answer technique: <b>the meaning of a loop or of a function that calls itself is the least answer of its equation w = F(w) under “extends”: the union of F applied again and again to the function defined nowhere; it is an answer, it lies below every other, and it is defined exactly on the inputs whose runs end.</b> The meaning of each shape is built from the meanings of its parts: a sequence is 9b’s composing, a choice is a case split, and a loop is this least answer.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">48·comp2.5.1</span><span class="ph understand">understand</span>Why does a loop’s equation have more than one answer, and which answer is its meaning, built how?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="48comp26">
+  <h2 class="sthead"><span class="stno">48comp26</span>A Machine With Four Registers</h2>
+  <p data-pid="af02a1">Mike wants to run feeding terms (48j1) on a small machine. He uses four registers. The stack holds values worked out so far. The names hold the values of the names in force. The control holds what is left to do. The pile holds the calls waiting to be finished, as 40d’s pile does.</p>
+  <p data-pid="dcca07">Each step looks at the head of the control. A number goes onto the stack. A name has its value put onto the stack. A function x ↦ t goes onto the stack packed with the names in force, as 40comp134 packed a function with its free names. A feeding t s becomes s, then t, then “feed”. “Feed” takes a pack and a value off the stack, puts the three other registers on the pile, and starts t with the pack’s names and x set to the value. When the control runs out, the value on top goes back to the call on the pile.</p>
+  <pre class="lines" data-k="ember" data-label="this page: (x ↦ x + 1) fed 2; stack | names | control">
+\cdot \mid \cdot \mid (x \mapsto x + 1)\ 2 @@ start
+\cdot \mid \cdot \mid 2,\ (x \mapsto x + 1),\ \text{feed} @@ a feeding split
+[x \mapsto x + 1] \ 2 \mid \cdot \mid \text{feed} @@ a number, then a pack
+\cdot \mid x = 2 \mid x + 1 @@ old registers on the pile
+3 \mid x = 2 \mid \cdot @@ x looked up, 1 added
+\htmlClass{new}{3 \mid \cdot \mid \cdot} @@ the waiting call takes 3
+  </pre>
+  <p data-pid="91fddb">Four-register technique: <b>a feeding term runs on a machine of four registers, a stack of values, the names in force, the control of what is left to do and a pile of waiting calls, where each step looks only at the head of the control; functions are packed with their names, a feeding works out its input first, and a finished call hands its top value back to the call on the pile.</b> It is 40j1’s interpreter for feeding terms, and the meaning of the last footing is what its runs must agree with.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">48·comp2.6.1</span><span class="ph understand">understand</span>What does each of the four registers hold, and what happens to them when a function is fed a value and when the call finishes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="48comp27">
+  <h2 class="sthead"><span class="stno">48comp27</span>A Category of Arrows Into One Thing</h2>
+  <p data-pid="243ca0">Jean’s database of 48comp6 labels each worker with a team and each task with a team. A labelled set is a set A with an arrow A → Team. A map between two labelled sets that keeps the labels sends each worker to a member with the same team. These labelled sets and label-keeping maps form a category.</p>
+  <p data-pid="a80333">From here on, for a thing X of a category C, the <i>category over X</i> has as things the arrows a : A → X of C, and as arrows from a to b the arrows u : A → B with b ∘ u = a. Its product of a and b is 48comp6’s join: a rival with label-keeping maps to both gives one pair map into the join, by the pair-map technique, and the pair lies where the teams agree.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a product over Team is a join">
+a: \text{Worker} \to \text{Team},\ b: \text{Task} \to \text{Team} @@ two things over Team
+u: Z \to \text{Worker},\ v: Z \to \text{Task} @@ keep labels: a ∘ u = b ∘ v
+z \mapsto (u(z), v(z)) \in \text{join} @@ exactly one way (48d1)
+\htmlClass{new}{a \times_{\text{Team}} b = \text{join}} @@ product over Team
+  </pre>
+  <p data-pid="0e83fe">Turn it round to look at arrows out of one thing into a thing built by a map of categories U. For a set S and the forgetting map U from groups to sets, take as things the pairs (G, h) with h a function from S to the members of G, and as arrows the product-keeping maps G → G′ that carry h to h′. The free group on S, with each letter sent to itself, has exactly one arrow to every such pair: that is 48f1’s freeing technique. From here on, a <i>first thing</i> of a category has exactly one arrow to every thing.</p>
+  <p data-pid="ef2c73">Arrows-into technique: <b>the arrows into a fixed thing X, with the arrows that keep the label, form a category over X in which the product of two things is the limit of their two arrows into X; and the arrows from a fixed S into the things U(G), with the arrows that carry one to the other, form a category whose first thing is the best arrow from S into U, as the free group is for the forgetting map.</b> So a limit or a freeing is read as a product or a first thing of a new category, and every technique of 48d holds there.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">48·comp2.7.1</span><span class="ph understand">understand</span>How are the things and arrows of the category over a fixed thing defined, and what does a product there turn out to be?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="48comp28">
+  <h2 class="sthead"><span class="stno">48comp28</span>Moves to Watch Out For</h2>
+  <p data-pid="50183f">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{square} \circ \text{sum is one fold}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the square of a + y is not fixed by a and the square of y (48comp21)
+\text{an unfold always stops}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only when a measure of the seed falls at each step (48comp22)
+\text{a fold can list every tail as it stands}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; its step never sees the rest; use a fold with the rest, or pairs (48comp23)
+a + \max(u, v) = \max(a, u + v)\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a is added to both: max(a + u, a + v) (48comp24)
+\text{any answer of } w = F(w) \text{ is the meaning}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only the least, defined just where runs end (48comp25)
+\text{feed the function before its input is worked}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the input is worked first, then the pack, then feed (48comp26)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">48·comp2.8.1</span><span class="ph understand">understand</span>Which move above takes any answer of a loop’s equation as its meaning, and which answer is the right one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">48·comp2.9.1</span><span class="tagq">do</span>Pick a function run after a sum or a length and fuse it into one fold by the fold-fusion technique, checking both conditions.</div>
+  <div class="chq"><span class="chid">48·comp2.9.2</span><span class="tagq">make</span>Make a plain one-line program for a list job of your own, then calculate it into a single walk, naming the law used at each line.</div>
+  <div class="chq"><span class="chid">48·comp2.9.3</span><span class="tagq">converse</span>The fold test says a function passing it is a fold. Say whether every function on lists that is a fold passes the fold test, and whether a fold with the rest passes it too.</div>
+  <div class="chq"><span class="chid">48·comp2.9.4</span><span class="tagq">edge</span>Write the equation of a loop that never ends on any input, and find its least answer and two other answers.</div>
+  <div class="chq"><span class="chid">48·comp2.9.5</span><span class="tagq">open</span>Programs calculated by laws are proved right line by line, but finding the next law is left to the person. Say how a machine might choose which law to apply next, and what would make it stop.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r48now2.html">← 48·now2 · is all of mathematics one theory?</a><a href="r48concl.html">48·∎ · arrows matter more than things →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="515fa1">Writing a recursive function as a fixed walk plus a step is a <b>recursion scheme</b>. A fold is a <b>catamorphism</b>, the fold test its <b>universal property</b>, and the fold-fusion technique the <b>fusion law</b> or <b>promotion</b>. An unfold is an <b>anamorphism</b>, a fold after an unfold a <b>hylomorphism</b>, and an unfold after a fold a <b>metamorphism</b>. A fold with the rest is a <b>paramorphism</b>, and an unfold that may finish an <b>apomorphism</b>. Calculating programs from plain ones is the <b>Bird-Meertens formalism</b>, or <b>Squiggol</b>; the run of days with the largest total is the <b>maximum segment sum</b> (or <b>maximum subarray</b>) problem, the fourth law <b>Horner’s rule</b>, a scan a <b>scan</b> or <b>prefix sum</b>, and the single walk <b>Kadane’s algorithm</b>. Meaning as a function is <b>denotational semantics</b>; “extends” is the <b>information order</b>, the function defined nowhere <b>bottom</b>, F keeping the order <b>monotonicity</b>, and the least answer the <b>least fixed point</b>, built by <b>Kleene’s fixed-point</b> construction. The four-register machine is the <b>SECD machine</b>, for stack, environment, control and dump. The category over X is a <b>slice category</b> C/X, its product a <b>pullback</b>; the category of arrows from S into U is a <b>comma category</b> (S ↓ U), and its first thing, an <b>initial object</b>, is a <b>universal arrow</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="fb77e3">Richard Bird and Lambert Meertens developed program calculation in the 1980s, and Jon Bentley made the maximum segment sum famous in 1984, with Joseph Kadane’s linear walk. Erik Meijer, Maarten Fokkinga and Ross Paterson named bananas, lenses and barbed wire in 1991; Lambert Meertens described paramorphisms in 1992, Varmo Vene and Tarmo Uustalu apomorphisms in 1998, and Jeremy Gibbons metamorphisms in 2007. Dana Scott and Christopher Strachey set out denotational semantics in 1971, and Stephen Kleene’s construction of least fixed points dates from 1952. Peter Landin described the SECD machine in 1964. F. William Lawvere introduced comma categories in his thesis of 1963.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

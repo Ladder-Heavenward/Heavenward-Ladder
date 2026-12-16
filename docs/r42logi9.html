@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·logi9 · How Good Is a Quick Tour?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42logi8.html">← 42·logi8 what can shortest paths and flows do on a network?</a><a href="r42math.html">next: 42·math can you win a game played on dots and lines? →</a></p>
+  <div class="tags"><span class="tag vcls">routing and transport</span><span class="tag logi">42·logi9 · logistics</span></div>
+  <h1>How Good Is a Quick Tour?</h1>
+  <p data-pid="a87523">How good is a quick tour? 22logi showed that the tours of many stops are too many to try, and 42logi2 built vans’ routes by savings and untangled their crossings. But a quick tour comes with no promise. This page builds tours that do: from the cheapest tree, walked twice, and from the tree with its odd dots paired, with proofs of how far each can be from the best. It grows tours by insertion and splits stops among vans by sweeping round the depot, escapes tours that no small swap improves, routes a picker through the aisles of a store by simple rules, groups orders into one walk, and serves streets in place of stops, or jobs that run one way.</p>
+  <p class="gesture" data-pid="82bab9">A promise needs a floor. The cheapest tree is shorter than every tour, so a tour built from the tree can be measured against it without knowing the best. Where the triangle inequality holds, skipping a repeated stop never lengthens a walk, so any closed walk through every stop becomes a tour no longer than itself. Where no promise is proved, measure against a floor (22logi4) and say how far off the tour may be.</p>
+</header>
+
+<section class="class step" data-step="42logi91">
+  <h2 class="sthead"><span class="stno">42logi91</span>Walk the Cheapest Tree Twice</h2>
+  <p data-pid="b7db7f">Randy drives from his depot D to four stops and back, on straight roads between the points D (0, 0), A (4, 0), B (4, 3), C (0, 3) and E (2, 6), in kilometres. Every distance obeys the triangle inequality (18b).</p>
+  <pre class="lines" data-k="ember" data-label="this page: tree, walk, tour">
+\text{tree: } AB\ 3,\ CD\ 3,\ CE\ 3.61,\ BE\ 3.61 @@ cheapest tree (42m3), 13.22
+D, C, E, B, A, B, E, C, D @@ walk round the tree: each link twice, 26.44
+D, C, E, B, A, D:\ 3 + 3.61 + 3.61 + 3 + 4 @@ skip every repeat
+\htmlClass{new}{17.22 \le 2 \times 13.22} @@ and the best is at least 13.22
+  </pre>
+  <p data-pid="ecfe64">Any tour with one link taken off is a path through every stop, which is a spanning tree, so no tour is shorter than the cheapest tree. Walking round the tree uses each link twice. Skipping a stop already visited replaces two or more steps by one straight step, which by the triangle inequality is no longer.</p>
+  <p data-pid="25a39f">Tree-walk technique: <b>when the distances obey the triangle inequality, walking round the cheapest tree and skipping every repeat gives a tour at most twice the cheapest tree, and so at most twice the best tour.</b> The promise comes with its own floor: Randy’s tour of 17.22 is at most 17.22/13.22, about 1.3 times the best, known without finding the best.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi9.1.1</span><span class="ph understand">understand</span>Why is no tour shorter than the cheapest tree, why does skipping repeats never lengthen the walk, and what promise follows?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42logi92">
+  <h2 class="sthead"><span class="stno">42logi92</span>Pair the Odd Dots</h2>
+  <p data-pid="9032b9">Walking every link twice is wasteful; it was only to make every dot even, so that 42c’s even-tour technique gives a closed walk. In Randy’s tree only A and D have an odd count of links, and by the ends-count technique of 42a1 the odd dots are always even in number. So add a pairing of the odd dots instead.</p>
+  <pre class="lines" data-k="ember" data-label="this page: tree plus pairing">
+\text{odd dots of the tree: } A,\ D @@ one link each
+\text{pair them: } AD\ 4 @@ the only pairing
+\text{every dot even: a closed tour of the links} @@ the even-tour technique (42c)
+\htmlClass{new}{D, A, B, E, C, D:\ 13.22 + 4 = 17.22} @@ no repeat to skip
+  </pre>
+  <p data-pid="151a32">Why the pairing is short: take the best tour and skip every stop that is not an odd dot of the tree. By the triangle inequality what is left is no longer than the best, and it is a round through an even number of dots, so its links split, taking every second one, into two pairings. The cheaper of the two is at most half the best tour.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bound">
+\text{tree} \le \text{best} @@ the previous footing
+\text{cheapest pairing} \le \tfrac12 \text{best} @@ half of a round through the odd dots
+\htmlClass{new}{\text{tour} \le \text{tree} + \text{pairing} \le \tfrac32 \text{best}} @@ skipping repeats only shortens
+  </pre>
+  <p data-pid="b61dca">Tree-and-pairing technique: <b>when the distances obey the triangle inequality, add to the cheapest tree a cheapest pairing of its odd dots, walk the closed tour of the links, and skip every repeat; the tour is at most one and a half times the best.</b> For a handful of odd dots the cheapest pairing is found by trying the pairings; the fast method for any graph goes beyond 42e’s two-sided graphs, and no rung of the Ladder yet carries it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi9.2.1</span><span class="ph understand">understand</span>Why are the odd dots of a tree always even in number, why is their cheapest pairing at most half the best tour, and what promise does the tree with the pairing give?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42logi93">
+  <h2 class="sthead"><span class="stno">42logi93</span>Insert the Cheapest Stop, or Sweep Round the Depot</h2>
+  <p data-pid="7641a5">Claire has a round D, A, B, D on the points above, of length 4 + 3 + 5 = 12, and must fit in C. Putting a stop k between neighbours i and j adds d(i, k) + d(k, j) − d(i, j).</p>
+  <pre class="lines" data-k="ember" data-label="this page: where C goes">
+D, A:\ 3 + 5 - 4 = 4 @@ 
+A, B:\ 5 + 4 - 3 = 6 @@ 
+B, D:\ 4 + 3 - 5 = 2 @@ the least
+\htmlClass{new}{D, A, B, C, D:\ 12 + 2 = 14} @@ C between B and D
+  </pre>
+  <p data-pid="d397f3">Insertion technique: <b>grow a tour from a short round by inserting, each time, the stop whose cheapest insertion adds least, at that place.</b> Unlike nearest first (22logi3), it never strands the far stops, and with the triangle inequality it has been proved never more than twice the best.</p>
+  <p data-pid="d0c87a">With many vans, Claire splits the stops first. Measure each stop’s angle round the depot (21b), as a ray turning from due east. Turn the ray and give the stops to the first van in the order it meets them, until the next would overfill it; then start the next van. Each van’s stops are then ordered by insertion.</p>
+  <p data-pid="36db62">Sweep technique: <b>sort the stops by their angle round the depot and fill the vans in that order, each until the next stop would overfill it; then order each van’s stops as one tour.</b> Each van gets a slice of the map, like a slice of a cake, so the vans’ routes do not cross one another. Starting the ray at different stops gives different splits; keep the shortest.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi9.3.1</span><span class="ph understand">understand</span>What does inserting a stop between two neighbours add, which stop does the insertion technique take next, and how does sweeping a ray round the depot split stops among vans?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42logi94">
+  <h2 class="sthead"><span class="stno">42logi94</span>Leaving a Tour That No Swap Improves</h2>
+  <p data-pid="1ffedc">Jean has a tour that no swap of two links (42logi25) shortens. It is a low point among its neighbours, as 30crypt3’s climb stopped at a top among its neighbours, and it may not be the best. 30crypt3’s cooling climb gets off it: accept a swap that lengthens the tour by Δ with chance e to the power −Δ/T, while the temperature T falls slowly.</p>
+  <pre class="lines" data-k="ember" data-label="this page: chances of accepting a longer tour">
+T = 10:\ \Delta = 5 \to e^{-0.5} \approx 0.61,\ \ \Delta = 20 \to 0.14 @@ hot: wanders
+T = 2:\ \Delta = 5 \to e^{-2.5} \approx 0.08 @@ cold: almost only shorter
+\htmlClass{new}{\text{keep the best tour seen}} @@ the last is not always the best
+  </pre>
+  <p data-pid="7b09bb">Two more ways escape. A search with a memory always takes the best swap allowed, even if it lengthens the tour, and keeps a list of its last few swaps that it may not undo, so it cannot slide straight back. A search with a crowd keeps many tours, makes a new tour from two of them by copying a stretch of one and filling in the other stops in the order the second visits them, and keeps the shorter tours.</p>
+  <p data-pid="f43977">Worse-move technique: <b>to escape a tour that no small change improves, accept a worse change with a chance that falls with its size and with time, or take the best change not forbidden by a list of recent moves, or breed new tours from pieces of good ones; keep the best tour seen.</b> None of these carries a promise like the tree’s. Each is judged against a floor such as 22logi4’s.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi9.4.1</span><span class="ph understand">understand</span>Why can a tour that no small swap improves still be far from the best, and what three ways of accepting worse moves let a search escape it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42logi95">
+  <h2 class="sthead"><span class="stno">42logi95</span>Rules for Walking the Aisles</h2>
+  <p data-pid="b7368d">Terry picks orders in a store with four parallel aisles, each 10 m long and 5 m apart, joined by a front and a back cross aisle. He starts and ends at the front of aisle 1. Today’s order has items in aisle 1 at 2 m from the front, aisle 2 at 8 m, and aisle 4 at 3 m and 9 m.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three rules on one order">
+\text{through: } 10 + 5 + 10 + 10 + 18 + 15 = 68 @@ walk each aisle end to end; the odd last one in and out
+\text{in and out: } 4 + 16 + 18 + 2 \cdot 15 = 68 @@ each aisle from the front to its farthest item
+\text{halves: } 10 + 15 + 4 + 10 + 15 = 54 @@ front halves from the front, back halves from the back
+\htmlClass{new}{54 \text{ m is the best for this order}} @@ checked aisle by aisle
+  </pre>
+  <p data-pid="34d167">From here on, the <i>through rule</i> walks every aisle with an item from end to end, the <i>in-and-out rule</i> enters each from the front as far as its farthest item and turns back, and the <i>halves rule</i> takes items in the front half of each aisle from the front and those in the back half from the back, going round by the first and last aisles. The <i>largest-gap rule</i> is the halves rule with the turning point in each aisle set at its largest gap between items.</p>
+  <p data-pid="cfc006">Aisle-rule technique: <b>route a picker through parallel aisles by a fixed rule that a person can follow without a map, and compare its walk with the best walk, which is found aisle by aisle from best pieces (42n1); the in-and-out rule suits few items near the front, the through rule many items, and the halves and largest-gap rules the cases between.</b> The best walk is often a few per cent shorter than the best rule, but a rule needs no computer and no list in order.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi9.5.1</span><span class="ph understand">understand</span>What do the through, in-and-out, halves and largest-gap rules each do in an aisle, and how is a rule’s walk compared with the best?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42logi96">
+  <h2 class="sthead"><span class="stno">42logi96</span>One Walk for Several Orders</h2>
+  <p data-pid="a3f262">Terry has two small orders. Alone, the first needs a walk of 120 m and the second 140 m; together they need 170 m, since many of their aisles are the same. But after a joint walk the items must be sorted into the two orders, at about 10 seconds an item, and the two orders hold 7 items. Terry walks about a metre a second.</p>
+  <pre class="lines" data-k="ember" data-label="this page: batch or not">
+\text{saving} = 120 + 140 - 170 = 90 \text{ m} \approx 90 \text{ s} @@ as 42logi23’s saving
+\text{sorting} = 7 \times 10 = 70 \text{ s} @@ 
+\htmlClass{new}{90 \gt 70:\ \text{one walk}} @@ the saved walk outweighs the sorting
+  </pre>
+  <p data-pid="e3d4ae">Batching technique: <b>join two orders into one walk when the walk saved, the two walks alone less the joint walk, is worth more than the sorting the joint walk needs afterwards; join the pairs of largest saving first, while the cart has room, as the savings technique of 42logi2 joins routes.</b> A cart with one bin for each order sorts while picking and cuts the sorting almost to nothing, so the carts decide how many orders a walk can carry.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi9.6.1</span><span class="ph understand">understand</span>When is it worth joining several orders into one walk, and how does the saving of joining two orders decide which to join first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42logi97">
+  <h2 class="sthead"><span class="stno">42logi97</span>Streets That Need Service</h2>
+  <p data-pid="f0f113">Evita’s sweeper must sweep three streets, D to A, 2 km, A to B, 3 km, and C to E, 2 km, starting and ending at the depot D. Other roads join them: the shortest drives between ends are A to C 3, D to E 5, B to C 4, B to E 5, A to E 4. Now the jobs are streets, not stops.</p>
+  <p data-pid="15af2e">If every street needing service met at even dots in one piece, 42c’s even tour would serve them all with no extra driving. Here the streets come in two pieces and have odd dots. So join the pieces by a cheapest tree of shortest drives, then pair the odd dots by shortest drives, as for tours.</p>
+  <pre class="lines" data-k="ember" data-label="this page: tree, pairing, tour">
+\text{join the pieces: } AC\ 3 @@ cheapest drive between them
+\text{odd dots: } D, A, B, E;\ \ \text{pair } DA\ 2,\ BE\ 5 @@ the cheapest of three pairings
+D, A, B, E, C, A, D:\ 7 + 3 + 7 = 17 @@ streets, tree, pairing
+\htmlClass{new}{D, A, B, C, E, D:\ 16} @@ a better tour exists
+  </pre>
+  <p data-pid="b3cb2d">Served-streets technique: <b>to serve every needed street from a depot and back, join the pieces of needed streets by a cheapest tree of shortest drives, pair the odd dots of the result by a cheapest pairing of shortest drives, and walk the even tour; when every street of a map in one piece is needed this is the best, and otherwise it is proved at most one and a half times the best.</b> Ploughs, sweepers, post rounds and meter readers all serve streets, not stops.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi9.7.1</span><span class="ph understand">understand</span>Why does a tour of streets need no extra driving when every needed street meets at even dots in one piece, and what is added when the needed streets have odd dots or come in pieces?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42logi98">
+  <h2 class="sthead"><span class="stno">42logi98</span>Jobs With a Direction, and Goods Bought on the Way</h2>
+  <p data-pid="884026">Mike’s store crane moves one pallet at a time: each job picks up at one place and sets down at another, and between jobs the crane runs empty. The jobs must all be done, starting and ending at its rest point; only the empty runs and their order are to choose.</p>
+  <p data-pid="a78651">From here on, a <i>one-way job</i> is a move that must be made from its start to its end. Treat each as a one-way link that must be used. The empty runs then join each job’s end to some job’s start, with the rest point counting as both: that is a fair assignment, and 6logi7 finds the cheapest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a recipe for one-way jobs">
+\text{assign each end a next start: cheapest fair} @@ 6logi7
+\text{the jobs fall into loops} @@ each start is used once
+\text{join the loops by a cheapest tree of empty runs} @@ each tree run made both ways
+\htmlClass{new}{\text{one closed run doing every job}} @@ proved within a fixed ratio of the best, with a second recipe for short jobs
+  </pre>
+  <p data-pid="549ea1">Cousin-tour technique: <b>when the jobs are one-way moves or streets in place of stops, make the jobs links that must be used, and add the least extra running that makes one closed walk: a cheapest assignment of ends to starts, or a cheapest pairing of odd dots, joined by a cheapest tree.</b> Two more cousins are close. A buyer who must collect a list of goods sold at several markets at different prices chooses a tour and where to buy, and pays the drive plus the prices. And when a vehicle leaves service partway through its day, its remaining trips are handed to others, a cheapest assignment of trips to vehicles with their empty runs as costs, as 6logi7 and 42logi8 solve.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi9.8.1</span><span class="ph understand">understand</span>How do one-way jobs turn a tour into an assignment of ends to starts, and what joins the loops that the assignment leaves?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42logi99">
+  <h2 class="sthead"><span class="stno">42logi99</span>Moves to Watch Out For</h2>
+  <p data-pid="f5d4be">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{walk the tree twice: the tour is twice the tree}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; skipping repeats can only shorten it, by the triangle inequality: at most twice (42logi91)
+\text{pair the odd dots in any way}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; only a cheapest pairing is at most half the best; another loses the promise (42logi92)
+\text{insert the stops in the order they were listed}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; insert next the stop whose cheapest insertion adds least (42logi93)
+\text{accept every longer tour while hot}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the chance falls with the size of the loss as well as with the temperature (42logi94)
+\text{batch any two orders that share an aisle}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; only when the walk saved outweighs the sorting (42logi96)
+\text{pair the odd dots, then join the pieces}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; join the pieces by a tree first; joining changes which dots are odd (42logi97)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi9.9.1</span><span class="ph understand">understand</span>Which move above pairs the odd dots without regard to cost, and why does only a cheapest pairing keep the promise of one and a half times the best?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·logi9.10.1</span><span class="tagq">do</span>Build a quick tour of a few points of your own by walking the cheapest tree twice and skipping repeats, and say from the tree alone how far above the best it can be.</div>
+  <div class="chq"><span class="chid">42·logi9.10.2</span><span class="tagq">make</span>Make a set of points for which the cheapest-insertion tour is longer than the best tour, and find the best.</div>
+  <div class="chq"><span class="chid">42·logi9.10.3</span><span class="tagq">converse</span>Every tour is at least as long as the cheapest tree. Decide whether every set of points has a tour at most twice its cheapest tree, and what must be true of the distances for that.</div>
+  <div class="chq"><span class="chid">42·logi9.10.4</span><span class="tagq">edge</span>Let the distances break the triangle inequality. Say which step of the tree-walk promise fails, and make a small case where skipping a repeat lengthens the walk.</div>
+  <div class="chq"><span class="chid">42·logi9.10.5</span><span class="tagq">open</span>The smallest ratio to the best that a quick recipe can promise for tours obeying the triangle inequality is not known, and the pairing recipe’s ratio has been bettered only by a sliver. Say what a recipe would need, beyond the tree as a floor, to promise a smaller ratio.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42logi8.html">← 42·logi8 · what can shortest paths and flows do on a network?</a><a href="r42math.html">42·math · can you win a game played on dots and lines? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="107ac5">Walking the tree twice is the <b>double-tree algorithm</b>, skipping repeats <b>shortcutting</b>, and the promise an <b>approximation ratio</b>. The tree with its odd dots paired is the <b>Christofides algorithm</b>, also <b>Christofides-Serdyukov</b>; its pairing is a <b>minimum-weight perfect matching</b>, and the closed tour of the links an <b>Eulerian circuit</b>. Insertion is <b>cheapest insertion</b>, beside <b>nearest</b> and <b>farthest insertion</b>; the sweep is the <b>sweep algorithm</b> for the <b>vehicle routing problem</b>. The cooling climb is <b>simulated annealing</b>, the search with a memory <b>tabu search</b>, its list the <b>tabu list</b>, and the search with a crowd a <b>genetic algorithm</b>, its way of making a tour from two the <b>order crossover</b>. The aisle rules are <b>picker routing</b> policies: <b>S-shape</b> or <b>traversal</b>, <b>return</b>, <b>midpoint</b> and <b>largest gap</b>; the best walk aisle by aisle is the <b>Ratliff-Rosenthal</b> method. Joining orders is <b>order batching</b>, by <b>seed</b> or <b>savings</b> rules, and sorting while picking is <b>pick-and-sort</b>. Serving streets is <b>arc routing</b>: the <b>Chinese postman problem</b> when every street is needed and the <b>rural postman problem</b> when only some are. One-way jobs are the <b>stacker crane problem</b>, buying at markets the <b>travelling purchaser problem</b>, and handing on a vehicle’s trips the <b>vehicle rescheduling problem</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="912be5">Nicos Christofides published the tree with the pairing in 1976, and Anatoliy Serdyukov found it on his own about the same time. Daniel Rosenkrantz, Richard Stearns and Philip Lewis proved the ratio of insertion in 1977. Billy Gillett and Leland Miller gave the sweep in 1974. Scott Kirkpatrick, Daniel Gelatt and Mario Vecchi, and Vlado Cerny, turned the cooling climb on tours in 1983 and 1985; Fred Glover named tabu search in 1986, and John Holland set out genetic search in 1975. H. Donald Ratliff and Arnon Rosenthal found the best picker walk in 1983. Kwan Mei-Ko posed the postman’s question in 1962; Jack Edmonds and Ellis Johnson solved it in 1973; Greg Frederickson proved the ratio for streets in 1979, and with Matthew Hecht and Chul Kim the ratio for one-way jobs in 1978. Anna Karlin, Nathan Klein and Shayan Oveis Gharan bettered the pairing recipe’s ratio by a sliver in 2020.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>39·comp7 · How Can a Few Scrambled Bits Remember a Crowd?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r39comp6.html">← 39·comp6 how does a computer find a word in a book?</a><a href="r39comp8.html">next: 39·comp8 how do you add up any stretch of a list fast? →</a></p>
+  <div class="tags"><span class="tag vcls">data structures</span><span class="tag comp">39·comp7 · computing</span></div>
+  <h1>How Can a Few Scrambled Bits Remember a Crowd?</h1>
+  <p data-pid="8ef639">How can a few scrambled bits remember a crowd? 39n4 sent keys to slots by a scrambling technique and treated it as chance; 39l2 sorted by choosing at random. This page builds structures whose random choices are part of the design, so that their error or their load is a chance that can be worked out. It answers “seen this before?” from ten bits an item; searches a sorted chain through towers of random height; sends each job to the emptier of two machines; shuffles into one loop and feeds a random sort; finds the fewest links that split a network by merging links at random; finds near-copies by scrambles under which alike things collide; sends words straight to slots; and judges a forest of trees by the examples each tree never saw.</p>
+  <p class="gesture" data-pid="3d1260">Let the structure toss the coins, and the chance of a wrong answer or a crowded slot is a number worked out in advance, not a hope about the data. Each footing names its coin, then adds up the chances with rung 30’s rules and 17’s e.</p>
+</header>
+
+<section class="class step" data-step="39comp71">
+  <h2 class="sthead"><span class="stno">39comp71</span>A Row of Bits That Says Maybe</h2>
+  <p data-pid="554b07">Terry’s spelling checker must say whether a word is in a list of a million, in little memory. He keeps ten million bits, all 0. For each listed word he works out seven scrambled places and sets those bits to 1. To check a word he looks at its seven places: if any is 0 the word is surely not listed; if all are 1 it probably is.</p>
+  <pre class="lines" data-k="ember" data-label="this page: ten bits a word, seven scrambles">
+(1 - \tfrac1m)^{kn} \approx e^{-kn/m} @@ a bit still 0 (17e, 22stat21)
+e^{-7 \cdot 10^6 / 10^7} = e^{-0.7} \approx 0.497 @@ 
+(1 - 0.497)^7 \approx 0.0082 @@ all seven places 1 by chance
+\htmlClass{new}{\text{a false yes about once in } 120} @@ a no is never false
+  </pre>
+  <p data-pid="22de5d">From here on, a <i>bit sieve</i> is a row of m bits with k scrambles, each taken to land on a place at random, apart from the others, as 39n4 took them. More scrambles set more bits, so each check asks more but finds more 1s; the false yes is least when about half the bits are 1.</p>
+  <p data-pid="138a8c">Bit-sieve technique: <b>keep m bits and, for each of n items, set the bits at k scrambled places; answer yes when all k places of the item asked are 1; a no is always right, and a yes is wrong with chance about (1 − e^(−kn/m))ᵏ, least near k = (m/n) ln 2, where it is about 0.62 to the power m/n.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: the best number of scrambles">
+k = \tfrac{m}{n} \ln 2 = 10 \times 0.693 \approx 7 @@ half the bits set
+\htmlClass{new}{(\tfrac12)^{6.93} \approx 0.62^{10} \approx 0.0082} @@ each extra bit an item cuts it by 0.62
+  </pre>
+  <p data-pid="a2a7d0">A bit cannot be cleared, since another item may share it. Small counters in place of bits allow removal: add 1 on setting, take 1 off on removal. Storing a short fingerprint of each item in one of two possible slots does the same job in less room.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp7.1.1</span><span class="ph understand">understand</span>Why can a bit sieve’s no never be wrong while its yes can, and why does adding more scrambles stop helping?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp72">
+  <h2 class="sthead"><span class="stno">39comp72</span>Towers of Random Height</h2>
+  <p data-pid="33284f">Joy keeps a million names in a sorted chain, each name pointing to the next. A search walks the chain: half a million steps on average. A search tree (39n3) is faster but goes bad if names arrive in sorted order. So each name tosses a coin until a tail, and gets a tower as tall as the tosses. Each level of the towers is linked in order: the bottom level holds every name, the next about half, the next about a quarter.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a million names">
+\text{level } j:\ \text{about } n / 2^j \text{ names} @@ each toss a head with chance ½
+\text{top level near } \log_2 10^6 \approx 20 @@ 
+1 + \tfrac12 + \tfrac14 + \cdots < 2 \text{ links a name} @@ little extra memory
+\htmlClass{new}{\text{about } 2 \times 20 = 40 \text{ steps a search}} @@ two steps a level, on average
+  </pre>
+  <p data-pid="5a2ac8">A search starts at the top level and runs right while the next name is not past the one sought, then drops a level. Walk the path backwards: at each tower it climbs if the tower goes higher, with chance ½, and steps left otherwise, so the wait to climb a level is a wait for a head, 2 steps on average (30i2).</p>
+  <p data-pid="6ea601">Coin-tower technique: <b>give each item of a sorted chain a tower whose height is the number of tosses up to the first tail, and link each level of the towers in order; a search runs along the top level and drops a level whenever the next item would pass the one sought, taking about two steps a level and about 2 log₂ n steps in all on average, whatever the order the items came in, with no rebalancing.</b> Adding a name is a search, a coin toss and a few links spliced in; no other tower changes.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp7.2.1</span><span class="ph understand">understand</span>Why does a search through towers of random height take about two steps a level, and why does the order the items arrive in not matter?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp73">
+  <h2 class="sthead"><span class="stno">39comp73</span>The Emptier of Two</h2>
+  <p data-pid="2ed609">Claire sends a million jobs to a million machines. Sent each to one machine at random, the busiest machine gets about 9 (22stat22). She tries a second rule: for each job pick two machines at random and send it to the one with fewer jobs. The busiest then gets far fewer.</p>
+  <p data-pid="8dc910">Let βᵢ be the share of machines with at least i jobs. A job raises a machine from i to i + 1 jobs only if both its picks have at least i, with chance at most βᵢ². So the share with at least i + 1 is roughly at most βᵢ², and the shares fall by squaring.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the shares square">
+\beta_2 \le \tfrac12 @@ a million jobs, a million machines
+\beta_3 \le \tfrac14,\ \ \beta_4 \le \tfrac1{16},\ \ \beta_5 \le \tfrac1{256} @@ squaring
+\beta_6 \le 2^{-16},\ \ \beta_7 \le 2^{-32} @@ 
+10^6 \times 2^{-32} < 1 @@ no machine with 7, roughly
+\htmlClass{new}{\text{squarings to pass } \tfrac1n:\ \log_2 \log_2 n} @@ a careful count adds a small fixed number
+  </pre>
+  <p data-pid="6bbe17">Two-choice technique: <b>when each of n balls goes to the emptier of two bins picked at random among n, the share of bins holding more than i is roughly squared at each step up in i, so the fullest bin holds about log₂ log₂ n plus a small fixed number, against about ln n / ln ln n with one choice.</b> A second choice is worth more than all later ones: d choices give about log₂ log₂ n / log₂ d.</p>
+  <p data-pid="a0f1ee">The same rule keeps a table of slots even: scramble each key two ways and put it in the emptier slot, then look in both on a search.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp7.3.1</span><span class="ph understand">understand</span>Why does sending each ball to the emptier of two bins make the shares of full bins fall by squaring?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp74">
+  <h2 class="sthead"><span class="stno">39comp74</span>One Loop, and a Shuffle That Feeds a Sort</h2>
+  <p data-pid="b72268">Evita’s five friends draw names for a gift swap. Nobody may draw their own name, and she wants one ring, each giving to the next, all the way round. 19math36’s fair shuffle picks, for each place from the last down to the second, a place from the first up to it. She changes one thing: the pick runs only up to the place before it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: five friends">
+4 \times 3 \times 2 \times 1 = 24 \text{ lists of picks} @@ stages multiply (4k6)
+\text{one-loop shuffles of } 5:\ 4! = 24 @@ follow the loop from friend 1
+\htmlClass{new}{\text{each ring from exactly one list}} @@ no one draws themself
+  </pre>
+  <p data-pid="196311">Each swap with an earlier place joins the current place into the loop of the places below it, so the picks make exactly one loop (19math32), and the (n − 1)! lists of picks match the (n − 1)! one-loop shuffles one to one. Letting a pick land on its own place gives back 19math36’s shuffle, every order equally likely.</p>
+  <p data-pid="bbf705">Shuffle-then-sort technique: <b>picking for each place from the places strictly before it gives every one-loop shuffle exactly once; and shuffling fairly, then always taking the first item as pivot, gives the random-pivot sort’s chances exactly, whatever list came in.</b> After a fair shuffle every item is equally likely to be first, and so on down each side, which is all 39l2’s count used. The shuffle moves the coin tosses out of the sort, so the sort itself can be a fixed recipe.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp7.4.1</span><span class="ph understand">understand</span>How does stopping each pick one place short turn a fair shuffle into one loop, and why does a fair shuffle make the first item as good a pivot as a random one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp75">
+  <h2 class="sthead"><span class="stno">39comp75</span>A Least Cut by Merging at Random</h2>
+  <p data-pid="628217">Mike runs a network of ten computers and wants the fewest links whose loss would split it in two. He picks a link at random and merges its two ends into one node, keeping every other link, even where two now join the same pair, and dropping links that now join a node to itself. He repeats until two nodes are left. The links between them split the network.</p>
+  <p data-pid="1c25e9">From here on, a <i>cut</i> is a set of links whose loss splits the network in two, and a <i>least cut</i> one with the fewest links, c of them. A merge loses the least cut only if it picks one of its links. With k nodes left, every node still has at least c links, or cutting round it would be smaller, so there are at least kc/2 links in all.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the chance one run finds it">
+\text{pick a cut link} \le \tfrac{c}{kc/2} = \tfrac2k @@ k nodes left
+(1 - \tfrac2n)(1 - \tfrac2{n-1}) \cdots (1 - \tfrac23) @@ survive every merge
+= \tfrac{n-2}{n} \cdot \tfrac{n-3}{n-1} \cdots \tfrac13 = \tfrac{2}{n(n-1)} @@ the factors cancel in pairs
+n = 10:\ \tfrac{2}{90} = \tfrac1{45} @@ 
+(1 - \tfrac1{45})^{104} \le e^{-104/45} \approx 0.1 @@ 1 − x ≤ e^(−x) (17)
+\htmlClass{new}{104 \text{ runs: missed one time in ten}} @@ keep the smallest cut seen
+  </pre>
+  <p data-pid="817afa">Random-merge technique: <b>merge the two ends of a link picked at random, again and again, until two nodes remain; the links between them are a cut, a given least cut survives with chance at least 2/(n(n − 1)), and about ½ n(n − 1) ln n independent runs all miss it with chance at most 1/n.</b> Since each least cut is found with that chance and the chances of different cuts add to at most 1, no network of n nodes has more than ½ n(n − 1) least cuts.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp7.5.1</span><span class="ph understand">understand</span>Why does a single run of random merging find a given least cut with a chance that can be worked out, and how do repeated runs make a miss rare?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp76">
+  <h2 class="sthead"><span class="stno">39comp76</span>Scrambles Under Which Alike Things Collide</h2>
+  <p data-pid="4faa7f">Randy has a million articles and wants the near-copies. Comparing every pair is half a million million comparisons. He cuts each article into overlapping pieces of five words, and measures two articles by their <i>overlap share</i>: the pieces they share over the pieces either has, the size of the both over the size of the either (2’s sets).</p>
+  <p data-pid="751b17">Put every possible piece in a random order and keep, for each article, the first of its pieces in that order. The first piece of the union of A and B is equally likely to be any of its pieces (30l1), and A’s first equals B’s first exactly when that piece is in both.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 100 firsts, 20 bands of 5">
+P(\text{firsts agree}) = \tfrac{|A \cap B|}{|A \cup B|} = J @@ 
+P(\text{some band agrees}) = 1 - (1 - J^5)^{20} @@ at-least-one (30l2)
+J = 0.8:\ 1 - 0.672^{20} \approx 0.9996 @@ near-copies found
+J = 0.3:\ 1 - 0.9976^{20} \approx 0.047 @@ few false pairs
+\htmlClass{new}{\text{turning point } (\tfrac1{20})^{1/5} \approx 0.55} @@ 
+  </pre>
+  <p data-pid="e1582f">Alike-collide technique: <b>under a random order of all pieces, the first piece of A equals the first of B with chance equal to their overlap share J; join r such firsts into one band key and use b bands, each with its own table of slots, and two sets share some band’s slot with chance 1 − (1 − Jʳ)ᵇ, near 1 above about (1/b)^(1/r) and near 0 well below it, so near-copies are found by lookups, not by comparing every pair.</b> Only pairs that share a slot are compared, and widening the bands or adding bands moves the turning point.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp7.6.1</span><span class="ph understand">understand</span>Why do two sets agree in their first piece under a random order with a chance equal to their overlap share, and what do the bands add?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp77">
+  <h2 class="sthead"><span class="stno">39comp77</span>Words Sent Straight to Slots</h2>
+  <p data-pid="e4647d">Jean’s program sorts letters by topic from the counts of their words. It needs a slot for each word, and a dictionary from words to slots grows with every new word it meets. She drops the dictionary: a scramble sends each word to one of a million slots, and the count goes there.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a million slots">
+w \mapsto \text{slot } h(w),\ \text{sign } s(w) = \pm 1 @@ two scrambles
+\text{slot } j\text{: sum of } s(w) \times \text{count of } w @@ over the words sent to j
+\text{two words share a slot: chance } \tfrac1m @@ 39n4
+E\,[s(w)\,s(v)] = 0 \text{ for } w \ne v @@ independent signs
+\htmlClass{new}{10^5 \text{ words: about } 0.1 \text{ others per slot}} @@ few share, and sharing cancels on average
+  </pre>
+  <p data-pid="7473ec">Scrambled-slot technique: <b>send each word to one of m slots by a scramble, with a second scramble giving a sign of plus or minus, and add its signed count in that slot; no dictionary is kept, a new word costs nothing, two words share a slot with chance 1/m, and the signs make the product of two such lists right on average.</b> The product of two lists, slot by slot added, is what a learner weighs its clues by; a shared slot adds s(w)s(v) times two counts, which averages 0.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp7.7.1</span><span class="ph understand">understand</span>What is lost and what is saved by sending words to slots with no dictionary, and why do the signs keep products right on average?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp78">
+  <h2 class="sthead"><span class="stno">39comp78</span>The Examples Each Tree Never Saw</h2>
+  <p data-pid="fdbb85">Claire’s forest from 31comp54 has a hundred question trees, each grown on n days of her ferry log drawn at random with return. To judge it she could hold some days back and never use them, but she has few. She notices that each tree missed some days entirely.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one day, one tree">
+\text{one draw misses the day: } 1 - \tfrac1n @@ 
+n \text{ draws all miss it: } (1 - \tfrac1n)^n @@ independent draws
+n = 1000:\ 0.3677 @@ 
+(1 - \tfrac1n)^n \to e^{-1} \approx 0.368 @@ 17e
+\htmlClass{new}{\text{about } 37 \text{ of } 100 \text{ trees never saw it}} @@ they vote on it
+  </pre>
+  <p data-pid="52b575">Unseen-vote technique: <b>in a pool of learners each grown on n examples drawn at random with return, a given learner misses a given example with chance (1 − 1/n)ⁿ, near 1/e; let each example be judged only by the learners that never saw it, and the share judged wrongly estimates the pool’s error with no examples held back.</b> The vote is of about a third of the forest, so it reads the error of a slightly smaller pool, a little high if anything.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp7.8.1</span><span class="ph understand">understand</span>Why does each example go unseen by about a third of the trees, and how does that give an estimate of the pool’s error without holding examples back?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp79">
+  <h2 class="sthead"><span class="stno">39comp79</span>Moves to Watch Out For</h2>
+  <p data-pid="d9745a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the sieve said no, but it may be wrong}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; every bit of a listed item is 1, so a no is always right (39comp71)
+\text{more scrambles always lower the false yes}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; past (m/n) ln 2 they fill the row and raise it (39comp71)
+\text{a tower search takes exactly } \log_2 n \text{ steps}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the heights are random: about 2 log₂ n on average (39comp72)
+\text{a second choice halves the fullest bin}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it falls from about ln n / ln ln n to about log₂ log₂ n (39comp73)
+\text{for one loop, pick from places up to the current one}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a pick on its own place makes a loop of one; stop one place short (39comp74)
+\text{judging a forest needs examples held back}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each example is unseen by about a third of the trees (39comp78)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp7.9.1</span><span class="ph understand">understand</span>Which move above doubts the answer a bit sieve can never get wrong, and which answer can it get wrong?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">39·comp7.10.1</span><span class="tagq">do</span>Choose a number of bits an item for a bit sieve, find the number of scrambles that makes a false yes least, and work out the chance of a false yes then.</div>
+  <div class="chq"><span class="chid">39·comp7.10.2</span><span class="tagq">make</span>Make a tower chain of your own by tossing a coin for each item, and trace a search for an item, counting the steps on each level.</div>
+  <div class="chq"><span class="chid">39·comp7.10.3</span><span class="tagq">converse</span>A bit sieve’s no is always right. Turn it round: decide whether a structure of a few bits an item can make its yes always right instead, and say what it must give up.</div>
+  <div class="chq"><span class="chid">39·comp7.10.4</span><span class="tagq">edge</span>Run random merging on a ring of nodes, each linked to its two neighbours. Find the chance that one run finds a least cut, and count the least cuts a ring has.</div>
+  <div class="chq"><span class="chid">39·comp7.10.5</span><span class="tagq">open</span>Nobody knows whether every recipe that tosses coins can be replaced by one that tosses none at small extra cost. Choose one technique from this page, say what a recipe without coins would have to do in its place, and what would be lost.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r39comp6.html">← 39·comp6 · how does a computer find a word in a book?</a><a href="r39comp8.html">39·comp8 · how do you add up any stretch of a list fast? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="a6d253">A bit sieve is a <b>Bloom filter</b>, its false yes a <b>false positive</b>; with counters it is a <b>counting Bloom filter</b>, and fingerprints in one of two slots make a <b>cuckoo filter</b>. The tower chain is a <b>skip list</b>. Throwing jobs at machines is <b>balls into bins</b>, the busiest machine the <b>maximum load</b>, and the emptier of two the <b>power of two choices</b>. 19math36’s fair shuffle is the <b>Fisher-Yates shuffle</b>, also the <b>Knuth shuffle</b>; the one-loop version is <b>Sattolo’s algorithm</b>, and a one-loop shuffle a <b>cyclic permutation</b>. Random merging is <b>Karger’s algorithm</b>, merging a link <b>edge contraction</b>, and a least cut a <b>minimum cut</b>. The overlap share is the <b>Jaccard index</b>; pieces of five words are <b>shingles</b>, the first piece under a random order a <b>MinHash</b>, and bands of them <b>locality-sensitive hashing</b> (LSH) by <b>banding</b>. Sending words straight to slots is <b>feature hashing</b>, the <b>hashing trick</b>, with a <b>signed hash</b>. The unseen vote gives the <b>out-of-bag error</b>, each resample being a <b>bootstrap sample</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="7bd0d2">Burton Bloom described the bit sieve in 1970. Li Fan, Pei Cao, Jussara Almeida and Andrei Broder gave counting filters in 2000, and Bin Fan, David Andersen, Michael Kaminsky and Michael Mitzenmacher cuckoo filters in 2014. William Pugh published the skip list in 1990. Yossi Azar, Andrei Broder, Anna Karlin and Eli Upfal showed the power of two choices in 1994. Ronald Fisher and Frank Yates gave the shuffle by hand in 1938, Richard Durstenfeld for computers in 1964; Sandra Sattolo published the one-loop version in 1986. David Karger published random merging in 1993. Andrei Broder introduced MinHash for finding near-copies of web pages in 1997, and Piotr Indyk and Rajeev Motwani set out locality-sensitive hashing in 1998. Kilian Weinberger and colleagues analysed signed feature hashing in 2009. Leo Breiman described out-of-bag estimates in 1996.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

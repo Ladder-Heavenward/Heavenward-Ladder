@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>43·crypt7 · Can a Key Be Held by Many and Opened by Some?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r43crypt6.html">← 43·crypt6 can a chip keep a key safe and prove what it runs?</a><a href="r43math.html">next: 43·math can every pattern of lamps be switched off? →</a></p>
+  <div class="tags"><span class="tag vcls">keys and key exchange</span><span class="tag crypt">43·crypt7 · cryptography</span></div>
+  <h1>Can a Key Be Held by Many and Opened by Some?</h1>
+  <p data-pid="669a16">Can a key be held by many and opened by some? 43·crypt split a secret as points on a curve so that any three of five could open it and no two could. This page finds other ways to split: by remainders on several clocks (43c), with shares that are renewed and with rules of who may open written in “and” and “or”, and with pieces smaller than the file they rebuild. It deals pair keys in advance from a secret grid, turns a lock for one reader into a lock for another without opening it, and unlocks or signs with any two of three holders when nobody ever holds the whole key. Last, it signs for one member of a list without saying which, signs a message the signer never sees, and works out a keyed fingerprint for someone who will not show what goes in.</p>
+  <p class="gesture" data-pid="476153">Keep the whole key from ever sitting in one place. Split it as a sum, as points on a curve, or as remainders; let each holder work on her own piece; and join only the results, in the exponent if need be, with 43crypt3’s weights. A random number put in and taken out again, by adding, multiplying or raising to a power that can be undone, hides what one party sees without changing what the other gets.</p>
+</header>
+
+<section class="class step" data-step="43crypt71">
+  <h2 class="sthead"><span class="stno">43crypt71</span>Shares as Remainders</h2>
+  <p data-pid="ca9c44">Joy, Evita and Sarah hold the code of a safe, 100, and any two of them must be able to open it. In place of 43crypt1’s points on a curve, each gets the code’s remainder on her own clock: Joy on the clock of 11, Evita on 13, Sarah on 17. Two shares are an answer on two clocks that share nothing, and 43c2 puts it back.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two of three by remainders">
+100 \equiv 1,\ 9,\ 15 \pmod{11,\ 13,\ 17} @@ the three shares
+x \equiv 1 \ (11),\ \ x \equiv 9 \ (13) @@ Joy and Evita
+\htmlClass{new}{x \equiv 100 \pmod{143}} @@ the remainder technique (43c2)
+17 \lt 100 \lt 11 \cdot 13 @@ any two clocks reach past the code
+  </pre>
+  <p data-pid="56f72c">One share alone does not fix the code, but it narrows it. Sarah knows the code is 15 on the clock of 17 and lies between 17 and 143, so it is one of seven numbers. The fix is to hide the secret s, below a small number m₀, inside y = s + αm₀ with α chosen at random, and to share y. From here on, a <i>remainder share</i> is the remainder of such a y on a holder’s clock.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the code 3, hidden by a random α">
+m_0 = 5,\ \ \alpha = 19:\ \ y = 3 + 95 = 98 @@ y below 11 · 13
+98 \equiv 10,\ 7,\ 13 \pmod{11,\ 13,\ 17} @@ the shares
+7 \ (13),\ \ 13 \ (17) \Rightarrow y = 98 @@ Evita and Sarah (43c2)
+\htmlClass{new}{98 \equiv 3 \pmod 5} @@ the code
+y \in \{13, 30, \ldots, 132\}:\ 3, 0, 2, 4, 1, 3, 0, 2 @@ Sarah alone: y on the clock of 5
+  </pre>
+  <p data-pid="8b38ee">Remainder-share technique: <b>to let any k of n holders open a secret, give each holder the remainder of one number y on her own clock, the clocks sharing nothing in pairs, with y below the product of the k smallest clocks so that any k put it back by the remainder technique; to keep fewer than k from learning much, let y be the secret s plus a random multiple of a small clock m₀ above s, read s as y on the clock of m₀, and choose the clocks so that the product of the k smallest is far above m₀ times the product of the k − 1 largest.</b> Then the values y can take, given fewer than k shares, spread almost evenly over the clock of m₀; almost, not exactly, unlike 43crypt4.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·crypt7.1.1</span><span class="ph understand">understand</span>How do remainders on several clocks let any few holders rebuild a secret, and why must a random multiple be added before the remainders are handed out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43crypt72">
+  <h2 class="sthead"><span class="stno">43crypt72</span>Fresh Shares, and Rules of Who May Open</h2>
+  <p data-pid="c106ad">Five managers hold 43·crypt’s shares of a vault code for years. A thief who steals one share a year has three in three years. So once a year the shares are renewed: each manager deals a curve of degree 2 whose value at 0 is 0, and sends each other manager its value at her hour. Each adds the five values she gets to her share.</p>
+  <pre class="lines" data-k="ember" data-label="this page: renewing the shares">
+f(x) + g_1(x) + \cdots + g_5(x) @@ the new curve
+g_j(0) \equiv 0 \text{ for each } j @@ each dealer’s curve
+\htmlClass{new}{\text{value at } 0:\ s + 0 = s} @@ the secret is unchanged
+\text{old and new shares lie on two curves} @@ they do not mix
+  </pre>
+  <p data-pid="89093a">Claire wants a rule other than “any three”: the vault opens for Randy together with Jean or Terry. Split the code as a sum, s ≡ s₁ + s₂ on the clock, with s₁ at random, as 9·crypt’s pad split a message: neither part alone says anything. Give s₁ to Randy, and a copy of s₂ to each of Jean and Terry.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy, and Jean or Terry">
+\text{and} \to s \equiv s_1 + s_2 @@ both parts needed
+\text{or} \to \text{a copy to each} @@ either will do
+\htmlClass{new}{\text{Randy}: s_1;\ \ \text{Jean}, \text{Terry}: s_2} @@ 
+k \text{ of } n \to \text{a curve of degree } k - 1 @@ 43·crypt.8.2
+  </pre>
+  <p data-pid="36bbd1">Refresh-and-rule technique: <b>shares are renewed without changing the secret by adding to each one a share of 0 from every holder, after which old and new shares lie on different curves and do not combine; and any rule of who may open that is written with “and” and “or” is met by splitting the secret as a random sum at each “and”, handing copies at each “or”, and splitting each part again, level by level, by the rule inside it.</b> A holder named in many places of the rule holds many parts.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·crypt7.2.1</span><span class="ph understand">understand</span>How are shares renewed without changing the secret, and how is a rule of who may open, written with “and” and “or”, turned into shares?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43crypt73">
+  <h2 class="sthead"><span class="stno">43crypt73</span>A File in Pieces Smaller Than Itself</h2>
+  <p data-pid="b9beb9">Terry keeps his photograph archive on five drives and wants it safe if any two fail. Five copies take five times the space. 43·crypt’s shares are no better: a share that hides the secret is as long as the secret, as 43·crypt.8.3 sets out to prove, so five shares are five archives.</p>
+  <p data-pid="ed62ba">But the archive need not be hidden from its own drives. Cut it into blocks of three numbers on a prime clock, c₀, c₁, c₂. Each block is a curve c₀ + c₁x + c₂x², and drive i keeps its value at the hour i.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one block, five drives">
+f(x) \equiv c_0 + c_1x + c_2x^2 @@ the block is the curve
+\text{drive } i \text{ keeps } f(i),\ i = 1, \ldots, 5 @@ one number per block
+\text{any three values fix } f @@ three-points-fix (43crypt2)
+\htmlClass{new}{\text{space: } 5 \times \tfrac13 = \tfrac53 \text{ archives}} @@ against 5 for copies
+  </pre>
+  <p data-pid="12b398">Dispersal technique: <b>to store a file so that any k of n pieces rebuild it, cut it into blocks of k numbers on a prime clock above n, read each block as the coefficients of a curve of degree k − 1, and give piece i the curve’s value at the hour i; each piece is 1/k of the file, the n pieces together n/k files, the least any k-of-n plan can use.</b> No piece hides the file. To keep it secret as well, lock it first with a short key, disperse the locked file, and split only the key by 43·crypt’s curve.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·crypt7.3.1</span><span class="ph understand">understand</span>How can a file be split so that any few pieces rebuild it while each piece is only a fraction of the file, and what does such a piece fail to do that a secret share does?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43crypt74">
+  <h2 class="sthead"><span class="stno">43crypt74</span>Pair Keys Dealt in Advance</h2>
+  <p data-pid="c2517f">Sarah scatters weather stations over a field. Any two may need to talk in secret, there is no server to ask, and a station has room for only a few numbers. Before they go out, she deals them from a secret grid on the clock of 17, the same on both sides of its diagonal, so that station i holds one row and any two stations compute one key.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three stations, the clock of 17">
+D = \begin{pmatrix} 5 & 3 \\ 3 & 11 \end{pmatrix},\ \ g_i = (1, i) @@ secret, and printed
+\text{station } i \text{ holds } Dg_i = (5 + 3i,\ 3 + 11i) @@ (8, 14), (11, 8), (14, 2)
+K_{12} = 8 + 14 \cdot 2 = 36 \equiv 2 @@ station 1, with g₂
+\htmlClass{new}{K_{21} = 11 + 8 \cdot 1 = 19 \equiv 2} @@ station 2 agrees
+  </pre>
+  <p data-pid="6e43cc">The key is g_iᵀ D g_j, a number, and turning it on its side (27g1) with D the same on both sides of its diagonal gives g_jᵀ D g_i, so the two ends agree. With g_i = (1, i, …, iᵏ), station i holds a curve of degree k in the other station’s hour. Any k + 1 stations together hold k + 1 such curves and so, by three-points-fix (43crypt2) in the first hour, the whole grid: every key. Any k of them learn nothing about a key between two others, by a count like 43crypt4’s.</p>
+  <p data-pid="f15fc1">A second way needs no grid. Sarah fills a pool with P random keys and gives each station k of them at random, with the names of its keys. Two neighbours that find a name in common use that key. The chance they share none is a no-match count like 22crypt2’s, and 22crypt3’s fence bounds it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a pool of 1000, rings of 50">
+q = \tbinom{P - k}{k} \Big/ \tbinom{P}{k} @@ no key in common (4k)
+= \textstyle\prod_{i=0}^{k-1} \big(1 - \tfrac{k}{P - i}\big) \le e^{-k^2/P} @@ 1 − x ≤ e⁻ˣ (22crypt3)
+\htmlClass{new}{1 - q \approx 0.93 \ge 1 - e^{-2.5} \approx 0.92} @@ neighbours share a key
+  </pre>
+  <p data-pid="812a5b">Grid-key technique: <b>a secret grid D, the same on both sides of its diagonal, and printed lists g_i deal each holder the list Dg_i, and any two compute the same key g_iᵀ D g_j with no message at all; a grid of size k + 1 withstands any k holders pooling what they have and falls to k + 1. Keys dealt at random from a pool of P, k to each holder, give two holders a common key with chance about 1 − e^(−k²/P), which is high once k is a few times √P.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·crypt7.4.1</span><span class="ph understand">understand</span>How does a secret grid that is the same on both sides of its diagonal give every pair of holders a common key, and how many holders must pool their rows to break it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43crypt75">
+  <h2 class="sthead"><span class="stno">43crypt75</span>Re-Locking for Another Reader</h2>
+  <p data-pid="987a89">Randy is away, and Jean is to read his mail. The mail server must turn each message locked for Randy into one locked for Jean, and must not be able to read it on the way. The lock is 43r’s shared-secret technique used as a lock, as 43r.6.1 built it, on the clock of 23 with g = 2. The hour 2 has exactly 11 powers, so exponents live on the clock of 11, a prime, where every exponent but 0 can be undone (43b4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s lock, the clock of 23">
+2^{11} = 2048 = 89 \cdot 23 + 1 @@ eleven powers
+a = 3,\ \ m = 10,\ \ k = 5:\ \ 2^5 \equiv 9 @@ Randy’s secret; a fresh k
+(m \cdot g^k,\ g^{ak}) = (90,\ 2^{15}) \equiv (21,\ 16) @@ locked for Randy
+b = 7:\ \ r \equiv b\,a^{-1} \equiv 7 \cdot 4 \equiv 6 \pmod{11} @@ the re-key, made once
+  </pre>
+  <p data-pid="cd94b0">The server raises the second part to r. Since exponents live on the clock of 11, g^(ak) raised to b/a is g^(bk), which is the lock made for Jean. Jean undoes her b on the clock of 11 and divides.</p>
+  <pre class="lines" data-k="ember" data-label="this page: re-locked, and read">
+16^6 = 2^{24} \equiv 2^2 = 4 = 2^{bk} @@ the server’s one power
+b^{-1} \equiv 8:\ \ 4^8 = 2^{16} \equiv 2^5 = 9 @@ Jean finds gᵏ
+\htmlClass{new}{21 \cdot 9^{-1} \equiv 21 \cdot 18 \equiv 10} @@ the message
+  </pre>
+  <p data-pid="cb91b8">Re-lock technique: <b>with a lock (m·gᵏ, g^(ak)) on a clock where g has a prime number q of powers, the re-key r ≡ b·a⁻¹ on the clock of q turns the second part into g^(bk) by one power, so a message locked for the holder of a becomes one locked for the holder of b, and the one who re-locks sees only random-looking powers and never m.</b> This simplest form has two costs: r⁻¹ turns locks for b back into locks for a, and the server and the holder of b together find a ≡ b·r⁻¹. Later forms give the server a re-key that works one way only.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·crypt7.5.1</span><span class="ph understand">understand</span>How can a lock made for one reader be turned into a lock for another by someone who cannot read the message, and what can that someone learn if the new reader helps?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43crypt76">
+  <h2 class="sthead"><span class="stno">43crypt76</span>Unlocking by Two of Three, With No Dealer</h2>
+  <p data-pid="3c8e4f">Claire, Mike and Terry share one mailbox, and any two of them are to open it. 43·crypt needed a dealer who once knew the secret. Here nobody ever does. Each deals her own curve of degree 1 on the clock of 11, sends each of the others its value at that one’s hour, and prints g raised to her curve’s value at 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three curves, the clock of 11, g = 2 on the clock of 23">
+4 + 3x,\ \ 7 + 5x,\ \ 2 + 9x @@ one curve each
+x_i = \text{sum of the three at } i:\ \ 8,\ 3,\ 9 @@ each holder’s share
+2^4 \cdot 2^7 \cdot 2^2 \equiv 16 \cdot 13 \cdot 4 \equiv 4 @@ the printed key y
+\htmlClass{new}{y = g^{x},\ \ x \equiv 4 + 7 + 2 \equiv 2} @@ x is never written down
+  </pre>
+  <p data-pid="931dc1">A message locked for y is (gᵏ, m·yᵏ) = (18, 20). Claire and Terry, at hours 1 and 3, each raise 18 to their own share and send the result. 43crypt3’s weights at 0 for the hours 1 and 3, on the clock of 11, are 3/2 ≡ 7 and −1/2 ≡ 5. They go in the exponent: shares add, so powers multiply.</p>
+  <pre class="lines" data-k="ember" data-label="this page: opened by two">
+18^8 \equiv 16,\ \ 18^9 \equiv 12 @@ the two partial powers
+16^7 \cdot 12^5 \equiv 2 = 18^{x} = y^k @@ weights in the exponent
+\htmlClass{new}{m \equiv 20 \cdot 2^{-1} \equiv 20 \cdot 12 \equiv 10} @@ the message
+  </pre>
+  <p data-pid="b520c0">Shared-unlock technique: <b>if each of n holders deals a curve of degree t − 1 and every holder adds up the values sent to her, the sums are shares, on one curve, of a key x that nobody holds, and the product of the printed powers is gˣ; then any t holders unlock (gᵏ, m·gˣᵏ) by each sending (gᵏ) raised to her share and joining the results as powers of 43crypt3’s weights at 0, which gives gˣᵏ without x ever being put together.</b> A holder who sends a wrong power spoils the result; the checks of 43·crypt’s cellar catch her.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·crypt7.6.1</span><span class="ph understand">understand</span>How can holders make shares of a key that no one ever knows, and how do a few of them unlock with it without putting it together?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43crypt77">
+  <h2 class="sthead"><span class="stno">43crypt77</span>Signed by One of a List</h2>
+  <p data-pid="835093">Evita sits on a panel of reviewers, each with a printed key (n_i, e_i) of 43o. She wants to sign a remark so that a reader knows that someone on the panel wrote it and cannot tell who. She uses the others’ printed keys and her own home key d, and a fingerprint H of 43·comp, cut short enough to sit on every clock. With two on the panel, Evita first and Jean second:</p>
+  <pre class="lines" data-k="ember" data-label="this page: a ring of two, Evita signing">
+u \text{ at random};\ \ c_2 = H(m,\ u) @@ start just after her own place
+s_2 \text{ at random};\ \ c_1 = H(m,\ c_2 + s_2^{e_2}) @@ Jean’s place, on his clock
+s_1 \equiv (u - c_1)^{d_1} \pmod{n_1} @@ close the ring with her home key
+\htmlClass{new}{\text{signature: } (c_1,\ s_1,\ s_2)} @@ 
+  </pre>
+  <p data-pid="89b093">A reader runs round the ring from c₁: c₁ + s₁^(e₁) is u, so the next fingerprint is c₂, and from c₂ and s₂ it comes back to c₁. The ring closes. Any member could have closed it at her own place, and every s looks random, so the reader learns only that one home key was used. Closing it without any home key means finding a power that some e_i sends to a given hour, unlocking a lock never locked (43o4).</p>
+  <p data-pid="c44d3b">From here on, a <i>ring signature</i> is such a signature, and the list its ring; Evita chose the ring herself, and nobody can later say which member signed. A <i>group signature</i> adds a manager who can: the signer also locks her name for the manager. One-of-a-list technique: <b>a signer with one home key in a list of printed keys signs by starting a chain of fingerprints just after her own place, filling every other place with a random value run through that member’s printed key, and closing the chain at her place with her home key; the checker runs the chain round with printed keys only and accepts if it returns to its start, which shows that some member’s home key closed it and not which.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·crypt7.7.1</span><span class="ph understand">understand</span>How does a signature show that one member of a list signed without showing which, and why can no one outside the list make one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43crypt78">
+  <h2 class="sthead"><span class="stno">43crypt78</span>Signed by Any Two of Three</h2>
+  <p data-pid="dba964">43crypt6 said the home key itself can be split. The simplest split needs everyone: write d = d₁ + d₂ + d₃ as whole numbers, give one to each holder, and let each sign with her own part. The product of the three partial signatures is m^d, since powers add their counts (4g).</p>
+  <p data-pid="fe327f">For any two of three, Randy deals a curve with whole numbers: f(x) = d + 1000x, with 43o’s home key d = 2753 on the clock of 3233 and printed e = 17. For the hours 1 and 3 the weights at 0 are fractions with a 2 below, so he multiplies every weight by 3! = 6, and two holders reach m^(6d). Then 43b1’s gcd as a sum, 6 · 3 − 17 = 1, takes the 6 away.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy and Sarah sign m = 123">
+f(1) = 3753,\ \ f(3) = 5753 @@ their shares
+123^{3753} \equiv 3112,\ \ 123^{5753} \equiv 2868 @@ partial signatures
+6 \cdot \tfrac32 = 9,\ \ 6 \cdot (-\tfrac12) = -3 @@ weights at 0, times 6
+3112^{9} \cdot 2868^{-3} \equiv 367 = m^{6d} @@ 9 · 3753 − 3 · 5753 = 6 · 2753
+\htmlClass{new}{s \equiv 367^{3} \cdot 123^{-1} \equiv 2746} @@ and 2746¹⁷ ≡ 123
+  </pre>
+  <p data-pid="9f855d">Why the last line works: s^e = (m^(6d))^(3e) · m^(−e) = m^(6 · 3) · m^(−17) = m^(18 − 17) = m, by the two-key technique (43o1). This is 43o’s signature on 123.</p>
+  <p data-pid="40c720">Shared-signature technique: <b>split the home key d on a curve of degree t − 1 with whole numbers; each of t holders signs with her share, the partial signatures are joined as powers of the weights at 0 multiplied by Δ = n! so that the weights are whole, giving m^(Δd); and since Δ and e share nothing, aΔ + be = 1 gives the signature (m^(Δd))^a · m^b, which checks with the printed key like any other.</b> Shares as plain whole numbers give away a little of d’s size; in use the curve is dealt on the clock of the unit count, which the dealer knows and the holders do not, and the same Δ clears the weights there.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·crypt7.8.1</span><span class="ph understand">understand</span>How do a few holders of shares of a home key make one ordinary signature, and why must the weights be multiplied by a factorial first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43crypt79">
+  <h2 class="sthead"><span class="stno">43crypt79</span>Signing What the Signer Never Sees</h2>
+  <p data-pid="d7184b">Jean wants her bank to sign a coin, a number she chose at random, without the bank seeing the number, so that when the coin is spent the bank cannot tell whose it was. She multiplies the coin by a random r raised to the bank’s printed e, the bank signs that, and she divides the signature by r. The bank uses 43o’s keys: n = 3233, e = 17, d = 2753.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the coin 123, hidden by r = 7">
+7^{17} \equiv 2369,\ \ 123 \cdot 2369 \equiv 417 @@ the bank sees 417
+417^{2753} \equiv 3057 @@ the bank signs
+7^{-1} \equiv 462:\ \ 3057 \cdot 462 \equiv 2746 @@ Jean divides by r
+\htmlClass{new}{2746 = 123^{d}} @@ the bank’s signature on the coin
+  </pre>
+  <p data-pid="6f7481">Why: (m·rᵉ)^d = m^d · r^(ed) ≡ m^d · r, by the two-key technique (43o1). And 417 tells the bank nothing: for each coin m that is a unit, exactly one r gives m·rᵉ ≡ 417, since raising to e is a matching of the units. So every coin is equally likely to be behind 417.</p>
+  <p data-pid="580398">From here on, <i>blinding</i> is multiplying by rᵉ before signing, and unblinding dividing by r after. The bank signs coins of one value with one key, so it knows what it signed for. When a coin comes back, the bank checks the signature and its list of spent coins, and refuses a coin spent twice. Blind-signature technique: <b>to have m signed with the turned-key technique without the signer seeing m, send m·rᵉ for a random unit r, receive (m·rᵉ)^d, and multiply by r⁻¹ to get m^d; the signer sees a value that every m could have produced equally, so it cannot later link the signature to the request.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·crypt7.9.1</span><span class="ph understand">understand</span>How can a signer sign a message it never sees, and why does what it sees tell it nothing about the message?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43crypt710">
+  <h2 class="sthead"><span class="stno">43crypt710</span>A Keyed Fingerprint, Worked Blind or Checked by Anyone</h2>
+  <p data-pid="ccdd6f">Mike’s password is turned into a keyed fingerprint by a server, so that a copied file of fingerprints is no use without the server’s key k. His device wants the fingerprint of his password without showing it, and the server will not show k. On the clock of 23, the hour 2 has 11 powers, and the stand-in fingerprint of his password is the hour 13 = 2⁷ among them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: worked blind, exponents on the clock of 11">
+r = 3:\ \ 13^3 \equiv 12 @@ the device sends 12
+k = 4:\ \ 12^4 \equiv 13 @@ the server raises to its key
+r^{-1} \equiv 4 \pmod{11}:\ \ 13^4 \equiv 18 @@ the device takes r away
+\htmlClass{new}{18 = H(x)^k} @@ the keyed fingerprint
+  </pre>
+  <p data-pid="da4941">Since exponents live on the clock of 11, (H(x)^r)^k raised to r⁻¹ is H(x)^k. The server sees H(x)^r, which is every power of 2 but 1 alike as r runs, so it learns nothing of x. The device sees one value and that value raised to k, and k is a clock log (43r1). The final output is a fingerprint of x and H(x)^k together.</p>
+  <p data-pid="ce6c68">A keyed fingerprint can also be checked by anyone. Terry draws the order of a waiting list from each name’s keyed value, and must show he did not choose it. He uses the turned key of 43o4: the value for x is a fingerprint of σ = H(x)^d, and σ is shown beside it. Anyone checks σᵉ ≡ H(x). Raising to e is a matching, so only one σ passes, and Terry cannot pick another value.</p>
+  <p data-pid="fb35f4">Blind-and-checked technique: <b>a server with key k works out H(x)^k for a client who sends H(x)^r and raises the answer to r⁻¹ on the clock of the number of powers, so the server never sees x and the client never sees k; and a keyed value is made checkable by taking it from the signature H(x)^d of the turned-key technique, shown with it, since that signature is the only one the printed key accepts.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·crypt7.10.1</span><span class="ph understand">understand</span>How can a keyed fingerprint be worked out for a client who hides the input from a server who hides the key, and how can such a value be made one that anyone can check?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43crypt711">
+  <h2 class="sthead"><span class="stno">43crypt711</span>Moves to Watch Out For</h2>
+  <p data-pid="08949a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{one remainder share hides the secret}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it narrows the secret to a few values unless a random multiple of m₀ is added first (43crypt71)
+\text{and} \to \text{copies};\ \text{or} \to \text{a sum}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the other way round: a sum needs every part, a copy needs any one (43crypt72)
+\text{a dispersed piece is a third, so it hides two thirds}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; dispersal hides nothing; lock first and split only the key (43crypt73)
+\text{the re-key alone lets the server read}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it gives only powers; with the new reader’s key it gives the old key (43crypt75)
+\text{partial powers joined: } d_1^{\,w_1} + d_3^{\,w_3}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; shares add, so the powers multiply: d₁^(w₁) · d₃^(w₃) (43crypt76)
+\text{unblind by dividing by } r^e\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the signature carries r^(ed) ≡ r, so divide by r (43crypt79)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·crypt7.11.1</span><span class="ph understand">understand</span>Which move above joins partial powers by adding, and why does the exponent force a product instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">43·crypt7.12.1</span><span class="tagq">do</span>Deal two-of-three remainder shares of a small secret with a random multiple added, rebuild it from each pair of shares, and list what each single share leaves possible.</div>
+  <div class="chq"><span class="chid">43·crypt7.12.2</span><span class="tagq">make</span>Make shares for a rule that needs one holder from each of two teams, or else a named holder together with any two others, and count how many parts each holder keeps.</div>
+  <div class="chq"><span class="chid">43·crypt7.12.3</span><span class="tagq">converse</span>The re-lock technique turns locks for one reader into locks for another. Turn it round: if a server can re-lock in both directions, must the two readers’ secret powers be linked in a way the server can see, and what would a re-key that works one way only have to avoid?</div>
+  <div class="chq"><span class="chid">43·crypt7.12.4</span><span class="tagq">edge</span>In the shared-unlock technique, a holder sends a wrong partial power. Say what the others rebuild, and find what each holder must print at the start so that every partial power can be checked without showing a share.</div>
+  <div class="chq"><span class="chid">43·crypt7.12.5</span><span class="tagq">open</span>A ring signature hides the signer in its list. Can a ring signature be as short as an ordinary one, whatever the size of the list? Say what is known, and what a short one would have to give up.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r43crypt6.html">← 43·crypt6 · can a chip keep a key safe and prove what it runs?</a><a href="r43math.html">43·math · can every pattern of lamps be switched off? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="205b9f">Remainder shares are <b>secret sharing using the Chinese remainder</b> rule: the plain form is the <b>Mignotte scheme</b>, the form with a random multiple the <b>Asmuth and Bloom scheme</b>. Renewing shares is <b>proactive secret sharing</b>; a rule of who may open is an <b>access structure</b>, and building it from “and” and “or” is the <b>monotone formula</b> construction. Pieces smaller than the file are <b>information dispersal</b>, an <b>erasure code</b> of the <b>Reed and Solomon</b> kind. The secret grid is <b>Blom’s scheme</b>, and the random rings from a pool are <b>random key predistribution</b> for <b>wireless sensor networks</b>. Re-locking is <b>proxy re-encryption</b>, and this form is <b>bidirectional</b>. Unlocking by any t holders is <b>threshold decryption</b>, and making a key nobody holds is <b>distributed key generation</b>; the lock is <b>ElGamal</b>. A signature by one of a list is a <b>ring signature</b>, one with a manager a <b>group signature</b>, and one by any t holders a <b>threshold signature</b>; the factorial trick is from <b>threshold RSA</b>. Blinding gives a <b>blind signature</b>, and coins signed blind are <b>digital cash</b> or <b>ecash</b>, with <b>double spending</b> caught by the list of spent coins. A keyed fingerprint worked blind is an <b>oblivious pseudorandom function</b> (OPRF), and one anyone can check a <b>verifiable random function</b> (VRF).</p>
+  <h3>Who said it first</h3>
+  <p data-pid="a0cf47">Maurice Mignotte published remainder shares in 1983, and Charles Asmuth and John Bloom their form the same year. Amir Herzberg, Stanisław Jarecki, Hugo Krawczyk and Moti Yung gave renewed shares in 1995. Mitsuru Ito, Akira Saito and Takao Nishizeki showed in 1987 that every rule of who may open can be met, and Josh Benaloh and Jerry Leichter built shares from formulas in 1988. Michael Rabin described information dispersal in 1989. Rolf Blom gave the grid in 1984, and Laurent Eschenauer and Virgil Gligor the random rings in 2002. Matt Blaze, Gerrit Bleumer and Martin Strauss gave the re-lock in 1998. Yvo Desmedt and Yair Frankel described threshold unlocking in 1989, and Torben Pedersen key making with no dealer in 1991. Ronald Rivest, Adi Shamir and Yael Tauman named ring signatures in 2001; the chain of fingerprints here is the form of Masayuki Abe, Miyako Ohkubo and Koutarou Suzuki in 2002. David Chaum and Eugène van Heyst gave group signatures in 1991. Victor Shoup gave the factorial trick for threshold RSA in 2000. David Chaum gave blind signatures in 1982. Silvio Micali, Michael Rabin and Salil Vadhan defined checkable random functions in 1999, and Michael Freedman, Yuval Ishai, Benny Pinkas and Omer Reingold blind keyed ones in 2005.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

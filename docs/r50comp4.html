@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>50·comp4 · How Does a Bass Line Carry the Harmony?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r50comp3.html">← 50·comp3 how are chords named and swapped?</a><a href="r50comp5.html">next: 50·comp5 how do long cycles of beats fit together? →</a></p>
+  <div class="tags"><span class="tag vcls">machine learning and AI</span><span class="tag comp">50·comp4 · computing</span></div>
+  <h1>How Does a Bass Line Carry the Harmony?</h1>
+  <p data-pid="958ac9">How does a bass line carry the harmony? A tune states chords by the notes it leans on (50g3), and the lowest note decides how a chord is heard (50i4). So the lowest part carries much of the harmony on its own. This page makes a bass part from a chord chart by rule, reads figures written over a bass, fills the gap between two chords with a chord on each bass step, holds one bass note while the chords above it change, chooses chords for a bare tune, builds a piece on a short repeated bass, and derives a second voice from a tune by rule.</p>
+  <p class="gesture" data-pid="d6f3b3">The bass is a run (50g1) that states sets. Put a chord’s root on the strong places and the chord is heard; put steps between roots and the motion is heard; hold one note and every chord above it is heard against it. Each rule on this page says which notes go on the strong places and what fills the weak ones.</p>
+</header>
+
+<section class="class step" data-step="50comp41">
+  <h2 class="sthead"><span class="stno">50comp41</span>A Bass Part by Rule</h2>
+  <p data-pid="beedc0">Mike plays bass in a country band. The chart gives a bar of home, 0, 4, 7, then a bar of the way back, 7, 11, 2 (50i1), then home again. On beats one and three of each bar he plays a low note; on beats two and four the guitar plays the chord, short. Before each new chord he walks to its root.</p>
+  <p data-pid="4ae71b">Beats one and three are the strong places of a bar of four (50m2). From here on, a <i>walk-in</i> is a short run of steps, on the weak places at the end of a stretch, that arrives on the next chord’s root as the next stretch begins.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s two bars">
+\text{bar 1, home: } 0,\ \ast,\ 7,\ \ast @@ root, chord, fifth, chord
+\text{bar 2, way back: } 7,\ \ast,\ 9,\ 11 @@ root, chord, then a walk-in
+\htmlClass{new}{\text{bar 3: } 0 \text{ on beat one}} @@ the walk-in arrives on the root
+  </pre>
+  <p data-pid="a7eea5">Bass-pattern technique: <b>from a chord chart, put each chord’s root on the strongest place of its stretch and its fifth on the next strong place, leave the weak places to the chord or to rests, and before each change of chord walk by steps toward the next root so that it arrives on a strong place.</b> When one chord lasts several bars, swapping root and fifth keeps the bass moving with no new chord.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·comp4.1.1</span><span class="ph understand">understand</span>Which notes of a chord does a bass part put on the strong places, and how does it arrive on the next chord’s root?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50comp42">
+  <h2 class="sthead"><span class="stno">50comp42</span>Figures Over a Bass</h2>
+  <p data-pid="07fad5">Sarah plays keyboard from an old part that shows only a bass line, with small numbers over some notes. Over a bass E she reads 6: play the notes a third and a sixth above E, in the key. Over a G she reads nothing: play a third and a fifth above it.</p>
+  <p data-pid="0b5530">The figures are gap numbers counted in letters up from the bass (50comp23), with the key’s notes understood. No figure means a fifth and a third. From here on, a chord <i>stands on</i> whichever of its notes is lowest: on its root, on its third or on its fifth. The figures say which, as 50i4 asked.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>figures</th><th>notes above the bass</th><th>the chord stands on</th></tr>
+    <tr><th>5 3, or none</th><td>third, fifth</td><td>its root</td></tr>
+    <tr><th>6</th><td>third, sixth</td><td>its third</td></tr>
+    <tr><th>6 4</th><td>fourth, sixth</td><td>its fifth</td></tr>
+    <tr><th>7</th><td>third, fifth, seventh</td><td>its root, added note on top</td></tr>
+    <tr><th>6 5</th><td>third, fifth, sixth</td><td>its third, with added note</td></tr>
+    <tr><th>4 3</th><td>third, fourth, sixth</td><td>its fifth, with added note</td></tr>
+  </table></div>
+  <p data-pid="fd0b90">A stock answer harmonises a bass that climbs the scale from home to home, one chord per step. Home and the fifth place carry plain chords; the others carry chords standing on a third or a fifth.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the climbing bass, by place">
+1,\ 5,\ 8:\ 5\ 3 @@ plain chords
+3,\ 6:\ 6 @@ chords on their thirds
+4,\ 7:\ 6\ 5 @@ added-note chords on their thirds
+\htmlClass{new}{2:\ 6\ 4\ 3} @@ the way back with added note, on its fifth
+  </pre>
+  <p data-pid="b1d79c">Figure technique: <b>read each figure over a bass note as a gap number counted in letters up from that note, fill in the key’s notes at those gaps, and read the figures back as which note of the chord is lowest; for a bass climbing or falling through the scale, a stock chord per step gives a ready harmony.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·comp4.2.1</span><span class="ph understand">understand</span>What do the figures over a bass note count, and how do they say which note of the chord is lowest?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50comp43">
+  <h2 class="sthead"><span class="stno">50comp43</span>A Chord on Every Bass Step</h2>
+  <p data-pid="1a633a">Joy’s song goes from home, 0, 4, 7, to the away chord, 5, 9, 0, and the bass would leap from 0 to 5. She fills the gap: the bass walks down the key, 0, 11, 9, 7, 5, and on each bass note she plays a chord that holds it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s walk down">
+0:\ 0,4,7 @@ home
+11:\ 7,11,2 @@ the way back, on its third
+9:\ 9,0,4 @@ the minor chord on place 6
+7:\ 0,4,7 @@ home, on its fifth
+\htmlClass{new}{5:\ 5,9,0} @@ away, arrived at by steps
+  </pre>
+  <p data-pid="7c9941">From here on, a <i>passing chord</i> is a chord set on a bass note between two chords, chosen so that it holds that bass note, and placed on a weaker place than the chords it joins. It is 50g3’s passing note, made into a chord: the ear hears the bass step from one chord to the next, and the chords between as the road.</p>
+  <p data-pid="d03fe3">Passing-chord technique: <b>to fill the gap between two chords, walk the bass by steps of the key from one root to the other and set on each step a chord that holds that step, keeping the new chords on weaker places than the two they join.</b> A walk down from home toward the away chord or the minor chord on place 6 is so common that it has its own name.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·comp4.3.1</span><span class="ph understand">understand</span>How is a passing chord chosen for each step of the bass, and why does the ear hear the steps and not the chords between?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50comp44">
+  <h2 class="sthead"><span class="stno">50comp44</span>One Note Held Under Changing Chords</h2>
+  <p data-pid="05d58c">Evita ends a piece in the key with home at 0 by holding a low 7 for four bars while her right hand plays home, away, way back, home. Some of those chords hold the 7; one rubs against it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s held 7">
+7 \in \{0,4,7\} @@ belongs
+7 \notin \{5,9,0\} @@ rubs: two hours from 5 and from 9
+7 \in \{7,11,2\} @@ belongs
+\htmlClass{new}{7 \in \{0,4,7\}} @@ the rub has closed
+  </pre>
+  <p data-pid="40d587">From here on, a <i>held bass</i> is one bass note kept while the chords above it change. For each chord, ask whether the held note is a member of its set (2e8). A member sounds smooth. A stranger rubs, and the rub is a flag that the next chord holding the note closes (50j5).</p>
+  <p data-pid="f7b860">Held-bass technique: <b>hold one bass note under a run of chords and mark, for each chord, whether the held note belongs to its set; held on home it fixes the key while the chords wander, and held on the fifth place it keeps the way back open until home arrives.</b> The held note may also sit at the top or in the middle of the texture, and the same marking applies.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·comp4.4.1</span><span class="ph understand">understand</span>How is each chord above a held bass marked, and what does holding the bass on home do that holding it on the fifth place does not?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50comp45">
+  <h2 class="sthead"><span class="stno">50comp45</span>Choosing Chords for a Tune</h2>
+  <p data-pid="5fb593">Randy has a tune and no chords. On the strong beat of each of its four bars the tune sings 4, 5, 2, 0, in the key with home at 0. For each, he lists the key’s chords that hold it.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>tune note</th><th>chords that hold it</th></tr>
+    <tr><th>4</th><td>I (0, 4, 7), iii (4, 7, 11), vi (9, 0, 4)</td></tr>
+    <tr><th>5</th><td>IV (5, 9, 0), ii (2, 5, 9), V with added note (7, 11, 2, 5)</td></tr>
+    <tr><th>2</th><td>V (7, 11, 2), ii (2, 5, 9)</td></tr>
+    <tr><th>0</th><td>I (0, 4, 7), IV (5, 9, 0), vi (9, 0, 4)</td></tr>
+  </table></div>
+  <p data-pid="143e3a">Then he chooses a path. A root move of five or seven hours is strong, as the way back moves home (50i1); a move of two hours is weaker. The last two bars should be way back, then home (50i3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: three paths through the lists">
+I,\ IV,\ V,\ I:\ 0 \to 5 \to 7 \to 0 @@ moves of 5, 2, 5 hours
+I,\ ii,\ V,\ I:\ 0 \to 2 \to 7 \to 0 @@ moves of 2, 5, 5 hours
+\htmlClass{new}{vi,\ ii,\ V,\ I:\ 9 \to 2 \to 7 \to 0} @@ all strong, but home only at the end
+  </pre>
+  <p data-pid="598f5d">How often the chord changes is a second choice. From here on, the <i>change rate</i> is how many chords a stretch carries per bar. One chord a bar is calm; two a bar near the close quicken the pull home.</p>
+  <p data-pid="7cc827">Harmonising technique: <b>for each strong place of a tune, list the key’s chords whose sets hold the tune note, then choose a path through the lists that prefers root moves of five or seven hours and ends way back, then home; set the change rate no faster than the tune needs, and faster toward the close.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·comp4.5.1</span><span class="ph understand">understand</span>How are chords chosen for each strong note of a tune, and what decides between the many paths that fit?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50comp46">
+  <h2 class="sthead"><span class="stno">50comp46</span>A Short Bass, Repeated</h2>
+  <p data-pid="870eb6">Jean’s piece rests on a bass four bars long that falls by steps in the minor key with home at 0: 0, 10, 8, 7. It sounds again and again. Above it, each pass changes: first a plain tune, then quicker notes, then a second voice against the first.</p>
+  <p data-pid="81aeec">From here on, a <i>repeated bass</i> is a short bass run that sounds over and over, and each sounding is a <i>pass</i>. Since the bass fixes the chords, each pass is a variation that keeps the chords (50o3). Jean’s tune above is five bars long, so tune and bass start together only now and then.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two lengths against each other">
+\text{bass } 4 \text{ bars, tune } 5 \text{ bars} @@ two counts
+\operatorname{lcm}(4, 5) = 20 @@ the meeting technique (50y1)
+\htmlClass{new}{\text{together again after } 20 \text{ bars}} @@ five passes of the bass, four of the tune
+  </pre>
+  <p data-pid="fb65b8">Repeated-bass technique: <b>build a piece on a short bass, or a short figure, that repeats unchanged, and vary what sits above it on each pass; the bass fixes the chords of every pass, and a tune of another length slides against it until the two lengths meet.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·comp4.6.1</span><span class="ph understand">understand</span>What does a repeated bass fix, what may change on each pass, and when does a tune of another length line up with it again?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50comp47">
+  <h2 class="sthead"><span class="stno">50comp47</span>A Second Voice by Rule</h2>
+  <p data-pid="a43644">Terry writes a second voice for a slow tune without choosing a single note by hand. He takes the home chord, 0, 4, 7, and under each tune note sets the nearest note of that chord strictly below it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s rule">
+\text{tune: } 2,\ 4,\ 5,\ 7,\ 9 @@ 
+\text{below: } 0,\ 0,\ 4,\ 4,\ 7 @@ nearest of 0, 4, 7 below
+\htmlClass{new}{\text{gaps: } 2,\ 4,\ 1,\ 3,\ 2} @@ rough and smooth, all by rule
+  </pre>
+  <p data-pid="f1dcae">An older rule copies the tune a fixed gap below, a fourth or a fifth. In a key a fourth is counted in letters, and on the white keys one fourth is six hours, not five (50comp23). So the rule carried exceptions: the lower voice held its note rather than make the gap of six, and the voices began and ended on one note. A third rule runs a voice a sixth below the tune, turning to an octave at each phrase’s end, with a middle voice a fourth below the tune.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one fourth is not like the others">
+\text{tune } 0:\ \text{a fourth below is } 7 @@ five hours
+\text{tune } 11:\ \text{a fourth below is } 5 @@ six hours
+\htmlClass{new}{\text{the rule holds the lower voice}} @@ the exception
+  </pre>
+  <p data-pid="8a3837">Rule-voice technique: <b>derive a second voice from a tune by a stated rule, either the nearest note of a fixed chord above or below each tune note, or a fixed gap below each tune note, and state the exceptions where the rule would make an unwanted gap, chiefly the gap of six and the ends of phrases.</b> Voices moving side by side a fourth or fifth apart fuse (50h4); these rules want that thick sound, and pay its cost on purpose.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·comp4.7.1</span><span class="ph understand">understand</span>How is a second voice derived from a tune by rule, and why does a rule of a fixed gap need exceptions?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50comp48">
+  <h2 class="sthead"><span class="stno">50comp48</span>Moves to Watch Out For</h2>
+  <p data-pid="c56cb4">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the root on every beat, and nothing else}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal, but the fifth on the next strong place and a walk-in to each root carry the motion (50comp41)
+\text{figure } 6 \text{ means six hours above}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; figures count letters up from the bass, with the key’s notes understood (50comp42)
+\text{passing chords on the strong places}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; passing chords sit on weaker places than the chords they join (50comp43)
+\text{a held bass that rubs is wrong}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the rub opens a flag that the next chord holding the note closes (50comp44)
+\text{any chord that holds each note will do}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; choose the path too: strong root moves, then way back and home at the end (50comp45)
+\text{a fourth below is always five hours}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; in a key a fourth counts letters, and one of them is six hours (50comp47)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·comp4.8.1</span><span class="ph understand">understand</span>Which move above counts a figure in hours, and what does a figure over a bass count instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">50·comp4.9.1</span><span class="tagq">do</span>Write a bass part by the root-and-fifth rule for a chart of three chords, with a walk-in to each new root, and mark the strong places.</div>
+  <div class="chq"><span class="chid">50·comp4.9.2</span><span class="tagq">make</span>Make a repeated bass of your own, write three passes above it, and say what each pass keeps and what it changes.</div>
+  <div class="chq"><span class="chid">50·comp4.9.3</span><span class="tagq">converse</span>A chord standing on its third is figured with a third and a sixth. Decide whether every figure of a third and a sixth names a chord standing on its third, and find the case that tests it.</div>
+  <div class="chq"><span class="chid">50·comp4.9.4</span><span class="tagq">edge</span>In a major key, find a held bass note that belongs to none of the home, away and way-back chords, and say what holding it does to the sense of home.</div>
+  <div class="chq"><span class="chid">50·comp4.9.5</span><span class="tagq">open</span>Choosing chords for a tune by rule gives many answers that pass. Propose a way to score them that matches what listeners prefer, and say how you would test it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r50comp3.html">← 50·comp3 · how are chords named and swapped?</a><a href="r50comp5.html">50·comp5 · how do long cycles of beats fit together? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="8f8e7f">A bass part is a <b>bassline</b>; root and fifth in turn is an <b>alternate bass</b>, and with the chord on the weak beats it is <b>oom-pah</b> or boom-chick; a walk-in is an <b>approach</b> or <b>walk-up</b>, and steps on every beat make a <b>walking bass</b>. Figures are <b>figured bass</b> or <b>thoroughbass</b>, played as the <b>basso continuo</b>; a chord standing on its root, third or fifth is in <b>root position</b>, <b>first inversion</b> or <b>second inversion</b>, and a seventh chord on its added note is in <b>third inversion</b>; the stock chord per step is the <b>rule of the octave</b>, and bass-only exercises for learning to fill them in are <b>partimenti</b>. A passing chord is a <b>passing chord</b>, and the walk down from home is a <b>walkdown</b>. A held bass is a <b>pedal point</b>, on home a <b>tonic pedal</b>, on the fifth place a <b>dominant pedal</b>, at the top an <b>inverted pedal</b>; a note held through a whole piece is a <b>drone</b>. Choosing chords for a tune is <b>harmonization</b>, and the change rate is <b>harmonic rhythm</b>. A repeated bass is a <b>ground bass</b> or <b>basso ostinato</b>, any repeated figure an <b>ostinato</b>, a falling four-note minor ground a <b>lament bass</b>, and forms built on grounds include the <b>passacaglia</b> and the <b>chaconne</b>. The nearest-chord-note voice is <b>tintinnabuli</b>, the tune its M-voice and the chord voice its T-voice; the fixed gap below is <b>parallel organum</b>, and sixths with a middle fourth and octaves at the ends are <b>fauxbourdon</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="b0cb8d">Figured bass grew up around 1600; Lodovico Viadana printed a continuo part in 1602. François Campion published the rule of the octave in 1716. Teachers in Naples trained players with partimenti through the 1700s, and Fedele Fenaroli’s were widely printed. Henry Purcell wrote a celebrated aria over a falling ground in Dido and Aeneas, about 1689, and Johann Pachelbel’s Canon in D runs over a ground of eight notes. Maurice Ravel’s Boléro of 1928 repeats one rhythm throughout. Parallel organum is described in the treatise Musica enchiriadis, about 900; fauxbourdon appears in the 1420s and 1430s, Guillaume Du Fay among its first users. Arvo Pärt made tintinnabuli his method from 1976, beginning with Für Alina. Merle Travis made alternate-bass guitar picking famous in the 1940s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·math7 · How Do You Solve a Game?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42math6.html">← 42·math6 how do you pair everyone up best?</a><a href="r42math8.html">next: 42·math8 how does chance prove something exists? →</a></p>
+  <div class="tags"><span class="tag vcls">games and strategy</span><span class="tag math">42·math7 · mathematics</span></div>
+  <h1>How Do You Solve a Game?</h1>
+  <p data-pid="7208af">How do you solve a game? 4math labelled positions won or lost from the end, and 4math8 found four outcomes when the two players move differently, with a promise that rung 42 would build finer numbers. This page builds them: a value that says who is ahead and by how many moves, and that adds when games are played side by side. The same values turn out to be numbers, a new kind that holds the reals and more. Then come games that never end, played on a graph; a finger game solved by mixing (42h); and three checks for plans in a game tree: change one fork at a time, swap chances over whole plans for chances at each fork, and throw out plans that fail when hands tremble.</p>
+  <p class="gesture" data-pid="be0d51">Solve the small parts and add. A game is the list of what each player can move to; a sum of games is played one part per move; and a game against its own mirror is lost by whoever moves first, because the second player copies. For games of chance and plans, check the smallest change: one column, one fork, one tremble.</p>
+</header>
+
+<section class="class step" data-step="42math71">
+  <h2 class="sthead"><span class="stno">42math71</span>A Position Worth a Number of Moves</h2>
+  <p data-pid="4d3bd6">Joy and Randy play on drawings of sticks standing on the ground. Joy may cut a blue stick, Randy a red one, and anything no longer joined to the ground falls away. Whoever cannot cut loses. A lone blue stick is one spare move for Joy. A blue stick with a red one on top is worth less.</p>
+  <pre class="lines" data-k="ember" data-label="this page: blue below, red on top">
+\text{Joy cuts blue: all falls} \to 0 @@ nothing left
+\text{Randy cuts red: one blue left} \to 1 @@ a spare move for Joy
+G = \{0 \mid 1\} = \tfrac12 @@ between, and simplest
+\htmlClass{new}{G + G + (\text{one red}) = \tfrac12 + \tfrac12 - 1 = 0} @@ whoever moves first loses
+  </pre>
+  <p data-pid="66db02">From here on, Joy is Left and Randy Right, and a game is written {left options | right options}, each option a game. The <i>sum</i> of two games is both side by side, a move being made in one of them; the <i>mirror</i> −G swaps the players’ roles. G = 0 when the second player wins, G > 0 when Left wins whoever starts, G < 0 when Right does; otherwise the first player wins. These are 4math8’s four outcomes.</p>
+  <p data-pid="daac0e">Value technique: <b>two games have the same value exactly when their difference G + (−H) is a win for the second player; values add when games are played side by side, so the outcome of a sum is read from the sum of its parts’ values.</b> G + (−G) is always 0: the second player copies each move in the other part. That copying is the pairing strategy behind many proofs that a game is lost for the player to move.</p>
+  <p data-pid="7b120a">In a game of dominoes on a grid, Left lays them upright and Right flat. One upright pair of cells is {0 | } = 1, a spare move for Left. A square of two by two is {1 | −1}: whoever moves first gains a move, a hot game, the swing of 5math54. When the two players always have the same options, every value is a heap of 4math3: the take-away games, skittles, the golden two-heap game (8math6) and the chocolate game (4math9) are this case.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math7.1.1</span><span class="ph understand">understand</span>When do two games have the same value, and why does a game played side by side with its own mirror always lose for the player who moves first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math72">
+  <h2 class="sthead"><span class="stno">42math72</span>Numbers Built From Games</h2>
+  <p data-pid="14a4fe">Joy’s values 0, 1, ½ are numbers, and so is every stick drawing of one colour per stick. Build numbers the same way, day by day, as pairs of sets of numbers already made, each left one below each right one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the first days">
+\{\ \mid\ \} = 0 @@ day 0
+\{0 \mid\ \} = 1,\ \ \{\ \mid 0\} = -1 @@ day 1
+\{1 \mid\ \} = 2,\ \ \{0 \mid 1\} = \tfrac12,\ \ \{-1 \mid 0\} = -\tfrac12 @@ day 2
+\{0 \mid \tfrac12\} = \tfrac14,\ \ \{\tfrac12 \mid 1\} = \tfrac34 @@ day 3
+\htmlClass{new}{\{0, 1, 2, \ldots \mid\ \} = \omega,\ \ \{0 \mid 1, \tfrac12, \tfrac14, \ldots\} = \tfrac{1}{\omega}} @@ the first endless day
+  </pre>
+  <p data-pid="013c75">From here on, a <i>built number</i> is a game {L | R} in which every option is a built number and every left option is below every right option. x ≤ y means no left option of x is at least y and no right option of y is at most x. Simplest-number technique: <b>the value of a built number {L | R} is the number born on the earliest day that lies above every left option and below every right option; among whole numbers that is the one nearest 0, and among fractions with a power of two below, the one with the smallest power.</b></p>
+  <p data-pid="7cca07">Every finite day makes fractions with a power of two below. On the first endless day each real number α appears as {those fractions below α | those above α}: 8a’s cut (8a3), with α itself taken out. The same day brings ω, above every whole number, and 1/ω, above 0 and below every positive fraction. Built numbers add, take away and multiply, and they keep every rule of a field (27a3).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math7.2.1</span><span class="ph understand">understand</span>How is the value of a built number found from its left and right options, and how do the real numbers appear among the built numbers?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math73">
+  <h2 class="sthead"><span class="stno">42math73</span>Games That Never End</h2>
+  <p data-pid="fd45f2">Mike and Sarah move a counter along one-way links of a small map, forever. Mike moves from a and c, Sarah from b, and each link pays Mike a gain, perhaps below 0. Mike wants the long-run average gain high, Sarah low.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the map and its cycles">
+a \to b: 3,\ a \to c: 1,\ b \to a: -4,\ b \to c: 0,\ c \to a: 1 @@ the links
+a \to c \to a:\ \tfrac{1 + 1}{2} = 1 @@ Mike’s safe loop
+a \to b \to a:\ \tfrac{3 - 4}{2} = -\tfrac12 @@ Sarah’s answer to b
+a \to b \to c \to a:\ \tfrac{3 + 0 + 1}{3} = \tfrac43 @@ Sarah would not allow it
+\htmlClass{new}{\text{value from } a = 1} @@ Mike always goes to c
+  </pre>
+  <p data-pid="e70788">From here on, a <i>fixed-dot plan</i> chooses at each dot one link out, whatever happened before. Once both play fixed-dot plans the counter runs into a cycle and goes round it forever, and the long-run average is the cycle’s average. In a <i>colour game</i> each dot has a whole-number colour, and one player wins when the largest colour seen again and again is even.</p>
+  <p data-pid="22fbcc">Fixed-dot technique: <b>in an endless game on a finite map, played for the long-run average or for the largest colour seen again and again, each player has a best plan that is a fixed-dot plan, and the game has a value as in 42h2; so with one player’s plan fixed, the other faces a one-player search for the cycle best for them.</b> A colour game becomes an average game by paying each dot a gain that grows so fast with its colour that the largest colour on a cycle decides the sign of its average. No recipe of polynomial cost is known for either game, though a winner’s plan is quick to check (41now2).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math7.3.1</span><span class="ph understand">understand</span>What is a fixed-dot plan, and why does an endless game on a finite map reduce to choosing cycles once one player’s plan is fixed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math74">
+  <h2 class="sthead"><span class="stno">42math74</span>The Finger Game</h2>
+  <p data-pid="41e5f6">Joy and Mike each show one or two fingers and at the same time call how many the other will show. If exactly one calls right, that player wins the total number of fingers shown; otherwise nobody wins. Each has four plans: (show, call).</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>Joy \ Mike</th><th>1, 1</th><th>1, 2</th><th>2, 1</th><th>2, 2</th></tr>
+    <tr><th>1, 1</th><td>0</td><td>2</td><td>−3</td><td>0</td></tr>
+    <tr><th>1, 2</th><td>−2</td><td>0</td><td>0</td><td>3</td></tr>
+    <tr><th>2, 1</th><td>3</td><td>0</td><td>0</td><td>−4</td></tr>
+    <tr><th>2, 2</th><td>0</td><td>−3</td><td>4</td><td>0</td></tr>
+  </table></div>
+  <p data-pid="34d35e">Mirror-grid technique: <b>when swapping the players turns the grid into its own negative, M = −Mᵀ, the value is 0; a mix is best exactly when it earns at least 0 against every column, and since each column gives one condition of the first degree in the chances, the best mixes are found by solving a few inequalities.</b> If the value were v, the column player could use the row player’s best mix and hold the row player to −v; so v ≤ −v and likewise −v ≤ v.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy mixes (1, 2) and (2, 1)">
+\text{chance } p \text{ on } (1, 2),\ 1 - p \text{ on } (2, 1) @@ the two middle rows
+\text{against } (1, 1):\ -2p + 3(1 - p) = 3 - 5p \ge 0 @@ p at most 3/5
+\text{against } (2, 2):\ 3p - 4(1 - p) = 7p - 4 \ge 0 @@ p at least 4/7
+\text{against the middle columns: } 0 @@ 
+\htmlClass{new}{\tfrac47 \le p \le \tfrac35 \Rightarrow \text{value } 0 \text{ guaranteed}} @@ never show one and call one
+  </pre>
+  <p data-pid="c025bb">The grid is four by four, so 42h3’s indifference technique does not apply as it stands: inside the range, a best mix earns more than 0 against a column the other player should not use.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math7.4.1</span><span class="ph understand">understand</span>Why is the value of a game whose grid is its own negative under swapping the players always zero, and how are its best mixes found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math75">
+  <h2 class="sthead"><span class="stno">42math75</span>Checking a Plan One Fork at a Time</h2>
+  <p data-pid="5bbae1">Evita and Joy run 23econ’s two cafés, week after week, with next week counting δ against this week. Each follows the forever-rule of 23econ3: high while both have been high, cut forever after any cut. A plan names a move at every fork, even forks the plan itself never reaches, such as the week after a cut.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one change, at each kind of fork">
+\text{no cut yet: keep } \tfrac{3}{1 - \delta},\ \text{cut once } 5 + \tfrac{\delta}{1 - \delta} @@ no gain when δ ≥ ½ (23econ3)
+\text{after a cut: rule } \tfrac{1}{1 - \delta},\ \text{high once } 0 + \tfrac{\delta}{1 - \delta} @@ never a gain
+\htmlClass{new}{\text{forever-rule: best from every fork when } \delta \ge \tfrac12} @@ 
+\text{copy-rule, after a lone cut: } \tfrac{5}{1 - \delta^2} \text{ against forgiving } \tfrac{3}{1 - \delta} @@ 23econ5’s echo
+\htmlClass{new}{\text{forgiving gains when } \delta > \tfrac23} @@ the copy-rule fails there
+  </pre>
+  <p data-pid="5274bd">One-change technique: <b>in a game in turns that is finite, or endless with each later week counted down by a δ below 1, a plan for every player is best from every fork exactly when no player gains, at any fork, by changing her move there alone and then following her plan.</b> If a longer change gains, so does one that stops after finitely many forks, since far weeks count little. If no single change gains, undo a finite change from its last changed fork back, one fork at a time, as in last-move-first (4econ2): no undoing loses, so the change gained nothing.</p>
+  <p data-pid="ec85b2">So 4econ4’s empty threat is caught by one change at one fork, and an endless rule is checked at each kind of fork, not along every endless path.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math7.5.1</span><span class="ph understand">understand</span>Why is it enough to test single changes at single forks to show that a plan is best from every fork, and what does counting the future down have to do with it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math76">
+  <h2 class="sthead"><span class="stno">42math76</span>Chances at Each Fork, and Hands That Tremble</h2>
+  <p data-pid="261916">Jean’s game has two forks for her: in or out, and, if she went in and a coin came up heads, up or down. She mixes whole plans: (in, up) with chance ½, (in, down) ¼, (out, up) ¼. Randy suggests she flip at each fork instead.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s plans">
+P(\text{in}) = \tfrac12 + \tfrac14 = \tfrac34 @@ plans that reach the fork and go in
+P(\text{up} \mid \text{in}) = \tfrac{1/2}{3/4} = \tfrac23 @@ among plans that reach the second fork
+\text{out } \tfrac14,\ \ \text{in, up } \tfrac34 \cdot \tfrac23 = \tfrac12,\ \ \text{in, down } \tfrac14 @@ each end as before
+\htmlClass{new}{\text{same chances of every end}} @@ 
+  </pre>
+  <p data-pid="ad5bab">Fork-chance technique: <b>when every player remembers all she knew and did, every mix of whole plans has a plan of chances at each fork that gives every end the same chance: at each fork, the chance of a move is the weight of plans that reach the fork and take that move, over the weight of plans that reach it.</b> A player who forgets where she is, as on a road with two like turnings, can need the mix of whole plans.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>Sarah \ Mike</th><th>left</th><th>right</th></tr>
+    <tr><th>top</th><td>1, 1</td><td>0, 0</td></tr>
+    <tr><th>bottom</th><td>0, 0</td><td>0, 0</td></tr>
+  </table></div>
+  <p data-pid="0363f3">Both (top, left) and (bottom, right) are equilibria (42h4): against right, Sarah gets 0 whatever she does. But let Mike’s hand tremble, so that left is played with some small chance, and top beats bottom. Tremble technique: <b>keep only equilibria that are the limit of equilibria of the games in which every choice must be played with at least a small chance, as that chance shrinks to 0; such equilibria exist in every finite game, and none uses a choice that is never better and sometimes worse than another.</b> Unlike 30econ410’s trembling replies, where a mistake is likelier the less it costs, here every mistake has the same small floor.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math7.6.1</span><span class="ph understand">understand</span>When can a mix of whole plans be replaced by chances at each fork, and why does a small tremble rule out an equilibrium that uses a weakly beaten choice?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math77">
+  <h2 class="sthead"><span class="stno">42math77</span>Moves to Watch Out For</h2>
+  <p data-pid="43e1ca">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\{0 \mid 1\} = 1 \text{, since Joy has a move}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the value lies between the options and is the simplest number there, one half (42math71)
+\{1 \mid -1\} = 0 \text{, the options cancel}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it is a hot game that the first player wins; 0 means the second player wins (42math71)
+\text{the first links of the counter decide the average}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only the cycle it settles into counts in the long run (42math73)
+\text{best mix in the finger game makes every column equal}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it needs only at least 0 against each column; one column earns more inside the range (42math74)
+\text{check every endless path of changes}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; with later weeks counted down, single changes at single forks are enough (42math75)
+\text{every equilibrium survives trembles}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; an equilibrium resting on a weakly beaten choice falls when the other hand trembles (42math76)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math7.7.1</span><span class="ph understand">understand</span>Which move above mistakes a hot game for a game worth nothing, and how would playing it against its mirror show the difference?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·math7.8.1</span><span class="tagq">do</span>In a game where each player removes only pieces of their own colour, find the values of a few small positions of your choice, and check one of them by playing it against its mirror.</div>
+  <div class="chq"><span class="chid">42·math7.8.2</span><span class="tagq">make</span>Make a small map for an endless average game in which the best fixed-dot plan for one player depends on where the counter starts, and find the value from each dot.</div>
+  <div class="chq"><span class="chid">42·math7.8.3</span><span class="tagq">converse</span>Every built number is a game. Find a game that is not a built number, say why, and say which outcome it has.</div>
+  <div class="chq"><span class="chid">42·math7.8.4</span><span class="tagq">edge</span>The one-change technique needs later moves counted down. Build an endless game with no counting down in which no single change gains but a plan is still not best.</div>
+  <div class="chq"><span class="chid">42·math7.8.5</span><span class="tagq">open</span>No recipe of polynomial cost is known for colour games. Say what such a recipe would have to do on a map of many dots and colours, and why checking a winner’s plan is easier.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42math6.html">← 42·math6 · how do you pair everyone up best?</a><a href="r42math8.html">42·math8 · how does chance prove something exists? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="8c1584">The stick game is <b>Blue-Red Hackenbush</b>, the dominoes game <b>Domineering</b>, and the theory of their values <b>combinatorial game theory</b>, with Left and Right as its players. {L | R} is <b>Conway notation</b>; a mirror is the <b>negative</b> of a game, a game the first player wins is <b>fuzzy</b>, and {1 | −1}, written ±1, is a <b>hot game</b> whose heat is its <b>temperature</b>. Copying is the <b>Tweedledum and Tweedledee</b> or <b>mirror strategy</b>, a <b>pairing strategy</b>. A heap of n has the value <b>∗n</b>, a <b>nimber</b>. Built numbers are the <b>surreal numbers</b>, their day the <b>birthday</b>, and the simplest-number technique the <b>simplicity rule</b>; ω is the first infinite <b>ordinal</b>, and 1/ω an <b>infinitesimal</b>. The endless games are <b>mean-payoff games</b> and <b>parity games</b>; a fixed-dot plan is a <b>positional</b> or <b>memoryless strategy</b>, and the result that such plans suffice is <b>positional determinacy</b>. The finger game is two-finger <b>Morra</b>; a grid that is its own negative under swapping the players is a <b>symmetric zero-sum game</b>, M a <b>skew-symmetric matrix</b>. A plan best from every fork is a <b>subgame perfect equilibrium</b>, and the one-change technique the <b>one-shot deviation principle</b>. Chances at each fork are a <b>behavioural strategy</b>, remembering all is <b>perfect recall</b>, and the fork-chance technique is <b>Kuhn’s</b> result; the road with two like turnings is the <b>absent-minded driver</b>. A tremble-proof equilibrium is a <b>trembling hand perfect equilibrium</b>, and a choice never better and sometimes worse is <b>weakly dominated</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="37b35f">John Conway built the values and the surreal numbers in the early 1970s, set out in <i>On Numbers and Games</i> (1976); Donald Knuth gave them their name in his story <i>Surreal Numbers</i> (1974). Elwyn Berlekamp, Conway and Richard Guy wrote <i>Winning Ways for Your Mathematical Plays</i> (1982), with Hackenbush. Göran Andersson invented Domineering about 1973, and Martin Gardner described it in 1974. Andrzej Ehrenfeucht and Jan Mycielski showed that average games on graphs have values with fixed-dot plans in 1979. Allen Emerson and Charanjit Jutla, and Andrzej Mostowski, proved that colour games have fixed-dot winners in 1991; Uri Zwick and Mike Paterson studied the average games’ cost in 1996, and Cristian Calude, Sanjay Jain, Bakhadyr Khoussainov, Wei Li and Frank Stephan found a recipe of nearly polynomial cost for colour games in 2017. Morra was played in ancient Rome. Harold Kuhn proved the fork-chance technique in 1953. Reinhard Selten defined plans best from every fork in 1965 and tremble-proof equilibria in 1975; David Blackwell’s work on choice over time in 1965 gave the one-change technique for counted-down games. Michele Piccione and Ariel Rubinstein posed the absent-minded driver in 1997.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

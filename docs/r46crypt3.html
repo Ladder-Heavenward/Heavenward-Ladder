@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>46·crypt3 · How Is a Safe Handshake Designed?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r46crypt2.html">← 46·crypt2 how does a shared ledger stay cheap and honest?</a><a href="r46crypt4.html">next: 46·crypt4 how do you hide who is talking to whom? →</a></p>
+  <div class="tags"><span class="tag vcls">protocols and authentication</span><span class="tag crypt">46·crypt3 · cryptography</span></div>
+  <h1>How Is a Safe Handshake Designed?</h1>
+  <p data-pid="c1555d">How is a safe handshake designed? 46crypt built one handshake, the web’s padlock, around a server that signs its half. This page is about how such handshakes are designed in general. Each protocol below is written as a ladder of messages, as 46d wrote the three messages that open a connection, and each comes with the one design rule that makes it safe: put a fresh number and the names of both parties inside every locked or signed part, commit before you reveal, sign both powers, never let a password be tested away from the line, and step keys forward so that a stolen key reads neither past nor later messages.</p>
+  <p class="gesture" data-pid="175048">Read each message of a ladder and ask two things of every locked or signed part: who could have made it, and when. A part that does not say who it is from, who it is for, and that it is fresh can be taken for something it is not. Then ask what a listener who records everything could test at leisure, and what a thief who steals a key today could open.</p>
+</header>
+
+<section class="class step" data-step="46crypt31">
+  <h2 class="sthead"><span class="stno">46crypt31</span>A Ticket From the Key Office</h2>
+  <p data-pid="d1e06d">At Claire’s college every computer shares one long-term key with a key office, and with nobody else. Claire’s laptop wants to talk to the file store. Neither holds a key for the other. The key office makes a fresh session key and sends it to both, by way of Claire.</p>
+  <p data-pid="70a50b">From here on, {x}_K means x locked under key K, by a lock with a tag (27·crypt2), so that nobody without K can read it or change it unseen. K_C is the key Claire shares with the office, K_F the file store’s, n_C a fresh number Claire picks, and k the session key.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the five messages">
+C \to \text{office}:\ C, F, n_C @@ who, with whom, fresh
+\text{office} \to C:\ \{n_C, F, k, t\}_{K_C} @@ with a ticket t inside
+t = \{k, C\}_{K_F} @@ only the file store can open it
+C \to F:\ t;\ \ F \to C:\ \{n_F\}_k @@ the file store’s fresh number
+\htmlClass{new}{C \to F:\ \{n_F - 1\}_k} @@ Claire shows she holds k
+  </pre>
+  <p data-pid="fc7b74">Claire’s fresh number n_C, locked inside the office’s reply, tells her the reply is new, as 17crypt31’s fresh question did. The name F inside tells her which party the key is for. The file store has neither: as first written, the ticket says who k is for but carries nothing fresh of the file store’s own, so the file store cannot tell a ticket made today from one made a year ago, and an old session key that ever leaks stays useful.</p>
+  <p data-pid="23ccda">The fix puts something fresh that the file store can check inside the ticket: a time and a lifetime, read against the file store’s clock, or the file store’s own fresh number, sent to the office first. With times, Claire logs in once, gets a ticket for the office itself, and uses it all day to fetch tickets for each service, without typing her password again.</p>
+  <p data-pid="e04020">Fresh-inside technique: <b>a session key handed out by a trusted office is safe only if every party receives it inside a part locked with its own long-term key that also holds the names of both parties and something fresh that party can check, its own fresh number or a current time; a party given nothing fresh of its own cannot tell a new key from an old one.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·crypt3.1.1</span><span class="ph understand">understand</span>What must each party find inside the locked part that carries a session key, and why is a ticket with no fresh mark of its own not enough for the party that receives it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46crypt32">
+  <h2 class="sthead"><span class="stno">46crypt32</span>Every Locked Reply Names Its Sender</h2>
+  <p data-pid="d8d05e">Claire and Jean each have a public lock key: anyone can lock a message for Jean under J, and only Jean can open it (43o). They want to prove to each other that each is present, using fresh numbers and no office.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three messages, as first written">
+C \to J:\ \{n_C, C\}_J @@ Claire’s fresh number, and her name
+J \to C:\ \{n_C, n_J\}_C @@ Jean returns it, with her own
+C \to J:\ \{n_J\}_J @@ Claire returns Jean’s
+\htmlClass{new}{J \to C:\ \{n_C, n_J, J\}_C} @@ the fixed second message
+  </pre>
+  <p data-pid="a3e01b">The second message, as first written, does not say who sent it. Claire knows only that someone who read n_C answered. If Claire is in more than one run at once, she cannot tell which run this reply belongs to, and a reply made for another run can be taken for Jean’s. Adding Jean’s name inside the lock closes that: Claire checks that the name is the one she started with.</p>
+  <p data-pid="8af63b">Three short messages are already too many to check by eye. Missing names like this one are found by programs that try every way the messages of several runs can be combined, and a designer who adds both names everywhere leaves such a program nothing to find of this kind.</p>
+  <p data-pid="cad446">Name-both technique: <b>every locked or signed message in a handshake should name, inside the locked or signed part, who sends it and who it is for, so that it cannot be read as part of any other run; this is 17crypt32’s rule, that every answer says who gives it, applied to every message.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·crypt3.2.1</span><span class="ph understand">understand</span>Why must a locked reply name its sender inside the lock, and what can go wrong when it names only the fresh numbers?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46crypt33">
+  <h2 class="sthead"><span class="stno">46crypt33</span>Halves Sent in Turn</h2>
+  <p data-pid="9e66ed">Joy and Randy have swapped public lock keys over a line they fear has a device in the middle, which may have put its own keys in place of theirs (44crypt4). Each has a short message the other would recognise: Joy asks about something only Randy would know, and Randy answers.</p>
+  <p data-pid="a360d1">They lock each message whole, and then send it in two halves. Joy sends the first half of hers. Randy, on receiving it, sends the first half of his. Then Joy sends her second half, and Randy his. A half alone cannot be unlocked: the lock is built so that every bit of the message depends on both halves.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the four sends">
+J \to R:\ \text{first half of } \{m_J\}_R @@ not readable yet
+R \to J:\ \text{first half of } \{m_R\}_J @@ sent before reading anything
+J \to R:\ \text{second half};\ \ R \to J:\ \text{second half} @@ now both unlock
+\htmlClass{new}{\text{a middle device must send a half before it can read one}} @@ so it must invent
+  </pre>
+  <p data-pid="c11b67">A device in the middle holding Joy’s first half cannot read it, so it cannot relock Joy’s true message for Randy. To keep Randy talking it must send him a first half now, of a message it has to make up. When the real words arrive they do not match, and Randy’s answer to the wrong question shows it.</p>
+  <p data-pid="de5bab">Halves technique: <b>if each side must send the first half of its locked message before it receives the other side’s second half, and a half alone cannot be unlocked, a device in the middle must commit to a message before it can read the one it replaces; this protects only messages whose content the other side can check, such as a question only the true partner can answer or a voice it knows, and proves nothing about a message the other side could not judge.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·crypt3.3.1</span><span class="ph understand">understand</span>Why does sending each locked message in two halves force a device in the middle to commit to a guess, and what must the messages contain for that to protect anyone?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46crypt34">
+  <h2 class="sthead"><span class="stno">46crypt34</span>Both Powers Signed</h2>
+  <p data-pid="9c9fde">Mike and Sarah want a fresh shared key, as 43r2 makes one, and each wants to be sure the other is at the far end. Each has a signing key and a checking key that the other already trusts, as 46crypt3 vouches for them. 46crypt2 had only the server sign; here both sign.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three messages">
+M \to S:\ g^x @@ Mike’s fresh power
+S \to M:\ g^y,\ \{\text{Sig}_S(g^y, g^x, M)\}_k @@ k made from g^{xy}
+M \to S:\ \{\text{Sig}_M(g^x, g^y, S)\}_k @@ Mike signs both, and names Sarah
+\htmlClass{new}{\text{each checks the other’s signature over both powers}} @@ and that it opened under k
+  </pre>
+  <p data-pid="31d6e8">Each signature covers both powers, so a device in the middle that put its own power in place of either one would need a signature it cannot make. Each signature names the party it is meant for, so it cannot be carried into a run with someone else. And each is locked under k, which shows that its signer has worked out the same key: a party who could only copy a signature could not lock it under a key it does not have.</p>
+  <p data-pid="59d30b">x and y are fresh each time and wiped after, so 46crypt5’s rule holds: a signing key stolen years later opens no recorded talk, since it only ever signed and never locked the key.</p>
+  <p data-pid="376a57">Both-signed technique: <b>in a key exchange, let each side sign both powers, its own and the other’s, with the name of the party it is talking to, and send the signature locked under the new key; then each knows who is at the other end, that the other holds the same key, and that past sessions stay closed if a signing key is later stolen.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·crypt3.4.1</span><span class="ph understand">understand</span>Why must each side sign both powers, and what does sending the signature locked under the new key add?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46crypt35">
+  <h2 class="sthead"><span class="stno">46crypt35</span>A Password That Cannot Be Tested Away</h2>
+  <p data-pid="a7986d">Sarah’s home router lets her phone in with a short password, the kind a person can remember. The obvious way: the router sends a fresh question, and the phone answers with a scramble of the question and the password (17crypt31).</p>
+  <p data-pid="6ecbea">That is fine for a long key and wrong for a short password. A listener who records one question and its answer can try every likely password on its own machine, as fast as it likes, with nobody to count the tries; 43comp7’s slow fingerprints only slow this down. From here on, a password is <i>tested away from the line</i> when a recording alone lets each guess be checked.</p>
+  <p data-pid="04c4f7">The fix is to make the password shape the exchange itself. Take a prime clock and make the base from the password: g is the square of a fingerprint of the password. Then run 43r2’s exchange with that base, and confirm the key with a tag each way.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the clock of 23, the password’s fingerprint 5">
+g = 5^2 \equiv 2 @@ the base, from the password
+\text{phone: } a = 3,\ 2^3 = 8;\ \ \text{router: } b = 4,\ 2^4 = 16 @@ the powers sent
+16^3 = 4096 \equiv 2,\ \ 8^4 = 4096 \equiv 2 @@ one shared hour
+\htmlClass{new}{\text{every guess of base fits } 8 \text{ for some power}} @@ the recording tests nothing
+  </pre>
+  <p data-pid="fa1598">A listener sees only powers of an unknown base, and for every guessed password some power gives each hour it saw, so a recording rules out none. A device in the middle can test one guess per live run, by taking part with that guess and seeing whether the tags match, and the router counts those runs and slows or stops them after a few. Other designs reach the same end: one locks each sent power under the password, and one lets the router keep only a power of a salted fingerprint of the password, so that a stolen copy of the router’s store is not itself a password (17crypt33).</p>
+  <p data-pid="aae3b9">No-testing technique: <b>run a password login as a key exchange in which the password shapes the base or locks the powers, so that every message a listener sees fits every password equally; then each guess needs a live run, which the other side can count and limit, and the shared key is confirmed by a tag each way before anything else is sent.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·crypt3.5.1</span><span class="ph understand">understand</span>Why can a short password be tested from a recording of a plain question and answer, and what must be true of every message a listener sees for that to stop?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46crypt36">
+  <h2 class="sthead"><span class="stno">46crypt36</span>Keys That Step Forward</h2>
+  <p data-pid="4db8ec">Evita and Terry message each other on their phones for years. A phone can be lost or copied. Evita wants a key stolen from her phone today to open neither the messages already sent nor, once she and Terry have each sent another reply, the messages to come.</p>
+  <p data-pid="93a8c1">From here on, a <i>step</i> is a one-way function F, a keyed fingerprint (22crypt52), that turns a chain key into the next chain key and a message key. Each message is locked under its own message key, and each key is wiped as soon as it is used. A thief who copies chain key c_5 can work forward but not back.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one chain">
+c_{i+1} = F(c_i, 1),\ \ m_i = F(c_i, 2) @@ the step
+m_i \text{ locks message } i;\ \text{wipe } c_i, m_i @@ after use
+c_5 \text{ stolen: } m_5, m_6, \ldots \text{ follow} @@ forward is easy
+\htmlClass{new}{m_4 \text{ needs } F \text{ run backwards}} @@ the past stays locked
+  </pre>
+  <p data-pid="a5c9d1">The chain alone heals nothing: the thief can follow it for ever. So every reply also carries a fresh power on a clock, and each side mixes the new shared hour into a root key that starts a new chain. A thief who copied the phone’s keys but does not sit in the middle of every message misses the fresh secret power, and after the next round trip the chains are ones the thief cannot reach.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a reply turns the ratchet">
+\text{Terry sends } g^{y_2} \text{ with his reply} @@ fresh, secret y₂
+r_2 = F(r_1, g^{x_1 y_2}) @@ a new root
+\text{new chain from } r_2 @@ old chain keys wiped
+\htmlClass{new}{\text{a thief without } y_2 \text{ or } x_1 \text{ loses the thread}} @@ forward secrecy, and healing
+  </pre>
+  <p data-pid="6420de">Ratchet technique: <b>step a chain key forward by a one-way function for every message and wipe each key after use, so that a stolen key opens no earlier message; and mix a fresh key-exchange power into the root on every reply, so that a thief who stole the keys but cannot see the fresh secret is shut out again after one round trip.</b> 22crypt53 stepped keys down a tree for one device; here two parties step together and keep mixing in fresh secrets.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·crypt3.6.1</span><span class="ph understand">understand</span>Why does stepping a key forward by a one-way function protect earlier messages, and what does mixing in a fresh power on every reply add?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46crypt37">
+  <h2 class="sthead"><span class="stno">46crypt37</span>Moves to Watch Out For</h2>
+  <p data-pid="8f10ac">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a fresh number for one side is enough}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; every party needs something fresh of its own inside the part locked to it (46crypt31)
+\text{the fresh numbers came back, so it is my partner}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the reply must also name who sent it, inside the lock (46crypt32)
+\text{send the whole locked message at once}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; send halves in turn, so a middle device must commit before it can read (46crypt33)
+\text{sign only your own power}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; sign both powers and the partner’s name, and lock the signature under the new key (46crypt34)
+\text{answer a fresh question with the password}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a recording lets every guess be tested away from the line; let the password shape the exchange (46crypt35)
+\text{one session key for the whole conversation}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; step keys forward and mix in a fresh power on every reply (46crypt36)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·crypt3.7.1</span><span class="ph understand">understand</span>Which move above trusts a reply because it returns the right fresh numbers, and what else must the reply carry inside its lock?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">46·crypt3.8.1</span><span class="tagq">do</span>Write a ladder of messages for a handshake of your own, and for every locked or signed part say who could have made it, who it is for, and what in it is fresh.</div>
+  <div class="chq"><span class="chid">46·crypt3.8.2</span><span class="tagq">make</span>Make a small prime clock and a password fingerprint, run the password-shaped exchange, and check that a recorded power fits every base the listener might guess.</div>
+  <div class="chq"><span class="chid">46·crypt3.8.3</span><span class="tagq">converse</span>A protocol that names both parties inside every locked part cannot have its messages carried into another run. Decide whether naming both parties is enough on its own, and say what else a safe handshake needs.</div>
+  <div class="chq"><span class="chid">46·crypt3.8.4</span><span class="tagq">edge</span>Say what stepping keys forward gives when a thief can read every message as it passes for as long as it likes, and what it still protects.</div>
+  <div class="chq"><span class="chid">46·crypt3.8.5</span><span class="tagq">open</span>Programs that try every way messages can be combined have found missing names in printed protocols. Say what such a program must be told about the parties and the messages, and what it could still miss.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r46crypt2.html">← 46·crypt2 · how does a shared ledger stay cheap and honest?</a><a href="r46crypt4.html">46·crypt4 · how do you hide who is talking to whom? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="cad4b8">The key office is a <b>key distribution center</b> or <b>trusted third party</b>, and its five messages the <b>Needham-Schroeder symmetric-key protocol</b>; the missing freshness is the <b>Denning-Sacco</b> problem, fixed with <b>timestamps</b>, and <b>Otway-Rees</b> is a cousin with the receiver’s fresh number. The ticket for the office itself is <b>Kerberos</b>’s <b>ticket-granting ticket</b>, and logging in once for many services <b>single sign-on</b>. Fresh numbers are <b>nonces</b>. The three public-key messages are the <b>Needham-Schroeder public-key protocol</b>, and the name added to the second is <b>Lowe’s fix</b>, giving the <b>Needham-Schroeder-Lowe</b> protocol; the program that tried every combination was the <b>FDR</b> model checker, and the field is <b>formal verification of security protocols</b>. Halves sent in turn is the <b>interlock protocol</b>. Both powers signed and the signature locked under the new key is the <b>Station-to-Station</b> (STS) protocol; proving the key is held is <b>key confirmation</b>, both sides proving who they are <b>mutual authentication</b>, and the whole an <b>authenticated key exchange</b>. A password that cannot be tested away from the line is the aim of <b>password-authenticated key exchange</b> (PAKE), and testing from a recording is an <b>offline dictionary attack</b>; the base made from the password is <b>SPEKE</b>, the powers locked under the password <b>encrypted key exchange</b> (EKE), and the router keeping a power of a salted fingerprint the <b>Secure Remote Password</b> protocol (SRP), an <b>augmented PAKE</b>. Keys that step forward are a <b>ratchet</b>: the chain is a <b>symmetric-key ratchet</b> built on a <b>key derivation function</b>, the fresh powers a <b>Diffie-Hellman ratchet</b>, and the two together the <b>Double Ratchet</b> algorithm of the <b>Signal Protocol</b>; past messages staying locked is <b>forward secrecy</b>, and healing after a theft <b>post-compromise security</b> or <b>break-in recovery</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="514618">Roger Needham and Michael Schroeder published both protocols in 1978. Dorothy Denning and Giovanni Sacco pointed out the missing freshness and proposed timestamps in 1981. Dave Otway and Owen Rees gave their protocol in 1987. Kerberos was built at MIT in the 1980s, and its fifth version was written up as an internet standard in 1993 and again in 2005. Gavin Lowe found the missing name in the public-key protocol with a model checker in 1995. Ronald Rivest and Adi Shamir gave the interlock protocol in 1984. Whitfield Diffie, Paul van Oorschot and Michael Wiener gave Station-to-Station in 1992. Steven Bellovin and Michael Merritt gave encrypted key exchange in 1992, David Jablon gave SPEKE in 1996, and Thomas Wu gave SRP in 1998. Trevor Perrin and Moxie Marlinspike designed the Double Ratchet in 2013, building on the Off-the-Record messaging of Nikita Borisov, Ian Goldberg and Eric Brewer from 2004.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

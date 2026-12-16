@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>40·comp14 · How Do You Test and Measure a Program?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r40comp13.html">← 40·comp13 can a program be built from folds and pipes?</a><a href="r40comp15.html">next: 40·comp15 how do you keep a large program easy to change? →</a></p>
+  <div class="tags"><span class="tag vcls">programming languages</span><span class="tag comp">40·comp14 · computing</span></div>
+  <h1>How Do You Test and Measure a Program?</h1>
+  <p data-pid="b9866c">How do you test and measure a program? 40comp3 said that tests try rows of an endless table and that the share of lines and branches they reach can be counted. This page chooses the rows. It writes a test before the code and stands in for slow parts; lists every case of a rule in a table and shows each condition doing its work; covers every pair of settings in far fewer runs than every combination; and tests a program with no known right answers by a relation between runs. Then it measures: the paths and words of a program, the effort it will take, the longest a run can take, the fastest the machine allows, and where the time goes. It uses 4k’s counting, 19b’s tables in which each row and column holds each member once, 40b’s flow charts, 17’s logs and powers, 38comp3’s log paper and 40d’s pile of calls.</p>
+  <p class="gesture" data-pid="e2659b">Count before you choose. Count the conditions and the combinations, then cover what matters, pairs or single flips, with as few runs as the count allows. Where answers are unknown, test a relation that must hold. And measure by counts and bounds: arrows less boxes for paths, a power of size for effort, the costliest path for time, the lower of two lines for speed, and the share of samples for where the time goes.</p>
+</header>
+
+<section class="class step" data-step="40comp141">
+  <h2 class="sthead"><span class="stno">40comp141</span>A Test Before the Code</h2>
+  <p data-pid="09733b">Joy is to write the routine that prices a parcel by weight band. Before writing it, she writes a test: a parcel of half a kilogram costs 2. It fails, since there is no routine. She writes the least code that passes: give back 2. Then a second test, three kilograms cost 5, fails, and the least code that passes both needs a test of the weight. With both passing, she tidies the code, and runs the tests again to be sure nothing changed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cycle">
+\text{write a test; see it fail} @@ it tests something
+\text{write the least code that passes} @@ no more than asked
+\text{tidy; every test still passes} @@ the tests guard the tidying
+\htmlClass{new}{\text{repeat with the next test}} @@ 
+  </pre>
+  <p data-pid="a33d71">The price routine asks a rates service far away, which is slow and sometimes down. In a test, a stand-in takes its place. From here on, a <i>canned stand-in</i> gives fixed answers, and a <i>recording stand-in</i> also notes every call made to it, so the test can check that the service was asked once, for the right zone.</p>
+  <p data-pid="a9b954">Test-first technique: <b>write a test and see it fail, write the least code that makes it pass, tidy while every test passes, and repeat; where the code calls a slow or missing part, put in a stand-in that gives fixed answers, or one that records the calls so the test can check them.</b> Seeing the test fail first shows that it can fail.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp14.1.1</span><span class="ph understand">understand</span>Why is a test written and seen to fail before the code, and how do stand-ins that give fixed answers and stand-ins that record calls each help?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp142">
+  <h2 class="sthead"><span class="stno">40comp142</span>Every Rule in a Table</h2>
+  <p data-pid="f47cde">Mike’s library lends a book when the borrower is a member and either has paid every fine or owes only a small one. Three conditions give 2 × 2 × 2 = 8 rows (4k6), one for each setting, and the table says for each whether to lend. From here on, a <i>rule table</i> lists every setting of the conditions with its action; drawing conditions as dots joined by and, or and not to the actions gives the same table.</p>
+  <p data-pid="8a4657">Testing every row of a big table is too dear: ten conditions give 1024 rows. 40comp35 counted branches taken each way. A stronger aim needs each condition taken both ways and each outcome reached; stronger still, each condition must be shown to change the outcome alone, the others held fixed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: member and (paid or small)">
+T,\ T,\ F \to \text{lend} @@ the base
+F,\ T,\ F \to \text{no} @@ member alone flips it
+T,\ F,\ F \to \text{no} @@ paid alone flips it
+T,\ F,\ T \to \text{lend} @@ small alone flips it
+\htmlClass{new}{4 \text{ tests, not } 8} @@ one more than the conditions
+  </pre>
+  <p data-pid="a46bd6">Rule-table technique: <b>list every setting of a rule’s conditions with its action, then choose tests so that each condition takes both values and each outcome is reached, or, more strictly, so that each condition is shown to change the outcome while the others are held fixed; for n conditions the strict aim usually needs about n + 1 tests, not 2ⁿ.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp14.2.1</span><span class="ph understand">understand</span>How is a rule with several conditions written as a table, and how can a few tests show that each condition really changes the outcome?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp143">
+  <h2 class="sthead"><span class="stno">40comp143</span>Every Pair in Far Fewer Runs</h2>
+  <p data-pid="c6f165">Randy tests a booking form on 3 browsers, 3 systems and 3 languages: 27 combinations (4k6). Most faults need only two settings to meet, a browser with a language, say. Each two of the three settings make 9 pairs. A table in which each row and each column holds each member once (19b) covers all of them in 9 runs: the row is the browser, the column the system, the entry the language.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th></th><th>system 1</th><th>system 2</th><th>system 3</th></tr>
+    <tr><th>browser 1</th><td>a</td><td>b</td><td>c</td></tr>
+    <tr><th>browser 2</th><td>b</td><td>c</td><td>a</td></tr>
+    <tr><th>browser 3</th><td>c</td><td>a</td><td>b</td></tr>
+  </table></div>
+  <p data-pid="81b87e">Every browser meets every system once, at one cell; every browser meets every language once, along its row; every system meets every language once, down its column. The entry in row i and column j, counting from 0, is the remainder (4j7) of i + j on dividing by 3. A fourth setting with 3 values can ride on a second such table, the remainder of i + 2j, which meets every entry of the first exactly once; 9 runs then cover every pair of four settings, against 81 combinations.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four settings of three values">
+3^4 = 81 @@ every combination
+\text{each pair of settings: } 3 \times 3 = 9 @@ every pair
+\htmlClass{new}{9 \text{ runs cover every pair}} @@ two tables that meet once
+  </pre>
+  <p data-pid="1831e6">Pairs technique: <b>when most faults need only two settings to meet, test every pair of values of every two settings rather than every combination; a table in which each row and column holds each value once covers every pair of three settings in as many runs as one pair needs, and further tables that meet it, and each other, once in every cell carry further settings at no extra runs.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp14.3.1</span><span class="ph understand">understand</span>Why can every pair of settings be covered with far fewer runs than every combination, and how does a table in which each row and column holds each value once do it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp144">
+  <h2 class="sthead"><span class="stno">40comp144</span>Checking a Relation Between Runs</h2>
+  <p data-pid="17abfa">Sarah writes a routine for the sine. For most inputs there is no table of right answers to test against. But 21’s sine obeys sin(π − x) = sin x for every x, so she runs the routine twice, on x and on π − x, and checks that the answers agree to within rounding (8comp6). She does it for thousands of random x. A disagreement proves a fault without knowing either right answer.</p>
+  <pre class="lines" data-k="ember" data-label="this page: relations between runs">
+\sin(\pi - x) = \sin x @@ the sine
+\text{sort a shuffle} = \text{sort the list} @@ a sort
+\text{narrower search} \subseteq \text{wider search} @@ a search engine
+\htmlClass{new}{\text{a broken relation: a fault, no answer key needed}} @@ 
+  </pre>
+  <p data-pid="05e79c">From here on, a <i>run relation</i> is a law that ties the outputs of two or more runs on related inputs. As with 40comp31’s two compilers, a relation that fails proves a fault, and one that holds proves nothing: a routine giving 0 for every input passes the sine’s relation.</p>
+  <p data-pid="1f2093">Run-relation technique: <b>when right answers are unknown, run the program on inputs tied by a known law and check that the outputs obey the law; a broken law proves a fault, while a kept one shows only that this fault was not found, so several relations, each ruling out different wrong programs, are used together.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp14.4.1</span><span class="ph understand">understand</span>How can a program be tested when nobody knows its right answers, and what does a relation that holds fail to show?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp145">
+  <h2 class="sthead"><span class="stno">40comp145</span>Counting Paths and Words</h2>
+  <p data-pid="8c9d2c">Terry’s routine has a choice and a loop. Drawn as 40b’s flow chart it has 6 boxes and 7 arrows. Every path from start to end is built from a few of them: the number of paths needed so that every other path is made from them is arrows less boxes plus 2. Each choice and each loop test adds one, so for a program of 40b’s shapes the count is the number of tests plus 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one choice, one loop">
+\text{boxes: test A, P, Q, test B, body, end} @@ 6
+A{\to}P,\ A{\to}Q,\ P{\to}B,\ Q{\to}B @@ 
+B{\to}\text{body},\ \text{body}{\to}B,\ B{\to}\text{end} @@ 7 arrows
+\htmlClass{new}{7 - 6 + 2 = 3 = 2 \text{ tests} + 1} @@ three paths to test
+  </pre>
+  <p data-pid="c6bf75">Why that count is the number of independent paths is carried by rung 42; here it serves as a count of how many tests reach every way through, and a warning when a routine grows too many. A second count weighs the words: n distinct operations and names in all, N uses in all, and a size of N log₂ n bits (17g4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: x ← a + b · a">
+\text{operations } \leftarrow, +, \cdot;\ \text{names } x, a, b @@ n = 6
+3 + 4 = 7 \text{ uses} @@ N = 7
+\htmlClass{new}{7 \log_2 6 \approx 18.1 \text{ bits}} @@ the word size
+  </pre>
+  <p data-pid="c3e1c6">Path-count technique: <b>a routine drawn as a flow chart of boxes and arrows needs arrows less boxes plus 2 paths from which all its paths are made, which for a program of sequence, choice and repetition is the number of tests plus 1; and its words are weighed as the number of uses times log₂ of the number of distinct operations and names.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp14.5.1</span><span class="ph understand">understand</span>How is the number of paths through a routine counted from its flow chart, and why does each choice or loop add one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp146">
+  <h2 class="sthead"><span class="stno">40comp146</span>Guessing the Effort</h2>
+  <p data-pid="7ffd32">Claire’s team is asked how long a booking site will take. Lines of code do not exist yet, so they count what the site must do: the kinds of input, output, question and stored file, each weighted by how much work its kind usually takes. From here on, the weighted total is the site’s <i>job count</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a job count">
+6 \text{ inputs} \times 4 = 24 @@ 
+4 \text{ outputs} \times 5 = 20;\ 3 \text{ questions} \times 4 = 12 @@ 
+2 \text{ files} \times 10 = 20;\ 1 \text{ link} \times 7 = 7 @@ 
+\htmlClass{new}{\text{job count } 83} @@ typical weights
+  </pre>
+  <p data-pid="1fecfa">Past projects show effort growing as a power of size with an exponent a little above 1 (17g): doubling the size more than doubles the work, since more people must keep in step. For one common fit, effort in person-months is 2.4 times the size in thousands of lines to the power 1.05.</p>
+  <pre class="lines" data-k="ember" data-label="this page: ten thousand lines">
+2.4 \times 10^{1.05} \approx 26.9 @@ person-months
+2^{1.05} \approx 2.07 @@ double size: more than double effort
+\text{weeks: least } 4,\ \text{likeliest } 6,\ \text{most } 14 @@ one task
+\htmlClass{new}{\tfrac{4 + 4 \times 6 + 14}{6} = 7;\ \text{spread} \approx \tfrac{14 - 4}{6}} @@ weighted to the likeliest
+  </pre>
+  <p data-pid="9a4491">Effort technique: <b>size a project before it is written by a weighted count of what it must do, turn size into effort by a power a little above 1 fitted to past projects, and for each task weight the likeliest time four times against the least and the most, dividing by six, with a sixth of the range as its spread.</b> Every such fit holds only for projects like the ones it was fitted to.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp14.6.1</span><span class="ph understand">understand</span>How is the effort of a program estimated before it is written, and why does doubling the size more than double the effort?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp147">
+  <h2 class="sthead"><span class="stno">40comp147</span>The Longest a Run Can Take</h2>
+  <p data-pid="119de2">Jean’s boiler controller must finish its valve check before its next turn, and 17comp41’s share test takes each task’s running time as given. The longest run seen in testing will not do: some input not tried may take longer. So the time is bounded shape by shape, as 40f proved promises shape by shape.</p>
+  <pre class="lines" data-k="ember" data-label="this page: cycles, shape by shape">
+\text{steps in a row: add, here } 5 @@ 
+\text{choice: test} + \text{the costlier branch} @@ 2 + 25, not 2 + 10
+\text{loop at most } 8: 8 \times (2 + 15) + 2 @@ the last test fails
+\htmlClass{new}{5 + 27 + 138 = 170 \text{ cycles}} @@ never more
+  </pre>
+  <p data-pid="8ba9af">Every loop needs a known most number of turns, which 40g3’s falling number supplies. And each instruction’s time must be its longest: where 39comp’s cache may miss, a miss is assumed unless it is proved a hit. So the bound is safe and usually loose. From here on, a routine’s <i>time ceiling</i> is such a bound.</p>
+  <p data-pid="f68674">Time-ceiling technique: <b>bound a routine’s longest run by adding the costs of steps in a row, taking the test plus the costlier branch at each choice, and the most turns times test and body plus a last test at each loop, with each step at its longest; the result is a ceiling no run can pass, the number a deadline test may take as given.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp14.7.1</span><span class="ph understand">understand</span>Why is the longest run seen in testing not a safe bound on running time, and how is a safe bound built from the program’s shapes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp148">
+  <h2 class="sthead"><span class="stno">40comp148</span>A Roof Over a Program’s Speed</h2>
+  <p data-pid="35d738">Mike’s machine can do 100 thousand million operations a second, and its memory can deliver 20 thousand million bytes a second. A program that does I operations for each byte it reads can go no faster than memory feeds it, 20 I, nor than the machine can work, 100. From here on, I is the program’s <i>work per byte</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two limits">
+\text{speed} \le \min(100,\ 20\,I) @@ thousand millions a second
+\text{the two meet at } I = 5 @@ the corner
+\text{adding two lists: } I = \tfrac{1}{12}:\ 1.7 @@ memory holds it back
+\htmlClass{new}{\text{blocked grid product: } I = 20:\ 100} @@ the machine holds it back
+  </pre>
+  <p data-pid="bcd7b8">On log paper (38comp3), log speed against log I is a line of slope 1 that meets a flat roof at the corner. A program’s point under the roof says what to do: left of the corner, raise the work per byte by keeping data in fast memory (39comp); right of it, a faster memory buys nothing.</p>
+  <p data-pid="c18412">Roof technique: <b>a program’s speed is at most the lower of the machine’s peak rate and the memory rate times the program’s work per byte; on log paper the bound is a sloped line meeting a flat roof, and a program left of the corner is held back by memory, right of it by arithmetic.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp14.8.1</span><span class="ph understand">understand</span>What two limits bound a program’s speed, and how does its work per byte say which one holds it back?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp149">
+  <h2 class="sthead"><span class="stno">40comp149</span>Where the Time Goes</h2>
+  <p data-pid="19fe54">Evita’s game stutters and she does not know why. A sampler stops it a thousand times a second and copies the pile of calls (40d), from the main routine at the bottom to the routine running at the top. Then it counts, for each routine, the share of samples in which it is anywhere on the pile.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a thousand samples">
+\text{main: } 1000;\ \text{draw: } 700;\ \text{physics: } 250 @@ 
+\text{shadows, called by draw: } 500 @@ 
+\text{nothing above shadows} @@ its own work
+\htmlClass{new}{\text{half the time is in shadows}} @@ look there first
+  </pre>
+  <p data-pid="5ef006">Drawn as bars, each routine sits on the routine that called it, as wide as its share. From here on, that picture is a <i>stack chart</i>. A bar’s width counts the time in the routine and in everything it calls; the part of a bar with nothing above it is the routine’s own time. Samples give shares, not certainties: with a thousand samples a share is good to a few hundredths (30’s sampling).</p>
+  <p data-pid="10d19c">Stack-chart technique: <b>sample the pile of calls at regular times, and draw each routine as a bar on top of its caller, as wide as the share of samples in which it is on the pile; the width is the time spent in it and all it calls, the uncovered part is its own time, and the widest uncovered bars show where to look first.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp14.9.1</span><span class="ph understand">understand</span>How do repeated samples of the pile of calls show where a program spends its time, and how is a routine’s own time told from the time of the routines it calls?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp1410">
+  <h2 class="sthead"><span class="stno">40comp1410</span>Moves to Watch Out For</h2>
+  <p data-pid="ec69ae">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{every pair needs every combination}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a table holding each value once per row and column covers all pairs (40comp143)
+\text{the relation held, so the routine is right}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a kept relation only fails to find a fault (40comp144)
+\text{paths} = \text{boxes} - \text{arrows} + 2\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; arrows less boxes, plus 2 (40comp145)
+\text{double the size, double the effort}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the power is above 1: more than double (40comp146)
+\text{longest run seen} = \text{time ceiling}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; an input not tried may take longer; bound shape by shape (40comp147)
+\text{the widest bar is the slowest routine}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; width counts what it calls; look at the uncovered part (40comp149)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp14.10.1</span><span class="ph understand">understand</span>Which move above takes the longest run seen in testing for a bound, and how is a safe bound found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">40·comp14.11.1</span><span class="tagq">do</span>Choose a rule with three conditions joined by and and or, write its rule table, and pick the fewest tests that show each condition changing the outcome alone.</div>
+  <div class="chq"><span class="chid">40·comp14.11.2</span><span class="tagq">make</span>Make up a routine with a few choices and loops, draw its flow chart, count arrows less boxes plus two, and check it against the number of tests plus one.</div>
+  <div class="chq"><span class="chid">40·comp14.11.3</span><span class="tagq">converse</span>A program held back by memory gains nothing from a faster processor. Decide whether a program that gains nothing from a faster processor must be held back by memory, and give a reason.</div>
+  <div class="chq"><span class="chid">40·comp14.11.4</span><span class="tagq">edge</span>Say what the time ceiling gives for a loop whose most number of turns cannot be known, and what a program must do to have a ceiling at all.</div>
+  <div class="chq"><span class="chid">40·comp14.11.5</span><span class="tagq">open</span>For some numbers of settings and values the fewest runs that cover every pair is not known. Say how you would search for a small covering set, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r40comp13.html">← 40·comp13 · can a program be built from folds and pipes?</a><a href="r40comp15.html">40·comp15 · how do you keep a large program easy to change? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="d067a9">Writing the test first is <b>test-driven development</b>, its cycle <b>red, green, refactor</b>; a stand-in is a <b>test double</b>, the canned one a <b>stub</b> and the recording one a <b>mock object</b>. A rule table is a <b>decision table</b>, the dots joined by and, or and not a <b>cause and effect graph</b>; each condition and outcome taken both ways is <b>condition/decision coverage</b>, and each condition shown to change the outcome alone is <b>modified condition/decision coverage</b> (MC/DC). Covering every pair is <b>all-pairs</b> or <b>pairwise testing</b>; the table is a <b>Latin square</b>, two that meet once in every cell are <b>orthogonal Latin squares</b>, and the layout an <b>orthogonal array</b>, more generally a <b>covering array</b>. A run relation is a <b>metamorphic relation</b>, and the method <b>metamorphic testing</b>; the missing answer key is the <b>test oracle problem</b>. The path count is <b>cyclomatic complexity</b>; the word counts are <b>Halstead’s measures</b>, the size his <b>volume</b>. The job count is <b>function points</b>, the power law <b>COCOMO</b>, and the weighted guess a <b>three-point estimate</b>, as used in <b>PERT</b>. The time ceiling is the <b>worst-case execution time</b> (WCET), found by <b>static timing analysis</b>. The roof is the <b>roofline model</b>, work per byte the <b>arithmetic intensity</b>, the corner the <b>ridge point</b>; sampling the pile is a <b>sampling profiler</b>, and the stack chart a <b>flame graph</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="a371c7">Kent Beck set out test-driven development around 2002, and Tim Mackinnon, Steve Freeman and Philip Craig described mock objects in 2000. Decision tables were used for programs from the late 1950s. The rule that each condition must be shown to change the outcome alone was written into the aviation software standard DO-178B in 1992. Leonhard Euler studied pairs of Latin squares that meet once in every cell in 1782, and C. R. Rao defined orthogonal arrays in 1947. T. Y. Chen, S. C. Cheung and S. M. Yiu proposed metamorphic testing in 1998. Thomas McCabe gave the path count in 1976, Maurice Halstead his measures in 1977, Allan Albrecht function points in 1979, and Barry Boehm COCOMO in 1981; the three-point estimate comes from project planning of the late 1950s. Samuel Williams, Andrew Waterman and David Patterson gave the roofline model in 2009, and Brendan Gregg the flame graph in 2011.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

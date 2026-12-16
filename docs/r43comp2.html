@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>43·comp2 · Can Chance Make Hard Problems Easier to Reason About?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r43now2.html">← 43·now2 how regularly are the primes spread?</a><a href="r43comp3.html">next: 43·comp3 how do many transmitters share one channel? →</a></p>
+  <div class="tags"><span class="tag vcls">theory of computing</span><span class="tag comp">43·comp2 · computing</span></div>
+  <h1>Can Chance Make Hard Problems Easier to Reason About?</h1>
+  <p data-pid="d1e3ad">Can chance make hard problems easier to reason about? A program’s answer can be trusted without trusting the program, if it comes with a witness that a short checker confirms. A list of a million entries can be judged sorted or far from sorted from a few hundred random looks. A claimed sum over every 0 or 1 input of a polynomial can be checked by fixing one letter at a time at a random hour of a prime clock. A program that finds clock logs for only a few hours finds them for every hour, once each question is turned into a random one. A random number can be drawn with its factors already known, without factoring. And random parity clues leave one answer of many, so a single answer is as hard to find as any. The page builds on 41h2’s certificates, 41i’s coin machines, 41l’s convincing rounds, 42a3’s odd cycles and the clocks of rung 43.</p>
+  <p class="gesture" data-pid="537f41">Use chance where it costs least: to choose where to look, to hide which question is being asked, or to cut a crowd of answers down to one. Then bound what chance can do wrong by counting: how many places fail, how many points two polynomials share, how many pairs pass two clues at once.</p>
+</header>
+
+<section class="class step" data-step="43comp21">
+  <h2 class="sthead"><span class="stno">43comp21</span>An Answer That Carries Its Own Check</h2>
+  <p data-pid="edb5dc">Evita’s timetable program puts school clubs into two time slots so that no two clubs sharing a member meet at once. When it says no split exists, should she believe it? The program is long and might hold a bug. So it is rewritten to answer with a witness: the split itself, or a cycle of clashing clubs of odd length.</p>
+  <p data-pid="5a7ee6">Checking a split means looking at each clash once and seeing that its two clubs are in different slots. Checking a cycle means seeing that each step is a clash, that it closes, and that its length is odd; then by 42a3 no split exists. Neither check needs the program’s search.</p>
+  <p data-pid="30f0c1">The same move works for the gcd. Asked for gcd(240, 46), the program returns g with the two multipliers of 43b1. The checker confirms that g divides both and that the sum is right; then every common divisor divides the sum, which is g, so no common divisor is larger.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a gcd with its witness">
+g = 2,\ \ x = -9,\ \ y = 47 @@ the program’s answer
+240 = 2 \cdot 120,\ \ 46 = 2 \cdot 23 @@ g divides both
+\htmlClass{new}{240 \cdot (-9) + 46 \cdot 47 = 2} @@ so g is the greatest
+  </pre>
+  <p data-pid="68b73a">From here on, an answer returned with such a witness is a <i>checked answer</i>. Checked-answer technique: <b>have a program return with each answer a witness chosen so that a far simpler checker can confirm, from the input, the answer and the witness alone, that the answer is right; then any wrong answer is caught, whatever bug the program holds, and only the short checker needs to be trusted.</b> A yes answer to a question in NP has 41h2’s certificate as its witness; the skill is finding a witness for the no answers too, as the odd cycle is for two slots.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·comp2.1.1</span><span class="ph understand">understand</span>Why does a checked answer need only its checker to be trusted, and what makes a good witness for an answer of no?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43comp22">
+  <h2 class="sthead"><span class="stno">43comp22</span>A Few Looks at a Long List</h2>
+  <p data-pid="7cd4ee">Terry’s library keeps a list of a million book numbers, all different, meant to be in rising order. Reading every neighbouring pair would read the whole list. He wants to know from a few looks whether it is in order or far from it.</p>
+  <p data-pid="4392d1">From here on, a list is <i>ε-far</i> from sorted when at least a share ε of its entries must be changed to sort it. Each look picks a random place i and searches for the value found there by halving, as if the list were sorted. The look passes if the search ends at i.</p>
+  <p data-pid="3dcec1">Call a place good if its look passes. For two good places i before j, the searches for their values share steps until some middle place m sends one left and the other right, so the value at i is below the value at m, which is below the value at j. So the good places are in order, and the other places can be changed to fit between them. A list that is ε-far therefore has a share at least ε of places that fail.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s looks">
+\text{one look}:\ \log_2 10^6 \approx 20 \text{ reads} @@ 
+\varepsilon = 0.01,\ \ k = 300 \text{ looks} @@ 
+\text{miss chance} \le (1 - \varepsilon)^k \le e^{-\varepsilon k} @@ 
+\htmlClass{new}{e^{-3} \approx 0.05,\ \text{about } 6000 \text{ reads}} @@ not a million
+  </pre>
+  <p data-pid="ec9873">Look-test technique: <b>to tell whether an object has a property or is ε-far from it, choose random looks such that every object with the property passes each look, and an object ε-far from it fails each look with chance at least ε; k looks then miss with chance at most e^(−εk), and the number of looks depends on ε, not on the object’s size.</b> A list close to sorted but not sorted may pass; the test promises nothing between.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·comp2.2.1</span><span class="ph understand">understand</span>Why do the places of a list whose lookups pass lie in order, and why does the number of looks a test needs not grow with the size of the list?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43comp23">
+  <h2 class="sthead"><span class="stno">43comp23</span>Checking a Huge Sum One Letter at a Time</h2>
+  <p data-pid="c7879d">Claire pays a large computer to add a polynomial g over every input of 0s and 1s in its letters, a count of the kind 41comp66 asks for, too large for her to redo. It reports the total S. She will check it on the clock of a prime p far larger than g’s degree, using 41l’s rounds.</p>
+  <p data-pid="4a7b41">In round 1 the computer sends the one-letter polynomial g₁(X), the sum of g with the first letter X and the others over every 0 or 1. Claire checks that g₁(0) + g₁(1) = S, picks a random hour r₁, and the claim becomes g₁(r₁). Each round fixes one more letter. After the last round she works out g at her random point herself, once.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two letters, clock of 11">
+g = x_1 + 2x_1x_2 + x_2,\ \ S = 0 + 1 + 1 + 4 = 6 @@ 
+g_1(X) = 4X + 1:\ g_1(0) + g_1(1) = 6 @@ round 1 passes
+r_1 = 3:\ g_1(3) = 13 \equiv 2 @@ 
+g_2(Y) = g(3, Y) = 3 + 7Y:\ 3 + 10 \equiv 2 @@ round 2 passes
+\htmlClass{new}{r_2 = 5:\ g_2(5) \equiv 5 \equiv g(3, 5)} @@ her own check
+  </pre>
+  <p data-pid="93a147">Why a liar is caught: if S is wrong, the true g₁ fails the first check, so a liar must send some other polynomial. Two different one-letter polynomials of degree at most d agree at at most d hours (43e2), so the random r₁ lands on one of those with chance at most d/p. Otherwise the new claim is wrong too, and the argument repeats. Letter-at-a-time technique: <b>to check a claimed sum of a polynomial over every input of 0s and 1s in its v letters, take one letter per round: the prover sends the sum as a polynomial in that letter alone, the checker tests that its values at 0 and 1 add to the current claim and fixes the letter at a random hour of a prime clock; a false sum survives with chance at most vd/p, and the checker evaluates g only once.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·comp2.3.1</span><span class="ph understand">understand</span>How does fixing one letter at a time at a random point check a sum over every input, and why does a false claim survive with only a small chance?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43comp24">
+  <h2 class="sthead"><span class="stno">43comp24</span>Any Question Made Random</h2>
+  <p data-pid="cd9147">Randy has a program that finds clock logs to the base g on the clock of a prime p (43r1), but only for about one hour in ten; on the others it gives nonsense. He needs the log of one particular hour a, which may be one the program cannot do.</p>
+  <p data-pid="9be75c">He picks r at random from 0 to p − 2 and asks instead for the log of a·gʳ. Since g is a full hand (43e4), gʳ is an even draw from the units, and so is a·gʳ, whatever a is. If the program answers x′, he checks it by one power (43n1), and then the log of a is x′ − r on the clock of p − 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: clock of 11, base 2">
+a = 7,\ \ r = 3:\ 7 \cdot 2^3 = 56 \equiv 1 @@ a random-looking question
+\log_2 1 = 0 @@ the program answers
+\htmlClass{new}{\log_2 7 \equiv 0 - 3 \equiv 7 \pmod{10}} @@ check: 2⁷ = 128 ≡ 7
+  </pre>
+  <p data-pid="4d658e">Each try succeeds with chance about 1/10, on its own, so k tries all fail with chance at most (9/10)ᵏ. From here on, a question is <i>self-hiding</i> when any instance can be turned, with fresh randomness, into one spread evenly over all instances, whose answer gives back the first one’s. Self-hiding technique: <b>if a question is self-hiding, a program right on a share δ of its instances, tried about 1/δ times with fresh randomness and each answer checked, answers every instance; so the question is as hard on average as at its worst.</b> That is why 43r2’s shared secret may use random keys: on a fixed clock and base, random logs are as hard as any.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·comp2.4.1</span><span class="ph understand">understand</span>What makes a question self-hiding, and why does a program right on only a small share of its instances then answer every instance?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43comp25">
+  <h2 class="sthead"><span class="stno">43comp25</span>A Random Number With Its Factors</h2>
+  <p data-pid="d49108">Jean writes factoring exercises. She wants numbers from 1 to N, each equally likely, and their prime factors for the answer sheet, without factoring anything. Factoring is slow; testing a number for being prime is fast (43p3).</p>
+  <p data-pid="79e4de">Walk down: pick s₁ at random from 1 to N, then s₂ at random from 1 to s₁, and so on until a 1 is picked. Keep the primes among the s’s, repeats included, and let r be their product. If r is at most N, keep it with chance r/N; otherwise, or if not kept, start again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one walk, N = 10">
+9,\ 6,\ 3,\ 3,\ 1 @@ the walk down
+\text{primes kept}:\ 3,\ 3 @@ 9 and 6 are not prime
+\htmlClass{new}{r = 9 = 3^2,\ \text{kept with chance } \tfrac{9}{10}} @@ factors known
+  </pre>
+  <p data-pid="171b7e">Why every number is equally likely: from any value above m, the first value at or below m is an even draw from 1 to m, so the walk lands on m with chance 1/m whatever happened before, and stays on it with chance 1/m each further step. So it stops on a prime p exactly α times with chance (1/p)^α(1 − 1/p), independently of the other values.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the chance of each r">
+\textstyle\prod_{p^\alpha \parallel r} \tfrac{1}{p^\alpha}(1 - \tfrac1p) \cdot \prod_{p \nmid r} (1 - \tfrac1p) @@ p up to N
+= \tfrac1r\, M,\ \ M = \textstyle\prod_{p \le N} (1 - \tfrac1p) @@ 
+\htmlClass{new}{\tfrac1r M \cdot \tfrac rN = \tfrac MN} @@ the same for every r
+  </pre>
+  <p data-pid="dd6b55">From here on, this is the <i>walk-down draw</i>. Walk-down technique: <b>to draw a number from 1 to N evenly with its factors known, walk down by even draws to 1, multiply the primes met, and keep the product r, if it is at most N, with chance r/N; each r ≤ N comes out with the same chance, and only prime tests are needed, never factoring.</b> Each walk is kept with chance M, close to one in ln N times a fixed number, so a few dozen walks suffice for N near a million. A later refinement needs fewer prime tests per number.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·comp2.5.1</span><span class="ph understand">understand</span>Why does keeping the product of the primes met on a walk down with chance proportional to its size make every number equally likely?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43comp26">
+  <h2 class="sthead"><span class="stno">43comp26</span>One Answer Left by Random Parity Clues</h2>
+  <p data-pid="03e267">Sarah sets logic puzzles of n yes-or-no cells. A good puzzle has exactly one answer, but her rules allow many. She adds random parity clues: “an even number of these chosen cells are yes”, each clue with its own random choice of cells and of even or odd.</p>
+  <p data-pid="860d1a">On the clock of 2 (43b5), an answer is a list x of n hours and m clues are Ax + b = 0, with A and b random. Each answer passes all m with chance 2^(−m), since b alone makes Ax + b an even draw. Two different answers x and y pass independently, since their difference A(x − y) is an even draw when x − y is not 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: s answers, m clues">
+\text{chance one passes} = 2^{-m};\ \text{two pass} = 2^{-2m} @@ pairs independent
+P(\text{exactly one}) \ge s\,2^{-m} - s^2\,2^{-2m} @@ each answer, less its pairs
+2^{m-2} \le s \le 2^{m-1}:\ s\,2^{-m} \in [\tfrac14, \tfrac12] @@ m chosen to fit s
+\htmlClass{new}{P(\text{exactly one}) \ge \tfrac14 \cdot \tfrac12 = \tfrac18} @@ 
+  </pre>
+  <p data-pid="d332cc">Sarah does not know s, so she tries every m from 2 to n + 1; one fits. From here on, cutting a crowd of answers to one by random parity clues is <i>parity isolation</i>. Parity-isolation technique: <b>add m random parity clues to a yes-or-no question; each answer survives with chance 2^(−m), pairs survive independently, and when the count of answers lies between 2^(m−2) and 2^(m−1), exactly one survives with chance at least 1/8; so a fast method for statements with at most one true row would give a fast coin method for every question in NP.</b> The same clues, read through the oddness of a count of answers, let every question built from alternating “some certificate” and “every certificate” reduce to 41comp66’s counting questions.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·comp2.6.1</span><span class="ph understand">understand</span>Why do random parity clues leave exactly one answer with a fair chance, and what does that say about questions promised to have at most one answer?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43comp27">
+  <h2 class="sthead"><span class="stno">43comp27</span>Moves to Watch Out For</h2>
+  <p data-pid="373a1b">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the program is long and tested, so trust its no}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; ask for a witness for no, like an odd cycle, and check it (43comp21)
+\text{a few looks passed, so the list is sorted}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a look test only separates sorted from far from sorted (43comp22)
+\text{check a sum by adding every term}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; fix one letter per round at a random hour; one evaluation at the end (43comp23)
+\text{a program right on a tenth of hours is of little use}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; turn each question into a random one and check each answer (43comp24)
+\text{draw a number, then factor it}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; walk down to 1 and keep the primes; only prime tests are needed (43comp25)
+\text{one parity clue per answer will leave one}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; choose m with 2^(m−2) ≤ s ≤ 2^(m−1); try every m (43comp26)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·comp2.7.1</span><span class="ph understand">understand</span>Which move above treats passing a few random looks as proof that an object has a property, and what does the test actually promise?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">43·comp2.8.1</span><span class="tagq">do</span>Choose two numbers, find their gcd with its two multipliers, and write the checker’s three tests in order.</div>
+  <div class="chq"><span class="chid">43·comp2.8.2</span><span class="tagq">make</span>Make a polynomial in three letters, choose a small prime clock, and run the letter-at-a-time check on its sum over every input of noughts and ones, with random hours of your own choosing.</div>
+  <div class="chq"><span class="chid">43·comp2.8.3</span><span class="tagq">converse</span>A self-hiding question is as hard on average as at its worst. Decide whether a question that is as hard on average as at its worst must be self-hiding, and give a reason.</div>
+  <div class="chq"><span class="chid">43·comp2.8.4</span><span class="tagq">edge</span>Find what the look test does on a list with repeated values, and change it so that it still works.</div>
+  <div class="chq"><span class="chid">43·comp2.8.5</span><span class="tagq">open</span>Whether every question with a fast coin method has a fast method without coins is unknown. Choose one coin method from this page or from rung forty-one’s chance in computing, and say what you would need to remove its coins.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r43now2.html">← 43·now2 · how regularly are the primes spread?</a><a href="r43comp3.html">43·comp3 · how do many transmitters share one channel? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="b14942">A program that returns a witness is a <b>certifying algorithm</b>, the witness a <b>certificate</b>, and the short program that confirms it a <b>checker</b>; the gcd with its multipliers is the <b>extended Euclidean algorithm</b>, and the odd cycle a witness of a graph not being <b>bipartite</b>. A look test is a <b>property tester</b>, ε-far is <b>ε-far</b> in <b>Hamming distance</b>, and the list test the <b>sortedness tester</b> or <b>monotonicity tester</b>; the field is <b>property testing</b>, a part of <b>sublinear-time algorithms</b>. The letter-at-a-time check is the <b>sum-check protocol</b>, and the bound by shared roots the <b>Schwartz and Zippel</b> bound; it underlies <b>IP = PSPACE</b>. Self-hiding is <b>random self-reducibility</b>, and the transfer from a few instances to all is <b>worst-case to average-case reduction</b>; the shared secret is <b>Diffie and Hellman</b> key exchange. The walk-down draw is <b>Kalai’s algorithm</b> for <b>generating random factored numbers</b>; the refinement with fewer prime tests is <b>Bach’s algorithm</b>, and M near e^(−γ)/ln N is <b>Mertens’</b> product. Parity isolation is the <b>Valiant and Vazirani</b> isolation result, the clues a <b>pairwise independent hash family</b>, statements with at most one true row <b>Unique SAT</b> (the class <b>UP</b> and the promise class <b>US</b>), and its use with oddness of counts <b>Toda’s</b> result that the <b>polynomial hierarchy</b> lies within <b>P^♯P</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="3e9ac0">Kurt Mehlhorn, Stefan Näher and colleagues built certifying algorithms into the LEDA library in the 1990s, and Ross McConnell, Kurt Mehlhorn, Stefan Näher and Pascal Schweitzer surveyed them in 2011. Manuel Blum and Sampath Kannan studied program checking in 1989. Ronitt Rubinfeld and Madhu Sudan defined property testing in 1996, and Oded Goldreich, Shafi Goldwasser and Dana Ron carried it to graphs in 1998; Funda Ergün and colleagues gave the sortedness tester in 1998. Carsten Lund, Lance Fortnow, Howard Karloff and Noam Nisan introduced the sum-check protocol in 1990, and Adi Shamir used it to show IP = PSPACE in 1990; Jacob Schwartz and Richard Zippel gave the root bound in 1979 and 1980. Martín Abadi, Joan Feigenbaum and Joe Kilian studied random self-reducibility in 1987, and Manuel Blum and Silvio Micali used it for discrete logs in 1984. Eric Bach gave his algorithm in 1985 and 1988, and Adam Kalai the simpler walk-down in 2003. Leslie Valiant and Vijay Vazirani published parity isolation in 1986, and Seinosuke Toda his result in 1991.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

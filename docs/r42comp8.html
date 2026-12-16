@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·comp8 · Can a Hard Problem Be Easy When One Number Is Small?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42comp7.html">← 42·comp7 how do you draw and colour a network neatly?</a><a href="r42comp9.html">next: 42·comp9 how does a database join two tables fast? →</a></p>
+  <div class="tags"><span class="tag vcls">algorithms</span><span class="tag comp">42·comp8 · computing</span></div>
+  <h1>Can a Hard Problem Be Easy When One Number Is Small?</h1>
+  <p data-pid="8d5f8b">Can a hard problem be easy when one number is small? 41h showed problems for which no fast method is known, and 41k showed that three colours for a map is one of them. But a hard problem is hard for its largest cases. If the answer sought is small, or the graph is close to a tree, the steps can be made to explode only in that one small number and grow gently with everything else. This page branches on a small cover, shrinks a problem by safe rules to a core whose size depends on that number alone, builds a small answer one dot at a time, colours dots at random to find a long path, and fills tables over small bags of dots. When none of that helps, it settles for a guarantee: a split of the dots that cuts at least half the links, which is at least half the best. It builds on 42a’s ends count and two sides, 42e4’s covers, 41h’s fast and hard, 41i’s coins, 39o’s tables and 30s4’s averages.</p>
+  <p class="gesture" data-pid="d37ad7">Ask which number the explosion really needs. If it is the size k of the answer, or the width of the graph, spend 2ᵏ or 3ᵏ on it and a fixed power on the rest. If no such number is small, ask for a guarantee instead of the best: half the links is always within reach, by moves or by coins.</p>
+</header>
+
+<section class="class step" data-step="42comp81">
+  <h2 class="sthead"><span class="stno">42comp81</span>A Small Cover, Found by Branching</h2>
+  <p data-pid="6d0b13">Claire must put recycling bins at street corners in her town so that every street has a bin at one end at least. She has k bins. From here on, as in 42e4, a set of dots touching every link is a <i>cover</i>. Finding the smallest cover is hard in general, in 41h’s sense, but Claire asks only whether k bins will do, and k is small.</p>
+  <p data-pid="aed3fc">Take any street that no bin touches yet. One of its two corners must get a bin, so try both: two branches, each with one bin fewer. Each branch does the same. The branching stops when every street is touched, or when the bins run out with a street untouched.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the branching">
+uv \text{ untouched}:\ u \text{ or } v \text{ in the cover} @@ try both
+\text{each branch: } k - 1 \text{ bins left} @@ 
+\text{depth} \le k,\ \ \text{ends} \le 2^k @@ stages multiply (4k)
+\htmlClass{new}{\text{steps} \approx 2^k \cdot m} @@ m links, checked at each end
+  </pre>
+  <p data-pid="7129d4">From here on, a problem with a number k is <i>fast in k</i> when some method takes at most f(k) times a fixed power of its size, for some function f. Trying every set of k corners costs about nᵏ, and there the power grows with k; 2ᵏ · m does not. With ten bins and a million streets, 2¹⁰ · 10⁶ is about a billion steps; n¹⁰ is beyond reach.</p>
+  <p data-pid="a9a8f0">Branching technique: <b>if every answer must contain one of a few choices that can be found fast, try each and recurse with the number k one smaller; with c choices the tree has at most cᵏ ends, so the problem is fast in k.</b> For a cover of size k the choices are the two ends of an untouched link, and the cost is about 2ᵏ · m.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp8.1.1</span><span class="ph understand">understand</span>Why does branching on the two ends of an untouched link find a cover of size at most the given number, and what makes its cost fast in that number?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp82">
+  <h2 class="sthead"><span class="stno">42comp82</span>Rules That Shrink the Problem</h2>
+  <p data-pid="d2ad86">Before branching, Claire tidies the map. A corner on more than k streets must get a bin: without it, every one of those streets needs a bin at its other end, more than k bins. So she gives it one and has one bin fewer. A corner with no streets left is dropped. She repeats until neither rule applies.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what is left">
+d(v) > k \implies v \text{ in the cover} @@ else d(v) bins at the other ends
+\text{after: every } d(v) \le k @@ 
+k \text{ bins touch at most } k \cdot k \text{ streets} @@ 
+\text{more than } k^2 \text{ links left: answer no} @@ 
+\htmlClass{new}{\text{else at most } k^2 \text{ links},\ 2k^2 \text{ dots}} @@ each link has two ends (42a1)
+  </pre>
+  <p data-pid="6a2f36">From here on, a rule is <i>safe</i> when the smaller problem has answer yes exactly when the larger one did, and the <i>core</i> is what is left when the safe rules stop, if its size depends on k alone. Branching on the core costs about 2ᵏ · k², whatever the size of the town.</p>
+  <p data-pid="0ea0f6">Core technique: <b>a problem is fast in k exactly when safe rules, run fast, shrink every case to a core whose size is bounded by a function of k alone; for a cover of size k, taking every dot with more than k links and dropping dots with none leaves at most k² links or the answer no.</b> One way round: if a method takes f(k) · nᶜ steps, then on cases with n at least f(k) it takes at most nᶜ⁺¹, fast already, and the other cases are their own core, smaller than f(k). The other way round: a core of size g(k) is solved by any method at all in a time that depends on k alone.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp8.2.1</span><span class="ph understand">understand</span>What makes a shrinking rule safe, why must a dot with more links than the allowed size go into the cover, and why is a problem with a core fast in that size?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp83">
+  <h2 class="sthead"><span class="stno">42comp83</span>Compress One Too Many Back Down</h2>
+  <p data-pid="526c62">Randy grows the map one corner at a time and keeps a cover of at most k for the part so far. When a new corner v arrives, the old cover with v added is a cover of k + 1. If the new part has a cover of k at all, he must find it by squeezing that one of k + 1.</p>
+  <p data-pid="89bea4">He tries every way to split the cover of k + 1 into corners kept and corners dropped. A dropped corner is not in the new cover, so every street at it needs its other end. Two dropped corners joined by a street rule that split out. Otherwise the new cover is the kept corners and the neighbours of the dropped ones outside the old cover: every street had an end in the old cover, so it is touched.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one squeeze">
+S:\ \text{a cover},\ |S| = k + 1 @@ old cover plus v
+S = K \cup D,\ \text{no link inside } D @@ kept, dropped
+T = K \cup (N(D) \setminus S) @@ the other ends of D’s links
+\text{keep the split if } |T| \le k @@ 
+\htmlClass{new}{n \text{ arrivals} \times 2^{k+1} \text{ splits} \times m} @@ fast in k
+  </pre>
+  <p data-pid="8c10ae">Squeeze technique: <b>to find an answer of size k, add the parts of the problem one at a time; after each, an answer of size k + 1 is easy to make from the last one, and trying each of the 2ᵏ⁺¹ ways to keep or drop its members either squeezes it to size k or shows that no answer of size k exists.</b> For covers branching is quicker, but the same squeeze settles harder problems, such as the fewest dots whose removal leaves no odd cycle, for which no simple branching is known.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp8.3.1</span><span class="ph understand">understand</span>Why does knowing an answer one too large help find an answer of the right size, and what does each way of splitting that answer decide?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp84">
+  <h2 class="sthead"><span class="stno">42comp84</span>Random Colours Find a Long Path</h2>
+  <p data-pid="7d0322">Sarah wants a walk through the park that visits k different fountains, never one twice, along paths between them. A path through k different dots is hard to find in general, since with k equal to all the dots it is 42c3’s round of the dots opened at one place. Remembering which dots a path has used costs a table over sets of dots, far too many.</p>
+  <p data-pid="02b096">So she paints each fountain one of k colours at random. From here on, a path is <i>many-coloured</i> when its dots all have different colours; such a path never repeats a dot, so a table need only remember which colours it has used. For each dot v and set C of colours, the table says whether some many-coloured path using exactly the colours in C ends at v; it is filled from smaller sets to larger, each entry from the entries at v’s neighbours.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the chance of the colours">
+\text{a fixed path of } k \text{ dots: } \tfrac{k!}{k^k} \text{ many-coloured} @@ k! of the kᵏ colourings
+e^k = 1 + k + \cdots + \tfrac{k^k}{k!} + \cdots \ge \tfrac{k^k}{k!} @@ every term positive
+\text{so chance} \ge e^{-k} @@ 
+r \text{ runs miss} \le (1 - e^{-k})^r \le e^{-r e^{-k}} @@ 41i5
+\htmlClass{new}{\text{cost} \approx e^k \cdot 2^k \cdot k \cdot m} @@ fast in k
+  </pre>
+  <p data-pid="8555a6">Random-colours technique: <b>colour the dots at random with k colours; a fixed path of k dots gets all different colours with chance at least e⁻ᵏ, and a table over dots and sets of colours finds a many-coloured path in about 2ᵏ · k · m steps; so about eᵏ runs find a path of k dots, if one exists, with an error that falls fast.</b> The table over 2ᵏ sets of colours stands in for a table over all sets of k dots, which would grow like nᵏ.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp8.4.1</span><span class="ph understand">understand</span>Why does colouring at random let the table remember sets of colours instead of sets of dots, and how many runs are needed for a path to come out with all different colours?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp85">
+  <h2 class="sthead"><span class="stno">42comp85</span>Tables Over Small Bags</h2>
+  <p data-pid="d1b359">Jean must colour a long strip of squares with three colours, dots a₁, a₂, … along the top and b₁, b₂, … along the bottom, each square joined round its edges. Three colours are hard in general (41k), but the strip is thin. She covers it with small bags of dots, each sharing two dots with the next.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the strip in bags">
+\{a_i, b_i, a_{i+1}\},\ \{b_i, a_{i+1}, b_{i+1}\},\ \ldots @@ in a row
+\text{each link lies in some bag} @@ 
+\text{bags holding one dot: neighbours in the row} @@ 
+\text{each bag: at most } 3^3 = 27 \text{ colourings} @@ 
+\htmlClass{new}{\text{about } 27 \cdot 27 \text{ checks per bag}} @@ a strip of any length
+  </pre>
+  <p data-pid="ee105f">From here on, a <i>bag tree</i> of a graph is a tree whose nodes are bags of dots such that every dot is in some bag, both ends of every link lie together in some bag, and the bags holding any one dot form one piece of the tree. Its <i>width</i> is the most dots in a bag, less one. A tree has width 1, a cycle width 2, the strip width 2. A dot below a bag that is not in it never appears above it, so its links stay below: the bag cuts the graph in two.</p>
+  <p data-pid="290e0a">So a table works from the leaves up. At each bag keep the colourings of the bag that some colouring of everything below agrees with. A colouring of a bag is kept when, for each bag just below, some kept colouring there agrees with it on the dots they share. At the top, any kept colouring means the whole graph can be coloured.</p>
+  <p data-pid="e1d123">Bag-table technique: <b>given a bag tree of width w, a problem whose answer below a bag depends on the rest only through the bag can be solved by a table from the leaves up, with one row for each way of choosing the bag’s part of the answer; for three colours that is at most 3ʷ⁺¹ rows a bag and about 9ʷ⁺¹ checks for each link of the tree.</b> Small width makes a hard problem fast; a square grid of side s has width about s, so the method does not help on every flat graph.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp8.5.1</span><span class="ph understand">understand</span>What three conditions make a tree of bags a bag tree, why does each bag cut the graph in two, and why is the table small when the bags are small?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp86">
+  <h2 class="sthead"><span class="stno">42comp86</span>Half the Links by Moving Dots</h2>
+  <p data-pid="a0ff33">Evita splits her class into two rooms for a quiz and wants as many pairs of friends as possible split up, so that answers are not shared. From here on, a <i>split</i> puts each dot on one of two sides, and the links it <i>cuts</i> are those with ends on different sides. The split cutting the most links is hard to find (41comp86’s friends’ split), so she settles for a guarantee.</p>
+  <p data-pid="19a284">She starts from any split. If a pupil has more friends in her own room than in the other, she moves that pupil: the links cut rise by at least one. The links cut can rise at most m times, so the moves stop. Then each pupil has at least half her friends in the other room.</p>
+  <pre class="lines" data-k="ember" data-label="this page: when the moves stop">
+\text{each } v:\ \text{cut at } v \ge \tfrac12 d(v) @@ no move helps
+2 \cdot \text{cut} = \textstyle\sum_v \text{cut at } v @@ each cut link has two ends
+\ge \tfrac12 \textstyle\sum_v d(v) = \tfrac12 \cdot 2m @@ ends count (42a1)
+\htmlClass{new}{\text{cut} \ge \tfrac{m}{2} \ge \tfrac12 \text{ best}} @@ the best cuts at most m
+  </pre>
+  <p data-pid="e6b019">Move-if-better technique: <b>moving any dot that has more links on its own side than across raises the links cut, so after at most m moves no dot can gain; then every dot has at least half its links across, and the split cuts at least half the links, at least half the best.</b> Where the moves stop is a split no single move improves, which need not be the best.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp8.6.1</span><span class="ph understand">understand</span>Why must the moves stop, and why does a split that no single move improves cut at least half of all the links?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp87">
+  <h2 class="sthead"><span class="stno">42comp87</span>A Coin for Each Dot</h2>
+  <p data-pid="b1d1ea">Mike splits his class by tossing a coin for each pupil. A pair of friends is split when the coins differ, with chance one half. Averages add (30s4), so the links cut average half of all the links. A count that averages m/2 is at least m/2 for some split, as in 42j4’s argument from an average.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the average">
+\Pr[uv \text{ cut}] = \tfrac12 @@ two fair coins differ
+\text{average cut} = \tfrac12 m @@ averages add (30s4)
+\htmlClass{new}{\text{some split cuts} \ge \tfrac{m}{2}} @@ not every one below the average
+  </pre>
+  <p data-pid="cc8779">The coins can be taken out. Seat the pupils one at a time, each in the room opposite most of the friends already seated. Count each link when its later end is seated: each pupil cuts at least half of its links to those before it, so the total is at least half of all links, with no coins and no moves.</p>
+  <p data-pid="2aa21c">Coin-split technique: <b>putting each dot on a side by a fair coin cuts each link with chance one half, so m/2 links on average, and some split cuts at least that; placing the dots one at a time, each opposite most of its placed neighbours, finds such a split without chance.</b> Guarantees closer to the best than one half exist for the largest cut, from methods beyond this rung.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp8.7.1</span><span class="ph understand">understand</span>Why does a split by coins cut half the links on average, how does that show some split cuts at least half, and how are the coins removed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp88">
+  <h2 class="sthead"><span class="stno">42comp88</span>Moves to Watch Out For</h2>
+  <p data-pid="02565d">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+n^k \text{ steps is fast, since } k \text{ is fixed}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the power must not grow with k; fast in k means f(k) times a fixed power (42comp81)
+\text{a dot with more than } k \text{ links may stay out}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; then all its neighbours, more than k, must be in the cover (42comp82)
+\text{one random colouring finds the path}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a path comes out many-coloured only with chance about e⁻ᵏ; repeat about eᵏ times (42comp84)
+\text{every dot in some bag, so a bag tree}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; every link must lie in a bag too, and each dot’s bags must form one piece (42comp85)
+\text{no move helps, so the cut is largest}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; no single move helps, which promises half the links, not the best (42comp86)
+\text{the average cuts half, so every split does}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; some split reaches the average; others fall below it (42comp87)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp8.8.1</span><span class="ph understand">understand</span>Which move above confuses a promise about some answer, or about an average, with a promise about every answer, and which footing says what is promised?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·comp8.9.1</span><span class="tagq">do</span>Draw a graph of your own with a dozen links, ask whether a cover of a small size exists, and run the shrinking rules and then the branching by hand, writing each branch.</div>
+  <div class="chq"><span class="chid">42·comp8.9.2</span><span class="tagq">make</span>Make a graph and a split from which no single move raises the links cut, yet some other split cuts more, and say how many more.</div>
+  <div class="chq"><span class="chid">42·comp8.9.3</span><span class="tagq">converse</span>A problem with a core is fast in its number. Say why a problem that is fast in its number has a core, and why that core may be far larger than the ones safe rules usually give.</div>
+  <div class="chq"><span class="chid">42·comp8.9.4</span><span class="tagq">edge</span>Find a bag tree of smallest width for a cycle and for a graph joining every pair of a few dots, and say what the width of the graph joining every pair of many dots must be.</div>
+  <div class="chq"><span class="chid">42·comp8.9.5</span><span class="tagq">open</span>Nobody knows how close to the largest cut a fast method can always come: the best known guarantee is a little below nine tenths of the best, and whether more is possible is unsettled. Say what kind of graph you would test a better method on first, and why.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42comp7.html">← 42·comp7 · how do you draw and colour a network neatly?</a><a href="r42comp9.html">42·comp9 · how does a database join two tables fast? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="c1dc0e">Fast in k is <b>fixed-parameter tractable</b>, k the <b>parameter</b>, and the subject <b>parameterized complexity</b>. A cover is a <b>vertex cover</b>; branching on few choices is a <b>bounded search tree</b>. Safe rules are <b>reduction rules</b>, the core a <b>kernel</b> and shrinking to it <b>kernelization</b>; the rule for dots with more than k links is <b>Buss’s rule</b>, and the core of at most k² links <b>Buss’s kernel</b>. Squeezing an answer one too large is <b>iterative compression</b>; the fewest dots whose removal leaves no odd cycle is <b>odd cycle transversal</b>. Random colours are <b>colour-coding</b>, a many-coloured path a <b>colourful</b> or <b>rainbow path</b>, and the problem of a path through k dots <b>k-path</b> or <b>longest path</b>. A bag tree is a <b>tree decomposition</b>, its width the <b>treewidth</b>, and the table over it <b>dynamic programming on tree decompositions</b>; the strip is a <b>ladder graph</b>, and a bag tree that is a path a <b>path decomposition</b>. A split is a <b>cut</b>, the most links cut the <b>maximum cut</b>, a split no move improves a <b>local optimum</b> of <b>local search</b>, and a guarantee of a share of the best an <b>approximation ratio</b>. Seating one at a time is the <b>method of conditional expectations</b> in its simplest form; the guarantee a little below nine tenths is the <b>Goemans-Williamson algorithm</b>, by <b>semidefinite programming</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="782ada">Richard Karp listed both the smallest cover and the largest cut among hard problems in 1972. Rodney Downey and Michael Fellows set out fixed-parameter tractability in the early 1990s and in their book of 1999; Jonathan Buss and Judy Goldsmith gave the core of k² links in 1993. Bruce Reed, Kaleigh Smith and Adrian Vetta introduced iterative compression in 2004, for odd cycle transversal. Noga Alon, Raphael Yuster and Uri Zwick introduced colour-coding in 1995. Rudolf Halin in 1976 and Neil Robertson and Paul Seymour in 1984 defined treewidth, and Hans Bodlaender showed in 1996 that bag trees of fixed width are found fast. Sartaj Sahni and Teofilo Gonzalez gave the half guarantee for the largest cut in 1976. Michel Goemans and David Williamson gave the better guarantee in 1995, and Subhash Khot, Guy Kindler, Elchanan Mossel and Ryan O’Donnell showed in 2007 that beating it would follow from no fast method for a guessed hard problem, the unique games question, which is still open.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

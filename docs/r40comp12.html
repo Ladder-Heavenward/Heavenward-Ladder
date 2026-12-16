@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>40·comp12 · What Does a Language Do Behind Your Back?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r40comp11.html">← 40·comp11 how does a program become machine code?</a><a href="r40comp13.html">next: 40·comp13 can a program be built from folds and pipes? →</a></p>
+  <div class="tags"><span class="tag vcls">programming languages</span><span class="tag comp">40·comp12 · computing</span></div>
+  <h1>What Does a Language Do Behind Your Back?</h1>
+  <p data-pid="60330c">What does a language do behind your back? One line asks a shape for its area and the right sum runs, whether the shape is a circle or a square. A program stops deep inside a call because a file is missing, and still closes every file it opened. A reader hands over a file one line at a time, and memory nobody gives back is found and used again. None of this is magic. This page builds each from what rung 40 already has: 40a’s addresses, 40d’s pile of calls, 39n1’s line, 40h’s types, 6e1’s partial orders and 2i18’s reached in one or more steps.</p>
+  <p class="gesture" data-pid="8161de">Look for the table, the pile or the arrows. A call that picks its job by the kind of value reads a table of addresses. An error, a paused routine and a waiting task are all moves of a pile and its way back. And memory is handed out by moving a pointer and taken back by following arrows from the names the program can still see.</p>
+</header>
+
+<section class="class step" data-step="40comp121">
+  <h2 class="sthead"><span class="stno">40comp121</span>The Call Chosen by the Value</h2>
+  <p data-pid="475b4d">Jean’s drawing program keeps a list of shapes, some circles and some squares, and one line of it asks each shape for its area. The line is the same for both kinds; the sum is not. So each shape is a box of cells whose first cell holds the address of a short table for its kind. Row 0 of the table holds the address of the kind’s area job, row 1 its draw job. From here on, a kind’s <i>job table</i> is that list of job addresses in fixed rows.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one line, two kinds">
+t \leftarrow \text{cell 0 of the shape} @@ the job table
+a \leftarrow \text{row 0 of } t @@ area is row 0 in every table
+\text{CALL } a @@ 40d1
+\htmlClass{new}{\text{circle: } \pi r^2;\ \text{square: } s^2} @@ one line, the right sum
+  </pre>
+  <p data-pid="56b72b">A rounded square is a square with one more job to change: it draws its corners curved. Its table is built by copying the square’s table and writing a new address in row 1 only. Area still runs the square’s job. Building one kind on another this way is the whole of plain inheritance.</p>
+  <p data-pid="4dc090">Job-table technique: <b>each value carries the address of its kind’s job table; a call reads that table and jumps to the address in the job’s fixed row, so one line of program runs the right job for every kind, and a kind built on another starts from a copy of the other’s table and replaces only the rows it changes.</b> The price is two reads before each such call.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp12.1.1</span><span class="ph understand">understand</span>How does a call that names a job find the right code for the kind of value it is given, and what does a kind built on another change in its table?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp122">
+  <h2 class="sthead"><span class="stno">40comp122</span>When One Kind May Stand In for Another</h2>
+  <p data-pid="41e06f">Mike keeps a list of dogs, Gomez and Finn, and a routine that prints the names in any list of animals. Every dog is an animal, so the routine may be handed the dog list. From here on, a kind S is a <i>stand-in</i> for a kind T when a value of S may go wherever a value of T is asked for, and every job T promises S does, keeping T’s promise.</p>
+  <p data-pid="9acae9">Now a routine that adds an animal to a list is handed the dog list, and adds Serena the cat. The dog list now holds a cat. Being read from and being written to pull opposite ways. 40f4 already said which way: a job may be given a weaker before and a stronger after, never the reverse.</p>
+  <pre class="lines" data-k="ember" data-label="this page: dogs and animals">
+\text{dog} \sqsubseteq \text{animal} @@ every dog is an animal
+\text{read list of dog} \sqsubseteq \text{read list of animal} @@ given out: order kept
+\text{feeds any animal} \sqsubseteq \text{feeds dogs} @@ taken in: order turned
+\htmlClass{new}{\text{read and write list of dog: neither}} @@ a cat could be written in
+  </pre>
+  <p data-pid="e0752b">Stand-in technique: <b>S may stand in for T when it does every job of T, taking at least what T’s jobs take and giving at least what they promise; so a kind built from S keeps the order where S is only given out, turns it round where S is only taken in, and allows neither way where S is both given and taken.</b> 40h’s check then rules out the cat in the dog list before anything runs.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp12.2.1</span><span class="ph understand">understand</span>When may one kind stand in for another, and why does the order between two kinds of list depend on whether the list is only read, only written or both?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp123">
+  <h2 class="sthead"><span class="stno">40comp123</span>Two Parents, One Order</h2>
+  <p data-pid="3e5951">Claire’s game has a kind thing, two kinds built on it, swimmer and walker, and a frog built on both. Asked to move, a frog must search for a move job in one fixed order of kinds. That order must put each kind before the kinds it is built on, keep the parents in the order they were written, and name thing only once though it is reached by two roads.</p>
+  <p data-pid="e1b6fd">“Is built on” is a partial order (6e1) that leaves swimmer and walker uncompared. The search order is a chain that keeps it. It is found by merging the parents’ own orders: take the first head of a list that sits in no list’s tail, strike it everywhere, and repeat.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the frog’s order">
+\text{swimmer, thing};\ \text{walker, thing} @@ the parents’ orders
+\text{swimmer, walker} @@ the parents as written
+\text{swimmer: in no tail; take it} @@ 
+\text{thing: in the tail of walker, thing; skip} @@ 
+\text{walker, then thing} @@ 
+\htmlClass{new}{\text{frog, swimmer, walker, thing}} @@ each kind once
+  </pre>
+  <p data-pid="dc8b2e">If two parents list their own parents in opposite orders, no head is ever free and the merge stops: the language refuses the kind. A frog holds one copy of thing’s cells, not one for each road, when the language shares them. And a kind built on another leans on its rows unseen, so a change to a parent can quietly change every child. In some languages a kind is itself a value, and its own kind builds its table.</p>
+  <p data-pid="3b1f2b">Merge-order technique: <b>a kind with several parents is searched in one chain that keeps “built on”: the kind first, then the merge of its parents’ chains and the list of parents, taking each time the first head that lies in no list’s tail; when no head is free the parents disagree and the kind is refused.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp12.3.1</span><span class="ph understand">understand</span>How is one search order found for a kind with two parents that share a grandparent, and when does the merge refuse?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp124">
+  <h2 class="sthead"><span class="stno">40comp124</span>Copying a Box That Points</h2>
+  <p data-pid="7ac432">Sarah’s playlist is a box of two cells: a name, and the address of a list of songs (40i). She copies it to make a party list and adds a song to the copy. The song appears in both, because the copy copied the address, not the list. Both boxes point to one list.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three ways to copy">
+\text{shallow: copy the cells, share the list} @@ one list, two arrows
+\text{deep: copy the cells and what they reach} @@ two lists
+\text{move: hand the arrow over, empty the old} @@ one cell written
+\htmlClass{new}{\text{change through one: seen by all that share}} @@ 
+  </pre>
+  <p data-pid="3505ef">A deep copy costs as much as all it reaches; a move costs one cell, but the old box is left empty. From here on, a copy is <i>shallow</i> when it shares what its cells point to, and <i>deep</i> when it copies that too.</p>
+  <p data-pid="b85aca">Copying into a smaller box cuts. Footing 1’s rounded square has one more cell than a square, its corner size. Copied into a box sized for a square, the corner cell has nowhere to go, and the copy gets the square’s job table, so it draws square corners.</p>
+  <p data-pid="7613a1">Copy technique: <b>draw the boxes and arrows after a copy: a shallow copy shares every box its cells point to, so a change through one is seen through the other; a deep copy shares nothing; a move hands the arrow over and empties the source; and copying a value into a box sized for the kind it is built on cuts off its extra cells and its own job table.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp12.4.1</span><span class="ph understand">understand</span>After a copy, how do you tell which boxes are shared, and what is lost when a value is copied into a box sized for its parent kind?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp125">
+  <h2 class="sthead"><span class="stno">40comp125</span>An Error Thrown Up the Pile</h2>
+  <p data-pid="e9f2dd">Terry’s photo app saves an album: save calls write, write opens a file and calls pack, and pack finds the disk full. Pack cannot go on and has nobody to hand back an answer to. It throws an error. The pile of calls (40d) is taken down frame by frame until one is found that said what to do with such an error.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the pile taken down">
+\text{pack: no handler; frame taken off} @@ 
+\text{write: undo, close its file; taken off} @@ its clean-up runs
+\text{save: has a handler} @@ the search stops
+\htmlClass{new}{\text{save tells the user; nothing left open}} @@ 
+  </pre>
+  <p data-pid="9595f0">Each frame passed must undo what it did. Code is graded by what it promises if an error passes through it. From here on, it keeps the <i>no-error</i> promise if it never throws, the <i>all-or-nothing</i> promise if after an error the state is as it was before, and the <i>tidy</i> promise if after an error the state is whole and nothing is left open, though changed. All or nothing is got by working on a copy and swapping it in at the end (40c3): the swap cannot fail, and before it nothing shared has changed.</p>
+  <p data-pid="c1b20d">Throw technique: <b>a thrown error takes frames off the pile of calls, running each frame’s clean-up, until it reaches the nearest frame with a handler for it; each piece of code is graded by what it promises if an error passes through: never to throw, to leave everything as it was, or to leave everything whole with nothing left open.</b> A bare jump back to a saved place skips the clean-ups, which is why it is the tool of last resort.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp12.5.1</span><span class="ph understand">understand</span>How does a thrown error find its handler, what must each frame it passes do, and how are pieces of code graded by what they promise when an error passes through them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp126">
+  <h2 class="sthead"><span class="stno">40comp126</span>Two Routines Taking Turns</h2>
+  <p data-pid="8356e2">Joy’s word counter reads a huge file. Reading it all into one list first would fill memory. Instead a reader hands over one line, stops where it is, and goes on from there when asked again. The counter asks, counts, asks again. Neither calls the other in 40d’s sense: each keeps its own place.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two places kept">
+\text{counter asks; reader starts, hands line 1} @@ reader pauses
+\text{counter counts; asks again} @@ 
+\text{reader goes on after its pause; line 2} @@ its names kept
+\htmlClass{new}{\text{reader at the end: says there is no more}} @@ the counter stops
+  </pre>
+  <p data-pid="b3997d">A paused routine is 40comp22’s paused process in small: its place is its next instruction and its own part of a pile. So each routine gets a pile of its own, and a hand-over saves one place and loads the other. From here on, a <i>hand-over routine</i> is a routine that can pause and be resumed where it paused. A reader that only hands values out is the commonest kind.</p>
+  <p data-pid="a288a7">Hand-over technique: <b>two routines take turns when each, on handing over, saves its place and its own pile and the other resumes from its own saved place; a reader that hands out one value at a time this way lets a list be used without ever being built whole.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp12.6.1</span><span class="ph understand">understand</span>How can two routines hand control back and forth so that each goes on from where it stopped, and what must be kept for each?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp127">
+  <h2 class="sthead"><span class="stno">40comp127</span>One Loop, Many Waits</h2>
+  <p data-pid="4588df">Randy’s weather app fetches three pages: wind, rain and sun. Each fetch spends most of its time waiting for a reply. One loop runs the app. It keeps a line of tasks ready to run (39n1). It takes the front task, runs it until it starts a wait, and puts the rest of that task aside with the wait. When a reply comes, that task joins the back of the line.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the line, by hand">
+\text{line: wind, rain, sun} @@ all start
+\text{each asks for its page and waits} @@ the line empties
+\text{rain reply: rain joins; runs, ends} @@ first reply first
+\text{sun, then wind replies: each runs, ends} @@ 
+\htmlClass{new}{\text{done: rain, sun, wind}} @@ not the order started
+  </pre>
+  <p data-pid="cb5192">From here on, a <i>promise box</i> is a box that a task gets back at once and that will hold the answer later. Written as a chain of jobs to run when each box fills, the program nests deeper at each step. Written with “wait for the box”, it reads as a straight line of steps, and the language cuts it into the same pieces at each wait.</p>
+  <p data-pid="c64ebe">Event-loop technique: <b>a single loop takes the task at the front of its line, runs it to its next wait, and parks the rest until the reply arrives, when it joins the back of the line; so tasks interleave only at waits, and a task that never waits holds the loop and every other task still.</b> There is no timer to take the turn back, as there was in 40comp21: the tasks must give it up themselves.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp12.7.1</span><span class="ph understand">understand</span>How does a single loop share its time among tasks that wait, in what order do they finish, and what happens if one task never waits?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp128">
+  <h2 class="sthead"><span class="stno">40comp128</span>Handing Out Memory</h2>
+  <p data-pid="cfe62c">Evita’s compiler reads one file and builds thousands of small tree nodes (40i), then drops them all together. It keeps one big region and one pointer to its first free cell. Each node is taken by moving the pointer on by its size. At the end the whole region is freed by setting the pointer back.</p>
+  <p data-pid="a883f9">For blocks all of one size, a pool does better: a free block’s first cell holds the address of the next free block, so the free list is threaded through the free blocks themselves and costs no extra memory. Taking or giving back a block is one read and one write at the front of that list.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a block of ten cells from sixty-four">
+10 \to 16 @@ sizes are powers of 2
+64 \to 32 + 32;\ 32 \to 16 + 16 @@ split in halves
+\text{give cells } 0 \text{ to } 15 @@ 
+\text{halves at } 0 \text{ and } 16 \text{ differ in one bit} @@ each other’s pair (39a3)
+\htmlClass{new}{\text{both free again: join into } 32} @@ and on up
+  </pre>
+  <p data-pid="8284f2">For mixed sizes, the plainest way walks a list of free holes and takes the first big enough. The halving way above keeps each size in powers of 2, so a block’s pair is found by flipping one bit of its address, and two free pairs join back at once. It wastes up to nearly half a block in rounding up.</p>
+  <p data-pid="917f63">Allocation technique: <b>a region hands out memory by moving one pointer and frees it all at once by moving it back; a pool of one size threads its free list through the free blocks; mixed sizes are served by taking the first hole that fits, or by splitting powers of 2 in halves whose addresses differ in one bit, so free pairs rejoin at once.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp12.8.1</span><span class="ph understand">understand</span>How do a region, a pool and halving each hand out and take back memory, and what does each cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp129">
+  <h2 class="sthead"><span class="stno">40comp129</span>Finding What Is Still Reached</h2>
+  <p data-pid="6434f4">A program in a language that frees memory for it never says “free”. Murphy the cat is in a list that the names on the pile can still reach; a list that nothing reaches is rubbish. From here on, the <i>roots</i> are the cells named on the pile and the program’s fixed names, and a cell is <i>live</i> if it is reached from a root in one or more steps along arrows: 2i18’s r⁺, with r “points to”.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four cells">
+\text{root} \to A \to B @@ 
+C \to D \to C @@ nothing points in from outside
+\text{counts of arrows in: } A1, B1, C1, D1 @@ none ever zero
+\text{mark from the root: } A, B @@ live
+\htmlClass{new}{\text{sweep: } C, D \text{ freed}} @@ the ring is caught
+  </pre>
+  <p data-pid="d8ed56">Counting the arrows into each cell, and freeing it when the count falls to 0, is cheap and prompt, but a ring of cells pointing to each other is never freed. Marking every cell reached from the roots and sweeping up the rest catches rings. A copying collector moves the live cells into a fresh half of memory, using the new half itself as 39n1’s line of cells still to scan, and leaves a forwarding address in each old cell; what stays behind is free at no cost.</p>
+  <p data-pid="f95dc3">Most cells die young. So a collector that copies keeps the young cells apart and collects them often, and the old ones seldom, keeping a list of arrows from old cells to young ones as extra roots.</p>
+  <p data-pid="abf45b">Reach technique: <b>a cell is live when it is reached from a root in one or more steps along arrows, and every other cell may be used again; counting arrows in frees cells at once but never frees a ring, while marking from the roots, or copying the reached cells to a fresh space, frees everything unreached, rings included.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp12.9.1</span><span class="ph understand">understand</span>Which cells may a language take back, why does counting the arrows into each cell miss some of them, and how do marking and copying find the rest?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp1210">
+  <h2 class="sthead"><span class="stno">40comp1210</span>Moves to Watch Out For</h2>
+  <p data-pid="f76e25">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the job is chosen by the type of the name}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it is chosen by the job table the value carries (40comp121)
+\text{list of dog may pass as list of animal}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only if it is only read; written to, a cat gets in (40comp122)
+\text{search order: frog, swimmer, thing, walker}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; thing must come after every kind built on it (40comp123)
+\text{a copy shares nothing with the original}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a shallow copy shares everything its cells point to (40comp124)
+\text{a handler only needs to catch the error}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; every frame passed must undo what it did (40comp125)
+\text{counting arrows in frees every unreached cell}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a ring keeps its counts above zero; mark from the roots (40comp129)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp12.10.1</span><span class="ph understand">understand</span>Which move above trusts a count of arrows into each cell to find all the memory that can be used again, and what finds the rest?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">40·comp12.11.1</span><span class="tagq">do</span>Choose a kind with two parents that share a grandparent, write each parent’s search order, and merge them by hand into the kind’s search order.</div>
+  <div class="chq"><span class="chid">40·comp12.11.2</span><span class="tagq">make</span>Make up a few tasks for a single loop, each with its own waits and reply times, and write down by hand the order in which their pieces run.</div>
+  <div class="chq"><span class="chid">40·comp12.11.3</span><span class="tagq">converse</span>Every cell a collector takes back is unreached. Decide whether every unreached cell is taken back at once by each of the ways on this page, and give a reason.</div>
+  <div class="chq"><span class="chid">40·comp12.11.4</span><span class="tagq">edge</span>Say what halving does to memory when every request is one cell more than a power of two, and what a pool does when every request is the same size.</div>
+  <div class="chq"><span class="chid">40·comp12.11.5</span><span class="tagq">open</span>A collector that never stops the program for long must mark while the program goes on changing arrows. Say what could go wrong, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r40comp11.html">← 40·comp11 · how does a program become machine code?</a><a href="r40comp13.html">40·comp13 · can a program be built from folds and pipes? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="f57066">Choosing the code by the value’s kind is <b>dynamic dispatch</b>, the job table a <b>virtual method table</b> (vtable), and building one kind on another <b>inheritance</b>, with replaced rows <b>overriding</b>. A stand-in is a <b>subtype</b>, and the rule that it keeps its parent’s promise the <b>Liskov substitution principle</b>. Order kept is <b>covariance</b>, order turned <b>contravariance</b>, neither <b>invariance</b>. Several parents is <b>multiple inheritance</b>, the shared grandparent the <b>diamond problem</b>, the merge <b>C3 linearization</b> giving the <b>method resolution order</b>, one shared copy <b>virtual inheritance</b>, the quiet change through a parent the <b>fragile base class problem</b>, and a kind’s kind a <b>metaclass</b>. Copies are <b>shallow</b> and <b>deep copies</b>, made by a <b>copy constructor</b>; handing over is <b>move semantics</b>; the cut is <b>object slicing</b>. Throwing is <b>exception handling</b>, taking the pile down <b>stack unwinding</b>, the three promises the <b>no-throw</b>, <b>strong</b> and <b>basic exception safety</b> guarantees, the copy and swap the <b>copy-and-swap idiom</b>, and the bare jump <b>setjmp and longjmp</b>. Hand-over routines are <b>coroutines</b>; a reader that hands out values is a <b>generator</b> or <b>iterator</b>, and handing over is <b>yield</b>. The loop is an <b>event loop</b>, the promise box a <b>future</b> or <b>promise</b>, waiting for it <b>async and await</b>, the nested chain <b>callbacks</b>, and giving up turns by choice <b>cooperative multitasking</b>. The region is a <b>region</b> or <b>arena</b> with <b>bump allocation</b>, the pool a <b>memory pool</b> with a <b>free list</b>, the first hole <b>first fit</b>, and halving the <b>buddy memory allocation</b>. Taking back is <b>garbage collection</b>: <b>reference counting</b>, <b>mark and sweep</b>, <b>copying collection</b> (Cheney’s algorithm), <b>generational collection</b> with a <b>remembered set</b>, and the scan while the program runs <b>incremental</b> or <b>concurrent collection</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="8568a8">Ole-Johan Dahl and Kristen Nygaard gave classes, inheritance and virtual procedures in Simula 67. Barbara Liskov stated the substitution rule in 1987, and with Jeannette Wing in 1994. Kim Barrett and colleagues gave C3 linearization for the Dylan language in 1996; Python adopted it in 2003. John Goodenough set out exception handling in 1975, and Barbara Liskov and Alan Snyder built it into CLU in 1979. Melvin Conway named coroutines in 1958 and published them in 1963. Henry Baker and Carl Hewitt described futures in 1977. John McCarthy invented garbage collection for Lisp around 1959, and George Collins reference counting in 1960. C. J. Cheney gave his copying method in 1970. Henry Lieberman and Carl Hewitt proposed generational collection in 1983, and David Ungar built it in 1984. Kenneth Knowlton described the buddy system in 1965.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>50·comp6 · Can a Tune Be Written as Data?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r50comp5.html">← 50·comp5 how do long cycles of beats fit together?</a><a href="r50comp7.html">next: 50·comp7 how does an instrument’s layout shape what it plays? →</a></p>
+  <div class="tags"><span class="tag vcls">data and databases</span><span class="tag comp">50·comp6 · computing</span></div>
+  <h1>Can a Tune Be Written as Data?</h1>
+  <p data-pid="c6342a">Can a tune be written as data? A printed score already holds a small program in its repeat signs and jumps, and a tune hummed into a search box is matched by nothing more than its ups and downs. This page unrolls a score’s jumps into the bars actually played, writes a tune as a string of ups, downs and repeats and counts how many such strings there are, stores a bar as a tree of nested parts, cuts a tune into groups and strips it to a skeleton, counts the orders of a piece built of movable blocks, lets a shift register write a tune and finds how long it runs before it repeats, and turns a column of numbers into sound.</p>
+  <p class="gesture" data-pid="952ac6">Name the data first: a string, a tree, a state. Then name what the program does to it: unroll the jumps, read the ups and downs, walk the tree, prune it level by level, step the register. Each encoding keeps something and forgets something, so say which two tunes it can no longer tell apart.</p>
+</header>
+
+<section class="class step" data-step="50comp61">
+  <h2 class="sthead"><span class="stno">50comp61</span>Repeat Signs Are a Small Program</h2>
+  <p data-pid="1ac060">Mike plays a tune of eight written bars. Bars 1 to 3 are followed by two endings: the first, bar 4, has a repeat sign that sends him back to bar 1; the second, bar 5, is taken on the second time through and carries the word “end”. Bars 6 to 8 follow, and bar 8 says “from the top, to the end”.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bars as played">
+1\ 2\ 3\ 4 @@ first time, first ending
+1\ 2\ 3\ 5\ 6\ 7\ 8 @@ second time, second ending
+1\ 2\ 3\ 5 @@ from the top; stop at “end”
+\htmlClass{new}{4 + 7 + 4 = 15 \text{ bars played}} @@ from eight written
+  </pre>
+  <p data-pid="3b94fa">Each mark is a step of a program. A repeat sign is a loop that runs twice. Numbered endings are a branch on which pass the loop is in. “From the top” is a jump back to bar 1, and “from the sign” a jump back to a marked bar. “End” halts the run, but only after a jump has been taken; a mark for the tail sends the player forward past a stretch instead. By the usual reading, a repeat is not taken again after a jump, so the third pass goes straight to the second ending.</p>
+  <p data-pid="a7c2c5">Unrolling technique: <b>read repeat signs as loops that run twice, numbered endings as branches on the pass number, and jump marks as jumps that are taken once, with “end” as a halt that is live only after the jump; following the marks from the first bar gives the bars actually played, and their count is the length of the piece.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·comp6.1.1</span><span class="ph understand">understand</span>How is a score’s set of repeat signs, numbered endings and jump marks unrolled into the bars actually played?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50comp62">
+  <h2 class="sthead"><span class="stno">50comp62</span>A Tune as Ups and Downs</h2>
+  <p data-pid="b2c26d">Joy hums a children’s tune into a search page. It cannot tell her pitches apart exactly, so it keeps only whether each note goes up, down or stays the same as the note before. The first note has nothing before it and is written as a star.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s tune, coded">
+\text{notes: } 0\ 0\ 7\ 7\ 9\ 9\ 7\ \ 5\ 5\ 4\ 4\ 2\ 2\ 0 @@ hours (50e2)
+{*}\ R\ U\ R\ U\ R\ D\ \ D\ R\ D\ R\ D\ R\ D @@ up, down, repeat
+\htmlClass{new}{3^{13} = 1\,594\,323 \text{ codes}} @@ fourteen notes (4k9)
+  </pre>
+  <p data-pid="15441d">From here on, the <i>up-down code</i> of a tune is the string of U, D and R that says how each note moves from the one before. A tune of n notes has a code of n − 1 letters, so the code can tell apart at most 3ⁿ⁻¹ tunes of n notes. With fifteen letters there are over fourteen million codes, enough to index very many tunes.</p>
+  <p data-pid="2ad93b">The code forgets how far each step goes and how long each note lasts. Two tunes with the same code are alike in 50o3’s first sameness, the same up-and-down shape, and may still differ in every gap. So a search by code returns a class of tunes, and the shorter the code, the larger the class.</p>
+  <p data-pid="3fa139">Up-down technique: <b>write a tune as a string of up, down and repeat, one letter for each note after the first; the code tells apart at most 3ⁿ⁻¹ tunes of n notes, and two tunes share a code exactly when they share their shape of ups and downs, whatever their gaps and lengths.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·comp6.2.1</span><span class="ph understand">understand</span>What does the up-down code of a tune keep and what does it forget, and how many tunes of a given length can it tell apart?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50comp63">
+  <h2 class="sthead"><span class="stno">50comp63</span>A Score as Nested Parts</h2>
+  <p data-pid="3ddf75">Sarah types a bar for piano into a file. The bar holds two staves, one for each hand. The upper staff holds one voice of four notes; the lower holds two voices, a held note and a moving line, which the file keeps apart as two layers.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s bar as nested parts">
+\text{bar} @@ one, numbered
+\quad \text{staff 1} \to \text{layer 1} \to 4 \text{ notes} @@ upper hand
+\quad \text{staff 2} \to \text{layer 1} \to 1 \text{ note} @@ lower hand, held
+\quad \text{staff 2} \to \text{layer 2} \to 4 \text{ notes} @@ lower hand, moving
+\htmlClass{new}{1 + 2 + 3 + 9 = 15 \text{ parts},\ 14 \text{ links}} @@ a tree (42b1)
+  </pre>
+  <p data-pid="89e840">Each part sits inside exactly one other, so the file is a tree (42b): the bar at the root, then staves, then layers, then notes, each note carrying its pitch name, octave and length. Every part opened is closed before the part around it, so the file nests like 50x2’s brackets. Read from the root down, part by part, it gives the notes in order on each staff.</p>
+  <p data-pid="7bcd17">Nested-score technique: <b>encode a bar as a tree of nested parts: the bar holds staves, a staff holds layers, a layer holds its notes, rests and chords in time order, and each note carries its pitch, octave and length; every part opened is closed inside its parent, and voices that share a staff are kept apart as layers.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·comp6.3.1</span><span class="ph understand">understand</span>How is a bar of music stored as a tree of nested parts, and why are two voices on one staff kept as separate layers?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50comp64">
+  <h2 class="sthead"><span class="stno">50comp64</span>Groups and a Skeleton</h2>
+  <p data-pid="8414df">Jean sings a tune of eight notes: four short notes, a long one, a rest, then three short notes rising to a long last note. A listener hears it in two halves without being told. The long note and the rest make a gap, and a gap in time is where a group wants to end.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s tune, grouped">
+(n_1\ n_2\ n_3\ n_4\ \underline{n_5})\ \ (n_6\ n_7\ \underline{n_8}) @@ two groups
+\text{cut after } n_5 @@ longest gap in time
+\htmlClass{new}{\text{skeleton: } n_5,\ n_8} @@ one note kept per group
+  </pre>
+  <p data-pid="0be5b9">From here on, a <i>preference rule</i> is a rule that favours one reading over another without forbidding it. Cut where the gap in time is larger than the gaps either side; cut where a leap in pitch is larger than the leaps either side; make groups of like size; let groups nest and never overlap. 50m2’s weights mark the strong beats on the same tune.</p>
+  <p data-pid="310ba5">Then strip it. In each smallest group keep the one note that is most stable: on the stronger beat, in the chord, nearest home (50e1). Those kept notes form groups at the next level, and the stripping repeats until one note is left. Each removed note hangs from the note that outlasted it, so the whole tune becomes a tree, like 49e’s tree of a sentence, with the most stable note at the root.</p>
+  <p data-pid="f5cbcf">Reduction technique: <b>cut a tune into nested groups by preference rules: at larger gaps in time, at larger leaps, and into groups of like size; then, level by level, keep in each group its most stable note, on the strongest beat, in the chord, nearest home, and hang the others from it, until one note is left; the result is a tree of the tune and its skeleton.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·comp6.4.1</span><span class="ph understand">understand</span>How do preference rules cut a tune into groups, and how is a tune stripped level by level to its skeleton?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50comp65">
+  <h2 class="sthead"><span class="stno">50comp65</span>One Piece, Two Forms, Many Orders</h2>
+  <p data-pid="2d790c">Evita’s band plays a long piece in four parts: fast, slow, quick and light, then fast again. Heard as a whole, the same four parts also make one large statement, working and return (50o4): the first part states the themes, the middle two work on them, and the last brings them back home.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two trees on one string of parts">
+(\text{fast})\ (\text{slow})\ (\text{light})\ (\text{fast}) @@ four movements
+(\text{fast})\ [(\text{slow})\ (\text{light})]\ (\text{fast}) @@ statement, working, return
+\htmlClass{new}{\text{one string, two nestings}} @@ as 49e2’s two trees
+  </pre>
+  <p data-pid="440856">Then the band tries something freer. It writes five blocks, each complete in itself, and lets the order be chosen each night. Any order is allowed, so there are 5! = 120 orders (4k11). If the first and last blocks are fixed, 3! = 6 orders are left.</p>
+  <pre class="lines" data-k="ember" data-label="this page: orders of blocks">
+5! = 120 @@ any order
+3! = 6 @@ first and last fixed
+\htmlClass{new}{n! \text{ orders of } n \text{ free blocks}} @@ 4k11
+  </pre>
+  <p data-pid="03b435">Two-form technique: <b>a piece can be read as two nestings of one string of parts at once, several movements and one statement, working and return, and both readings hold; a piece of n self-contained blocks that may be played in any order has n! orders, and each fixed block leaves the factorial of the rest.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·comp6.5.1</span><span class="ph understand">understand</span>How can one piece be heard as two different forms at once, and how many orders does a piece of freely ordered blocks have?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50comp66">
+  <h2 class="sthead"><span class="stno">50comp66</span>A Tune From a Shift Register</h2>
+  <p data-pid="5462ee">Terry has a music box with no tune stored in it. Inside is a row of cells, each holding 0 or 1. At each tick every bit moves one cell along, and the new first bit is the or-but-not-both of two chosen cells. Four cells are read as a number, and the number picks a note of a scale.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four cells, new bit = cell 3 ⊕ cell 4">
+0001 \to 1000 \to 0100 \to 0010 @@ 1, 8, 4, 2
+\to 1001 \to 1100 \to 0110 \to 1011 @@ 9, 12, 6, 11
+\to 0101 \to 1010 \to 1101 \to 1110 @@ 5, 10, 13, 14
+\to 1111 \to 0111 \to 0011 \to 0001 @@ 15, 7, 3, back to 1
+\htmlClass{new}{15 = 2^4 - 1 \text{ ticks a round}} @@ every nonzero state once
+  </pre>
+  <p data-pid="1e69fb">Each state fixes the next, so the run must fall into a loop (30comp91), and it can be no longer than the number of states (39h4). The all-zero state only ever makes zeros, so at most 2ⁿ − 1 states are in the loop. Good taps reach that bound, as 30comp93’s shifted words did. Terry’s real box has 31 cells: at four ticks a second, a full round would take about seventeen years.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s box">
+2^{31} - 1 = 2\,147\,483\,647 @@ ticks at most
+\div 4 \text{ a second} \approx 5.4 \times 10^{8} \text{ s} @@ 
+\htmlClass{new}{\approx 17 \text{ years}} @@ before the tune repeats
+  </pre>
+  <p data-pid="1310b4">Register-tune technique: <b>a row of n bit cells that shifts at each tick and takes as its new bit the or-but-not-both of chosen cells, with some cells read as a note number, writes a tune that must repeat; it runs at most 2ⁿ − 1 ticks before it does, reaching that bound for well-chosen taps, and never leaves the all-zero state once in it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·comp6.6.1</span><span class="ph understand">understand</span>Why must a tune written by a shift register repeat, and what is the longest it can run before it does?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50comp67">
+  <h2 class="sthead"><span class="stno">50comp67</span>Numbers Turned Into Sound</h2>
+  <p data-pid="0fc8e3">Claire has a year of daily river levels and wants to hear the floods rather than see them. She gives each day one beat, and sets each level to a pitch: the lowest level at hour 0, the highest at hour 24, two octaves up, and the rest in proportion, in hours.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a level heard as a pitch">
+h = 24 \cdot \tfrac{v - v_{\min}}{v_{\max} - v_{\min}} @@ level to hours, in a line
+f = f_0 \cdot 2^{h/12} @@ hours to frequency (50d)
+\htmlClass{new}{\text{equal rises heard as equal steps}} @@ the ear hears ratios (37b3)
+  </pre>
+  <p data-pid="4aa083">Had she set the level straight to frequency in a line, a rise of one unit would be a large step near the bottom and a small one near the top, since the ear hears ratios. Laying the line through hours and then raising 2 to the power keeps every equal rise an equal step.</p>
+  <p data-pid="3e24f2">Then Claire plays it from a few lines of code that loop once a bar. She edits the code while it runs: shorter beats, another scale, a second voice. Each change is picked up at the next pass of the loop, so the sound never stops and the start of the loop is the cut where every change lands.</p>
+  <p data-pid="19dae8">Sound-mapping technique: <b>to hear a column of numbers, give each value a place in time and map it in a line onto hours of pitch, then to frequency by f₀ · 2^(h/12), so equal changes in the data are heard as equal steps; code that plays in a loop can be changed while it runs, each change taking effect at the next pass.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·comp6.7.1</span><span class="ph understand">understand</span>Why should data be mapped in a line onto hours of pitch, and not straight onto frequency, to be heard fairly?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50comp68">
+  <h2 class="sthead"><span class="stno">50comp68</span>Moves to Watch Out For</h2>
+  <p data-pid="bba133">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a tune with repeats lasts twice its written bars}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; unroll the loops, branches and jumps and count the bars actually played (50comp61)
+\text{same up-down code, so the same tune}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the code forgets the size of each step and every length (50comp62)
+\text{a note may sit straight in a staff}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a note sits in a layer, and the layer in the staff (50comp63)
+n \text{ free blocks give } n^2 \text{ orders}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; arrangements of n blocks number n! (50comp65)
+n \text{ cells run } 2^n \text{ ticks before repeating}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the all-zero state is never in the loop, so at most 2ⁿ − 1 (50comp66)
+\text{level set straight to frequency}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; equal rises are then heard as unequal steps; map through hours (50comp67)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·comp6.8.1</span><span class="ph understand">understand</span>Which move above forgets that the all-zero state can never lead anywhere else, and what bound is right?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">50·comp6.9.1</span><span class="tagq">do</span>Write a short score with a repeat, two numbered endings and a jump to the top with an end mark, unroll it, and count the bars played.</div>
+  <div class="chq"><span class="chid">50·comp6.9.2</span><span class="tagq">make</span>Make a shift register of your own with a small number of cells, choose taps, run it until it repeats, and say whether it reached the longest possible round.</div>
+  <div class="chq"><span class="chid">50·comp6.9.3</span><span class="tagq">converse</span>Two tunes that are the same have the same up-down code. Decide what must be added to the code so that two tunes with the same code are the same tune.</div>
+  <div class="chq"><span class="chid">50·comp6.9.4</span><span class="tagq">edge</span>Say what the up-down code of a tune that never moves looks like, and what the reduction leaves of it.</div>
+  <div class="chq"><span class="chid">50·comp6.9.5</span><span class="tagq">open</span>The preference rules for grouping can disagree, and listeners do not always agree either. Propose a way to weigh the rules against one another, and say what you would ask listeners to do to test it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r50comp5.html">← 50·comp5 · how do long cycles of beats fit together?</a><a href="r50comp7.html">50·comp7 · how does an instrument’s layout shape what it plays? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="611c69">The marks are the <b>repeat sign</b>, <b>first and second endings</b> (volta brackets), <b>da capo</b> (from the top), <b>dal segno</b> (from the sign), <b>fine</b> (end) and <b>coda</b> (the tail); a marked place to practise from is a <b>rehearsal letter</b>, and running straight on is a <b>segue</b>. The up-down code is the <b>Parsons code</b> for melodic contour, and searching by humming is <b>query by humming</b>. The tree of nested parts is the encoding of the <b>Music Encoding Initiative</b> (MEI), written in <b>XML</b>, with elements named measure, staff, layer and note. The groups and skeleton are the <b>generative theory of tonal music</b>, with <b>grouping preference rules</b>, <b>metrical structure</b> and <b>time-span reduction</b>. A piece that is both several movements and one is in <b>double-function form</b>; movable blocks are <b>moment form</b>. The music box is the <b>Triadex Muse</b>, and its row of cells is a <b>linear-feedback shift register</b>. Turning data into sound is <b>sonification</b>, and changing code while it plays is <b>live coding</b>, in tools such as <b>Sonic Pi</b> and <b>TidalCycles</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="5914b9">Denys Parsons published his Directory of Tunes and Musical Themes in 1975, indexing tunes by the first fifteen letters of their codes. The Music Encoding Initiative grew from work by Perry Roland at the end of the 1990s. Fred Lerdahl and Ray Jackendoff published A Generative Theory of Tonal Music in 1983. William S. Newman named double-function form in 1969, after Franz Liszt’s piano sonata of 1853; Karlheinz Stockhausen described moment form in 1960. Edward Fredkin and Marvin Minsky designed the Triadex Muse, sold from 1972. Sam Aaron began Sonic Pi in 2012 and Alex McLean began TidalCycles about 2009.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·math12 · What Can You Count in a Web of Links?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42math11.html">← 42·math11 how many ways can you bracket, park or fill?</a><a href="r42math13.html">next: 42·math13 when does taking the best next step win? →</a></p>
+  <div class="tags"><span class="tag vcls">graphs and networks</span><span class="tag math">42·math12 · mathematics</span></div>
+  <h1>What Can You Count in a Web of Links?</h1>
+  <p data-pid="05ba6d">What can you count in a web of links? A list of who wrote with whom, a list of who cites whom, a ring of friends, a timetable of radio contacts between a rover and the Earth, a frame of bars bolted at their ends: each is a graph (42a1), and each answers a real question by a count. This page finds how many steps separate two writers by 42m1’s layer-by-layer walk, reads a single number off a sorted list of citations, tests whether friends are more alike than chance at one, two and three steps, carries data across a network that is never whole at any one moment, and decides by counting bars whether a frame holds its shape.</p>
+  <p class="gesture" data-pid="a6cdc5">Draw the dots and links first, then count: steps from one dot, ranks against counts, alike pairs against a shuffle, times along a route that may wait, bars against the freedoms of the joints. Each count is cheap, and each needs a check that the count is the right one: a shortest walk, a crossing point, a fair shuffle, a route that respects the clock, a part that is over-braced.</p>
+</header>
+
+<section class="class step" data-step="42math121">
+  <h2 class="sthead"><span class="stno">42math121</span>Steps From One Writer</h2>
+  <p data-pid="a7697c">Six people write papers on puzzles. Sarah and Claire wrote one together; Claire, Randy and Jean wrote one; Sarah and Terry wrote one; Jean and Mike wrote one. Evita has written only alone. Sarah wants to know how far each of the others is from her, counting a step for each shared paper.</p>
+  <p data-pid="c48e7a">From here on, the <i>shared-paper graph</i> has a dot for each writer and a link between two writers who share a paper; a paper with k writers joins every pair of them, k(k − 1)/2 links. A writer’s <i>steps from the centre</i> is the fewest links on a path from the chosen centre to that writer.</p>
+  <pre class="lines" data-k="ember" data-label="this page: layers out from Sarah">
+0:\ \text{Sarah} @@ the centre
+1:\ \text{Claire, Terry} @@ shared a paper with her
+2:\ \text{Randy, Jean} @@ through Claire
+3:\ \text{Mike} @@ through Jean
+\htmlClass{new}{\text{Evita: no number}} @@ in another piece (42m4)
+  </pre>
+  <p data-pid="dc7056">Steps-from-the-centre technique: <b>draw the shared-paper graph, put the centre in a first-in, first-out queue, and walk out layer by layer (42m1); each writer’s layer is its number of steps, and a writer never reached lies in another piece of the graph and has no number.</b> One walk numbers every writer at once, and looks at each link at most twice.</p>
+  <p data-pid="265616">The number says nothing of how much two writers worked together: one shared paper is a link as much as twenty. It also changes only one way as papers appear: a new paper adds links, so a writer’s number can fall but never rise.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math12.1.1</span><span class="ph understand">understand</span>How is a writer’s number of steps from a chosen centre found for every writer at once, and why can a new paper lower a number but never raise it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math122">
+  <h2 class="sthead"><span class="stno">42math122</span>The Largest h With h Papers Cited h Times</h2>
+  <p data-pid="78acd6">Claire has six papers. Others have cited them 3, 10, 0, 5, 8 and 4 times. She wants one number that rewards many papers that are each read, not one paper read a lot. Sort the counts from largest down and set each beside its rank.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>rank</th><th>citations</th><th>citations ≥ rank?</th></tr>
+    <tr><th>1</th><td>10</td><td>yes</td></tr>
+    <tr><th>2</th><td>8</td><td>yes</td></tr>
+    <tr><th>3</th><td>5</td><td>yes</td></tr>
+    <tr><th>4</th><td>4</td><td>yes</td></tr>
+    <tr><th>5</th><td>3</td><td>no</td></tr>
+    <tr><th>6</th><td>0</td><td>no</td></tr>
+  </table></div>
+  <p data-pid="98425b">From here on, a writer’s <i>h count</i> is the largest h such that h of the writer’s papers are each cited at least h times. Claire’s is 4. The sorted counts fall and the ranks rise, so the two lines cross once: every rank before the crossing passes and every rank after it fails.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the h count sees">
+\text{Claire: } 10, 8, 5, 4, 3, 0 \to h = 4 @@ 
+\text{Jean: } 50, 2, 1 \to h = 2 @@ one big count adds little
+h \le \text{number of papers} @@ 
+\htmlClass{new}{h^2 \le \text{all citations}} @@ h papers, each at least h
+  </pre>
+  <p data-pid="705774">h-count technique: <b>sort the counts from largest down and walk down the ranks; the h count is the last rank r at which the r-th count is at least r, and since the counts fall while the ranks rise, the first rank that fails ends the walk.</b> It needs only a sort and one pass. It ignores everything above the crossing, so it cannot tell a writer with one famous paper from one with none, and it can only grow as citations come in.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math12.2.1</span><span class="ph understand">understand</span>How is the h count read off a sorted list of counts, and why does the first rank that fails settle it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math123">
+  <h2 class="sthead"><span class="stno">42math123</span>Alike at One, Two and Three Steps</h2>
+  <p data-pid="8c9f2e">Twelve houses stand round a square, and each household is friends with the house on either side: the friendship graph is one cycle of twelve (42a2). Four neighbouring households keep bees. Are friends more alike in beekeeping than chance would make them, and how far does the likeness reach?</p>
+  <p data-pid="dc5703">Count, for each number of steps d, the pairs of households d steps apart, and how many of those pairs both keep bees. Then shuffle the label “keeps bees” at random over the same twelve houses, keeping the friendships fixed. Under the shuffle every pair, near or far, is a beekeeping pair with the same chance.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the square of twelve">
+\text{shuffled: } \tfrac{4 \cdot 3}{12 \cdot 11} = \tfrac{1}{11} \approx 0.091 @@ any pair, both keep bees
+d = 1:\ \tfrac{3}{12} = 0.25,\ \text{ratio } 2.75 @@ 12 pairs, 3 both
+d = 2:\ \tfrac{2}{12} \approx 0.17,\ \text{ratio } 1.83 @@ 
+d = 3:\ \tfrac{1}{12} \approx 0.083,\ \text{ratio } 0.92 @@ 
+\htmlClass{new}{d \ge 4:\ \text{ratio } 0} @@ too far apart
+  </pre>
+  <p data-pid="e4eb91">Is the excess at one step real? Only 12 of the 495 ways to place four beekeepers on the cycle give three neighbouring pairs, the twelve blocks of four in a row. By the label-shuffle technique (30·stat.3) that is a chance of about 0.024 when beekeeping takes no notice of friendship. Averaged over all pairs the ratio is exactly 1, since the shuffle keeps the number of beekeepers; so in a small network a ratio above 1 near by forces one below 1 further out. In a large network the far pairs are so many that their ratio stays near 1.</p>
+  <p data-pid="5bb211">Fading-likeness technique: <b>for each distance d, compare the share of pairs d steps apart who share a trait with the share a random shuffle of the trait over the same graph gives, k(k − 1)/(n(n − 1)) for k holders among n; ratios above 1 that fall toward 1 show how many steps the likeness reaches, and the label-shuffle chance says whether the nearest excess is more than chance.</b> Likeness is not influence: friends may choose friends who are already alike, or share a street that shapes them both, and the count cannot tell these apart.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math12.3.1</span><span class="ph understand">understand</span>How is likeness at each number of steps compared with a shuffle of the trait, and why does a ratio above one not show that one friend changed the other?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math124">
+  <h2 class="sthead"><span class="stno">42math124</span>Store, Carry, Forward</h2>
+  <p data-pid="ad3d97">A rover on Mars sends a bundle of pictures, ready at minute 0. It can reach two orbiters only while each is overhead, and each orbiter can reach a dish on the Earth only while the Earth is in view. Light takes minutes to cross: between about 3 and 22 minutes from Mars to the Earth, as the two planets move. On this day it takes 12.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>contact</th><th>open, minutes</th><th>travel, minutes</th></tr>
+    <tr><th>rover to orbiter A</th><td>10 to 18</td><td>0</td></tr>
+    <tr><th>rover to orbiter B</th><td>40 to 50</td><td>0</td></tr>
+    <tr><th>orbiter A to Earth</th><td>60 to 90</td><td>12</td></tr>
+    <tr><th>orbiter B to Earth</th><td>55 to 70</td><td>12</td></tr>
+  </table></div>
+  <p data-pid="2b8301">No path from rover to Earth is ever open all at once, so a network that needs the whole path open never sends anything. From here on, a node <i>stores and carries</i> a bundle: it holds it until its next contact opens. Then a bundle leaving a node at time t along a contact open from a to b arrives at max(t, a) plus the travel time, if max(t, a) is at most b.</p>
+  <pre class="lines" data-k="ember" data-label="this page: nearest first, by the clock">
+\text{rover } 0;\ A:\ \max(0, 10) + 0 = 10 @@ settle A at 10
+B:\ \max(0, 40) + 0 = 40 @@ B tentative
+\text{Earth via A}:\ \max(10, 60) + 12 = 72 @@ Earth tentative
+\text{settle B at } 40;\ \text{via B}:\ \max(40, 55) + 12 = 67 @@ lower
+\htmlClass{new}{\text{Earth at } 67, \text{ by B}} @@ A was reached first
+  </pre>
+  <p data-pid="45001a">Earliest-delivery technique: <b>treat each contact as a link usable only while it is open, let a bundle wait at any node, and run nearest first (42m2) on arrival times: settle the node with the earliest tentative time t, and for each contact out of it that closes at or after t, offer max(t, opening) plus travel to its far end.</b> Nearest first stays right because leaving later never arrives earlier along any contact, so an early arrival is never worse than a late one; the timetable of contacts is planned ahead from the orbits, and a dish that misses a contact simply carries the bundle to the next.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math12.4.1</span><span class="ph understand">understand</span>Why can a bundle reach its goal when no whole path is ever open, and why does settling the earliest arrival first still give the right times?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math125">
+  <h2 class="sthead"><span class="stno">42math125</span>Enough Bars, in the Right Places</h2>
+  <p data-pid="8178f8">Randy bolts flat strips of wood into a trellis, one bolt through the ends of the strips at each joint, so the strips can turn about the bolts. A triangle of three strips holds its shape. A square of four sways into a diamond. One diagonal strip across the square holds it. How many strips, and where, make a frame of n joints rigid in its plane?</p>
+  <p data-pid="dd7796">Each joint can move two ways in the plane, so n joints have 2n freedoms. Moving the whole frame, two slides and a turn, changes no length, so at least 2n − 3 freedoms must be fixed, and each strip fixes one distance. From here on, a frame is <i>just braced</i> when it is rigid and every strip is needed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: freedoms against strips">
+2n - 3:\ \ n = 3 \to 3,\ \ n = 4 \to 5 @@ triangle; square and a diagonal
+n = 6:\ 9 \text{ strips} @@ enough in number
+\text{joints 1 to 4 all joined: } 6 > 2 \cdot 4 - 3 @@ one strip to spare there
+\htmlClass{new}{1, 5, 6, 2:\ \text{four strips sway}} @@ the 3 others cannot hold
+  </pre>
+  <p data-pid="dc21f4">The six-joint frame above has nine strips, the right number, and still sways: six of its strips are spent on four joints that needed only five, and the loop through joints 5 and 6 is a swaying four-sided frame. Just-braced technique: <b>with the joints in general position, no three in a line by chance, a frame of n joints is just braced exactly when it has 2n − 3 strips and every set of k joints, for k at least 2, has at most 2k − 3 strips among them.</b> The count says how many; the part condition says where.</p>
+  <p data-pid="adf718">One half is the count above applied to every part: a part with more strips than 2k − 3 has a strip to spare, and the total then leaves some other part short. The other half, that the conditions are enough, is built up one joint at a time, adding a joint with two new strips or splitting a strip with a new joint and a third strip; its proof is longer and not on this page. Joints placed specially, three in a line, can sway a little even when the count is right.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math12.5.1</span><span class="ph understand">understand</span>Why does a frame of joints need at least twice as many strips as joints less three, and why is having that many strips not enough?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math126">
+  <h2 class="sthead"><span class="stno">42math126</span>Bracing a Grid of Squares</h2>
+  <p data-pid="399998">Mike builds a scaffold face of square bays, two rows of three, from upright and level poles bolted at the corners. Without braces the whole face can lean. Each brace is one diagonal pole across one bay, and he wants the fewest braces that stop every lean.</p>
+  <p data-pid="e4e824">However the frame leans, each bay stays a four-sided frame with opposite sides equal, so the uprights of one row of bays stay parallel to each other, and the levels of one column of bays stay parallel to each other. A brace in the bay at row i and column j keeps that bay square, so it holds row i’s uprights at right angles to column j’s levels.</p>
+  <p data-pid="bb6970">From here on, the <i>row-and-column graph</i> has a dot for each row of bays, a dot for each column, and a link for each braced bay, joining its row and its column; it is two-sided (42a3). Right angles pass along its paths: if row i is square to columns j and j′, those columns are parallel, so any row square to one is square to the other.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two rows, three columns">
+\text{braces at } (1,1), (1,2), (2,2) @@ 
+R_1 - C_1,\ R_1 - C_2,\ R_2 - C_2 @@ C₃ not reached
+\text{column 3 can lean} @@ two pieces
+\htmlClass{new}{+ (2,3):\ \text{one piece},\ 2 + 3 - 1 = 4} @@ a spanning tree (42b3)
+  </pre>
+  <p data-pid="e3244a">Grid-bracing technique: <b>a grid of square bays with some bays braced is rigid exactly when its row-and-column graph is in one piece; the fewest braces that make r rows by c columns rigid are r + c − 1, placed as a spanning tree of that graph.</b> When the graph falls into two pieces, one piece’s rows and columns can lean together while the other stays put, so the frame moves.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math12.6.1</span><span class="ph understand">understand</span>Why is a braced grid of square bays rigid exactly when its row-and-column graph is in one piece, and how many braces does that take?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math127">
+  <h2 class="sthead"><span class="stno">42math127</span>Moves to Watch Out For</h2>
+  <p data-pid="c103e1">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a frame with } 2n - 3 \text{ strips is rigid}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the strips must also be spread so that no part of k joints has more than 2k − 3 (42math125)
+\text{reached the relay first, so delivered first}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a relay reached early may wait longest for its next contact; settle arrival times at the goal (42math124)
+\text{friends are alike, so friends pass the trait on}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; friends may choose friends who are alike, or share surroundings; the count cannot tell (42math123)
+h = \text{the citations of the top paper}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; h is the last rank whose count is at least the rank (42math122)
+\text{steps} = \text{links on the first path found}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; only the layer-by-layer walk gives the fewest links (42math121)
+\text{one brace in every row is enough}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; every column must be reached as well: the row-and-column graph must be in one piece (42math126)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math12.7.1</span><span class="ph understand">understand</span>Which move above trusts a count of bars alone, and what must be checked about where the bars go?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·math12.8.1</span><span class="tagq">do</span>Draw a small shared-paper graph of your own, choose a centre, and number every writer by walking out in layers.</div>
+  <div class="chq"><span class="chid">42·math12.8.2</span><span class="tagq">make</span>Make a frame that has the right number of bars for its joints and still sways, and show which part is over-braced and which part is short.</div>
+  <div class="chq"><span class="chid">42·math12.8.3</span><span class="tagq">converse</span>A rigid braced grid has a row-and-column graph in one piece. Decide whether every set of braces whose graph is in one piece but has a cycle wastes a brace, and say which brace could go.</div>
+  <div class="chq"><span class="chid">42·math12.8.4</span><span class="tagq">edge</span>Say what the h count of a writer is when every paper has exactly as many citations as there are papers, and when no paper is cited at all.</div>
+  <div class="chq"><span class="chid">42·math12.8.5</span><span class="tagq">open</span>In large friendship networks likeness has been reported to fade by about three steps. Say what data and what shuffle you would need to tell friends who change each other from friends who chose each other.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42math11.html">← 42·math11 · how many ways can you bracket, park or fill?</a><a href="r42math13.html">42·math13 · when does taking the best next step win? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="0bc8ea">Steps from a central writer in the <b>collaboration graph</b> are the <b>collaboration distance</b>; with the most prolific joint writer of the last century at the centre, it is the <b>Erdős number</b>. The h count is the <b>h-index</b>, part of <b>bibliometrics</b>. Likeness that fades over steps is <b>three degrees of influence</b>, the likeness itself <b>homophily</b> when it comes from choice, and the shuffle a <b>permutation test</b>. Storing and carrying is <b>store-and-forward</b> or <b>delay-tolerant networking</b>, its unit a <b>bundle</b>, the timetable a <b>contact plan</b>, earliest delivery over it <b>contact graph routing</b>, and the whole the <b>interplanetary internet</b>. A just-braced frame is <b>minimally rigid</b>, its graph a <b>Laman graph</b>, the part count the <b>Geiringer-Laman result</b>, joints in general position <b>generic</b>, and the strips <b>bars</b> of a <b>bar-joint framework</b>; the grid result is <b>grid bracing</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="18f234">Casper Goffman wrote of the Erdős number in 1969, after Paul Erdős, who wrote papers with more than five hundred others. Jorge Hirsch proposed the h-index in 2005. Nicholas Christakis and James Fowler described three degrees of influence in a series of studies from 2007, and their reading has been argued over since. Vint Cerf and others set out the interplanetary internet from 1998, and the bundle protocol was written up in 2007. Hilda Pollaczek-Geiringer found the part count in 1927 and Gerard Laman again in 1970; James Clerk Maxwell counted freedoms against bars in 1864. Ethan Bolker and Henry Crapo gave the grid-bracing result in 1977.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

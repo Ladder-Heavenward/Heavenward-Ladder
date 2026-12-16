@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>46·comp3 · How Do Machines Agree and Talk Safely?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r46now.html">← 46·now who runs agreement today?</a><a href="r46comp4.html">next: 46·comp4 how do machines agree without a boss? →</a></p>
+  <div class="tags"><span class="tag vcls">networks and the internet</span><span class="tag comp">46·comp3 · computing</span></div>
+  <h1>How Do Machines Agree and Talk Safely?</h1>
+  <p data-pid="5077e7">How do machines agree and talk safely? Rung 46 ordered events by happened-before (46e1), proved what a machine can know from its view (46b2, 46c5), and committed changes together (46f1). This page draws who sends what to whom and finds races and stalls in the picture; proves programs that run side by side one at a time, then checks that neither breaks the other’s promises; checks every order of steps while skipping orders that cannot matter; proves what each party may believe after a key is handed out; and shows that two machines with one starting model and estimates known to both cannot disagree.</p>
+  <p class="gesture" data-pid="c1874d">Do not check every interleaving; check what each step can touch. A promise of one program needs checking only against the steps of the other that could break it, two steps that touch nothing in common need only one of their two orders, and a belief needs only the rules that lead to it. Then what is left to check is small enough to do step by step.</p>
+</header>
+
+<section class="class step" data-step="46comp31">
+  <h2 class="sthead"><span class="stno">46comp31</span>A Picture of Who Sends What</h2>
+  <p data-pid="7d4eca">Sarah’s phone A sends an order to a shop machine C, and then a note to her watch B. The watch passes on “seen” to C. Mike draws it: one upright line for each machine, time running down, and an arrow for each message. On his picture C’s line receives the order first and “seen” second, and C’s program assumes that order.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the picture can enforce">
+\text{send order} \to \text{send note} @@ one line, in turn (46e1)
+\text{send note} \to \text{receive note} \to \text{send seen} @@ across the arrow
+\text{receive order} \to \text{send seen}\,? @@ no chain leads there
+\htmlClass{new}{\text{seen may reach C first: a race}} @@ the order may be late (46b1)
+  </pre>
+  <p data-pid="b2391b">From here on, a <i>message chart</i> is such a picture: upright lines for machines, arrows for messages. A machine chooses when it sends but not when its messages arrive. So two receipts on one line are sure to come in the drawn order only when the first receipt happened before the second message was sent, or, on a link that keeps order, when both come from one sender in that order. A chart also shows a stall: if A waits to receive from B before sending to B, and B waits to receive from A before sending to A, the waits form a cycle.</p>
+  <p data-pid="0d435c">Chart technique: <b>draw each machine as a line and each message as an arrow; the order the chart can enforce is happened-before, built from each line’s order and the arrows; two receipts on one line whose drawn order does not follow from it are a race, which the receiver must handle in either order; and a cycle of receipts each waited for before the send that would cause the next is a stall.</b> Both checks are a search of a one-way graph for a missing path or a cycle (42n).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·comp3.1.1</span><span class="ph understand">understand</span>Why can a message chart draw an order of receipts that no machine can enforce, and how does happened-before find such a race?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46comp32">
+  <h2 class="sthead"><span class="stno">46comp32</span>Promises That the Other Program Cannot Break</h2>
+  <p data-pid="31ddd4">Terry and Jean each run a program on one shared tally x, which starts at 0. Terry’s adds 1 and Jean’s adds 2, each in one step that nothing can come between (40comp164). 40f wrote a promise around each step for one program alone. Here each promise must also allow for the other program’s step, which may come before or after.</p>
+  <pre class="lines" data-k="ember" data-label="this page: each program alone">
+\{x = 0 \lor x = 2\}\ x \leftarrow x + 1\ \{x = 1 \lor x = 3\} @@ Terry’s
+\{x = 0 \lor x = 1\}\ x \leftarrow x + 2\ \{x = 2 \lor x = 3\} @@ Jean’s
+x = 0 \text{ meets both first promises} @@ the start
+  </pre>
+  <p data-pid="36874a">Each program is right alone, by 40f2’s backwards assignment. Now check that neither breaks the other. Jean’s step, run where her own promise holds, must keep each of Terry’s promises that can hold at that moment; and the same the other way round.</p>
+  <pre class="lines" data-k="ember" data-label="this page: no step breaks the other’s promise">
+x \in \{0, 2\} \cap \{0, 1\}:\ 0 \mapsto 2 @@ Jean keeps Terry’s first
+x \in \{1, 3\} \cap \{0, 1\}:\ 1 \mapsto 3 @@ Jean keeps Terry’s last
+x \in \{0, 1\} \cap \{0, 2\}:\ 0 \mapsto 1 @@ Terry keeps Jean’s first
+x \in \{2, 3\} \cap \{0, 2\}:\ 2 \mapsto 3 @@ Terry keeps Jean’s last
+\htmlClass{new}{\text{both last promises: } x = 3} @@ whatever the order
+  </pre>
+  <p data-pid="0c657f">Side-by-side technique: <b>to prove programs that run side by side, write a promise before and after every step of each and prove each program alone; then check that every step of each, run where its own promise and the other’s promise both hold, keeps the other’s promise; the starting state must meet every first promise, and the last promises together give the result.</b> The checks number the steps of one times the promises of the other, not the interleavings. When the promises cannot say enough, as with two programs that each add 1, add a cell that only records which steps are done, written but never read by the programs, and use it in the promises.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·comp3.2.1</span><span class="ph understand">understand</span>What must be checked, beyond proving each program alone, before programs that run side by side can be trusted, and why does that check grow more slowly than the number of interleavings?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46comp33">
+  <h2 class="sthead"><span class="stno">46comp33</span>Skipping Orders That Cannot Matter</h2>
+  <p data-pid="b7422b">Claire’s checker tests a design of three machines by trying every order of their steps (46b1), so that no run is missed. Each machine takes two steps, and each step touches only that machine’s own cell. The checker tries every interleaving and stores every state it meets.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three machines of two steps each">
+\text{orders: } \tfrac{6!}{2!\,2!\,2!} = 90 @@ arrangements (4k1)
+\text{states: } 3 \cdot 3 \cdot 3 = 27 @@ each machine at step 0, 1 or 2
+\text{steps on different cells swap} @@ either order, one state
+\htmlClass{new}{\text{one order: } 7 \text{ states}} @@ all ninety end the same
+  </pre>
+  <p data-pid="b57c12">From here on, two steps are <i>apart</i> when they are of different machines, touch no cell in common, and neither can make the other possible or impossible. Steps that are apart give the same state in either order, so only one of the two orders needs trying. When one step of each machine writes a shared cell, those two steps are not apart, and both their orders must be tried; the rest still need one.</p>
+  <p data-pid="11f677">Apart-step technique: <b>from each state, try only a chosen set of the possible steps, not empty while any step is possible, such that no step outside the set, nor any run of such steps, can come before one in the set and fail to be apart from it; the property checked must not tell apart two orders of steps that are apart; and no step may be put off for ever round a loop of states; then the smaller search finds every failure the full one finds.</b> For n machines of k steps, all apart, the state count falls from (k + 1)ⁿ to nk + 1.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·comp3.3.1</span><span class="ph understand">understand</span>When may a checker try only one order of two steps, and what three conditions keep the smaller search from missing a failure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46comp34">
+  <h2 class="sthead"><span class="stno">46comp34</span>What Each Party May Believe</h2>
+  <p data-pid="ce2c27">Evita’s laptop A and a print machine B share no key. A key office S shares one key with each. A asks S for a new key, with a fresh random number n of its own; S answers, locked with A’s key, with n, the new key k, and a parcel for B, locked with B’s key, holding k and A’s name; A passes the parcel on. Does B now have the right to believe that k is a good key for A?</p>
+  <p data-pid="bf76df">From here on, write “P believes X”, “P sees X”, “Q once said X”, “X is fresh” (made during this run) and “Q has a say on X”. Four rules move between them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four rules">
+\text{key shared with } Q,\ \text{sees } \{X\}_K @@ said rule
+\quad \Rightarrow Q \text{ once said } X @@ 
+X \text{ fresh},\ Q \text{ once said } X \Rightarrow Q \text{ believes } X @@ fresh rule
+Q \text{ has a say on } X,\ Q \text{ believes } X \Rightarrow X @@ say rule
+\htmlClass{new}{\text{part fresh} \Rightarrow \text{whole fresh}} @@ part rule
+  </pre>
+  <p data-pid="656592">A: S’s answer came under A’s key, so S once said it; it holds n, which is fresh, so S believes it now; S has a say on keys, so A believes k is good. B: the parcel came under B’s key, so S once said it. Nothing in the parcel is fresh to B, so the fresh rule cannot fire, and B may hold only that S said it at some time. A parcel from an old run, with a long-since exposed key, looks the same to B (46b2). The cure is to put something fresh to B inside it: B’s own random number, or the time.</p>
+  <p data-pid="6b50e5">Belief technique: <b>to check a key exchange, write each message as what it lets its receiver see, state what each party believes at the start, and apply the said, fresh, say and part rules until nothing new follows; the exchange gives a party a belief only if the rules reach it, and a goal the rules cannot reach names the missing message or the missing freshness.</b> The rules prove what may be believed, not that a lock cannot be opened: that is 43’s work.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·comp3.4.1</span><span class="ph understand">understand</span>How do the said, fresh and say rules carry a party from seeing a locked message to believing a key, and what does it mean when they cannot reach a goal?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46comp35">
+  <h2 class="sthead"><span class="stno">46comp35</span>Estimates That Cannot Stay Apart</h2>
+  <p data-pid="1772b2">Joy and Randy play with nine cards, one drawn at random, each equally likely. Both want the chance that it is 1, 5 or 9. Joy is told its row in a grid of three, {1, 2, 3}, {4, 5, 6}, {7, 8, 9}; Randy is told whether it lies in {1, 2, 3, 4}, {5, 6, 7, 8} or {9}. The card is 5. From here on, a <i>split</i> of a set of states is a list of parts that cover it without overlap, as each player’s news is.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>round</th><th>Joy says</th><th>Randy learns</th><th>Randy says</th><th>Joy learns</th></tr>
+    <tr><th>1</th><td>1/3</td><td>nothing: every row gives 1/3</td><td>1/4</td><td>the card is not 9</td></tr>
+    <tr><th>2</th><td>1/3</td><td>not 7 or 8: their row gives 0</td><td>1/2</td><td>the card is 5 or 6</td></tr>
+    <tr><th>3</th><td>1/2</td><td></td><td>1/2</td><td>agreed</td></tr>
+  </table></div>
+  <p data-pid="1da470">From here on, the <i>shared split</i> of two splits is the finest split whose parts are each a union of parts of both. An event is known to both, and known to be known, without end, at a state, exactly when it holds on the whole part of the shared split holding that state: that is 46c5’s tower. Here the shared split is the whole set at the start, so Randy’s 1/4 is not known to be known; Joy’s first 1/3 is the same in every row, so it is.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why known estimates agree">
+\text{part } M \text{ of the shared split} @@ where the estimates are known to both
+M = \text{union of Joy’s parts, each giving } q @@ her estimate is the same on all of M
+\text{chance of } E \text{ given } M = q @@ adding over her parts
+\htmlClass{new}{= r \text{ by Randy’s parts, so } q = r} @@ one chance, two ways
+  </pre>
+  <p data-pid="019204">Agreement technique: <b>two parties who start from one model of chance, with news given by two splits, cannot hold different estimates of an event if both estimates are known to both and known to be known without end; and if they take turns to announce their estimates, each refining its split by what the other’s announcement rules out, the splits stop changing after finitely many rounds, and they then announce the same estimate.</b> They agree on a number; neither need learn the other’s news.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·comp3.5.1</span><span class="ph understand">understand</span>Why must two parties with one model of chance and estimates known to both hold the same estimate, and why does announcing estimates in turn bring them there?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46comp36">
+  <h2 class="sthead"><span class="stno">46comp36</span>Moves to Watch Out For</h2>
+  <p data-pid="7eb825">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the chart draws it, so it arrives in that order}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a machine chooses its sends, not when its messages arrive; only happened-before is enforced (46comp31)
+\text{each program is right alone, so both are}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; every step must also keep the other’s promises (46comp32)
+\text{two writes to one cell: try one order}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; steps that touch a shared cell are not apart; both orders must be tried (46comp33)
+\text{under my key, so true now}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the said rule gives “once said”; only something fresh gives “believes now” (46comp34)
+\text{they agree, so they share their news}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; they agree on a number; each may still hold news the other lacks (46comp35)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·comp3.6.1</span><span class="ph understand">understand</span>Which move above takes a message locked with a shared key as proof that its sender believes it now, and which rule is missing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">46·comp3.7.1</span><span class="tagq">do</span>Draw a message chart of several machines that has a race, and add one message that removes it.</div>
+  <div class="chq"><span class="chid">46·comp3.7.2</span><span class="tagq">make</span>Make two programs that each add the same amount to one shared cell, and prove their joint result with a recording cell that the programs never read.</div>
+  <div class="chq"><span class="chid">46·comp3.7.3</span><span class="tagq">converse</span>The agreement technique says that estimates known to both are equal. Turn it round: if two parties hold equal estimates, must those estimates be known to both?</div>
+  <div class="chq"><span class="chid">46·comp3.7.4</span><span class="tagq">edge</span>Apply the apart-step technique to machines whose every step writes one shared cell, and say how much the search shrinks.</div>
+  <div class="chq"><span class="chid">46·comp3.7.5</span><span class="tagq">open</span>Find a design of your own in which the choice of the set of steps to try at each state changes how far the search shrinks, and say what makes one choice better than another.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r46now.html">← 46·now · who runs agreement today?</a><a href="r46comp4.html">46·comp4 · how do machines agree without a boss? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="1c0ed0">A message chart is a <b>message sequence chart</b>, drawn in <b>swimlanes</b>; its race is a <b>race condition</b>, and its stall a <b>deadlock</b>. The side-by-side technique is the <b>Owicki-Gries method</b>, its check <b>interference freedom</b>, and the recording cell an <b>auxiliary</b> or <b>ghost variable</b>. Skipping orders is <b>partial order reduction</b> in <b>model checking</b>; steps that are apart are <b>independent</b>, and the chosen set is an <b>ample</b>, <b>persistent</b> or <b>stubborn set</b>; the loop condition is the <b>cycle proviso</b>. The four rules are <b>BAN logic</b>, the said rule <b>message meaning</b>, the fresh rule <b>nonce verification</b>, the say rule <b>jurisdiction</b>; the random number is a <b>nonce</b>, the exchange the <b>Needham-Schroeder symmetric key protocol</b>, and the old parcel a <b>replay</b>. A split is a <b>partition</b>, the shared split the <b>meet</b>, an event known without end <b>common knowledge</b>; the agreement technique is <b>Aumann’s agreement result</b>, and the rounds of announcing <b>Geanakoplos and Polemarchakis’s “we can’t disagree forever”</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="307707">Susan Owicki and David Gries published their method in 1976. Antti Valmari, Patrice Godefroid and Doron Peled shaped partial order reduction about 1990 to 1993. Message sequence charts were standardised by the telecommunication union from 1992. Roger Needham and Michael Schroeder published their key exchange in 1978; Dorothy Denning and Giovanni Sacco pointed out the old-parcel problem in 1981; Michael Burrows, Martín Abadi and Roger Needham published their logic in 1989. Robert Aumann published the agreement result in 1976, and John Geanakoplos and Heraklis Polemarchakis the rounds of announcing in 1982.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

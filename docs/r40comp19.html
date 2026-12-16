@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>40·comp19 · How Does a Disk Remember Where Files Are?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r40comp18.html">← 40·comp18 how does a chip keep programs in their own rooms?</a><a href="r40comp20.html">next: 40·comp20 how do you keep untrusted input from taking over a system? →</a></p>
+  <div class="tags"><span class="tag vcls">operating systems</span><span class="tag comp">40·comp19 · computing</span></div>
+  <h1>How Does a Disk Remember Where Files Are?</h1>
+  <p data-pid="4a5554">How does a disk remember where files are? A disk is only a long row of numbered blocks, each a few hundred or a few thousand bytes. Names, folders, sizes and the order of a file’s pieces are all written in some of those same blocks, as lists and trees of block numbers. This page reads them by hand, the way a machine does at power-on: from the first instruction to the first block of the disk, to the table of partitions, to a chain of block numbers in a table, to a small tree of block numbers for each file. Then it asks what survives a crash, how the arm should travel, what happens when two names point at one file, why a deleted file can often be brought back, and how a whole disk can be copied in an instant. It uses 36comp5’s sixteens, 39n’s lists and trees, 39comp5’s tables and 40comp183’s copying at the first write.</p>
+  <p class="gesture" data-pid="a34566">Start from something fixed and follow numbers. The chip starts at a fixed address; that code reads a fixed block; that block holds a table; the table holds where the next thing starts. A file is found the same way: a name gives a number, the number gives a list or a tree, the list gives blocks. Every change is a change to some of these numbers, so ask in what order they are written, and what is left if the writing stops halfway.</p>
+</header>
+
+<section class="class step" data-step="40comp191">
+  <h2 class="sthead"><span class="stno">40comp191</span>Each Loader Finds a Bigger One</h2>
+  <p data-pid="b33df1">Mike switches on his desk computer. The chip knows nothing of disks: on reset it fetches its first instruction from one fixed address near the top of its memory, where a small chip of firmware sits. From here on, that address is the <i>start address</i>.</p>
+  <p data-pid="4ebbe7">The firmware tests the memory and the devices, then reads the first block of the disk, 512 bytes, into memory and checks that its last two bytes are 55 and AA in sixteens. That block, from here on the <i>first block</i>, holds a tiny program and the table of partitions. The program finds the partition marked for starting, reads that partition’s own first block, and jumps to it. That block’s program knows the partition’s file system well enough to load the operating system’s loader, which loads the kernel and a small file system kept in memory holding the drivers the kernel needs to reach the real disk.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the boot chain">
+\text{start address} @@ fixed in the chip
+\to \text{firmware: test, read the first block} @@ 512 bytes, ends 55 AA
+\to \text{partition’s first block} @@ knows one file system
+\to \text{loader} \to \text{kernel and a disk in memory} @@ 
+\htmlClass{new}{\to \text{the real disk, mounted}} @@ each step finds a bigger one
+  </pre>
+  <p data-pid="d07173">To keep two operating systems on one disk, the loader shows a menu and starts the loader of whichever partition is chosen. Newer firmware skips the tiny first-block program: it reads one small partition in a simple file system and runs a loader file kept there by name.</p>
+  <p data-pid="613758">Boot-chain technique: <b>a machine starts at a fixed address in firmware, and each small loader knows just enough to find and start the next, larger one: firmware to the disk’s first block, to a partition’s first block, to the system’s loader, to the kernel with a small disk in memory, to the real disk.</b> A fault is found by asking which link of the chain was the last to run.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp19.1.1</span><span class="ph understand">understand</span>Why does starting a machine take a chain of loaders rather than one, and how does each link know where to find the next?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp192">
+  <h2 class="sthead"><span class="stno">40comp192</span>Reading a Partition Table by Hand</h2>
+  <p data-pid="c07c0e">Mike’s first block holds, from byte 446 on, four entries of 16 bytes, one for each partition. Here is one, in sixteens. A number that fills several bytes is stored smallest byte first, so its bytes are read from the right.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>bytes</th><th>in sixteens</th><th>meaning</th></tr>
+    <tr><th>0</th><td>80</td><td>marked for starting</td></tr>
+    <tr><th>1 to 3</th><td>20 21 00</td><td>where it starts, as cylinder, head, sector</td></tr>
+    <tr><th>4</th><td>07</td><td>the kind of partition</td></tr>
+    <tr><th>5 to 7</th><td>FE FF FF</td><td>where it ends, the same way</td></tr>
+    <tr><th>8 to 11</th><td>00 08 00 00</td><td>first block: 0800, that is 2048</td></tr>
+    <tr><th>12 to 15</th><td>00 00 20 00</td><td>blocks: 200000, that is 2 097 152</td></tr>
+  </table></div>
+  <p data-pid="c11209">Old disks named a block by three numbers: the cylinder (how far out the arm is), the head (which surface), and the sector (which block round the track, counted from 1). It is a number written in a mixed base, like hours, minutes and seconds. With 255 heads and 63 sectors a track:</p>
+  <pre class="lines" data-k="ember" data-label="this page: cylinder, head, sector to a block number">
+\text{block} = (c \times 255 + h) \times 63 + (s - 1) @@ a mixed base
+c = 0,\ h = 32,\ s = 33 @@ the entry’s start
+(0 + 32) \times 63 + 32 = 2048 @@ 
+\htmlClass{new}{\text{agrees with bytes 8 to 11}} @@ two ways to say one place
+  </pre>
+  <p data-pid="c20d4c">Four entries were too few, so one entry may be marked as a box holding more: its first block holds another small table, with one partition and a pointer to the next such table, a list in 39n’s sense. And a block count of four bytes, times 512, stops at 2 TiB. The newer table puts a header in block 1, keeps 128 entries of 128 bytes with block numbers of eight bytes, adds a check sum, and keeps a second copy at the end of the disk; its first block still holds one entry covering the whole disk, so old tools see the disk as full rather than empty.</p>
+  <p data-pid="d06819">Partition-table technique: <b>read each entry of a partition table as fixed fields at fixed byte places, numbers stored smallest byte first, and turn a cylinder, head and sector into a block number by the mixed base (c × heads + h) × sectors + (s − 1); the two forms of the start must agree.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp19.2.1</span><span class="ph understand">understand</span>How is a block named by cylinder, head and sector turned into one block number, and why must the two forms of a partition’s start agree?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp193">
+  <h2 class="sthead"><span class="stno">40comp193</span>A Chain of Numbers in a Table</h2>
+  <p data-pid="ddb26b">Joy’s camera card uses the oldest common file system. Its first block lists the layout: bytes per block, blocks per cluster (the unit of storage), how many blocks come before the table, and the table’s size. A folder is a file of 32-byte entries; each holds a name of up to eight letters and three more after a dot, a size, and the number of the file’s first cluster.</p>
+  <p data-pid="5a9f45">The table has one entry per cluster, numbered from 2. The entry for a cluster holds the number of the file’s next cluster, or a mark for the end. So a file is a list (39n1) threaded through the table.</p>
+  <pre class="lines" data-k="ember" data-label="this page: following a file’s chain">
+\text{folder entry: first cluster } 5 @@ 
+\text{table}[5] = 6,\ \text{table}[6] = 9 @@ next, next
+\text{table}[9] = \text{end} @@ 
+\htmlClass{new}{\text{the file: clusters } 5, 6, 9} @@ not in one run
+  </pre>
+  <p data-pid="93f5f5">The width of a table entry caps the clusters, and so the card. With entries of 12, 16 or 28 places in twos, and a few numbers set aside for marks:</p>
+  <pre class="lines" data-k="ember" data-label="this page: how big a disk each width allows">
+2^{12} \text{ clusters} \times 2^{12} \text{ bytes} = 2^{24} @@ about 16 MiB
+2^{16} \times 2^{15} = 2^{31} @@ about 2 GiB
+\htmlClass{new}{2^{28} \times 2^{15} = 2^{43}} @@ about 8 TiB, if the partition allows
+  </pre>
+  <p data-pid="9be5d2">Chain-table technique: <b>a file is found by its folder entry’s first cluster and then by following the table, each entry naming the next cluster or the end; the width of an entry times the cluster size caps the disk.</b> Reaching the middle of a big file means walking the chain from the start.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp19.3.1</span><span class="ph understand">understand</span>How does a table of next-cluster numbers turn a file into a list, and what sets the largest disk such a table can describe?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp194">
+  <h2 class="sthead"><span class="stno">40comp194</span>A Small Tree of Block Numbers</h2>
+  <p data-pid="85269d">Claire’s laptop keeps, for each file, a fixed-size record holding the file’s size, owner, rights and times, and a short list of block numbers: twelve that point straight at data, then one that points at a block full of block numbers, one that points at a block of such blocks, and one a level deeper. From here on this record is the file’s <i>record block</i>. A folder is then just a list of names, each with the number of a record block.</p>
+  <pre class="lines" data-k="ember" data-label="this page: blocks of 4096 bytes, numbers of 4 bytes">
+4096 \div 4 = 1024 \text{ numbers a block} @@ the fan-out
+12 + 1024 + 1024^2 + 1024^3 @@ blocks reachable
+\text{block } 5000:\ 5000 - 12 - 1024 = 3964 @@ into the two-deep part
+3964 = 3 \times 1024 + 892 @@ split (4i6): entry 3, then 892
+\htmlClass{new}{\text{record, two number blocks, data}} @@ three reads after the record
+  </pre>
+  <p data-pid="c3bf1b">Small files, the most common kind, need no extra reads at all, and the largest are reached in at most three. A block number of zero means a block never written: reads there give zeros and no space is used, so a file can be much bigger than the space it takes. From here on, such a gap is a <i>hole</i>. Some systems also pack the short last pieces of many small files into one shared block, so a tiny file does not waste a whole one.</p>
+  <p data-pid="004b36">Record-tree technique: <b>keep each file’s block numbers in a small, lopsided tree: a few direct numbers in its record, then blocks of numbers one, two and three levels deep, so a file of any size is reached in a few reads, and a zero number marks a hole that takes no space.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp19.4.1</span><span class="ph understand">understand</span>Why does a lopsided tree of block numbers suit both small and very large files, and how can a file be larger than the space it uses?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp195">
+  <h2 class="sthead"><span class="stno">40comp195</span>Write the Intent First</h2>
+  <p data-pid="6d08f5">Randy’s server is adding a block to a file when the power fails. Three writes were needed: mark the block used in the free-block map, put its number in the file’s record, and write the data. The disk may have done any of them and not the others.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>written before the failure</th><th>what is left</th></tr>
+    <tr><th>map only</th><td>a block marked used that no file holds: lost space</td></tr>
+    <tr><th>record only</th><td>a file pointing at a block marked free: a later file may share it</td></tr>
+    <tr><th>record and map, not data</th><td>a file holding old bytes from someone else’s block</td></tr>
+  </table></div>
+  <p data-pid="fecb3d">Scanning the whole disk after every failure takes hours. Instead, first write all three changes, as one entry, to a separate area kept for the purpose, then a mark that the entry is complete; only then make the changes in place; then note that the entry is done. From here on, that area is the <i>intent log</i>. After a failure, read the log: an entry with its complete mark is done again in full, one without it is thrown away. Either way the disk holds all three changes or none.</p>
+  <p data-pid="c57aaf">Many systems log only the map and the records, not the data, to save writing everything twice, and write the data in place before the log entry is marked complete, so the third row of the table cannot happen.</p>
+  <p data-pid="ca6fb8">Intent-log technique: <b>to make several writes act as one, write them first to a log with a closing mark, then in place; after a failure, redo entries that carry the mark and drop those that do not, so each change is found all done or not done at all.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp19.5.1</span><span class="ph understand">understand</span>What can be left on a disk when a change that needs several writes is cut short, and how does writing the intent first make the change all or nothing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp196">
+  <h2 class="sthead"><span class="stno">40comp196</span>Saving the Arm’s Travel</h2>
+  <p data-pid="8037aa">A disk’s arm moves across the tracks, and moving costs far more time than reading. Randy’s disk has its arm at track 53 and requests waiting for tracks 98, 183, 37, 122, 14, 124, 65 and 67.</p>
+  <pre class="lines" data-k="ember" data-label="this page: tracks travelled for eight requests">
+\text{in order of arrival}: 640 @@ back and forth
+\text{nearest first}: 236 @@ but far ones can wait forever
+\htmlClass{new}{\text{sweep down, then up}: 39 + 169 = 208} @@ the lift’s way
+  </pre>
+  <p data-pid="7e6aba">Nearest first is short, but a request far from a busy area may never be served. The arm can instead move like a lift: carry on in one direction serving every request it passes, and turn only when none is left ahead. Every request is served within two sweeps.</p>
+  <p data-pid="b66760">Another plan stops the arm moving for writes at all. Write every change, data and records alike, in one long run at the end of a log that fills the disk, and keep a small map of where the newest copy of each record is. Old copies are left behind and a cleaner later gathers the live blocks from nearly empty stretches to free them. From here on, this is a <i>log-only disk</i>.</p>
+  <p data-pid="3149f1">Arm technique: <b>order waiting requests so the arm sweeps one way serving all it passes, then turns, which bounds every wait; or write all changes in one run at the end of a log, so writing needs no travel, at the price of a map to find the newest copies and a cleaner to free old ones.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp19.6.1</span><span class="ph understand">understand</span>Why can serving the nearest request first leave some requests waiting forever, and what does sweeping like a lift change?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp197">
+  <h2 class="sthead"><span class="stno">40comp197</span>Two Names, One File</h2>
+  <p data-pid="5b7718">Jean keeps one big file of notes in two folders, under two names. Her laptop offers two ways. A second <i>direct name</i> is a second folder entry with the same record-block number; the record keeps a count of how many names point at it. A <i>name pointer</i> is a tiny file whose content is the path of another name.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>what Jean does</th><th>direct name</th><th>name pointer</th></tr>
+    <tr><th>deletes the first name</th><td>count falls to one; the file stays</td><td>points at nothing</td></tr>
+    <tr><th>renames the first name</th><td>still works</td><td>points at nothing</td></tr>
+    <tr><th>deletes both names</th><td>count zero: blocks freed</td><td>file gone, pointer left</td></tr>
+    <tr><th>file on another disk</th><td>cannot be made</td><td>works</td></tr>
+  </table></div>
+  <p data-pid="20086c">Deleting a name only removes a folder entry and lowers the count; the blocks are freed when the count reaches zero and no running program still has the file open. A direct name holds a number, and numbers mean something only on their own disk, so it cannot cross to another. Direct names for folders are not allowed, so that the folders stay a tree (39n3) with no loops to walk forever.</p>
+  <p data-pid="fc2d64">Two-names technique: <b>a direct name is another folder entry for the same record, counted in the record, and the file lives until the count and the open uses reach zero; a name pointer stores a path, so it breaks when the name it points at is removed or renamed, but it can reach other disks and folders.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp19.7.1</span><span class="ph understand">understand</span>What survives a delete or a rename when a file has two direct names, and what when one name points at another name?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp198">
+  <h2 class="sthead"><span class="stno">40comp198</span>Deleted Is Not Erased</h2>
+  <p data-pid="c71c5f">Joy deletes a folder of photos from her camera card by mistake. On the card’s chain-table system, deleting a file changes the first byte of its folder entry to E5 in sixteens, which means “free entry”, and sets its clusters free in the table. The photos’ bytes are still there until something new is written over them.</p>
+  <p data-pid="788495">If a photo sat in one unbroken run, its folder entry still gives the first cluster and the size: read that many bytes from there and the photo is back. If the folder entries are gone too, search the raw clusters for the bytes every photo of that kind begins with, and read on to the bytes it ends with.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>kind of file</th><th>begins with, in sixteens</th><th>ends with</th></tr>
+    <tr><th>camera photo</th><td>FF D8 FF</td><td>FF D9</td></tr>
+    <tr><th>picture drawn for screens</th><td>89 50 4E 47</td><td>a fixed closing piece</td></tr>
+    <tr><th>printable page file</th><td>25 50 44 46</td><td>25 25 45 4F 46</td></tr>
+  </table></div>
+  <p data-pid="dc904f">From here on, a file’s fixed opening bytes are its <i>signature</i>, and rebuilding files from raw blocks by signature is <i>carving</i>. Carving fails where a file was split across scattered clusters, and on most solid-state drives, which wipe freed blocks soon after a delete. The three times kept for each file, last changed, last read and last record change, tell in what order things happened.</p>
+  <p data-pid="ea0826">Recovery technique: <b>deleting usually clears only the name and marks the space free, so the bytes survive until overwritten; an intact entry gives the start and size, and without one, files are found by their signatures in the raw blocks, which works only for files stored in one run.</b> To keep a delete reversible, stop writing to the disk at once.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp19.8.1</span><span class="ph understand">understand</span>Why can a deleted file often be brought back, and when does searching raw blocks for its opening bytes fail?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp199">
+  <h2 class="sthead"><span class="stno">40comp199</span>An Instant Copy of a Whole Disk</h2>
+  <p data-pid="9461f0">Evita’s photo server holds a large tree of files, and she wants a copy of all of it every night, kept for a month. Copying everything would take hours and double the space each night.</p>
+  <p data-pid="3c947e">Her file system treats the whole disk as one tree of block numbers, from a single root block down to data, and never writes over a block in use: a change is written to a free block, then the block that points at it is written afresh, and so on up to a new root. This is 40comp183’s copying at the first write, done to disk blocks. A copy of the whole disk is then just the old root, kept.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one changed block, three levels above it">
+\text{write a new data block} @@ 1
++\ \text{new blocks on its path to the root} @@ 3
+\htmlClass{new}{\text{old root: the snapshot, untouched}} @@ shares every other block
+  </pre>
+  <p data-pid="f55cdf">A copy kept this way costs only the blocks changed since. If a twentieth of the photos change each night, each night’s copy costs a twentieth of the data, not all of it. The same sharing lets a pool of disks promise its users more space than it holds, finding a real block only at the first write; when every user fills up at once, writes fail, so the pool must be watched.</p>
+  <p data-pid="023f7d">Snapshot technique: <b>if blocks are never overwritten in place, and every change writes new blocks up to a new root, then keeping an old root keeps an instant copy of the whole disk, and the space it costs is the blocks changed since it was taken.</b> From here on, such a kept root is a <i>snapshot</i>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp19.9.1</span><span class="ph understand">understand</span>Why is a snapshot of a whole disk instant when blocks are never overwritten in place, and what decides how much space it uses?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp1910">
+  <h2 class="sthead"><span class="stno">40comp1910</span>Moves to Watch Out For</h2>
+  <p data-pid="9a76c6">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the firmware loads the kernel itself}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; each loader starts only the next, larger one (40comp191)
+\text{read } 00\,08\,00\,00 \text{ as } 00080000\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; stored smallest byte first, read from the right: 0800 (40comp192)
+\text{the file’s clusters are always in one run}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the chain may jump anywhere in the table (40comp193)
+\text{update the map, then crash: nothing lost}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; without an intent log, half a change leaves the disk wrong (40comp195)
+\text{delete one direct name, the file is gone}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only the count falls; the file lives until it is zero (40comp197)
+\text{a nightly copy doubles the space}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a snapshot shares every block not changed since (40comp199)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp19.10.1</span><span class="ph understand">understand</span>Which move above reads a stored number in the wrong byte order, and how should it be read?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">40·comp19.11.1</span><span class="tagq">do</span>Write a partition entry in sixteens for a partition of your own choosing, and check that its start as cylinder, head and sector agrees with its first block.</div>
+  <div class="chq"><span class="chid">40·comp19.11.2</span><span class="tagq">make</span>Make a small chain table and folder for three files, one of them scattered, then delete one file as the chain-table system does and say what a recovery could and could not rebuild.</div>
+  <div class="chq"><span class="chid">40·comp19.11.3</span><span class="tagq">converse</span>Writing the intent first makes a change all or nothing. Decide whether every system that survives failures must keep a log, and give another way or a reason none exists.</div>
+  <div class="chq"><span class="chid">40·comp19.11.4</span><span class="tagq">edge</span>Let every file be smaller than one block. Say what each of the chain table, the record tree and the snapshot then costs per file.</div>
+  <div class="chq"><span class="chid">40·comp19.11.5</span><span class="tagq">open</span>A snapshot shares blocks among many copies, so freeing a block needs to know whether any kept copy still uses it. Say how a system could keep track of that cheaply as copies pile up, and what makes it hard.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r40comp18.html">← 40·comp18 · how does a chip keep programs in their own rooms?</a><a href="r40comp20.html">40·comp20 · how do you keep untrusted input from taking over a system? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="58b23d">The start address is the <b>reset vector</b>, the firmware’s test the <b>power-on self-test</b> of the <b>BIOS</b>, the first block the <b>master boot record</b> with its <b>boot signature</b>, a partition’s first block the <b>volume boot record</b>, the small disk in memory the <b>initial ramdisk</b>, the menu <b>multi-booting</b> through a <b>boot manager</b>, and the newer firmware <b>UEFI</b> with its <b>EFI system partition</b>. Storing smallest byte first is <b>little-endian</b>; cylinder, head, sector is <b>CHS addressing</b>, block numbers <b>logical block addressing</b>, the box of more partitions the <b>extended partition</b> with its <b>extended boot records</b>, and the newer table the <b>GUID Partition Table</b> with its <b>protective MBR</b>; the kind byte is the <b>partition type</b>. The chain table is the <b>File Allocation Table</b> in widths <b>FAT12</b>, <b>FAT16</b> and <b>FAT32</b>, its layout the <b>BIOS parameter block</b>, the short names <b>8.3 filenames</b>. The record block is the <b>inode</b>, its numbers <b>direct</b> and <b>indirect blocks</b>, holes make a <b>sparse file</b>, and shared tail blocks are <b>block suballocation</b>. The intent log is a <b>journal</b> in a <b>journaling file system</b>; the lift is the <b>elevator algorithm</b> or <b>SCAN</b> (turning early is <b>LOOK</b>), nearest first is <b>shortest seek time first</b>, and the log-only disk a <b>log-structured file system</b>. A direct name is a <b>hard link</b>, its count the <b>link count</b>, a name pointer a <b>symbolic link</b>. Recovery is <b>undeletion</b> and <b>file carving</b> by <b>file signatures</b> (magic numbers); the three times are <b>MAC times</b>; wiping on delete is <b>TRIM</b>. Snapshots on <b>copy-on-write</b> file systems such as <b>ZFS</b> and <b>Btrfs</b>, promising more than is held is <b>thin provisioning</b>, pools of disks are <b>logical volume management</b>, and a system keeping old versions is a <b>versioning file system</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="64442e">The IBM PC’s master boot record appeared with PC DOS 2.0 in 1983. The File Allocation Table began in Microsoft’s disk BASIC of 1977, with FAT32 following in 1996. The inode comes from the Unix file system of Ken Thompson and Dennis Ritchie about 1970 (not yet revisited). Mendel Rosenblum and John Ousterhout described the log-structured file system in 1991. The GUID Partition Table came with Intel’s EFI about 2000. ZFS was built at Sun Microsystems by Jeff Bonwick and Matthew Ahrens, released in 2005, and Btrfs was begun by Chris Mason in 2007.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

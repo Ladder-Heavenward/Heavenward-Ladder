@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>40·comp20 · How Do You Keep Untrusted Input From Taking Over a System?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r40comp19.html">← 40·comp19 how does a disk remember where files are?</a><a href="r40comp21.html">next: 40·comp21 when do rewrite rules reach the same answer? →</a></p>
+  <div class="tags"><span class="tag vcls">networks and the internet</span><span class="tag comp">40·comp20 · computing</span></div>
+  <h1>How Do You Keep Untrusted Input From Taking Over a System?</h1>
+  <p data-pid="0aa966">How do you keep untrusted input from taking over a system? A shop’s search box, a comment on a page, a mail read by an assistant program, a packet arriving from the network: each is data written by a stranger, and each ends up beside commands the system will carry out. Trouble starts in one way only: the data is read as part of the command. This page keeps the two apart. It passes data to a table’s questions in a separate channel, writes data into a page so that it can only be shown, makes a change of state need a token only the real page knows, keeps fetched text away from the instructions of a language model, marks outside data and follows the marks, checks that no output depends on a secret, filters traffic by an ordered list of rules, and keeps one row per level so a refusal gives nothing away. It uses 9comp2’s table questions, 12comp’s grammars, 31comp’s next-word guessing, 40comp185’s fooled helper and 40comp186’s levels.</p>
+  <p class="gesture" data-pid="aa7a87">Decide, for every piece of data, who wrote it. Never let a stranger’s text be parsed by the same reader as your own commands: send it in its own channel, or turn every mark that reader treats as special into a plain stand-in. Where no clean channel exists, give the part that reads strangers’ text as few rights as will do the job, and check what it produces before acting on it. Then count, limit and filter, because what cannot be kept out must at least be kept small.</p>
+</header>
+
+<section class="class step" data-step="40comp201">
+  <h2 class="sthead"><span class="stno">40comp201</span>A Question With a Gap for the Data</h2>
+  <p data-pid="823377">Terry’s shop page looks up an order by a code the customer types. The program builds the question to the orders table (9comp2) by pasting the typed text between two quote marks, then hands the whole line to the table program to read.</p>
+  <p data-pid="5872f6">The table program reads the line by its grammar (12comp3): a quote mark opens a piece of data and the next quote mark closes it. If the typed text contains a quote mark of its own, the data closes early, and whatever the customer typed after it is read as words of the question. A stranger has written part of Terry’s command.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two ways to send the code">
+\text{pasted: one line, one reader} @@ a quote in the data ends the data
+\text{bound: the question with a gap} @@ sent first, read as a question
+\text{then the code, sent separately} @@ never read as question words
+\htmlClass{new}{\text{data and command in two channels}} @@ nothing to close
+  </pre>
+  <p data-pid="883e36">Turning each quote mark in the data into a stand-in works only if every place that pastes does it, and does it exactly as the reader’s grammar requires, for every reader and every kind of mark; one place forgotten is enough. A question with a gap avoids the grammar altogether. As a second wall, the program’s account at the table may read orders and nothing more, so even a question that went wrong cannot change or delete.</p>
+  <p data-pid="0cd8a1">Bound-data technique: <b>send a command with gaps and the data for the gaps in a separate channel, so the reader never parses data as command; pasting data into the command text and turning special marks into stand-ins is fragile, because it must match the reader’s grammar exactly at every place, every time; and run with the fewest rights the job needs.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp20.1.1</span><span class="ph understand">understand</span>Why does pasting data into a command let a stranger write part of the command, and why does sending the data in its own channel stop it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp202">
+  <h2 class="sthead"><span class="stno">40comp202</span>Written So It Can Only Be Shown</h2>
+  <p data-pid="43b610">Sarah’s recipe site shows readers’ comments under each recipe. A page is read by the browser by its own grammar: some marks open a tag, and some tags hold a program the browser runs. A comment pasted into the page as it stands can contain those marks, and then every visitor’s browser runs the stranger’s program with the site’s rights, able to read the visitor’s sign-in.</p>
+  <p data-pid="5abe6f">The fix is to write the comment so that the browser can only show it. Each mark that the browser treats as special in that place is written as its named stand-in, which the browser draws as the mark but never reads as one.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>mark in the comment</th><th>written into the page as</th></tr>
+    <tr><th>less-than</th><td>&amp;lt;</td></tr>
+    <tr><th>greater-than</th><td>&amp;gt;</td></tr>
+    <tr><th>ampersand</th><td>&amp;amp;</td></tr>
+    <tr><th>quote, inside a tag’s value</th><td>&amp;quot;</td></tr>
+  </table></div>
+  <p data-pid="1a97e3">Which marks are special depends on where the text lands: in the body of the page, inside a tag’s value, inside a link, inside a program. So escape at the moment of writing, for the place it lands, with one well-tested routine, not once on arrival for every place at once. A second wall is a rule the site sends telling the browser to run programs only from its own listed files, so a program slipped into the page is refused even if one place was missed.</p>
+  <p data-pid="67e321">Escape-on-output technique: <b>when a stranger’s text is written into a page, turn every mark that is special in that exact place into its stand-in, at the moment of writing, so the browser can only show it; and tell the browser which program files it may run, so one missed place does not hand over the page.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp20.2.1</span><span class="ph understand">understand</span>Why must a stranger’s text be escaped differently depending on where in a page it lands, and why is that done when writing rather than once on arrival?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp203">
+  <h2 class="sthead"><span class="stno">40comp203</span>A Token Only the Real Page Knows</h2>
+  <p data-pid="834471">Claire is signed in to her library account in one tab. In another tab she opens a page made by a stranger. That page can make her browser send a request to the library site, to change her address, say, and the browser adds her sign-in to every request to the library by itself. The library sees a request from Claire.</p>
+  <p data-pid="d927bf">The library cannot tell from the sign-in who made the request; it needs something only its own pages know. So every form it sends carries a long random token tied to Claire’s visit, and a change is accepted only if the token comes back with it. The stranger’s page cannot read the library’s pages, so it cannot learn the token.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the library checks before a change">
+\text{signed in?} @@ the browser adds this to every request
+\text{token matches this visit?} @@ only the real page had it
+\htmlClass{new}{\text{both, or no change}} @@ 
+  </pre>
+  <p data-pid="473412">Two more walls help. A sign-in can be marked to be sent only with requests started from the library’s own pages. And a plain link, which any page may hold, should only ever fetch, never change anything.</p>
+  <p data-pid="051c76">Request-token technique: <b>a sign-in proves who the browser belongs to, not who asked; so require a secret token, issued in the site’s own pages and tied to the visit, with every request that changes state, mark sign-ins to travel only with the site’s own requests, and never change state on a plain fetch.</b> This is 40comp185’s fooled helper again: the browser lends its own rights to whoever asks.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp20.3.1</span><span class="ph understand">understand</span>Why is a sign-in not enough to show that a request was meant, and what does a token that only the real page holds add?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp204">
+  <h2 class="sthead"><span class="stno">40comp204</span>Fetched Text Is Not an Order</h2>
+  <p data-pid="93c395">Randy uses an assistant program built on a language model, which guesses the next words from all the words before (31comp). He asks it to read his new mail and sum it up, and it is allowed to send mail for him. One mail, written by a stranger, contains sentences worded as orders to the assistant.</p>
+  <p data-pid="91a923">The model sees Randy’s request and the mail as one long run of words. Nothing in the run marks which words carry Randy’s authority, so the model may follow the stranger’s sentences. Unlike a table’s question, there is no grammar here to keep data in its own channel: the instructions and the data are both plain language.</p>
+  <pre class="lines" data-k="ember" data-label="this page: walls round an assistant that reads strangers’ text">
+\text{keep fetched text in a marked part} @@ told: this is data, not orders
+\text{fewest tools while reading it} @@ reading mail needs no sending
+\text{ask the person before any act} @@ send, delete, pay, share
+\htmlClass{new}{\text{check the output against the request}} @@ did it do only what was asked?
+  </pre>
+  <p data-pid="6bbcae">Marking the parts helps but does not guarantee anything: the model can still be swayed. So the design assumes it may be, and limits what a swayed model can do. The part that reads strangers’ text gets no power to act; any act is shown to the person first; and what comes out is checked, for instance for addresses or links the person never mentioned.</p>
+  <p data-pid="6c0c25">Separate-and-limit technique: <b>when a language model reads text a stranger wrote, keep that text apart from the instructions and label it as data, but since no label is binding, give the model only the rights the task needs, put a person’s approval before any act with effects, and check its output against the request.</b> It is the fooled-helper rule (40comp185) with a helper that cannot be fully trusted to tell the two apart.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp20.4.1</span><span class="ph understand">understand</span>Why can a language model not reliably keep fetched text from acting as instructions, and what limits the harm when it fails to?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp205">
+  <h2 class="sthead"><span class="stno">40comp205</span>Marks That Spread</h2>
+  <p data-pid="85f8f9">Jean’s web program takes values from forms, from the address line and from other sites. She wants it impossible for any of them to reach a table question, a page or a system command without being checked. Her language can help: it marks every value that came from outside.</p>
+  <p data-pid="639e63">From here on, a value is <i>marked</i> when it came from outside or was made from a marked value. Joining marked text to anything gives marked text; a number worked out from a marked number is marked. The places where a value becomes part of a command (a table question, a page, a command line) refuse marked values. A cleaning step, a bound gap or an escape or a check against a pattern (12comp10), hands back an unmarked value.</p>
+  <pre class="lines" data-k="ember" data-label="this page: following the marks">
+\text{form value}:\ \text{marked} @@ came from outside
+\text{marked} + \text{own text}:\ \text{marked} @@ the mark spreads
+\text{marked value to a table question} @@ refused
+\htmlClass{new}{\text{cleaned value to a table question}} @@ allowed
+  </pre>
+  <p data-pid="51f740">The marks follow data, not choices: if the program branches on a marked value and then writes its own text, the text carries no mark, though the stranger chose it. A check run as the program runs catches only the paths actually taken; a check by reading the program, like 40h’s types, covers every run but must be more cautious.</p>
+  <p data-pid="64d72e">Marking technique: <b>mark every value that comes from outside, let the mark spread to everything computed from it, refuse marked values at every place where data joins a command, and remove the mark only by a cleaning step chosen for that place.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp20.5.1</span><span class="ph understand">understand</span>How do marks on outside data spread through a program, and where must a marked value be refused?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp206">
+  <h2 class="sthead"><span class="stno">40comp206</span>No Output Depends on the Secret</h2>
+  <p data-pid="c56143">Mike’s sign-in page checks a password against the stored one and answers yes or no. The secret must not reach the stranger. But the answer itself depends on it: that is its job. So the question is not whether anything about the secret gets out, but how much.</p>
+  <p data-pid="f1df14">Turn marks round: mark the secret inputs instead. From here on, a program has <i>no secret flow</i> when changing only the secret inputs never changes any public output. That is a statement about every pair of runs, as 40f’s promises are about every run. A program that branches on a secret and then writes different public text in each branch breaks it, though no secret value is copied.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how much one answer can carry">
+\text{an answer with } 2 \text{ possible values} @@ at most 1 bit
+\text{an answer with } 2^k \text{ possible values} @@ at most k bits
+\htmlClass{new}{n \text{ answers: at most } nk \text{ bits}} @@ so limit the tries
+  </pre>
+  <p data-pid="f6b8dd">Data can also leak by side roads: how long the program took, how much memory it used, which parts of a cache it touched (39comp). From here on, these are <i>side roads</i>. A check that compares a password letter by letter and stops at the first mismatch answers faster the fewer letters match, and that time is an output too. So a careful check takes the same time whatever the input.</p>
+  <p data-pid="a8bec8">No-secret-flow technique: <b>mark the secret inputs and require that changing them alone never changes a public output, counting choices made on secrets and side roads such as time as outputs; where an output must depend on a secret, count the leak as at most the bits in the answers given, and limit how many are given.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp20.6.1</span><span class="ph understand">understand</span>Why can a program leak a secret without ever copying it, and how is the size of a leak through answers bounded?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp207">
+  <h2 class="sthead"><span class="stno">40comp207</span>Rules Read From the Top</h2>
+  <p data-pid="d9f799">Mike’s home router checks each arriving packet against a list of rules, from the top. Each rule names a kind of packet by where it comes from, where it goes and which service it asks for, and says pass or drop. The first rule that matches decides; the last rule matches everything.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>order</th><th>rule</th><th>says</th></tr>
+    <tr><th>1</th><td>replies to connections started from inside</td><td>pass</td></tr>
+    <tr><th>2</th><td>new connections to the printer’s service</td><td>drop</td></tr>
+    <tr><th>3</th><td>new connections to the game server’s service</td><td>pass</td></tr>
+    <tr><th>4</th><td>everything else</td><td>drop</td></tr>
+  </table></div>
+  <p data-pid="125a11">Order matters. Put a broad pass above a narrow drop and the drop never fires. Two rules can be checked by asking whether every packet matching the lower one also matches the upper one; if so, the lower is dead. Ending with drop everything means anything not foreseen is kept out.</p>
+  <p data-pid="c7bb7a">The router’s own settings page is a server too, and like any server it needs limits, because its resources are finite. Opening a connection takes a short exchange of messages (rung 46 carries the details), and the server keeps a slot for each one not yet finished; enough unfinished openings fill the slots and real users are shut out. So servers cap unfinished openings per sender, drop them quickly, or keep no slot at all until the opening is finished. Routers also drop outgoing packets whose sender address is not from their own network, since faked sender addresses let traffic be aimed at someone else. And a count of each kind of traffic, kept over weeks, lets a sudden count far from the usual be flagged for a person to look at.</p>
+  <p data-pid="93e47c">First-match technique: <b>a filter reads its rules from the top and the first match decides, so narrow rules go above broad ones, a rule wholly covered by an earlier one is dead, and the list ends by dropping everything; and every finite resource a stranger can fill needs a limit per sender, because filters alone cannot tell a crowd of unfinished requests from real users.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp20.7.1</span><span class="ph understand">understand</span>Why does the order of rules in a first-match filter matter, and how can a rule be found that never fires?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp208">
+  <h2 class="sthead"><span class="stno">40comp208</span>One Key, a Row for Each Level</h2>
+  <p data-pid="af6347">Joy’s firm books its meeting rooms in a shared table, one row per room and day. The firm uses 40comp186’s levels: some bookings are secret, and a worker cleared only for public bookings does not see them. One such worker tries to book a room for a day that already holds a secret booking.</p>
+  <p data-pid="b33dce">If the table refuses, the refusal itself tells the worker that a secret booking is there: a secret has flowed down through an answer, as in footing 6. If the table overwrites, a public worker has destroyed a secret row, which is writing down. Neither will do.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three answers to the low booking">
+\text{refuse} @@ tells of the secret row
+\text{overwrite} @@ destroys the secret row
+\htmlClass{new}{\text{keep both, one per level}} @@ the low worker learns nothing
+  </pre>
+  <p data-pid="003794">So the table keeps two rows with one key: one at secret, one at public. Public workers see only the public row; secret workers see both and must decide which is real, often by treating the public row as a cover. The cost is a table where one key no longer means one row, so every question must say at which level it is asked.</p>
+  <p data-pid="9e3ed6">Row-per-level technique: <b>when a low-cleared user writes a key that a higher row already holds, keep a separate row for each level instead of refusing or overwriting, so no answer at the low level depends on the higher row; questions must then name their level, and high users must choose among rows.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp20.8.1</span><span class="ph understand">understand</span>Why do both refusing and overwriting break the levels when a low user writes over a higher row, and what does keeping a row for each level cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp209">
+  <h2 class="sthead"><span class="stno">40comp209</span>Moves to Watch Out For</h2>
+  <p data-pid="188478">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{escape quotes everywhere, that is enough}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal, but one missed place breaks it; bind the data instead (40comp201)
+\text{escape comments once, as they arrive}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; escape when writing, for the place the text lands (40comp202)
+\text{signed in, so the request was meant}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the browser adds the sign-in to anyone’s request; check a token (40comp203)
+\text{tell the model to ignore orders in mail}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; no label binds it; limit its rights and check its acts (40comp204)
+\text{no secret is copied, so none leaks}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; branches and timing are outputs too (40comp206)
+\text{a broad pass first, then the drops}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the first match decides, so the drops below never fire (40comp207)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp20.9.1</span><span class="ph understand">understand</span>Which move above trusts a sign-in to show that a request was meant, and what must be checked instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">40·comp20.10.1</span><span class="tagq">do</span>Take a short list of filter rules of your own making, find any rule that can never fire, and reorder the list so that each does its job.</div>
+  <div class="chq"><span class="chid">40·comp20.10.2</span><span class="tagq">make</span>Make a small program in words that takes a value from a form, joins it to its own text and writes it to a page, and mark at each step whether the value is marked and where it must be cleaned.</div>
+  <div class="chq"><span class="chid">40·comp20.10.3</span><span class="tagq">converse</span>A program with no secret flow leaks nothing through its outputs. Decide whether a program that leaks nothing must have no secret flow, thinking of programs whose outputs depend on a secret but in a way no one can read back.</div>
+  <div class="chq"><span class="chid">40·comp20.10.4</span><span class="tagq">edge</span>Let a sign-in check answer only after a fixed long wait, whatever the input. Say what it still leaks and what it no longer leaks.</div>
+  <div class="chq"><span class="chid">40·comp20.10.5</span><span class="tagq">open</span>No one yet knows how to make a language model reliably tell instructions from data in the same stream of words. Say what a solution would have to guarantee, and why marking the parts of the input has not been enough.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r40comp19.html">← 40·comp19 · how does a disk remember where files are?</a><a href="r40comp21.html">40·comp21 · when do rewrite rules reach the same answer? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="61e59a">Data read as part of a command is an <b>injection attack</b>; into a table’s question it is <b>SQL injection</b>, the question with a gap a <b>parameterized query</b> or <b>prepared statement</b> with <b>bound parameters</b>, and fewest rights the <b>principle of least privilege</b>. A stranger’s program run in a page is <b>cross-site scripting</b>, stand-ins are <b>HTML character entities</b>, escaping by place is <b>context-sensitive output encoding</b>, and the list of allowed program files is a <b>Content Security Policy</b>. A request made through someone’s browser is <b>cross-site request forgery</b>, the token an <b>anti-CSRF token</b>, and marking sign-ins a <b>SameSite cookie</b>. Orders hidden in fetched text are <b>prompt injection</b>, and the walls round the model are <b>privilege separation</b>, <b>human in the loop</b> and <b>output filtering</b>. Marks that spread are <b>taint checking</b>; no secret flow is <b>non-interference</b>, choices on secrets are <b>implicit flows</b>, side roads are <b>covert channels</b> and <b>side-channel attacks</b>, and a check that takes the same time is <b>constant-time comparison</b>; counting a leak in bits is <b>quantitative information flow</b>. Rules read from the top are a <b>packet filter</b> or <b>firewall</b> with <b>first-match</b> rule lists and a <b>default deny</b>, a dead rule is <b>shadowed</b>; filling unfinished openings is a <b>SYN flood</b>, keeping no slot until it finishes is <b>SYN cookies</b>, dropping faked sender addresses is <b>ingress filtering</b>, and flagging unusual counts is <b>anomaly detection</b>. One key with a row per level is <b>polyinstantiation</b>, and the cover row a <b>cover story</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="1273a2">Jeff Forristal described SQL injection in Phrack in 1998. Cross-site scripting was named by Microsoft engineers in 2000. Joseph Goguen and José Meseguer defined non-interference in 1982, and Butler Lampson named covert channels in 1973. Perl’s taint mode appeared in the late 1980s (not yet revisited). Daniel Bernstein and Eric Schenk devised SYN cookies in 1996. Polyinstantiation was set out for the SeaView secure database by Dorothy Denning, Teresa Lunt and others in 1987 (not yet revisited). Simon Willison named prompt injection in 2022, after Riley Goodside showed it publicly.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

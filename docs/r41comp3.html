@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>41·comp3 · What Can No Program Ever Decide?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r41crypt.html">← 41·crypt what does it mean for a cipher to be secure?</a><a href="r41comp4.html">next: 41·comp4 what else can grammars and small machines recognise? →</a></p>
+  <div class="tags"><span class="tag vcls">theory of computing</span><span class="tag comp">41·comp3 · computing</span></div>
+  <h1>What Can No Program Ever Decide?</h1>
+  <p data-pid="e12a79">What can no program ever decide? 41d proved that no machine decides stopping, and 41e carried that refusal to every question about what programs do. This page works with those tools rather than proving them again. First it shows how little a machine needs before it reaches everything: one instruction, or four signs and a loop. Then it turns two results of the rung into everyday moves, fixing some inputs of a program to make another and running a code, and uses them on a puzzle of matching pairs of strings that no machine decides. Last it builds a ladder of ever faster functions, one for each point of the run past the endless (35g), and places on it the towers of 7·then, the game of 38·cb29 and the busy beaver of 41·now.</p>
+  <p class="gesture" data-pid="ecbed4">To show a machine reaches everything, build 39j’s instructions out of its few parts and lean on the universal technique. To show a question is not decided, write a program with two inputs whose behaviour answers the stopping question, fix the first input, and let the rest follow. To measure how fast a function grows, find the lowest rung of a ladder of repeated functions that it never passes.</p>
+</header>
+
+<section class="class step" data-step="41comp31">
+  <h2 class="sthead"><span class="stno">41comp31</span>One Instruction Is Enough</h2>
+  <p data-pid="818af0">Randy builds a toy processor on a board of wires, and wants as few circuits as he can. 39j’s machine had seven kinds of instruction. His has one. Each instruction is three cell numbers a, b, c: take cell a from cell b, and if the result is zero or less, jump to c; otherwise go on to the next instruction. No first digit is needed, since there is only one thing to do.</p>
+<div class="eqline c6" data-tex="(a, b, c):\ \ b \leftarrow b - a;\ \ \text{if } b \le 0 \text{ go to } c"></div>
+  <p data-pid="358154">He keeps one cell Z holding 0. Taking Z from Z leaves 0, which is not above zero, so that instruction always jumps: an unconditioned jump. Taking a from Z leaves minus a in Z; taking Z from b then adds a to b; and taking Z from Z puts Z back to 0. Emptying a cell by taking it from itself, then adding, copies.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 39j’s instructions from one">
+(Z, Z, c) @@ jump to c, always
+(a, Z, \cdot);\ (Z, b, \cdot);\ (Z, Z, \cdot) @@ b takes b + a
+(b, b, \cdot);\ \text{then add } a \text{ to } b @@ b takes a: a copy
+(Z, a, c) @@ jump to c if a ≤ 0
+\htmlClass{new}{\text{jump to a cell past the end}} @@ stop, by agreement
+  </pre>
+  <p data-pid="61f8f3">A dot marks “the next instruction”. So load, add, store, take away and both jumps of 39j are each a few of Randy’s instructions. 39j4’s stored-list technique holds too: the three numbers sit in cells, and an instruction may take from them and so rewrite the program.</p>
+  <p data-pid="b8ca45">One-instruction technique: <b>a machine whose only instruction is “take cell a from cell b, and jump to c if the result is not above zero” runs every program of 39j’s machine, since each of its instructions is a few such instructions with one cell kept at zero; with cells that hold numbers of any size it therefore computes whatever a tape machine computes, by the universal technique (41c2).</b> With cells of fixed size and finitely many of them it is a machine with bounded room, and 41g4 decides whether it stops.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·comp3.1.1</span><span class="ph understand">understand</span>Why does one instruction that takes away and jumps on a result not above zero give every instruction of a machine with many kinds, and what must its cells be allowed to hold for it to reach everything?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41comp32">
+  <h2 class="sthead"><span class="stno">41comp32</span>Four Signs and a Loop</h2>
+  <p data-pid="837b01">Claire wants the smallest language with no jumps at all. Her programs act on a tape of cells, with marks taken in a fixed cycle starting at the blank. They use four signs. R steps the head one cell right. λ adds one to the mark under the head, going round from the last mark back to the blank, and steps one cell left. A pair of brackets ( ) around a program repeats it while the cell under the head is not blank. Signs written in a row run in turn.</p>
+  <p data-pid="d5555b">With the marks ⊔ and 1 only, λ then R adds one to the cell and leaves the head where it was. A run of 1s is a number written in ones (4f). The program (R)λR adds one to it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: (R)λR on three 1s, head on the first">
+\underline{1}11\sqcup @@ cell not blank: R
+1\underline{1}1\sqcup \to 11\underline{1}\sqcup \to 111\underline{\sqcup} @@ R twice more; blank: the loop ends
+\lambda:\ 11\underline{1}1 @@ the blank becomes 1, step left
+\htmlClass{new}{R:\ 111\underline{1}} @@ four 1s
+  </pre>
+  <p data-pid="aaa07e">A step left is built too: with two marks, λ R λ adds one twice, which is no change, and ends one cell left. So the four signs give every move of 41a1’s table, and the brackets give the loop. The table’s states become places in a nest of brackets, as 40b3 found that three shapes and no jumps are enough.</p>
+  <p data-pid="a27d93">Four-sign technique: <b>a language with only “step right”, “add one to the mark, cycling, and step left”, and brackets that repeat a program while the mark under the head is not blank, has a program for every tape machine, so it computes whatever a tape machine computes, with no jumps and no named states.</b> The translation of a table into brackets is held in trust here; the cellar names it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·comp3.2.1</span><span class="ph understand">understand</span>How can a language with no jumps and no named states, only a step, a cycling add, and a repeat-while-not-blank bracket, still do everything a tape machine does?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41comp33">
+  <h2 class="sthead"><span class="stno">41comp33</span>Fixing Some Inputs Ahead</h2>
+  <p data-pid="77d3da">Jean’s program times(x, y) multiplies. She wants a program that only triples. She need not write one: put “write 3 on the tape in front of the input” ahead of times, as 41f1’s P_w wrote a string. The new program’s code is the old code with a few rows added, and those rows come from the number 3 by a recipe.</p>
+  <p data-pid="a1ee99">That is a working move, not a curiosity. 41e2 built N_{M,w} from ⟨M⟩ # w by exactly this move. Written once and for all: from the code of a program T of two inputs and a value x, a machine computes the code of T_x, the program that on y does what T does on x and y.</p>
+  <pre class="lines" data-k="ember" data-label="this page: does a machine stop on every input?">
+T(x, y):\ x = \langle M\rangle \# w;\ \text{run } M \text{ on } w @@ ignore y
+x \mapsto \langle T_x\rangle @@ computed: the fixing move
+M \text{ stops on } w \Rightarrow T_x \text{ stops on every } y @@ 
+M \text{ never stops on } w \Rightarrow T_x \text{ stops on no } y @@ 
+\htmlClass{new}{H \text{ reduces to “stops on every input”}} @@ not decided (41e1)
+  </pre>
+  <p data-pid="6f2c02">The universal technique is the other half of the kit. Inside T a code may be run, or run for a counted number of steps, so T can say “run the machine coded by x on y for at most y steps”. With the two moves, a proof that a question is not decided becomes: write T, check its two cases, fix x.</p>
+  <p data-pid="5d72dd">Fixing technique: <b>for every program T of two inputs there is a machine that, from a value x, computes the code of a program T_x doing on each y what T does on x and y; so to carry the stopping question into a question about programs, write a T whose behaviour in y has the property exactly when x is in the stopping set, using the universal machine to run codes inside T, and the map x ↦ ⟨T_x⟩ is the reduction.</b> 41f2’s own-code technique is this move fed its own output.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·comp3.3.1</span><span class="ph understand">understand</span>What does fixing one input of a two-input program give, and how do fixing and running codes together turn a proof that a question is not decided into a short recipe?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41comp34">
+  <h2 class="sthead"><span class="stno">41comp34</span>Pairs of Strings That Must Match</h2>
+  <p data-pid="bdf94f">Claire has a box of tiles, as many of each kind as she likes. Each kind has a string on top and a string below. She must lay a row of one or more tiles so that the top, read straight across, spells the same as the bottom. Here is a box with a match.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three kinds, one match">
+\tfrac{a}{baa},\ \ \tfrac{ab}{aa},\ \ \tfrac{bba}{bb} @@ kinds 1, 2, 3
+\text{row } 3, 2, 3, 1 @@ 
+\text{top: } bba \cdot ab \cdot bba \cdot a @@ 
+\text{bottom: } bb \cdot aa \cdot bb \cdot baa @@ 
+\htmlClass{new}{\text{both: } bbaabbbaa} @@ a match
+  </pre>
+  <p data-pid="3cdf01">Matches can be searched for, row by row in order of length, so the boxes with a match are listed. They are not decided. From a machine M and an input w, build a box whose only matches spell out the run of M on w: configurations (41a1) one after another, split by #. The first tile has # on top and # with the start configuration below, so the bottom runs one configuration ahead.</p>
+  <p data-pid="87c968">Every other tile copies: a mark over the same mark, # over #, and for each row of M’s table a tile with q s on top and the next piece below, such as s′ q′ for a step right. So to catch up, the top must copy the bottom’s last configuration while the bottom writes the next one: the bottom stays ahead. Only when a stop state appears do extra tiles let the top eat marks beside it and close the gap.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the box for M on w">
+\tfrac{\#}{\#\,q_0 w\,\#} @@ the first tile
+\tfrac{s}{s},\ \ \tfrac{\#}{\#} @@ copy
+\tfrac{q\,s}{s^{\prime} q^{\prime}} @@ a row with a step right
+\tfrac{q_{\text{stop}}\,s}{q_{\text{stop}}},\ \tfrac{s\,q_{\text{stop}}}{q_{\text{stop}}} @@ eat beside the stop
+\htmlClass{new}{\text{a match} \iff M \text{ stops on } w} @@ 
+  </pre>
+  <p data-pid="82e667">Matching technique: <b>whether a finite box of string pairs has a row whose tops and bottoms spell the same is listed and not decided, since from any machine and input a recipe builds a box whose matches are exactly the stopping runs, the bottom one configuration ahead until a stop state lets the top catch up.</b> That the first tile can be forced first is a small extra trick, held in trust here. The puzzle is a convenient seed: questions about grammars and tilings are carried from it, as 41·comp4 does for grammars.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·comp3.4.1</span><span class="ph understand">understand</span>Why are the boxes of string pairs with a match listed but not decided, and how does a box built from a machine keep its bottom row ahead until the machine stops?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41comp35">
+  <h2 class="sthead"><span class="stno">41comp35</span>A Ladder of Faster Functions</h2>
+  <p data-pid="06b90c">Mike writes programs that each run the one before. f₀ adds one. f₁ on n runs f₀ n times, starting at n, and so doubles. f₂ runs f₁ n times. Each new loop wraps the last, like 4g’s ladder of operations and 7·then’s arrows.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the first rungs">
+f_0(n) = n + 1 @@ 
+f_{k+1}(n) = f_k^{\,n}(n) @@ f_k run n times
+f_1(n) = 2n,\ \ f_2(n) = n \cdot 2^n @@ 
+f_3(2) = f_2(f_2(2)) = f_2(8) @@ 
+\htmlClass{new}{= 8 \cdot 2^8 = 2048} @@ f₃ passes every tower 2↑↑n
+  </pre>
+  <p data-pid="352983">Every f_k is built without search (41b1), and every function built without search is passed, from some n on, by some f_k (held in trust; the proof is an induction on the building). So Mike diagonalises, as 41b.6.3 asked. At the first point past the counting numbers, ω, he takes f_ω(n) = f_n(n). It is computed, has a value everywhere, and is built without search by none.</p>
+  <p data-pid="f351f6">The ladder goes on through the points of 35g. A next point α + 1 repeats f_α n times. At a point with no point just before it, such as ω·2 or ω^ω, one fixed run of points climbing to it is chosen, and the nth of that run is used at n. Below ε₀ the base-ω form of 35g3 gives that run by a recipe, so every rung below ε₀ is computed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: where known functions sit">
+2 \uparrow\uparrow n:\ \text{below } f_3 @@ the towers of 7·then
+k \text{ arrows}:\ \text{at } f_{k+1} @@ 
+n \uparrow^{n} n:\ \text{at } f_\omega @@ the diagonal of the arrows
+\text{the full game of 38·cb29}:\ \text{at } f_{\varepsilon_0} @@ how many turns it takes
+\htmlClass{new}{BB:\ \text{above every computed rung}} @@ 41·now1
+  </pre>
+  <p data-pid="f460dc">Ladder technique: <b>index functions by points of the run, f₀(n) = n + 1, f at a next point repeats the one before n times, and at a point with no point just before it take the nth function of a fixed run of points climbing to it; then place a function by the lowest rung that passes it from some n on.</b> The functions built without search sit below f_ω, the ones PA proves to have a value everywhere sit below f at ε₀ (held in trust, linked to 38r), and the busy beaver sits above every rung a machine computes.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·comp3.5.1</span><span class="ph understand">understand</span>How is a ladder of faster and faster functions built at a next point and at a point with nothing just before it, and how does it place a given function?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41comp36">
+  <h2 class="sthead"><span class="stno">41comp36</span>Moves to Watch Out For</h2>
+  <p data-pid="d7722b">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{one instruction is too weak to compute much}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; take away and jump give every instruction of 39j, with one cell kept at zero (41comp31)
+\text{a language with no jumps has fewer programs}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; brackets that repeat while not blank give every table (41comp32)
+\text{fixing an input needs the program rewritten by hand}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a recipe computes the code of the fixed program from the value (41comp33)
+\text{no match found in a long search, so none}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; matches are listed, not decided; the next row may match (41comp34)
+f_\omega(n) = f_\omega(f_\omega(n))\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; at a point with no point just before it, take the nth of a run climbing to it: f_n(n) (41comp35)
+BB \text{ sits at some rung of the ladder}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; every rung below ε₀ is computed, and BB outruns every computed function (41comp35)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·comp3.6.1</span><span class="ph understand">understand</span>Which move above reads a search that has not yet found a match as proof that no match exists, and why does that fail for a question that is listed but not decided?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">41·comp3.7.1</span><span class="tagq">do</span>Write, for the one-instruction machine, a program that multiplies two cells by repeated adding, and count its instructions for a count k.</div>
+  <div class="chq"><span class="chid">41·comp3.7.2</span><span class="tagq">make</span>Make up a box of string pairs with no match at all, and prove it has none by looking at how any match must begin and end.</div>
+  <div class="chq"><span class="chid">41·comp3.7.3</span><span class="tagq">converse</span>The fixing move turns a program of two inputs into a family of programs of one. Turn it round: decide whether every computed list of programs, one for each value, comes from a single program of two inputs, and give a reason.</div>
+  <div class="chq"><span class="chid">41·comp3.7.4</span><span class="tagq">edge</span>Say what happens to the matching question when every top and every bottom uses one letter only, and why the reduction from machines needs at least two letters.</div>
+  <div class="chq"><span class="chid">41·comp3.7.5</span><span class="tagq">open</span>The smallest universal machines are known only to within a few states and marks. Say how you would hunt for a smaller one, and what would count as proof that it is universal.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r41crypt.html">← 41·crypt · what does it mean for a cipher to be secure?</a><a href="r41comp4.html">41·comp4 · what else can grammars and small machines recognise? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="8595eb">A machine with one instruction is a <b>one-instruction set computer</b> (OISC); Randy’s instruction is <b>subleq</b>, “subtract and branch if less than or equal to zero”, and the cell kept at zero is the usual <b>Z</b>. Claire’s language is <b>Böhm’s P′′</b>, its add-and-step sign <b>λ</b> and its brackets <b>while loops</b>; a later language with eight signs and the same idea is well known among programmers. That three shapes with no jumps are enough is the <b>structured program</b> result (Böhm and Jacopini). The fixing move is the <b>s-m-n</b> result, also called the <b>parameter</b> result, and the machine that runs codes the <b>universal</b> one; 41e2’s behaviour technique is <b>Rice’s</b> result, and “stops on every input” is <b>totality</b>. The tile puzzle is the <b>Post correspondence problem</b>, its tiles <b>dominoes</b>, and the version with the first tile forced the <b>modified</b> problem. The ladder is the <b>fast-growing hierarchy</b> (also the <b>Löb and Wainer hierarchy</b>); the run chosen for a point with nothing just before it is its <b>fundamental sequence</b>, such points are <b>limit ordinals</b>, and Mike’s f_ω is a form of the <b>Ackermann function</b>. Related ladders are the <b>Hardy hierarchy</b>, which adds one at a next point and catches up with this one at the powers of ω, the <b>slow-growing hierarchy</b>, and the <b>Grzegorczyk hierarchy</b> of classes of functions built without search. The game’s length is <b>Goodstein’s</b> function.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="f7406d">Wim van der Poel described a computer with a single instruction in the 1950s, and Farhad Mavaddat and Behrooz Parhami named a subtract-and-branch machine in 1988. Corrado Böhm gave P′′ in 1964, and with Giuseppe Jacopini the structured program result in 1966. Stephen Kleene stated the s-m-n result and the universal function in the 1930s, and Henry Gordon Rice the behaviour result in 1951. Emil Post posed the correspondence problem in 1946. Wilhelm Ackermann gave his function in 1928; Andrzej Grzegorczyk his classes in 1953; Martin Löb and Stanley Wainer the fast-growing ladder in 1970, building on G. H. Hardy’s 1904 ladder. Reuben Goodstein gave his game in 1944, and Laurence Kirby and Jeff Paris showed in 1982 that PA cannot prove it ends.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

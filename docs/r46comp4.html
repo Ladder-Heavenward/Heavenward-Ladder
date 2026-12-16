@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>46·comp4 · How Do Machines Agree Without a Boss?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r46comp3.html">← 46·comp3 how do machines agree and talk safely?</a><a href="r46comp5.html">next: 46·comp5 how does the internet share a crowded line? →</a></p>
+  <div class="tags"><span class="tag vcls">networks and the internet</span><span class="tag comp">46·comp4 · computing</span></div>
+  <h1>How Do Machines Agree Without a Boss?</h1>
+  <p data-pid="a3d596">How do machines agree without a boss? 46f committed one change across machines, and assumed that each machine keeps its own store in order. This page builds that order: changes that interleave yet end as if run one after another, tested by a cycle; readers that see an old copy; a log written before the change; stamps that refuse a step that comes too late. Then it undoes a long job step by step, takes turns at a shared thing with no lock keeper, recovers one token from any corrupted start, learns that a spreading job has finished, colours a ring in a few rounds, reaches a majority by chance meetings, and shows why a split network forces a choice between answering and agreeing.</p>
+  <p class="gesture" data-pid="b31692">Replace the boss by a rule every machine can check from its own view. A stamp, a counter, a token, a parent to answer to: each turns a question about the whole system into one a single machine can settle. Then prove the rule by a count that cannot rise, or a graph that has no cycle.</p>
+</header>
+
+<section class="class step" data-step="46comp41">
+  <h2 class="sthead"><span class="stno">46comp41</span>Interleaved Yet One After Another</h2>
+  <p data-pid="fc9559">Joy’s report adds up the free seats in two coaches, x and y, of a train. At the same moment Randy’s change moves one booking from coach y to coach x. The store runs both a step at a time, interleaved. Joy reads x, then Randy takes a seat from x and frees one in y, then Joy reads y. Her total is one seat too many: no order of the two, one after the other, gives it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one interleaving">
+\text{Joy reads } x @@ before Randy writes x
+\text{Randy writes } x,\ \text{writes } y @@ 
+\text{Joy reads } y @@ after Randy writes y
+\text{Joy} \to \text{Randy},\ \ \text{Randy} \to \text{Joy} @@ two arrows
+\htmlClass{new}{\text{a cycle: like no serial order}} @@ 
+  </pre>
+  <p data-pid="9f6939">From here on, two steps <i>clash</i> when they belong to different jobs, touch the same item, and at least one writes. The <i>clash graph</i> of a run has a dot for each job and an arrow from job S to job T when a step of S clashes with a later step of T. With no cycle, a forward order (42n) is a serial order the run is equal to: every clashing pair comes in the same order in both.</p>
+  <p data-pid="2aa710">Clash-graph technique: <b>a run of interleaved jobs ends as some one-after-another order would exactly as far as its clash graph allows: with no cycle, any forward order of the graph is such an order; and jobs that take every lock they need before giving any up never make a cycle.</b> Why the locks work: an arrow from S to T means T locked an item after S let it go, so S took its last lock before T took its last; a cycle would put a job before itself. Holding every lock until the job commits also stops others reading a change that may yet be thrown away. The locks can still form a ring of waiting, which 40comp168’s stamps break.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·comp4.1.1</span><span class="ph understand">understand</span>How does the clash graph of a run decide whether it ends as some one-after-another order would, and why do jobs that take all their locks before releasing any never form a cycle?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46comp42">
+  <h2 class="sthead"><span class="stno">46comp42</span>Reading an Old Copy</h2>
+  <p data-pid="6b4241">Sarah’s store keeps every value it has written, each marked with the moment its job committed. A job reads the values as they stood when it began, so readers never wait for writers. When it commits, it is refused if a job that committed after it began has written an item it also wrote: the first to commit wins.</p>
+  <p data-pid="8a2d12">Jean and Terry keep a rota: at least one of them must be on duty to walk Gomez. Both are on. Jean’s job reads both entries, sees Terry on duty, and takes Jean off. Terry’s job, at the same moment, reads both, sees Jean on duty, and takes Terry off. They write different items, so both commit. Nobody walks Gomez.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the clash graph of the rota">
+\text{Jean’s job reads Terry’s entry} @@ Terry’s job writes it later
+\text{Terry’s job reads Jean’s entry} @@ Jean’s job writes it later
+\htmlClass{new}{\text{a cycle, though no item is written twice}} @@ write skew
+  </pre>
+  <p data-pid="07be70">Old-copy technique: <b>keep every committed value with its commit moment, let each job read the values as they stood when it began and refuse its commit if a job committed since has written an item it also wrote; readers then never wait, and no change is lost, but two jobs that read each other’s items and write different ones can still make a cycle, so a rule across several items needs a further check.</b> Making each job also write the items its rule reads, or refusing a job with a read arrow both in and out, closes the gap.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·comp4.2.1</span><span class="ph understand">understand</span>What does reading the values as they stood at a job’s start buy, and why can two jobs that write different items still end in a state no serial order gives?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46comp43">
+  <h2 class="sthead"><span class="stno">46comp43</span>Writing the Log First</h2>
+  <p data-pid="adc76a">Mike’s store keeps its items on a disk, in blocks it copies to memory and writes back when it chooses. Power may fail at any moment. A change half on disk, or a commit reported but never written, would leave the store wrong. So it keeps a log: a list, only ever added to at its end, of each change’s item, old value and new value, and of each commit.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two rules and a restart">
+\text{log line on disk before the block} @@ so every change can be undone
+\text{commit line on disk before “done”} @@ so every commit can be redone
+\text{restart: redo in order} @@ every change of a committed job
+\htmlClass{new}{\text{undo in reverse}} @@ every change of the others
+  </pre>
+  <p data-pid="386182">Log-first technique: <b>write each change’s line, with the old and new values, to the log on disk before the changed block reaches disk, and the commit line before reporting the commit; after a failure, read the log, redo the changes of every job with a commit line in log order, and undo those of every other job in reverse order, putting back the old values.</b> The block writes may then come in any order and at any time. Redoing a change twice gives the same state as once, so a failure during the restart only means starting the restart again.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·comp4.3.1</span><span class="ph understand">understand</span>Why must a change’s log line reach the disk before the changed block, and the commit line before the commit is reported?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46comp44">
+  <h2 class="sthead"><span class="stno">46comp44</span>Stamps on Arrival</h2>
+  <p data-pid="60e609">Claire’s store takes no locks. Each job gets a stamp when it starts, from a counter (46e2), and the store promises the result of running the jobs one after another in stamp order. For each item it keeps two numbers: the largest stamp that has read it and the largest stamp that has written it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: jobs stamped 5 and 7">
+7 \text{ reads } x:\ \text{read stamp } 7 @@ 
+5 \text{ writes } x:\ 5 < 7 \text{, refused} @@ 7 should have read 5’s value
+7 \text{ writes } y:\ \text{write stamp } 7 @@ nobody read y
+5 \text{ writes } y:\ 5 < 7 @@ in stamp order 7 overwrites it
+\htmlClass{new}{\text{skip the write; } 5 \text{ goes on}} @@ no one could ever see it
+  </pre>
+  <p data-pid="66617e">Stamp-order technique: <b>stamp each job as it starts; refuse a read of an item whose write stamp is larger than the job’s stamp, and a write to an item whose read stamp is larger; otherwise do it and raise the item’s stamps; then every run equals the serial run in stamp order; and a write that is late only because a larger stamp has already written the item, with no larger stamp having read it, may simply be skipped.</b> A refused job restarts with a new, larger stamp. Unlike 40comp168’s stamps, which choose who waits for a lock, these stamps fix the serial order itself, and no job ever waits.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·comp4.4.1</span><span class="ph understand">understand</span>How do a read stamp and a write stamp on each item hold a run to the serial order of the jobs’ stamps, and why may a late write sometimes be skipped instead of refused?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46comp45">
+  <h2 class="sthead"><span class="stno">46comp45</span>Undo Steps Run Backwards</h2>
+  <p data-pid="a49612">Evita books a trip in three steps on three machines: a train seat, a room, a bike. Each step commits at once, so no machine holds a lock for the hours the trip takes to plan. The bike machine refuses: none left. The seat and the room are already booked, and others may already have seen them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: steps and their undo steps">
+\text{book seat},\ \text{book room},\ \text{book bike} @@ the steps
+\text{bike refused} @@ step three fails
+\text{cancel room},\ \text{then cancel seat} @@ the undos, in reverse
+\htmlClass{new}{(ab)^{-1} = b^{-1}a^{-1}} @@ as for any moves that can be undone
+  </pre>
+  <p data-pid="5772e6">Undo-step technique: <b>split a long job into steps that each commit alone, pair every step with an undo step that cancels its effect, and if a step fails, run the undo steps of those already done in reverse order; each undo step must itself be able to be retried until it succeeds.</b> An undo step cancels an effect; it cannot unsee what others read meanwhile, and it may cost something, as a cancelled room may. Inside one job, a mark to roll back to leaves the work before it standing, and a job within a job can fail without failing its parent.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·comp4.5.1</span><span class="ph understand">understand</span>Why are the undo steps of a long job run in the reverse of the order of its steps, and what can an undo step not take back?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46comp46">
+  <h2 class="sthead"><span class="stno">46comp46</span>Taking Turns With No Lock Keeper</h2>
+  <p data-pid="1382df">Three machines share one printer and must never print at once. There is no lock keeper. Each request carries a stamp from 46e2’s counter and the machine’s number, compared stamp first and number to break a tie, so any two requests are ordered the same way by everyone.</p>
+  <pre class="lines" data-k="ember" data-label="this page: by asking everyone">
+\text{ask all others; wait for all replies} @@ 2(n − 1) messages a turn
+\text{reply at once, unless} @@ 
+\quad \text{printing, or asking with a smaller stamp} @@ then reply after printing
+\htmlClass{new}{\text{the earlier request is never passed}} @@ so two cannot print at once
+  </pre>
+  <p data-pid="f41bd2">A second way passes one token. The token holds, for each machine, the number of its last request served, and a queue. Each machine keeps the largest request number it has heard from each other. To ask, a machine adds 1 to its own number and tells all. The holder, done, records its own request as served, adds to the queue every machine whose heard number is one more than its served number, and sends the token to the head of the queue.</p>
+  <p data-pid="09929f">Turn-taking technique: <b>to keep machines out of a shared thing one at a time with no keeper, either ask every other machine with a stamped request and enter after every reply, each machine putting off its reply only while it is inside or holds an earlier request; or pass a single token that carries the served request numbers and a queue, so that only its holder enters.</b> Asking costs 2(n − 1) messages a turn, and every machine must answer; the token costs at most n, and none while the holder asks again, but a lost token must be found and remade.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·comp4.6.1</span><span class="ph understand">understand</span>How do stamped requests keep two machines from entering at once with no keeper, and what does passing a single token save and risk?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46comp47">
+  <h2 class="sthead"><span class="stno">46comp47</span>One Token From Any Start</h2>
+  <p data-pid="4b337d">Four machines sit in a ring, 0 to 3, each holding a number on the clock of K = 4. Machine 0 holds the token when its number equals machine 3’s, and moves by adding 1. Any other machine holds a token when its number differs from the one before it, and moves by copying that number. A power cut leaves the numbers scrambled, and several machines think they hold the token.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>move</th><th>numbers</th><th>tokens held by</th></tr>
+    <tr><th>start</th><td>2, 0, 3, 1</td><td>1, 2, 3</td></tr>
+    <tr><th>3 copies</th><td>2, 0, 3, 3</td><td>1, 2</td></tr>
+    <tr><th>2 copies</th><td>2, 0, 0, 3</td><td>1, 3</td></tr>
+    <tr><th>3 copies</th><td>2, 0, 0, 0</td><td>1 alone</td></tr>
+    <tr><th>1 copies</th><td>2, 2, 0, 0</td><td>2 alone</td></tr>
+  </table></div>
+  <p data-pid="3644bc">Why it settles. Some machine always holds a token: if none of 1 to n − 1 does, all numbers are equal and machine 0 does. The others cannot move for ever while machine 0 waits: weigh each token at machine i by n − i; a move at i removes weight n − i and adds at most n − i − 1 at i + 1, so the total falls (40k3). So machine 0 moves again and again. The others only copy, and with K ≥ n some number is held by none of them; machine 0, adding 1 each move, reaches such a number, and cannot move again until that number has gone all round the ring, which leaves every machine equal and one token.</p>
+  <p data-pid="2fbdb5">Self-settling technique: <b>in a ring of n machines on the clock of K with K ≥ n, where machine 0 holds the token when its number equals the last machine’s and adds 1, and every other holds one when its number differs from its neighbour’s and copies it, from any start the ring reaches a state with exactly one token, and stays in such states for ever.</b> No machine need detect the fault; the rule itself repairs it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·comp4.7.1</span><span class="ph understand">understand</span>Why does a ring that follows the copying rule reach exactly one token from any start, and what count shows that it cannot move for ever without the first machine moving?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46comp48">
+  <h2 class="sthead"><span class="stno">46comp48</span>Knowing That the Work Is Done</h2>
+  <p data-pid="286dcd">Randy’s machine R starts a job that spreads: R sends work to A and B, A sends work to C, and B, too, sends work to C. Each machine works, may send more, and then goes quiet. A quiet machine may be woken by a message still on its way (46b3), so R cannot just ask who is quiet. It needs every message accounted for.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a tree that folds back">
+R \to A,\ R \to B:\ \text{parent of each is } R @@ first wakings
+A \to C:\ \text{parent of } C \text{ is } A @@ 
+B \to C:\ C \text{ is busy, answers } B \text{ at once} @@ not a first waking
+C \text{ quiet, owed nothing: answers } A @@ and leaves the tree
+\htmlClass{new}{A,\ B \text{ answer } R;\ R \text{ owed nothing}} @@ done
+  </pre>
+  <p data-pid="03187a">Fold-back technique: <b>each machine counts the messages it has sent and not yet had answered; the message that wakes an idle machine makes its sender the machine’s parent, and every other message is answered at once; a machine that is quiet with a count of 0 answers its parent and leaves the tree; when the starter is quiet with a count of 0, the whole job has finished.</b> Why: every machine still working, or with a message on its way to it, lies in the tree under the starter, since a parent leaves only after all it sent are answered. The cost is one answer for every message of the job.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·comp4.8.1</span><span class="ph understand">understand</span>How do the parent links and the counts of unanswered messages let the starter know that a spreading job has finished, though no machine sees the whole?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46comp49">
+  <h2 class="sthead"><span class="stno">46comp49</span>Colouring a Ring in a Few Rounds</h2>
+  <p data-pid="92cc34">Six machines in a ring hold different numbers of four bits as names, and each can see its clockwise neighbour’s. They need colours such that neighbours differ, using few colours, in few rounds. Each machine finds the lowest bit where its name and its neighbour’s differ, at place i, and takes 2i plus its own bit there as its new colour.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one ring, round by round">
+1111,\ 0100,\ 1000,\ 0011,\ 1100,\ 0111 @@ names: 15, 4, 8, 3, 12, 7
+\to 1,\ 5,\ 0,\ 1,\ 0,\ 6 @@ colours below 8
+\to 4,\ 1,\ 0,\ 1,\ 2,\ 0 @@ below 6
+\htmlClass{new}{4 \to 2:\ 2,\ 1,\ 0,\ 1,\ 2,\ 0} @@ the colours 5, 4, 3 retire
+  </pre>
+  <p data-pid="c7ecee">Neighbours stay different: if two neighbours chose the same place i, their bits there differ; if different places, their colours differ. Colours of L bits become colours below 2L, of about log₂ L + 1 bits. From here on, log* n is the number of times log₂ must be taken, starting from n, to reach 2 or less. Then the colours 5, 4 and 3 retire one round each: machines of one colour are never neighbours, and each takes a colour among 0, 1 and 2 that neither neighbour holds.</p>
+  <p data-pid="6c582d">Bit-place technique: <b>if each machine of a ring with a proper colouring in L bits takes as its new colour 2i plus its own bit at the lowest place i where it differs from its neighbour, the colouring stays proper and needs only about log₂ L + 1 bits; from n different names this reaches six colours in about log* n rounds, and three more rounds reach three.</b> Every machine looks only at machines a few steps away: the answer is local, and no faster local method exists, held in trust.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·comp4.9.1</span><span class="ph understand">understand</span>Why does taking the place and value of the lowest differing bit keep neighbours’ colours different, and why does it shrink the colours so fast?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46comp410">
+  <h2 class="sthead"><span class="stno">46comp410</span>Majority by Chance Meetings</h2>
+  <p data-pid="4dac82">A crowd of n small sensors, all alike and nameless, each says x or y. They meet in random pairs, one at a time, and change state by one table. A blank state b is the third. They must all come to say what most said at the start.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>first meets second</th><th>second becomes</th></tr>
+    <tr><th>x meets y</th><td>b</td></tr>
+    <tr><th>y meets x</th><td>b</td></tr>
+    <tr><th>x meets b</th><td>x</td></tr>
+    <tr><th>y meets b</th><td>y</td></tr>
+  </table></div>
+  <p data-pid="10d7cb">Clashes blank out the minority faster than the majority, and blanks join whoever reaches them. To count the meetings, take the last stretch, where one side spreads into blanks as 46j2’s news spread. With k sensors of the winning side and n − k blank, a random ordered pair turns a blank with chance k(n − k)/(n(n − 1)), so the expected wait is the reciprocal.</p>
+  <pre class="lines" data-k="ember" data-label="this page: spreading through n">
+\textstyle\sum_{k=1}^{n-1} \tfrac{n(n-1)}{k(n-k)} @@ expected meetings in all
+= (n - 1)\textstyle\sum \big(\tfrac1k + \tfrac1{n-k}\big) @@ split the fraction
+\htmlClass{new}{\approx 2n \ln n} @@ each sum is about ln n
+  </pre>
+  <p data-pid="1d3b88">Chance-meeting technique: <b>nameless agents with the states x, y and blank, where a meeting of x and y blanks the second and a meeting with a blank copies the first, come to agree on the starting majority, when it leads by more than about √n log n, after about n log n meetings with high chance; the spreading stretch alone takes about 2n ln n.</b> The bound on the lead and the meetings of the clashing stretch are held in trust. Each agent does a fixed amount per meeting, and none is in charge.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·comp4.10.1</span><span class="ph understand">understand</span>How do three states and one table of meetings bring a nameless crowd to its starting majority, and why does the count of meetings grow like the crowd’s size times its logarithm?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46comp411">
+  <h2 class="sthead"><span class="stno">46comp411</span>Answering or Agreeing When the Network Splits</h2>
+  <p data-pid="fe4a4e">Terry keeps two copies of a store on machines P and Q. The link between them fails. A user writes a new value at P; P must answer, so it accepts. Another user then reads at Q. Q has heard nothing: its view is the same as in the run where no write happened (46b2). If it answers, it gives the old value; if it waits for the link, it does not answer.</p>
+  <p data-pid="ca527c">From here on, a store is <i>always answering</i> when every request to a working machine gets a reply, and <i>one-copy-like</i> when every operation seems to take effect at one moment between its request and its reply, so the store acts as one copy. Weaker promises sit below that one.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>promise</th><th>what every reader is sure of</th></tr>
+    <tr><th>one-copy-like</th><td>the latest write that finished before the read began</td></tr>
+    <tr><th>one order</th><td>one order of all writes, the same for all, keeping each machine’s own order</td></tr>
+    <tr><th>cause first</th><td>a write is seen after every write that happened before it (46e1)</td></tr>
+    <tr><th>in the end</th><td>when writes stop, the copies come to agree (46l2)</td></tr>
+  </table></div>
+  <p data-pid="d761dd">Split technique: <b>when messages between copies can be lost, no store is both always answering and one-copy-like; in a split each side must either refuse or answer from what it has; the list runs from the strongest promise down, and only the last two can be kept while always answering.</b> Quorums that overlap (46n1), read and write quorums sharing a machine, keep a store one-copy-like while a majority can talk, and refuse the side without one.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·comp4.11.1</span><span class="ph understand">understand</span>Why must a store whose copies are cut apart either refuse some requests or give an out-of-date answer, and how are the weaker promises ranked?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46comp412">
+  <h2 class="sthead"><span class="stno">46comp412</span>Moves to Watch Out For</h2>
+  <p data-pid="f27264">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{no item written twice, so no cycle}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a read and a later write of the same item clash too; the rota’s cycle is made of them (46comp42)
+\text{write the block, then the log line}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a failure between them leaves a change that cannot be undone (46comp43)
+\text{undo the first step first}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; undo steps run in reverse, as (ab)⁻¹ = b⁻¹a⁻¹ (46comp45)
+\text{any clock } K \text{ settles the ring}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the proof needs a number no other machine holds, so K ≥ n; with K two or more below n an endless run can keep several tokens (46comp47)
+\text{all machines quiet, so the job is done}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a message on its way can wake one; only the folded tree shows every message answered (46comp48)
+\text{always answering and one copy, if well built}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a split forces one of the two to go: the same view gives the same reply (46comp411)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·comp4.12.1</span><span class="ph understand">understand</span>Which move above trusts that no machine is working when a message may still be on its way, and what count settles it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">46·comp4.13.1</span><span class="tagq">do</span>Write an interleaving of several jobs on a few items, draw its clash graph, and either give a serial order it equals or find its cycle.</div>
+  <div class="chq"><span class="chid">46·comp4.13.2</span><span class="tagq">make</span>Make a long job of several steps with undo steps, and say which undo step you would find hardest to make safe to retry.</div>
+  <div class="chq"><span class="chid">46·comp4.13.3</span><span class="tagq">converse</span>Jobs that take all their locks before giving any up give only runs with no cycle. Turn it round: is every run with no cycle one that such jobs could produce?</div>
+  <div class="chq"><span class="chid">46·comp4.13.4</span><span class="tagq">edge</span>Run the self-settling ring with the clock too small for the number of machines, and find a start from which it never reaches a single token.</div>
+  <div class="chq"><span class="chid">46·comp4.13.5</span><span class="tagq">open</span>Find a rule for nameless agents, with as few states as you can, that reaches the exact starting majority however small the lead, and count how many meetings it takes.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r46comp3.html">← 46·comp3 · how do machines agree and talk safely?</a><a href="r46comp5.html">46·comp5 · how does the internet share a crowded line? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="4a6d8e">A job is a <b>transaction</b>; ending as some serial order would is <b>serialisability</b>, here <b>conflict serialisability</b>, and the clash graph the <b>precedence graph</b>; taking all locks before releasing any is <b>two-phase locking</b>, and holding them to the commit <b>strict two-phase locking</b>. Reading an old copy is <b>multiversion concurrency control</b> with <b>snapshot isolation</b>, the rota’s failure <b>write skew</b>, and its repair <b>serializable snapshot isolation</b>. The log-first technique is <b>write-ahead logging</b>, as in the <b>ARIES</b> method. Stamp order is <b>timestamp ordering</b>, and the skipped write the <b>Thomas write rule</b>. The undo-step technique is the <b>compensating transaction</b> of a <b>saga</b> or <b>long-lived transaction</b>; the mark is a <b>savepoint</b>, and the job within a job a <b>nested transaction</b>. Turn-taking is <b>distributed mutual exclusion</b>, by the <b>Ricart-Agrawala algorithm</b> or the <b>Suzuki-Kasami</b> token. The self-settling ring is <b>self-stabilization</b>, Dijkstra’s <b>K-state</b> ring. The fold-back technique is the <b>Dijkstra-Scholten algorithm</b> for <b>termination detection</b>. The bit-place technique is the <b>Cole-Vishkin</b> method, log* the <b>iterated logarithm</b>, and local methods <b>local algorithms</b>. Chance meetings are <b>population protocols</b>, and the rule <b>approximate majority</b>. The split technique is the <b>CAP</b> result, for consistency, availability and partition tolerance; one-copy-like is <b>linearizable</b>, one order <b>sequential consistency</b>, cause first <b>causal consistency</b>, and in the end <b>eventual consistency</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="13623c">Kapali Eswaran, Jim Gray, Raymond Lorie and Irving Traiger gave two-phase locking and serialisability in 1976. Hal Berenson and others named snapshot isolation and its anomalies in 1995. C. Mohan and others published ARIES in 1992. Robert Thomas gave the write rule in 1979, and Philip Bernstein and Nathan Goodman set out timestamp ordering about 1980. Hector Garcia-Molina and Kenneth Salem named sagas in 1987. Glenn Ricart and Ashok Agrawala published their method in 1981, and Ichiro Suzuki and Tadao Kasami theirs in 1985. Edsger Dijkstra gave the self-settling ring in 1974, and with Carel Scholten the fold-back method in 1980. Richard Cole and Uzi Vishkin gave the bit-place method in 1986, and Nathan Linial proved in 1992 that no local method is faster. Dana Angluin and others defined population protocols in 2004, and Angluin, James Aspnes and David Eisenstat the three-state majority in 2008. Eric Brewer stated the split result in 2000, and Seth Gilbert and Nancy Lynch proved it in 2002. Maurice Herlihy and Jeannette Wing defined linearizability in 1990, and Leslie Lamport sequential consistency in 1979.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

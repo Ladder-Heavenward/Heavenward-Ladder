@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>41·comp8 · What Tricks Can One Pair of Qubits Play?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r41comp7.html">← 41·comp7 what can be proved about time and space themselves?</a><a href="r41crypt2.html">next: 41·crypt2 can a strong cipher be built from weaker parts? →</a></p>
+  <div class="tags"><span class="tag vcls">theory of computing</span><span class="tag comp">41·comp8 · computing</span></div>
+  <h1>What Tricks Can One Pair of Qubits Play?</h1>
+  <p data-pid="b6456c">What tricks can one pair of qubits play? 41phys built qubits, the entangled pair Φ, the even-spread and copy gates, and the square-chance law; 41comp2 turned a state toward a marked box. This page plays smaller tricks with one or two qubits. A shared pair lets one qubit posted carry two bits. A controlled gate can leave its target alone and write a sign on its control, and a reading can always wait until the end. Two bits can be packed in one qubit so that either, not both, is read right most of the time. A noisy machine is scored by how often it lands on likely strings. And a puzzle written as squares and pairs can be solved by changing an energy grid slowly until its lowest state is the answer.</p>
+  <p class="gesture" data-pid="2aa573">Write the state, follow each gate as a grid acting on it, and read with the square-chance law. Look for vectors at right angles, since those a reading tells apart for certain; look for vectors a gate only stretches, since there the gate acts as a number; and ask what a reading spoils, since it leaves the state on the answer it gave.</p>
+</header>
+
+<section class="class step" data-step="41comp81">
+  <h2 class="sthead"><span class="stno">41comp81</span>Two Bits on One Qubit</h2>
+  <p data-pid="fe26bd">Joy and Randy made a pair in the state Φ = (|00⟩ + |11⟩)/√2 by 41phys5’s two gates, and each kept one qubit. Today Joy wants to send Randy two bits by posting only her qubit. From here on, the <i>flip gate</i> has grid [[0, 1], [1, 0]] and swaps |0⟩ and |1⟩; the <i>sign gate</i> has grid [[1, 0], [0, −1]] and turns |1⟩ into −|1⟩.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s four choices on her qubit">
+00:\ \text{nothing}:\ \tfrac{1}{\sqrt2}(|00\rangle + |11\rangle) @@ 
+10:\ \text{sign}:\ \tfrac{1}{\sqrt2}(|00\rangle - |11\rangle) @@ 
+01:\ \text{flip}:\ \tfrac{1}{\sqrt2}(|10\rangle + |01\rangle) @@ 
+11:\ \text{sign, flip}:\ \tfrac{1}{\sqrt2}(|10\rangle - |01\rangle) @@ 
+\htmlClass{new}{\text{any two: product } 0} @@ at right angles
+  </pre>
+  <p data-pid="f0e4fa">Four states at right angles are told apart by one reading. Randy runs the copy gate with Joy’s qubit in control, then the even-spread gate on Joy’s qubit, and reads both.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s two gates">
+\tfrac{1}{\sqrt2}(|00\rangle \pm |11\rangle) \xrightarrow{\text{copy}} \tfrac{1}{\sqrt2}(|0\rangle \pm |1\rangle)|0\rangle @@ 
+\xrightarrow{\text{even-spread}} |0\rangle|0\rangle \text{ or } |1\rangle|0\rangle @@ plus or minus
+\tfrac{1}{\sqrt2}(|10\rangle \pm |01\rangle) \xrightarrow{\text{copy}} \tfrac{1}{\sqrt2}(|1\rangle \pm |0\rangle)|1\rangle @@ 
+\htmlClass{new}{\xrightarrow{\text{even-spread}} |0\rangle|1\rangle \text{ or } -|1\rangle|1\rangle} @@ the two bits, read
+  </pre>
+  <p data-pid="b46eb4">Nothing went faster than light. Randy’s half was carried to him before, and alone it is 41phys4’s ½I, which holds nothing; Joy’s qubit still had to travel. One qubit posted with nothing shared carries at most one bit; the pair shared ahead doubles it.</p>
+  <p data-pid="effcbb">Two-bit technique: <b>with a shared pair in Φ, the sender runs nothing, the sign gate, the flip gate, or the sign and then the flip on her half, which gives four states at right angles to each other, and posts it; the receiver runs the copy gate and then the even-spread gate and reads the two bits; so one qubit posted carries two bits, while the shared pair, sent ahead, carries nothing by itself.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·comp8.1.1</span><span class="ph understand">understand</span>Why are the four states the sender can make at right angles to one another, and why does posting one qubit of a shared pair carry two bits without anything travelling faster than light?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41comp82">
+  <h2 class="sthead"><span class="stno">41comp82</span>A Sign Kicked Back</h2>
+  <p data-pid="fbeb86">Sarah has a sealed gate for a rule f that takes a bit to a bit. It sends |x⟩|y⟩ to |x⟩|y ⊕ f(x)⟩, as 41comp’s copy gate does for f(x) = x. She wants to know whether f(0) = f(1). Asking the gate about 0 and about 1 takes two runs. One run is enough.</p>
+  <p data-pid="8d2a43">Set the second qubit to the minus state m = (|0⟩ − |1⟩)/√2, the even-spread gate’s image of |1⟩. When f(x) is 1, the gate swaps |0⟩ and |1⟩ in m, which turns m into −m. The second qubit stays m; the sign lands on |x⟩.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one run of the sealed gate">
+|x\rangle\, m \;\to\; (-1)^{f(x)}\,|x\rangle\, m @@ the sign moves to the first qubit
+\tfrac{1}{\sqrt2}(|0\rangle + |1\rangle)\, m \to \tfrac{1}{\sqrt2}\big((-1)^{f(0)}|0\rangle + (-1)^{f(1)}|1\rangle\big)\, m @@ even-spread first
+\text{even-spread again} @@ 
+\htmlClass{new}{\pm|0\rangle \text{ if } f(0) = f(1),\ \pm|1\rangle \text{ if not}} @@ read once, certain
+  </pre>
+  <p data-pid="2e3cfb">Why it works in general: m is only stretched by the flip gate, with stretch −1 (27f). Any gate G run on a second qubit only when the first is |1⟩, with the second in a state u that G only stretches, multiplies the |1⟩ part of the first by the stretch λ. Since G keeps sizes, λ has size one.</p>
+<div class="eqline c6" data-tex="(a|0\rangle + b|1\rangle)\,u \;\to\; (a|0\rangle + \lambda b|1\rangle)\,u"></div>
+  <p data-pid="910cfb">Kick-back technique: <b>if a gate G is run on a second qubit only when the first is |1⟩, and the second is in a state u that G only stretches, Gu = λu, then a|0⟩ + b|1⟩ with u becomes a|0⟩ + λb|1⟩ with u: the stretch, of size one, is written on the controlling qubit and the second is left as it was; with u the minus state and G the flip, one run of a sealed gate for f tells whether f(0) equals f(1).</b> 41phys6’s period search reads its period from such kicked-back stretches.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·comp8.2.1</span><span class="ph understand">understand</span>Why does a controlled gate acting on a state it only stretches leave that state alone and change the controlling qubit, and how does one run then compare a rule’s two values?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41comp83">
+  <h2 class="sthead"><span class="stno">41comp83</span>A Reading Can Wait Until the End</h2>
+  <p data-pid="9088cc">Terry’s circuit reads its first qubit halfway, and if the reading is 1 it runs the flip gate on the second qubit. Later it reads the second. He replaces the halfway reading by the copy gate, with the first qubit in control, and reads both qubits at the end.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s two circuits">
+(a|0\rangle + b|1\rangle)\,|0\rangle @@ the start
+\text{read, then flip if } 1:\ 00 \text{ with } |a|^2,\ 11 \text{ with } |b|^2 @@ 
+\text{copy, then read}:\ a|00\rangle + b|11\rangle @@ 
+\htmlClass{new}{00 \text{ with } |a|^2,\ 11 \text{ with } |b|^2} @@ the same chances
+  </pre>
+  <p data-pid="c2d3b5">In general, write the state as |0⟩ψ₀ + |1⟩ψ₁, where ψ₀ and ψ₁ are the rest of the qubits. The controlled gate gives |0⟩ψ₀ + |1⟩Gψ₁. Reading the first qubit then gives 0 with chance |ψ₀|² and 1 with chance |Gψ₁|², which is |ψ₁|², since G keeps sizes, and leaves ψ₀ or Gψ₁ behind: exactly what reading first and then running G gives.</p>
+  <p data-pid="b65bd1">Gates on the other qubits commute with reading the first, so the reading can be moved past them to the end. Every circuit can therefore be drawn as gates followed by one reading at the end, which is how circuits are studied.</p>
+  <p data-pid="7e9b86">Read-last technique: <b>reading a qubit and then running a gate G on other qubits when the reading is 1 gives the same chances for every final reading as running G controlled by that qubit and reading it at the end, since |0⟩ψ₀ + |1⟩ψ₁ becomes |0⟩ψ₀ + |1⟩Gψ₁ and G keeps the size of ψ₁; so every reading can be moved to the end of a circuit.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·comp8.3.1</span><span class="ph understand">understand</span>Why does a gate run on a halfway reading give the same final chances as the same gate controlled by the qubit with the reading moved to the end?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41comp84">
+  <h2 class="sthead"><span class="stno">41comp84</span>Two Bits Packed, One Read</h2>
+  <p data-pid="0d3ea8">Claire packs two bits into one photon for Mike, who will choose later which of the two to read. With one plain bit she could send the first bit; Mike would read it right always, and guess the second right half the time. Sending one of the two at random by shared coins gets each right three times in four, and no plain bit does better on both (not proved here).</p>
+  <p data-pid="85e3e6">With a photon at angle θ, cos θ|0⟩ + sin θ|1⟩ (41phys1), Mike reads the first bit with the level and upright pair, 0° for 0 and 90° for 1, and the second with the pair at 45° for 0 and 135° for 1. Claire sets the photon midway between the right answers of both pairs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s four angles">
+00:\ 22.5°,\quad 01:\ -22.5° @@ between 0° and 45°, between 0° and −45°
+10:\ 67.5°,\quad 11:\ 112.5° @@ between 90° and 45°, between 90° and 135°
+\text{each } \tfrac{\pi}{8} \text{ from both right answers} @@ 22.5° in radians (21j)
+\cos^2 \tfrac{\pi}{8} = \tfrac{1 + \cos\frac{\pi}{4}}{2} = \tfrac{2 + \sqrt2}{4} @@ the square-chance law
+\htmlClass{new}{\approx 0.854 \gt 0.75} @@ whichever bit is asked
+  </pre>
+  <p data-pid="004a7c">Mike cannot have both. A reading leaves the photon on the answer it gave (41phys1), at 0° or 90°, which is 45° from both answers of the other pair: the second bit is then a coin toss.</p>
+  <p data-pid="3945c0">Packed-pair technique: <b>two bits are packed into one qubit as the state at angle π/8 from the right answer of each of two reading pairs set π/4 apart, so whichever bit is asked for is read right with chance cos²(π/8) = (2 + √2)/4, about 0.85, where a plain bit with shared coins gets 3/4; reading one bit leaves the state on its answer and spoils the other.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·comp8.4.1</span><span class="ph understand">understand</span>Why is each packed state set midway between a right answer of one reading pair and a right answer of the other, and why can both bits not be read from it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41comp85">
+  <h2 class="sthead"><span class="stno">41comp85</span>Scoring a Noisy Machine</h2>
+  <p data-pid="1abb32">Randy’s lab scores its quantum machine. They choose a random circuit, compute on an ordinary computer the chance p(x) that the ideal circuit gives each output string x, then run the machine many times and average p over the strings it gives. A good machine lands on likely strings; one scrambled by noise lands on every string equally.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four outputs, chances 0.5, 0.3, 0.15, 0.05">
+\text{ideal: avg } p = \textstyle\sum p(x)^2 = 0.365 @@ each x comes with chance p(x) (30g)
+\text{scrambled: avg } p = \tfrac{1}{4}\textstyle\sum p(x) = 0.25 @@ every x with chance 1/N
+\text{good with share } f:\ 0.365f + 0.25(1 - f) @@ averages add
+\tfrac{4 \cdot \text{avg} - 1}{4 \cdot 0.365 - 1} = \tfrac{0.46 f}{0.46} @@ 
+\htmlClass{new}{= f} @@ the score reads the good share
+  </pre>
+  <p data-pid="543c24">For a random circuit of many qubits the ideal chances spread so that N times Σp² is close to 2, and the score is simply N times the average p, less 1. From here on, that score is the <i>likely-string score</i>. For 50 qubits N = 2⁵⁰, and computing p(x) on an ordinary computer is the slow part, which is why a high score on many qubits is offered as evidence that the machine did what ordinary computers find slow.</p>
+  <p data-pid="b205d6">Likely-string technique: <b>run a random circuit many times, find each output’s ideal chance p(x) and average it; an ideal machine averages Σp², a scrambled one 1/N, and a machine good with share f averages fΣp² + (1 − f)/N, so (N × avg − 1)/(NΣp² − 1) estimates f, and for random circuits, with NΣp² near 2, the score is about N × avg − 1.</b> The estimate needs the ideal chances, so it can be checked only where an ordinary computer can still find them.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·comp8.5.1</span><span class="ph understand">understand</span>Why does a machine that lands on likely strings average a higher ideal chance than a scrambled one, and how is that average turned into an estimate of its good share?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41comp86">
+  <h2 class="sthead"><span class="stno">41comp86</span>A Puzzle as Squares and Pairs</h2>
+  <p data-pid="076246">Jean splits a club into two teams and wants as many links between friends as possible to cross between the teams. Letter xᵢ is 1 if friend i is in the first team, 0 if not. A link between i and j crosses exactly when xᵢ + xⱼ − 2xᵢxⱼ is 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three friends, all linked">
+\text{cost} = -\textstyle\sum_{\text{links}} (x_i + x_j - 2x_i x_j) @@ least cost, most links cut
+x = (1, 0, 0):\ -(1 + 1 + 0) = -2 @@ one friend alone
+\htmlClass{new}{\text{least } -2:\ \text{two of three links cut}} @@ a triangle cannot cut all three
+  </pre>
+  <p data-pid="082555">Since x² = x for 0 or 1, single letters can sit on the diagonal of a grid Q and every cost of single letters and pairs is a two-slot reading xᵀQx (27h). From here on, a <i>square-and-pair puzzle</i> asks for the vector of 0s and 1s that makes xᵀQx least. A rule becomes a penalty: a large weight times a square that is 0 exactly when the rule is kept.</p>
+  <pre class="lines" data-k="ember" data-label="this page: “exactly one of three” as a penalty">
+(x_1 + x_2 + x_3 - 1)^2 @@ 0 exactly when one letter is 1
+= -(x_1 + x_2 + x_3) + 2(x_1x_2 + x_1x_3 + x_2x_3) + 1 @@ x² = x
+\htmlClass{new}{0, 1, 2, 3 \text{ letters set}:\ 1, 0, 1, 4} @@ 
+  </pre>
+  <p data-pid="4ba5ad">A colouring of a map with three colours, as in 41k2, takes a letter for each region and colour, the exactly-one penalty for each region, and a weight times x_{r,c} x_{s,c} for each pair of neighbouring regions and each colour. The least cost is 0 exactly when the map can be coloured, so square-and-pair puzzles are NP-hard.</p>
+  <p data-pid="821a22">Penalty-square technique: <b>a puzzle in yes or no letters becomes the least of xᵀQx over vectors of 0s and 1s by writing its goal with single letters and pairs, using x² = x to put single letters on the diagonal, and each rule as a large weight times a square that is 0 exactly when the rule is kept; cuts, colourings and splits all go this way, so the puzzle is NP-hard, and one machine for it serves them all.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·comp8.6.1</span><span class="ph understand">understand</span>Why does a penalty written as a square vanish exactly when its rule is kept, and why may single letters sit on the diagonal of the grid?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41comp87">
+  <h2 class="sthead"><span class="stno">41comp87</span>Sliding Slowly Into the Answer</h2>
+  <p data-pid="4ff14e">Evita’s machine solves a square-and-pair puzzle by a slow change. From here on, an <i>energy grid</i> is a symmetric grid (31d), and its <i>lowest state</i> is the vector it only stretches with the smallest stretch. The puzzle’s grid has xᵀQx down its diagonal, one entry for each string, so its lowest state is the best string. Start in the lowest state of an easy grid, change the grid slowly into the puzzle’s, and the state stays lowest throughout.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one letter, slid">
+H_0 = \begin{pmatrix} 0 & -1 \\ -1 & 0 \end{pmatrix}:\ \text{lowest } \tfrac{1}{\sqrt2}(|0\rangle + |1\rangle) @@ made by the even-spread gate
+H_1 = \begin{pmatrix} -1 & 0 \\ 0 & 1 \end{pmatrix}:\ \text{lowest } |0\rangle @@ the puzzle: 0 costs −1, 1 costs 1
+H(s) = (1 - s)H_0 + sH_1 @@ s from 0 to 1
+\det(H(s) - \lambda I) = \lambda^2 - s^2 - (1 - s)^2 @@ 27f
+\text{gap} = 2\sqrt{s^2 + (1 - s)^2} @@ between the two stretches
+\htmlClass{new}{\text{least at } s = \tfrac12:\ \sqrt2} @@ 
+  </pre>
+  <p data-pid="e96b01">The time needed grows as one over the square of the smallest gap along the way. Why the square needs the way quantum states change in time, which this page takes on trust. For a puzzle in n letters the grids have 2ⁿ rows, and for hard puzzles the smallest gap can shrink like one over a doubling in n, so the slide takes a doubling squared.</p>
+  <p data-pid="11100b">Slow-slide technique: <b>to find the lowest state of a puzzle’s energy grid H₁, start in the lowest state of an easy grid H₀ and change H(s) = (1 − s)H₀ + sH₁ from s = 0 to s = 1; changed slowly, the state stays lowest, and the time needed grows as one over the square of the smallest gap between the two lowest stretches, so the slide is fast exactly when that gap shrinks no faster than one over a power of n.</b> Any circuit can be rewritten as such a slide whose gap shrinks only like a power, so slow slides compute what circuits compute.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·comp8.7.1</span><span class="ph understand">understand</span>What stays true of the state as an energy grid is changed slowly from an easy one to a puzzle’s, and what sets how slowly it must change?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41comp88">
+  <h2 class="sthead"><span class="stno">41comp88</span>Moves to Watch Out For</h2>
+  <p data-pid="08ed15">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a shared pair sends two bits faster than light}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the half was carried ahead and alone holds nothing; the qubit still travels (41comp81)
+\text{a controlled gate changes only its target}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; on a state it only stretches, the stretch lands on the control (41comp82)
+\text{act on a result, so read it halfway}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; control the gate by the qubit and read at the end (41comp83)
+\text{two bits packed, so both read at } 0.85\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; reading one leaves the state on its answer; the other becomes a coin toss (41comp84)
+\text{average ideal chance } \tfrac{1}{N}\text{, so it works}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; 1/N is what a scrambled machine scores (41comp85)
+\text{slide quickly; the state stays lowest anyway}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the time grows as one over the smallest gap squared (41comp87)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·comp8.8.1</span><span class="ph understand">understand</span>Which move above reads a shared pair as a way to send bits faster than light, and what really carries the bits?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">41·comp8.9.1</span><span class="tagq">do</span>Choose one of the sender’s states, run the receiver’s gates on it step by step, and check which bits are read.</div>
+  <div class="chq"><span class="chid">41·comp8.9.2</span><span class="tagq">make</span>Make a square-and-pair grid for splitting a list of numbers into two piles of equal sum, and check its least cost on a short list.</div>
+  <div class="chq"><span class="chid">41·comp8.9.3</span><span class="tagq">converse</span>A sign is kicked back when the target is in a state the gate only stretches. Decide what happens to the pair when the target is in no such state, and whether anything is kicked back then.</div>
+  <div class="chq"><span class="chid">41·comp8.9.4</span><span class="tagq">edge</span>Say what the slow slide does when the puzzle has two best strings, so that the gap at the end is zero.</div>
+  <div class="chq"><span class="chid">41·comp8.9.5</span><span class="tagq">open</span>Nobody knows whether slow slides solve NP-complete puzzles fast. Choose a family of puzzles and say what you would measure to tell whether the smallest gap shrinks like a power or like a doubling.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r41comp7.html">← 41·comp7 · what can be proved about time and space themselves?</a><a href="r41crypt2.html">41·crypt2 · can a strong cipher be built from weaker parts? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="9befbb">Posting one qubit of a shared pair to carry two bits is <b>superdense coding</b>; the four states at right angles are the <b>Bell states</b>; the flip gate is the <b>Pauli X</b> or <b>NOT gate</b>, the sign gate the <b>Pauli Z gate</b>, and the copy gate the <b>CNOT</b>. That one qubit with nothing shared carries at most one bit is the <b>Holevo bound</b>. A sign written on the control is <b>phase kickback</b>, the minus state the <b>|−⟩ state</b>, the sealed gate an <b>oracle</b>, and the one-run comparison of f(0) and f(1) <b>Deutsch’s algorithm</b>. Moving readings to the end is the <b>deferred measurement principle</b>. Packing two bits in one qubit is a <b>quantum random access code</b>, the <b>2 to 1 QRAC</b>, and its plain rival a <b>random access code</b>. The likely-string score is <b>linear cross-entropy benchmarking</b> (XEB), its experiment <b>random circuit sampling</b>, and the spread of ideal chances the <b>Porter and Thomas</b> law; the claim it supports is <b>quantum supremacy</b> or <b>quantum advantage</b>. A square-and-pair puzzle is <b>quadratic unconstrained binary optimisation</b> (QUBO), equivalent to finding the ground state of an <b>Ising model</b>; the friends’ split is <b>maximum cut</b>. The slow slide is <b>adiabatic quantum computation</b>, its practical cousin <b>quantum annealing</b>, an energy grid a <b>Hamiltonian</b>, its lowest state the <b>ground state</b>, and the gap the <b>spectral gap</b>; staying lowest is the <b>adiabatic principle</b> of Born and Fock.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="a63399">Charles Bennett and Stephen Wiesner proposed superdense coding in 1992, and Klaus Mattle and others carried it out with photons in 1996. Alexander Holevo proved his bound in 1973. David Deutsch gave the one-run comparison in 1985. Stephen Wiesner described packing bits in conjugate states around 1970, published in 1983; Andris Ambainis, Ashwin Nayak, Amnon Ta-Shma and Umesh Vazirani named and bounded quantum random access codes in 1999. Sergio Boixo and others proposed cross-entropy benchmarking in 2018, and a Google team used it on a 53-qubit processor in 2019. Max Born and Vladimir Fock stated the adiabatic principle in 1928. Edward Farhi, Jeffrey Goldstone, Sam Gutmann and Michael Sipser proposed adiabatic quantum computation in 2000, and Dorit Aharonov and others showed it equal in power to circuits in 2004.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

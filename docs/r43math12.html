@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>43·math12 · When Can a Shape Be Cut Into Another?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r43math11.html">← 43·math11 what hides in counting partitions?</a><a href="r43math13.html">next: 43·math13 how does a machine do clock arithmetic fast? →</a></p>
+  <div class="tags"><span class="tag vcls">geometry</span><span class="tag math">43·math12 · mathematics</span></div>
+  <h1>When Can a Shape Be Cut Into Another?</h1>
+  <p data-pid="d37c3c">When can a shape be cut into another? 18math1 cuts any polygon into any other of the same area. In space the same hope fails: a cube cannot be cut into a triangle pyramid of the same volume. A square can be cut into two, four or six triangles of equal area, but never into an odd number. A twisted prism cannot be cut into triangle pyramids at its own corners, and a box with stiff faces cannot be bent, while some solids with stiff faces can. This page finds a number that cutting cannot change, colours points by how many halves they hold to show the odd cut is impossible, finds the twisted prism’s trouble by counting pairs of corners, and counts the signs of changed angles round a solid to show a bulging one is rigid.</p>
+  <p class="gesture" data-pid="7c9e39">To show a cut or a motion is impossible, find a number or a colouring that every allowed step keeps, and show the start and the goal disagree on it. The number is often a sum over edges or corners, so ask what happens at an edge or a corner made new by a cut: if its share is always zero, or always even, the sum survives the cutting.</p>
+</header>
+
+<section class="class step" data-step="43math121">
+  <h2 class="sthead"><span class="stno">43math121</span>Solids That Resist Rebuilding</h2>
+  <p data-pid="274268">Evita has a wooden cube and wants a triangle pyramid of the same volume with four equal triangle faces, from here on a <i>regular pyramid</i>. In the plane 18math1 would cut and rebuild it. In space every cut she tries leaves a sliver over. The trouble is the angles between faces. From here on, the <i>fold angle</i> at an edge of a solid is the angle between the two faces that meet there, inside the solid.</p>
+  <p data-pid="c23984">From here on, an <i>angle reading</i> is a rule f on angles that adds, takes fraction multiples to fraction multiples, so f(ra) = r f(a) for every fraction r, and sends a straight angle π to 0: 27h’s readings, on angles as a space over the fractions (27a3). The <i>edge tally</i> of a solid for f is the sum, over its edges, of the edge’s length times f of its fold angle. Cut a solid into pieces and break every edge into segments at every corner on it. Round a segment inside the solid the pieces’ angles fill a whole turn, 2π; round one on a face they fill π; round one on an edge they fill that edge’s fold angle. f gives 0 to the first two, so the pieces’ tallies add to the whole’s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the regular pyramid’s fold angle θ">
+\cos\theta = \tfrac13 @@ from 27k1’s dot product
+c_n = 2\cos n\theta:\ \ c_{n+1} = \tfrac23 c_n - c_{n-1} @@ cos(a + b) + cos(a − b) = 2 cos a cos b
+a_n = 3^n c_n:\ \ a_0 = a_1 = 2,\ \ a_{n+1} = 2a_n - 9a_{n-1} @@ whole numbers
+a_n \equiv 2a_{n-1} \not\equiv 0 \pmod 3 @@ so c_n is never a whole number
+\htmlClass{new}{n\theta \ne m\pi:\ \theta,\ \pi \text{ free over fractions}} @@ cos nθ = ±1 would make c_n = ±2
+  </pre>
+  <p data-pid="8a5fb3">A cube’s fold angles are all π/2, and f(π/2) = f(π)/2 = 0, so every cube has tally 0. Since θ and π are free, they can be put in a basis of the angles of any set of pieces (27b), and a reading made with f(π) = 0 and f(θ) = 1. The regular pyramid with edge s then has tally 6s. No cutting of a cube gives it.</p>
+  <p data-pid="848e39">Edge-tally technique: <b>for any angle reading f, which adds, keeps fraction multiples and sends π to 0, the sum over a solid’s edges of length times f of the fold angle is the same for the solid and for any set of pieces it is cut into, since new segments sit in a whole turn or a straight angle; so two solids of equal volume with different tallies for some f cannot be rebuilt from each other, and a cube and a regular pyramid never can, since θ with cos θ = 1/3 is no fraction of π.</b> The converse, that equal volume and equal tallies for every reading always allow a rebuild, is also true and needs more than this page.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math12.1.1</span><span class="ph understand">understand</span>What does an angle reading do to the edges a cut makes inside a solid or across a face, and why does that stop some solids of equal volume from being cut into each other?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math122">
+  <h2 class="sthead"><span class="stno">43math122</span>Three Colours Force a Three-Colour Triangle</h2>
+  <p data-pid="c442d7">Mike paints the corners of a card triangle red, blue and yellow. He pins it: each pin on a side takes the colour of one end of that side, and each pin inside takes any colour. Then he cuts the card into small triangles with corners at the pins, meeting side to side. However he colours, some small triangle has all three colours.</p>
+  <p data-pid="cd4b3a">From here on, a <i>door</i> is a side of a small triangle with one red end and one blue end. Count doors triangle by triangle. A triangle with all three colours has one; red, red, blue or red, blue, blue has two; any other has none. A door inside the card is counted by the two triangles on either side of it, and a door on the rim by one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: counting the doors twice">
+\textstyle\sum_{\text{triangles}} \text{doors} = 2 \cdot \text{inside} + \text{rim} @@ each inside door twice
+\text{rim doors: only on the red to blue side} @@ the other sides lack red or blue
+\text{red at one end, blue at the other} @@ so the colour changes an odd number of times
+\htmlClass{new}{\text{three-colour triangles: an odd number}} @@ the left side is odd, and each other triangle adds an even count
+  </pre>
+  <p data-pid="055072">Three-colour technique: <b>if a triangle with corners of three colours is cut into small triangles meeting side to side, every corner on a side coloured as one of that side’s ends, then the number of small triangles with all three colours is odd, so at least one; more generally, for any colouring of the corners, that number has the same evenness as the number of doors on the rim.</b> The same count in more directions finds a cell with every colour; 12math7’s walk through small triangles is this count.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math12.2.1</span><span class="ph understand">understand</span>Why does counting the doors between two of the colours, once for each small triangle, show that some small triangle carries all three colours?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math123">
+  <h2 class="sthead"><span class="stno">43math123</span>No Square Cut Into an Odd Number of Equal Triangles</h2>
+  <p data-pid="5b44ff">Sarah tiles a square tabletop with triangles of equal area. Two works, by one diagonal. Four, six and any even number work: strips, each cut by its diagonal. Three, five and seven never come out. To see why, colour points by how many halves their coordinates hold.</p>
+  <p data-pid="3e73f6">From here on, the <i>two-size</i> of a fraction written as 2ᵏ times an odd number over an odd number is 1/2ᵏ, and of 0 is 0: halves are big, even numbers small. Two-sizes multiply, and the two-size of a sum is at most the larger, and is exactly the larger when they differ. Colour a point (x, y) with fraction coordinates A when both two-sizes are below 1; B when x’s is at least 1 and at least y’s; C when y’s is at least 1 and above x’s. The square with corners 0 and 1 then has A at the origin, C at (0, 1), and B at the other two.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two diagonals of Sarah’s square">
+(\tfrac12, \tfrac12):\ \text{two-sizes } 2, 2 \to B @@ B wins a tie
+(0, 0), (0, 1), (\tfrac12, \tfrac12):\ A, C, B @@ all three colours
+\htmlClass{new}{\text{its area } \tfrac14 \text{ has two-size } 4} @@ big, as the next lines show it must be
+  </pre>
+  <pre class="lines" data-k="ember" data-label="why a three-colour triangle has a big area">
+\text{slide so the } A \text{ corner is at } (0, 0) @@ adding a small point keeps every colour
+B = (x_1, y_1),\ \ C = (x_2, y_2) @@ |x₁| ≥ |y₁|, |y₂| > |x₂|, |x₁|, |y₂| ≥ 1
+|x_1 y_2| \gt |x_2 y_1| @@ two-sizes, by the colours
+\htmlClass{new}{|x_1 y_2 - x_2 y_1| \ge 1} @@ not on one line; area, half of it, at least 2
+  </pre>
+  <p data-pid="cb302c">So no line holds all three colours, and the doors between A and B along one side of a triangle, however many corners sit on it, have the evenness of its two ends being A and B. On the square’s rim only the bottom side holds both A and B, running from A to B. By the three-colour technique the cut has an odd number of three-colour triangles, at least one, with an area of two-size at least 2. An odd number m of equal triangles gives each the area 1/m, of two-size 1.</p>
+  <p data-pid="776eef">Odd-cut technique: <b>colour each point by the two-sizes of its coordinates; then a line holds at most two colours, a triangle with all three has an area of two-size at least 2, and any cut of the unit square into triangles has an odd number of such triangles; so a square cannot be cut into an odd number of triangles of equal area.</b> This page proves it for corners with fraction coordinates; for any corners the two-size must first be stretched to every number on the line, which needs more than this page.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math12.3.1</span><span class="ph understand">understand</span>How does colouring points by the two-sizes of their coordinates rule out cutting a square into an odd number of triangles of equal area?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math124">
+  <h2 class="sthead"><span class="stno">43math124</span>A Twisted Prism That Will Not Cut at Its Corners</h2>
+  <p data-pid="2da639">Terry builds a prism from two equal triangles, a top a₁a₂a₃ over a bottom b₁b₂b₃, joined by three four-sided walls. He turns the top a little. Each wall folds along one diagonal, and the fold goes inward: the folds a₁b₂, a₂b₃, a₃b₁ become edges of a new solid, and the other diagonals a₁b₃, a₂b₁, a₃b₂ now run outside it. From here on, a <i>triangle pyramid</i> is a solid with four corners and four triangle faces.</p>
+  <p data-pid="6fc75b">In the plane every polygon is cut into triangles by diagonals joining its own corners (18math1). Terry tries the same in space: triangle pyramids with corners among his six. Each such piece must lie inside the solid, so none of its six edges can run outside. Count which four corners avoid every outside pair.</p>
+  <pre class="lines" data-k="ember" data-label="this page: every choice of four corners">
+\text{outside: } a_i b_{i-1} @@ indices on the clock of 3
+\text{three tops and } b_j:\ \text{holds } a_{j+1} b_j @@ outside
+\text{one top and three bottoms} @@ the same, the other way up
+\text{two tops } a_i, a_k:\ \text{bar } b_{i-1}, b_{k-1} @@ one bottom left, and two are needed
+\htmlClass{new}{\text{every four corners hold an outside pair}} @@ no piece fits
+  </pre>
+  <p data-pid="0ba0aa">So the twisted prism cannot be cut into triangle pyramids at its corners; it needs a new corner inside. Which side of a face a point lies on is the sign of a determinant (27e), and that sign is how one checks that a fold goes inward. Solids can be grooved so badly that, even with new corners, the pieces needed grow like the square of the number of corners.</p>
+  <p data-pid="c56e10">Corner-pyramid technique: <b>a solid can be cut into triangle pyramids with corners only among its own corners only if some four corners span a piece inside it, and a solid whose every four corners include a pair joined outside it, as in the twisted prism, cannot be so cut and needs new corners; so space differs from the plane, where every polygon is cut into triangles by its own diagonals.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math12.4.1</span><span class="ph understand">understand</span>Why can a solid whose every four corners include a pair joined outside it not be cut into triangle pyramids at its own corners, and how does that set solids apart from polygons?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math125">
+  <h2 class="sthead"><span class="stno">43math125</span>A Bulging Solid Cannot Bend</h2>
+  <p data-pid="fd9815">Joy makes a box of stiff card with the edges as hinges and tapes it closed. Gomez noses it and it does not give. From here on, a solid is <i>bulging</i> when it holds the straight segment between any two of its points. Could two bulging solids have the same faces joined in the same way and still differ, the fold angles at some edges changed?</p>
+  <p data-pid="5d6420">Compare the two. Mark an edge plus where the fold angle grew, minus where it shrank, and leave it unmarked where it stayed. A small sphere round a corner meets the solid in a bulging polygon on the sphere, whose sides are the face angles there, the same in both, and whose angles are the fold angles. Cauchy’s arm fact, that opening the angles of a bulging chain of fixed sides pushes its ends apart, shows that reading the marks round a marked corner, skipping blanks, the sign changes at least four times. That fact needs more than this page.</p>
+  <pre class="lines" data-k="ember" data-label="this page: counting sign changes two ways">
+\text{changes round the corners} \ge 4V @@ the arm fact; V marked corners
+\text{at a face of } k \text{ sides} \le 2k - 4 @@ even, at most k, and k ≥ 3
+4V \le \textstyle\sum (2k - 4) = 4E - 4F @@ each marked edge borders two faces
+\htmlClass{new}{V - E + F \le 0,\ \text{yet} \ge 2} @@ the marked edges are a flat graph (42d1)
+  </pre>
+  <p data-pid="3d3181">The marked edges, drawn on the surface, make a flat drawing with V corners, E edges and F faces, so V − E + F is at least 2 by 42d1. The count says at most 0. So no edge is marked: every fold angle is the same, and the two solids are one.</p>
+  <p data-pid="05ea6d">Bulging-rigid technique: <b>two bulging solids whose faces are equal and joined in the same way have the same fold angles, and so are the same solid; for if some fold angles changed, marking each edge by the sign of its change gives at least four sign changes round each marked corner, at most 2k − 4 round each face of k sides, and so V − E + F ≤ 0, against the flat-drawing count of 2.</b> So a bulging solid with stiff faces and hinged edges cannot bend.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math12.5.1</span><span class="ph understand">understand</span>How does counting the changes of sign of the fold angles round corners and round faces show that a bulging solid with stiff faces cannot bend?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math126">
+  <h2 class="sthead"><span class="stno">43math126</span>Solids That Flex, and One That Shakes</h2>
+  <p data-pid="47a39e">Claire folds a paper model from 14 triangles, with 9 corners and 21 edges. It is not bulging: it has dents. With every face stiff and every edge a hinge, it still moves a little, its dents opening as its ridges close. The bulging-rigid technique does not apply, since it needs the solid to bulge.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s model">
+V - E + F = 9 - 21 + 14 = 2 @@ a flat drawing, as 42d1 asks
+\text{bulging: no} @@ so the last footing does not forbid it
+\htmlClass{new}{\text{it flexes, and its volume stays the same}} @@ no air pumped in or out
+  </pre>
+  <p data-pid="ceab10">From here on, a solid with stiff faces <i>flexes</i> when its shape can change continuously with every face kept, and <i>shakes</i> when it cannot, yet its corners can start to move so that every edge length has slope 0 at the start: no edge stretches to first order, though it would further on. A model of 20 triangles whose fold angles are all right angles shakes but does not flex. Every flexing solid found keeps its volume as it flexes, so it cannot work as a bellows; the proof needs more than this page.</p>
+  <p data-pid="ae755d">Flexing technique: <b>a solid with stiff faces can flex only if it is not bulging, and some solids that are not bulging do flex; every such solid keeps its volume while it flexes, so no flexing solid pumps; and a solid can be rigid yet shake, moving at first order with no edge stretched.</b> To test a model, ask first whether it bulges: if it does, it is rigid by the last footing.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math12.6.1</span><span class="ph understand">understand</span>What must a solid with stiff faces lack in order to flex, and what stays fixed while it does?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math127">
+  <h2 class="sthead"><span class="stno">43math127</span>Moves to Watch Out For</h2>
+  <p data-pid="5c0936">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{equal volume, so a cube cuts into any solid}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the edge tally must match too (43math121)
+f(\tfrac{\pi}{2}) \ne 0 \text{ for some reading}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a reading keeps halves: f(π/2) = f(π)/2 = 0 (43math121)
+\text{three-colour triangles: an even number}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; they have the evenness of the rim doors, odd here (43math122)
+\text{two-size of } \tfrac14 \text{ is } \tfrac14\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; halves are big: 1/4 has two-size 4 (43math123)
+\text{every solid cuts into pyramids at its corners}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the twisted prism does not (43math124)
+\text{stiff faces, so any solid is rigid}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only bulging ones; some dented ones flex (43math126)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math12.7.1</span><span class="ph understand">understand</span>Which move above forgets that a cut must also keep the sum over edges, and what does that sum need to agree on?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">43·math12.8.1</span><span class="tagq">do</span>Find the edge tally of a prism on a triangle base and decide whether it can be cut into a cube of the same volume.</div>
+  <div class="chq"><span class="chid">43·math12.8.2</span><span class="tagq">make</span>Make a cut of a square into an even number of triangles of equal area that is not made of strips, and colour its corners by two-size to find its three-colour triangles.</div>
+  <div class="chq"><span class="chid">43·math12.8.3</span><span class="tagq">converse</span>The odd-cut technique forbids an odd number of equal triangles in a square. Turn it round: can every even number be reached, and can a shape other than a square be cut into an odd number of equal triangles? Say what you find.</div>
+  <div class="chq"><span class="chid">43·math12.8.4</span><span class="tagq">edge</span>Apply the bulging-rigid count to a solid with only triangle faces and to one with only four-sided faces, and say where the count of sign changes per face is tightest.</div>
+  <div class="chq"><span class="chid">43·math12.8.5</span><span class="tagq">open</span>In spaces of five or more directions nobody knows whether equal volume and equal edge tallies always allow a rebuild. Say what an edge tally would be there, and why the cut segments still add to a whole turn.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r43math11.html">← 43·math11 · what hides in counting partitions?</a><a href="r43math13.html">43·math13 · how does a machine do clock arithmetic fast? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="3d2285">A rebuild is a <b>dissection</b>, and solids that are rebuilds are <b>scissors congruent</b>; 18math1 is the <b>Wallace-Bolyai-Gerwien</b> result, and the question for solids is <b>Hilbert’s third problem</b>. The fold angle is the <b>dihedral angle</b>, the regular pyramid the <b>regular tetrahedron</b>, a triangle pyramid a <b>tetrahedron</b>, and the edge tally the <b>Dehn invariant</b>; an angle reading is a <b>ℚ-linear map</b> killing π, and the full invariant lives in a <b>tensor product</b>. Its converse in space is <b>Sydler’s</b> result. The three-colour technique is <b>Sperner’s labelling result</b>, a three-colour triangle a <b>rainbow</b> or <b>fully labelled</b> triangle. The two-size is the <b>2-adic absolute value</b>, the odd-cut technique <b>Monsky’s result</b>, and cutting into equal areas <b>equidissection</b>. Cutting into tetrahedra at the corners is <b>triangulation without Steiner points</b>; the twisted prism is the <b>Schönhardt polyhedron</b>, and the badly grooved solids are <b>Chazelle polyhedra</b>. A bulging solid is <b>convex</b>, the bulging-rigid technique is <b>Cauchy’s rigidity result</b>, and the arm fact is <b>Cauchy’s arm</b> result. A flexing solid is a <b>flexible polyhedron</b>, Claire’s model <b>Steffen’s polyhedron</b>, the volume fact the <b>bellows</b> result, and the model with right fold angles <b>Jessen’s icosahedron</b>, which is <b>infinitesimally flexible</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="251cff">David Hilbert asked about solids in 1900 and Max Dehn answered that year; Jean-Pierre Sydler proved the converse in 1965. Emanuel Sperner gave the colouring count in 1928. Fred Richman asked about odd cuts in 1965, John Thomas proved the case of fraction corners in 1968, and Paul Monsky the whole in 1970. Erich Schönhardt described the twisted prism in 1928, and Bernard Chazelle the grooved solids in 1984. Augustin-Louis Cauchy proved rigidity in 1813, and a gap in his arm fact was closed in the 1930s. Raoul Bricard found octahedra that flex while passing through themselves in 1897; Robert Connelly built the first flexing solid with no self-crossing in 1977, and Klaus Steffen a simpler one in 1978. Idzhad Sabitov proved the bellows result in 1996, and Connelly, Sabitov and Anke Walz gave a proof in 1997. Børge Jessen described his icosahedron in 1967.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>43·math4 · How Do You Compute With a Continued Fraction?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r43math3.html">← 43·math3 how do remainders shorten a search?</a><a href="r43math5.html">next: 43·math5 how do you count the primes inside a number? →</a></p>
+  <div class="tags"><span class="tag vcls">number theory</span><span class="tag math">43·math4 · mathematics</span></div>
+  <h1>How Do You Compute With a Continued Fraction?</h1>
+  <p data-pid="7ef7cf">How do you compute with a continued fraction? 43q built staircases from the gcd algorithm and read off convergents. This page lets each step carry its own top, and builds staircases from series: a sum turned term by term into a staircase, and a ratio of two sums turned into one that settles far faster, giving tan and a staircase for e. It evaluates a staircase from the front, stopping when a factor reaches 1, fits a staircase through measured points with a table of reciprocal differences where a polynomial would wiggle, and writes numbers as sums of products of rising whole numbers, read from the inside like a staircase.</p>
+  <p class="gesture" data-pid="5e60e9">A staircase is a recursion in disguise. Write each convergent as a top over a bottom, and both obey 43q1’s neighbour rule with the step’s top in it; every method here is that rule, run forward, run as a ratio, or run backward from data. When a sum settles slowly, look for a ratio of sums: its staircase often settles in a few steps.</p>
+</header>
+
+<section class="class step" data-step="43math41">
+  <h2 class="sthead"><span class="stno">43math41</span>A Sum Turned Into a Staircase</h2>
+  <p data-pid="fa1114">Terry wants the area of a round table one unit across, which is π/4. He knows π/4 = 1 − 1/3 + 1/5 − 1/7 + ⋯, from arctan at 1 (23e4), but it settles slowly. He turns it, term by term, into a staircase.</p>
+  <p data-pid="102355">From here on, a <i>topped staircase</i> b₀ + a₁/(b₁ + a₂/(b₂ + ⋯)) lets each step carry its own top a_j; 43q’s staircases have every top 1. Its convergents A_j/B_j obey 43q1’s neighbour rule with the top in it: A_j = b_j A_(j−1) + a_j A_(j−2), and the same for B. A sum whose terms are running products has a staircase whose convergents are exactly its running totals.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s staircase">
+c_0 + c_0 c_1 + c_0 c_1 c_2 + \cdots @@ a sum of running products
+= \cfrac{c_0}{1 - \cfrac{c_1}{1 + c_1 - \cfrac{c_2}{1 + c_2 - \cdots}}} @@ its staircase
+\tfrac{c_0}{1 - c_1/(1 + c_1)} = c_0(1 + c_1) @@ two terms check
+c_n \to c_n(1 + c_{n+1}) @@ one more term: induction (4c)
+\tfrac\pi4:\ c_0 = 1,\ c_1 = -\tfrac13,\ c_2 = -\tfrac35,\ \ldots @@ each term over the one before
+\htmlClass{new}{\tfrac4\pi = 1 + \cfrac{1^2}{2 + \cfrac{3^2}{2 + \cfrac{5^2}{2 + \cdots}}}} @@ clear each step’s fractions
+  </pre>
+  <p data-pid="7593d8">The same turn gives e − 1 = 1/(1 − 1/(3 − 2/(4 − 3/(5 − ⋯)))) from 1 + 1/2! + 1/3! + ⋯. Terry’s convergents 1, 2/3, 13/15, … are the running totals, so the staircase settles no faster than the sum; it turns the sum, it does not speed it.</p>
+  <p data-pid="7cc078">Turned-sum technique: <b>a sum c₀ + c₀c₁ + c₀c₁c₂ + ⋯ equals the staircase c₀/(1 − c₁/(1 + c₁ − c₂/(1 + c₂ − ⋯))), whose convergents are the sum’s running totals; with c_j the ratio of each term to the one before, any series becomes a staircase, and multiplying a step’s top and bottom by one number clears its fractions without changing its value.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math4.1.1</span><span class="ph understand">understand</span>Why are the convergents of a staircase made from a sum exactly the sum’s running totals, and how are a step’s fractions cleared?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math42">
+  <h2 class="sthead"><span class="stno">43math42</span>A Ratio of Two Sums Settles Fast</h2>
+  <p data-pid="910438">Randy needs tan 1 to many places with pencil and paper. Sine over cosine means two slow sums and a long division. Instead he writes tan as a ratio of two sums of one family, whose neighbours obey a three-term step rule, and the rule unrolls into a staircase.</p>
+  <p data-pid="22c460">From here on, the <i>one-bottom sum</i> S_c(x) is the sum of xʲ/((c)ⱼ j!), with 24math7’s rising product (c)ⱼ: the master sum with its top factors removed. Comparing coefficients of xʲ gives a step rule between three neighbours.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the step rule">
+\tfrac1{(c)_j} - \tfrac1{(c+1)_j} = \tfrac{j}{(c)_{j+1}} @@ common bottom
+S_c - S_{c+1} = \tfrac{x}{c(c + 1)}\, S_{c+2} @@ coefficient by coefficient
+\tfrac{S_c}{S_{c+1}} = 1 + \cfrac{x/(c(c+1))}{S_{c+1}/S_{c+2}} @@ divide by S_(c+1)
+\cos z = S_{1/2}(-z^2/4),\ \tfrac{\sin z}{z} = S_{3/2}(-z^2/4) @@ match the coefficients
+\htmlClass{new}{\tan z = \cfrac{z}{1 - \cfrac{z^2}{3 - \cfrac{z^2}{5 - \cdots}}}} @@ unroll; clear fractions
+  </pre>
+  <p data-pid="9e539f">At z = 1, six steps are already within one part in a hundred million. The same ratio idea run on 24math7’s full master sums gives arctan x = x/(1 + x²/(3 + 4x²/(5 + 9x²/(7 + ⋯)))), which at x = 1 is within a millionth after eight steps, where footing 1’s staircase was still out in the second. With z = ½ and the signs changed, it gives (e − 1)/(e + 1) = 1/(2 + 1/(6 + 1/(10 + ⋯))), all tops 1, a staircase of 43q’s kind.</p>
+  <p data-pid="6e17b4">Ratio-of-sums technique: <b>when three neighbouring sums of one family obey a step rule S_c − S_(c+1) = k_c S_(c+2), the ratio S_c/S_(c+1) is the staircase 1 + k_c/(1 + k_(c+1)/(1 + ⋯)); a function written as such a ratio gets a staircase that usually settles much faster than its series, as for tan, arctan and e.</b> That the steps of e’s staircase never stop shows that e is not a fraction (43q2); the same is true of tan at every fraction but 0, so π is not a fraction either, held in trust.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math4.2.1</span><span class="ph understand">understand</span>How does a rule linking three neighbouring sums of one family unroll into a staircase for their ratio, and why does such a staircase settle faster than the series?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math43">
+  <h2 class="sthead"><span class="stno">43math43</span>Evaluating From the Front</h2>
+  <p data-pid="8ecf54">Claire’s program must compute tan 1 from Randy’s staircase to ten places. Read from the bottom, a staircase needs its depth chosen first, and a wrong guess means starting again. So she runs it from the front, as a running product.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two ratios from the neighbour rule">
+C_j = \tfrac{A_j}{A_{j-1}} = b_j + \tfrac{a_j}{C_{j-1}} @@ divide A’s rule by A_(j−1)
+D_j = \tfrac{B_{j-1}}{B_j} = \tfrac{1}{b_j + a_j D_{j-1}} @@ the same for B, turned over
+f_j = f_{j-1}\, C_j\, D_j @@ the convergent A_j/B_j
+f_0 = b_0,\ C_0 = f_0,\ D_0 = 0 @@ a tiny number for a b₀ of 0
+  </pre>
+  <p data-pid="adcfa6">For tan 1, b₀ = 0, so f₀ and C₀ start as a tiny number such as 10⁻³⁰; the first step multiplies it back up. Each factor C_j D_j heads to 1, and she stops when it is within her tolerance.</p>
+  <pre class="lines" data-k="ember" data-label="this page: tan 1, from the front">
+j = 2:\ C = 3,\ D = 0.5,\ f = 1.5 @@ 
+j = 4:\ C_j D_j = 1.0012,\ f = 1.55738 @@ 
+j = 6:\ C_j D_j = 1.0000002,\ f = 1.5574077 @@ 
+\htmlClass{new}{j = 8:\ C_j D_j - 1 \approx 7.5 \times 10^{-12}} @@ stop: 1.5574077247
+  </pre>
+  <p data-pid="91aa64">Front-running technique: <b>evaluate a staircase from the front by keeping two ratios, C_j = b_j + a_j/C_(j−1) and D_j = 1/(b_j + a_j D_(j−1)), and multiplying the value by C_j D_j at each step; stop when the factor is within the tolerance of 1, so no depth is guessed in advance, and replace any zero that would be divided by with a tiny number.</b> The factor near 1 says the last step changed little; it does not fence the error, which for an alternating staircase the next convergent does (43q3).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math4.3.1</span><span class="ph understand">understand</span>Why does keeping two ratios from the neighbour rule let a staircase be evaluated from the front, and what does a factor close to one say and not say?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math44">
+  <h2 class="sthead"><span class="stno">43math44</span>A Staircase Through Measured Points</h2>
+  <p data-pid="2fe64c">Terry measures where a lens throws a sharp image. With the object 15, 20 and 30 cm away, the image is 30, 20 and 15 cm behind the lens. The true rule is v = 10u/(u − 10), which blows up at u = 10. A polynomial through his three points cannot blow up: at u = 12 it gives 38.4 where the truth is 60, and at u = 40 it gives 30 where the truth is 13.3.</p>
+  <p data-pid="a6c383">31math4 built a polynomial through points from a triangle of divided differences (31math41). A staircase through the points comes the same way from a table of <i>reciprocal differences</i>: each column is the gap in inputs over the gap in the column before, plus an entry from two columns back.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s table, with a fourth point (60, 12)">
+\rho(u_1, u_2) = \tfrac{u_1 - u_2}{v_1 - v_2}:\ -\tfrac12,\ -2,\ -10 @@ first column
+\rho_2(u_1, u_2, u_3) = \tfrac{u_1 - u_3}{\rho(u_1,u_2) - \rho(u_2,u_3)} + v_2 @@ 
+= \tfrac{-15}{3/2} + 20 = 10;\ \ \text{next: } 10 @@ the column is constant
+\rho_3:\ \text{a division by } 0 @@ the staircase stops
+  </pre>
+  <p data-pid="486e16">The staircase is read from the top of the table, each step’s bottom being the new entry less the one two columns back. Terry’s stops after two steps and gives the rule exactly, the blow-up at u = 10 included.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the fitted staircase">
+v = v_1 + \cfrac{u - u_1}{\rho(u_1,u_2) + \cfrac{u - u_2}{\rho_2 - v_1 + \cdots}} @@ 
+= 30 + \cfrac{u - 15}{-\tfrac12 + \cfrac{u - 20}{10 - 30}} @@ 
+= 30 + \tfrac{20(u - 15)}{10 - u} @@ 
+\htmlClass{new}{= \tfrac{10u}{u - 10}} @@ the lens rule, exactly
+  </pre>
+  <p data-pid="1b1e5f">Staircase-fit technique: <b>through points (x_i, f_i), build reciprocal differences ρ(x₁, x₂) = (x₁ − x₂)/(f₁ − f₂) and each later column as the gap in inputs over the gap in the column before plus the entry two columns back; then f(x) = f₁ + (x − x₁)/(ρ₁ + (x − x₂)/(ρ₂ − f₁ + (x − x₃)/(ρ₃ − ρ₁ + ⋯))) passes through every point, follows a curve that blows up where a polynomial would wiggle, and stops where a column turns constant.</b> With measured data a column may come close to dividing by 0; that is a warning, not a stop.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math4.4.1</span><span class="ph understand">understand</span>How is a table of reciprocal differences built, why can a staircase through points follow a curve that blows up where a polynomial cannot, and what does a constant column mean?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math45">
+  <h2 class="sthead"><span class="stno">43math45</span>Rising Whole Numbers</h2>
+  <p data-pid="6d7212">Joy has four fifths of a cake to describe in a recipe that only says “take a half”, “take a third”, and so on. She writes it as a half, plus a half of that half, plus a fifth of that quarter: each new piece is a share of the piece before.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four fifths">
+u = \tfrac45:\ a_1 = 2,\ \ 2u - 1 = \tfrac35 @@ 
+u = \tfrac35:\ a_2 = 2,\ \ 2u - 1 = \tfrac15 @@ 
+u = \tfrac15:\ a_3 = 5,\ \ 5u - 1 = 0 @@ a = ⌈1/u⌉ each time; done
+\htmlClass{new}{\tfrac45 = \tfrac12 + \tfrac1{2 \cdot 2} + \tfrac1{2 \cdot 2 \cdot 5}} @@ 
+  </pre>
+  <p data-pid="472238">From here on, the <i>rising list</i> of u is the list a₁, a₂, … that this greedy rule gives. It never falls, since each new u is less than the old; for a fraction m/n the top m falls at each step while the bottom n stays, so the list ends; for a number that is no fraction it never ends. The sum is a staircase read from the inside: (1 + (1 + (1 + ⋯)/a₃)/a₂)/a₁.</p>
+  <pre class="lines" data-k="ember" data-label="this page: rising lists of famous numbers">
+e - 1 = \tfrac11 + \tfrac1{1 \cdot 2} + \tfrac1{1 \cdot 2 \cdot 3} + \cdots @@ rising list 1, 2, 3, 4, …
+\sqrt2 - 1:\ 3, 5, 5, 16, 18, 78, \ldots @@ no pattern known
+\sin 1 = \tfrac11 - \tfrac1{1 \cdot 6} + \tfrac1{1 \cdot 6 \cdot 20} - \cdots @@ signs taking turns
+\htmlClass{new}{\tfrac45 = \tfrac12 + \tfrac14 + \tfrac1{20}} @@ one unit fraction at a time
+  </pre>
+  <p data-pid="e03efa">Two cousins use the same greed. Rounding 1/u down and taking turns with the signs gives the list 1, 6, 20, 42, … for sin 1, and 4/5 = 1/1 − 1/(1·5). Taking the largest unit fraction that fits, each time, writes a number as unit fractions, the scribes’ form of 5math4; creeping up on 1 from below, it uses the product-plus-one numbers 2, 3, 7, 43, … of 5math84.</p>
+  <p data-pid="fce5f6">Rising-list technique: <b>every number u above 0 is 1/a₁ + 1/(a₁a₂) + 1/(a₁a₂a₃) + ⋯ with whole a’s that never fall, found greedily by a = ⌈1/u⌉ and u ↦ au − 1; the list ends exactly when u is a fraction, and the sum is a staircase read from the inside; rounding down with signs that take turns, or taking the largest unit fraction each time, gives two cousins of the same rule.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math4.5.1</span><span class="ph understand">understand</span>Why does the greedy rule give whole numbers that never fall, and why does the list end exactly when the number is a fraction?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math46">
+  <h2 class="sthead"><span class="stno">43math46</span>Moves to Watch Out For</h2>
+  <p data-pid="93dc0f">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+b_0 + \tfrac{a_1}{b_1} + \tfrac{a_2}{b_2} + \cdots\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the steps nest: each top sits over the whole staircase below it (43math41)
+\text{the turned staircase settles faster than the sum}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; its convergents are the sum’s running totals; a ratio of sums is what speeds it (43math41)
+\text{evaluate from the bottom at a guessed depth}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal, but a wrong guess means starting again; run it from the front (43math43)
+b_0 = 0,\ \text{so } C_1 = b_1 + a_1/0\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; start with a tiny number in place of 0; the first step multiplies it back (43math43)
+\text{a polynomial through the points will do near a blow-up}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it cannot blow up and wiggles instead; fit a staircase by reciprocal differences (43math44)
+\tfrac45 = \tfrac12 + \tfrac1{2 \cdot 5} + \cdots\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; take a = ⌈1/u⌉ and then u ↦ au − 1 in that order: the second a is 2, not 5 (43math45)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math4.6.1</span><span class="ph understand">understand</span>Which move above treats a staircase as if its steps were added side by side, and how should it be read?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">43·math4.7.1</span><span class="tagq">do</span>Turn a series of your choice into a staircase by the term-by-term rule, clear its fractions, and check that its first convergents are the running totals.</div>
+  <div class="chq"><span class="chid">43·math4.7.2</span><span class="tagq">make</span>Make a ratio of two sums with a step rule of your own choosing, unroll it into a staircase, and evaluate it from the front with a tolerance you set.</div>
+  <div class="chq"><span class="chid">43·math4.7.3</span><span class="tagq">converse</span>A staircase fitted through points by reciprocal differences passes through every point. Decide whether every ratio of two polynomials through given points is the one the table gives, and say when two such ratios could both pass through them.</div>
+  <div class="chq"><span class="chid">43·math4.7.4</span><span class="tagq">edge</span>Say what happens to a table of reciprocal differences when two outputs are equal, and how reordering the points can help.</div>
+  <div class="chq"><span class="chid">43·math4.7.5</span><span class="tagq">open</span>Nobody knows whether the rising list of the square root of two follows any pattern. Say what you would compute, and what kind of pattern you would test for first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r43math3.html">← 43·math3 · how do remainders shorten a search?</a><a href="r43math5.html">43·math5 · how do you count the primes inside a number? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="3c4673">A topped staircase is a <b>generalized continued fraction</b>, its tops the <b>partial numerators</b> and its bottoms the <b>partial denominators</b>; the neighbour rule with tops is the <b>fundamental recurrence formulas</b>, and multiplying a step through is an <b>equivalence transformation</b>. The turned sum is <b>Euler’s continued fraction formula</b>, and Terry’s staircase is <b>Brouncker’s formula</b> for 4/π. The one-bottom sum is the <b>confluent hypergeometric limit function</b> ₀F₁, the step rule a <b>contiguous relation</b>, and the ratio staircase <b>Gauss’s continued fraction</b>; the staircase for tan is <b>Lambert’s continued fraction</b>. Evaluating from the front is the <b>modified Lentz algorithm</b>. A staircase through points is <b>Thiele’s interpolation formula</b>, built from <b>reciprocal differences</b>, and the fit is a <b>rational interpolant</b>, kin to the Padé fits of 23math2. The rising list is the <b>Engel expansion</b>, the sum read from the inside an <b>ascending continued fraction</b>; the cousin with signs is the <b>Pierce expansion</b>, and the largest-unit-fraction rule is the <b>greedy algorithm for Egyptian fractions</b>, or <b>Sylvester expansion</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="248a3c">William Brouncker found the staircase for 4/π about 1655, and John Wallis published it in 1656. Leonhard Euler turned sums into staircases in his book of 1748 and found staircases for e in 1737. Johann Lambert found the staircase for tan in 1761 and used it to show that π is not a fraction. Carl Friedrich Gauss gave his ratio staircase in 1813. Thorvald Thiele set out interpolation by reciprocal differences in 1909. William Lentz gave the front-running method in 1976 for computing Bessel functions, and Ian Thompson and A. R. Barnett gave the modified form with a tiny number in 1986. Friedrich Engel studied the rising list in 1913, and T. A. Pierce the signed cousin in 1929. Fibonacci described the largest-unit-fraction rule in 1202, and James Joseph Sylvester studied it in 1880.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

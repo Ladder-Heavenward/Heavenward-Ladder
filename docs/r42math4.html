@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·math4 · How Can a Determinant Count Trees and Tilings?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42math3.html">← 42·math3 how big can a family be without a forbidden pattern?</a><a href="r42math5.html">next: 42·math5 how do signs cancel to prove a count? →</a></p>
+  <div class="tags"><span class="tag vcls">combinatorics and counting</span><span class="tag math">42·math4 · mathematics</span></div>
+  <h1>How Can a Determinant Count Trees and Tilings?</h1>
+  <p data-pid="a4bd63">How can a determinant count trees and tilings? 42b4 counted the trees on n named dots, nⁿ⁻², by a code. On a graph where only some links exist no such code is at hand, and listing the trees takes too long. Rung 27 gave the determinant, a signed sum over all the shuffles of a grid, and a fast way to find it by row moves (27m1). This page makes the determinant count things: spanning trees, closed tours of a one-way graph, families of paths that never touch, tilings of a board by dominoes and pairings of a ring. The trick each time is to build a grid whose shuffles are the things to count, and then to make the signs agree, or cancel exactly the unwanted terms. Where no such grid exists, as for the permanent, counting is slow. The page ends with the grids that a hand method for determinants throws up, and a tiling whose corners freeze.</p>
+  <p class="gesture" data-pid="1b575e">Write the count as a sum over choices, one per row. Ask which choices are the things you want and which are not. Then find a grid and a rule of signs under which the unwanted choices cancel in pairs and the wanted ones all count the same way. The determinant, found by row moves, does the rest.</p>
+</header>
+
+<section class="class step" data-step="42math41">
+  <h2 class="sthead"><span class="stno">42math41</span>Counting the Trees by a Determinant</h2>
+  <p data-pid="b3dd88">Joy’s village has four houses round a green, with a footpath between each house and the next, and one more path straight across from house 1 to house 3. The council will pave just enough paths to join every house, with no loop. How many choices has it?</p>
+  <p data-pid="8e2719">From here on, the <i>count-less-links grid</i> L of a graph with dots 1 to n has d(i) in place i, i, −1 in place i, j when i ∼ j, and 0 elsewhere. Each row adds to 0, so (1, …, 1) is lost and det L = 0 (27e4). Strike one row and the same column.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s paths, house 1 struck">
+\det\begin{pmatrix} 2 & -1 & 0 \\ -1 & 3 & -1 \\ 0 & -1 & 2 \end{pmatrix} @@ houses 2, 3, 4
+= 2(6 - 1) + 1 \cdot (-2) = 8 @@ along the first row (27m2)
+\htmlClass{new}{8 \text{ ways to pave}} @@ listing them by hand gives the same eight
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: why the struck determinant counts trees">
+B:\ +1 \text{ at a link’s tail},\ -1 \text{ at its head} @@ give each link a direction
+L = B B^{\mathsf T} @@ product-is-doing (27d2)
+\det L_r = \textstyle\sum_S \det(B_r[S])^2 @@ not-square products (27math25), S any n − 1 links
+S \text{ not a tree: a piece missing } r @@ 42b2; its rows add to 0, det 0
+S \text{ a tree: an end } v \ne r \text{ has one } \pm 1 @@ expand along its row, induct: ±1
+\htmlClass{new}{\det L_r = \text{the number of spanning trees}} \quad \blacksquare @@ each tree adds 1
+  </pre>
+  <p data-pid="ac1ded">Struck-grid technique: <b>for a graph on n dots, strike any one row and the same column of its count-less-links grid; the determinant of what is left is the number of spanning trees.</b> On n named dots with every link, what is left is nI − J with n − 1 rows: stretch n, n − 2 times, and 1 once, so the count is nⁿ⁻², as 42b4 found by its code.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math4.1.1</span><span class="ph understand">understand</span>What is the count-less-links grid of a graph, why is its own determinant always zero, and what does the struck-grid technique count?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math42">
+  <h2 class="sthead"><span class="stno">42math42</span>Multiplying Sums Lists the Trees</h2>
+  <p data-pid="9a1eab">Randy wires a small circuit with four junctions and five wires named a, b, c, d, e: a from 1 to 2, b from 2 to 3, c from 3 to 4, d from 4 to 1, and e from 1 to 3. Solving the circuit needs every spanning tree of its wires, listed, not just counted.</p>
+  <p data-pid="2aa03d">At every junction but one, add the names of the wires at it. Multiply these sums out, letting products swap, under two rules: x + x = 0 and x · x = 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s circuit, junction 1 left out">
+(a + b)(b + c + e)(c + d) @@ junctions 2, 3, 4
+(ab + ac + ae + bc + be)(c + d) @@ bb = 0
+abc + abd + acd + ace + ade + bcd + bce + bde @@ cc = 0 twice
+\htmlClass{new}{\text{eight terms: the eight spanning trees}} @@ abe and cde, the triangles, never appear
+  </pre>
+  <p data-pid="0c92ba">A term picks one wire at each junction other than 1, all different. A tree gives exactly one such pick: each junction takes the first wire on its path to 1. A set of wires holding a cycle away from 1 can be picked in two ways, turning the pick round the cycle, and x + x = 0 strikes the pair. A wire picked twice is struck by x · x = 0.</p>
+  <p data-pid="351db1">Sum-product technique: <b>multiply out, over every junction but one, the sum of the wires at it, with x + x = 0 and x · x = 0; the terms left are exactly the spanning trees, each once.</b> It is the struck-grid technique with every sign forgotten, which is allowed because each tree’s term is ±1 and each other term cancels.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math4.2.1</span><span class="ph understand">understand</span>What are the two rules under which the sums of links at the dots are multiplied, and why does each spanning tree appear once while every other set of links disappears?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math43">
+  <h2 class="sthead"><span class="stno">42math43</span>Counting Closed Tours of One-Way Links</h2>
+  <p data-pid="17ed8c">Mike’s robot rolls along a loop of black and white squares and reads the last three it has passed. He wants a loop of eight squares on which each of the eight patterns of three appears exactly once, so that the robot always knows where it is. How many such loops are there?</p>
+  <p data-pid="de865e">Make each pair of colours a dot, and each pattern of three an arrow from its first two to its last two: 001 runs from 00 to 01. Each dot has two arrows out and two in, and a loop of the kind wanted is a closed tour of the arrows, using each once (42c2 with directions). From here on, a <i>tree into w</i> picks one arrow out of every dot but w so that following picks from any dot reaches w.</p>
+  <pre class="lines" data-k="ember" data-label="this page: trees into 00">
+\text{out-count less arrows grid, struck at } 00 @@ loops left out
+\det\begin{pmatrix} 2 & -1 & -1 \\ -1 & 2 & 0 \\ 0 & -1 & 1 \end{pmatrix} = 2 @@ rows and columns 01, 10, 11
+\text{tours} = 2 \times (2 - 1)!^4 = 2 @@ the count below
+\htmlClass{new}{00010111 \text{ and } 00011101} @@ read round each loop
+  </pre>
+  <p data-pid="f69dd7">Fix an arrow out of w to start. In any closed tour, the last arrow to leave each dot other than w, taken together, is a tree into w: had it a loop, the tour could never come back to w. Conversely, given such a tree and, at each dot, an order for its other arrows out, the walk “leave by the next unused arrow, the tree’s arrow last” is a closed tour, and different choices give different tours.</p>
+  <p data-pid="e15011">Tour-count technique: <b>in a one-way graph in one piece with as many arrows in as out at every dot, the closed tours of the arrows, not counting where they start, number t · Π (d(v) − 1)!, where d(v) is the arrows out of v, and t is the number of trees into any one dot w, the determinant of the out-count less arrows grid with w’s row and column struck.</b> The struck-grid proof carries over to arrows.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math4.3.1</span><span class="ph understand">understand</span>What is a tree into a dot, how does a closed tour of the arrows give one, and what does the tour-count technique multiply the tree count by?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math44">
+  <h2 class="sthead"><span class="stno">42math44</span>Paths That Never Touch</h2>
+  <p data-pid="f71bb4">Sarah and Terry walk across a grid of streets, each going only east or north. Sarah starts one block north of a corner and ends one block east and two north of it; Terry starts one block east of it and ends two east and one north. They agree never to stand at the same corner. How many pairs of walks are there?</p>
+  <pre class="lines" data-k="ember" data-label="this page: the path grid">
+e(\text{S start}, \text{S end}) = 2,\ \ e(\text{T start}, \text{T end}) = 2 @@ east and north steps, choosing (4k)
+e(\text{S start}, \text{T end}) = 1,\ \ e(\text{T start}, \text{S end}) = 1 @@ one straight walk each
+\det\begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix} = 3 @@ the pairs that never touch
+\htmlClass{new}{4 \text{ pairs in all},\ 1 \text{ meets at a corner}} @@ listed, it is three
+  </pre>
+  <p data-pid="4f9fea">The determinant of the grid of path counts e(aᵢ, bⱼ) adds, over every shuffle σ, the sign of σ times the number of families of paths from each aᵢ to b_σ(i). In a family where two paths touch, find the first start whose path touches another, and its first touching corner; swap the two paths’ tails from there. The corners used are the same, the shuffle changes by one swap, so the sign changes (19c), and the two families cancel. Swapping again undoes it, so the pairs never overlap.</p>
+  <p data-pid="ed966f">Path-grid technique: <b>on a one-way graph with no loop, the determinant of the grid of path counts from starts a₁, …, aₙ to ends b₁, …, bₙ is the signed count of families of paths that never touch; when the only shuffle that allows such a family is the identity, as with starts and ends in order along the edge of a flat grid, it is their number.</b> Stacks of cubes in a corner and tilings of a hexagon by diamonds are counted this way.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math4.4.1</span><span class="ph understand">understand</span>What does the determinant of the grid of path counts add up, and how does swapping tails at the first touching corner make the families that touch cancel?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math45">
+  <h2 class="sthead"><span class="stno">42math45</span>Dominoes by a Determinant</h2>
+  <p data-pid="7c94a8">Jean tiles a hallway two squares wide and three long with dominoes, each covering two squares side by side or one above the other. There are three tilings: three dominoes across, or one across with two along beside it, at either end.</p>
+  <p data-pid="594049">Colour the squares as a chessboard. Every domino covers one black square and one white. From here on, the <i>domino grid</i> has a row for each black square and a column for each white, with 1 where they are side by side, i where one is above the other (25), and 0 otherwise. A tiling is a shuffle whose places are all dominoes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s hallway">
+\begin{pmatrix} 1 & i & 0 \\ 1 & 0 & i \\ i & 1 & 1 \end{pmatrix} @@ black rows, white columns
+\det = 1(0 - i) - i(1 - i^2) = -3i @@ along the first row
+\htmlClass{new}{|\det| = 3 \text{ tilings}} @@ as counted
+  </pre>
+  <p data-pid="2d1821">Why every tiling counts the same: two tilings of a board with no holes are joined by turns of two-by-two blocks, two dominoes across turned to two along. A turn swaps two columns of the shuffle, a factor −1, and changes two factors 1 to two factors i, a factor i² = −1. So every tiling’s term is the same number of size 1.</p>
+  <p data-pid="1d3aaf">Domino-grid technique: <b>for a board of squares with no holes, the number of tilings by dominoes is the size of the determinant of its domino grid, with 1 for side-by-side neighbours and i for neighbours one above the other.</b> With 1 everywhere instead, the terms cancel. The chessboard has 12,988,816 tilings, found this way.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math4.5.1</span><span class="ph understand">understand</span>What are the rows, columns and entries of the domino grid, and why does a turn of a two-by-two block leave a tiling’s term in the determinant unchanged?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math46">
+  <h2 class="sthead"><span class="stno">42math46</span>Pairings of a Ring</h2>
+  <p data-pid="f4ac6e">Chemists draw the benzene ring as six carbon atoms in a ring, with double bonds at every other link, and there are two ways to place them. Each way pairs the six atoms by links of the ring: a pairing of the dots of the ring graph. The ring has six dots and an even cycle, but many molecules do not split into two sides, so the domino grid is not available.</p>
+  <p data-pid="db400b">Give each link an arrow, and let A have aᵢⱼ = 1 for an arrow from i to j, −1 for one from j to i, and 0 otherwise: A turned on its side is −A. From here on, the <i>pairing sum</i> Pf(A) adds over every pairing of the dots, written (i₁ j₁)(i₂ j₂)⋯ with each iₖ before jₖ, the sign of the shuffle i₁ j₁ i₂ j₂ ⋯ times the product of the a’s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four dots, then the ring of six">
+\text{Pf} = a_{12}a_{34} - a_{13}a_{24} + a_{14}a_{23} @@ the three pairings of four dots
+\text{Pf}(A)^2 = \det A @@ for every grid with Aᵀ = −A
+1 \to 2 \to 3 \to 4 \to 5 \to 6,\ \ 1 \to 6 @@ the ring’s arrows
+a_{12}a_{34}a_{56} + a_{16}a_{23}a_{45} = 1 + 1 @@ the shuffle 1 6 2 3 4 5 is even
+\htmlClass{new}{\text{Pf} = 2:\ \text{two placings}} @@ with 6 → 1 instead, Pf = 0
+  </pre>
+  <p data-pid="d7f744">In det A, a shuffle with a cycle of odd length cancels with the same shuffle run backwards round that cycle, since A turned is −A; a shuffle of even cycles splits into two pairings. That gives Pf² = det. The arrows matter: the inner face of the ring needs an odd number of arrows running clockwise, and 6 → 1 would make it even.</p>
+  <p data-pid="8a67a1">Pairing-sum technique: <b>for a grid A with Aᵀ = −A, the pairing sum Pf(A) is a signed sum over the pairings of its rows and Pf(A)² = det A; for a flat graph with arrows chosen so that each inner face has an odd number running clockwise, |Pf(A)| is the number of ways to pair all its dots by links, and every flat graph has such arrows.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math4.6.1</span><span class="ph understand">understand</span>What is the pairing sum of a grid that turns to its negative, how is it tied to the determinant, and what condition on the arrows of a flat graph makes it count the pairings of the dots?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math47">
+  <h2 class="sthead"><span class="stno">42math47</span>The Determinant Without Signs</h2>
+  <p data-pid="9b40e7">Claire places three volunteers at three stalls. The first can staff stalls 1 or 2, the second any stall, the third stalls 2 or 3. Write a grid with 1 where a volunteer can staff a stall. Each full placing is a shuffle with 1 in all its places.</p>
+  <p data-pid="55a7e6">From here on, the <i>sign-free sum</i> per(A) is the determinant’s sum over shuffles with every sign +. It counts the ways to match one side of a two-sided graph to the other (42e). Row moves change it, so 27m1’s fast recipe fails; the best known recipes still take time that grows like 2ⁿ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s grid by over-and-under">
+A = \begin{pmatrix} 1 & 1 & 0 \\ 1 & 1 & 1 \\ 0 & 1 & 1 \end{pmatrix} @@ volunteers by stalls
+\text{per} = \textstyle\sum_S (-1)^{n - |S|} \prod_i \sum_{j \in S} a_{ij} @@ S any set of columns
+S = \text{all}:\ 2 \cdot 3 \cdot 2 = 12 @@ 
+S \text{ of two}:\ 4 + 2 + 4 = 10 @@ taken away
+S \text{ of one}:\ 0 + 1 + 0 = 1 @@ added back
+\htmlClass{new}{\text{per} = 12 - 10 + 1 = 3} @@ three placings
+  </pre>
+  <p data-pid="764713">The product over rows of row sums over S counts the ways to give each row a column of S, repeats allowed; over-and-under (42i2) strikes those that miss some column, leaving the shuffles. The same count by forbidden places: the 0 places are a board on which k rooks, no two sharing a row or column, sit in r_k ways, and the placings avoiding the board number Σ (−1)ᵏ r_k (n − k)!. Here r₀ = 1, r₁ = 2, r₂ = 1, and 6 − 4 + 1 = 3. With the middle line forbidden, r_k = C(n, k), and this is 42i3’s wrong coats.</p>
+  <p data-pid="e5546c">Sign-free technique: <b>the sign-free sum of a grid of 0s and 1s counts full matchings of its two-sided graph; it is the sum over sets S of columns of (−1)^(n − |S|) times the product over rows of the row sums over S, about 2ⁿn² steps instead of n!·n; and by forbidden places it is Σ (−1)ᵏ r_k (n − k)!.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math4.7.1</span><span class="ph understand">understand</span>How does the sign-free sum differ from the determinant, why does the over-and-under count of row sums give it, and what does the count by forbidden places add up?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math48">
+  <h2 class="sthead"><span class="stno">42math48</span>Grids of Ones and Minus Ones</h2>
+  <p data-pid="daf3dc">Joy finds determinants with only a pencil and room for small grids. She replaces each block of two by two neighbouring entries with its determinant, which makes a grid one smaller, and divides by the middle entries of the grid two steps back.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s three by three">
+A = \begin{pmatrix} 2 & 1 & 0 \\ 1 & 2 & 1 \\ 0 & 1 & 2 \end{pmatrix} @@ 
+\text{blocks: } 3,\ 1;\ 1,\ 3 @@ top left, top right; bottom left, bottom right
+\det A = (3 \cdot 3 - 1 \cdot 1) / 2 = 4 @@ divided by the middle entry
+\det A \cdot \det A_{\text{mid}} = \det A_{\nwarrow}\det A_{\searrow} - \det A_{\nearrow}\det A_{\swarrow} @@ the shrinking rule
+  </pre>
+  <p data-pid="ca18e3">Shrinking-rule technique: <b>for an n × n grid A, det A times the determinant of its middle, without its first and last rows and columns, equals the determinant without the last row and column times that without the first, less the determinant without the first row and last column times that without the last row and first column.</b> It comes from the stand-in grid of 27g2 and is held in trust here.</p>
+  <p data-pid="6c4836">Change the minus in the shrinking rule to plus a letter t, and run it on a grid of letters. Out come sums over grids of 0, 1 and −1 in which every row and column adds to 1, and the entries that are not 0 alternate between 1 and −1 along every row and every column. From here on, these are <i>alternating grids</i>. Every shuffle grid is one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the alternating grids">
+n = 3:\ 6 \text{ shuffle grids, and } \begin{pmatrix} 0 & 1 & 0 \\ 1 & -1 & 1 \\ 0 & 1 & 0 \end{pmatrix} @@ seven
+1,\ 2,\ 7,\ 42,\ 429,\ \dots @@ n = 1 to 5
+A_n = \textstyle\prod_{k = 0}^{n - 1} \tfrac{(3k + 1)!}{(n + k)!} @@ n = 3: 1/6 × 1 × 42 = 7
+  </pre>
+  <p data-pid="0bd466">Alternating-grid technique: <b>the alternating grids of size n are the grids of 0, 1 and −1 with every row and column adding to 1 and the entries not 0 alternating in sign along each, and they number the product of (3k + 1)!/(n + k)! for k from 0 to n − 1.</b> The count was found from its first terms and proved many years later by a long argument that this page does not give.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math4.8.1</span><span class="ph understand">understand</span>What does the shrinking rule for determinants say, and what are the alternating grids that come out of it when its minus is changed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math49">
+  <h2 class="sthead"><span class="stno">42math49</span>A Diamond Whose Corners Freeze</h2>
+  <p data-pid="4d376a">A floor is laid out as a stepped diamond: rows of 2, 4, 6, …, 2n squares, then the same rows again in reverse. Terry tiles it with dominoes. For n = 1 there are 2 tilings, for n = 2 there are 8, for n = 3 there are 64.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the count by shrinking">
+a(n)\,a(n - 2) = 2\,a(n - 1)^2 @@ the shrinking rule run on the domino grid
+8 \cdot 1 = 2 \cdot 2^2,\ \ 64 \cdot 2 = 2 \cdot 8^2 @@ n = 2, 3, with a(0) = 1
+\htmlClass{new}{a(n) = 2^{n(n + 1)/2}} \quad \blacksquare @@ induction on n (4c)
+  </pre>
+  <p data-pid="8074bd">A tiling of each diamond, every tiling equally likely, can be grown from one of the diamond before. Remove each pair of dominoes that face each other head on in a two-by-two block. Slide every other domino one step in the direction it faces. Then the two-by-two blocks left empty are filled with two dominoes across or two along, each with chance one half (30). Each step adds n more such choices than it takes away, which gives the count 2ⁿ times the one before.</p>
+  <p data-pid="12ca64">Grow a large diamond this way and a picture appears. In the four corners the dominoes all lie the same way, in a frozen brick pattern, and the frozen part ends close to the circle that touches the diamond’s four sides. Inside the circle the tiling is mixed.</p>
+<div class="eqline c6" data-tex="\text{outside the touching circle: frozen corners}"></div>
+  <p data-pid="222196">Freezing technique: <b>the stepped diamond of order n has 2^(n(n + 1)/2) tilings by dominoes, and shuffling, which removes facing pairs, slides the rest and fills each empty block across or along with chance one half, grows an equally likely tiling of each size from the one before; for large n the four corners outside the touching circle are frozen.</b> That the edge of the frozen part heads to the circle is proved with limits of chances beyond this page.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math4.9.1</span><span class="ph understand">understand</span>How does the shrinking rule give the number of tilings of the stepped diamond, what are the three moves of shuffling, and where does the frozen part of a large random tiling end?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math410">
+  <h2 class="sthead"><span class="stno">42math410</span>Moves to Watch Out For</h2>
+  <p data-pid="5c1e53">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\det L = \text{the number of spanning trees}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; every row of L adds to 0, so det L = 0; strike one row and its column (42math41)
+\text{a term made twice is two trees}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; x + x = 0 strikes it; a twice-made pick holds a cycle (42math42)
+\text{closed tours} = \text{trees into } w\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; times (d(v) − 1)! at every dot (42math43)
+\text{the path determinant counts touching paths}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; touching families cancel in pairs by swapping tails (42math44)
+\text{put 1 on every domino link and take det}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the terms then cancel; links one above the other need i (42math45)
+\text{row moves keep the sign-free sum}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with no signs, adding rows changes it; use over-and-under (42math47)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math4.10.1</span><span class="ph understand">understand</span>Which move above takes the determinant of the whole count-less-links grid as the tree count, and why must a row and a column be struck first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·math4.11.1</span><span class="tagq">do</span>Count the spanning trees of a ring of dots with one more dot joined to all of them, by the struck grid, for several ring sizes, and guess the pattern.</div>
+  <div class="chq"><span class="chid">42·math4.11.2</span><span class="tagq">make</span>Make a one-way graph with as many arrows in as out at every dot, count its closed tours by the tour-count technique, and list them to check.</div>
+  <div class="chq"><span class="chid">42·math4.11.3</span><span class="tagq">converse</span>The struck grid of a graph counts its trees. Turn it round: given a symmetric grid of whole numbers whose rows add to zero and with nothing positive off the middle, say what graph it belongs to and what its struck determinant counts.</div>
+  <div class="chq"><span class="chid">42·math4.11.4</span><span class="tagq">edge</span>Say what the domino grid gives for a square board of even side with two opposite corners cut away, and why no tiling exists there.</div>
+  <div class="chq"><span class="chid">42·math4.11.5</span><span class="tagq">open</span>No fast recipe is known for the sign-free sum of a grid of zeros and ones. Say what a fast one would say about the open question of whether every answer that is quick to check is quick to find, and why the determinant’s fast recipe does not carry over.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42math3.html">← 42·math3 · how big can a family be without a forbidden pattern?</a><a href="r42math5.html">42·math5 · how do signs cancel to prove a count? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="614a74">The count-less-links grid is the <b>Laplacian matrix</b> of the graph, B its <b>incidence matrix</b>, and the struck-grid technique <b>Kirchhoff’s matrix tree formula</b>; the not-square product is the <b>Cauchy-Binet formula</b>. The sum-product technique is the <b>Wang algebra</b>. A tree into w is an <b>arborescence</b> (an in-tree) rooted at w; the tour-count technique is the <b>BEST formula</b>, after de Bruijn, van Aardenne-Ehrenfest, Smith and Tutte; Mike’s loops are <b>de Bruijn sequences</b>. The path-grid technique is the <b>Lindström-Gessel-Viennot formula</b>, for <b>non-intersecting lattice paths</b>, and the stacks of cubes are <b>plane partitions</b>. The domino grid is a <b>Kasteleyn matrix</b>, tilings by dominoes are <b>domino tilings</b> or <b>dimer coverings</b>, and a turn of a block is a <b>flip</b>. The pairing sum is the <b>Pfaffian</b>, the arrows a <b>Pfaffian orientation</b> (or Kasteleyn orientation), a grid with Aᵀ = −A a <b>skew-symmetric matrix</b>, a pairing a <b>perfect matching</b>, and the two benzene placings its <b>Kekulé structures</b>. The sign-free sum is the <b>permanent</b>, the over-and-under formula <b>Ryser’s formula</b>, and the count by forbidden places uses the <b>rook polynomial</b>. The shrinking rule is <b>Dodgson condensation</b>, from the <b>Desnanot-Jacobi identity</b>; with a letter t it gives the <b>λ-determinant</b>, and alternating grids are <b>alternating sign matrices</b>. The stepped diamond is the <b>Aztec diamond</b>, the growing moves <b>domino shuffling</b>, and the frozen corners the <b>arctic circle</b> result.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="5c1d11">Gustav Kirchhoff found the tree count in 1847 while solving electrical networks. Ki-Tung Wang gave his algebra in 1934. Cedric Smith and William Tutte counted trees into a dot in 1941, and Nicolaas de Bruijn and Tatyana van Aardenne-Ehrenfest the tours in 1951; de Bruijn described his sequences in 1946, after Camille Flye Sainte-Marie in 1894. Bernt Lindström gave the path determinant in 1973, and Ira Gessel and Xavier Viennot used it for counting in 1985. Pieter Kasteleyn, and Harold Temperley with Michael Fisher, counted domino tilings in 1961. Arthur Cayley named the Pfaffian in 1852 after Johann Friedrich Pfaff, and August Kekulé proposed the benzene ring in 1865. Augustin-Louis Cauchy and Jacques Binet studied the permanent in 1812, Herbert Ryser gave his formula in 1963, and Leslie Valiant showed in 1979 that it is as hard as counting. Irving Kaplansky and John Riordan set out rook polynomials in 1946. Charles Dodgson published condensation in 1866. William Mills, David Robbins and Howard Rumsey found alternating sign matrices and guessed their count in the early 1980s; Doron Zeilberger and Greg Kuperberg proved it in 1996. Noam Elkies, Greg Kuperberg, Michael Larsen and James Propp counted the Aztec diamond in 1992, and William Jockusch, James Propp and Peter Shor proved the arctic circle in 1995.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

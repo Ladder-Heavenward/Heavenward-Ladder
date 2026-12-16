@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·math6 · How Do You Pair Everyone Up Best?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42math5.html">← 42·math5 how do signs cancel to prove a count?</a><a href="r42math7.html">next: 42·math7 how do you solve a game? →</a></p>
+  <div class="tags"><span class="tag vcls">graphs and networks</span><span class="tag math">42·math6 · mathematics</span></div>
+  <h1>How Do You Pair Everyone Up Best?</h1>
+  <p data-pid="22d90d">How do you pair everyone up best? 42e found the largest matching by growing paths and met it again as the smallest cover. This page turns matchings into tools. A largest matching gives the fewest links that touch every dot. A test on sorted sums decides whether a table of noughts and ones with given row and column totals exists. A table of shares peels into a mix of matchings. Workers and jobs are paired to make the worst pair good, or by letting jobs raise their prices until the bidding stops. Matchings and colourings are loosened into fractions and solved as programs, and a determinant filled with random numbers says whether everyone can be paired at all.</p>
+  <p class="gesture" data-pid="dd500d">A matching is a choice of links, a table of noughts and ones, and a corner of a program, all at once. Move between the three readings: Hall’s count (42e2) proves a table exists, a flow (42f) builds it, and prices (42g) prove it best.</p>
+</header>
+
+<section class="class step" data-step="42math61">
+  <h2 class="sthead"><span class="stno">42math61</span>Fewest Links That Touch Everyone</h2>
+  <p data-pid="019064">Claire’s dance class of 7 stands in a line, and each dancer can practise only with a neighbour. Every dancer must be in at least one practice pair. Three pairs can be disjoint, and the seventh dancer needs one more pair: 4 in all.</p>
+  <p data-pid="8d1221">From here on, a <i>link cover</i> is a set of links that together touch every dot; a graph has one when no dot is without links. An <i>apart set</i> is a set of dots no two of which are linked. With 42e4’s cover of dots and the largest matching, that makes four numbers for a graph with n dots.</p>
+  <p data-pid="016880">Link-cover technique: <b>in a graph with n dots and no dot without links, the fewest links in a link cover is n less the most links in a matching; and the largest apart set plus the smallest cover of dots is n.</b> Grow a largest matching into a link cover by one link at each unmatched dot. Back the other way: a smallest link cover has no path of three links, so it is a set of stars, and one link from each star is a matching. The dots outside a cover are an apart set, and the dots outside an apart set are a cover.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s line, and the four numbers">
+\nu = 3,\ \ \rho = 7 - 3 = 4 @@ matching; link cover
+\alpha = 4,\ \ \beta = 7 - 4 = 3 @@ apart set: every other dancer; cover
+\nu + \rho = n,\ \ \alpha + \beta = n @@ the link-cover technique
+\htmlClass{new}{\text{two-sided: } \nu = \beta \Rightarrow \alpha = \rho} @@ cover-equals-matching (42e4)
+  </pre>
+  <p data-pid="237b97">Cover the dots with groups that are all linked to each other in place of single links, and each group holds at most one dot of an apart set; so at least α groups are needed, and with groups of two the fewest is ρ.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math6.1.1</span><span class="ph understand">understand</span>How is a smallest link cover built from a largest matching, and why does every apart set together with a cover of dots make up the whole graph?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math62">
+  <h2 class="sthead"><span class="stno">42math62</span>A Table of Noughts and Ones From Its Totals</h2>
+  <p data-pid="37bfca">Evita runs a club of 4 members and 3 weekly tasks. Each member says how many tasks they will take: 3, 2, 2, 1. Each task needs a stated number of members. Is there a table, a 1 where a member takes a task, with those row and column totals?</p>
+  <p data-pid="79e553">From here on, the <i>stacked list</i> of the row totals has in place j the number of rows whose total is at least j. Sort the column totals from largest down. Totals technique: <b>a table of noughts and ones with given row and column totals exists exactly when the two lists have the same sum and, for every k, the k largest column totals add to at most the first k places of the stacked list; and filling each column, largest first, with 1s in the rows that have most left to give builds one.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s club">
+\text{rows } 3, 2, 2, 1 \Rightarrow \text{stacked } 4, 3, 1 @@ rows with at least 1, 2, 3
+\text{columns } 3, 3, 2:\ \ 3 \le 4,\ 6 \le 7,\ 8 \le 8 @@ a table exists
+\htmlClass{new}{\text{columns } 4, 4, 0:\ \ 8 > 7} @@ no table: two tasks cannot both take all four
+  </pre>
+  <p data-pid="ed99b0">Why the test is needed: k columns can take at most min(r, k) 1s from a row of total r, and adding those over the rows gives the first k places of the stacked list. Why it is enough: build a flow (42f) from a source to each row with room r_i, from each row to each column with room 1, and from each column to a sink with room c_j. A table is a whole flow that fills every column (42f4), and the smallest cut, read off, is the test.</p>
+  <p data-pid="039502">With each row barred from the column of the same name, the same kind of test decides which lists of out-counts and in-counts a one-way graph without loops can have.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math6.2.1</span><span class="ph understand">understand</span>What is the stacked list of the row totals, and why must the largest column totals never add to more than its first places?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math63">
+  <h2 class="sthead"><span class="stno">42math63</span>Shares Peeled Into Pairings</h2>
+  <p data-pid="3ec189">Randy, Jean and Terry share three chores over many weeks. Each spends a share of the weeks on each chore, every week each chore has one person, and every row and column of shares adds to 1. Is the plan a mix of weekly rotas, each a pairing of people with chores?</p>
+  <pre class="lines" data-k="ember" data-label="this page: peeling the shares">
+\begin{pmatrix} \frac12 & \frac12 & 0 \\ \frac14 & \frac14 & \frac12 \\ \frac14 & \frac14 & \frac12 \end{pmatrix} @@ rows: Randy, Jean, Terry
+\text{diagonal: least } \tfrac14;\ \text{take it away} @@ one rota, a quarter of the weeks
+\text{then } (1,2), (2,3), (3,1):\ \tfrac14 @@ 
+\text{then } (1,1), (2,3), (3,2):\ \tfrac14 @@ 
+\htmlClass{new}{\text{then } (1,2), (2,1), (3,3):\ \tfrac14 \text{ ends at } 0} @@ four rotas, a quarter each
+  </pre>
+  <p data-pid="a7e9e5">From here on, a <i>share table</i> is a square table of numbers at least 0 with every row and every column adding to 1, and a <i>rota table</i> is one with a single 1 in each row and column. Peeling technique: <b>every share table is a mix of rota tables: find a pairing of rows with columns using only positive entries, take away the least of those entries times its rota table, and repeat; each round makes at least one more entry 0.</b></p>
+  <p data-pid="ae85a5">The pairing exists by the marriage technique (42e2). If every row and column adds to t, a set S of rows holds t|S| in all, and all of it lies in the columns N(S), which hold t|N(S)|; so |N(S)| ≥ |S|. Taking a rota away keeps every row and column sum equal, and the entries that reach 0 stay 0, so at most n² rounds are needed.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math6.3.1</span><span class="ph understand">understand</span>Why does every share table contain a pairing that uses only its positive entries, and why must the peeling stop?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math64">
+  <h2 class="sthead"><span class="stno">42math64</span>The Worst Pair, and Jobs That Raise Their Prices</h2>
+  <p data-pid="9b37c2">Sarah pairs Joy, Randy and Mike with three stalls at a fair: paint, bake, signs. Each scores each stall by skill. 6logi7’s cheapest-fair technique finds the best total. Sarah asks two other questions: which pairing makes the weakest pair as strong as can be, and can the stalls find their own people?</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th></th><th>paint</th><th>bake</th><th>signs</th></tr>
+    <tr><th>Joy</th><td>9</td><td>6</td><td>3</td></tr>
+    <tr><th>Randy</th><td>8</td><td>4</td><td>2</td></tr>
+    <tr><th>Mike</th><td>6</td><td>5</td><td>4</td></tr>
+  </table></div>
+  <p data-pid="5f7eb8">Weakest-pair technique: <b>to make the worst pair of a pairing as good as possible, try thresholds from the top down and keep only the entries at least as good as the threshold; the first threshold at which a pairing of everyone exists, found by growing paths (42e3), is the answer.</b> At 5, Randy and Mike both need paint or bake, and Joy too: three people, two stalls. At 4, Randy paints, Joy bakes, Mike makes signs.</p>
+  <p data-pid="222457">Call the stalls jobs. From here on, in a <i>bidding round</i> every job has a price, starting at 0. A free person finds the job worth most to them, score less price, and the second best; raises that job’s price by the gap plus a small step ε; and takes it, freeing whoever held it. Bidding technique: <b>bidding rounds stop with everyone paired, each within ε of their best job at the final prices; when the scores are whole numbers and ε is less than one over the number of people, the pairing has the largest total.</b> The prices are 42g’s covering prices, give or take ε for each person.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bidding, step one quarter">
+\text{Joy: paint } 9,\ \text{bake } 6 \Rightarrow \text{paint} \uparrow 3\tfrac14 @@ gap 3, plus a quarter
+\text{Randy: paint } 8 - 3\tfrac14,\ \text{bake } 4 \Rightarrow \text{paint} \uparrow 1 @@ Joy is freed
+\text{Joy: bake } 6,\ \text{paint } 9 - 4\tfrac14 \Rightarrow \text{bake} \uparrow 1\tfrac12 @@ 
+\text{Mike: signs } 4,\ \text{bake } 5 - 1\tfrac12 \Rightarrow \text{signs} \uparrow \tfrac34 @@ everyone placed
+\htmlClass{new}{6 + 8 + 4 = 18} @@ the largest total
+  </pre>
+  <p data-pid="04e4cd">Change the rules and the work changes. A stall that takes several people up to a capacity, a cost on every pair of pairs, or triples in place of pairs: for these no fast recipe is known, and they are as hard as any search whose answers are quick to check (41now2).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math6.4.1</span><span class="ph understand">understand</span>How does the weakest-pair technique use thresholds and growing paths, and why does a bid raise a price by the gap between the best and second best job plus a small step?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math65">
+  <h2 class="sthead"><span class="stno">42math65</span>Pairing and Colouring in Fractions</h2>
+  <p data-pid="1217da">Joy schedules five committees round a ring: each shares a member with the committee on each side, so neighbours cannot meet at once. Whole slots need three. But a committee may meet in two half-hour parts. In each half hour two committees that share nobody meet.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s ring">
+\{1,3\}, \{2,4\}, \{3,5\}, \{4,1\}, \{5,2\} @@ half an hour each
+\text{each committee in two of them: } \tfrac12 + \tfrac12 = 1 @@ 
+\text{total } \tfrac52 \text{ hours} @@ a schedule
+\text{each half hour serves at most } 2 \text{ of } 5 @@ an apart set of the ring
+\htmlClass{new}{\text{total} \ge 5 \div 2 = \tfrac52} @@ so five halves is best
+  </pre>
+  <p data-pid="7bb9fd">From here on, a <i>fraction colouring</i> puts a weight at least 0 on each apart set so that the sets holding each dot weigh at least 1 in all; its size is the total weight. A <i>fraction matching</i> puts a weight at least 0 on each link so that the links at each dot weigh at most 1. Fraction technique: <b>the least size of a fraction colouring and the largest size of a fraction matching are the best values of programs (42g); each has a twin, weights on dots, whose value is the same by the equal-prices technique, and the twin’s allowed weights give the bound.</b> For a colouring the twin puts weights on dots with each apart set weighing at most 1, so n over the largest apart set is a lower bound.</p>
+  <p data-pid="501e1f">On a two-sided graph a fraction matching is a flow with room 1 on each link, so the largest is whole (42f4): fractions gain nothing. On Joy’s ring a half on every link gives 5/2 against a largest matching of 2, and on a triangle 3/2 against 1. Odd cycles are what fractions exploit.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math6.5.1</span><span class="ph understand">understand</span>How are colouring and matching loosened into fractions, and why does the twin program give a lower bound for the fraction colouring?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math66">
+  <h2 class="sthead"><span class="stno">42math66</span>A Determinant Filled at Random</h2>
+  <p data-pid="a16a31">Terry has three helpers and three stalls, and a helper can run only some stalls. Write a grid with a fresh letter in row i, column j when helper i can run stall j, and 0 otherwise. By 27e2 the determinant is a sum over the shuffles, and a shuffle gives a term that is not 0 exactly when it pairs every helper with a stall that helper can run.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s grid">
+E = \begin{pmatrix} x_{11} & x_{12} & 0 \\ 0 & x_{22} & x_{23} \\ x_{31} & 0 & 0 \end{pmatrix} @@ one letter per link
+\det E = x_{12}\, x_{23}\, x_{31} @@ one shuffle survives
+x_{12} = 5,\ x_{23} = 7,\ x_{31} = 2 \Rightarrow 70 \ne 0 @@ filled at random
+\htmlClass{new}{\text{a pairing of all three exists}} @@ 
+  </pre>
+  <p data-pid="75b324">Different pairings give different products of letters, so no two terms cancel: the determinant, as a polynomial, is 0 exactly when no pairing exists. Filling it with numbers and working the determinant by 27e’s column slides takes about n³ steps. Random-fill technique: <b>a polynomial of degree d in many letters that is not 0, filled with numbers chosen at random from a set of size S, gives 0 with chance at most d/S; so a two-sided graph has a pairing of all its dots when its letter grid, filled at random, has a determinant that is not 0, and a 0 is wrong with chance at most n/S.</b> One letter: at most d roots. Many: hold all but one letter fixed and count again, letter by letter.</p>
+<div class="eqline c6" data-tex="P(\det E(\text{random}) = 0 \mid \text{a pairing exists}) \le \tfrac{n}{S}"></div>
+  <p data-pid="e7e734">For a graph that is not two-sided, put x in row i, column j and −x in row j, column i for each link with i before j; the determinant is not 0, as a polynomial, exactly when the graph has a matching that covers every dot. Its proof is not given here.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math6.6.1</span><span class="ph understand">understand</span>Why does the determinant of a letter grid vanish as a polynomial exactly when no pairing of everyone exists, and how small is the chance that a random filling hides it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math67">
+  <h2 class="sthead"><span class="stno">42math67</span>Moves to Watch Out For</h2>
+  <p data-pid="ed5ded">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\rho = \nu \text{: one link per matched pair covers all}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; unmatched dots each need a link of their own; the fewest is n less the matching (42math61)
+\text{totals agree, so the table exists}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; every k largest column totals must fit under the stacked list as well (42math62)
+\text{take away the rota of the largest entry first}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the weight taken is the least entry on a pairing of positive entries; any larger leaves a negative (42math63)
+\text{the best total also makes the worst pair best}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the two aims can choose different pairings; the threshold search answers the second (42math64)
+\text{fraction colouring} = \text{fewest colours}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; on a ring of five the fractions need five halves against three whole colours (42math65)
+\det = 0 \text{ once, so no pairing}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a random filling can hit 0 by chance; repeat or widen the set of numbers (42math66)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math6.7.1</span><span class="ph understand">understand</span>Which move above treats one random filling of a determinant as a proof, and how is the chance of being wrong made small?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·math6.8.1</span><span class="tagq">do</span>Peel a share table of your own, larger than any on this page, into a mix of rota tables, and count how many rounds the peeling took.</div>
+  <div class="chq"><span class="chid">42·math6.8.2</span><span class="tagq">make</span>Make two lists of row and column totals that have the same sum but fail the stacked-list test, and find the cut in the flow that shows no table exists.</div>
+  <div class="chq"><span class="chid">42·math6.8.3</span><span class="tagq">converse</span>Every share table is a mix of rota tables. State the converse and prove it, then say which of the two directions needed the marriage technique.</div>
+  <div class="chq"><span class="chid">42·math6.8.4</span><span class="tagq">edge</span>In the bidding technique, drop the small step and raise each price by the gap alone. Find a small case in which the bidding never stops, and say what the step prevents.</div>
+  <div class="chq"><span class="chid">42·math6.8.5</span><span class="tagq">open</span>For many graphs the fraction colouring and the fewest colours are far apart. Choose a family of graphs, find both numbers for small members, and say what you would need to show the gap keeps growing.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42math5.html">← 42·math5 · how do signs cancel to prove a count?</a><a href="r42math7.html">42·math7 · how do you solve a game? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="08c52c">A link cover is an <b>edge cover</b>, an apart set an <b>independent set</b>, and the four numbers ν, ρ, α, β the <b>matching number</b>, <b>edge cover number</b>, <b>independence number</b> and <b>vertex cover number</b>; the link-cover technique is <b>Gallai’s identities</b>, and α = ρ on two-sided graphs is <b>Kőnig’s</b> edge form. Covering dots by groups all linked is a <b>clique cover</b>. The stacked list is the <b>conjugate partition</b>, and the totals technique the <b>Gale-Ryser</b> result; the one-way form is the <b>Fulkerson-Chen-Anstee</b> result. A share table is a <b>doubly stochastic matrix</b>, a rota table a <b>permutation matrix</b>, and the peeling technique the <b>Birkhoff-von Neumann</b> result; the share tables form the <b>Birkhoff polytope</b>. Pairing people with stalls is the <b>assignment problem</b>; the weakest-pair technique solves the <b>bottleneck assignment problem</b>, and the bidding technique is the <b>auction algorithm</b>, its prices meeting <b>ε-complementary slackness</b>. Stalls with capacities give the <b>generalized assignment problem</b>, costs on pairs of pairs the <b>quadratic assignment problem</b>, and triples the <b>multidimensional assignment problem</b>; all are <b>NP-hard</b>. A fraction colouring is a <b>fractional colouring</b> and its size the <b>fractional chromatic number</b>; a fraction matching is a <b>fractional matching</b>. The letter grid is the <b>Edmonds matrix</b>, the signed one the <b>Tutte matrix</b>, and the random-fill technique the <b>Schwartz-Zippel</b> bound.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="1ccedb">Tibor Gallai published his identities in 1959. David Gale and Herbert Ryser each proved the totals technique in 1957, and Delbert Ray Fulkerson, Wai-Kai Chen and Richard Anstee gave the one-way forms between 1960 and 1982. Dénes Kőnig proved in 1916 that a regular two-sided graph splits into matchings, which gives the peeling; Garrett Birkhoff published the peeling in 1946 and John von Neumann in 1953. Dimitri Bertsekas introduced the auction algorithm in 1979. Fractional colouring was studied by Claude Berge and others from the 1960s; Edward Scheinerman and Daniel Ullman’s book <i>Fractional Graph Theory</i> (1997) sets it out. W. T. Tutte used his matrix in 1947 to prove his matching condition. Jack Edmonds wrote the two-sided grid in 1967, and László Lovász turned the test into a random recipe in 1979. Richard Zippel (1979) and Jacob Schwartz (1980) proved the chance bound, which Richard DeMillo and Richard Lipton had found in 1978.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

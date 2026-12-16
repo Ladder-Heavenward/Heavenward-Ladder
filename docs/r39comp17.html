@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>39·comp17 · How Does Software Keep Track of Every Version?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r39comp16.html">← 39·comp16 how can a truth table be drawn small?</a><a href="r39comp18.html">next: 39·comp18 how do bits travel down a wire without losing their place? →</a></p>
+  <div class="tags"><span class="tag vcls">programming languages</span><span class="tag comp">39·comp17 · computing</span></div>
+  <h1>How Does Software Keep Track of Every Version?</h1>
+  <p data-pid="c59dde">How does software keep track of every version? 39o2 lined up two strings with the fewest changes, 39n4 kept items findable in a table of slots, and 22crypt gave every file a fingerprint. This page puts them to work on the files people write. The fewest line changes between two files is a shortest search through 39o2’s table; every version can be woven into one file and pulled out in one pass; history is a set of saved states, each pointing to the ones it came from; two people’s edits of one file are merged against their nearest shared state; blocks are stored under their fingerprints so that nothing is kept twice; and choosing a version of every package so that all their rules hold is a search for a row of a truth table.</p>
+  <p class="gesture" data-pid="888bed">Keep the changes, not the copies. A change is lines dropped and lines added, found by the fewest; a history is states with arrows back to their parents; a merge starts from the last state both sides shared. Name every block by its fingerprint, and equal blocks are kept once and any change shows. And when versions must fit together, write the rules as a table and search it, backing up at each clash.</p>
+</header>
+
+<section class="class step" data-step="39comp171">
+  <h2 class="sthead"><span class="stno">39comp171</span>The Fewest Line Changes</h2>
+  <p data-pid="405635">Evita changes a recipe file. Line by line, the old file is F E M S and the new one F M S B, each letter one line. She wants the fewest lines dropped and added that turn the old into the new. It is 39o2’s table with lines for letters, the swap left out: a changed line counts as one dropped and one added.</p>
+  <pre class="lines" data-k="ember" data-label="this page: old F E M S, new F M S B">
+D(i, j) = D(i - 1, j - 1) \text{ if the lines agree} @@ a kept line is free
+\text{else } 1 + \text{least of } D(i - 1, j),\ D(i, j - 1) @@ drop one or add one
+\htmlClass{new}{D(4, 4) = 2:\ \text{drop E, add B}} @@ F, M, S kept
+  </pre>
+  <p data-pid="d183cc">Most edits leave most lines alone, so filling the whole table wastes work. Read the table as a grid of moves: across is an add, down a drop, and along the slant a kept line, free. Search outward in rounds: in round d, find how far along each slant line of the grid d changes can reach, sliding free down every run of agreeing lines. The first round that reaches the far corner gives the least number of changes.</p>
+<div class="eqline c6" data-tex="\text{work} \approx (n + m) \times d"></div>
+  <p data-pid="476540">Line-change technique: <b>the fewest lines dropped and added that turn one file into another are found by 39o2’s table with agreeing lines free and no swaps; searching in rounds of d changes, sliding free along runs of agreeing lines, reaches the far corner at the least d after work about (n + m) times d, so files that are nearly alike are compared quickly; the lines kept are a longest run common to both, (n + m − d)/2 of them.</b> The result is printed as the kept lines, with each dropped line marked − and each added line marked +.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp17.1.1</span><span class="ph understand">understand</span>Why does searching outward in rounds of changes find the fewest changes quickly when two files are nearly alike?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp172">
+  <h2 class="sthead"><span class="stno">39comp172</span>Every Version Woven Into One File</h2>
+  <p data-pid="6eeaab">Claire keeps every version of a shopping list. Version 1 is eggs, milk, bread. Version 2 adds butter. Version 3 drops milk and adds jam. In place of three copies she keeps one woven file: every line that was ever in any version, in order, each marked with the version that added it and the one that dropped it, if any.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the woven list">
+\text{eggs}\ [1];\ \ \text{milk}\ [1, \text{out } 3] @@ added in 1; milk dropped in 3
+\text{butter}\ [2];\ \ \text{bread}\ [1];\ \ \text{jam}\ [3] @@ 
+v = 2:\ \text{added by } 2,\ \text{not dropped by } 2 @@ the test for each line
+\htmlClass{new}{\text{eggs, milk, butter, bread}} @@ version 2, in one pass
+  </pre>
+  <p data-pid="99bb17">Two other ways store changes. One keeps the first version whole and the changes forward: version v needs v − 1 changes applied in turn. One keeps the newest whole and the changes backward, so the newest is quick and the oldest slow. The woven file reads any version in one pass, at a cost of every line ever written. From here on, a <i>change set</i> is the changes to several files made together and recorded as one step, so they are always pulled out together.</p>
+  <p data-pid="623cc5">Weave technique: <b>keep every line any version ever held in one file, in order, each marked with the version that added it and the one that dropped it; version v is the lines added at or before v and not dropped at or before v, read in a single pass.</b> When history branches, “at or before v” becomes “by a state v came from”, which the next footing makes exact.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp17.2.1</span><span class="ph understand">understand</span>How does one woven file give back any version in a single pass, and what must be known about each line?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp173">
+  <h2 class="sthead"><span class="stno">39comp173</span>History as Arrows to Parents</h2>
+  <p data-pid="175583">Sarah and Mike work on one project. Each time either saves, the state of every file is kept as one saved state, and it points back to the state it came from. Sarah saves 4 and 5 after 3; Mike saves 6 and 7 after 3. A name such as “Sarah’s line” points at the newest state of a line of work and moves forward as she saves. When the two lines are joined, the joined state 8 points back to both 5 and 7.</p>
+  <pre class="lines" data-k="ember" data-label="this page: arrows back">
+1 \leftarrow 2 \leftarrow 3 \leftarrow 4 \leftarrow 5 @@ Sarah’s line
+3 \leftarrow 6 \leftarrow 7 @@ Mike’s line
+\text{back from } 5:\ 4, 3, 2, 1;\ \text{back from } 7:\ 6, 3 @@ walk each back
+\htmlClass{new}{\text{nearest shared state of } 5 \text{ and } 7:\ 3} @@ the base for the join
+  </pre>
+  <p data-pid="3892a0">Every arrow points to a state saved earlier, so following arrows never comes round in a loop. To find the nearest shared state, mark every state reachable back from one, then walk back from the other, nearest first, and stop at the first marked state. Rung 42 carries such graphs in general; here only arrows to parents are needed.</p>
+  <p data-pid="609a91">Arrows-back technique: <b>keep every saved state with arrows to the one or two states it came from, and names that point at the newest state of each line of work; arrows always point back in time, so there are no loops; the nearest shared state of two lines is found by marking all states behind one and walking back from the other to the first mark.</b> After criss-crossing joins there can be two nearest shared states, neither behind the other, and a tool must then choose or join them first.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp17.3.1</span><span class="ph understand">understand</span>Why can following the arrows of a history never loop, and how is the nearest state two lines of work share found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp174">
+  <h2 class="sthead"><span class="stno">39comp174</span>Merging Two Edits of One Base</h2>
+  <p data-pid="b1b599">From state 3, the base, Sarah changed one line of a file and Mike changed another and added one. Each edited file is lined up with the base by footing 1. Then each stretch of the base is read three ways: as it was, as Sarah left it, as Mike left it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: base a b c d">
+\text{Sarah}:\ a\ B\ c\ d @@ b changed
+\text{Mike}:\ a\ b\ c\ D\ e @@ d changed, e added
+\htmlClass{new}{\text{joined}:\ a\ B\ c\ D\ e} @@ each side’s change taken
+  </pre>
+  <p data-pid="19b2f1">Where only one side changed a stretch, take that side. Where both made the same change, take it once. Where both changed the same stretch in different ways, there is a clash: both versions are written into the file, marked, for a person to choose. Without the base, two files alone cannot say whether a line in one and not the other was added by one side or dropped by the other.</p>
+  <p data-pid="073568">Three-way technique: <b>line up each of two edited files with their nearest shared state; take each stretch the base and one side agree on from the other side, take a change both sides made alike once, and mark a stretch the two sides changed differently as a clash for a person to settle.</b> The merge works on lines, not on meaning: two edits that touch different lines can merge cleanly and still not work together.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp17.4.1</span><span class="ph understand">understand</span>Why does a merge need the state both edits started from, and when does it hand a stretch to a person?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp175">
+  <h2 class="sthead"><span class="stno">39comp175</span>Naming Blocks by Their Fingerprints</h2>
+  <p data-pid="d65086">Terry backs up a project of a thousand blocks a hundred times, and each time about ten blocks have changed. He stores each block under its fingerprint (22crypt1) in a table of slots (39n4). A block whose fingerprint is already there is not stored again, since equal blocks have equal names.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a hundred backups">
+100 \times 1000 = 100\,000 \text{ blocks as copies} @@ 
+1000 + 99 \times 10 = 1990 \text{ blocks by name} @@ only new contents stored
+\htmlClass{new}{\text{about one fiftieth of the room}} @@ plus the lists of names
+  </pre>
+  <p data-pid="2b26f8">A folder is a list of file names and their fingerprints, and is stored by its own fingerprint; a saved state lists its folder’s fingerprint and its parents’ fingerprints, and is stored by its own. That is 22crypt41’s tree of fingerprints, with arrows to parents added: one fingerprint fixes the whole history, and any change anywhere, to a block or a parent, gives a new name at the top.</p>
+  <p data-pid="e73ca1">Name-by-content technique: <b>store each block under the fingerprint of its contents, so equal blocks are stored once and a changed block gets a new name; store folders and saved states the same way, as lists of fingerprints, so one fingerprint names and checks everything below it and behind it.</b> Two different blocks with one name would be a collision; with fingerprints of b bits that takes about 2 to the b/2 blocks (22crypt4), far beyond any store.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp17.5.1</span><span class="ph understand">understand</span>Why does storing blocks under the fingerprints of their contents keep each block only once, and how does one fingerprint come to check a whole history?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp176">
+  <h2 class="sthead"><span class="stno">39comp176</span>Choosing a Version of Every Package</h2>
+  <p data-pid="20bf71">Joy’s program uses two packages, A and C, which use B. Versions are numbered in three parts, such as 2.4.1, compared from the left as a dictionary compares words. By custom the first part goes up when a change may break programs that use the package, the second when something is added, the last for a fix. Each version of a package states which versions of others it accepts.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the rules">
+A2 \text{ needs } B \ge 2;\ \ A1 \text{ needs } B \ge 1 @@ 
+C1 \text{ needs } B < 2 @@ 
+A2, B2:\ \text{clash at } C1;\ \text{back up} @@ newest first fails
+\htmlClass{new}{A1, B1, C1:\ \text{every rule holds}} @@ found by backing up
+  </pre>
+  <p data-pid="1fe9dc">Write each version as a letter that is true when that version is chosen. Then each rule is a line of rung 1: exactly one of A1 and A2; A2 implies B2; A1 implies B1 or B2; C1 implies B1; at most one B. A choice of versions is a row of the truth table, and a good choice is a row on which every line is true. The search tries versions, newest first, and backs up to the last choice at each clash.</p>
+<div class="eqline c6" data-tex="(A1 \lor A2) \land (A2 \Rightarrow B2) \land (C1 \Rightarrow B1) \land \cdots"></div>
+  <p data-pid="023e20">Version-search technique: <b>write each version of each package as a letter, true when chosen, and each rule as a statement of rung 1; a set of versions that fits is a row of the table on which every statement is true; search by choosing versions one at a time and backing up to the last choice at each clash, which either finds such a row or shows that none exists.</b> The table has 2ᵏ rows for k letters; backing up skips most of them in practice, and rung 41 carries why no quick method is known for every set of rules.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp17.6.1</span><span class="ph understand">understand</span>How does choosing versions that fit together become a search for a row of a truth table, and what does the search do at a clash?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp177">
+  <h2 class="sthead"><span class="stno">39comp177</span>Moves to Watch Out For</h2>
+  <p data-pid="eddf3b">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a changed line counts as one change}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only drops and adds: it is one of each (39comp171)
+\text{version } v:\ \text{lines added at or before } v\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; and not dropped at or before v (39comp172)
+\text{merge against the first state}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; against the nearest shared state, or old changes clash again (39comp173)
+\text{merge two files without their base}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; an added line looks like a dropped one (39comp174)
+\text{merged cleanly, so it works}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the merge reads lines, not meaning (39comp174)
+\text{newest of each package always fits}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; back up at the clash: an older one may fit (39comp176)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp17.7.1</span><span class="ph understand">understand</span>Which move above merges two edited files without the state they both came from, and what can the merge then not tell?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">39·comp17.8.1</span><span class="tagq">do</span>Choose two short files, find the fewest lines dropped and added by the table, and then by rounds of changes, and check the lines kept against both.</div>
+  <div class="chq"><span class="chid">39·comp17.8.2</span><span class="tagq">make</span>Make up a history with two lines of work joined twice, and find the nearest shared state before each join.</div>
+  <div class="chq"><span class="chid">39·comp17.8.3</span><span class="tagq">converse</span>Equal blocks have equal fingerprints. Decide whether equal fingerprints mean equal blocks, and say what a store that assumes so is betting on.</div>
+  <div class="chq"><span class="chid">39·comp17.8.4</span><span class="tagq">edge</span>Say what a three-way merge gives when one side changed nothing, when both made the same change, and when one side dropped a stretch the other side changed.</div>
+  <div class="chq"><span class="chid">39·comp17.8.5</span><span class="tagq">open</span>Merging works line by line and knows nothing of meaning. Say how a merge could use the structure of a program to clash less often, and what could still go wrong.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r39comp16.html">← 39·comp16 · how can a truth table be drawn small?</a><a href="r39comp18.html">39·comp18 · how do bits travel down a wire without losing their place? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="ce3b4c">The fewest line changes is a <b>diff</b>, an <b>edit script</b> or <b>shortest edit script</b>; the kept lines are a <b>longest common subsequence</b>; the search in rounds is <b>Myers’s diff algorithm</b>, its slant lines <b>diagonals</b> and its free runs <b>snakes</b>; the printed result is a <b>unified diff</b> or <b>patch</b>. The woven file is an <b>interleaved delta</b> or <b>weave</b>, as in <b>SCCS</b>; changes stored forward are <b>forward deltas</b>, backward <b>reverse deltas</b>, as in <b>RCS</b>; a change set is a <b>changeset</b>. A saved state is a <b>commit</b> or <b>revision</b>, a line of work a <b>branch</b>, the name on it a <b>branch head</b> or <b>ref</b>, a joined state a <b>merge commit</b>, and the arrows form a <b>directed acyclic graph</b>; the nearest shared state is the <b>merge base</b> or <b>lowest common ancestor</b>, and the whole is <b>version control</b>. Merging against it is a <b>three-way merge</b>, a clash a <b>merge conflict</b>, and its marks <b>conflict markers</b>. Storing by fingerprint is <b>content-addressable storage</b>, the saving <b>deduplication</b>, and the names <b>content hashes</b>. The three-part numbers are <b>semantic versioning</b> (major, minor, patch); choosing versions is <b>dependency resolution</b> or <b>version solving</b>, and the table search is a case of the <b>Boolean satisfiability problem</b>, searched by <b>backtracking</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="ca108d">The diff program appeared in Unix in 1974, and James Hunt and Douglas McIlroy described its method in 1976; Eugene Myers published the search in rounds in 1986. Marc Rochkind wrote SCCS, with its woven file, at Bell Labs in 1972, and Walter Tichy wrote RCS, with backward changes, in 1982. Sean Quinlan and Sean Dorward described a store named by fingerprints, Venti, in 2002, and Linus Torvalds built Git on the same idea in 2005. Tom Preston-Werner wrote down semantic versioning around 2010. Roberto Di Cosmo and colleagues showed in 2006 that choosing package versions is as hard as satisfiability.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

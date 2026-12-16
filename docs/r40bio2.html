@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>40·bio2 · How Do You Find a Read or a Motif in a Genome?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r40bio.html">← 40·bio how do you line up two proteins?</a><a href="r40comp10.html">next: 40·comp10 how does a compiler make a program faster? →</a></p>
+  <div class="tags"><span class="tag vcls">genetics and DNA</span><span class="tag bio">40·bio2 · biology</span></div>
+  <h1>How Do You Find a Read or a Motif in a Genome?</h1>
+  <p data-pid="ac90af">How do you find a read or a motif in a genome? A machine that reads DNA hands back millions of short pieces, each a hundred or so letters long, and every one must be found in a genome of thousands of millions of letters. A switch in the DNA that turns a gene on is a short word that recurs before many genes, never spelled quite the same twice, and nobody is told what it is. This page finds reads by sorting every ending of the genome once, and then by searching backwards in 30comp210’s last column; anchors two genomes by words each holds exactly once; folds a strand by a table of best partial answers, as 40bio4 lined up proteins; finds a hidden word that appears with a change or two in every sequence; scores a site in bits with 30comp1’s average surprise; writes a family’s signature as a pattern and asks how often it would hit by chance; and masks stretches too simple to mean anything.</p>
+  <p class="gesture" data-pid="9daf34">Do the hard work once, and every question after it is quick. Sort every ending of a genome, and all the places a read occurs sit side by side. Keep a table of best answers for short pieces, and a long piece is the best of a few combinations of them. Count letters at each place of a word, and the count, read in bits, says how much the place matters and how surprising a match is.</p>
+</header>
+
+<section class="class step" data-step="40bio21">
+  <h2 class="sthead"><span class="stno">40bio21</span>Every Ending, Sorted</h2>
+  <p data-pid="6a0e43">Claire has read a short piece of DNA, AGA, and wants every place it occurs in a stretch of genome, CAGATAGA. She writes each ending of the stretch, from every starting place to the end, with an end mark $ that sorts before every letter, and sorts the endings as a dictionary would.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>row</th><th>starts at</th><th>ending</th></tr>
+    <tr><th>1</th><td>9</td><td>$</td></tr>
+    <tr><th>2</th><td>8</td><td>A$</td></tr>
+    <tr><th>3</th><td>6</td><td>AGA$</td></tr>
+    <tr><th>4</th><td>2</td><td>AGATAGA$</td></tr>
+    <tr><th>5</th><td>4</td><td>ATAGA$</td></tr>
+    <tr><th>6</th><td>1</td><td>CAGATAGA$</td></tr>
+    <tr><th>7</th><td>7</td><td>GA$</td></tr>
+    <tr><th>8</th><td>3</td><td>GATAGA$</td></tr>
+    <tr><th>9</th><td>5</td><td>TAGA$</td></tr>
+  </table></div>
+  <p data-pid="cde105">Every place AGA occurs is the start of an ending that begins AGA, and sorted endings that begin alike sit together. So the places form one block of neighbouring rows, found by halving as 39l1 searched a sorted list.</p>
+  <pre class="lines" data-k="ember" data-label="this page: halving for AGA">
+\text{rows } 1 \text{ to } 9:\ \text{row } 5 = \texttt{ATAGA\$} @@ AGA sorts before ATA: go up
+\text{rows } 1 \text{ to } 4:\ \text{row } 3 = \texttt{AGA\$} @@ it begins AGA
+\text{rows } 2 \text{ and } 4:\ \texttt{A\$} \text{ no},\ \texttt{AGATAGA\$} \text{ yes} @@ the edges of the block
+\htmlClass{new}{\text{rows } 3 \text{ to } 4:\ \text{places } 6 \text{ and } 2} @@ read from the second column
+  </pre>
+  <p data-pid="a29edc">From here on, the <i>ending list</i> of a genome is the list of its starting places in the order their endings sort. It is built once. After that each read takes about log₂ n halvings, each comparing at most the read’s own letters, however many reads come.</p>
+  <p data-pid="473ca5">Ending-list technique: <b>sort every ending of a genome once and keep the starting places in that order; all the places a word occurs are the starts of one block of neighbouring rows, found by halving in about log₂ n comparisons of the word, so a genome indexed once answers every read quickly.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·bio2.1.1</span><span class="ph understand">understand</span>Why do all the places a word occurs sit in one block of the sorted endings, and why is that block found by halving?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40bio22">
+  <h2 class="sthead"><span class="stno">40bio22</span>Searching Backwards in the Last Column</h2>
+  <p data-pid="69dcb8">The ending list of a large genome holds one big number for every letter, several times the genome’s own size. 30comp210 sorted every rotation of a block and kept the last column. The rows of that sort are the rows of footing 1, so the same table can be searched in the last column alone.</p>
+  <pre class="lines" data-k="ember" data-label="this page: CAGATAGA$, rotated and sorted">
+\text{first column: } \texttt{\$AAAACGGT} @@ the letters, sorted
+\text{last column: } \texttt{AGTCG\$AAA} @@ the letter before each ending
+\text{A from row } 2,\ \text{C row } 6,\ \text{G row } 7,\ \text{T row } 9 @@ where each letter starts in the first column
+  </pre>
+  <p data-pid="2a5d5e">Take the rows whose last letter is G and turn each so that its G comes to the front. They become the rows that begin with G, in the same order, since after the G each reads as before and was sorted already. So the kth G down the last column is the kth G down the first. Now search AGA from its last letter back.</p>
+  <pre class="lines" data-k="ember" data-label="this page: AGA, last letter first">
+\texttt{A}:\ \text{rows } 2 \text{ to } 5 @@ every row that begins with A
+\texttt{G}:\ \text{no G above row } 2,\ \text{two G down to row } 5 @@ counted in the last column
+\texttt{GA}:\ \text{rows } 7 + 0 \text{ to } 7 + 2 - 1 = 7 \text{ to } 8 @@ G starts at row 7
+\texttt{A}:\ \text{one A above row } 7,\ \text{three down to row } 8 @@ 
+\htmlClass{new}{\texttt{AGA}:\ \text{rows } 2 + 1 \text{ to } 2 + 3 - 1 = 3 \text{ to } 4} @@ footing 1’s block
+  </pre>
+  <p data-pid="68fc83">Each letter of the read costs two counts, so a read of m letters takes m steps whatever the genome’s size. The counts are kept every so often down the column, and the starting places only for some rows, and a row without one is walked back letter by letter, by the same turning, until a kept place is met. For a human genome the last column at two bits a letter fills under a gigabyte, where the ending list would fill about twelve.</p>
+  <p data-pid="75a78d">Last-column technique: <b>in the sorted rotations of a genome the kth copy of a letter in the last column is the kth copy in the first, so a read is found from its last letter back: for each letter c the new block runs from where c starts in the first column plus the copies of c above the old block, to that start plus the copies of c down to the old block’s end, less one; a read of m letters takes m such steps, and the index is little more than the last column and some counts.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·bio2.2.1</span><span class="ph understand">understand</span>Why is the kth copy of a letter in the last column the same letter of the genome as the kth copy in the first, and what does each letter of a read cost in the backward search?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40bio23">
+  <h2 class="sthead"><span class="stno">40bio23</span>Anchors Two Genomes Share</h2>
+  <p data-pid="d04be3">Jean compares the genomes of two strains of yeast. Most of each is the other with letters changed, but a few pieces have moved. She wants anchors: words long enough that chance would not give them, from here on <i>shared single words</i>, each found exactly once in each genome and not able to grow a letter at either end and still be shared.</p>
+  <p data-pid="8b905f">Put the two genomes end to end, with different end marks, and sort every ending as in footing 1. A shared single word is a pair of neighbouring rows, one from each genome, that begin alike for longer than either does with the row above or below. A floor on the length, say twenty letters, keeps out chance: 4²⁰ is about a million million, far more words than places in either genome.</p>
+  <pre class="lines" data-k="ember" data-label="this page: six anchors, (place in one, place in the other)">
+a\,(10, 12),\ b\,(40, 45),\ c\,(70, 160) @@ 
+d\,(100, 98),\ e\,(130, 131),\ f\,(165, 170) @@ in order of the first genome
+  </pre>
+  <p data-pid="750ae8">Anchor c sits far later in the second genome than its neighbours. Keep the largest set that runs forward in both, by a table of best answers as in 39o: for each anchor, the longest chain ending there is one more than the longest ending at any earlier anchor that is also earlier in the second genome.</p>
+  <pre class="lines" data-k="ember" data-label="this page: longest chain ending at each anchor">
+a: 1,\quad b: 1 + 1 = 2,\quad c: 2 + 1 = 3 @@ a, b, c run forward in both
+d: \text{ from } b,\ 2 + 1 = 3 @@ c is later in the second
+e: \text{ from } d,\ 4;\quad f: \text{ from } e,\ 5 @@ 
+\htmlClass{new}{a, b, d, e, f:\ \text{five; } c \text{ has moved}} @@ read back from f
+  </pre>
+  <p data-pid="e0f77e">Shared-word technique: <b>anchor two genomes by words that each holds exactly once and that cannot be lengthened, found as neighbouring rows of the sorted endings of both together; then keep the largest set of anchors that runs forward in both, found by a table in which each anchor’s best chain is one more than the best among anchors earlier in both; anchors left out mark pieces that have moved.</b> The gaps between kept anchors are then lined up by 40bio4’s table, which is now short work.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·bio2.3.1</span><span class="ph understand">understand</span>Why must an anchor occur exactly once in each genome, and how does the table find the largest set of anchors that runs forward in both?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40bio24">
+  <h2 class="sthead"><span class="stno">40bio24</span>Folding a Strand by a Table</h2>
+  <p data-pid="b83c9f">A strand of RNA folds back on itself: A pairs with U and G with C, and the pairs nest like brackets, never crossing. Terry wants the most pairs for GGAAACCGAAAC. A turn of the strand needs at least three letters left unpaired inside it.</p>
+  <p data-pid="bc609b">Let N(i, j) be the most nested pairs in the stretch from letter i to letter j. Look at letter j. Either it is unpaired, or it pairs with some letter k inside the stretch, and then the pairs split into those inside k to j and those before k, which cannot cross them. So N(i, j) is found from shorter stretches, and the table is filled from the shortest up.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the most pairs, from shorter stretches">
+N(i, j) = \max\big(N(i, j{-}1), @@ j left unpaired
+\quad N(i, k{-}1) + 1 + N(k{+}1, j{-}1)\big) @@ j paired with k, over every k that pairs
+N(1, 7) = 2:\ \texttt{GG\,AAA\,CC} @@ G2 with C6, then G1 with C7
+N(8, 12) = 1:\ \texttt{G\,AAA\,C} @@ G8 with C12
+\htmlClass{new}{N(1, 12) = 2 + 1 = 3} @@ G1 with C12 gives only 2
+  </pre>
+  <p data-pid="f72b0f">The stretches number about n²/2, and each looks at up to n letters k, so the work grows as n³, a loop inside a loop inside a loop. Real folds score stacked pairs and loops by measured energies rather than counting pairs, but the table is the same.</p>
+  <p data-pid="fc02d4">Nested-pair technique: <b>the most nested pairs in a stretch is the best of leaving its last letter unpaired, or pairing it with a letter k inside the stretch and adding one to the best before k and the best between k and the end; filled from the shortest stretches up, the table gives the best fold of the whole in about n³ steps.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·bio2.4.1</span><span class="ph understand">understand</span>Why can the pairs of a fold be split at the partner of the last letter, and in what order must the table be filled?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40bio25">
+  <h2 class="sthead"><span class="stno">40bio25</span>A Hidden Word, Never Spelled the Same</h2>
+  <p data-pid="cbaba7">Evita has four stretches of DNA that sit before four genes switched on together. She guesses a six-letter word in each is where one protein grips, spelled with at most one change. From here on, the <i>change count</i> of two words of one length is the number of places where they differ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four stretches">
+\texttt{G\,TCGTCA\,CTAAAGACA} @@ 
+\texttt{TTACATAAC\,ACGACA\,A} @@ 
+\texttt{TACACGTC\,TCGAGA\,AG} @@ 
+\texttt{CACGA\,TCCACA\,AACTT} @@ the sites, spaced out
+  </pre>
+  <p data-pid="95f71a">Voting: each six-letter window of a stretch votes for every word within one change of it, nineteen words, and a word wins if every stretch votes for it. Only TCGACA wins, though no stretch holds it exactly. There are 4⁶ = 4096 words to tally, and for longer words with more changes the tally grows past reach.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the vote">
+\text{one window: } 1 + 6 \times 3 = 19 \text{ words} @@ itself, and one change in six places
+\text{each stretch: } 11 \text{ windows} @@ 
+\htmlClass{new}{\text{voted by all four: } \texttt{TCGACA} \text{ alone}} @@ the hidden word
+  </pre>
+  <p data-pid="df77fc">The other way alternates two guesses. Guess one site in each stretch; count the letters in each column of the guessed sites; in each stretch pick the window that best fits those counts; count again; stop when the sites stop moving. Each round can only fit better, but it may settle on a poor answer, so it is started again from many guesses.</p>
+  <p data-pid="d8e86a">Hidden-word technique: <b>a word that appears with at most d changes in every sequence is found by letting each window vote for every word within d changes of it and keeping the words every sequence votes for, which is sure but grows with the 4ᵏ words; or by guessing a site in each sequence, counting the letters in each column of the sites, choosing anew in each sequence the window that best fits the counts, and repeating until nothing moves, which is fast but must be restarted from many guesses.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·bio2.5.1</span><span class="ph understand">understand</span>Why can a hidden word win the vote though no sequence holds it exactly, and why must the alternating method be started from many guesses?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40bio26">
+  <h2 class="sthead"><span class="stno">40bio26</span>Scoring a Site in Bits</h2>
+  <p data-pid="b41589">Evita writes the four sites of footing 5 in a column and counts each letter at each place. To score a new window she asks, place by place, how much likelier its letter is among the sites than in DNA at large, where each letter has chance one in four. She adds one to every count first, so that no letter unseen in four sites is ruled out for ever.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two places of the sites">
+\text{place } 1:\ \texttt{T, A, T, T} @@ T three times
+\text{T}: \tfrac{3 + 1}{8} = \tfrac12;\ \log_2 \tfrac{1/2}{1/4} = 1 \text{ bit} @@ A: 0 bits, C and G: −1
+\text{place } 2:\ \texttt{C, C, C, C} @@ 
+\text{C}: \tfrac{5}{8};\ \log_2 \tfrac{5/8}{1/4} \approx 1.32 \text{ bits} @@ others: −1
+\htmlClass{new}{\texttt{TCGACA}: 1 + 1.32 + 1 + 1 + 1 + 1.32} @@ \approx 6.6 bits
+  </pre>
+  <p data-pid="eb5266">A score in bits says how many times likelier the window is as a site than as plain DNA, by 40bio7’s reading: each bit doubles it. From here on, a <i>score table</i> holds one such number for each letter at each place, and a window’s score is the sum of its letters’ numbers.</p>
+  <p data-pid="10a0d2">To draw the sites, stack each place’s letters as tall as they are common, and make the whole stack 2 − H bits high, where H is 30comp1’s average surprise of the letters at that place. A place that is always C has H = 0 and stands two bits tall; a place with every letter equally common has H = 2 and vanishes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how tall each place stands">
+\text{place } 2:\ H = 0,\ 2 - 0 = 2 \text{ bits} @@ always C
+\text{place } 1:\ H = h(\tfrac14) \approx 0.81 @@ three T, one A
+\htmlClass{new}{2 - 0.81 \approx 1.19 \text{ bits}} @@ T three quarters of it, A one quarter
+  </pre>
+  <p data-pid="c8ac44">Score-table technique: <b>from known sites, the score of a letter at a place is log₂ of its share at that place over its chance in the background, with one added to each count so no share is zero; a window’s score is the sum over its places, each bit doubling how much likelier it is a site; and each place is drawn as tall as 2 − H bits, its letters in proportion to their shares, so places that matter stand tall.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·bio2.6.1</span><span class="ph understand">understand</span>Why is a window’s score a sum of logs, and why does a place whose letters are all equally common stand no height at all?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40bio27">
+  <h2 class="sthead"><span class="stno">40bio27</span>A Family’s Signature as a Pattern</h2>
+  <p data-pid="4ea17c">Randy has lined up a family of proteins that grip a metal atom between two pairs of letters. The lined-up words share a C, then two to four letters of any kind, then a C, then any three, then one of L, I, V, M, F, Y, W or C. He writes that as a pattern.</p>
+<div class="eqline c6" data-tex="\texttt{C-x(2,4)-C-x(3)-[LIVMFYWC]}"></div>
+  <p data-pid="abfe32">Here x is any letter, x(2,4) any two to four, and a bracket any one of the letters in it. To scan a protein, try each start in turn and step through the pattern; a run of x may take any length in its range, so each is tried.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a scan">
+\texttt{MKA\,C\,QE\,C\,GKS\,F\,S} @@ start at the C in place 4
+\texttt{C},\ \texttt{QE},\ \texttt{C},\ \texttt{GKS},\ \texttt{F} @@ x(2) and x(3) taken
+\htmlClass{new}{\text{a hit, places } 4 \text{ to } 11} @@ 
+  </pre>
+  <p data-pid="cea235">A pattern is only useful if chance seldom meets it. Take every letter as one in twenty: a start meets the fixed slots with chance the product of their chances, and the three lengths of x(2,4) give three tries.</p>
+  <pre class="lines" data-k="ember" data-label="this page: chance hits">
+3 \times \tfrac{1}{20} \times \tfrac{1}{20} \times \tfrac{8}{20} = 0.003 @@ at each start
+\times 400 \text{ starts} = 1.2 @@ in a protein of 400 letters
+\htmlClass{new}{\text{about one chance hit in every protein}} @@ too loose to name a family
+  </pre>
+  <p data-pid="9fd883">So the real signature runs on, with two more fixed letters and gaps, until chance hits in a whole library are few. Matching a pattern is a small machine that reads one letter at a time; rung 41 carries that machine.</p>
+  <p data-pid="89e360">Pattern technique: <b>write a family’s shared letters as a pattern of fixed letters, sets of letters and runs of any letters of given lengths; scan a sequence by trying each start and each allowed length; and judge the pattern by its chance hits, the number of starts times the product of the fixed slots’ chances times the number of length choices, lengthening the pattern until chance hits are rare in the library searched.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·bio2.7.1</span><span class="ph understand">understand</span>How are a pattern’s chance hits counted, and what makes a pattern too loose to name a family?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40bio28">
+  <h2 class="sthead"><span class="stno">40bio28</span>Masking Stretches Too Simple to Matter</h2>
+  <p data-pid="070050">Mike searches a library with a newly read protein by 40bio4’s table. Part of it reads QQQQPQQQQPQQ, and every protein with a run of Q or P matches it with a high score. The match means only that both are simple, not that they share an ancestor.</p>
+  <p data-pid="a27500">He slides a window of twelve letters along the protein and works out the average surprise H of the letter counts in each window (30comp1). A varied window of twelve different letters has H = log₂ 12, about 3.6 bits; a run of one letter has 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: windows of twelve">
+\texttt{QQQQQQQQQQQQ}:\ H = 0 @@ 
+\texttt{QQQQPQQQQPQQ}:\ H = h(\tfrac16) \approx 0.65 @@ ten Q, two P
+\texttt{PSPSPSPSAPSP}:\ H \approx 1.33 @@ 
+\texttt{MKACQECGKSFS}:\ H \approx 3.09 @@ varied
+\htmlClass{new}{\text{below about } 2.2 \text{ bits: mask}} @@ a common cut-off
+  </pre>
+  <p data-pid="3f0ef5">Windows below the cut-off are marked, their letters replaced by X, which scores nothing. The search then runs on what is left, and matches that rested on runs and repeats fall away.</p>
+  <p data-pid="99e76a">Masking technique: <b>slide a window along a sequence, find the average surprise of its letter counts, and mask the windows below a cut-off, so that stretches too simple to carry a family’s signature score nothing in a search; a high score then rests on varied letters, which chance seldom shares.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·bio2.8.1</span><span class="ph understand">understand</span>Why does a stretch with few kinds of letters give misleading matches, and how does the average surprise of a window find it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40bio29">
+  <h2 class="sthead"><span class="stno">40bio29</span>Moves to Watch Out For</h2>
+  <p data-pid="0796c5">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{search the genome afresh for each read}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal, but millions of reads each pass the whole genome; sort the endings once (40bio21)
+\text{search a read from its first letter}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the last column is searched from the read’s last letter back (40bio22)
+\text{keep every shared word as an anchor}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; keep only the largest set that runs forward in both; the rest have moved (40bio23)
+\text{let the pairs of a fold cross}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the table splits at the partner of the last letter, which needs nested pairs (40bio24)
+\text{the hidden word must appear exactly}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it may appear in no sequence exactly, and still win every vote (40bio25)
+\text{a pattern that hits, names a family}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; count its chance hits first; a loose pattern hits nearly every protein (40bio27)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·bio2.9.1</span><span class="ph understand">understand</span>Which move above trusts a pattern because it hits, and what count would show it could hit by chance?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">40·bio2.10.1</span><span class="tagq">do</span>Choose a short stretch of DNA with an end mark, write its sorted endings and its last column, and find a short read both by halving and by searching backwards, checking that the two give the same block.</div>
+  <div class="chq"><span class="chid">40·bio2.10.2</span><span class="tagq">make</span>Make up a strand of RNA whose best fold needs a split into two separate hairpins, fill its table, and check that pairing the first letter with the last gives fewer pairs.</div>
+  <div class="chq"><span class="chid">40·bio2.10.3</span><span class="tagq">converse</span>A place where every site has the same letter stands at full height. Decide whether a place that stands at full height must hold the same letter in every true site of the family, and give a reason.</div>
+  <div class="chq"><span class="chid">40·bio2.10.4</span><span class="tagq">edge</span>Say what the voting method gives when the number of changes allowed is nearly the length of the word, and how short a word can be before chance alone wins the vote in every sequence.</div>
+  <div class="chq"><span class="chid">40·bio2.10.5</span><span class="tagq">open</span>Masking removes stretches too simple to matter, and some of them do matter. Say how you would tell a simple stretch that a family truly shares from one that is shared by chance, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r40bio.html">← 40·bio · how do you line up two proteins?</a><a href="r40comp10.html">40·comp10 · how does a compiler make a program faster? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="8aabcb">The ending list is a <b>suffix array</b>, and finding reads in a genome is <b>read mapping</b> or <b>sequence alignment</b> of short reads. The last column is the <b>Burrows-Wheeler transform</b>; the kth-copy rule is the <b>LF mapping</b>, the backward search with counts the <b>FM-index</b>, and the kept counts and places are <b>sampled occurrence tables</b> and a <b>sampled suffix array</b>. A shared single word is a <b>maximal unique match</b> (MUM), and keeping the largest forward set is the <b>longest increasing subsequence</b>. The fold table is the <b>Nussinov algorithm</b>, a kind of <b>dynamic programming</b>, and folds scored by energies use the <b>Zuker algorithm</b>. A hidden word is a <b>sequence motif</b>, the change count the <b>Hamming distance</b>, the problem of footing 5 <b>planted motif search</b>, the most common letter at each place the <b>consensus sequence</b>, and the alternating method a hard form of <b>expectation-maximisation</b>, as in <b>MEME</b>. The score table is a <b>position weight matrix</b> of <b>log-odds</b> scores, the added one a <b>pseudocount</b>, and the drawing a <b>sequence logo</b>, its height the <b>information content</b>. A family’s pattern is a <b>PROSITE</b> pattern; the one of footing 7 is the start of the <b>zinc finger</b> pattern. Masked stretches are <b>low-complexity regions</b>, masked by the program <b>SEG</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="97cbc9">Udi Manber and Gene Myers gave suffix arrays in 1990. Michael Burrows and David Wheeler published the rotation sort in 1994, and Paolo Ferragina and Giovanni Manzini the backward search in 2000; Ben Langmead’s Bowtie and Heng Li and Richard Durbin’s BWA used it for reads in 2009. Arthur Delcher and colleagues anchored whole genomes by maximal unique matches in the program MUMmer in 1999. Ruth Nussinov and colleagues gave the fold table in 1978, and Michael Zuker and Patrick Stiegler the energy version in 1981. Pavel Pevzner and Sing-Hoi Sze set the planted motif challenge in 2000; Timothy Bailey and Charles Elkan gave MEME in 1994. Gary Stormo and colleagues used weight matrices in 1982, and Thomas Schneider and Michael Stephens drew sequence logos in 1990. Amos Bairoch began PROSITE in 1988. John Wootton and Scott Federhen wrote SEG in 1993.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

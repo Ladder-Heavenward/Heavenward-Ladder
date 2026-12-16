@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·math9 · How Few Colours Will Do?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42math8.html">← 42·math8 how does chance prove something exists?</a><a href="r42nav2.html">next: 42·nav2 how does a robot find a way through? →</a></p>
+  <div class="tags"><span class="tag vcls">graphs and networks</span><span class="tag math">42·math9 · mathematics</span></div>
+  <h1>How Few Colours Will Do?</h1>
+  <p data-pid="9a20e8">How few colours will do? 42d4 coloured the dots of any flat graph with five colours, and 42·now told how four were proved enough. This page colours links as well as dots, as a timetable does; colours dots in a fixed order and finds how badly that can go; keeps radio channels apart by gaps; colours each dot from its own list; reads the fewest colours off the ways of pointing the links; counts the colourings as a polynomial; turns a colouring of a map’s faces into a flow on its borders; and meets graphs whose links refuse three colours.</p>
+  <p class="gesture" data-pid="8fddba">Every bound on colours comes from an order or a swap. Take the dots or links in some order and give each the least colour it can have; when that fails, swap two colours along a path, as 42d4 did, or cut the graph and use induction. Colours on faces and flows on borders are the same thing read from the two sides of a flat drawing.</p>
+</header>
+
+<section class="class step" data-step="42math91">
+  <h2 class="sthead"><span class="stno">42math91</span>Lessons as Links</h2>
+  <p data-pid="28f6f5">Joy draws her school’s week as a two-sided graph: teachers on one side, classes on the other, and a link for each lesson a teacher gives a class. A period is a colour, and no teacher or class can be in two lessons in one period, so links that share a dot need different colours. From here on, a <i>link colouring</i> gives each link a colour so that links meeting at a dot differ. Each colour is then a matching (42e1). The busiest dot, with Δ links, needs Δ colours at least. Joy’s busiest teacher or class has 4 lessons, and 4 periods are enough.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Δ colours on a two-sided graph, one link at a time">
+uw \text{ not yet coloured; } u \text{ misses } a,\ w \text{ misses } b @@ each has fewer than Δ coloured links
+a = b:\ \text{give } uw \text{ colour } a @@ done
+\text{else follow } a, b, a, b, \ldots \text{ from } w @@ a two-colour path, as in 42d4
+\text{it cannot reach } u @@ it would arrive by a link of colour a, an odd step across (42a3)
+\htmlClass{new}{\text{swap } a, b \text{ on it; now } w \text{ misses } a} @@ give uw colour a
+  </pre>
+  <p data-pid="0099c0">Without two sides it can fail by one. Three teachers who must each meet each other once make a triangle: each is in two meetings, but three slots are needed. In every graph with no repeated links Δ + 1 colours are enough; the proof swaps colours along a fan of links round one dot and is longer than this footing.</p>
+  <p data-pid="03c8bd">Link-colouring technique: <b>the links of a two-sided graph can be coloured with as many colours as the most links at any dot, by colouring one link at a time and swapping two colours along a path when needed; any graph needs either that many or one more.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: the chess club, 8 pupils, 7 rounds">
+\text{pupil 8 in the middle; 1 to 7 round a ring} @@ 
+\text{round } r:\ 8 \text{ plays } r @@ 
+r - j \text{ plays } r + j \text{, counting round the ring} @@ j = 1, 2, 3: equal steps either side
+\htmlClass{new}{\text{7 rounds} \times 4 \text{ games} = 28 = \tbinom82} @@ every pair once
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math9.1.1</span><span class="ph understand">understand</span>Why are as many colours as the most links at a dot enough for the links of a two-sided graph, and why can a graph that is not two-sided need one more?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math92">
+  <h2 class="sthead"><span class="stno">42math92</span>First Fit at Its Worst</h2>
+  <p data-pid="660828">Evita paints the awnings of four market stalls in a row, and neighbours must differ. She takes the stalls in some order, and each gets the first colour on her chart that its painted neighbours do not already have. Ends first, then the middle two, she uses three colours where two would do.</p>
+  <pre class="lines" data-k="ember" data-label="this page: stalls a, b, c, d in a row">
+a \to 1,\ d \to 1 @@ no painted neighbours
+b \to 2 @@ next to a
+\htmlClass{new}{c \to 3} @@ next to b and d
+a, b, c, d \text{ in row order: } 1, 2, 1, 2 @@ a good order
+  </pre>
+  <p data-pid="56aaa5">From here on, <i>first fit</i> takes the dots in a given order and gives each the least colour number not used by its earlier neighbours. A dot has at most Δ earlier neighbours, so first fit never needs more than Δ + 1 colours. Some order is always best: list the dots colour by colour from a best colouring, and each dot gets at most its own colour’s number.</p>
+  <p data-pid="1a36d6">But the worst order can be far off. Take two rows of n dots, join each dot of the top row to every dot of the bottom row except the one below it, and take the dots in the order top 1, bottom 1, top 2, bottom 2, and so on. Each pair gets a new colour, so first fit uses n colours on a two-sided graph.</p>
+  <p data-pid="f76ded">First-fit technique: <b>first fit never uses more colours than one more than the most links at any dot, and some order makes it use the fewest possible; the most it can be made to use, over all orders, may be far larger than the fewest, even on a two-sided graph.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math9.2.1</span><span class="ph understand">understand</span>Why does first fit never need more than one colour beyond the most links at a dot, and why can a bad order still make it use many more colours than the fewest?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math93">
+  <h2 class="sthead"><span class="stno">42math93</span>Channels Kept Apart</h2>
+  <p data-pid="b0dd0f">Terry assigns radio channels to a line of masts along a valley road. Masts side by side must be at least two channels apart, or they bleed into each other; masts two apart must merely differ. Channels are numbered from 0, and the fewer used the better. Five or more masts in a row need channels 0 to 4.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a row of masts">
+0, 2, 4, 1, 3, 0, 2, 4, \ldots @@ neighbours differ by 2 or 3; two apart always differ
+\text{with } 0 \text{ to } 3:\ \text{an inner mast is } 0 \text{ or } 3 @@ at 1 or 2, only one channel is far enough for both neighbours
+\text{three inner masts in a row: } 0, 3, 0 \text{ or } 3, 0, 3 @@ neighbours differ by at least 2
+\htmlClass{new}{\text{the outer two are two apart and equal}} @@ so 0 to 3 is not enough
+  </pre>
+  <p data-pid="d4bedc">From here on, a <i>gap labelling</i> gives each dot a whole number from 0 up so that joined dots differ by at least 2 and dots two links apart differ by at least 1; its <i>span</i> is the largest number used. A dot and its Δ neighbours need Δ + 1 different numbers and gaps round the dot, so the span is at least Δ + 1.</p>
+  <p data-pid="2a7a38">Gap-labelling technique: <b>first fit gives a gap labelling with span at most Δ² + 2Δ, since each labelled neighbour rules out at most three numbers and each labelled dot two links away rules out one.</b></p>
+<div class="eqline c6" data-tex="3\Delta + \Delta(\Delta - 1) = \Delta^2 + 2\Delta"></div>
+  <p data-pid="40e30a">Other side conditions are handled in the same spirit. Channels may be barred from differing by a given set of amounts; colour groups may be required to have sizes within one of each other, so the work is shared fairly; or colours may carry costs, and the total cost is to be least. Each keeps “joined dots differ” and adds one rule.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math9.3.1</span><span class="ph understand">understand</span>What does a gap labelling require of joined dots and of dots two links apart, and why does first fit give a span at most the square of the most links plus twice that number?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math94">
+  <h2 class="sthead"><span class="stno">42math94</span>Each Dot Its Own List</h2>
+  <p data-pid="dca30f">Jean schedules six committees: three of pupils and three of parents. Every pupils’ committee shares someone with every parents’ committee, and no two on the same side share anyone, so two evenings would do. But each committee is free only on two evenings: on each side the lists are Monday or Tuesday, Monday or Wednesday, and Tuesday or Wednesday. No choice works.</p>
+  <p data-pid="76c4d9">Whatever the pupils’ committees choose, they use at least two different evenings, since no evening is on all three of their lists. If they use exactly two, the parents’ committee whose list is those two has nothing left; if three, every parents’ committee is blocked. From here on, a graph is <i>list colourable</i> from lists of size k if, whatever lists of k colours its dots are given, each dot can take a colour from its own list with joined dots different.</p>
+  <pre class="lines" data-k="ember" data-label="this page: lists of five on a flat graph">
+\text{outer face a cycle } C\text{; inner faces triangles} @@ add links: more links only make it harder
+x, y \text{ next on } C\text{, coloured; outer lists } 3\text{, inner } 5 @@ the stronger claim; induction on dots (4c)
+C \text{ has a chord: split; do the side with } xy \text{ first} @@ then the chord’s ends are the other side’s x, y
+\text{no chord: } v \text{ the other neighbour of } x \text{ on } C @@ keep two colours of v’s list not x’s
+\text{take those two from } v\text{’s inner neighbours; remove } v @@ they become outer, with lists of 3 or more
+\htmlClass{new}{\text{colour the rest; one of the two is free for } v} @@ v’s other outer neighbour blocks at most one
+  </pre>
+  <p data-pid="f51ef8">List technique: <b>a graph that can be coloured with k colours may still fail from lists of k, and every flat graph can be coloured from lists of five; prove the stronger claim, with two outer dots fixed, outer lists of three and inner lists of five, by induction, splitting on a chord or removing an outer dot.</b> Some flat graphs cannot be coloured from lists of four, so here five is the truth and not just the bound.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math9.4.1</span><span class="ph understand">understand</span>Why can a graph that is coloured with a few colours fail when each dot must take its colour from its own list of that size, and why is the five-list claim proved in a stronger form?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math95">
+  <h2 class="sthead"><span class="stno">42math95</span>Pointing the Links</h2>
+  <p data-pid="964120">Claire sets an exam timetable: exams that share a pupil cannot fall on the same day. Any timetable decides, for each clashing pair, which exam comes first; point each link from the earlier exam to the later. Any pointed path then climbs through the days, so with k days no pointed path has more than k exams. Five exams clashing in a ring need three days, and every pointing of the ring has a pointed path of three.</p>
+  <p data-pid="fc3470">The converse is the surprise. Start from any pointing of the links whose longest pointed path has k dots, even one with pointed cycles, and a colouring with k colours follows. Pointing technique: <b>the fewest colours a graph needs equals the least, over all ways of pointing its links, of the number of dots on a longest pointed path.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: from a pointing to a colouring">
+B = \text{a largest set of pointed links with no cycle} @@ a forward order exists (42n2)
+\ell(v) = \text{dots on a longest path in } B \text{ ending at } v @@ from 1 to k
+u \to w \text{ in } B:\ \ell(w) > \ell(u) @@ extend the path at u
+u \to w \text{ not in } B:\ B \text{ has a path } w \cdots u @@ adding it would close a cycle
+\htmlClass{new}{\text{so } \ell(u) > \ell(w)\text{: joined dots differ}} @@ k colours
+  </pre>
+  <p data-pid="a7ec3e">A pointing with no cycle is a plan of tasks, and its longest pointed path is 42·logi.5’s longest chain. So the fewest colours is the shortest possible longest chain, over every way of deciding which of each clashing pair goes first.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math9.5.1</span><span class="ph understand">understand</span>How does a colouring give a way of pointing the links, and how does any pointing whose longest pointed path is short give a colouring with few colours?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math96">
+  <h2 class="sthead"><span class="stno">42math96</span>Counting the Colourings</h2>
+  <p data-pid="e92891">Mike paints four fence panels round a square garden, each joined to the two beside it, with k paints, neighbours different. Along a row of four the count is k(k − 1)³: any paint for the first, then any but the one before. Closing the ring needs a correction.</p>
+  <p data-pid="7572ef">From here on, to <i>shrink</i> a link is to merge its two ends into one dot that keeps both ends’ other links. Colourings of the graph with link e removed split in two: those giving e’s ends different paints, which are the colourings of the graph, and those giving them the same, which are the colourings of the graph with e shrunk.</p>
+  <pre class="lines" data-k="ember" data-label="this page: P(G, k), the number of colourings with k paints">
+P(G, k) = P(G - e, k) - P(G / e, k) @@ remove e; shrink e
+P(\text{ring of 4}) = k(k-1)^3 - k(k-1)(k-2) @@ row of four, less a triangle
+k = 3:\ 24 - 6 = 18 @@ Mike with three paints
+\htmlClass{new}{P(\text{ring of } n) = (k-1)^n + (-1)^n (k-1)} @@ induction on n (4c)
+  </pre>
+  <p data-pid="e574ec">Shrink-and-remove technique: <b>the number of colourings with k colours is the number for the graph with one link removed, less the number for the graph with that link shrunk; by induction on links, from k to the power n for n dots with no links, it is a polynomial in k.</b> The fewest colours is the least whole number k at which the polynomial is not 0. The same remove-or-shrink step, run with two letters, gives a polynomial that also counts 42b4’s spanning trees.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math9.6.1</span><span class="ph understand">understand</span>Why do the colourings of a graph with one link removed split into the colourings of the graph and of the graph with that link shrunk, and why does that make the count a polynomial?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math97">
+  <h2 class="sthead"><span class="stno">42math97</span>Colours on Faces, Flows on Borders</h2>
+  <p data-pid="33870a">Evita’s island is cut into four counties by two roads that cross at its centre. She colours the faces of the map with numbers: the sea 0, and the counties 1, 2, 1, 2 round the centre. Then on each border she points an arrow either way and writes the colour on its right less the colour on its left.</p>
+  <pre class="lines" data-k="ember" data-label="this page: round the centre, county to county">
+2 - 1,\ 1 - 2,\ 2 - 1,\ 1 - 2 @@ the four roads, pointed outward
+= +1, -1, +1, -1 @@ reverse each negative one: all 1
+\text{sum of steps round a dot} = 0 @@ back to the colour it started from
+\htmlClass{new}{\text{in equals out at every dot}} @@ a flow, as in 42f1
+  </pre>
+  <p data-pid="175727">From here on, a <i>never-zero flow</i> up to k points each link and gives it a whole number from 1 to k − 1 so that at every dot the total in equals the total out. Walking round a dot, the differences of neighbouring faces add up to 0, since the walk returns to its first face; neighbouring faces differ, so no value is 0; and no difference of colours from 0 to k − 1 is above k − 1.</p>
+  <p data-pid="2590df">Faces-to-flow technique: <b>a colouring of the faces of a flat map with k colours, numbered from 0, gives a never-zero flow up to k on its borders: point each border, and give it the colour on its right less the colour on its left, reversing it where that is negative.</b> The converse holds too, a never-zero flow up to k gives a face colouring with k colours, but the proof reads the differences as numbers on a clock, which rung 43 carries.</p>
+  <p data-pid="61f374">Flows make sense on graphs that are not flat, where faces do not. A link whose removal splits the graph can carry no never-zero flow, since what crosses it one way has nowhere to come back. It is known that every graph with no such link has one up to 6; whether 5 is always enough is open.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math9.7.1</span><span class="ph understand">understand</span>How does a colouring of the faces of a flat map give a flow on its borders that is never zero, and why is that flow balanced at every dot?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math98">
+  <h2 class="sthead"><span class="stno">42math98</span>Graphs That Refuse Three Colours</h2>
+  <p data-pid="af2c41">Randy builds a climbing frame with ten joints and three rods at each: an outer ring of five, an inner star of five, each inner joint joined to the two that are two places away round it, and five spokes joining each outer joint to the inner joint behind it. He wants each joint to show all three paint colours on its rods. He cannot do it.</p>
+  <p data-pid="df5cae">From here on, <i>cut evenness</i> is this: colour the links of a graph with three links at every dot in three colours, so every dot has one of each. Take any set S of dots. Each colour covers every dot of S once, by links inside S, which cover two, or by links leaving S, which cover one. So for every colour, the number of its links leaving S is even or odd as the number of dots in S is.</p>
+  <pre class="lines" data-k="ember" data-label="this page: S = the outer ring of five">
+\text{each colour on an odd number of spokes} @@ cut evenness; five is odd
+\text{so } 3, 1, 1:\ \text{say red on three, blue and green on one} @@ odd counts adding to 5
+\text{the ring: one red link} @@ five joints, three with red spokes
+\text{its ends: the blue- and green-spoked} @@ every other joint already has red
+\text{the star: the same two inner joints are joined} @@ the same count inside
+\htmlClass{new}{\text{next on the ring, never next on the star}} @@ no colouring exists
+  </pre>
+  <p data-pid="3a6454">Cut-evenness technique: <b>in a three-colouring of the links of a graph with three links at every dot, every set of dots is left by links of each colour in a number of the same evenness as the set’s size; a clash between those counts proves no three-colouring exists.</b> From here on, a <i>stubborn graph</i> has three links at every dot, no link whose removal splits it, and links that refuse three colours. Randy’s frame is the smallest; others are built by gluing copies of small pieces.</p>
+  <p data-pid="d42989">No stubborn graph is flat, and that is the four colours again: for a flat map with three borders at every corner, colouring the faces with four colours and the borders with three are equivalent. One hoped-for route went through round tours: a graph with three links at every dot has an even number of dots (42a1), so a tour through every dot can be coloured red, blue, red, blue, and the leftover links, one at each dot, green. But there is a flat graph with three links at every dot and no tour through every dot, built from three copies of a piece through which any tour must use one particular link of its three outside links, and the dot joining the three pieces makes that impossible for all three at once. The check is by cases and is not given here; the route fails.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math9.8.1</span><span class="ph understand">understand</span>How do the counts of each colour on the links leaving a set of dots prove that a graph’s links cannot take three colours, and why does a tour through every dot give a three-colouring?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math99">
+  <h2 class="sthead"><span class="stno">42math99</span>Moves to Watch Out For</h2>
+  <p data-pid="7a0eba">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\Delta \text{ colours always suffice for links}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; on a two-sided graph, yes; a triangle needs one more (42math91)
+\text{first fit used } k\text{, so } k \text{ are needed}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a bad order can use many more than the fewest; some order is best (42math92)
+k \text{ colours work, so lists of } k \text{ work}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; lists can block a graph that colours easily; two-sided graphs can need longer lists (42math94)
+P(G) = P(G - e) + P(G / e)\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the colourings of G − e include those of G; take away the shrunk count (42math96)
+\text{every pointing gives a colouring with no cycle}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; first keep a largest part with no pointed cycle, then label by longest paths (42math95)
+\text{five spokes, so each colour on some spoke}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; true, but cut evenness says more: each colour on an odd number, which forces three, one, one (42math98)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math9.9.1</span><span class="ph understand">understand</span>Which move above trusts one run of an ordering method as the measure of the fewest colours, and what shows it can be wrong?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·math9.10.1</span><span class="tagq">do</span>Colour the links of a two-sided graph by the swapping method, starting from a bad partial colouring, and record each swap.</div>
+  <div class="chq"><span class="chid">42·math9.10.2</span><span class="tagq">make</span>Make a graph and an order of its dots for which first fit uses more colours than the fewest, with as few dots as you can.</div>
+  <div class="chq"><span class="chid">42·math9.10.3</span><span class="tagq">converse</span>A face colouring of a flat map gives a never-zero flow. Take a flow on a small flat map, choose a colour for one face, and try to build the colouring by adding values across borders; say where differences must be read round a clock.</div>
+  <div class="chq"><span class="chid">42·math9.10.4</span><span class="tagq">edge</span>Find the smallest span of a gap labelling for a star with many arms, and compare it with the lower bound of one more than the most links at a dot.</div>
+  <div class="chq"><span class="chid">42·math9.10.5</span><span class="tagq">open</span>Whether every graph has a gap labelling with span at most the square of the most links at a dot is not known. Test it on graphs you can draw, and say what a counterexample would need.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42math8.html">← 42·math8 · how does chance prove something exists?</a><a href="r42nav2.html">42·nav2 · how does a robot find a way through? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="a6cf44">A link colouring is an <b>edge colouring</b>, its fewest colours the <b>chromatic index</b>; the two-sided result is <b>Kőnig’s line colouring</b> result, the one-more bound <b>Vizing’s</b> result, and the swapping fan a <b>Vizing fan</b>. A link colouring of every pair in a crowd by rounds is a <b>1-factorisation</b> of the complete graph, the round plan a <b>round-robin</b> by the <b>circle method</b>. First fit is <b>greedy colouring</b>, the worst it can be made to use the <b>Grundy number</b>, and the two rows are the <b>crown graph</b>. A gap labelling is an <b>L(2,1)-labelling</b>, its span λ, the open question the <b>Griggs-Yeh</b> question; barred differences make a <b>T-colouring</b>, fair group sizes an <b>equitable colouring</b>, least total a <b>sum colouring</b>. List colouring is <b>choosability</b>; the five-list result is <b>Thomassen’s</b>, and the non-4-choosable flat graph is Voigt’s. The pointing result is the <b>Gallai-Hasse-Roy-Vitaver</b> result, a pointing an <b>orientation</b>. The count of colourings is the <b>chromatic polynomial</b>, the step <b>deletion-contraction</b>, and the two-letter polynomial the <b>Tutte polynomial</b>. A never-zero flow is a <b>nowhere-zero flow</b>, a link whose removal splits the graph a <b>bridge</b>, and the open question <b>Tutte’s 5-flow</b> question. Cut evenness is the <b>parity</b> rule for cuts, usually stated as a helper result; a stubborn graph is a <b>snark</b>; Randy’s frame is the <b>Petersen graph</b>, and others are the <b>Blanuša snarks</b>, the <b>flower snarks</b>, the <b>double-star snark</b>, the <b>Szekeres snark</b> and the <b>Watkins snark</b>. The tour is a <b>Hamiltonian cycle</b>, the hoped-for route <b>Tait’s</b>, and the flat graph without one the <b>Tutte graph</b>; the <b>Meredith graph</b> has four links at every dot and no such tour either.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="5d3ee6">Dénes Kőnig proved the two-sided link colouring result in 1916, and Vadim Vizing the one-more bound in 1964. The circle method for round-robins was known by the late 1800s (not yet revisited). Patrick Grundy studied the first-fit numbers in 1939 for games. Jerrold Griggs and Roger Yeh set out the gap labelling for channels in 1992, after work by Fred Roberts; William Hale framed T-colourings in 1980. Paul Erdős, Arthur Rubin and Herbert Taylor, and independently Vizing, introduced list colouring in the 1970s; Carsten Thomassen proved the five-list result in 1994, and Margit Voigt found a flat graph that fails with lists of four in 1993. Tibor Gallai, Maria Hasse, Bernard Roy and L. M. Vitaver found the pointing result independently in the 1960s. George Birkhoff introduced the count of colourings in 1912, Hassler Whitney the remove-and-shrink step in 1932, and W. T. Tutte his polynomial and the nowhere-zero flows in 1954; Paul Seymour proved six is always enough in 1981. Peter Guthrie Tait linked four colours to three-colouring borders in 1880. Julius Petersen published his graph in 1898, and Tutte his graph without a tour in 1946. Danilo Blanuša found his snarks in 1946, Rufus Isaacs the flower and double-star snarks in 1975, and Martin Gardner named them snarks in 1976.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

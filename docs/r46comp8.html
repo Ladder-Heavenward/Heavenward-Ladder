@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>46·comp8 · How Do Many Workers Share One Loop?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r46comp7.html">← 46·comp7 how do switches and rings keep packets moving?</a><a href="r46crypt2.html">next: 46·crypt2 how does a shared ledger stay cheap and honest? →</a></p>
+  <div class="tags"><span class="tag vcls">operating systems</span><span class="tag comp">46·comp8 · computing</span></div>
+  <h1>How Do Many Workers Share One Loop?</h1>
+  <p data-pid="da8f22">How do many workers share one loop? 46m cut a big job into pieces for many machines and found what limits the gain. Inside one machine the commonest big job is a loop, and a chip with many cores runs one worker on each. This page asks first when the turns of a loop may run at once at all: 40c4 let two steps trade places when neither writes what the other reads or writes, and the same test, run on every pair of turns, decides it. It then finds the size below which splitting costs more than it saves, deals the turns out in fixed or shrinking handfuls, lets idle workers take work from the far end of a busy worker’s list, coordinates workers through a shared bag of records, and shares tasks among machines by announcing them and taking bids.</p>
+  <p class="gesture" data-pid="e39a72">For any loop, first write what each turn reads and what it writes. Turns that touch no cell another writes may run at once; the rest must keep their order or be rewritten. Then count two costs against the work: handing work out, and workers left idle at the end. Every method on this page trades one of those for the other.</p>
+</header>
+
+<section class="class step" data-step="46comp81">
+  <h2 class="sthead"><span class="stno">46comp81</span>Who Reads What Another Writes</h2>
+  <p data-pid="ef0ef6">Joy’s shop sells in two currencies. Each night a loop turns every price in the old list into the new one: turn i reads old price i and the rate, and writes new price i. Her bank balance loop is different: turn i reads balance i − 1 and payment i, and writes balance i.</p>
+  <p data-pid="bf87f1">From here on, a turn’s <i>read set</i> is the set of cells it reads and its <i>write set</i> the cells it writes. 40c4 let two steps trade places when neither writes what the other reads or writes. Running them at the same time asks for no more: if no cell is in both a write set and the other’s read or write set, then every interleaving of their small steps leaves the same state.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s two loops, turns i and j">
+R_i = \{\text{old}_i, \text{rate}\},\ W_i = \{\text{new}_i\} @@ prices
+W_i \cap R_j = W_i \cap W_j = \varnothing @@ for i ≠ j: no clash
+R_i = \{\text{bal}_{i-1}, \text{pay}_i\},\ W_i = \{\text{bal}_i\} @@ balances
+\htmlClass{new}{W_i \cap R_{i+1} = \{\text{bal}_i\} \ne \varnothing} @@ each turn needs the one before
+  </pre>
+  <p data-pid="3d3188">Independence technique: <b>two steps may run at the same time when the write set of each meets neither the read set nor the write set of the other; a loop’s turns may all run at once when this holds for every pair of turns, and a cell written in one turn and read or written in a later one carries an order across turns that must be kept or written away.</b></p>
+<div class="eqline c6" data-tex="W_1 \cap R_2 = R_1 \cap W_2 = W_1 \cap W_2 = \varnothing"></div>
+  <p data-pid="09b8fa">Three clashes can break it: a later turn reads what an earlier one wrote, a later turn writes what an earlier one read, or two turns write the same cell. Only the first is a true flow of values. The other two come from reusing a cell, and giving each turn its own cell removes them. A total added up in one cell is the third kind: give each worker its own running total and combine them at the end, which 46m1 allows because adding is associative. The balance loop has the first kind and cannot be split as written.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·comp8.1.1</span><span class="ph understand">understand</span>When may two steps run at the same time, and which of the three kinds of clash between turns can be removed by giving each turn its own cells?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46comp82">
+  <h2 class="sthead"><span class="stno">46comp82</span>Too Small to Split</h2>
+  <p data-pid="3c84c2">Mike’s loop has ten thousand turns of a microsecond each, all independent. Starting a worker and collecting its result costs fifty microseconds, and the main program starts workers one after another. With p workers the loop takes the work shared out plus the starting cost of every worker.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s loop, in microseconds">
+T(p) = \tfrac{10\,000}{p} + 50p @@ work shared, plus starting
+T(2) = 5100,\ \ T(10) = 1500 @@ faster
+T(14) \approx 714 + 700 = 1414 @@ near the best
+T(100) = 5100,\ \ T(200) = 10\,050 @@ slower than one worker
+\htmlClass{new}{p^* = \sqrt{10\,000 / 50} \approx 14} @@ T′(p) = 0
+  </pre>
+  <p data-pid="7afbf1">Past the best count, each extra worker costs more to start than it saves. Two hundred workers are slower than none at all. And a loop of only a hundred such turns is never worth splitting, since even two workers cost more than the whole loop.</p>
+  <p data-pid="afc3fd">From here on, a piece’s <i>grain</i> is the work in it, set against the cost of handing it out. Grain technique: <b>with work N in a loop and a cost h for each worker started in turn, the time N/p + hp is least at p = √(N/h), where the two parts are equal, and is then 2√(Nh); splitting pays only when N is more than 4h, and adding workers past the best count makes the loop slower.</b></p>
+<div class="eqline c6" data-tex="T(p) = \frac{N}{p} + hp \ \ge\ 2\sqrt{Nh}"></div>
+  <p data-pid="251a6c">This is 46m3’s two pulls in one machine: small pieces share well but cost more to hand out. Starting workers by a tree in place of a row makes the cost grow as log₂ p, not p, and moves the best count far higher, but some cost always remains, and 46m2’s part that must run in a row still sets the ceiling.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·comp8.2.1</span><span class="ph understand">understand</span>Why can adding workers to a loop make it slower, and how does the best number of workers depend on the work and on the cost of starting each one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46comp83">
+  <h2 class="sthead"><span class="stno">46comp83</span>Dealing Out the Turns</h2>
+  <p data-pid="896191">Sarah’s loop has eight turns, and turn i costs i units: the later rows of her table are longer. Two workers share it. Her first try gives each worker half the turns in one block. Her second deals them alternately. Her third lets each worker grab the next turn whenever it is free. Her fourth lets a free worker grab what is left divided by the number of workers, rounded up.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>way of dealing</th><th>worker A</th><th>worker B</th><th>finish</th><th>idle</th><th>grabs</th></tr>
+    <tr><th>halves</th><td>1 to 4: 10</td><td>5 to 8: 26</td><td>26</td><td>16</td><td>2</td></tr>
+    <tr><th>alternate</th><td>1, 3, 5, 7: 16</td><td>2, 4, 6, 8: 20</td><td>20</td><td>4</td><td>2</td></tr>
+    <tr><th>one at a time</th><td>1, 3, 5, 7: 16</td><td>2, 4, 6, 8: 20</td><td>20</td><td>4</td><td>8</td></tr>
+    <tr><th>shrinking</th><td>1 to 4, 7: 17</td><td>5, 6, 8: 19</td><td>19</td><td>2</td><td>4</td></tr>
+  </table></div>
+  <p data-pid="6a29ca">The total is 36, so no way can finish before 18. The fixed halves leave A idle for 16 units. Grabbing one turn at a time balances any costs but pays a grab for every turn. Shrinking handfuls take big grabs early, when there is plenty left, and small ones late, when balance matters.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the shrinking handfuls">
+\lceil 8/2 \rceil = 4:\ \text{A takes } 1 \text{ to } 4 @@ busy until 10
+\lceil 4/2 \rceil = 2:\ \text{B takes } 5, 6 @@ busy until 11
+\text{A at } 10 \text{ takes } 7;\ \text{B at } 11 \text{ takes } 8 @@ one each
+\htmlClass{new}{\text{finish } 19,\ \text{idle } 2 \cdot 19 - 36 = 2} @@ four grabs
+  </pre>
+  <p data-pid="b48329">Dealing technique: <b>split a loop’s turns among p workers in fixed blocks when turns cost the same, and by grabs when they do not; with total work S and longest turn t, every way finishes no sooner than the larger of S/p and t, and grabbing one turn at a time finishes no later than S/p + t; shrinking grabs, each a pth of what is left, keep that balance with far fewer grabs.</b></p>
+<div class="eqline c6" data-tex="\max\!\left(\tfrac{S}{p},\ t\right) \le T_{\text{grab}} \le \tfrac{S}{p} + t"></div>
+  <p data-pid="bcd45f">The upper bound is 40comp176’s free-first loading: when the last turn starts, every worker has been busy until then, so that moment is at most S/p, and the last turn adds at most t.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·comp8.3.1</span><span class="ph understand">understand</span>Why does a fixed split of turns leave workers idle when turns cost different amounts, and what does grabbing in shrinking handfuls trade against grabbing one turn at a time?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46comp84">
+  <h2 class="sthead"><span class="stno">46comp84</span>Taking From the Far End</h2>
+  <p data-pid="de7abe">Terry adds up eight numbers by halving: the task “add eight” makes two tasks “add four”, each makes two “add two”, and so on down to single numbers, and each task adds its two halves’ answers. Every task costs one unit. There are fifteen tasks, and the longest chain, from one number up to the whole, is four tasks long.</p>
+  <p data-pid="602d3f">From here on, the <i>work</i> W of a job is the cost of all its tasks, and its <i>depth</i> D the cost of its longest chain of tasks that must run one after another. No number of workers beats either: p workers finish no sooner than W/p, and no sooner than D. 46m2’s part that must run in a row is the depth of a job that is one long chain.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s sum, two workers">
+W = 8 + 4 + 2 + 1 = 15,\ \ D = 4 @@ tasks, and the longest chain
+T \ge \max(15/2,\ 4) = 7.5 @@ no way is faster
+\htmlClass{new}{T \le 15/2 + 4 = 11.5} @@ any worker that is never idle while a task is ready
+  </pre>
+  <p data-pid="2c7b51">Why the upper bound: in each unit, either every worker is busy, which can happen at most W/p times, or some worker is idle, so every ready task is running, and the first task left on the longest remaining chain moves forward; that can happen at most D times.</p>
+  <p data-pid="72ddfd">Who hands out the tasks? Each worker keeps its own list with two ends. A task it makes goes on its own end, and it takes its next task from that end too, the newest. A worker with nothing to do picks another at random and takes from the far end, the oldest task, which sits nearest the top of the halving and so holds the most work. Thefts are rare, and each one brings a big piece.</p>
+  <p data-pid="664814">Far-end technique: <b>give each worker a list with two ends, put and take its own tasks at one end, and let an idle worker take from the other end of a random worker’s list; a job of work W and depth D on p workers can never finish before the larger of W/p and D, a worker that is never idle while a task is ready finishes within W/p + D, and taking from the far end comes close to that.</b> The proof that on average the far-end way finishes within W/p plus a fixed multiple of D needs more chance than this page uses.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·comp8.4.1</span><span class="ph understand">understand</span>Why does an idle worker take from the far end of another worker’s list, and what two quantities bound the time any number of workers can reach?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46comp85">
+  <h2 class="sthead"><span class="stno">46comp85</span>A Shared Bag of Records</h2>
+  <p data-pid="a69c0d">Evita’s bakery has a board of order cards. A baker pins up a card such as “bread, rye, 2”. Another, free, takes down any card that begins “bread”, whatever the rest says, and bakes it. Nobody hands work to anybody; the board holds it until someone matching it is free.</p>
+  <p data-pid="93a46a">From here on, a <i>bag</i> is a store of records shared by all workers, and a <i>pattern</i> is a record with some places left blank, matching every record that agrees with it in the places filled. Three moves act on the bag, each as one step that no other worker can come between (40comp164).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the three moves">
+\text{put}(\text{bread}, \text{rye}, 2) @@ adds a record
+\text{read}(\text{bread}, ?, ?) @@ copies a match; waits if none
+\htmlClass{new}{\text{take}(\text{bread}, ?, ?)} @@ removes a match; waits if none
+  </pre>
+  <p data-pid="c44745">Bag technique: <b>three moves on a shared bag of records, put a record, read a record matching a pattern, and take a record matching a pattern, each waiting while nothing matches, are enough to coordinate workers that never name one another; a work queue is records put and taken, a lock is one record taken to enter and put back to leave, and a shared counter is a record taken, changed and put back.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: tools built from the bag">
+\text{queue: put}(\text{job}, k);\ \text{take}(\text{job}, ?) @@ any free worker
+\text{lock: take}(\text{key});\ \ldots;\ \text{put}(\text{key}) @@ one key record in the bag
+\text{gate of } n: n \text{ key records} @@ a counting gate (40comp166)
+\htmlClass{new}{\text{take}(\text{count}, ?n);\ \text{put}(\text{count}, n + 1)} @@ no one else holds the record between
+  </pre>
+  <p data-pid="c2b1a5">The counter is safe because a worker holding the record has taken it out of the bag: any other worker that wants it waits at its take. Workers are joined in neither place nor time: a record put today may be taken by a worker that starts tomorrow. The cost is the bag itself, which every move must search and which must be kept whole when many workers touch it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·comp8.5.1</span><span class="ph understand">understand</span>How do put, read and take on a shared bag build a work queue and a lock, and why is a counter kept as a record safe from two workers changing it at once?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46comp86">
+  <h2 class="sthead"><span class="stno">46comp86</span>Announce, Bid and Award</h2>
+  <p data-pid="d111d5">Claire runs a print room with three printers that each take one job at a time, and three jobs arrive. For each job she announces it, each printer bids the minutes it would take, and she gives the job to the lowest bid among the printers still free.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>job</th><th>printer P</th><th>printer Q</th><th>printer R</th></tr>
+    <tr><th>first</th><td>1</td><td>2</td><td>6</td></tr>
+    <tr><th>second</th><td>2</td><td>5</td><td>7</td></tr>
+    <tr><th>third</th><td>4</td><td>6</td><td>3</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: job by job, and the best">
+\text{first} \to P\ (1),\ \text{second} \to Q\ (5) @@ lowest free bid each time
+\text{third} \to R\ (3):\ \text{total } 9 @@ the awards
+\text{first} \to Q,\ \text{second} \to P,\ \text{third} \to R @@ all six ways tried
+\htmlClass{new}{2 + 2 + 3 = 7} @@ the best assignment
+  </pre>
+  <p data-pid="bb7366">From here on, a <i>manager</i> announces a task, <i>contractors</i> that can do it send bids, and the manager awards it to the best bid; a contractor may itself split its task and announce the parts. Nobody needs a list of who can do what: the bids carry it.</p>
+  <p data-pid="1a30f1">Bid technique: <b>share tasks among machines by announcing each task, collecting bids from the machines able to do it, and awarding it to the best bid; awarding one task at a time costs only one round of messages per task, but can miss the best assignment of many tasks at once, which is a cheapest matching of tasks to machines (42e1) found as a plan (42g).</b></p>
+  <p data-pid="e12098">Claire’s awards gave P to the first job, whose second best was close, and left the second job, which only P does well, to a slow printer. Collecting bids for all the jobs before awarding any finds the best, at the price of waiting for every bid and solving the plan. A contractor that is busy may bid its finish time, wait included, so the bids also spread the load.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·comp8.6.1</span><span class="ph understand">understand</span>Why can awarding tasks one at a time to the best bid miss the best assignment, and what does finding the best cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46comp87">
+  <h2 class="sthead"><span class="stno">46comp87</span>Moves to Watch Out For</h2>
+  <p data-pid="3931db">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{different cells written, so the turns are free}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a turn may read what another writes; check read sets against write sets too (46comp81)
+\text{one total cell, so the loop cannot split}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; give each worker its own total and combine at the end, since adding is associative (46comp81)
+\text{twice the workers, half the time}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; each worker costs h to start; past √(N/h) the loop slows (46comp82)
+\text{fixed halves always balance}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with uneven turns one worker idles; grab, or grab in shrinking handfuls (46comp83)
+\text{an idle worker takes the newest task}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; take the oldest, from the far end: it holds the most work, so thefts are few (46comp84)
+\text{award each task at once to its best bid}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; one at a time can miss the best assignment; collect the bids first to find it (46comp86)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·comp8.7.1</span><span class="ph understand">understand</span>Which move above checks only whether turns write the same cell, and what else must be compared before the turns run at once?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">46·comp8.8.1</span><span class="tagq">do</span>Write a loop of your own, list each turn’s read and write sets, and say which pairs of turns may run at once and which clash, and of what kind.</div>
+  <div class="chq"><span class="chid">46·comp8.8.2</span><span class="tagq">make</span>Make a list of uneven turn costs and a number of workers, and find the finish and idle time of fixed blocks, grabbing one at a time, and shrinking handfuls.</div>
+  <div class="chq"><span class="chid">46·comp8.8.3</span><span class="tagq">converse</span>Steps whose read and write sets meet as the independence technique forbids give the same state in every order. Decide whether two steps that give the same state in every order must have sets that do not meet, and give a reason.</div>
+  <div class="chq"><span class="chid">46·comp8.8.4</span><span class="tagq">edge</span>Say what happens to the far-end way when a job is one long chain of tasks with nothing beside it, and what the bound on time becomes.</div>
+  <div class="chq"><span class="chid">46·comp8.8.5</span><span class="tagq">open</span>A loop whose turn costs are unknown until each runs must be dealt out somehow. Say what the best way of choosing handful sizes would need to know, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r46comp7.html">← 46·comp7 · how do switches and rings keep packets moving?</a><a href="r46crypt2.html">46·crypt2 · how does a shared ledger stay cheap and honest? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="a17ee8">Read and write sets clashing is <b>data dependence</b>; reading what was written is a <b>true</b> or <b>flow dependence</b> (read after write), writing what was read an <b>anti-dependence</b> (write after read), and two writes an <b>output dependence</b> (write after write); the last two are <b>name dependences</b>, removed by <b>renaming</b> or <b>privatization</b>. The independence test is <b>Bernstein’s conditions</b>; an order carried from one turn to a later one is a <b>loop-carried dependence</b>, and a total kept per worker and combined is a <b>reduction</b>. Splitting a loop’s turns is <b>loop-level parallelism</b>. A piece’s grain is <b>granularity</b>, fine or coarse, and a loop made slower by more workers shows <b>parallel slowdown</b>; the part that must run in a row is the subject of <b>Amdahl’s law</b>. Dealing turns is <b>loop scheduling</b>: fixed blocks are <b>static</b> scheduling, alternate turns <b>cyclic</b> or <b>round-robin</b>, grabbing <b>dynamic</b> or <b>self-scheduling</b>, a handful a <b>chunk</b>, and shrinking handfuls <b>guided self-scheduling</b>. Taking from the far end is <b>work stealing</b>, the two-ended list a <b>deque</b>, work and depth the <b>work</b> and <b>span</b> (or critical path), the never-idle bound <b>Brent’s</b> or <b>Graham’s</b> bound for a <b>greedy scheduler</b>, and the halving tasks <b>fork-join</b> parallelism. The shared bag is a <b>tuple space</b>, its records <b>tuples</b>, and put, read and take are Linda’s <b>out</b>, <b>rd</b> and <b>in</b>; such systems are <b>Linda-like systems</b> and the style <b>generative communication</b>. Announce, bid and award is the <b>contract net protocol</b>; finding the best assignment is the <b>assignment problem</b>, solved by the <b>Hungarian method</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="a589b9">Arthur Bernstein gave his conditions in 1966. Ronald Graham bounded never-idle scheduling in 1966, and Richard Brent gave the bound in work and depth in 1974. Constantine Polychronopoulos and David Kuck gave guided self-scheduling in 1987, and the OpenMP standard of 1997 offered static, dynamic and guided loops. F. Warren Burton and Ronan Sleep described stealing work in 1981, and Robert Blumofe and Charles Leiserson proved the far-end way’s bound, published in 1999; their Cilk language came from MIT in the mid 1990s. David Gelernter gave Linda at Yale, with Nicholas Carriero, in 1985. Reid G. Smith gave the contract net protocol in 1980. Harold Kuhn gave the Hungarian method in 1955.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

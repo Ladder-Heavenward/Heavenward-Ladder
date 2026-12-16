@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>39·comp5 · How Does a Computer Find a Key Among Billions?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r39comp4.html">← 39·comp4 how does a computer solve the flow equations?</a><a href="r39comp6.html">next: 39·comp6 how does a computer find a word in a book? →</a></p>
+  <div class="tags"><span class="tag vcls">data structures</span><span class="tag comp">39·comp5 · computing</span></div>
+  <h1>How Does a Computer Find a Key Among Billions?</h1>
+  <p data-pid="78d54a">How does a computer find a key among billions? 9comp7 found a row by halving a sorted list, and 39n kept keys in heaps, search trees and tables of slots. On a drive, though, every look is a block read, about a thousand times slower than a look in main memory (39comp1), and halving a billion rows reads about thirty blocks. This page counts block reads. It keeps a sorted file with a thin index; widens a search tree until a billion keys sit four levels deep; lets a table of slots grow one bucket at a time; merges build-once pieces like the carries of binary counting; buffers writes and merges them in levels; skips blocks by their least and greatest values; indexes only some rows or a worked-out value; and tells which tests an index can serve at all.</p>
+  <p class="gesture" data-pid="2e8b99">Count reads, not comparisons: one read brings a whole block, so put as many keys in it as it holds. A tree with five hundred branches a node is four levels deep for a billion keys, and a test the index can serve must leave the column alone on one side.</p>
+</header>
+
+<section class="class step" data-step="39comp51">
+  <h2 class="sthead"><span class="stno">39comp51</span>A Sorted File With a Thin Index</h2>
+  <p data-pid="aa0a9d">Terry keeps a catalogue of a million parts on a drive, sorted by part number, fifty records to a block: 20 000 blocks. Halving the blocks, 9comp7’s technique, costs about fifteen reads. Instead he writes a thin index: the first part number of each block, one line per block, and an index of that index, until the top fits in memory.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s catalogue">
+10^6 / 50 = 20\,000 \text{ data blocks} @@ fifty records a block
+20\,000 / 500 = 40 \text{ index blocks} @@ five hundred lines a block
+40 \text{ lines on top: kept in memory} @@ 
+\text{lookup: } 1 + 1 = 2 \text{ reads} @@ one index block, one data block
+\htmlClass{new}{\text{whole pass in order: } 20\,000 \text{ reads}} @@ one per block, in sequence
+  </pre>
+  <p data-pid="66be23">From here on, a <i>thin index</i> holds one key per block, not one per record: the records inside a block are already in order. A new part that belongs in a full block goes to an <i>overflow</i> block chained from its home block. Each link of the chain is one more read, so after many additions the file is rebuilt in one long pass.</p>
+  <p data-pid="41007f">Sorted-file technique: <b>keep the records sorted in blocks, with a thin index holding one key per block and an index of that index until the top fits in memory; a lookup costs one read per index level plus one for the data, a pass in key order costs one read per block, and records added later go to overflow blocks chained from their home block, each link a further read until the file is rebuilt.</b></p>
+  <p data-pid="243c05">The same file can be kept two ways. Sorted by key, with a thin index, it serves lookups by key. Kept in the order records arrived, with each record found by its place, it serves a log that is only ever added to and read in order.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp5.1.1</span><span class="ph understand">understand</span>What does a thin index hold, how many reads does a lookup and a whole pass cost, and why must a file with overflow blocks be rebuilt from time to time?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp52">
+  <h2 class="sthead"><span class="stno">39comp52</span>Many Keys in Each Node</h2>
+  <p data-pid="c3292b">Sarah’s shop keeps a billion orders. A block of the drive holds about five hundred keys with a pointer beside each. 39n3’s search tree, two ways at each node, would be about thirty levels deep, and each level is a read. So she puts a whole block in each node: five hundred keys, and a pointer to a child between each two.</p>
+  <pre class="lines" data-k="ember" data-label="this page: depth of a billion keys">
+\text{two ways: } \log_2 10^9 \approx 29.9 @@ about thirty reads
+\text{full nodes: } \log_{500} 10^9 \approx 3.3 @@ four levels
+\text{half full: } 10^9/250 = 4 \cdot 10^6 \text{ leaves} @@ the worst the rules allow
+4 \cdot 10^6 \to 16\,000 \to 64 \to 1 @@ each level over 250
+\htmlClass{new}{\text{still four levels}} @@ logs to a large base (17g4)
+  </pre>
+  <p data-pid="c65ee3">From here on, a <i>wide-node tree</i> is a search tree whose every node fills a block and, but for the top, holds between half of b and b children, with every leaf at the same depth. To add a key, go down to its leaf and put it in. If the leaf now holds one too many, split it into two halves and pass the middle key up to the parent; if the parent overfills, split it too. Only a split of the top adds a level, so the tree grows at the top and every leaf stays at one depth.</p>
+  <p data-pid="2853a3">Wide-node technique: <b>a search tree whose nodes fill a block and hold between b/2 and b children each keeps all its leaves at one depth, at most about log to the base b/2 of n; a search costs one read a level, and an addition that overfills a node splits it and passes the middle key up, growing the tree only at the top.</b></p>
+  <p data-pid="a5e98e">Keep the top three levels in memory, about 16 000 blocks, and a lookup reads one leaf. If the records live only in the leaves, and each leaf points to the next, a search for every order of one week goes down once and walks along the leaves. Keys that arrive in rising order all land in the rightmost leaf, so many writers queue at one block; writing each key’s digits backwards spreads them across the leaves, at the price of every search for a range.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp5.2.1</span><span class="ph understand">understand</span>Why does a tree with many keys in each node need so few reads, and how does a split keep every leaf at the same depth?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp53">
+  <h2 class="sthead"><span class="stno">39comp53</span>A Table That Grows a Bucket at a Time</h2>
+  <p data-pid="620f1e">Claire keeps a table of slots, 39n4’s, on a drive, each slot a block that holds four keys. When it fills, 39n1’s doubling would scramble every key again and move almost all of them. Instead she reads each scramble as a row of bits and lets the last few bits choose the slot, one more bit when a slot needs to split.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one bucket splits">
+d = 2:\ 4 \text{ pointers, by the last two bits} @@ a table kept in memory
+\text{bucket } {\scriptstyle 10}:\ \ldots010,\ \ldots110,\ \ldots110,\ \ldots010 @@ full
+\text{add } \ldots110:\ \text{split by the third bit} @@ 
+d = 3:\ 8 \text{ pointers, most in pairs} @@ the pointers double, not the keys
+\htmlClass{new}{{\scriptstyle 010}: 2 \text{ keys},\ \ {\scriptstyle 110}: 3 \text{ keys}} @@ only five keys moved
+  </pre>
+  <p data-pid="dad8c7">From here on, a <i>growing hash file</i> sends each key to a bucket by the last few bits of its scramble. A second kind keeps no table of pointers: it splits buckets 0, 1, 2, ... in turn, whichever one overflowed, and lets a full bucket chain an overflow block until its turn comes. With 2ⁱ buckets at the start of a round and the first s of them already split, a key goes to the remainder of its scramble on 2ⁱ (4j7), or on 2ⁱ⁺¹ if that remainder is below s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: splitting in turn, i = 2, s = 1">
+12:\ 12 \bmod 4 = 0 < 1 \Rightarrow 12 \bmod 8 = 4 @@ bucket 0 is split: go to 4
+\htmlClass{new}{13:\ 13 \bmod 4 = 1 \not< 1 \Rightarrow 1} @@ bucket 1 not yet split
+  </pre>
+  <p data-pid="363fad">Growing-hash technique: <b>send each key to a bucket by the last d bits of its scramble; when a bucket overflows, split it alone by one more bit, doubling a table of pointers if needed, or split buckets in a fixed turn and read each address as the remainder on 2ⁱ, or on 2ⁱ⁺¹ for buckets already split; a lookup costs about one read, and each step of growth moves the keys of one bucket only.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp5.3.1</span><span class="ph understand">understand</span>How does a hash file on a drive grow without scrambling every key again, and what does one more bit of the scramble do?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp54">
+  <h2 class="sthead"><span class="stno">39comp54</span>Pieces That Merge Like Carries</h2>
+  <p data-pid="5ee0bf">Jean keeps a sorted list of words and finds any word by halving (39l1). The list is built once, by sorting. To add one word she would have to shift half the list along, and a million additions would cost about half a million million moves.</p>
+  <p data-pid="bf7ba1">Instead she keeps several sorted lists, of sizes that are powers of two. A new word is a list of one. Whenever two lists have the same size, she merges them, in one pass, into one list twice as long: the carry of adding in columns (4i12), done in twos (4i14).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s lists">
+n = 11 = 1011_2:\ \ 8,\ 2,\ 1 @@ a list for each 1
+\text{add one: } 1 + 1 \to 2 @@ carry
+2 + 2 \to 4 @@ carry again
+\htmlClass{new}{n = 12 = 1100_2:\ \ 8,\ 4} @@ the sizes follow the bits
+  </pre>
+  <p data-pid="2849e1">Carry-merge technique: <b>to let a structure built once take additions, keep separate pieces whose sizes are the powers of two in n written in twos; an addition starts a piece of one and merges equal pieces like carries, so each item is merged at most log₂ n times, n additions cost about n log₂ n moves, and a question is asked of each of at most log₂ n + 1 pieces and the answers combined.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: a million words">
+\text{merges per word} \le \log_2 10^6 \approx 20 @@ each merge doubles its list
+\text{halving in } 20 \text{ lists: } \le 20 \times 20 @@ about 400 looks
+\htmlClass{new}{\text{against } 20 \text{ looks in one list}} @@ the price of cheap additions
+  </pre>
+  <p data-pid="99c726">Like 39n1’s doubling list, one addition may cost a merge of half the words, and the total is what stays small. The answers must combine: “is the word there” is the either of the pieces’ answers, and “the nearest word” is the nearest of their nearest.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp5.4.1</span><span class="ph understand">understand</span>Why are the sizes of the pieces the bits of the count written in twos, and how many times can one item be merged?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp55">
+  <h2 class="sthead"><span class="stno">39comp55</span>Writes Gathered and Merged in Levels</h2>
+  <p data-pid="87337b">Mike’s weather stations send thousands of readings a second. In a wide-node tree each reading would land in a leaf somewhere on the drive: one read and one write of a block for every reading. Instead he gathers readings in memory, sorted, and when memory is full writes them out as one sorted run with a thin index (39comp51), in one long pass.</p>
+  <p data-pid="3f7854">Runs pile up. Following the carry-merge technique with ten in place of two, whenever ten runs of one size gather, he merges them into one run ten times larger. A reading that is changed is written again; a removal is written as a marker; the newest copy wins when runs merge.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a million in memory, a billion in all">
+10^6 \to 10^7 \to 10^8 \to 10^9 @@ runs merged ten at a time
+\log_{10}(10^9 / 10^6) = 3 \text{ merges} @@ each reading rewritten three times
+\text{always in long passes} @@ no block is written alone
+\htmlClass{new}{\text{lookup: memory, then up to } 9 \text{ runs a level}} @@ the newest first
+  </pre>
+  <p data-pid="ec3706">Merge-in-levels technique: <b>gather writes in memory, write them out as one sorted run when memory fills, and merge r runs of one size into one run r times larger; with memory for M entries and n in all, each entry is rewritten about log_r(n/M) times, always in long passes, while a lookup looks first in memory and then may check a run at every level.</b></p>
+  <p data-pid="03f0fb">Writes become cheap and lookups dearer. A small sieve of bits kept for each run, which 39comp7 builds, says most of the time that a run cannot hold the key, so most runs are never read. A wide-node tree whose nodes keep a buffer of writes for their children, passed down in batches, makes the same trade inside one tree.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp5.5.1</span><span class="ph understand">understand</span>How does gathering writes in memory and merging runs in levels make writing cheap, and what does it cost a lookup?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp56">
+  <h2 class="sthead"><span class="stno">39comp56</span>A Least and a Greatest for Each Run of Blocks</h2>
+  <p data-pid="7e9e46">Mike’s readings arrive in time order and are added to the end of the file, so the time of a reading rises with its place in the file. A wide-node tree on the time would hold a key for every reading. Instead he keeps, for each run of a hundred blocks, only the earliest and latest time in it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: ten million blocks">
+10^7 / 100 = 10^5 \text{ pairs} @@ small enough to keep in memory
+\text{one hour asked: check every pair} @@ 10⁵ looks in memory
+\text{runs whose span meets the hour: a few} @@ 
+\htmlClass{new}{\text{read a few hundred blocks, not } 10^7} @@ everything else is skipped
+  </pre>
+  <p data-pid="a898f9">Least-greatest technique: <b>keep for each run of blocks only the least and greatest value of a column in it; a test for values in an interval need read only the runs whose span meets the interval, which skips almost every block when the column rises with place in the file, and none when its values are scattered.</b></p>
+  <p data-pid="9c845d">The summary is tiny and cheap to keep: an addition at the end changes only the last pair. But it is only as good as the order of the file. A column such as the station’s name, scattered through every run, gives every run a span from the first name to the last, and every block is read.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp5.6.1</span><span class="ph understand">understand</span>What does a least and a greatest for each run of blocks let a search skip, and on what kind of column does it skip nothing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp57">
+  <h2 class="sthead"><span class="stno">39comp57</span>An Index on Some Rows, or on a Worked-Out Value</h2>
+  <p data-pid="b3a243">Sarah’s shop has a hundred million orders, and one in a hundred is still open. The packers ask only about open orders. An index on every order holds a hundred million entries; an index on open orders alone holds a million.</p>
+  <pre class="lines" data-k="ember" data-label="this page: an index on open orders">
+10^8 \text{ entries: } 2 \cdot 10^5 \text{ leaves} @@ five hundred a leaf
+10^6 \text{ entries: } 2000 \text{ leaves} @@ one in a hundred kept
+\log_{500} 100 \approx 0.74 @@ levels saved
+\htmlClass{new}{\text{a hundredth the size, under one level shorter}} @@ 
+  </pre>
+  <p data-pid="56fd20">From here on, an index on <i>some rows</i> holds only the rows that pass a fixed test, and an index on a <i>worked-out value</i> sorts the rows by f(row), such as an email address turned to small letters, in place of a column. An order closed today leaves the first index and an order added already closed never touches it. But a query can use it only if its own test makes sure the row is open; and an index on the small-letter address serves a query that asks for the small-letter address, not one that asks for the address as typed.</p>
+  <p data-pid="c89cb7">Some-rows technique: <b>an index on only the rows that pass a test, or on a value worked out from each row, holds a share s of the entries and costs a share s of the upkeep, but its height falls only by log_b(1/s) levels; it serves a query only when the query’s test makes sure of the index’s test, or names the same worked-out value.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp5.7.1</span><span class="ph understand">understand</span>Why does indexing a small share of the rows save far more room than height, and when can a query use such an index?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp58">
+  <h2 class="sthead"><span class="stno">39comp58</span>Tests an Index Can Serve</h2>
+  <p data-pid="b80f68">Randy’s order table has an index sorted on the order date. He asks for every order placed in 2025, first as “the year of the date is 2025”. The index cannot help: it is sorted by date, not by year of date, and the computer must work out the year of every row. Written as an interval of the date, the same question goes down the tree once and walks the leaves.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the same test, two ways">
+\text{year}(d) = 2025 @@ every row read
+d \ge \text{1 Jan 2025 and } d < \text{1 Jan 2026} @@ one interval of d
+1.2\,p > 60 \to p > 50 @@ move the factor across
+\text{name starts with “Ga”} @@ one interval
+\htmlClass{new}{\text{name contains “ez”}:\ \text{every row read}} @@ matches lie scattered
+  </pre>
+  <p data-pid="a22319">From here on, a test is <i>servable</i> by a sorted index when the rows it picks form one interval of the index’s order. Found by the index, k rows cost about log_b n reads plus k over the rows a block holds; found by reading everything, they cost every block.</p>
+  <p data-pid="a2fb1a">Stand-alone technique: <b>a test can be served by an index sorted on a column when it can be rewritten with the column alone on one side and a value fixed for the query on the other, so that the rows it picks form one interval of the sorted order; an index sorted on several columns, first by one and then by the next, serves tests that fix the first columns and bound the next one, and no others.</b></p>
+  <p data-pid="8cce74">An index on surname then first name is a telephone book: it finds everyone with one surname, or with one surname and one first name, but not everyone with one first name, who is scattered through the book. A test that ors two columns needs an index on each and a merge of what they find.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp5.8.1</span><span class="ph understand">understand</span>When can a sorted index serve a test, and why does an index on several columns serve a test on its first column but not on its second alone?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp59">
+  <h2 class="sthead"><span class="stno">39comp59</span>Moves to Watch Out For</h2>
+  <p data-pid="7ee37d">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a two-way search tree on a drive will do}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; each level is a read: about thirty for a billion keys, against four (39comp52)
+\text{an index on }(a, b)\text{ serves a test on } b\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the index is sorted by a first; the rows with one b are scattered (39comp58)
+\text{year}(d) = y \text{ uses the index on } d\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the column is wrapped in a worked-out value; rewrite the test as an interval of d (39comp58)
+\text{index a hundredth of the rows: } 100\times \text{ faster}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a hundredth the size, but under one level shorter (39comp57)
+\text{least and greatest per run, on any column}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it skips runs only when the values rise with place in the file (39comp56)
+\text{merge each new item into one sorted list}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but costs a move per item already there; merge pieces like carries (39comp54)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp5.9.1</span><span class="ph understand">understand</span>Which move above wraps the column in a worked-out value, and how is such a test rewritten so a sorted index can serve it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">39·comp5.10.1</span><span class="tagq">do</span>Take a test that wraps an indexed column in a worked-out value, rewrite it so that the column stands alone, and count the block reads before and after for a table of your choosing.</div>
+  <div class="chq"><span class="chid">39·comp5.10.2</span><span class="tagq">make</span>Make a growing hash file of your own with small buckets, add keys until the table of pointers has doubled twice, and show which keys moved at each split.</div>
+  <div class="chq"><span class="chid">39·comp5.10.3</span><span class="tagq">converse</span>Every test that picks one interval of a sorted column can be served by an index on it. Decide whether every test an index can help with picks one interval, and say what the index must do for a test that picks several.</div>
+  <div class="chq"><span class="chid">39·comp5.10.4</span><span class="tagq">edge</span>Let every key arrive in rising order. Say what happens to a wide-node tree, to runs merged in levels and to a least and greatest per run of blocks, and which of them gains.</div>
+  <div class="chq"><span class="chid">39·comp5.10.5</span><span class="tagq">open</span>No layout seems best at once for reads, for writes and for room. Choose two layouts from this page, say what each gives up, and say what you would have to show to be sure that no layout gives up less.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r39comp4.html">← 39·comp4 · how does a computer solve the flow equations?</a><a href="r39comp6.html">39·comp6 · how does a computer find a word in a book? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="e37ad9">A sorted file with a thin index is an <b>indexed sequential</b> file, kept by <b>ISAM</b>, the <b>indexed sequential access method</b>; the thin index is a <b>sparse index</b>, the overflow blocks an <b>overflow area</b>. IBM’s <b>VSAM</b> keeps the sorted kind as a <b>key-sequenced data set</b> (KSDS) and the arrival-order kind as an <b>entry-sequenced data set</b> (ESDS); the program layer that reads and writes such files is an <b>access method</b>. The wide-node tree is a <b>B-tree</b>, b its <b>order</b> or <b>branching factor</b>; the kind with records only in the leaves, chained in order, is a <b>B+ tree</b>, and the written-backwards key a <b>reverse key index</b>. The growing hash file with a table of pointers is <b>extendible hashing</b>, d the <b>global depth</b> and each bucket’s own count of bits its <b>local depth</b>; splitting in turn is <b>linear hashing</b>, s its <b>split pointer</b>. Merging pieces like carries is the <b>logarithmic method</b> of <b>dynamization</b>, and questions whose answers combine are <b>decomposable searching problems</b>. Writes merged in levels make a <b>log-structured merge-tree</b> (LSM tree): the sorted store in memory is a <b>memtable</b>, a run an <b>SSTable</b>, merging <b>compaction</b>, and the removal marker a <b>tombstone</b>; the tree with buffers in its nodes is a <b>fractal tree index</b>. A least and greatest per run of blocks is a <b>block range index</b> (BRIN), a <b>min-max index</b> or a <b>zone map</b>. An index on some rows is a <b>partial index</b> or <b>filtered index</b>; on a worked-out value, an <b>expression index</b> or <b>function-based index</b>. A servable test is <b>sargable</b>, from <b>search argument</b>; an index on several columns is a <b>composite index</b>, and reading everything is a <b>full table scan</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="256a62">IBM offered ISAM with its System/360 machines in the 1960s, and VSAM in the early 1970s. Rudolf Bayer and Edward McCreight devised the B-tree at Boeing about 1970 and published it in 1972; Douglas Comer’s survey of 1979 spread the name B+ tree. Ronald Fagin, Jürg Nievergelt, Nicholas Pippenger and H. Raymond Strong published extendible hashing in 1979, and Witold Litwin linear hashing in 1980. Jon Bentley set out the logarithmic method in 1979 and, with James Saxe, in 1980. Patrick O’Neil, Edward Cheng, Dieter Gawlick and Elizabeth O’Neil published the LSM tree in 1996. Michael Stonebraker argued for partial indexes in 1989. The word sargable comes from the System R work at IBM described by Patricia Selinger and colleagues in 1979. Block range indexes reached the PostgreSQL database in 2016.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

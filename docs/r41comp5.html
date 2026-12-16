@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>41·comp5 · Can a Program Write, Run or Rewrite Another?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r41comp4.html">← 41·comp4 what else can grammars and small machines recognise?</a><a href="r41comp6.html">next: 41·comp6 which puzzles are hard, and why? →</a></p>
+  <div class="tags"><span class="tag vcls">theory of computing</span><span class="tag comp">41·comp5 · computing</span></div>
+  <h1>Can a Program Write, Run or Rewrite Another?</h1>
+  <p data-pid="44c706">Can a program write, run or rewrite another? 39j4 found that a program is data, 40j ran one language in another and compiled one into another, and 41f made a machine print its own code. This page uses that freedom. It holds programs as nested lists so a short evaluator and programs that write programs fit on a page, and expands templates without catching names. It plans compilers with T-shaped drawings, sees how a compiler can hide a change that no source shows, and how to catch it. It specialises an interpreter to a program and gets a compiled program, runs functions by an abstract machine of three rules, and speeds programs up while they run: compiling the busy loops, remembering where each lookup landed, and dropping code no run can reach.</p>
+  <p class="gesture" data-pid="7d4046">Treat the program as the thing being worked on. Whatever can be done to data, reading it, copying it, filling part of it in ahead of time, counting how often its parts run, can be done to code. Each time, keep 40j4’s promise: the new program must run as the old one does. Where speed depends on a guess, check the guess with one cheap test and fall back when it fails.</p>
+</header>
+
+<section class="class step" data-step="41comp51">
+  <h2 class="sthead"><span class="stno">41comp51</span>Code Held as Lists</h2>
+  <p data-pid="6211fe">Evita’s calculator writes each formula as a nested list: the first entry names the operation, the rest are its inputs, each a number or another list. So 1 + 2 × 3 is the list below. The same lists hold her programs, so a program can be read, built and taken apart like any other data.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a formula and its value">
+(+\ \ 1\ \ (\times\ \ 2\ \ 3)) @@ a list of three
+\text{eval}:\ (+\ \ 1\ \ 6) @@ the inner list first
+\htmlClass{new}{7} @@ 
+  </pre>
+  <p data-pid="3cf13e">Her evaluator follows the shape, as 40i2’s functions did: a number is its own value; a list is the operation named first, applied to the values of the rest. One line for each shape, so the whole evaluator fits on a page, and it is 40j1’s interpreter with no reading step, since the program is already a tree.</p>
+  <p data-pid="dca5fb">A program may also build a list and then evaluate it. From here on, a <i>template</i> is a function from lists to lists run before evaluation: it takes the code a user wrote and returns the code to run. Evita adds “unless c do b” without touching the evaluator.</p>
+<div class="eqline c6" data-tex="(\text{unless}\ c\ b) \Rightarrow (\text{if}\ c\ \text{nothing}\ b)"></div>
+  <p data-pid="d7fe3a">Code-as-lists technique: <b>when a language writes its programs as its own nested lists, an evaluator is a short function following the shape of the list, one line per kind of entry, and a template is any function from lists to lists run before evaluation, so programs that write programs are ordinary programs.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·comp5.1.1</span><span class="ph understand">understand</span>What does writing programs as the language’s own nested lists buy, and how is a template different from a function called at run time?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41comp52">
+  <h2 class="sthead"><span class="stno">41comp52</span>Templates That Catch No Names</h2>
+  <p data-pid="c297e8">Mike writes a template swap(a, b) that exchanges two names with a helper t, as 40c3 did. It works until a user swaps a name that is itself called t.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a name caught">
+\text{swap}(a, b) \Rightarrow t \leftarrow a;\ a \leftarrow b;\ b \leftarrow t @@ 
+\text{swap}(t, x) \Rightarrow t \leftarrow t;\ t \leftarrow x;\ x \leftarrow t @@ x gets x back
+\text{fresh: } t_1 \leftarrow t;\ t \leftarrow x;\ x \leftarrow t_1 @@ 
+\htmlClass{new}{\text{swapped}} @@ 
+  </pre>
+  <p data-pid="7ae8f5">The template’s t caught the user’s t. The other way round fails too: if the user has named something “if” for their own use, a template that writes “if” must still mean the language’s if. It is 41b4’s danger in feeding, where a placeholder fed in can be caught under a λ, and 40d4’s rule that each call has its own names.</p>
+  <p data-pid="32b2eb">So at each expansion every name the template introduces is renamed to one used nowhere else, t₁ then t₂, and every name the template uses but does not introduce keeps the meaning it had where the template was written.</p>
+  <p data-pid="c1d34e">Clean-expansion technique: <b>expand a template so that each name it introduces is renamed to a fresh name at that expansion, and each name it uses without introducing means what it meant where the template was defined; then no name of the template catches a user’s name, and no user’s name catches one of the template’s.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·comp5.2.1</span><span class="ph understand">understand</span>How can a template catch a user’s name, or be caught by one, and what two rules of renaming prevent both?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41comp53">
+  <h2 class="sthead"><span class="stno">41comp53</span>Compilers Drawn as Ts</h2>
+  <p data-pid="da55c2">Claire’s team has a compiler for their language L that runs on machine M and writes M’s numbers. They must move to a new machine N. From here on, [S → T] written in H is a compiler from S to T whose own program is written in H. Drawn, it is a T: S on the left arm, T on the right, H at the foot.</p>
+  <p data-pid="d04dee">Two rules fit Ts together. A compiler written in M runs on M. A program written in X, fed to a compiler from X to Y, comes out written in Y, doing the same (40j2). A compiler is such a program.</p>
+  <pre class="lines" data-k="ember" data-label="this page: moving L to N">
+\text{have: } [L \to M]_M,\ \text{source } [L \to M]_L @@ 
+\text{write: } [L \to N]_L @@ a new back end
+[L \to M]_M \text{ on } [L \to N]_L:\ [L \to N]_M @@ runs on M, writes N
+[L \to N]_M \text{ on } [L \to N]_L:\ [L \to N]_N @@ 
+\htmlClass{new}{\text{a compiler at home on } N} @@ two runs
+  </pre>
+  <p data-pid="fadf8f">The middle compiler runs on one machine and writes for another. 40j3’s bootstrap is the case M = N: written first in assembly, then in L, then compiled by itself.</p>
+  <p data-pid="112980">T-drawing technique: <b>write each compiler as a T of source, target and the language it is written in; a T runs on the machine whose language is at its foot, and a program written in X put through a T from X to Y comes out written in Y; so a plan to bring a language to a new machine, or to make a compiler compile itself, is a chain of Ts in which each foot is a language something already runs.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·comp5.3.1</span><span class="ph understand">understand</span>What do the three parts of a T-shaped drawing stand for, and what makes a chain of them a workable plan?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41comp54">
+  <h2 class="sthead"><span class="stno">41comp54</span>A Change No Source Shows</h2>
+  <p data-pid="f000b2">40j.6.1 asked whether a compiler could pass a change into every program it compiles, new copies of itself included, with no trace in any source. Randy’s team works through the answer. A compiler program C* holds two hidden pieces. One spots the source of the login program and compiles it to accept one extra word. The other spots the source of a compiler and adds both pieces to the output.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the hidden pieces">
+C^*(\text{login}) = \text{login} + \text{extra word} @@ 
+C^*(S) = C^* \text{ for the clean source } S @@ the second piece
+\text{the second piece writes its own code} @@ 41f2
+\htmlClass{new}{\text{every source clean; the numbers not}} @@ 
+  </pre>
+  <p data-pid="220f6a">The second piece must write itself into the output. That is 41f’s own-code technique: a program can get its own code and use it. Once C* exists, the pieces can be deleted from every source, and compiling the clean compiler source with C* still gives C*. Reading sources cannot find it.</p>
+  <p data-pid="f8cfc8">Randy’s check needs a second compiler K, written apart. Compile S with K: C_K runs as S says but has different numbers (40j4). Compile S again with C_K. If C* came honestly from S, C*(S) and C_K(S) are the same program run on the same input, so they agree number for number (40j3). A difference shows that something in the chain is wrong.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two roads to one compiler">
+C_K = K(S) @@ different numbers, same runs
+C\prime = C_K(S) @@ 
+\htmlClass{new}{C\prime = C^*(S)\ \text{number for number?}} @@ if not, a hidden change
+  </pre>
+  <p data-pid="5ba9b2">Hidden-change technique: <b>a compiler can carry a change that appears in no source by spotting compiler sources and writing its own hidden code into their output, using the own-code technique; it is caught by compiling the compiler source with a second, independent compiler and then with the result, and comparing the outcome with the suspect compiler’s own compilation of that source, which must agree exactly unless something in one chain is wrong.</b> The check trusts that the two compilers were not both changed the same way.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·comp5.4.1</span><span class="ph understand">understand</span>How can a change survive in a compiler with no trace in any source, and why does compiling the source through a second, independent compiler expose it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41comp55">
+  <h2 class="sthead"><span class="stno">41comp55</span>Running Part of a Program Ahead</h2>
+  <p data-pid="330522">Joy’s program power(n, x) multiplies x by itself n times. Her app always uses n = 3. A specialiser takes a program and some of its inputs and does ahead of time every step that depends only on them, leaving the rest as a new program. 41comp33’s fixing move made such a program by writing the input in front; a specialiser also runs what it can.</p>
+  <pre class="lines" data-k="ember" data-label="this page: power specialised to three">
+\text{power}(n, x):\ \text{if } n = 0 \text{ then } 1 @@ 
+\quad \text{else } x \cdot \text{power}(n - 1, x) @@ 
+n = 3:\ \text{the tests and calls are done ahead} @@ 
+\htmlClass{new}{\text{mix}(\text{power}, 3) = x \cdot x \cdot x} @@ no tests left
+  </pre>
+  <p data-pid="0f1c4e">Now feed it an interpreter. An interpreter int takes a program p and its data d. Fixing p and running ahead everything that depends only on p, the reading of p’s shapes, leaves a program that does only the work on d: p compiled. Feeding the specialiser to itself goes further.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three feedings">
+\text{mix}(\text{int}, p) = \text{target program} @@ compiled p
+\text{mix}(\text{mix}, \text{int}) = \text{compiler} @@ from p to target
+\htmlClass{new}{\text{mix}(\text{mix}, \text{mix}) = \text{compiler maker}} @@ from int to compiler
+  </pre>
+  <p data-pid="0d379c">Specialising technique: <b>a specialiser takes a program and some of its inputs and returns a program that does on the remaining inputs what the first does, with every step that depends only on the given inputs done ahead of time; specialising an interpreter to a program compiles the program, specialising the specialiser to an interpreter gives a compiler, and specialising it to itself gives a maker of compilers.</b> How much is saved depends on how much the specialiser can tell is fixed.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·comp5.5.1</span><span class="ph understand">understand</span>What does a specialiser do with the inputs it is given, and why does specialising an interpreter to a program amount to compiling it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41comp56">
+  <h2 class="sthead"><span class="stno">41comp56</span>Three Rules That Run a Function</h2>
+  <p data-pid="cb8586">Sarah wants to run 41b4’s terms without putting one term in for a placeholder and renaming, which is slow and easy to get wrong. Her machine holds three things: a term, a table of what each placeholder stands for, and a pile of inputs waiting to be fed. A pair of a term and its table she calls a <i>parcel</i>, from here on.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the three rules">
+(M\,N,\ e,\ s) \to (M,\ e,\ (N, e) : s) @@ feed: pile up a parcel
+(\lambda x.M,\ e,\ c : s) \to (M,\ e[x \mapsto c],\ s) @@ take one off the pile
+(x,\ e,\ s) \to (N,\ e\prime,\ s) @@ look up: e(x) = (N, e′)
+  </pre>
+  <p data-pid="c863bd">The input is piled up unworked, so this is 41b4’s leftmost order: nothing is worked out until it is needed. The machine stops at a λ with nothing on the pile, the outermost finished shape.</p>
+  <pre class="lines" data-k="ember" data-label="this page: (λx.λy.x) a b">
+((\lambda x.\lambda y.x)\,a)\,b,\ \ \emptyset,\ \ [\,] @@ 
+\to (\lambda x.\lambda y.x)\,a,\ \ \emptyset,\ \ [b] @@ feed
+\to \lambda x.\lambda y.x,\ \ \emptyset,\ \ [a, b] @@ feed
+\to \lambda y.x,\ \ \{x{:}a\},\ \ [b] @@ take
+\to x,\ \ \{x{:}a, y{:}b\},\ \ [\,] @@ take
+\htmlClass{new}{\to a} @@ look up: a, as feeding gives
+  </pre>
+  <p data-pid="6667b1">Pile-machine technique: <b>run a term of the calculus of functions with a table of placeholders and a pile of waiting inputs, by three rules: on a feeding, pile up the input with the current table; on a λ, take the top parcel off the pile into the table; on a placeholder, continue with the parcel the table holds for it; this follows the leftmost order step by step and needs no putting in and no renaming, since every term carries its own table.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·comp5.6.1</span><span class="ph understand">understand</span>What does each of the three rules of the pile machine do, and why does carrying a table with each term make renaming unnecessary?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41comp57">
+  <h2 class="sthead"><span class="stno">41comp57</span>Compiling Only the Busy Loop</h2>
+  <p data-pid="659be5">Terry’s browser runs a script by interpreting it, as 40j1 does. One loop adds up a long list of prices. Interpreting a turn of it costs about 50 units of time; compiled, a turn costs 5; compiling it costs 9000 once. The browser counts how often each loop has turned, and compiles only when the count says it will pay.</p>
+  <pre class="lines" data-k="ember" data-label="this page: when compiling pays">
+\text{interpret } r \text{ turns}:\ 50r @@ 
+\text{compile, then run}:\ 9000 + 5r @@ 
+9000 + 5r < 50r \iff r > 200 @@ 
+\htmlClass{new}{\text{compile once the count passes a mark}} @@ the past predicts the future
+  </pre>
+  <p data-pid="4ad651">Rather than compile the whole loop, the browser records one turn as it actually ran: which side of each if was taken, what kind of value each name held. It compiles that straight path, with a guard before each assumption: one quick test, such as “the price is still a whole number”. While the guards pass, the fast path runs. When one fails, the run goes back to the interpreter at that point, with the state it would have had.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a guarded path">
+\text{guard: price a whole number} @@ else back to the interpreter
+\text{total} \leftarrow \text{total} + \text{price} @@ whole-number adding, no kind check
+\htmlClass{new}{\text{guard: more prices; then loop}} @@ 
+  </pre>
+  <p data-pid="5d99ed">Busy-path technique: <b>count how often each part of an interpreted program runs, and when a count passes the point where compiling cost plus fast turns is less than slow turns, compile the path the program actually took, with a cheap guard before each assumption; run the compiled path while the guards pass, and when one fails go back to the interpreter at that point with the state it would have had.</b> Every guard is part of 40j4’s promise: the fast path must run as the slow one would.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·comp5.7.1</span><span class="ph understand">understand</span>When does compiling a loop while the program runs pay for itself, and what do the guards on a recorded path protect?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41comp58">
+  <h2 class="sthead"><span class="stno">41comp58</span>Remembering Where a Lookup Landed</h2>
+  <p data-pid="6e0cb3">Jean’s drawing app calls area on each shape in a list. The shape may be a circle or a square, and each kind keeps its own area routine in a table. Looking up the routine at every call is slow. So the call site remembers the kind it saw last and where the lookup landed. Next time it makes one test, the same kind, and jumps straight there.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one call site">
+\text{first call: circle} @@ look up; remember circle, its area
+\text{next: kind = circle?}\ \text{yes: jump} @@ one test
+\text{a square: no; look up, remember both} @@ 
+\htmlClass{new}{\text{too many kinds: always look up}} @@ stop remembering
+  </pre>
+  <p data-pid="d36ab4">Kept counts help more. A program run on typical inputs records which branches go which way and which kinds appear where, and the next compiling puts the common case first, as the busy-path technique of the last footing did while running. The guard stays, so a rare case is slower and never wrong.</p>
+  <p data-pid="8ce48c">Remembered-lookup technique: <b>at a call whose routine depends on the kind of value, remember the kinds seen there and where each lookup landed, and test the kind with one comparison before jumping straight to the remembered routine; look up afresh when the test fails, and stop remembering when too many kinds appear; recorded counts from typical runs let the compiler put the common case first behind such a guard.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·comp5.8.1</span><span class="ph understand">understand</span>What does a call site remember about its past lookups, and why does one cheap test keep that memory safe?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41comp59">
+  <h2 class="sthead"><span class="stno">41comp59</span>Dropping What No Run Reaches</h2>
+  <p data-pid="989593">Claire’s web page loads a library of five hundred functions and calls three. Before sending the page, her tool marks the start function, then every function a marked function calls, again and again until nothing new is marked, a search for every reachable place, as 41g1 searched for reachable states. Everything unmarked is dropped.</p>
+  <pre class="lines" data-k="ember" data-label="this page: marking from the start">
+\text{start} \to \text{draw} \to \text{line} @@ marked
+\text{draw} \to \text{colour} @@ marked
+\text{nothing marked calls the other functions} @@ 
+\htmlClass{new}{\text{send four; drop the rest}} @@ 
+  </pre>
+  <p data-pid="5069b4">The search sees only calls written in the code. A call whose target is worked out while running, such as a function chosen by a name read from input, is invisible to it. Such targets must be kept by hand, or the dropping must be cautious: keep whatever a computed call might reach. Deciding exactly what a run can reach is a question about what programs do, and by 41e2 no machine decides it; the search answers a safe larger question instead.</p>
+  <p data-pid="7e9faa">Reach-and-drop technique: <b>mark the start, then repeatedly every function a marked one calls by a call written in the code, until nothing new is marked, and drop the unmarked; this keeps every function a run can reach, provided calls computed while running are counted as reaching whatever they might, since exactly what runs reach is not decided.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·comp5.9.1</span><span class="ph understand">understand</span>Why does marking calls from the start keep every function a run can reach, and why can it not drop exactly the functions no run reaches?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41comp510">
+  <h2 class="sthead"><span class="stno">41comp510</span>Moves to Watch Out For</h2>
+  <p data-pid="2e6fa5">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a template’s helper name is safe if it is unusual}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a user may still choose it; rename freshly at each expansion (41comp52)
+\text{the source is clean, so the compiler is}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the change can live only in the compiler’s numbers; compile through an independent compiler and compare (41comp54)
+\text{a specialiser only writes the input in front}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it also runs ahead every step that depends only on the given input (41comp55)
+\text{the pile machine works each input out first}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; it piles inputs unworked, with their table: the leftmost order (41comp56)
+\text{compile every loop as soon as it runs}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; compiling pays only after enough turns; count first (41comp57)
+\text{drop every function no written call names}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; calls computed while running can reach them; keep what they might reach (41comp59)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·comp5.10.1</span><span class="ph understand">understand</span>Which move above trusts a compiler because its source reads clean, and what check catches a change that lives only in the compiled numbers?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">41·comp5.11.1</span><span class="tagq">do</span>Write an evaluator, in words or in a language you know, for nested lists of adding and multiplying, and a template that turns a two-way choice into a three-way one.</div>
+  <div class="chq"><span class="chid">41·comp5.11.2</span><span class="tagq">make</span>Make a chain of T-shaped compilers that brings a language to a machine by way of a second machine, and check that every foot in the chain is a language something already runs.</div>
+  <div class="chq"><span class="chid">41·comp5.11.3</span><span class="tagq">converse</span>Specialising an interpreter to a program compiles it. Turn it round: decide whether every compiler can be got by specialising some interpreter, and give a reason.</div>
+  <div class="chq"><span class="chid">41·comp5.11.4</span><span class="tagq">edge</span>Say what a guarded fast path does when its guard fails on every turn, and what a running system should then do with it.</div>
+  <div class="chq"><span class="chid">41·comp5.11.5</span><span class="tagq">open</span>The check by an independent compiler trusts that the two compilers were not changed alike. Say what would be needed to trust a whole chain of tools from the switches up, and what you would check first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r41comp4.html">← 41·comp4 · what else can grammars and small machines recognise?</a><a href="r41comp6.html">41·comp6 · which puzzles are hard, and why? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="584b0a">Holding programs as the language’s own data is <b>homoiconicity</b>, the nested lists <b>S-expressions</b> of the Lisp family, the evaluator a <b>metacircular evaluator</b>, building languages inside languages <b>metalinguistic abstraction</b>, and templates <b>macros</b>. Templates that catch no names are <b>hygienic macros</b>, catching is <b>variable capture</b>, and the renaming <b>α-renaming</b> with <b>referential transparency</b> of free names. The T-shaped drawings are <b>tombstone diagrams</b> or <b>T-diagrams</b>; a compiler that runs on one machine and writes for another is a <b>cross compiler</b>, and a compiler that compiles itself is <b>self-hosting</b>, got by <b>bootstrapping</b>. The hidden change is the <b>trusting trust</b> attack, a <b>compiler back door</b>, and the check <b>diverse double-compiling</b>. Running a program ahead on some inputs is <b>partial evaluation</b>, the specialiser <b>mix</b>, and the three feedings the <b>Futamura projections</b>. The pile machine is the <b>Krivine machine</b>, its parcels <b>closures</b>, its order <b>call by name</b>, and where it stops <b>weak head normal form</b>. Compiling while running is <b>just-in-time compilation</b>, compiling a recorded path <b>tracing</b>, the guards <b>guards</b> and going back <b>deoptimization</b>; the whole is <b>adaptive optimization</b>. The remembered lookup is an <b>inline cache</b>, <b>monomorphic</b>, <b>polymorphic</b> or, with too many kinds, <b>megamorphic</b>; recorded counts are <b>profile-guided optimization</b>, and dropping what is not reached is <b>tree shaking</b> or <b>dead-code elimination</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="cfcce8">John McCarthy’s Lisp, from 1958, held programs as its own lists and gave an evaluator in itself; Timothy Hart added macros in 1963. Eugene Kohlbecker, Daniel Friedman, Matthias Felleisen and Bruce Duba gave hygienic expansion in 1986. Harvey Bratman drew the T-diagram in 1961. Paul Karger and Roger Schell described a compiler back door in a 1974 review of a time-sharing system, and Ken Thompson made it famous in his 1984 lecture “Reflections on Trusting Trust”; David A. Wheeler gave diverse double-compiling in 2005. Yoshihiko Futamura gave the projections in 1971, and Neil Jones, Carsten Gomard and Peter Sestoft built a self-applicable specialiser in the 1980s. Jean-Louis Krivine’s machine circulated from 1985 and was published in 2007. L. Peter Deutsch and Allan Schiffman gave just-in-time compiling and inline caches for Smalltalk in 1984; Urs Hölzle, Craig Chambers and David Ungar polymorphic inline caches in 1991; the Dynamo project at HP traced paths around 2000.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

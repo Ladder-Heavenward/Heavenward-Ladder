@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>49·comp12 · How Can Meaning Be Tested Word by Word?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r49comp11.html">← 49·comp11 how do you test what a sentence’s tree looks like?</a><a href="r49comp3.html">next: 49·comp3 how does a machine label every word in a sentence? →</a></p>
+  <div class="tags"><span class="tag vcls">theory of computing</span><span class="tag comp">49·comp12 · computing</span></div>
+  <h1>How Can Meaning Be Tested Word by Word?</h1>
+  <p data-pid="0b7ae1">How can meaning be tested word by word? 49g built the meaning of a sentence from the meanings of its words and took the words’ own meanings as given. This page opens the words. It tests a meaning by frames: short sentences a word must pass or fail. Frames set words in a tree of kinds, grade members and split senses, spell a meaning in a few simple words, sort verbs by the shape of their events, set out a tense as three points on a line, find the slots where “any” may stand, mark the figures of speech in a text, and find where talk changes hands and what a stressed word answers.</p>
+  <p class="gesture" data-pid="806e71">Put the word in a frame and ask a speaker whether the sentence is whole and sensible. Each frame is a yes-or-no test, like 49e1’s swap test, and what a word means is, as far as a machine can check, the list of frames it passes.</p>
+</header>
+
+<section class="class step" data-step="49comp121">
+  <h2 class="sthead"><span class="stno">49comp121</span>A Tree of Kinds, Tested by Frames</h2>
+  <p data-pid="00fd47">Joy sorts the words on a pet shop’s signs. “A terrier is a kind of dog” passes, and “a dog is a kind of terrier” fails. “A paw is part of a dog” passes, and “a paw is a kind of dog” fails. So “terrier” sits under “dog”, and “paw” hangs off “dog” by another link.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s signs">
+\text{terrier} \subseteq \text{dog} \subseteq \text{animal} @@ each word names a set (49g1)
+\text{every terrier is an animal} @@ subsets chain (2e10)
+\text{paw: part of a dog} @@ a second kind of link
+\htmlClass{new}{\text{a paw is not an animal}} @@ part-of does not pass down
+  </pre>
+  <p data-pid="c7d0b7">From here on, the <i>tree of kinds</i> of a vocabulary sets each word under the words it is a kind of. A word also carries <i>features</i>: yes-or-no tests such as alive, barks, has legs. A word carries every feature of the words above it, so the tree is stored by listing at each word only what is new there.</p>
+  <p data-pid="c35985">Kind-of technique: <b>set one word under another when the frame “every X is a Y” passes and “every Y is an X” fails; the lower word then passes every frame the upper one passes and carries all its features. Part-of and opposite are other links, tested by their own frames, and they do not pass down the tree.</b></p>
+  <p data-pid="09a566">Opposites split by a frame too. “Neither hot nor cold” is sensible: hot and cold are ends of a scale with a middle. “Neither open nor shut” is odd: open and shut cut the doors in two with nothing between. And “Randy sold the van to Jean” gives “Jean bought the van from Randy”: sell and buy are one event seen from its two ends, the turned verbs of 49f3.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp12.1.1</span><span class="ph understand">understand</span>How does a frame set one word under another in a tree of kinds, and why do features pass down the tree when part-of links do not?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49comp122">
+  <h2 class="sthead"><span class="stno">49comp122</span>Best Examples and Many Senses</h2>
+  <p data-pid="b15a00">Ask Evita for a bird and she says robin, not penguin. Both pass “a robin is a kind of bird” and “a penguin is a kind of bird”, so both are members of the set. But the robin has more of the features people list for birds.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>feature listed for “bird”</th><th>robin</th><th>penguin</th></tr>
+    <tr><th>has feathers</th><td>yes</td><td>yes</td></tr>
+    <tr><th>lays eggs</th><td>yes</td><td>yes</td></tr>
+    <tr><th>flies</th><td>yes</td><td>no</td></tr>
+    <tr><th>sings</th><td>yes</td><td>no</td></tr>
+    <tr><th>nests in trees</th><td>yes</td><td>no</td></tr>
+  </table></div>
+  <p data-pid="a78917">From here on, a <i>best example</i> of a word is a member that has most of the features listed for it. Membership stays yes or no; the features grade the members on top of it. Where the edge of a set is itself blurred, as 49g1 found for “brown”, the grade is all a speaker has.</p>
+  <p data-pid="bc2c4f">One spelling may also carry two meanings. “Bank” is land by a river and a place that keeps money. Use the word once for both: “Terry fished from the bank, and Jean paid her wages into it.” The “it” forces one sense to serve both clauses, and the sentence turns into a pun.</p>
+  <p data-pid="85c368">Many-senses technique: <b>two uses of a word are two senses when one use cannot serve both at once: joined by “and”, or picked up by “it” or “so did”, they make a pun. Senses that share features, as the mouth of a face and of a river do, are one word stretched; senses that share none are two words spelled alike.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp12.2.1</span><span class="ph understand">understand</span>Why can every member of a set pass the kind-of frame and still some members be better examples than others, and how does joining two uses test whether they are one sense?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49comp123">
+  <h2 class="sthead"><span class="stno">49comp123</span>Meanings Spelled in a Few Simple Words</h2>
+  <p data-pid="4ccbb8">Claire’s dictionary gives “sad” as “unhappy”, “unhappy” as “not happy”, “happy” as “feeling pleased”, and “pleased” as “happy”. The chain comes back on itself. It must: a chain longer than the dictionary has words puts some word in it twice.</p>
+  <pre class="lines" data-k="ember" data-label="this page: every chain loops or stops">
+w_1 \to w_2 \to w_3 \to \cdots @@ each word defined by the next
+\text{finitely many words} @@ a dictionary ends
+\htmlClass{new}{w_i = w_j \text{ for some } i < j} @@ two in one box (42i1)
+  </pre>
+  <p data-pid="0954d6">So stop the chain on purpose. Choose a small set of simple words that every language studied seems to have a word for: I, you, someone, something, people, good, bad, big, small, think, know, want, feel, see, hear, say, do, happen, before, after, not, can, because, if, like, and some more, about sixty-five in all. From here on, these are the <i>first words</i>, and a <i>spelled meaning</i> is a short text in first words only.</p>
+  <p data-pid="e3b428">“Sad”, spelled: someone feels something bad, like someone feels when they think “something bad happened; I don’t want this; I can’t do anything about it”. Swap it into “Claire was sad all day” and the sentence says the same thing, so it passes. “Angry” has “I want to do something” where “sad” has “I can’t”, and the two spelled meanings show a difference that “cross” and “upset” hide.</p>
+  <p data-pid="655723">Spelled-meaning technique: <b>define a word by a short text written only in the fixed set of first words, and test it by swapping it for the word in many sentences: it passes when every sentence keeps its meaning.</b> Its makers claim a word for each first word in every language they have studied, so a spelled meaning can be carried across word for word; others dispute some of the list.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp12.3.1</span><span class="ph understand">understand</span>Why must a chain of dictionary definitions loop or stop, and how is a meaning spelled in first words tested?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49comp124">
+  <h2 class="sthead"><span class="stno">49comp124</span>Five Kinds of Verb, Sorted by Frames</h2>
+  <p data-pid="3c5dec">Randy writes in his diary: he knew the answer, he ran, he built a shed, he reached the gate, he knocked. He puts each in three frames: “for an hour”, “in an hour”, and the “is …ing” form.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>verb phrase</th><th>for an hour</th><th>in an hour</th><th>is …ing</th><th>kind</th></tr>
+    <tr><th>know the answer</th><td>yes</td><td>no</td><td>no</td><td>state</td></tr>
+    <tr><th>run</th><td>yes</td><td>no</td><td>yes</td><td>doing</td></tr>
+    <tr><th>build a shed</th><td>yes, left unfinished</td><td>yes</td><td>yes</td><td>doing with an end</td></tr>
+    <tr><th>reach the gate</th><td>no</td><td>yes</td><td>means “nearly”</td><td>arrival</td></tr>
+    <tr><th>knock</th><td>yes, many knocks</td><td>no</td><td>yes, many knocks</td><td>single beat</td></tr>
+  </table></div>
+  <p data-pid="3427a9">From here on, a <i>state</i> holds with no change (know, own); a <i>doing</i> goes on with no built-in end (run, push); a <i>doing with an end</i> goes on toward a point where it is done (build a shed); an <i>arrival</i> is the change alone, at a point (reach, find); a <i>single beat</i> is one quick event that leaves nothing changed (knock, blink), and “for an hour” turns it into many.</p>
+  <p data-pid="a980b6">Verb-kind technique: <b>sort a verb phrase by the frames it accepts: “for an hour” fits an event with no built-in end, “in an hour” one with an end, and the “is …ing” form one that goes on in time. The kind belongs to the whole phrase, not the verb alone: an object of fixed size can give a doing an end.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: one verb, two kinds">
+\text{ran for an hour} @@ a doing
+\text{ran a mile in an hour} @@ a doing with an end
+\htmlClass{new}{\text{ran miles for an hour}} @@ no fixed size, no end
+  </pre>
+  <p data-pid="ca713e">This is the verb’s own clock. 49k2 sorted the forms a verb takes, “ran” or “was running”; the kind is fixed before the form is chosen, and the two meet. An arrival in the “is …ing” form says the end is near, not that it goes on.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp12.4.1</span><span class="ph understand">understand</span>Which frames sort a verb phrase into its kind, and why does the kind belong to the whole phrase and not the verb alone?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49comp125">
+  <h2 class="sthead"><span class="stno">49comp125</span>Three Points on the Time Line</h2>
+  <p data-pid="cafd55">“By noon Mike had left.” Three times are in play: when the sentence is said, when Mike left, and noon, the time the sentence talks about. 49h3 found one point, now, and 49k2 found that “had” steps the clock back. Three points say back from what.</p>
+  <p data-pid="7fcaaf">From here on, a tense sets three points on the time line: <i>S</i>, the time of speaking; <i>E</i>, the time of the event; <i>R</i>, the time talked about. The tense is the order of the three, ties allowed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: English tenses as orders">
+E < R < S @@ “had left”
+E = R < S @@ “left”
+E < R = S @@ “has left”
+E = R = S @@ “leaves”, said of now
+S < R = E @@ “will leave”
+\htmlClass{new}{S < E < R} @@ “will have left”, one reading
+  </pre>
+  <p data-pid="cfa677">Three-points technique: <b>describe a tense by the order it sets among the time of speaking, the time of the event and the time talked about; a tense told from now places its points from S, and a tense told from another time places E from an R that the sentence round it gives.</b></p>
+  <p data-pid="1f383d">The second kind shows in reported speech. “Jean said she would come”: R is when Jean spoke, before S, and E comes after R. Whether E falls before or after S the sentence leaves open. With ties, three points stand in 13 orders, and no language has a form for every one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: orders of three points">
+3! = 6 @@ no ties
+3 \times 2 = 6 @@ one pair tied
+\htmlClass{new}{6 + 6 + 1 = 13} @@ all three tied adds one
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp12.5.1</span><span class="ph understand">understand</span>What are the three points of a tense, and how does a tense told from another time differ from one told from the time of speaking?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49comp126">
+  <h2 class="sthead"><span class="stno">49comp126</span>Slots That Point Down</h2>
+  <p data-pid="5e0476">“No dog barked.” Then no small dog barked: the sentence stays true with “dog” swapped for a smaller set. “Some dog barked” does not give “some small dog barked”; it runs the other way, from small dogs up to dogs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two directions">
+A \subseteq B @@ small dogs among dogs (2e9)
+\text{no } B \text{ barked} \Rightarrow \text{no } A \text{ barked} @@ this slot points down
+\text{some } A \text{ barked} \Rightarrow \text{some } B \text{ barked} @@ this slot points up
+\htmlClass{new}{\text{every } B \ldots \Rightarrow \text{every } A \ldots} @@ every’s first slot points down
+  </pre>
+  <p data-pid="c1979c">From here on, a slot in a sentence <i>points down</i> when the sentence stays true with the slot’s set swapped for any smaller set, and <i>points up</i> when it stays true with any larger one. “No” makes both its slots point down, “some” makes both point up, and “every” points down in its first slot and up in its second (49g2). A “not” turns a slot round, and a second “not” turns it back.</p>
+  <p data-pid="db9941">Now “any” and “ever”. “No dog ever barked” is whole, and “some dog ever barked” is not. “Every dog that ever barked was fed” is whole, and “every dog ever barked” is not. Each time the word stands only in a slot that points down.</p>
+  <p data-pid="f97312">Down-slot technique: <b>test a slot’s direction by swapping its set for a smaller one and asking whether truth survives; “any” and “ever”, in their sense of “at all”, stand only in slots that point down.</b> It is a law with a range, as 49g4’s was: questions and “only” let them in too, and the “any” of “any dog can swim” is a second sense, “whichever you pick”.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp12.6.1</span><span class="ph understand">understand</span>How is a slot found to point down, and what does that test predict about where words meaning “at all” may stand?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49comp127">
+  <h2 class="sthead"><span class="stno">49comp127</span>Marking the Figures of Speech, Word by Word</h2>
+  <p data-pid="028121">“Evita’s plan took root and grew over the winter.” Sarah marks it word by word. For each word she writes what it means here, then finds its most basic sense: the one that is concrete, about the body, or older. Where the two differ and the meaning here is understood by comparison with the basic one, she marks the word.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>word</th><th>here</th><th>basic sense</th><th>marked</th></tr>
+    <tr><th>Evita’s</th><td>belonging to</td><td>the same</td><td>no</td></tr>
+    <tr><th>plan</th><td>a plan</td><td>the same</td><td>no</td></tr>
+    <tr><th>took</th><td>came to have</td><td>grasped by hand</td><td>yes</td></tr>
+    <tr><th>root</th><td>a firm hold</td><td>a plant’s underground part</td><td>yes</td></tr>
+    <tr><th>and</th><td>and</td><td>the same</td><td>no</td></tr>
+    <tr><th>grew</th><td>spread in reach</td><td>got bigger, alive</td><td>yes</td></tr>
+    <tr><th>over</th><td>all through</td><td>above</td><td>yes</td></tr>
+    <tr><th>the</th><td>the</td><td>the same</td><td>no</td></tr>
+    <tr><th>winter</th><td>winter</td><td>the same</td><td>no</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: the share">
+\text{marked: } 4 \text{ of } 9 @@ 
+\htmlClass{new}{4/9 \approx 44\%} @@ the share for this sentence
+  </pre>
+  <p data-pid="aafce2">From here on, a word is a <i>figure</i> in a text when its meaning there differs from its basic sense and is understood by comparison with it. A phrase learned whole, such as 49g4’s, counts as one word, so its parts are not marked one by one.</p>
+  <p data-pid="1b1a5f">Figure-marking technique: <b>cut the text into words, phrases learned whole counted as one; for each, write its meaning in the text and its most basic sense; mark it when the two differ and the first is understood by comparison with the second; report the share of words marked.</b> The basic sense is a judgment, so two markers work apart and their agreement is part of the report. Short common words carry many of the marks, since 49q2 found them the most worn by use.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp12.7.1</span><span class="ph understand">understand</span>What steps decide whether one word of a text is a figure, and why must two markers compare their results?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49comp128">
+  <h2 class="sthead"><span class="stno">49comp128</span>Where a Turn Can Change Hands</h2>
+  <p data-pid="77ba58">Terry and Jean talk over lunch. Jean starts to answer only where Terry’s sentence could end, hardly ever in mid-group, and the gap is often shorter than a breath. So Jean predicted the end before it came.</p>
+  <p data-pid="80f912">From here on, a <i>handover point</i> is a place in a turn where the words so far could make a whole sentence, by 49a2’s technique, with the voice falling to close. At a handover point three rules run in order.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the rules, in order">
+\text{1: the one picked speaks} @@ a question to someone picks them
+\text{2: else the first to start} @@ 
+\htmlClass{new}{\text{3: else the speaker goes on}} @@ to the next handover point
+  </pre>
+  <p data-pid="8a2acb">Turn technique: <b>a change of speaker may fall only at a place where the turn so far could be whole, and there the rules run in order: the one picked speaks, else whoever starts first, else the speaker goes on. Overlaps cluster just before such places, and a long silence after a pick is read as meaning something.</b></p>
+  <p data-pid="e27375">Some turns come in pairs: a question and its answer, an ask and a yes or no, the waits of 49i4. The two replies to an ask are not equal. A yes comes at once and plain; a no comes late, with a “well” and a reason. A speaker softens an ask the same way, “could you …?” in place of “do …”, and the larger the ask, the more softening it gets.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp12.8.1</span><span class="ph understand">understand</span>Where may a change of speaker fall, and in what order do the rules for the next speaker run?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49comp129">
+  <h2 class="sthead"><span class="stno">49comp129</span>What a Stressed Word Answers</h2>
+  <p data-pid="40178c">“JOY fed the cat.” “Joy fed the CAT.” The words are the same and the claim is the same, yet the two cannot answer the same question. The first answers “Who fed the cat?”; the second answers “What did Joy feed?”.</p>
+  <p data-pid="d56e83">From here on, the <i>focus</i> of a sentence is the group carrying the main stress, the news; the rest is the <i>topic</i>, what the hearer already holds. A sentence fits a question when its focus stands where the question word stood.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one claim, two fits">
+\text{who fed the cat?} \to \text{JOY fed the cat} @@ focus: the feeder
+\text{what did Joy feed?} \to \text{Joy fed the CAT} @@ focus: the fed
+\htmlClass{new}{\text{only JOY fed the cat}} @@ now the claim changes too
+  </pre>
+  <p data-pid="d00552">Focus technique: <b>find the focus of a sentence by the question it answers: put a question word where the stressed group stands, and the sentence fits that question and no other. Plain stress changes only the fit to the talk; with “only” or “even”, stress changes the claim.</b></p>
+  <p data-pid="f54062">“Only JOY fed the cat” says nobody else fed it; “Joy only fed the CAT” says she fed nothing else. The stress sets which set “only” sifts (49g1), and so what is true.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp12.9.1</span><span class="ph understand">understand</span>How does the question test find the focus of a sentence, and when does moving the stress change the claim and not just its fit?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49comp1210">
+  <h2 class="sthead"><span class="stno">49comp1210</span>Moves to Watch Out For</h2>
+  <p data-pid="6f19cb">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a best example, so the only member}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; membership stays yes or no; features only grade the members (49comp122)
+\text{part-of chains as kind-of does}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; part-of is another link and passes no features down (49comp121)
+\text{“had left”}: E < S \text{ and nothing more}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the third point is needed: E < R < S (49comp125)
+\text{“some dog ever barked”}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; “ever” stands only where the slot points down, and “some” points up (49comp126)
+\text{one marker, so the share is settled}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal, but the basic sense is a judgment; two markers compare (49comp127)
+\text{answer at the first pause}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a handover point is where the turn could be whole, and the one picked goes first (49comp128)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp12.10.1</span><span class="ph understand">understand</span>Which move above reads a tense with only two points, and what does the third point add?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">49·comp12.11.1</span><span class="tagq">do</span>Sort five verb phrases of your own by the three frames, name the kind of each, and find one whose kind changes when its object changes.</div>
+  <div class="chq"><span class="chid">49·comp12.11.2</span><span class="tagq">make</span>Make a tree of kinds for the words of one room of a house, with the new features at each word, and show the part-of links beside it.</div>
+  <div class="chq"><span class="chid">49·comp12.11.3</span><span class="tagq">converse</span>By the down-slot technique, a slot that points down lets “any” stand in it. Decide whether every slot that lets “any” stand points down, and give a sentence that tests it.</div>
+  <div class="chq"><span class="chid">49·comp12.11.4</span><span class="tagq">edge</span>Say what the three-points technique can do for a language whose verbs carry no mark of time at all, and where its three points would then have to come from.</div>
+  <div class="chq"><span class="chid">49·comp12.11.5</span><span class="tagq">open</span>Nobody has shown that the set of first words is the right one or that it is complete. Choose a word that seems hard to spell in first words, try, and say what a failure would show.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r49comp11.html">← 49·comp11 · how do you test what a sentence’s tree looks like?</a><a href="r49comp3.html">49·comp3 · how does a machine label every word in a sentence? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="fcc120">The study of word meanings is <b>lexical semantics</b>. A word under another is its <b>hyponym</b> and the word above its <b>hypernym</b>; the tree is a <b>taxonomy</b>, and a large one built for English is <b>WordNet</b>. Part-of is <b>meronymy</b>; opposites with a middle are <b>gradable antonyms</b>, those with none <b>complementary antonyms</b>, and sell and buy are <b>converses</b>. Features are <b>semantic features</b>, and listing them is <b>componential analysis</b>. Best examples are <b>prototypes</b>, from <b>prototype theory</b>. One word stretched is <b>polysemy</b>, two words spelled alike <b>homonymy</b>, and the pun test is the <b>zeugma test</b>. First words are <b>semantic primes</b>, a spelled meaning an <b>explication</b>, and the system the <b>natural semantic metalanguage</b>. The verb’s own clock is <b>lexical aspect</b> or <b>Aktionsart</b>; states, doings, doings with an end and arrivals are the <b>Vendler classes</b> (states, activities, accomplishments, achievements), a single beat is a <b>semelfactive</b>, and having a built-in end is <b>telicity</b>. The three points are <b>speech time</b>, <b>event time</b> and <b>reference time</b> in <b>Reichenbach’s</b> account of tense; told from now is <b>absolute tense</b>, told from another time <b>relative tense</b>, and “would come” the <b>future in the past</b>. A slot that points down is <b>downward entailing</b>, one that points up <b>upward entailing</b>, and “any” and “ever” are <b>negative polarity items</b>; “whichever you pick” is <b>free-choice</b> any. Figure marking is the <b>metaphor identification procedure</b> (MIP), with words as <b>lexical units</b>; a later form is <b>MIPVU</b>. Turns are studied in <b>conversation analysis</b>: a handover point is a <b>transition-relevance place</b>, a turn’s pieces are <b>turn-constructional units</b>, pairs are <b>adjacency pairs</b>, and the plain yes and padded no are <b>preference organization</b>; softening an ask is <b>politeness</b>. Focus and topic are <b>information structure</b>, the question test is <b>question and answer congruence</b>, and stress steering “only” is <b>association with focus</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="8750e4">Jerrold Katz and Jerry Fodor set out word meanings as features in 1963. Eleanor Rosch measured best examples in the early 1970s. George Miller began WordNet at Princeton in 1985. Anna Wierzbicka proposed semantic primes in 1972 and developed the system with Cliff Goddard. Zeno Vendler sorted verbs into four classes in 1957, David Dowty set out the frame tests in 1979, and Carlota Smith added the semelfactive in 1991. Hans Reichenbach gave the three points of tense in 1947. Gilles Fauconnier in 1975 and William Ladusaw in 1979 tied “any” and “ever” to the direction of a slot. The Pragglejaz Group published the metaphor identification procedure in 2007, after George Lakoff and Mark Johnson had argued in 1980 that everyday talk is full of metaphor. Harvey Sacks, Emanuel Schegloff and Gail Jefferson set out the turn rules in 1974; Penelope Brown and Stephen Levinson gave their account of politeness in 1978. Michael Halliday wrote of given and new in 1967, and Mats Rooth gave association with focus in 1985.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

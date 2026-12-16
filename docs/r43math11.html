@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>43·math11 · What Hides in Counting Partitions?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r43math10.html">← 43·math10 how often does a clock pattern repeat?</a><a href="r43math12.html">next: 43·math12 when can a shape be cut into another? →</a></p>
+  <div class="tags"><span class="tag vcls">number theory</span><span class="tag math">43·math11 · mathematics</span></div>
+  <h1>What Hides in Counting Partitions?</h1>
+  <p data-pid="6058b7">What hides in counting partitions? 42k2 stores the number of ways to split a whole number into parts in one endless product, and 42k3 shows two such products are one. Look harder and the products hide more: an endless product that turns into a sum with only square powers, two kinds of splitting that agree for no visible reason, and split counts that five always divides at every fifth place. This page turns the product into a sum by a picture of filled places, sets the splittings with parts two apart beside those with parts near the multiples of five, proves that five and seven divide the split counts at fixed places, and puts a letter q in place of 1 so that counts become lists stored in polynomials, counting shuffles and the flat pieces of a space over a clock.</p>
+  <p class="gesture" data-pid="ce0ec5">A storing product counts choices made one size at a time. To read a fact off it, find a second way to make the same choices, count again, and compare. On the clock of a prime p, a product to the power p is the product of the p-th powers (43p4), so storing functions read on a clock lose most of their terms, and what is left is a fact about every p-th place.</p>
+</header>
+
+<section class="class step" data-step="43math111">
+  <h2 class="sthead"><span class="stno">43math111</span>A Sea of Places Turns a Product Into a Sum</h2>
+  <p data-pid="3deffb">Randy marks the odd numbers on a line, below zero and above: −5, −3, −1, 1, 3, 5. A state is a choice of places, each full or empty; at rest every place below zero is full and every place above is empty. He may fill some places above, costing what the place says, and empty some below, costing the place’s size. From here on, the <i>charge</i> of a state is the number of places filled above less the number emptied below.</p>
+  <p data-pid="c6d77c">A state of charge k costs at least k², from filling 1, 3, …, 2k − 1. Any other state of charge k comes from that cheapest one by moving full places up two at a time, and a move of two always costs two, whether it crosses zero or not. Read the moves from the top full place down: they never grow, so they are a splitting λ (42k2), and the state costs k² + 2|λ|.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s states of charge 0">
+\text{cost } 2:\ \{1\} \text{ filled},\ \{-1\} \text{ emptied} @@ one state; one splitting of 1
+\text{cost } 4:\ \{3\},\{-1\}\ \text{ or }\ \{1\},\{-3\} @@ two; and 2 = 2 = 1 + 1
+\text{cost } 6:\ \{5\},\{-1\};\ \{3\},\{-3\};\ \{1\},\{-5\} @@ three; three splittings of 3
+\htmlClass{new}{\text{states of charge } k \leftrightarrow \text{splittings}} @@ cost k² plus twice the size
+  </pre>
+  <p data-pid="3bd4b0">Store each state as z to its charge times x to its cost. Choosing each place on its own gives a product; sorting by charge, then by splitting, gives a sum over a product. Multiply across by the product of every 1 − x²ⁿ, put x² = q³ and z = −1/√q, and the left side becomes the product of every 1 − qⁿ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two ways to store the states">
+\textstyle\prod_{n \ge 1} (1 + zx^{2n-1})(1 + z^{-1}x^{2n-1}) @@ each place, alone
+= \textstyle\sum_k z^k x^{k^2} \Big/ \prod_{n \ge 1} (1 - x^{2n}) @@ by charge, then by splitting
+\htmlClass{new}{\textstyle\prod (1 - q^n) = \sum_k (-1)^k q^{k(3k - 1)/2}} @@ x² = q³, z = −1/√q
+= 1 - q - q^2 + q^5 + q^7 - q^{12} - \cdots @@ so p(n) = p(n − 1) + p(n − 2) − p(n − 5) − ⋯
+  </pre>
+  <p data-pid="0c0bc7">Sea technique: <b>the product over n ≥ 1 of (1 − x²ⁿ)(1 + zx²ⁿ⁻¹)(1 + z⁻¹x²ⁿ⁻¹) equals the sum over every whole number k of zᵏxᵏ², because a choice of odd places to fill above zero and to empty below it is a state of charge k, and the states of charge k match the splittings λ, with cost k² + 2|λ|; with x² = q³ and z = −1/√q it says that the product of every 1 − qⁿ keeps only the powers k(3k − 1)/2, with signs, so the split counts obey a short recurrence.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math11.1.1</span><span class="ph understand">understand</span>How does a picture of places filled above zero and emptied below it turn an endless product into a sum whose powers are all squares?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math112">
+  <h2 class="sthead"><span class="stno">43math112</span>Parts Two Apart and Parts Beside the Fives</h2>
+  <p data-pid="237bec">Sarah lists the ways to split 9. Those whose parts differ by at least two are 9, 8 + 1, 7 + 2, 6 + 3 and 5 + 3 + 1: five of them. Those whose parts are all one more or one less than a multiple of five are 9, 6 + 1 + 1 + 1, 4 + 4 + 1, 4 + 1 + 1 + 1 + 1 + 1 and nine 1s: five again. For 10 both counts are six, for 8 both are four.</p>
+  <p data-pid="7333dd">The second count is stored in a product, as in 42k2, taking only the allowed sizes. The first is stored in a sum. Take a splitting into m parts, each at least two above the next. Take away 1, 3, 5, …, 2m − 1 from the parts, smallest first: what is left is any splitting into at most m parts, and the amount taken away is m².</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two storing functions">
+5 + 3 + 1 \to (5 - 5) + (3 - 3) + (1 - 1) @@ three parts: take 1, 3, 5
+\text{at most } m \text{ parts}:\ \tfrac{1}{(1 - q)(1 - q^2)\cdots(1 - q^m)} @@ by largest part, turned on its side
+\text{two apart}:\ \textstyle\sum_{m \ge 0} \dfrac{q^{m^2}}{(1 - q)\cdots(1 - q^m)} @@ add m² back
+\htmlClass{new}{\text{beside the fives}:\ \textstyle\prod_{n \equiv \pm 1 \ (5)} \dfrac{1}{1 - q^n}} @@ only sizes 1, 4, 6, 9, …
+  </pre>
+  <p data-pid="9b7079">From here on, a splitting is <i>two apart</i> when each part is at least two more than the next. A second pair is built the same way. Two apart with no part 1 is stored by taking away 2, 4, …, 2m, with m(m + 1) in place of m², and its counts match the splittings into parts two or three more than a multiple of five.</p>
+  <p data-pid="3a3619">Two-apart technique: <b>the number of splittings of n whose parts are two apart equals the number whose parts are all one more or one less than a multiple of five; the first is stored in the sum of q^(m²)/((1 − q)⋯(1 − qᵐ)), by taking 1, 3, …, 2m − 1 from the parts, and the second in the product of 1/(1 − qⁿ) over those n; with no part 1 allowed, the same holds for parts two or three more than a multiple of five, with m(m + 1) in place of m².</b> Both storing functions are easy to build and to check to any length; that the sum equals the product needs the sea technique and a good deal more than this page.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math11.2.1</span><span class="ph understand">understand</span>How are the splittings whose parts are two apart stored in a sum, and what count do they always match?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math113">
+  <h2 class="sthead"><span class="stno">43math113</span>Split Counts That Five Divides</h2>
+  <p data-pid="b278b2">Jean prints the split counts p(n) and circles every fifth one from p(4): 5, 30, 135, 490, 1575. Five divides each. Every seventh from p(5) is 7, 77, 490, 2436, and seven divides each; every eleventh from p(6) is 11, 297, 3718, and eleven divides each. Why?</p>
+  <p data-pid="b6b766">First a cube. Put x² = q and z = −√q · w in the sea technique, divide by 1 − w⁻¹, and let w be 1. The terms for k and −1 − k pair off, each pair leaving a polynomial in w whose value at 1 is 2k + 1, with no limits needed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the product of every 1 − qⁿ, cubed">
+\textstyle\prod (1 - q^n)^3 = \sum_{k \ge 0} (-1)^k (2k + 1) q^{k(k+1)/2} @@ from the sea technique
+= 1 - 3q + 5q^3 - 7q^6 + 9q^{10} - \cdots @@ powers are the triangle numbers
+(1 - q^n)^5 \equiv 1 - q^{5n} \pmod 5 @@ the middle binomials are multiples of 5 (43p4)
+\textstyle q\sum p(n)q^n \cdot \prod (1 - q^{5n}) \equiv q\prod (1 - q^n)^4 @@ divide by the fifth power
+  </pre>
+  <p data-pid="3508a0">Write q times the fourth power as the cube times the first power, which by the sea technique keeps only q to the k(3k − 1)/2. A term is q to the 1 + j(3j − 1)/2 + k(k + 1)/2, with coefficient a sign times 2k + 1. Eight times that power, on the clock of 5, is (2k + 1)² + 2(j + 4)². When the power is a multiple of 5, these add to 0, and since 3 is no square on the clock of 5 (43f1), both are 0: so 2k + 1 is a multiple of 5, and so is the coefficient.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the fifth places vanish">
+8E \equiv (2k + 1)^2 + 2(j + 4)^2 \pmod 5 @@ E the power of q
+E \equiv 0 \Rightarrow 2k + 1 \equiv 0 \pmod 5 @@ −2 = 3 is no square
+\text{times only powers of } q^5 @@ the factor 1 over ∏(1 − q⁵ⁿ)
+\htmlClass{new}{p(5n + 4) \equiv 0 \pmod 5} @@ the coefficient of q to 5n + 5
+  </pre>
+  <p data-pid="bcc9df">Fifth-place technique: <b>the product of every 1 − qⁿ, cubed, is the sum of (−1)ᵏ(2k + 1)q^(k(k + 1)/2), from the sea technique; on the clock of 5 the fifth power of each factor is 1 − q⁵ⁿ, so q times the split counts, times a series in q⁵ alone, is q times the fourth power; every coefficient there at a multiple of 5 is a multiple of 5, and so five divides p(5n + 4).</b> The same with the cube squared on the clock of 7, where −1 is no square, gives seven dividing p(7n + 5). Eleven dividing p(11n + 6) needs more than this page.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math11.3.1</span><span class="ph understand">understand</span>Why does reading the split counts’ storing product on a prime clock show that the prime divides every count at certain evenly spaced places?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math114">
+  <h2 class="sthead"><span class="stno">43math114</span>Counting With q in Place of One</h2>
+  <p data-pid="5935f3">Claire sorts a shelf of four books by height, swapping neighbours that are out of order. From here on, an <i>inversion</i> of an order is a pair of things standing the wrong way round. A mixed shelf needs as many swaps as it has inversions. Of the 24 orders, one has no inversion, three have one, five have two, six have three, then five, three and one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s orders, stored by inversions">
+1 + 3q + 5q^2 + 6q^3 + 5q^4 + 3q^5 + q^6 @@ q to the inversions
+= (1)(1 + q)(1 + q + q^2)(1 + q + q^2 + q^3) @@ place the books one by one
+\htmlClass{new}{q = 1:\ 1 \cdot 2 \cdot 3 \cdot 4 = 24} @@ the plain count comes back
+  </pre>
+  <p data-pid="8a2950">Why it factors: put the books on the shelf shortest first. The k-th book goes into one of k gaps, and the gap it takes says how many shorter books stand to its right, which is how many new inversions it makes, from 0 to k − 1, each once. Choices made one at a time multiply (42k2).</p>
+  <p data-pid="c313a4">From here on, the <i>q-count</i> of k is 1 + q + ⋯ + q^(k − 1), and the q-count factorial of n is the product of the q-counts of 1 to n. At q = 1 they are k and n!. Shuffles of two kinds of things are counted the same way: a row of k ones and n − k zeros, stored by the pairs where a one stands before a zero, gives the factorial of n over those of k and n − k.</p>
+  <p data-pid="38c087">q-count technique: <b>replace each count k by its q-count 1 + q + ⋯ + q^(k − 1); then the product of the q-counts of 1 to n stores the orders of n things by their inversions, and the q-count factorial of n over those of k and n − k stores the rows of k ones and n − k zeros by their pairs out of order; putting q = 1 gives back the plain counts of 4k.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math11.4.1</span><span class="ph understand">understand</span>Why does the product of the sums one plus q up to q to one less than k store the orders of things by how many pairs stand out of order?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math115">
+  <h2 class="sthead"><span class="stno">43math115</span>Flat Pieces of a Space Over a Clock</h2>
+  <p data-pid="605d27">Mike works in the space of lists of four bits, over the clock of 2 (43b5). How many flat pieces of dimension 2 does it hold? A free pair can be chosen in 15 · 14 ways: any vector but 0, then any outside the first one’s line. Each flat piece of dimension 2 holds 3 · 2 such pairs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: pieces of dimension 2 in four bits">
+\tfrac{(2^4 - 1)(2^4 - 2)}{(2^2 - 1)(2^2 - 2)} = \tfrac{15 \cdot 14}{3 \cdot 2} = 35 @@ free pairs over free pairs inside
+\tfrac{(1 - q^4)(1 - q^3)}{(1 - q)(1 - q^2)} = 1 + q + 2q^2 + q^3 + q^4 @@ the same, with q for 2
+\htmlClass{new}{q = 2:\ 1 + 2 + 8 + 8 + 16 = 35} @@ and at q = 1, six
+  </pre>
+  <p data-pid="b7c9eb">The polynomial is the q-count shuffle number of 4 and 2 from the last footing. At q = 1 it counts the six rows of two ones and two zeros. Its coefficients 1, 1, 2, 1, 1 count the splittings that fit in a box two parts by two in size: none, 1, 2 or 1 + 1, 2 + 1, 2 + 2. One storing function counts all three.</p>
+  <p data-pid="3b030e">Write the rows of a flat piece’s basis in 27l2’s lowest form. The places of the leading ones pick a row of k ones among n; each place to the right of a leading one, in a column with no leading one, is free to be any of the q hours of the clock. The count of free places is the number of pairs out of order, so the pieces with a given pattern of leading ones number q to that count.</p>
+  <p data-pid="e2ac4a">Clock-pieces technique: <b>the space of lists of n hours over the clock of a prime q holds as many flat pieces of dimension k as the q-count factorial of n over those of k and n − k, read at that q; the same polynomial stores, by its coefficients, the splittings into at most k parts each at most n − k, and at q = 1 it is the plain count of 4k; so it obeys the rule that the shuffle number of n and k is that of n − 1 and k − 1, plus qᵏ times that of n − 1 and k.</b> Rung 44 gives clocks of every prime power size, and the count holds for them too.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math11.5.1</span><span class="ph understand">understand</span>How does the count of flat pieces in a space over a clock become a polynomial in the clock’s size, and what does the same polynomial count when that size is put to one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math116">
+  <h2 class="sthead"><span class="stno">43math116</span>Moves to Watch Out For</h2>
+  <p data-pid="5a6bb2">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a move of two up costs more when it crosses } 0\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; filling 1 and emptying −1 costs 1 + 1 = 2, the same (43math111)
+\textstyle\prod (1 - q^n) = \sum (-1)^k q^{k^2}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; with x² = q³ the powers are k(3k − 1)/2 (43math111)
+\text{two apart, stored in } \textstyle\prod_n (1 + q^n)\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; that is different parts; two apart needs m² taken off (43math112)
+(1 - q^n)^5 \equiv 1 - q^n \pmod 5\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the fifth power moves to the power of q: 1 − q⁵ⁿ (43math113)
+p(5n) \equiv 0 \pmod 5\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the places are 5n + 4; p(5) = 7 (43math113)
+\text{the } q\text{-count of } k \text{ is } kq\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it is 1 + q + ⋯ + q^(k − 1), which is k at q = 1 (43math114)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math11.6.1</span><span class="ph understand">understand</span>Which move above reads the fifth power of a factor wrongly on the clock of five, and what does the fifth power become?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">43·math11.7.1</span><span class="tagq">do</span>Use the recurrence from the sea technique to find the split counts up to the twentieth from the first few, and check each fifth one from the fourth against the fifth-place technique.</div>
+  <div class="chq"><span class="chid">43·math11.7.2</span><span class="tagq">make</span>Make a matching between the orders of a few things with a given number of inversions and some other family counted by the same coefficients, and explain why it matches inversions to the other count.</div>
+  <div class="chq"><span class="chid">43·math11.7.3</span><span class="tagq">converse</span>The fifth-place technique says five divides the split counts at certain places. Turn it round: are those the only places where five always divides them? Test the other remainders on the clock of five and say what you find.</div>
+  <div class="chq"><span class="chid">43·math11.7.4</span><span class="tagq">edge</span>Put the clock’s size at one in the clock-pieces technique, and say what the flat pieces become and why the plain count of choices comes back.</div>
+  <div class="chq"><span class="chid">43·math11.7.5</span><span class="tagq">open</span>Nobody knows whether the split counts are even about half the time as they grow. Say what a table of their remainders on the clock of two suggests, and why a fact about every fifth place gives no help here.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r43math10.html">← 43·math10 · how often does a clock pattern repeat?</a><a href="r43math12.html">43·math12 · when can a shape be cut into another? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="f2d658">A splitting is a <b>partition</b>, and the split count is the <b>partition function</b> p(n). The sea technique is the <b>Jacobi triple product</b> identity; Randy’s states are <b>Maya diagrams</b>, and the charge proof is sometimes called the <b>Dirac sea</b> or <b>boson-fermion</b> proof. The case with x² = q³ is <b>Euler’s pentagonal number</b> identity, its powers the <b>generalized pentagonal numbers</b>, and the recurrence <b>Euler’s recurrence</b> for p(n). The two-apart technique is the pair of <b>Rogers-Ramanujan identities</b>, and the sums are <b>q-series</b>. The cube is <b>Jacobi’s identity</b> for the cube of the <b>Euler function</b>, and the fifth-place technique is <b>Ramanujan’s congruences</b>. The q-count is a <b>q-analog</b> or <b>q-number</b> [k]_q, the q-count factorial the <b>q-factorial</b>, and the q-count shuffle number the <b>Gaussian binomial coefficient</b> or <b>q-binomial coefficient</b>; its recurrence is the <b>q-Pascal rule</b>. The inversion count of an order is a <b>Mahonian statistic</b>, and the flat pieces are the points of a <b>Grassmannian</b> over a <b>finite field</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="d69e1d">Leonhard Euler found the pentagonal product about 1740 and proved it in 1750. Carl Friedrich Gauss used the q-binomials in 1808. Carl Gustav Jacob Jacobi gave the triple product and the cube in 1829. Olinde Rodrigues counted orders by inversions in 1839. Leonard James Rogers found the two-apart identities in 1894; Srinivasa Ramanujan found them again about 1913, and Issai Schur independently in 1917, and Rogers and Ramanujan published a joint proof in 1919. Ramanujan stated the congruences for 5, 7 and 11 in 1919. Ken Ono showed in 2000 that every prime from 5 up gives congruences of a like kind. Whether p(n) is even half the time was asked by Thomas Parkin and Daniel Shanks in 1967.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>43·math2 · How Do Averages Describe the Primes?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r43math13.html">← 43·math13 how does a machine do clock arithmetic fast?</a><a href="r43math3.html">next: 43·math3 how do remainders shorten a search? →</a></p>
+  <div class="tags"><span class="tag vcls">number theory</span><span class="tag math">43·math2 · mathematics</span></div>
+  <h1>How Do Averages Describe the Primes?</h1>
+  <p data-pid="ef03b8">How do averages describe the primes? Draw a ticket from a drum of a million and count the different primes that divide its number: the answer is almost always 2, 3 or 4, though a few tickets have 7. Rung 43 counted the primes themselves (43g, 43h, 43i). This page counts with them. It averages the number of prime factors and bounds its spread, finds the share of numbers whose primes are all small by a rule solved one interval at a time, adds turnings over the hours of a clock to show that squares are shared out fairly along every run, and counts the ways to write a number as a sum by an integral round the circle.</p>
+  <p class="gesture" data-pid="64083d">Ask for an average before an answer. An average and a spread together say what almost every case does (30h1). A sum of turnings that cancel says that something is evenly spread; to bound it, square its size and shift one hour by h, so the hard sum becomes many easy ones.</p>
+</header>
+
+<section class="class step" data-step="43math21">
+  <h2 class="sthead"><span class="stno">43math21</span>The Usual Number of Prime Factors</h2>
+  <p data-pid="4135bd">Claire’s raffle drum holds tickets numbered 1 to a million. She draws one and counts the different primes that divide its number. 360 360 has six; 999 983 is prime and has one. The smallest number with seven different primes is 510 510, and only eight tickets in the drum have seven. Over the whole drum the counts sit close together: 876 480 tickets, nearly nine in ten, have 2, 3 or 4.</p>
+  <p data-pid="017252">From here on, the <i>prime tally</i> ω(n) of a whole number n is the number of different primes that divide it. Pick n at random from 1 to x. The tally is a sum over primes p of a mark that is 1 when p divides n, and the chance of that is ⌊x/p⌋/x. Averages add (30g1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the average tally">
+\omega(n) = \textstyle\sum_{p \le x} [\,p \mid n\,] @@ one mark for each prime
+E\,\omega = \textstyle\sum_{p \le x} \lfloor x/p \rfloor / x \le S @@ S = \textstyle\sum_{p\le x} 1/p
+E\,\omega \ge S - \pi(x)/x @@ each floor loses under 1
+S \approx \ln\ln x + 0.26 @@ 43g1 from below; 43h2 by area
+\htmlClass{new}{x = 10^6:\ S \approx 2.89,\ E\,\omega \approx 2.85} @@ the drum
+  </pre>
+  <p data-pid="8f1c30">The spread (30g2) needs the average of ω². Its square counts each prime once and each pair of different primes p, q that both divide n; such a pair needs pq to divide n, a chance of at most 1/(pq). So the marks act almost as if they were independent, and the spread is at most about the average.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the spread">
+E\,\omega^2 \le S + \textstyle\sum_{p \ne q} \tfrac{1}{pq} \le S + S^2 @@ pairs of primes
+\mathrm{Var}\,\omega \le S + S^2 - (E\,\omega)^2 @@ 30g2
+\le S + 2S\,\pi(x)/x @@ the floors again
+\htmlClass{new}{\mathrm{Var}\,\omega \le S\,(1 + 2/\ln x)} @@ about ln ln x
+  </pre>
+  <p data-pid="cb0562">Usual-tally technique: <b>the prime tally of a number up to x averages about ln ln x, and its spread is at most about ln ln x as well; so by the spread bound, all but a share 1/k² of the numbers up to x have a tally within k√(ln ln x) of ln ln x, and as x grows almost every n has about ln ln n different primes.</b> For the drum the bound allows a spread of 2.9; the true spread is 0.98, and only 4.5% of tickets lie two spread widths from the average.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math2.1.1</span><span class="ph understand">understand</span>Why does the average of the prime tally come from adding one over each prime, and how does a bound on its spread show that almost every number has about the usual tally?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math22">
+  <h2 class="sthead"><span class="stno">43math22</span>Numbers With No Large Prime Factor</h2>
+  <p data-pid="20726c">Jean has a list of the primes up to a thousand. She divides ticket numbers up to a million by them, and a ticket is done when every prime of its number is on her list. 43crypt3 called such a number small-split (43crypt35). Of the million tickets, 344 299 are small-split to a thousand: about a third.</p>
+  <p data-pid="6d0cf0">From here on, u is the ratio ln x / ln y, so the bound y is x^(1/u); Jean’s u is 2. When u is between 1 and 2, a number up to x that is not small-split has exactly one prime p above y, since two would multiply past x. Footing 1’s sum of 1/p counts those numbers.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the share for u from 1 to 2">
+\text{not small-split} \approx \textstyle\sum_{y < p \le x} x/p @@ n = p m, one big prime
+\approx x(\ln\ln x - \ln\ln y) = x \ln u @@ one prime in ln t (43h2), by area
+\rho(u) = 1 - \ln u @@ the small-split share
+\htmlClass{new}{\rho(2) = 1 - \ln 2 \approx 0.307} @@ Jean’s third, in the limit
+  </pre>
+  <p data-pid="5a5d28">For larger u, lower the bound a little. The numbers lost are p times m with p just above the new bound, and m up to x/p small-split to p; for m the ratio is u − 1. The primes in the gap add to du/u in 1/p, as in the rows above. That gives a rule for ρ that looks one unit back, solved one interval at a time by area (24b1) or by steps (24k1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the rule, interval by interval">
+\rho(u) - \rho(u + du) \approx \rho(u - 1)\, du/u @@ the numbers lost
+u\,\rho\,{}^\prime(u) = -\rho(u - 1),\ \ \rho = 1 \text{ on } [0, 1] @@ the delay rule
+\rho(u) = \rho(2) - \textstyle\int_2^u \tfrac{1 - \ln(t - 1)}{t}\,dt @@ on [2, 3]
+\rho(3) \approx 0.049,\ \rho(4) \approx 0.0049 @@ step on
+\htmlClass{new}{\rho(5) \approx 0.00035} @@ about u to the power −u
+  </pre>
+  <p data-pid="a088a1">Small-split technique: <b>the share of numbers up to x whose primes are all at most x^(1/u) heads to ρ(u), where ρ is 1 on [0, 1] and obeys uρ′(u) = −ρ(u − 1) beyond; the rule is solved one interval at a time, each from the one before, starting with 1 − ln u on [1, 2], and ρ(u) falls about as fast as u^(−u).</b> True counts reach ρ slowly: Jean’s 0.344 against 0.307. The rule sizes 43crypt35’s factoring: the chance that a random p − 1 is small-split to a bound is about ρ(u).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math2.2.1</span><span class="ph understand">understand</span>Why is the small-split share easy to find when the bound is above the square root of the range, and how is it found for smaller bounds?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math23">
+  <h2 class="sthead"><span class="stno">43math23</span>A Sum of Turnings at the Squares</h2>
+  <p data-pid="877e19">Sarah marks thirteen hours round a circle. For each hour a she draws an arrow of length 1 from the centre toward the hour a², on the clock of 13, and lays the thirteen arrows end to end. Thirteen arrows pointed at random would end about √13 from the start, more or less. Hers end exactly √13 away, at 3.606, on the line through the start.</p>
+  <p data-pid="68e4eb">From here on, e(t) is the turning e^(2πit) (26a3), and on the clock of p, e(a/p) depends only on the hour of a, since a whole turn changes nothing (21b). The <i>square sum</i> of an odd prime p is G = Σ e(a²/p) over the hours a. Its size squared is G times its mirror, a double sum; shift one hour by h and the inner sum is a whole round of turnings.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the size of the square sum">
+|G|^2 = \textstyle\sum_a \sum_b e\big((a^2 - b^2)/p\big) @@ G times its mirror
+a = b + h:\ a^2 - b^2 = 2bh + h^2 @@ shift by h
+\textstyle\sum_b e(2bh/p) = 0 \text{ for } h \ne 0 @@ a whole round (32k1)
+\htmlClass{new}{|G|^2 = p \cdot 1 = p} @@ only h = 0 is left
+  </pre>
+  <p data-pid="a15840">Each unit square is hit by two hours a, and 0 by one; the hours that are not squares are hit by none. So G is also the sum of the turnings weighted by the square sign (t ∕ p) of 43f2, since all p turnings add to 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the square sum, signed">
+G = 1 + \textstyle\sum_{t \ne 0} \big(1 + (t/p)\big)\, e(t/p) @@ squares twice, others never
+\htmlClass{new}{G = \textstyle\sum_t (t/p)\, e(t/p)} @@ the p turnings add to 0
+  </pre>
+  <p data-pid="cd6061">Square-sum technique: <b>for an odd prime p, the sum of the turnings e(a²/p) over the hours a has size exactly √p, and it equals the sum of the turnings weighted by the square signs; squaring the size and shifting one hour by h turns the double sum into whole rounds that vanish, all but one.</b> Which way G points is harder: it is √p when p is one more than a multiple of 4, and i√p when it is three more, held in trust.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math2.3.1</span><span class="ph understand">understand</span>How does squaring the size of the square sum and shifting one hour make it easy, and why does the sum come out the same when weighted by the square signs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math24">
+  <h2 class="sthead"><span class="stno">43math24</span>Squares Shared Fairly Along Every Run</h2>
+  <p data-pid="452dd9">Terry runs along the hours 1, 2, 3, … of the clock of 10 007, testing each for a square (43f2), and keeps a tally: one up for a square, one down for an hour that is not. He starts again from every hour. Over every run, however long, the tally never strays more than 130 from 0.</p>
+  <p data-pid="53757f">Footing 3 writes each square sign as a mix of turnings. Swap a for a·n in the signed square sum. Then add along a run: each turning gives a geometric sum, whose size is at most one over the sine of its small angle.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a run of square signs">
+(n/p)\,G = \textstyle\sum_a (a/p)\, e(an/p) @@ a for a·n (43math23)
+\textstyle\sum_{\text{run}} (n/p) = \tfrac1G \sum_a (a/p) \sum_{\text{run}} e(an/p) @@ swap the sums
+\big|\textstyle\sum_{\text{run}} e(an/p)\big| \le \tfrac{1}{\sin(\pi a/p)} \le \tfrac{p}{2a} @@ geometric sum; a up to p/2
+\htmlClass{new}{\big|\textstyle\sum_{\text{run}} (n/p)\big| \le \tfrac{p\,(1 + \ln p)}{\sqrt p} \approx \sqrt p \ln p} @@ add over a; divide by √p
+  </pre>
+  <p data-pid="1285e2">For Terry’s clock the bound is 921 and the truth 130, near √p = 100. So every run longer than about 2√p ln p holds squares and non-squares in nearly equal numbers, and the least non-square is below √p ln p; on Terry’s clock it is 5. The same squaring works for any phase that is a polynomial: squaring and shifting by h turns f(b) into f(b + h) − f(b), one degree lower, and after enough rounds the phase is straight and the sum is geometric.</p>
+  <p data-pid="aa90b8">Fair-run technique: <b>for an odd prime p, the square signs over any run of consecutive hours add to at most about √p ln p in size, because each sign is a mix of turnings with weight 1/√p and each turning adds along a run as a geometric sum; and squaring a sum of turnings with a polynomial phase and shifting by h lowers the degree of the phase by one.</b> Sums with the phase ax + b times the undo of x (43b2) are not polynomial; their size is at most 2√p, held in trust.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math2.4.1</span><span class="ph understand">understand</span>Why is each square sign a mix of turnings, and how does that show that the square signs along any long run nearly cancel?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math25">
+  <h2 class="sthead"><span class="stno">43math25</span>Counting Sums Round the Circle</h2>
+  <p data-pid="8cb451">Joy rolls three dice and asks how many ways they can total ten. The storing function of one die is z + z² + ⋯ + z⁶ (23j1), and the count is the coefficient of z¹⁰ in its cube: 27. For dice the cube can be multiplied out. For sums of three primes, or of four cubes, there is no closed form to multiply out, and the coefficient must be read another way.</p>
+  <p data-pid="23b36f">Once round the circle, only the power z⁻¹ leaves a total (26e3). So put z = e(θ) and integrate over θ from 0 to 1: each term of the storing function cancels except the one wanted.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the counting integral">
+F(\theta) = \textstyle\sum_{a \in A} e(a\theta) @@ A the numbers allowed
+F(\theta)^k = \textstyle\sum_m r(m)\, e(m\theta) @@ r(m): ways to make m
+\textstyle\int_0^1 e\big((m - n)\theta\big)\, d\theta = [\,m = n\,] @@ 26e3 on the circle
+\htmlClass{new}{r(n) = \textstyle\int_0^1 F(\theta)^k\, e(-n\theta)\, d\theta} @@ 
+  </pre>
+  <p data-pid="485e30">At θ = 0 every turning is 1 and F is as large as it can be. Near a fraction a/q with a small bottom, the members of A fall into the hours of the clock of q and their turnings bunch; elsewhere they spread and cancel, as in footing 4. From here on, the <i>near arcs</i> are short arcs round fractions with small bottoms, and the <i>far arcs</i> are the rest. Take A the odd numbers: F(½ + t) = −F(t), so the arc at ½ copies the arc at 0 with the sign (−1)^(n + k).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the arc at one half">
+e\big(a(\tfrac12 + t)\big) = -e(at),\ a \text{ odd} @@ half a turn
+\text{arc at } \tfrac12 = (-1)^{k}\, e(-\tfrac n2) \times \text{arc at } 0 @@ 
+\htmlClass{new}{r(n) \approx \big(1 + (-1)^{n + k}\big) \times \text{arc at } 0} @@ k odds never make n of the wrong evenness
+  </pre>
+  <p data-pid="77a6cd">Circle-count technique: <b>the number of ways to write n as a sum of k members of A is the integral over θ from 0 to 1 of F(θ)^k e(−nθ), with F the sum of the turnings e(aθ) over A; the near arcs round fractions with small bottoms give the main count, with A’s conditions on each small clock built in, and the count is proved by showing that F is small on the far arcs.</b> In this way every large enough odd number was shown to be a sum of three primes. The bounds on the far arcs use footing 4’s squaring, pushed far past this page, and are held in trust: no later rung carries them.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math2.5.1</span><span class="ph understand">understand</span>Why does an integral once round the circle pick out the number of ways to make a sum, and what do the arcs near fractions with small bottoms contribute?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math26">
+  <h2 class="sthead"><span class="stno">43math26</span>Moves to Watch Out For</h2>
+  <p data-pid="d77708">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{average tally} \approx \ln x\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the tally adds 1/p over the primes, and that sum grows like ln ln x (43math21)
+\text{the average is about } \ln\ln x, \text{ so nearly every number is}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; an average alone allows wild cases; the spread bound is what makes them rare (43math21)
+\rho(u) = 1 - \ln u \text{ for every } u\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only for u from 1 to 2; beyond, step the delay rule interval by interval (43math22)
+|G| = p, \text{ since } p \text{ turnings are added}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; square the size and shift by h: all rounds vanish but one, so |G|² = p (43math23)
+\text{a run of } N \text{ hours holds exactly } N/2 \text{ squares}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; only to within about √p ln p; short runs can be lopsided (43math24)
+\text{the arc at } 0 \text{ alone gives the count}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; arcs at other small fractions carry the clock conditions, such as evenness (43math25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math2.6.1</span><span class="ph understand">understand</span>Which move above reads an average as a statement about almost every case, and what second number is needed to make it so?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">43·math2.7.1</span><span class="tagq">do</span>Find the square sum of a small prime by hand, adding the turnings as cosines and sines, and check that its size squared is the prime.</div>
+  <div class="chq"><span class="chid">43·math2.7.2</span><span class="tagq">make</span>Step the delay rule from the second interval to the third yourself, by small steps, and compare the share you get with a count of small-split numbers up to a bound you choose.</div>
+  <div class="chq"><span class="chid">43·math2.7.3</span><span class="tagq">converse</span>An average and a small spread make almost every case near the average. Decide whether almost every case being near some value forces the average to be near it, and give a reason or a counterexample.</div>
+  <div class="chq"><span class="chid">43·math2.7.4</span><span class="tagq">edge</span>Say what the fair-run bound tells you about runs shorter than the root of the prime, and find a clock with a short run that is all squares.</div>
+  <div class="chq"><span class="chid">43·math2.7.5</span><span class="tagq">open</span>Nobody knows how small the least non-square on the clock of a prime must be. Say what the fair-run bound gives, what better bound you would hope for, and how you would test it on many primes.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r43math13.html">← 43·math13 · how does a machine do clock arithmetic fast?</a><a href="r43math3.html">43·math3 · how do remainders shorten a search? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="80974b">The prime tally is ω(n), the <b>number of distinct prime factors</b>; that almost every n has about ln ln n of them is the <b>Hardy-Ramanujan result</b> on its <b>normal order</b>, and the spread bound used here is the <b>Turán-Kubilius inequality</b>. The sum of 1/p is ln ln x plus <b>Mertens’ constant</b> 0.2615 and a shrinking part, <b>Mertens’ second result</b>. The tally, shifted by ln ln n and scaled by its root, follows the bell curve: the <b>Erdős-Kac</b> result. A small-split number is a <b>smooth number</b>, and the count of y-smooth numbers up to x is Ψ(x, y); ρ is the <b>Dickman function</b> (also <b>Dickman-de Bruijn</b>), and its rule is a <b>delay differential equation</b>. The turning e(t) is the usual notation of the field. The square sum is the <b>quadratic Gauss sum</b>, the square sign the <b>Legendre symbol</b>, and a sum of turnings over a clock an <b>exponential sum</b>; a sum of a sign that keeps products along a run is a <b>character sum</b>, and its bound the <b>Pólya-Vinogradov inequality</b>. Squaring and shifting is <b>Weyl differencing</b>, the root of <b>van der Corput’s method</b>; the sums with the undo of x are <b>Kloosterman sums</b>, and their 2√p bound is <b>Weil’s bound</b>. The counting integral is the <b>Hardy-Littlewood circle method</b>; the near arcs are the <b>major arcs</b>, the far arcs the <b>minor arcs</b>, and the factor carrying the small clocks the <b>singular series</b>. Sums of three primes are the <b>weak Goldbach problem</b>, and sums of k-th powers <b>Waring’s problem</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="9c6f6a">Franz Mertens found the sum of 1/p in 1874. G. H. Hardy and Srinivasa Ramanujan showed in 1917 that almost every n has about ln ln n prime factors; Pál Turán gave the short proof by the spread in 1934, and Jonas Kubilius widened it in 1956. Paul Erdős and Mark Kac found the bell curve in 1940. Karl Dickman found ρ in 1930, and Nicolaas de Bruijn studied it closely in 1951. Carl Friedrich Gauss evaluated the square sum in his book of 1801 and settled its direction in 1805. George Pólya and Ivan Vinogradov proved the run bound separately in 1918. Hermann Weyl introduced differencing in 1916, and J. G. van der Corput built his method on it in the early 1920s. Hendrik Kloosterman met his sums in 1926, and André Weil bounded them in 1948. Hardy and Ramanujan began the circle method in 1918 to count partitions, and Hardy and John Littlewood developed it in the 1920s for sums of powers and of primes. Vinogradov showed in 1937 that every large enough odd number is a sum of three primes, and Harald Helfgott completed the proof for every odd number above 5 in 2013.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

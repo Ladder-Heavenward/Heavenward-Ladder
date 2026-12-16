@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>44·crypt6 · Can a Key Maker Hide a Back Door in the Keys?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r44crypt5.html">← 44·crypt5 can a lock be built without primes?</a><a href="r44math.html">next: 44·math can checking every clock prove a whole answer? →</a></p>
+  <div class="tags"><span class="tag vcls">keys and key exchange</span><span class="tag crypt">44·crypt6 · cryptography</span></div>
+  <h1>Can a Key Maker Hide a Back Door in the Keys?</h1>
+  <p data-pid="ace060">Can a key maker hide a back door in the keys? Every lock of 43o and 44·crypt starts from numbers someone chose: constants inside a fingerprint, points printed in a standard, primes drawn inside a chip, a check on a field that travels with each message. Whoever chooses them could choose with a secret in mind, and the keys would pass every test anyone else can run. This page takes the designer’s side. It counts how much freedom a choice of constants leaves, shows how a hidden relation between two public points, or a locked copy of a seed inside a key, would let a maker read what others make, and counts the tries that meet a short check. Each ends with the rule for building keys that it justifies.</p>
+  <p class="gesture" data-pid="27f757">Ask of every number in a design: who chose it, how many other choices were open, and could the chooser know something about it that nobody else can check? A test on the finished key cannot answer that, because a locked secret looks like chance. Safety comes from how the numbers were made: by a short recipe from public digits, by code anyone can read, or with checks long enough that trying is hopeless.</p>
+</header>
+
+<section class="class step" data-step="44crypt61">
+  <h2 class="sthead"><span class="stno">44crypt61</span>Constants From Public Digits</h2>
+  <p data-pid="c03d6c">A fingerprint function that nearly every web connection uses starts from eight 32-bit words. Its designers did not pick them: each is the first 32 bits after the point of the square root of a prime, from 2 up to 19. Anyone can check them with a calculator and an hour.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the first word">
+\sqrt2 = 1.414\,213\,56\ldots @@ 
+0.414\,213\,56\ldots \times 2^{32} = 1\,779\,033\,703.9\ldots @@ the part after the point, times 2³²
+\htmlClass{new}{\text{first word: } 1\,779\,033\,703} @@ then √3, √5, …, √19 the same way
+  </pre>
+  <p data-pid="1d7699">Why go to the trouble: a designer free to pick any 32-bit constant has 2³² choices. If some rare property, known only to the designer, makes one constant in 2ʷ weak, the designer can search the choices and plant a weak one. Public digits leave only the choices of the recipe itself: which number, which digits, in what order. Count those in bits, as 17crypt2 counted a password.</p>
+  <pre class="lines" data-k="ember" data-label="this page: freedom, counted">
+2^{32} \times 2^{-20} = 2^{12} @@ free choice: about 4096 weak ones to pick from
+2^{6} \times 2^{-20} = 2^{-14} @@ a recipe with 64 variants
+\htmlClass{new}{P(\text{some variant weak}) \le 2^{-14}} @@ the “or” rule of 30f1, each variant at most 2⁻²⁰
+  </pre>
+  <p data-pid="0e1823">Public-digits technique: <b>if a constant is weak with chance 2⁻ʷ and its maker can choose among 2ᵏ candidates, the chance a weak one is open to the maker is at most 2ᵏ⁻ʷ; taking constants by a short stated recipe from digits anyone can compute, such as those of π, e or √2, cuts k to the bits of the recipe’s own choices.</b> The rule it justifies: <b>state how every constant was made, use the plainest recipe, and count the recipe’s variants; a long menu of famous numbers, starting places and orders is freedom too.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·crypt6.1.1</span><span class="ph understand">understand</span>How does taking constants from public digits limit what a designer could hide, and why must the variants of the recipe itself be counted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44crypt62">
+  <h2 class="sthead"><span class="stno">44crypt62</span>Two Public Points With a Hidden Link</h2>
+  <p data-pid="83b0f4">A chip that makes keys needs a long stream of bits no one can foresee. One design builds the stream from a curve over a clock (44crypt1), with two points P and Q printed in its standard. It keeps a secret count s as its state. Each round it sends out the first coordinate of sQ as output, and takes the first coordinate of sP as its next state.</p>
+  <p data-pid="8827ab">From an output, finding s is finding a count from a curve point, believed slow (44crypt3). But suppose whoever chose the points knows a count d with P = dQ. Regrouping in the curve’s group, the same step as 44crypt3’s shared multiple, carries an output point straight to the next state.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the link, as regrouping">
+\text{output point } R = sQ @@ its first coordinate is sent
+P = dQ @@ the hidden link
+dR = d(sQ) = s(dQ) = sP @@ counts regroup (44crypt3)
+\htmlClass{new}{\text{first coordinate of } sP = \text{next state}} @@ so every later output
+  </pre>
+  <p data-pid="bc3bca">Hidden-link technique: <b>if two public points of a curve generator are linked by a count, P = dQ, then d carries each output point to the next state, so whoever knows d foresees every later output; to everyone else the stream looks like chance, since finding d from P and Q is finding a count from a point.</b> Every pair of points on a curve of prime size is linked by some count (43m3); what matters is whether anyone knows it. The rule it justifies: <b>make every public point by a stated recipe from public digits, a fingerprint of a fixed phrase turned into a point, so that no one can have chosen d; and prefer generators built on fingerprints or block ciphers, which have no such link to hide.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·crypt6.2.1</span><span class="ph understand">understand</span>How does a known count linking two public points let its holder foresee a curve generator’s output, and what rule for making the points rules it out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44crypt63">
+  <h2 class="sthead"><span class="stno">44crypt63</span>A Key Maker That Leaks to Its Maker</h2>
+  <p data-pid="66f5f8">Claire’s signing card makes her key inside itself, so that the primes never leave it, and shows only the printed clock n = pq of 43o. She cannot see how the card chose p and q. Every test she can run on n passes: it has the right length, and no small prime divides it.</p>
+  <p data-pid="1c708b">A dishonest card could still leak. It could draw a seed, lock the seed under its maker’s own printed key, and build n so that the top half of n’s bits is that locked seed: p grown from the seed by a fixed recipe, q chosen to make the top half come out right. The maker would read the top half of any printed clock, unlock the seed, grow p again, and divide.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the shape of a leak">
+\text{seed} \to \text{locked under the maker’s key} @@ looks like chance to everyone else
+\text{top half of } n = \text{that locked seed} @@ q chosen to fit
+n = pq,\ \text{both prime, right sizes} @@ every outside test passes
+\htmlClass{new}{\text{only the maker can unlock the seed}} @@ and from it regrow p
+  </pre>
+  <p data-pid="b653e0">Leaking-maker technique: <b>a key maker can put, inside a key that passes every outside test, a copy of its secret locked under a third party’s printed key; to anyone without that party’s home key the copy looks like chance, so no test on the key alone can tell a leaking maker from an honest one.</b> The second part rests on the same belief as every lock: that a locked value says nothing to those without the key. The rule it justifies: <b>trust a key by how it was made, not by inspecting it: make keys with code that can be read, on a device the owner controls, or let the owner add chance of their own so that no single maker fixes the result.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·crypt6.3.1</span><span class="ph understand">understand</span>Why can no test on a finished key catch a maker that hides a locked copy of its secret in it, and what kind of rule protects against it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44crypt64">
+  <h2 class="sthead"><span class="stno">44crypt64</span>A Short Check Can Be Met by Trying</h2>
+  <p data-pid="1161fe">Evita’s firm must never lose a file when someone leaves, so each message its staff lock carries a recovery field: the message’s key locked for a recovery agent, and a k-bit check that the receiving program tests before it opens the message. A program that wanted to skip recovery could not make a true field, but it need not: it could send random fields until one passes the check.</p>
+  <p data-pid="881e83">If the check behaves like chance, a random field passes with chance 2⁻ᵏ, and tries are independent (30f2). The chance that t tries all fail is fenced by e, as in 22crypt3.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a check of 12 bits">
+P(\text{one try passes}) = 2^{-12} = \tfrac{1}{4096} @@ 
+P(t \text{ tries all fail}) = (1 - 2^{-k})^t \le e^{-t/2^k} @@ 1 − x ≤ e⁻ˣ (22crypt3)
+t = 4 \times 4096:\ \ e^{-4} \approx 0.018 @@ a few seconds of work
+\htmlClass{new}{k = 128:\ \text{about } 2^{128} \text{ tries}} @@ beyond any machine (17crypt3)
+  </pre>
+  <p data-pid="382376">Short-check technique: <b>a check of k bits that behaves like chance is passed by a random try with chance 2⁻ᵏ, so about 2ᵏ tries find a passing one, and the chance that t tries all fail is at most e to the power −t/2ᵏ.</b> The rule it justifies: <b>any check that stands between a sender and a forgery must be as long as the key it guards, 128 bits or more; better still, let the receiver check the whole field by remaking it, so that nothing can pass that was not made honestly.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·crypt6.4.1</span><span class="ph understand">understand</span>How many random tries does it take to pass a check of a given length, and what does that say about how long a check that guards a key must be?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44crypt65">
+  <h2 class="sthead"><span class="stno">44crypt65</span>Moves to Watch Out For</h2>
+  <p data-pid="7f04cb">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{constants from famous numbers, so nothing hidden}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a long menu of numbers, places and orders is freedom too; count its variants (44crypt61)
+\text{a free choice is fine if it looks random}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a planted weak constant looks as random as any other; only the recipe limits the choices (44crypt61)
+\text{the points are on the curve, so they are safe}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; every two points of a prime-size curve are linked; what matters is who could know the count (44crypt62)
+\text{the key passed every test, so its maker is honest}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a locked copy of the secret looks like chance to every test (44crypt63)
+\text{a 12-bit check stops forged fields}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a few thousand tries pass it; a guarding check needs 128 bits (44crypt64)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·crypt6.5.1</span><span class="ph understand">understand</span>Which move above trusts a number because it looks like chance, and why does looking like chance prove nothing about who chose it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">44·crypt6.6.1</span><span class="tagq">do</span>Take a constant from the digits of a well-known number by a recipe you state, and say how a reader could check it without trusting you.</div>
+  <div class="chq"><span class="chid">44·crypt6.6.2</span><span class="tagq">make</span>Write down a recipe for making the public points of a curve generator from a phrase, count its variants in bits, and say what a doubter would still have to trust.</div>
+  <div class="chq"><span class="chid">44·crypt6.6.3</span><span class="tagq">converse</span>A maker who knows the link between two points can foresee the stream. If a stream can be foreseen, must some link between its public numbers be known to someone? Give a design where foresight comes from something else.</div>
+  <div class="chq"><span class="chid">44·crypt6.6.4</span><span class="tagq">edge</span>A recipe for constants with no variants at all would leave no freedom. Can any recipe have none? Say which choices every recipe must make, and how small their count can be.</div>
+  <div class="chq"><span class="chid">44·crypt6.6.5</span><span class="tagq">open</span>No method is known that proves a chip made its keys honestly without trusting the chip or its maker. What would such a proof have to show, and what could the owner check from outside?</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r44crypt5.html">← 44·crypt5 · can a lock be built without primes?</a><a href="r44math.html">44·math · can checking every clock prove a whole answer? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="dce9c1">Constants from public digits are <b>nothing-up-my-sleeve numbers</b>; the eight words from square roots are the <b>initial hash values</b> of <b>SHA-256</b>, one of the <b>SHA-2</b> family. A stream of bits that looks like chance is the output of a <b>pseudorandom number generator</b>, here a <b>deterministic random bit generator</b> built on an elliptic curve, and the hidden link is a <b>back door</b> or <b>trapdoor</b>. Making a point from a phrase is <b>hashing to a curve</b>, and points or curves made that way are <b>verifiably random</b>. A key maker that leaks to its maker is <b>kleptography</b>, and its leak a <b>SETUP</b>, a secretly embedded trapdoor with universal protection. Keeping a locked copy of keys with an agent is <b>key escrow</b> or <b>key recovery</b>, and passing a short check by trying is a <b>brute-force search</b> against a short <b>checksum</b> or <b>tag</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="4d2ad1">The phrase nothing up my sleeve comes from stage magic. Ron Rivest drew the constants of the fingerprint MD5 from the sine function in 1992, and NIST published SHA-256 with its square-root words in 2001. Daniel Bernstein, Tanja Lange and colleagues counted in 2015 how much freedom recipes for curve constants leave. Adam Young and Moti Yung named kleptography and the SETUP in 1996 and 1997. Firms have kept keys with recovery agents since the 1990s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

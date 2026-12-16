@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>39·eng · What Does an Engineer’s Rule of Thumb Leave Out?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r39comp9.html">← 39·comp9 which job comes next?</a><a href="r39logi.html">next: 39·logi can a table of best answers so far find the best plan? →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">39·eng · engineering</span></div>
+  <h1>What Does an Engineer’s Rule of Thumb Leave Out?</h1>
+  <p data-pid="c2be15">What does an engineer’s rule of thumb leave out? A designer comparing two chips, a radio planner spacing stations, a maker of contacts on silicon and a chemist lighting a ring of carbon each has a one-line rule that gives a quick answer. Each rule is right about one thing and silent about another, and the silence is where designs go wrong. This page takes four rules in turn: time as a product of three numbers, the width a wobbling pitch spreads over, the step where a metal meets a semiconductor, and the count of ring electrons that makes a ring steady when two spins are alike. For each it says where the rule comes from and what it leaves out. It reads them with 39j’s machine, 39·comp’s average wait, 32math6’s side tones, 17phys6’s work function, 39chem2’s one level, 35phys31’s ring and 38phys26’s pairs of spins.</p>
+  <p class="gesture" data-pid="d8e5d8">Use the rule, then ask three questions of it. What did it hold fixed that really moves? What small share did it drop? What does it say nothing about? A rule of thumb is a fair first answer when its answer is far from the line you must not cross, and a poor one when it is close.</p>
+</header>
+
+<section class="class step" data-step="39eng1">
+  <h2 class="sthead"><span class="stno">39eng1</span>Three Numbers Multiply to the Time</h2>
+  <p data-pid="ede034">Claire must choose between two chip designs for one program. Design A has rich instructions, so the program needs fewer of them, but each takes more ticks. Design B has simple instructions and a faster tick, but the program needs more of them. She multiplies three numbers for each.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two designs, one program">
+\text{time} = N \times \text{ticks each} \times \text{tick} @@ instructions, ticks, length
+\text{A}:\ 2 \times 10^{9} \times 1.5 \times 1 \text{ ns} = 3 \text{ s} @@ 
+\htmlClass{new}{\text{B}:\ 3 \times 10^{9} \times 1.0 \times 0.8 \text{ ns} = 2.4 \text{ s}} @@ B wins on paper
+  </pre>
+  <p data-pid="f03b26">From here on, the <i>ticks each</i> is the average number of ticks an instruction takes over the whole run. It is an average, and 39·comp’s average wait hides inside it: a miss in the fast memory costs a fixed time, about 80 ns here, however short the tick. B’s simple instructions reach memory twice as often.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the memory waits put back">
+\text{A}:\ 1.5 + 0.01 \times 80 = 2.3 \text{ ticks} @@ 1 miss per 100, 80 ticks
+\text{A}:\ 2 \times 10^{9} \times 2.3 \times 1 \text{ ns} = 4.6 \text{ s} @@ 
+\text{B}:\ 1.0 + 0.02 \times 100 = 3.0 \text{ ticks} @@ 2 per 100, 100 ticks of 0.8 ns
+\htmlClass{new}{\text{B}:\ 3 \times 10^{9} \times 3.0 \times 0.8 \text{ ns} = 7.2 \text{ s}} @@ now A wins
+  </pre>
+  <p data-pid="c6ce5b">The rule itself is exact: time is the product. What it leaves out is that its three numbers are not free of each other. A faster tick makes every memory wait more ticks long; 39·comp’s line of workers shortens the tick but adds ticks after every wrong guess at a jump; and the ticks each belong to one program, so another program may rank the designs the other way round.</p>
+  <p data-pid="028601">Three-factor technique: <b>the time a program takes is the number of instructions it runs times the average ticks an instruction takes times the length of a tick; the three are set by different choices, of the program and instructions, of the stages, and of the circuits, but they pull on each other, so a change helps only if the whole product falls when every factor it moves is counted.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·eng.1.1</span><span class="ph understand">understand</span>Why is time the product of the instruction count, the average ticks each and the tick length, and why can shortening the tick fail to shorten the time?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39eng2">
+  <h2 class="sthead"><span class="stno">39eng2</span>How Wide a Wobbling Pitch Spreads</h2>
+  <p data-pid="c55af8">Mike plans broadcast stations whose pitch wobbles to carry sound. Each station swings its frequency up to 75 kHz either way, and the highest sound it carries is 15 kHz. 32math6 showed that a wobbling pitch is a family of side tones spaced by the sound’s frequency, of sizes |J_n(β)|, which fall fast once n passes β + 1. So he counts β + 1 tones each side.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the width of one station">
+\beta = \tfrac{\text{swing}}{\text{sound}} = \tfrac{75}{15} = 5 @@ how far the phase wobbles
+\text{width} \approx 2(\beta + 1) \times 15 \text{ kHz} @@ β + 1 tones each side
+= 2(75 + 15) = 180 \text{ kHz} @@ twice the swing plus the sound
+\htmlClass{new}{\text{stations } 200 \text{ kHz apart}} @@ room to spare
+  </pre>
+  <p data-pid="c04743">The rule has two ends that are easy to check. A tiny swing still takes twice the sound’s frequency, as plain loudness changes do; a huge swing takes about twice the swing. In between it adds them. For β = 1, 32math6’s sizes show what is dropped: the tones within two places of the carrier hold 0.585 + 2(0.194 + 0.013), all but about a thousandth of the power.</p>
+  <p data-pid="5ba61e">What the rule leaves out is that small share outside, which a near neighbour on a crowded band can hear, and the shape of the message: it pairs the largest swing with the highest sound, and music and speech rarely put both at once. So it is a fair width for planning and a poor guide to how much one station disturbs the next.</p>
+  <p data-pid="4b7722">Spread-width technique: <b>a carrier whose frequency swings by Δf either way, carrying a message whose highest frequency is f_m, takes a width of about 2(Δf + f_m), which is 2(β + 1)f_m with β = Δf / f_m, because its side tones fall fast past β + 1 places each side; the rule drops the small power in the tones beyond, and assumes the largest swing and the highest frequency come together.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·eng.2.1</span><span class="ph understand">understand</span>Why is the width of a wobbling pitch about twice the swing plus the message frequency, and what does that estimate drop?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39eng3">
+  <h2 class="sthead"><span class="stno">39eng3</span>The Step Where a Metal Meets a Semiconductor</h2>
+  <p data-pid="b5dd5c">Sarah lays a film of gold on lightly doped n-type silicon to make a one-way contact. 17phys6’s work function is the least energy that takes an electron from a metal’s level to just outside it. From here on, a semiconductor’s <i>escape height</i> is the energy from the bottom of its empty band to just outside it.</p>
+  <p data-pid="c87428">Before they touch, line up the two materials by the level just outside, which is the same for both. An electron in the gold at its level, to get into silicon’s empty band, must climb from the gold’s level up to that band’s bottom. When they touch, μ becomes one throughout (39chem2), and silicon’s bands bend near the join, but the step at the join itself stays where the line-up put it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: gold and aluminium on silicon">
+\text{step} = \text{work function} - \text{escape height} @@ line up the outside levels
+\text{gold}:\ 5.1 - 4.05 \approx 1.05 \text{ eV} @@ measured: about 0.8
+\text{aluminium}:\ 4.28 - 4.05 \approx 0.23 \text{ eV} @@ measured: about 0.7
+\htmlClass{new}{\text{rule: a spread of } 0.8 \text{; measured: } 0.1} @@ the metal matters far less
+  </pre>
+  <p data-pid="bbd229">The step stops electrons as 39phys5’s barrier does, and the contact passes current one way. But measured steps on silicon change far less from metal to metal than the rule says. What the rule leaves out is the join itself: the broken bonds and the metal’s pull at the join make levels there that hold charge, and that charge holds μ near one place in the gap whatever the metal. A designer who chooses a metal by its work function alone gets a step near the same height every time.</p>
+  <p data-pid="f9d25d">Line-up technique: <b>to estimate the step an electron must climb from a metal into a semiconductor’s empty band, line up the two by the level just outside them and subtract: the step is the metal’s work function less the semiconductor’s escape height; the rule leaves out charge held in levels at the join, which on many semiconductors holds the step near one height whatever the metal.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·eng.3.1</span><span class="ph understand">understand</span>Why is the step at a metal and semiconductor join estimated by subtracting the escape height from the work function, and why do measured steps follow the metal less than that?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39eng4">
+  <h2 class="sthead"><span class="stno">39eng4</span>A Ring Count That Flips</h2>
+  <p data-pid="8d3be2">Evita reads that a ring of eight carbon atoms, folded like a tub in its lowest state, flattens when it is lifted into a state with two spins alike. A ring of six, steady and flat in its lowest state, is the reverse: lifted the same way it loses its steadiness. The count of ring electrons that makes a ring steady has flipped.</p>
+  <p data-pid="b64895">Count with 35phys31’s ring. The lowest level, m = 0, holds two electrons; each level above it is a pair of shapes, m and −m, which holds four. So the levels are full at 2, 6, 10: four times a whole number, plus two. With four times a whole number, the top pair holds only two of its four places.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the top pair of the ring">
+\text{full at } 4k + 2:\ 2,\ 6,\ 10 @@ whole levels: steady when spins pair
+4k:\ 4,\ 8,\ \text{top pair half full} @@ unsteady when spins pair
+\text{spins alike: one in } m, \text{ one in } {-m} @@ they must keep apart (38phys26)
+\htmlClass{new}{\text{spins alike: steady at } 4k} @@ the count flips
+  </pre>
+  <p data-pid="d8bcaa">In 38phys26’s family of three, two spins alike must sit in different shapes. With 4k electrons there are exactly two shapes waiting at the top, one electron goes in each, and the ring is evenly spread and steady. With 4k + 2, the top pair is already full, so one electron must climb a whole level: the steady ring is no longer steady. That is why the ring of eight flattens and the ring of six loses its calm.</p>
+  <p data-pid="ed3053">What the rule leaves out is everything but the count: the ring must be flat and its electrons free to run round it, the size of the steadying is not given, and the real gaps between levels are set by the atoms, not by a bare circle. It tells a chemist which rings light may make eager to react, not how eager.</p>
+  <p data-pid="5de2ee">Flip technique: <b>in a flat ring, ring electrons that fill whole levels, 4k + 2 of them, steady the ring when their spins pair; in the lowest state with two spins alike the steadying count flips to 4k, because then the top pair of shapes holds exactly one electron in each; the rule gives which counts are steadied, not by how much.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·eng.4.1</span><span class="ph understand">understand</span>Why does the count of ring electrons that steadies a flat ring flip when two of its spins are made alike?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39eng5">
+  <h2 class="sthead"><span class="stno">39eng5</span>Moves to Watch Out For</h2>
+  <p data-pid="4b9897">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{more instructions, so a slower design}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; time is the product; fewer ticks each or a shorter tick can win (39eng1)
+\text{a faster tick shortens every wait}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a memory wait is a fixed time, so it costs more ticks (39eng1)
+\text{width} = 2 \times \text{swing}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the message frequency is left out: about 2(Δf + f_m) (39eng2)
+\text{one more eV of work function, one more eV of step}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; charge at the join holds the step near one height (39eng3)
+\text{six ring electrons are steady in every state}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with two spins alike the steadying count flips to 4k (39eng4)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·eng.5.1</span><span class="ph understand">understand</span>Which move above takes a faster tick to shorten every wait, and what does the three-factor product show instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">39·eng.6.1</span><span class="tagq">do</span>Choose two designs of your own, with instruction counts, ticks each, tick lengths and miss rates, and find which is faster with and without the memory waits.</div>
+  <div class="chq"><span class="chid">39·eng.6.2</span><span class="tagq">make</span>Make up a wobbling-pitch link and its message so that the width estimate fits inside a given channel spacing with almost no room, and say what the rule would then fail to warn about.</div>
+  <div class="chq"><span class="chid">39·eng.6.3</span><span class="tagq">converse</span>The line-up rule says a larger work function gives a larger step on n-type material. Decide what it says for p-type material, where holes must climb, and whether the two steps for one metal must add to the gap.</div>
+  <div class="chq"><span class="chid">39·eng.6.4</span><span class="tagq">edge</span>Say what the three-factor product gives when a program spends most of its time waiting for a disk, and which factor the wait falls into.</div>
+  <div class="chq"><span class="chid">39·eng.6.5</span><span class="tagq">open</span>Each rule here leaves out an effect that matters near a design limit. Say how an engineer could tell in advance whether a rule of thumb is close enough for a given job, and what test you would trust.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r39comp9.html">← 39·comp9 · which job comes next?</a><a href="r39logi.html">39·logi · can a table of best answers so far find the best plan? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="3070b9">Time as a product of three numbers is the <b>iron law of processor performance</b> (or the CPU performance equation); the ticks each is <b>cycles per instruction</b> (CPI) and the tick the <b>clock period</b>. The width rule is <b>Carson’s bandwidth rule</b>, the swing the <b>peak frequency deviation</b>, β the <b>modulation index</b>, and the wobbling pitch <b>frequency modulation</b>. The step is the <b>Schottky barrier</b>, the line-up the <b>Schottky-Mott rule</b>, the escape height the <b>electron affinity</b>, and the charge held at the join <b>Fermi level pinning</b> by <b>surface states</b> or <b>metal-induced gap states</b>; the one-way contact is a <b>Schottky diode</b>. Steadying by 4k + 2 ring electrons is <b>Hückel’s rule</b> of <b>aromaticity</b>, unsteadying by 4k <b>antiaromaticity</b>, the flipped count in the lowest state with two spins alike <b>Baird’s rule</b>, and that state the lowest <b>triplet state</b>. The ring of eight is <b>cyclooctatetraene</b>, the ring of six <b>benzene</b>, and the ring of four <b>cyclobutadiene</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="99a17a">Joel Emer and Douglas Clark measured the cycles per instruction of a working minicomputer in 1984, and John Hennessy and David Patterson made the three-factor product the centre of their textbook of 1990. John Renshaw Carson wrote on the width of frequency modulation in 1922. Walter Schottky and Nevill Mott each gave the line-up of the metal and semiconductor in 1938 and 1939, and John Bardeen explained in 1947 why measured steps ignore the metal, by charge in surface levels. Erich Hückel gave the 4k + 2 count in 1931, and N. Colin Baird the flipped count in 1972.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

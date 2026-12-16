@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·comp6 · What Can the Links of a Network Reveal?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42comp5.html">← 42·comp5 how else can a network be routed or spanned?</a><a href="r42comp7.html">next: 42·comp7 how do you draw and colour a network neatly? →</a></p>
+  <div class="tags"><span class="tag vcls">machine learning and AI</span><span class="tag comp">42·comp6 · computing</span></div>
+  <h1>What Can the Links of a Network Reveal?</h1>
+  <p data-pid="727062">What can the links of a network reveal? A grid of who talks to whom, which shares rise together, or which copies of a song share a change holds structure nobody wrote down: groups, ranks, sides, missing links and a family tree. Each method on this page compares what is seen with what chance would give, or turns the links into a score and searches for the grouping or tree that scores best. It builds on 42a’s ends count and two sides, 42m’s layers and cheapest tree, 30s4’s expected counts, 31n1’s correlation as a cosine and 17’s logarithms.</p>
+  <p class="gesture" data-pid="0e9bf6">Never read a count alone. Set the links inside a group against the number chance would put there, a shared neighbour against how many neighbours it has, a correlation against the distance it makes. Then search: swap, move or cut until the score stops rising, and keep in mind that a search that stops has found a good answer, not always the best one.</p>
+</header>
+
+<section class="class step" data-step="42comp61">
+  <h2 class="sthead"><span class="stno">42comp61</span>A Score for How Open a Group Is</h2>
+  <p data-pid="10cca8">Randy’s running club of 30 has a morning group of 6. Among the morning runners there are 10 friendships, and between them and the other 24 there are 4. Subtract the inside ties from the outside ties and divide by all of them: the score runs from −1, every tie inside, to +1, every tie outside.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the morning group">
+\tfrac{E - I}{E + I} = \tfrac{4 - 10}{14} \approx -0.43 @@ E outside ties, I inside
+\text{pairs inside: } 15;\ \text{pairs outside: } 6 \times 24 = 144 @@ 
+\htmlClass{new}{\text{ties at random: } \tfrac{144 - 15}{159} \approx +0.81} @@ what chance gives
+  </pre>
+  <p data-pid="c97724">A small group has far more pairs reaching out than pairs inside, so ties placed at random would score near +1. The morning group’s −0.43 is far more closed than chance. From here on, a group’s <i>openness score</i> is (E − I)/(E + I).</p>
+  <p data-pid="a708e0">Openness technique: <b>a group’s openness score is its outside ties less its inside ties, over all its ties, from −1 for a closed group to +1 for an open one; it is read against the score that ties placed at random would give, which for a small group is near +1.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp6.1.1</span><span class="ph understand">understand</span>Why must a group’s openness score be read against the score that random ties would give, and why is that score near the open end for a small group?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp62">
+  <h2 class="sthead"><span class="stno">42comp62</span>Two Equal Halves by Swaps</h2>
+  <p data-pid="bf338d">Mike must put eight computers into two racks of four. Every link between racks needs a long cable, so he wants the fewest links across. His network is two tight groups of four, 1 to 4 and 5 to 8, every pair joined within each, with one link from 4 to 5. A first try puts 1, 2, 3, 5 in rack A.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one swap">
+\text{links across: } 7 @@ 1-4, 2-4, 3-4, 5-6, 5-7, 5-8, 4-5
+D(v) = \text{outside links} - \text{inside links} @@ for each computer
+D(4) = 4,\ D(5) = 4,\ \text{4 and 5 linked once} @@ 
+\text{gain} = D(4) + D(5) - 2 = 6 @@ their own link stays across
+\htmlClass{new}{\text{links across: } 7 - 6 = 1} @@ 
+  </pre>
+  <p data-pid="cf6889">A pass swaps the pair of best gain, locks both, updates the other gains, and goes on until all are locked, even through swaps that lose. Then it keeps only the run of swaps, from the start, whose total gain is largest. Taking losing swaps for a while lets the pass climb out of a split that no single swap improves. Passes repeat until one gains nothing.</p>
+  <p data-pid="d647c3">Swap-pass technique: <b>to split a network into two halves of fixed sizes with few links across, swapping a and b gains D(a) + D(b) − 2c(a, b), where D is outside links less inside links and c the links between a and b; a pass swaps the best pair, locks it, and continues until all are locked, then keeps the leading run of swaps with the largest total gain.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp6.2.1</span><span class="ph understand">understand</span>Why does a swap pass keep going through swaps that lose, and which run of its swaps does it keep?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp63">
+  <h2 class="sthead"><span class="stno">42comp63</span>More Links Inside Than Chance</h2>
+  <p data-pid="dcde0b">Mike’s network has 13 links and no fixed sizes for its groups. Score a grouping by the share of links inside groups, less the share chance would put inside if each computer kept its count of links. By 42a1 the 13 links have 26 ends; if the ends were joined at random, a link would fall inside a group with ends summing to d about (d/26)² of the time (30s4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: three groupings of Mike’s computers">
+Q = \textstyle\sum_{\text{groups}} \big(\tfrac{L}{m} - (\tfrac{d}{2m})^2\big) @@ L links inside, d ends, m links
+\{1..4\},\{5..8\}:\ 2\big(\tfrac{6}{13} - \tfrac{1}{4}\big) \approx 0.42 @@ 
+\{1, 2, 3, 5\},\{4, 6, 7, 8\}:\ 2\big(\tfrac{3}{13} - \tfrac{1}{4}\big) \approx -0.04 @@ 
+\htmlClass{new}{\text{one group: } 1 - 1 = 0} @@ no better than chance
+  </pre>
+  <p data-pid="f75d70">To find a high score in a network of millions, start with every dot alone. Move each dot into the neighbouring group that raises the score most, and repeat until no move helps. Then shrink each group to one dot, adding up the links between groups, and start again on the smaller network. A few rounds give a nested family of groups.</p>
+  <p data-pid="54e6ef">From here on, the score Q is the <i>inside-over-chance score</i>. It favours groups whose size suits the whole network, so in a very large network two small tight groups may be scored best as one.</p>
+  <p data-pid="f9c9ad">Inside-over-chance technique: <b>score a grouping by the share of links inside groups less the share expected if each dot kept its count of links and ends were joined at random, Σ(L/m − (d/2m)²); raise it by moving single dots into the neighbouring group that helps most until no move helps, then shrink each group to a dot and repeat.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp6.3.1</span><span class="ph understand">understand</span>What does the score subtract from the share of links inside groups, and how does shrinking groups to dots speed the search?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp64">
+  <h2 class="sthead"><span class="stno">42comp64</span>Cutting the Busiest Links</h2>
+  <p data-pid="fd980f">A link between two groups carries much of the traffic between them. Count, for every pair of Mike’s computers, the shortest routes between them, sharing a pair equally among tied routes, and add up how many pass along each link.</p>
+  <pre class="lines" data-k="ember" data-label="this page: traffic on Mike’s links">
+4\text{-}5:\ 16 \text{ pairs} @@ every pair across
+1\text{-}4:\ 5 \text{ pairs};\ 5\text{-}6:\ 5 \text{ pairs} @@ 
+1\text{-}2:\ 1 \text{ pair} @@ only 1 and 2 themselves
+\htmlClass{new}{\text{cut } 4\text{-}5:\ \text{two pieces}} @@ 
+  </pre>
+  <p data-pid="2d425d">Cut the busiest link, count again, and cut again. The counts must be redone each time, because routes that used a cut link move to others. Each cut that splits a piece gives a finer grouping, and the grouping with the highest inside-over-chance score is kept. Counting starts a layer walk (42m1) from every dot, so each round costs about the dots times the links: fine for thousands of dots, too slow for millions.</p>
+  <p data-pid="85a491">Busiest-link technique: <b>count for each link how many shortest routes between pairs pass along it, ties shared equally; cut the busiest, count again, and repeat, so the network breaks into a nested family of groups, of which the one with the highest inside-over-chance score is kept.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp6.4.1</span><span class="ph understand">understand</span>Why must the traffic on each link be counted again after every cut?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp65">
+  <h2 class="sthead"><span class="stno">42comp65</span>Blocks in a Grid of Who Asks Whom</h2>
+  <p data-pid="b36b48">Claire draws a grid for six people in her office, p to u: a 1 in row x and column y when x asks y for advice. In the order p to u it looks scattered. Put q and t first and it falls into blocks.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>asks</th><th>q</th><th>t</th><th>p</th><th>r</th><th>s</th><th>u</th></tr>
+    <tr><th>q</th><td>·</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><th>t</th><td>1</td><td>·</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><th>p</th><td>1</td><td>1</td><td>·</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><th>r</th><td>1</td><td>1</td><td>0</td><td>·</td><td>1</td><td>0</td></tr>
+    <tr><th>s</th><td>1</td><td>1</td><td>0</td><td>0</td><td>·</td><td>0</td></tr>
+    <tr><th>u</th><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>·</td></tr>
+  </table></div>
+  <p data-pid="6baf40">Two people with the same row and the same column play the same part in the network: they ask the same people and are asked by the same people. Grouped that way, each block of the grid is all 1s or all 0s. Real grids are not so clean, so score a grouping, with a pattern for each block, by the cells that break the pattern.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s blocks">
+\{q, t\} \to \{q, t\}:\ 1s;\ \{q, t\} \to \text{others}:\ 0s @@ 
+\text{others} \to \{q, t\}:\ 1s;\ \text{others} \to \text{others}:\ 0s @@ 
+\htmlClass{new}{\text{cells breaking the pattern: } 1} @@ r asks s
+  </pre>
+  <p data-pid="82a1dd">Search for the grouping of fewest breaks by moving one person or swapping two, as in footing 2. Allowing each block a chance of a 1, the share of 1s in it, in place of all or nothing, turns the pattern into a chance model of the network. From here on, a <i>block pattern</i> is a grouping together with a pattern for each block.</p>
+  <p data-pid="311c57">Block-pattern technique: <b>reorder the rows and columns of a who-to-whom grid by groups, so that people in one group relate alike to every group; give each block a pattern, all 1s or all 0s, or a chance of a 1, and score the grouping by the cells that break the patterns, searching by moves and swaps for the fewest.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp6.5.1</span><span class="ph understand">understand</span>What makes two people play the same part in a network, and how is a grouping into blocks scored when the grid is not clean?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp66">
+  <h2 class="sthead"><span class="stno">42comp66</span>Ties That Agree or Clash</h2>
+  <p data-pid="1c882c">Sarah’s choir has five singers, and each pair either works well together, +, or does not, −. A triangle is settled when the product of its three signs is +: all three get on, or two who each clash with the third get on with each other. A triangle with one − or with three is unsettled.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s choir">
++:\ \text{Joy-Evita, Claire-Randy, Randy-Jean} @@ 
+-:\ \text{Joy-Claire, Evita-Randy, Evita-Jean} @@ 
+\text{Evita, Randy, Jean}:\ (-)(+)(-) = + @@ settled
+\text{sides: } \{\text{Joy, Evita}\},\ \{\text{Claire, Randy, Jean}\} @@ + inside, − across
+\htmlClass{new}{\text{add Joy-Jean } +:\ (+)(-)(+) = -} @@ Joy, Jean, Evita, unsettled
+  </pre>
+  <p data-pid="3c75db">Call the whole network settled when every cycle has a + product, that is an even number of − links. It is settled exactly when its people split into two sides with every + inside a side and every − across. Merge the ends of every + link; if a − link then joins a merged dot to itself, it is not settled; otherwise the − links must make a two-sided graph, which 42a3 says is the same as having no odd cycle, and 42m1’s layers find the sides.</p>
+  <p data-pid="f0a838">Settled-network technique: <b>mark each link + or −; a cycle is settled when its product of signs is +, an even number of − links; every cycle is settled exactly when the dots split into two sides with + links inside and − links across, tested by merging the ends of the + links and checking that the − links then make a two-sided graph.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp6.6.1</span><span class="ph understand">understand</span>Why is a network with signed links settled exactly when its dots split into two sides, and how is the split found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp67">
+  <h2 class="sthead"><span class="stno">42comp67</span>Guessing a Missing Link</h2>
+  <p data-pid="8f78f6">Joy’s reading club website suggests members who might already know each other. Two members with many friends in common are likely to know each other. But a friend in common who knows almost everyone says little, and one who knows only a few says much. So weight each shared friend by one over the logarithm of that friend’s count of friends (17a).</p>
+  <pre class="lines" data-k="ember" data-label="this page: two pairs on Joy’s site">
+\text{Terry, Mike share Jean (3) and Claire (50)} @@ friend counts
+\tfrac{1}{\ln 3} + \tfrac{1}{\ln 50} \approx 0.91 + 0.26 = 1.17 @@ 
+\text{Terry, Randy share Evita (2)} @@ 
+\htmlClass{new}{\tfrac{1}{\ln 2} \approx 1.44:\ \text{suggested first}} @@ fewer shared, but rarer
+  </pre>
+  <p data-pid="75c4a7">A shared friend knows both, so its count is at least 2 and its logarithm above 0. The base of the logarithm scales every score by one factor, so it changes no ranking. To test such a score, hide some known links, score every unlinked pair, and see how many hidden links rank near the top: a fair test, since the score never saw them.</p>
+  <p data-pid="0ee0b1">Shared-neighbour technique: <b>score a missing link between two dots by the sum, over their shared neighbours, of one over the logarithm of each shared neighbour’s count of links, so a rare shared neighbour counts for more than a common one; rank unlinked pairs by the score, and test it by hiding known links and seeing how high they rank.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp6.7.1</span><span class="ph understand">understand</span>Why does a shared neighbour with few links count for more than one with many, and how is a link-guessing score tested fairly?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp68">
+  <h2 class="sthead"><span class="stno">42comp68</span>A Network of Copies, Not a Forced Tree</h2>
+  <p data-pid="788e56">Jean compares four hand copies of an old song at three places where they differ, writing 0 for the older reading and 1 for a change. Copy A reads 000, B 100, C 010 and D 111. A family tree would show each change made once. But at the first two places all four pairs 00, 10, 01 and 11 occur, so some change was made twice, or a copy was copied from two others.</p>
+  <p data-pid="560740">The middle of three strings takes, at each place, the reading that two of them share. It lies on a shortest route, counting changes, between each pair of the three. Add the middle of every three copies, then of every three strings so far, until nothing new appears, and link strings that differ at one place.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s copies">
+\text{middle}(B, C, D) = 110 @@ new: a lost copy, or a crossing
+\text{every other three: already present} @@ 
+\text{links: } 000\text{-}100,\ 000\text{-}010,\ 100\text{-}110,\ 010\text{-}110,\ 110\text{-}111 @@ 
+\htmlClass{new}{\text{a square for the clash, a tail to } D} @@ 
+  </pre>
+  <p data-pid="9c9aa3">From here on, a <i>middle network</i> is a network in which every three dots have exactly one middle. A clean family gives a tree; each square marks two changes whose order the copies cannot settle, shown both ways instead of forced into one.</p>
+  <p data-pid="ccbcbc">Middle-network technique: <b>the middle of three strings takes the reading two of them share at each place and lies on a shortest route between each pair; adding middles until none is new and linking strings one change apart gives a network in which every three dots have one middle, a tree when the changes never clash and with a square for each pair of changes that clash.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp6.8.1</span><span class="ph understand">understand</span>What does a square in a network of copies say that a tree cannot, and how is the middle of three strings found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp69">
+  <h2 class="sthead"><span class="stno">42comp69</span>A Tree of Shares That Move Together</h2>
+  <p data-pid="15d242">Evita has a year of daily price changes for four company shares, A to D, and their correlations. 31n1 read a correlation as the cosine of the angle between two lists turned into arrows. Scale each arrow to length 1: then the distance between their tips, by 21b’s rule of cosines, is a true distance, 0 for a correlation of 1 and 2 for −1.</p>
+<div class="eqline c6" data-tex="d = \sqrt{1 + 1 - 2\rho} = \sqrt{2(1 - \rho)}"></div>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s shares">
+\rho:\ AB\ 0.8,\ CD\ 0.7,\ BC\ 0.4,\ AC\ 0.3 @@ 
+\rho:\ AD\ 0.2,\ BD\ 0.1 @@ 
+d:\ AB\ 0.63,\ CD\ 0.77,\ BC\ 1.10,\ AC\ 1.18 @@ 
+\htmlClass{new}{\text{cheapest tree: } AB,\ CD,\ BC} @@ greedy (42m3)
+  </pre>
+  <p data-pid="caa58d">Of the six links the tree keeps three, the strongest that close no cycle. With hundreds of shares, branches of the tree gather shares of one trade, and the tree is redrawn year by year to see how ties tighten or loosen.</p>
+  <p data-pid="b6c172">Correlation-tree technique: <b>turn each correlation ρ between two series into the distance √(2(1 − ρ)) between their scaled arrows, a true distance that is 0 for ρ = 1 and 2 for ρ = −1, and join the series by the cheapest spanning tree on these distances, which keeps the strongest links that close no cycle.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp6.9.1</span><span class="ph understand">understand</span>Why is the square root of twice one less the correlation a true distance, and what does the cheapest tree on it keep?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp610">
+  <h2 class="sthead"><span class="stno">42comp610</span>Moves to Watch Out For</h2>
+  <p data-pid="6d5741">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{more links inside than outside, so a real group}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; set the inside links against what chance would put there (42comp63)
+\text{swap only while a swap gains}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it stops at a split no single swap improves; run the pass and keep the best run (42comp62)
+\text{count the traffic once, then cut the top links}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; routes move after each cut; count again every time (42comp64)
+\text{three clashing ties: a settled triangle}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; three − signs multiply to −: unsettled (42comp66)
+\text{rank missing links by shared friends alone}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a shared friend of everyone says little; weight by one over the log (42comp67)
+\rho = -0.9,\ \text{so the two shares sit close}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; √(2(1 − ρ)) is largest for ρ near −1 (42comp69)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp6.10.1</span><span class="ph understand">understand</span>Which move above counts the links inside a group without setting them against chance, and what does the comparison subtract?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·comp6.11.1</span><span class="tagq">do</span>Draw a small network with two clear groups joined by one link, and find the inside-over-chance score of the natural grouping, of a poor one, and of a single group.</div>
+  <div class="chq"><span class="chid">42·comp6.11.2</span><span class="tagq">make</span>Make a network with signed links that is settled, then flip one sign and find a cycle that is no longer settled.</div>
+  <div class="chq"><span class="chid">42·comp6.11.3</span><span class="tagq">converse</span>Two people with the same row and column in a who-to-whom grid play the same part. Decide whether two people who play the same part must have the same row and column, and give a reason.</div>
+  <div class="chq"><span class="chid">42·comp6.11.4</span><span class="tagq">edge</span>Say what the shared-neighbour score gives for two dots with no neighbour in common, and what that means for guessing links between distant parts of a network.</div>
+  <div class="chq"><span class="chid">42·comp6.11.5</span><span class="tagq">open</span>Searches that raise the inside-over-chance score stop at good groupings, not always the best. Say how you would judge how far a found grouping is from the best, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42comp5.html">← 42·comp5 · how else can a network be routed or spanned?</a><a href="r42comp7.html">42·comp7 · how do you draw and colour a network neatly? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="57f280">The openness score is the <b>Krackhardt E-I index</b>. The swap pass is the <b>Kernighan-Lin algorithm</b>, and a split into halves with few links across <b>graph partitioning</b>. The inside-over-chance score is <b>modularity</b>, the random joining of ends with counts kept the <b>configuration model</b>, the move-then-shrink search the <b>Louvain method</b>, and the bias against small groups the <b>resolution limit</b>. Traffic on a link is <b>edge betweenness</b>, and cutting the busiest links the <b>Girvan-Newman algorithm</b>; groups found by any of these are <b>communities</b>, and the subject <b>community structure</b>. The block pattern is a <b>blockmodel</b>, playing the same part <b>structural equivalence</b>, counting breaks <b>generalized blockmodeling</b>, and blocks with chances a <b>stochastic block model</b>. Ties marked + and − make a <b>signed graph</b>; a settled cycle or network is <b>balanced</b>, and the subject, with its two-sides result, is <b>structural balance</b>. The shared-neighbour score is the <b>Adamic-Adar index</b>, and guessing links <b>link prediction</b>. The middle of three strings is their <b>median</b>, the network a <b>median network</b>, and a network where every three dots have one median a <b>median graph</b>; the method of footing 8 in practice is <b>median-joining</b>. The tree of shares is a <b>stock correlation network</b> or <b>asset tree</b>, a <b>minimum spanning tree</b> on correlation distances.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="73630e">David Krackhardt and Robert Stern published the E-I index in 1988. Brian Kernighan and Shen Lin published the swap pass in 1970. Michelle Girvan and Mark Newman published the busiest-link method in 2002, and Newman and Girvan modularity in 2004; Vincent Blondel and colleagues at Louvain published their method in 2008. François Lorrain and Harrison White defined structural equivalence in 1971, and White, Scott Boorman and Ronald Breiger published blockmodels in 1976. Fritz Heider set out balance in 1946, and Dorwin Cartwright and Frank Harary gave it in terms of signed graphs in 1956. Lada Adamic and Eytan Adar published their score in 2003. Hans-Jürgen Bandelt, Peter Forster and colleagues introduced median networks for sequences in 1995. Rosario Mantegna built the first correlation tree of shares in 1999.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

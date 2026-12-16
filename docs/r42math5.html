@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·math5 · How Do Signs Cancel to Prove a Count?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42math4.html">← 42·math4 how can a determinant count trees and tilings?</a><a href="r42math6.html">next: 42·math6 how do you pair everyone up best? →</a></p>
+  <div class="tags"><span class="tag vcls">combinatorics and counting</span><span class="tag math">42·math5 · mathematics</span></div>
+  <h1>How Do Signs Cancel to Prove a Count?</h1>
+  <p data-pid="6bf5db">How do signs cancel to prove a count? 42i2’s over-and-under count takes away, adds back and takes away again, and the plus and minus terms nearly all cancel. This page makes the cancelling itself the proof. It pairs off terms of opposite sign and counts what is left, undoes a sum over any order by one table of signs, finds a sum’s closed form with a short certificate anyone can check, proves an identity for every count by a pair of tables whose sums telescope, and reads a hard coefficient off one determinant.</p>
+  <p class="gesture" data-pid="89d01d">Pair a plus with a minus and both vanish. Whatever is left unpaired is the answer, and its count is often easy. When the pairing is hard to see, write the sum as differences of one list: a sum of differences telescopes to its two ends, and the list is the certificate.</p>
+</header>
+
+<section class="class step" data-step="42math51">
+  <h2 class="sthead"><span class="stno">42math51</span>Pairing Off Opposite Signs</h2>
+  <p data-pid="67d2b2">Terry’s club has 5 members, and a committee has at most 2 of them. He counts the committees of even size and takes away those of odd size: the empty committee, less the 5 single members, plus the 10 pairs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s committees">
+1 - 5 + 10 = 6 @@ sizes 0, 1, 2
+\text{pair } S \text{ with } S \text{ plus or minus Terry} @@ sizes differ by one: signs differ
+\text{unpaired: pairs without Terry} @@ adding Terry would make three
+\htmlClass{new}{\tbinom{4}{2} = 6} @@ the six pairs from the other four
+  </pre>
+  <p data-pid="f8b575">From here on, a <i>sign-swap pairing</i> on a set of items, each carrying a sign plus or minus, is a map of the set to itself that, done twice, gives back every item, and that sends each item it moves to an item of the opposite sign. An item it does not move is <i>unpaired</i>. Sign-swap technique: <b>if a sign-swap pairing acts on a signed set, the signed sum of the whole set equals the signed sum of its unpaired items.</b> Each moved item and its partner add to 0. The pairing is a 9c matching of the plus items it moves with the minus items it moves.</p>
+<div class="eqline c6" data-tex="\textstyle\sum_{\text{all}} \text{sign} = \sum_{\text{unpaired}} \text{sign}"></div>
+  <p data-pid="aa91c1">Terry’s count for n members and committees of at most m: toggle one fixed member in or out. A committee of size m that lacks that member is unpaired, and every other committee is moved. Over-and-under (42i2) is the same move: a member lying in r ≥ 1 of the sets is counted once for each choice of some of its r sets, with sign by the number chosen, and toggling one of its r sets pairs those choices off.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the general count">
+\textstyle\sum_{k=0}^{m} (-1)^k \binom{n}{k} @@ signed by size
+\text{toggle one member: unpaired have size } m @@ and lack that member
+\htmlClass{new}{= (-1)^m \tbinom{n-1}{m}} @@ the sign-swap technique
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math5.1.1</span><span class="ph understand">understand</span>What must a map of a signed set do to be a sign-swap pairing, and why does the signed sum then depend only on the items it leaves unpaired?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math52">
+  <h2 class="sthead"><span class="stno">42math52</span>Undoing a Sum Over Any Order</h2>
+  <p data-pid="498f13">Sarah’s rain gauge is never emptied. Each evening she writes the total so far: 3, 7, 7, 12 millimetres. To get each day’s rain she takes away the evening before: 3, 4, 0, 5. Running totals are undone by differences.</p>
+  <p data-pid="1d4a64">Days in a row are the simplest order. 23math6 undid a sum over the divisors of a number, and 42i2 a sum over the parts of a set. All three are one move. Take a finite set with a partial order (6e). From here on, its <i>below table</i> has a 1 in row x, column y when x ≤ y, and 0 otherwise; listed in a forward order (42n2) it has 1s down the middle and 0s on one side, so its determinant is 1 (27e2) and it can be undone (27e4). From here on, the <i>order sign</i> μ(x, y) is the entry of the undoing table: μ(x, x) = 1, and for x < y, μ(x, y) is minus the sum of μ(x, z) over x ≤ z < y.</p>
+  <p data-pid="2696f8">Order-sign technique: <b>if g(y) is the sum of f(x) over all x ≤ y, then f(y) is the sum of μ(x, y) g(x) over all x ≤ y; the order sign is found one row at a time from the bottom of the order up.</b></p>
+<div class="eqline c6" data-tex="g(y) = \textstyle\sum_{x \le y} f(x) \iff f(y) = \sum_{x \le y} \mu(x, y)\, g(x)"></div>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>order</th><th>μ(x, y)</th><th>undoing</th></tr>
+    <tr><th>days in a row</th><td>1 if y = x, −1 if y is the next day, else 0</td><td>take away the day before</td></tr>
+    <tr><th>parts of a set</th><td>(−1) to the size of y less x</td><td>over-and-under (42i2)</td></tr>
+    <tr><th>divisors</th><td>the divisor sign of y/x</td><td>23math6</td></tr>
+  </table></div>
+  <p data-pid="087e7f">The parts row is the sign-swap technique (42math51) at work: the sum of (−1)^|z − x| over the parts z between x and y is 0 when x ≠ y, by toggling one member of y less x. The divisors of p^a q^b are pairs of chains, one for each prime, and the order sign of a product of orders is the product of their signs.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math5.2.1</span><span class="ph understand">understand</span>How is the order sign of a partial order found from its below table, and how does it undo a sum taken over everything below?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math53">
+  <h2 class="sthead"><span class="stno">42math53</span>A Sum That Telescopes by Certificate</h2>
+  <p data-pid="9c23ac">Randy wants Terry’s count of 42math51 without the pairing. He looks for a list T with T(k + 1) − T(k) equal to each term; then the sum from 0 to m is T(m + 1) − T(0), as 23math3 summed falling powers.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s list">
+t_k = (-1)^k \tbinom{n}{k},\ \ \tfrac{t_{k+1}}{t_k} = -\tfrac{n-k}{k+1} @@ the ratio is a ratio of polynomials
+T_k = -\tfrac{k}{n}\, t_k = (-1)^{k-1} \tbinom{n-1}{k-1} @@ try a fraction times the term
+T_{k+1} - T_k = (-1)^k \big[\tbinom{n-1}{k} + \tbinom{n-1}{k-1}\big] @@ 
+= (-1)^k \tbinom{n}{k} = t_k @@ the adding rule of 4k
+\htmlClass{new}{\textstyle\sum_{k=0}^{m} t_k = T_{m+1} - T_0 = (-1)^m \tbinom{n-1}{m}} @@ the sum telescopes
+  </pre>
+  <p data-pid="6e2b7b">From here on, a <i>ratio term</i> is a term t_k whose ratio t_{k+1}/t_k is a ratio of two polynomials in k (rung 9); choosing counts, factorials and powers are ratio terms, and so are their products. Telescope technique: <b>to sum a ratio term, look for a ratio of polynomials R(k) with T(k) = R(k) t_k and T(k + 1) − T(k) = t_k; if one is found, the sum is T at the top less T at the bottom, and R is a certificate that anyone checks by dividing the step through by t_k.</b></p>
+  <p data-pid="6da6b7">Finding R is not guesswork. Write it with an unknown polynomial on top; the step becomes linear equations for that polynomial’s coefficients (27b5), with a known bound on its degree. If the equations have no answer, no closed form of this kind exists: the plain partial sums of a row of choosing counts have none, though the signed ones above do.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math5.3.1</span><span class="ph understand">understand</span>What is a ratio term, and how does a certificate R turn its sum into the difference of two values of one list?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math54">
+  <h2 class="sthead"><span class="stno">42math54</span>A Pair That Proves an Identity for Every Count</h2>
+  <p data-pid="e33f6a">Jean has n red counters and n blue ones, and picks n of the 2n. Sorted by how many of the picks are red, the ways add to the ways of picking n from 2n. A new letter n runs through the claim, and a sum over k telescopes in k while n steps up.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s counters">
+F(n, k) = \tbinom{n}{k}^2 \big/ \tbinom{2n}{n} @@ claim: the sum over k is 1
+G(n, k) = -\tfrac{3n + 3 - 2k}{2(2n + 1)} \cdot \tbinom{n}{k-1}^2 \big/ \tbinom{2n}{n} @@ the partner
+F(n{+}1, k) - F(n, k) = G(n, k{+}1) - G(n, k) @@ check, dividing by F(n, k)
+\textstyle\sum_k F(n{+}1, k) - \sum_k F(n, k) = 0 @@ the right side telescopes
+\htmlClass{new}{\textstyle\sum_k F(n, k) = F(0, 0) = 1} @@ the same for every n
+  </pre>
+  <p data-pid="4df562">From here on, a <i>proof pair</i> is two tables F(n, k) and G(n, k), each zero for all but finitely many k at each n, with F(n + 1, k) − F(n, k) = G(n, k + 1) − G(n, k). Proof-pair technique: <b>to prove that the sum over k of F(n, k) is 1 for every n, find G as a ratio of polynomials times F so that the two make a proof pair; summing over k telescopes the right side to 0, so the sum is the same for every n, and one case fixes it.</b> The ratio G/F is the certificate, and checking it is algebra with ratios of polynomials, nothing more.</p>
+  <p data-pid="25418e">When the closed form is not known, a few shifts in n are allowed on the left: find a_0(n), …, a_J(n) and G with the sum of a_j(n) F(n + j, k) equal to G(n, k + 1) − G(n, k). Summed over k, it gives a rule linking J + 1 neighbouring values of the sum. For Jean’s sum unscaled, one shift is enough.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the rule for the sum">
+s(n) = \textstyle\sum_k \binom{n}{k}^2 @@ 
+(n + 1)\, s(n + 1) = 2(2n + 1)\, s(n) @@ one shift
+\htmlClass{new}{s(n) = \tbinom{2n}{n}} @@ the ratio of neighbours matches, and s(0) = 1
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math5.4.1</span><span class="ph understand">understand</span>What makes two tables a proof pair, and why does summing over the second letter show that the sum of the first table does not change from one count to the next?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math55">
+  <h2 class="sthead"><span class="stno">42math55</span>A Hard Coefficient From One Determinant</h2>
+  <p data-pid="7ca36e">Mike runs two offices of n workers each. Next year each worker picks an office. In how many of the choices does each office again have n workers? Give a worker from the first office the letter x if she picks the first office and y if the second; likewise for the second office. The count is the coefficient of xⁿyⁿ in a product.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s offices">
+(x + y)^n (x + y)^n:\ \ [x^n y^n] = \tbinom{2n}{n} @@ one factor per office
+A = \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix},\ \ X = \begin{pmatrix} x & 0 \\ 0 & y \end{pmatrix} @@ 
+\det(I - XA) = 1 - x - y @@ 
+\htmlClass{new}{\tfrac{1}{1 - x - y} = \textstyle\sum_j (x + y)^j \ni \tbinom{2n}{n} x^n y^n} @@ the same count
+  </pre>
+  <p data-pid="670de4">A storing function in several letters is read as 23j’s are, one coefficient for each list of powers, and products multiply as in 23h4. Master-coefficient technique: <b>for an m × m grid A and whole numbers k₁, …, k_m, the coefficient of x₁^k₁ ⋯ x_m^k_m in the product over i of (a_i1 x₁ + ⋯ + a_im x_m)^k_i equals its coefficient in 1/det(I − XA), where X has x₁, …, x_m down its middle.</b> With one letter it says that (ax)^k and 1/(1 − ax) share the coefficient a^k. The proof for many letters pairs off signed terms of the determinant by a sign-swap pairing (42math51); it is not given here.</p>
+  <p data-pid="c57879">Its power shows on a sum with alternating signs. Take three letters, the rows y − z, z − x, x − y, and every k equal to 2m. Multiplying out the left side gives an alternating sum of cubes; the determinant is short, and its expansion has only one term of the right shape.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cubes">
+\det(I - XA) = 1 + xy + yz + zx @@ expand by the first row (27e2)
+[(xyz)^{2m}]\ \tfrac{1}{1 + xy + yz + zx} = (-1)^{m} \tfrac{(3m)!}{(m!)^3} @@ each of xy, yz, zx used m times
+[(xyz)^{2m}]\ ((y - z)(z - x)(x - y))^{2m} @@ 
+= (-1)^m \textstyle\sum_k (-1)^k \binom{2m}{m+k}^3 @@ match the powers of x, y, z
+\htmlClass{new}{\textstyle\sum_k (-1)^k \binom{2m}{m+k}^3 = \tfrac{(3m)!}{(m!)^3}} @@ m = 1: −1 + 8 − 1 = 6
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math5.5.1</span><span class="ph understand">understand</span>How does the master-coefficient technique trade a coefficient of a product of powers for a coefficient of one over a determinant, and why does that help with sums of alternating sign?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math56">
+  <h2 class="sthead"><span class="stno">42math56</span>Moves to Watch Out For</h2>
+  <p data-pid="ce3905">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the map undoes itself, so the sum is the unpaired}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it must also swap the sign of every item it moves (42math51)
+\mu(x, y) = (-1)^{\text{steps from } x \text{ to } y}\ \text{in every order}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; that holds for parts of a set; on a chain of three the order sign of the ends is 0 (42math52)
+\text{no } R \text{ found by trying, so no closed form}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; only the linear equations for R, solved in full, say no closed form exists (42math53)
+G(n, k + 1) - G(n, k) \text{ summed over } k \text{ is } G \text{ at the last } k\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; G is zero far out at both ends, so the whole sum is 0 (42math54)
+[x^n y^n] \text{ of the product} = [x^n y^n]\ \det(I - XA)\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the coefficient is read from one over the determinant, expanded as a storing function (42math55)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math5.6.1</span><span class="ph understand">understand</span>Which move above forgets that the pairing must swap signs, and what goes wrong in the count if it does not?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·math5.7.1</span><span class="tagq">do</span>Prove by a sign-swap pairing that the signed count of arrangements that move everything, sorted by the number of places kept, matches the over-and-under count of arrangements that move everything.</div>
+  <div class="chq"><span class="chid">42·math5.7.2</span><span class="tagq">make</span>Make a partial order of your own on a small set, not a chain, not the parts of a set and not the divisors of a number, and work out its order sign from the bottom up.</div>
+  <div class="chq"><span class="chid">42·math5.7.3</span><span class="tagq">converse</span>The telescope technique gives a closed form when a certificate exists. Say what the failure of the linear equations proves, and what it leaves open about other kinds of closed form.</div>
+  <div class="chq"><span class="chid">42·math5.7.4</span><span class="tagq">edge</span>In a proof pair, G must be zero for all but finitely many k. Find what goes wrong in the telescoping when G does not vanish far out, and show it on a pair you build.</div>
+  <div class="chq"><span class="chid">42·math5.7.5</span><span class="tagq">open</span>Some sums have proof pairs whose certificates are long and opaque. Choose an identity proved by a proof pair and look for a sign-swap pairing that explains it; say what you would need to show the pairing is right.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42math4.html">← 42·math4 · how can a determinant count trees and tilings?</a><a href="r42math6.html">42·math6 · how do you pair everyone up best? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="6e02cb">A sign-swap pairing is a <b>sign-reversing involution</b>, and its unpaired items are its <b>fixed points</b>; proofs by them are <b>bijective proofs</b> of alternating sums, and the cancellation is sometimes called the <b>involution principle</b>. The below table is the <b>zeta function</b> of the order, the order sign its <b>Möbius function</b>, and the order-sign technique <b>Möbius inversion</b> on a partially ordered set; the tables form the <b>incidence algebra</b>. Toggling a member to cancel signs is also how the Möbius function of a <b>Boolean lattice</b> is found. A ratio term is a <b>hypergeometric term</b>. The telescope technique is <b>Gosper’s algorithm</b>, a sum found this way is <b>Gosper-summable</b>, and R is the <b>rational certificate</b>. A proof pair is a <b>Wilf-Zeilberger pair</b> (WZ pair); the method with shifts in n is <b>Zeilberger’s algorithm</b> or <b>creative telescoping</b>, and it gives a <b>holonomic</b> recurrence. Jean’s sum is <b>Vandermonde’s identity</b> in its squared form. The master-coefficient technique is <b>MacMahon’s master</b> result, and the sum of cubes is <b>Dixon’s identity</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="4082bc">Gian-Carlo Rota set out Möbius inversion on partially ordered sets in 1964, in the first of his papers on the foundations of combinatorics; Louis Weisner and Philip Hall had used it on lattices in the 1930s. Percy MacMahon published the master result in 1915 in his <i>Combinatory Analysis</i>. Alfred Dixon found the sum of cubes in 1891. Pierre Cartier and Dominique Foata gave a proof by cancelling words in 1969, and Doron Zeilberger and Dominique Foata a sign-swap proof in 1988. Ralph William Gosper Jr. published his summing recipe in 1978. Doron Zeilberger gave creative telescoping in 1990 and 1991, and Herbert Wilf and Zeilberger proof pairs in 1990; the book <i>A = B</i> by Marko Petkovšek, Wilf and Zeilberger (1996) sets out all three. Adriano Garsia and Stephen Milne made the involution principle into a tool in 1981, to prove the Rogers-Ramanujan identities by matchings.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>40·comp15 · How Do You Keep a Large Program Easy to Change?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r40comp14.html">← 40·comp14 how do you test and measure a program?</a><a href="r40comp16.html">next: 40·comp16 how do programs share one machine without clashing? →</a></p>
+  <div class="tags"><span class="tag vcls">programming languages</span><span class="tag comp">40·comp15 · computing</span></div>
+  <h1>How Do You Keep a Large Program Easy to Change?</h1>
+  <p data-pid="0cff5b">How do you keep a large program easy to change? Rung 40 wrote programs in three shapes and proved what each promises. A program of a few lines can be read whole; one of a hundred thousand lines cannot, and it will be changed for years by people who did not write it. This page plans a method in plain lines before any code, draws the things a program keeps and turns the drawing into 9comp’s tables, draws its kinds, calls and states, and then sets out the craft of splitting a program into parts: what each part hides, five rules for a part, shapes that recur, rules for who may call whom, faults that have names, a count of arrows between packages, duties written on cards, and a program written as an essay.</p>
+  <p class="gesture" data-pid="25f062">Decide before you code, and draw before you decide. Give every decision that may change to one part, and let the others use it only through a promise, as 40f wrote promises as triples. Then a change keeps to one part, a stand-in can take a part’s place, and a reader can find where anything is decided.</p>
+</header>
+
+<section class="class step" data-step="40comp151">
+  <h2 class="sthead"><span class="stno">40comp151</span>Plain Steps Before Code</h2>
+  <p data-pid="331681">Terry runs a small lending library and wants a program that reminds members of late books. Before writing any code he writes the method in plain lines, using only 40b3’s three shapes: one after another, one or the other, again and again. Indents show what sits inside what.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the first draft">
+\text{for each loan} @@ again and again
+\quad \text{if it is late} @@ one or the other
+\qquad \text{send a reminder} @@ inside the if
+\text{report how many were sent} @@ after the loop
+  </pre>
+  <p data-pid="8d9ab5">Each line is then written out more finely. “If it is late” becomes “if today is after the due date”, and “send a reminder” becomes three lines: find the member, write the message, post it. The refining stops when every line is one the language can say directly.</p>
+  <p data-pid="983052">From here on, a <i>plain-step draft</i> is a method written in indented plain lines that use only sequence, choice and repetition. Plain-step technique: <b>write the method as a plain-step draft, then replace each line by a short draft of its own until every line can be coded directly; each line keeps its shape, so the code keeps the draft’s shapes and can be proved shape by shape, by 40f’s and 40g’s techniques.</b></p>
+  <p data-pid="1ff7a2">The same draft can be drawn as boxes inside boxes: one box per line, a box split in two columns for a choice, a box with a bar down its left side for a loop. Such a picture has no arrow for a jump, so it can draw only the three shapes (40b4).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp15.1.1</span><span class="ph understand">understand</span>Why does a plain-step draft use only the three shapes, and when does refining a line stop?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp152">
+  <h2 class="sthead"><span class="stno">40comp152</span>Things, Links, and the Tables They Become</h2>
+  <p data-pid="5cfb3f">Terry’s library keeps members, book copies and loans. Drawn as a picture, each kind of thing is a box listing its facts, and a line between two boxes says how they are linked: one member has many loans, one copy has many loans over the years, and each loan joins one member to one copy.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>in the picture</th><th>in the tables</th></tr>
+    <tr><th>a kind of thing</th><td>a table, with a key (9comp2)</td></tr>
+    <tr><th>a fact about it</th><td>a column</td></tr>
+    <tr><th>one to many</th><td>the many side holds the one side’s key</td></tr>
+    <tr><th>many to many</th><td>a table of its own, keyed by both ends</td></tr>
+    <tr><th>a thing that lives inside another</th><td>a key built from its owner’s (9comp34)</td></tr>
+  </table></div>
+  <p data-pid="65f935">Members and copies are many to many: a member borrows many copies, and a copy is borrowed by many members. A column in either table cannot hold that, since a cell holds one value (9comp1). So the link becomes a table of its own, the loans, each row holding a member’s key and a copy’s key, with the dates of the loan.</p>
+  <p data-pid="b7f269">From here on, a <i>things-and-links picture</i> is a drawing of kinds of things as boxes and their links as lines marked one or many at each end. Picture-to-tables technique: <b>make each kind of thing a table with a key, put the one side’s key into the many side’s table, and make each many-to-many link a table of its own whose key holds both ends’ keys; each fact is then stored once (9comp5).</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp15.2.1</span><span class="ph understand">understand</span>How does a many-to-many link become tables, and why can it not be one column in either table?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp153">
+  <h2 class="sthead"><span class="stno">40comp153</span>Pictures of Kinds, Calls and States</h2>
+  <p data-pid="1f191b">Terry’s program has parts as well as tables, and three more pictures each show one thing about them. A picture of kinds shows each kind of object as a box listing what it holds and what it can do, with lines for which kinds use which. A picture of calls puts each object at the head of a column and draws each call as an arrow across, with time running down the page, as 40d’s calls pile up and return. A picture of states draws each state a thing can be in as a ring, and each event that moves it as an arrow.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a loan’s states">
+\text{out} \xrightarrow{\text{due date passes}} \text{late} @@ one event
+\text{out} \xrightarrow{\text{returned}} \text{closed} @@ another
+\text{late} \xrightarrow{\text{returned}} \text{closed} @@ from late as well
+\text{closed}:\ \text{no arrow out} @@ the loan is over
+  </pre>
+  <p data-pid="b1e388">A picture of states is checked by asking of every ring: which events can arrive here, and does each one have an arrow? Here nothing says what happens if a late copy is reported lost. A missing arrow is a case the code will not handle. A fourth picture, of data flow, shows where data comes in, which steps change it and where it is kept, with no order of time.</p>
+  <p data-pid="0b22c5">States technique: <b>list every state and every event, and for each pair say which state follows or that the event cannot happen there; a pair with no answer is a case the program has not decided.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp15.3.1</span><span class="ph understand">understand</span>What does each of the pictures of kinds, of calls and of states show, and how does a picture of states expose a case the code does not handle?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp154">
+  <h2 class="sthead"><span class="stno">40comp154</span>Each Part Hides One Decision</h2>
+  <p data-pid="899e46">Terry’s first program kept each due date as text, day first, and five parts read that text directly: the reminders, the report, the fines, the search and the screen. When the library switched to month first, all five had to change, and one was missed.</p>
+  <p data-pid="3bf07d">Rewritten, one part keeps every date. The others may only ask it questions: is this loan late, and by how many days. How it stores a date is its own affair. The next change of format touched that one part.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the date part">
+\text{stores dates its own way} @@ the hidden decision
+\text{others ask: late? days late?} @@ the promise
+\{P\}\ \text{late?}(d)\ \{\text{answer right}\} @@ a triple, as in 40f1
+\htmlClass{new}{\text{change storage, keep promise}} @@ no other part changes
+  </pre>
+  <p data-pid="86814e">From here on, a part is <i>tied</i> to another when a change to the other can force a change to it, and a part <i>holds together</i> when all it does serves one job. Hiding technique: <b>give each decision likely to change to one part, let other parts use it only through promises it states, and so keep parts loosely tied and each holding together; a change that keeps the promises then touches one part.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp15.4.1</span><span class="ph understand">understand</span>What should a part hide, and why does hiding it make a later change touch only one part?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp155">
+  <h2 class="sthead"><span class="stno">40comp155</span>Five Rules for a Part</h2>
+  <p data-pid="ec8fbd">Terry’s fines part grew: it worked out fines, printed letters and saved records. Every change to the letters put the fines at risk. Five rules, each checked by reading the code, catch growth of this kind.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>rule</th><th>the check</th></tr>
+    <tr><th>one reason to change</th><td>name who could ask for a change; if more than one, split</td></tr>
+    <tr><th>add, do not edit</th><td>a new kind of fine is a new part, not an edit of old ones</td></tr>
+    <tr><th>a stand-in keeps every promise</th><td>whatever takes a part’s place keeps that part’s triples</td></tr>
+    <tr><th>small promises</th><td>no user depends on routines it never calls</td></tr>
+    <tr><th>lean on promises</th><td>both sides depend on a stated promise, not on each other’s insides</td></tr>
+  </table></div>
+  <p data-pid="5800e3">The third rule is 40f4’s consequence technique. A stand-in may ask less before and promise more after, since then every caller that met the old part’s before still meets the new one’s, and gets at least the after it relied on; it may never ask more or promise less.</p>
+<div class="eqline c6" data-tex="P \Rightarrow P^\prime,\ \ Q^\prime \Rightarrow Q"></div>
+  <p data-pid="8dac37">Five-rules technique: <b>a part should have one reason to change, grow by additions, be replaceable by any stand-in that keeps its promises, offer small promises, and depend on promises rather than on other parts’ insides.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp15.5.1</span><span class="ph understand">understand</span>What are the five rules for a part, and why may a stand-in ask no more before and promise no less after?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp156">
+  <h2 class="sthead"><span class="stno">40comp156</span>Shapes That Recur, and Changes That Keep the Runs</h2>
+  <p data-pid="ef3176">Terry’s screen shows loans, and both the reminders and the report change loans. If the screen read the loans itself it would have to know when they changed. A common answer: the loans keep a list of watchers and tell each of any change, and the screen signs on as a watcher. Another: split the screen into what is held, how it is shown, and how keys and clicks change it.</p>
+  <p data-pid="7e3772">From here on, a <i>recurring shape</i> is a named arrangement of parts that answers a problem met again and again. A catalogue of them gives a team short names: a list of watchers, a single maker of objects, a wrapper that adds a duty, a go-between that turns one promise into another.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two small moves">
+\text{a block written twice} \to \text{one routine} @@ pull it out
+\text{routine using another’s data} @@ move it there
+\htmlClass{new}{\text{each move: the same runs}} @@ as 40j4 asked
+  </pre>
+  <p data-pid="6fb58e">Changing the form of code without changing what it does is the other everyday craft. Tidy-up technique: <b>change code only by small moves that each keep every run, as 40j4 asked of a compiler, and check after each move by the tests; many small safe moves reach a shape that no single bold edit could reach safely.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp15.6.1</span><span class="ph understand">understand</span>What is a recurring shape, and why must each tidy-up move keep every run?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp157">
+  <h2 class="sthead"><span class="stno">40comp157</span>Who May Call Whom</h2>
+  <p data-pid="c23103">A line in Terry’s reminder part read: the loan’s member’s address’s postcode. The reminder part now depends on three parts it never asked for, and a change to how addresses are kept breaks it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two ways to ask">
+\text{loan.member.address.postcode} @@ reaches through three parts
+\text{loan.reminder\_address}() @@ asks its own neighbour
+  </pre>
+  <p data-pid="f91ee2">Talk-to-neighbours technique: <b>a routine should call only routines of its own part, of its arguments, of objects it makes, and of its part’s own fields; never routines of objects handed back by those.</b> A chain of calls that each hand back the same object, used to set many options in a row, keeps the rule: it talks to one neighbour throughout.</p>
+  <p data-pid="8e43e2">A second rule splits routines in two. A routine that answers a question changes nothing, and one that changes something answers nothing. Asking twice then gives the same answer, and a check may ask freely. In 40f’s terms a question q keeps every statement:</p>
+<div class="eqline c6" data-tex="\{P\}\ q\ \{P\}\ \text{ for every } P"></div>
+  <p data-pid="1d613f">A part may also pass a call on to a helper it holds, in place of being built as a kind of the helper. With plain passing on, “self” inside the helper means the helper; with true passing on, it means the part that first took the call, so the helper’s calls to self come back to that part. Either way the helper can be swapped while the program runs, where a kind is fixed before it runs.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp15.7.1</span><span class="ph understand">understand</span>Which calls does the talk-to-neighbours rule allow, and why should a routine that answers a question change nothing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp158">
+  <h2 class="sthead"><span class="stno">40comp158</span>Faults With Names</h2>
+  <p data-pid="eb0d7b">Reading old programs, Terry meets the same faults again and again. Each has a sign that can be seen in a short listing, and a rewrite that removes it.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>fault</th><th>the sign</th><th>the rewrite</th></tr>
+    <tr><th>one part does everything</th><td>most others call it, and it holds most of the data</td><td>split by job (40comp154)</td></tr>
+    <tr><th>tangled jumps</th><td>jumps in and out of loops</td><td>rewrite in the three shapes (40b3)</td></tr>
+    <tr><th>a bare number</th><td>a number in the code with no name</td><td>name it, set it once</td></tr>
+    <tr><th>one change, many edits</th><td>one change of rule edits many parts</td><td>gather the rule in one part</td></tr>
+    <tr><th>old code kept for fear</th><td>code nobody calls or understands</td><td>show it unused, remove it</td></tr>
+    <tr><th>up and down the kinds</th><td>one call followed through many levels of kinds</td><td>flatten, or pass on (40comp157)</td></tr>
+    <tr><th>calls that need an order</th><td>a part that fails unless its routines run in one order</td><td>one routine that does the whole</td></tr>
+    <tr><th>values written in</th><td>a path or address typed into the code</td><td>read it from settings</td></tr>
+  </table></div>
+  <p data-pid="925023">Named-fault technique: <b>read each part against a list of named faults, each with a sign you can see and a rewrite that removes it, and make the rewrite by 40comp156’s small moves, so that what the program does stays the same.</b></p>
+  <p data-pid="30717f">A named fault is a sign, not a proof. A bare number that is truly fixed for ever, such as the days in a week, does no harm. Each sign asks one question: if this changes, how many places must change with it?</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp15.8.1</span><span class="ph understand">understand</span>What does a named fault give a reader of a program, and why is its sign not yet a proof that something is wrong?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp159">
+  <h2 class="sthead"><span class="stno">40comp159</span>Counting Arrows Between Packages</h2>
+  <p data-pid="043227">Terry’s program has grown into packages: dates, loans, fines, letters and screen. Draw an arrow from a package to each package it uses, and count for each the arrows in (others using it) and the arrows out (it using others). Each package also has a share of its kinds that are promises only, with no code.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>package</th><th>in</th><th>out</th><th>I</th><th>A</th><th>D</th></tr>
+    <tr><th>dates</th><td>3</td><td>0</td><td>0</td><td>1/2</td><td>1/2</td></tr>
+    <tr><th>loans</th><td>2</td><td>1</td><td>1/3</td><td>2/3</td><td>0</td></tr>
+    <tr><th>fines</th><td>1</td><td>2</td><td>2/3</td><td>0</td><td>1/3</td></tr>
+    <tr><th>letters</th><td>1</td><td>1</td><td>1/2</td><td>0</td><td>1/2</td></tr>
+    <tr><th>screen</th><td>0</td><td>3</td><td>1</td><td>0</td><td>0</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: three counts">
+I = \tfrac{\text{out}}{\text{in} + \text{out}} @@ the share out
+A = \tfrac{\text{promise-only kinds}}{\text{all kinds}} @@ the promise share
+D = |A + I - 1| @@ how far from the line
+  </pre>
+  <p data-pid="16a047">From here on, a package’s <i>share out</i> I is its arrows out over all its arrows, and its <i>promise share</i> A is the share of its kinds that are promises only. Near I = 0 many lean on a package and it leans on none, so it is hard to change; near I = 1 nothing leans on it. A package hard to change should be mostly promises, so that others lean on promises; one easy to change may be all code. So good packages sit near the line A + I = 1 in the unit square, and D is 0 on that line and 1 at the two far corners.</p>
+  <p data-pid="85bf4a">Package-count technique: <b>for each package count arrows in and out, form I = out/(in + out) and the promise share A, and look hard at packages with large D = |A + I − 1|: one hard to change but full of code, or one full of promises that nobody uses.</b> Here dates, with D = 1/2, is leaned on by three packages and still half code.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp15.9.1</span><span class="ph understand">understand</span>What do the share out and the promise share measure, and why should a package that many lean on be mostly promises?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp1510">
+  <h2 class="sthead"><span class="stno">40comp1510</span>Duties on Cards</h2>
+  <p data-pid="ee81fe">Before coding a new service, holds on books that are out, Terry’s team writes a card for each kind of object: its name at the top, its duties down the left, and the kinds it needs as helpers on the right. Then they walk a story through the cards: a member asks to hold a copy that is out. Whoever’s card has the duty picks the story up and says aloud what it does and whom it asks.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>card</th><th>duties</th><th>helpers</th></tr>
+    <tr><th>member</th><td>knows its loans and holds</td><td>loan, hold</td></tr>
+    <tr><th>copy</th><td>knows whether it is out</td><td>loan</td></tr>
+    <tr><th>hold</th><td>keeps the members waiting, in order</td><td>member, copy</td></tr>
+  </table></div>
+  <p data-pid="cda82e">In the walk, the copy comes back, and no card has the duty “tell the first waiting member”. A missing duty is found before any code. If one card keeps taking the story, it is turning into 40comp158’s part that does everything.</p>
+  <p data-pid="193412">Cards technique: <b>give each kind of object a card of duties and helpers, walk each story through the cards, add a duty where the walk stalls, and split a card the walk keeps returning to.</b> A role is a set of duties a kind takes on in one story, and one kind may play several roles.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp15.10.1</span><span class="ph understand">understand</span>How does walking a story through duty cards reveal a missing duty and a card that does too much?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp1511">
+  <h2 class="sthead"><span class="stno">40comp1511</span>A Program Written as an Essay</h2>
+  <p data-pid="8ce2ff">Terry writes the fine rules as an essay for the next keeper. The text explains in the order a reader needs: first what a fine is, then the day of grace, then the cap. The code sits in named chunks inside the text, and a chunk may name other chunks that come later in the essay.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one chunk">
+\langle\text{work out a fine}\rangle \equiv @@ a named chunk
+\quad \langle\text{days late}\rangle;\ \langle\text{apply the cap}\rangle @@ names chunks given later
+\text{tangle: chunks} \to \text{code} @@ in the machine’s order
+\text{weave: essay} \to \text{typeset text} @@ in the reader’s order
+  </pre>
+  <p data-pid="a97e2c">One tool, the tangler, replaces each chunk name by its chunk, again and again until no names remain, and hands the result to the compiler. Another, the weaver, sets the essay with the code printed among the words. Both read one file, so the words and the code sit side by side and are changed together.</p>
+  <p data-pid="a5a98e">Essay technique: <b>write a program as an essay in the order of explanation, with code in named chunks; a tangler expands the names into code in the order the machine needs, and a weaver typesets the essay, so the machine’s order is no longer forced on the reader.</b> Tangling stops because each name is replaced from a finite list, provided no chunk leads back to itself, as 40e’s calls stop when a measure falls.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp15.11.1</span><span class="ph understand">understand</span>What do the tangler and the weaver each make from one file, and why must no chunk lead back to itself?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp1512">
+  <h2 class="sthead"><span class="stno">40comp1512</span>Moves to Watch Out For</h2>
+  <p data-pid="9ad02e">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{refine by jumping between lines}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a plain-step draft uses only the three shapes, so its code keeps them (40comp151)
+\text{many to many as a list in one cell}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a cell holds one value; the link becomes a table keyed by both ends (40comp152)
+\text{let every part read the stored format}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works until the format changes, then every reader changes (40comp154)
+\text{a stand-in may demand more before}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a stand-in may ask less and promise more, never the reverse (40comp155)
+\text{a question that also bumps a count}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; asking twice then differs; split it into a question and a change (40comp157)
+\text{tidy up in one big edit}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; small moves, each keeping every run, checked after each (40comp156)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp15.12.1</span><span class="ph understand">understand</span>Which move above lets many parts read one stored decision directly, and what does changing that decision then cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">40·comp15.13.1</span><span class="tagq">do</span>Write a plain-step draft for a routine task of your own, refine it until every line could be coded, and draw the same draft as boxes inside boxes.</div>
+  <div class="chq"><span class="chid">40·comp15.13.2</span><span class="tagq">make</span>Make a things-and-links picture for a small business of your choosing with at least one many-to-many link, turn it into tables with keys, and check that each fact is stored once.</div>
+  <div class="chq"><span class="chid">40·comp15.13.3</span><span class="tagq">converse</span>Hiding a decision makes its change touch one part. Decide whether every change that touches only one part was hidden by design, and give an example either way.</div>
+  <div class="chq"><span class="chid">40·comp15.13.4</span><span class="tagq">edge</span>Say what the package count gives for a package with no arrows in or out, and what the line test should say about such a package.</div>
+  <div class="chq"><span class="chid">40·comp15.13.5</span><span class="tagq">open</span>No one has a measure that tells in advance how costly a program will be to change. Say what such a measure would have to count, and why counts of arrows and named faults fall short.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r40comp14.html">← 40·comp14 · how do you test and measure a program?</a><a href="r40comp16.html">40·comp16 · how do programs share one machine without clashing? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="4285ab">A plain-step draft is <b>pseudocode</b>, also <b>structured English</b> or a <b>program design language</b>, and refining it line by line is <b>stepwise refinement</b>; the boxes inside boxes are a <b>Nassi-Shneiderman diagram</b>. The things-and-links picture is an <b>entity-relationship diagram</b>: its boxes are <b>entities</b>, its lines <b>relationships</b>, the one-or-many marks their <b>cardinality</b>, a key held on the many side a <b>foreign key</b>, and the table for a many-to-many link an <b>associative</b> or <b>junction table</b>. The pictures of kinds, calls and states are the <b>class diagram</b>, <b>sequence diagram</b> and <b>state diagram</b> of the <b>Unified Modeling Language</b> (UML); a state picture with nested states is a <b>statechart</b>; the picture of data flow is a <b>data-flow diagram</b>. Hiding is <b>information hiding</b> or <b>encapsulation</b>; being tied is <b>coupling</b> and holding together is <b>cohesion</b>. The five rules are <b>SOLID</b>: the <b>single-responsibility</b>, <b>open-closed</b>, <b>Liskov substitution</b>, <b>interface segregation</b> and <b>dependency inversion</b> principles. Recurring shapes are <b>design patterns</b>: the list of watchers is <b>observer</b>, the single maker <b>singleton</b>, the wrapper <b>decorator</b>, the go-between <b>adapter</b>; the three-way split of a screen is <b>model-view-controller</b>. Tidying by small moves that keep the runs is <b>refactoring</b>, with moves such as <b>extract method</b> and <b>move method</b>. Talking only to neighbours is the <b>Law of Demeter</b>; questions apart from changes is <b>command-query separation</b>; passing a call on is <b>forwarding</b>, or <b>delegation</b> when self means the first receiver, against <b>inheritance</b>; the chain of calls is <b>method chaining</b> or a <b>fluent interface</b>. Named faults are <b>anti-patterns</b> and <b>code smells</b>: the part that does everything is the <b>blob</b>, tangled jumps are <b>spaghetti code</b>, the bare number a <b>magic number</b>, old code kept for fear a <b>lava flow</b>, up and down the kinds the <b>yo-yo problem</b>, calls that need an order <b>sequential coupling</b>, values written in <b>hard coding</b>. The one-change-many-edits fault has a standard smell name in the refactoring catalogue, not used on this page. Arrows in and out are <b>afferent</b> and <b>efferent coupling</b>; I is <b>instability</b>, A <b>abstractness</b>, D the <b>distance from the main sequence</b>, the line A + I = 1 being the <b>main sequence</b>; these are <b>software package metrics</b>. Duty cards are <b>CRC cards</b> (class, responsibility, collaborator), the method <b>responsibility-driven design</b>, and designing by roles <b>object-oriented role analysis and modeling</b> (OOram). The essay is <b>literate programming</b>, its tools <b>tangle</b> and <b>weave</b>, in the systems <b>WEB</b>, <b>CWEB</b> and <b>noweb</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="bc02cd">Niklaus Wirth described stepwise refinement in 1971, and Isaac Nassi and Ben Shneiderman their diagrams in 1973. Peter Chen set out the entity-relationship model in 1976. David Harel introduced statecharts in 1987, and Grady Booch, James Rumbaugh and Ivar Jacobson joined their notations into UML, adopted as a standard in 1997. David Parnas argued for information hiding in 1972, and Wayne Stevens, Glenford Myers and Larry Constantine named coupling and cohesion in 1974. Bertrand Meyer gave the open-closed rule and command-query separation in 1988; Barbara Liskov stated the substitution rule in 1987, with Jeannette Wing in 1994; Robert Martin gathered the five rules around 2000, and Michael Feathers coined the word SOLID. Christopher Alexander wrote of patterns in buildings in 1977; Erich Gamma, Richard Helm, Ralph Johnson and John Vlissides catalogued software patterns in 1994. Trygve Reenskaug devised model-view-controller at Xerox PARC in 1978 to 1979. William Opdyke studied refactoring in 1992, and Martin Fowler’s book of 1999 named the moves and, with Kent Beck, the smells. Ian Holland proposed the Law of Demeter at Northeastern University in 1987, and Henry Lieberman described delegation in 1986. Andrew Koenig coined “anti-pattern” in 1995. Robert Martin proposed the package metrics in 1994. Kent Beck and Ward Cunningham introduced CRC cards in 1989, the year Rebecca Wirfs-Brock and Brian Wilkerson described responsibility-driven design; Reenskaug published OOram in 1996. Donald Knuth introduced literate programming and WEB in 1984.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

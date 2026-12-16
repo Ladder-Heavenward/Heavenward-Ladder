@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·bio4 · Who Passes What to Whom?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42bio3.html">← 42·bio3 when do trees lie?</a><a href="r42chem10.html">next: 42·chem10 how do you change one group and leave the rest alone? →</a></p>
+  <div class="tags"><span class="tag vcls">ecology</span><span class="tag bio">42·bio4 · biology</span></div>
+  <h1>Who Passes What to Whom?</h1>
+  <p data-pid="5fb818">Who passes what to whom? Animals that live in groups make networks: who tolerates whom, who meets whom at a roost, who copies whom, who wins against whom. Genes make networks too, of which ones rise and fall together. Rung 42 counted graphs; this page reads living ones by the same counts. It finds when a group of friends and foes is settled, why a few long links make every member near every other, how a habit passes from neighbour to neighbour and when it stalls, how straight a pecking order is and which order fits the wins best, and how genes that rise and fall together are sorted into working groups.</p>
+  <p class="gesture" data-pid="d8992e">Turn the living group into dots and links, with a sign, a direction or a weight on each link, and count. A triangle’s signs say whether it is settled. A shortcut’s length says how far everyone is from everyone. A member’s links say how many neighbours must act before it does. Wins, counted for each member, say how many triangles go round in a circle. And correlations, raised to a power, become a network whose groups can be cut from a tree.</p>
+</header>
+
+<section class="class step" data-step="42bio41">
+  <h2 class="sthead"><span class="stno">42bio41</span>Friends and Foes in Threes</h2>
+  <p data-pid="22f34d">In Joy’s house the cats Serena and Murphy get on, the dogs Gomez and Finn get on, and every cat and dog pair is hostile. Mark each pair + or −. Every triangle has two − and one +, or no −, so the product of its signs is +. From here on, a triangle whose signs multiply to + is <i>settled</i>.</p>
+  <p data-pid="0d9ee7">Then Murphy makes friends with Gomez. The triangle of Serena, Murphy and Gomez now reads +, +, −: Serena’s friend is friends with Serena’s foe. Its product is −, it is not settled, and the household is under strain until one of the three signs flips.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the triangle of Serena, Murphy, Gomez">
+\text{before}:\ (+)(-)(-) = + @@ settled
+\htmlClass{new}{\text{after}:\ (+)(+)(-) = -} @@ not settled
+  </pre>
+  <p data-pid="2d2cd7">When every pair has a sign, every triangle is settled exactly when the dots split into at most two camps, + inside each and − across. Pick any dot v and put it with its friends in one camp, its foes in the other: a settled triangle through v makes two friends of v friends, two foes friends, and a friend and a foe foes. When some pairs have no sign, ask instead that every cycle have an even number of − links: merge the dots joined by +, and that is 42a3’s two-sided test on the − links.</p>
+  <p data-pid="ba6fd3">Two-camp technique: <b>a group with + and − links has every cycle settled, an even number of − links on each, exactly when its members split into at most two camps with + links inside and − links across; when every pair is linked, checking the triangles is enough, and the camps are found from any one member’s friends and foes.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·bio4.1.1</span><span class="ph understand">understand</span>Why does a group in which every triangle is settled split into at most two camps, and how are the camps found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42bio42">
+  <h2 class="sthead"><span class="stno">42bio42</span>A Few Long Links</h2>
+  <p data-pid="4f0d53">A hundred bat roosts lie in a ring along a lake shore. Bats meet at their own roost and at the two roosts on either side. On average a message passed from bat to bat at meetings takes about 13 steps to cross between two roosts, and half of each roost’s pairs of neighbours are neighbours of each other.</p>
+  <p data-pid="35558d">From here on, a dot’s <i>closeness of neighbours</i> is the share of pairs of its neighbours that are joined. Then four bats start to fly across the lake between far roosts: four shortcuts, spread round the ring, in a graph of two hundred links.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the ring, before and after">
+\text{steps, on average}:\ 12.9 \to 7.4 @@ layer by layer (42m1)
+\text{closeness of neighbours}:\ 0.50 \to 0.48 @@ 3 of 6 pairs joined
+\htmlClass{new}{2\% \text{ more links},\ 43\% \text{ fewer steps}} @@ 
+  </pre>
+  <p data-pid="b4e557">A shortcut saves steps for every pair whose path can use it, which is most pairs, but changes the neighbourhoods of only the four roosts at its ends. So a few long links make a world where everyone is near everyone while neighbourhoods stay close-knit. With enough shortcuts the average steps grow only like the logarithm of the number of dots.</p>
+  <p data-pid="1f355f">Shortcut technique: <b>in a network of close-knit neighbourhoods, a few long links shorten the average path between members sharply while the closeness of neighbours barely changes, since each shortcut serves many paths but touches only two neighbourhoods; measure both, by layer-by-layer walks and by counting joined pairs of neighbours.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·bio4.2.1</span><span class="ph understand">understand</span>Why do a few long links shorten paths sharply while leaving neighbourhoods almost as close-knit as before?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42bio43">
+  <h2 class="sthead"><span class="stno">42bio43</span>A Habit Passed From Neighbour to Neighbour</h2>
+  <p data-pid="e2f6d7">In Evita’s wood, birds feed at boxes along a ring of trees, each meeting the birds of the two trees on either side. One bird learns to open a new kind of lid. A bird takes up the trick once at least a share θ of the birds it meets use it. 30econ4.2 found where a whole crowd settles when everyone watches everyone; here each bird sees only its four neighbours.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one trick, three thresholds">
+\theta \le \tfrac14:\ \text{one learner is enough} @@ each next bird sees 1 of 4
+\theta = \tfrac12:\ \text{two neighbouring learners} @@ the next bird sees 2 of 4
+\htmlClass{new}{\theta > \tfrac12:\ \text{it never spreads}} @@ no bird outside sees more than 2
+  </pre>
+  <p data-pid="e0d266">Where the threshold is low, one learner tips the whole ring; at a half, a small cluster of learners is needed; above a half, nothing passes. A bird with many links needs more learners among its neighbours before it acts, so in this kind of spread the best-linked are the hardest to tip, and long links that join far clusters can stall it. From here on, a run of tipping from neighbour to neighbour is a <i>tipping run</i>.</p>
+  <p data-pid="cb6ce6">Neighbour-tipping technique: <b>when each member acts once at least a share θ of its own neighbours act, a tipping run spreads from its starters until no member outside it has its share reached; a single starter tips a member with k links only when θ ≤ 1/k, so low-linked members carry runs, clusters of starters tip where single ones fail, and well-linked members resist.</b> Moving when too few neighbours match is 30econ4.1, and the S curve of a whole group taking up a new thing is 24econ2.1.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·bio4.3.1</span><span class="ph understand">understand</span>Why is a member with many links hard to tip when each acts once a share of its own neighbours act, and why can a cluster of starters succeed where one fails?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42bio44">
+  <h2 class="sthead"><span class="stno">42bio44</span>How Straight a Pecking Order Is</h2>
+  <p data-pid="2129d4">Joy keeps five hens, told apart by the colour of their leg bands. She watches each pair and notes which one gives way. Each row lists the hens that its hen wins against.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>hen</th><th>wins against</th><th>wins</th></tr>
+    <tr><th>red</th><td>blue, green, white, black</td><td>4</td></tr>
+    <tr><th>blue</th><td>green, white</td><td>2</td></tr>
+    <tr><th>green</th><td>white, black</td><td>2</td></tr>
+    <tr><th>white</th><td>black</td><td>1</td></tr>
+    <tr><th>black</th><td>blue</td><td>1</td></tr>
+  </table></div>
+  <p data-pid="477b95">In a perfectly straight order the wins are 4, 3, 2, 1, 0. From here on, three hens that each beat the next round in a circle are a <i>circle of three</i>; any other three have one hen that beats both others, so the circles are all three-hen groups less the pairs of hens beaten by the same hen, each other three counted once by its top hen.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s hens">
+c = \tbinom53 - \textstyle\sum \tbinom{v}{2} = 10 - (6 + 1 + 1) = 2 @@ circles of three
+\textstyle\sum \big(v - \tfrac{n - 1}{2}\big)^2 = \tfrac{n^3 - n}{12} - 2c @@ expand, with the line above
+h = \tfrac{12}{n^3 - n}\textstyle\sum \big(v - \tfrac{n - 1}{2}\big)^2 = 1 - \tfrac{24c}{n^3 - n} @@ 
+\htmlClass{new}{h = 1 - \tfrac{48}{120} = 0.6} @@ blue, green, black; blue, white, black
+  </pre>
+  <p data-pid="c702c0">Straightness technique: <b>count each member’s wins v; the number of circles of three is the number of threes less the sum of C(v, 2), and the straightness h = 12/(n³ − n) times the sum of (v − (n − 1)/2)² equals 1 − 24c/(n³ − n), so it is 1 for a straight order and falls by a fixed amount for each circle.</b> Pairs never seen to meet must be counted as unknown, and a small group can look straight by chance.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·bio4.4.1</span><span class="ph understand">understand</span>How does counting each member’s wins give the number of circles of three, and why does the straightness fall by a fixed amount for each circle?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42bio45">
+  <h2 class="sthead"><span class="stno">42bio45</span>The Order With Fewest Reversals</h2>
+  <p data-pid="57def9">Joy wants to list her hens top to bottom. Wins alone tie blue and green. From here on, a <i>reversal</i> in an order is a pair in which the lower hen beats the higher.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two orders">
+\text{red, blue, green, white, black}:\ 1 @@ black beats blue
+\text{red, green, blue, white, black}:\ 2 @@ and blue beats green
+\htmlClass{new}{\text{the first is best}} @@ each circle forces a reversal
+  </pre>
+  <p data-pid="ec6c72">Every circle of three forces at least one reversal among its three pairs, whatever the order. Joy’s two circles share the pair of blue and black, so one reversal serves both, and no order does better. For large groups there are n! orders; start from the order by wins and move one member at a time while the reversals fall, as 42bio23 stepped among trees.</p>
+  <p data-pid="82f3ec">Fewest-reversal technique: <b>rank a group from a win table by the order with the fewest reversals, pairs in which the lower beats the higher; every circle of three forces at least one, which gives a floor; start from the order by wins and improve by moving one member at a time, breaking ties of wins by who beat whom.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·bio4.5.1</span><span class="ph understand">understand</span>Why does every circle of three force a reversal in any order, and how does the order with fewest reversals break a tie in wins?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42bio46">
+  <h2 class="sthead"><span class="stno">42bio46</span>Genes That Rise and Fall Together</h2>
+  <p data-pid="113d25">Sarah measures how active each of thousands of genes is in many samples of a plant’s leaves. Genes that work together rise and fall together, so she correlates every pair across the samples (31n1). A network with a link for every correlation is a fog; she wants the strong ones to count and the weak ones to fade.</p>
+  <p data-pid="c9c947">She raises each correlation’s size to a power β and uses that as the link’s weight. A member’s weighted count of links is the sum of its weights. She picks the least β for which a few genes have very many links and most have few: the logarithm of how many genes have each count, against the logarithm of the count, lies near a falling straight line, the pattern of 30stat21.3.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the power at work">
+0.9^6 \approx 0.53,\ \ 0.5^6 \approx 0.016 @@ β = 6
+\tfrac{0.9}{0.5} = 1.8 \to \tfrac{0.53}{0.016} \approx 34 @@ strong over weak
+  </pre>
+  <p data-pid="a2a19a">Two genes belong together when they link strongly to the same others, so she scores each pair by the overlap of their weighted neighbours, joins the nearest groups into a tree (18stat2.5), and cuts the tree at a height into working groups. Each group is summed up by its direction of most spread (31q2), and that is set against the plant’s traits. A correlation does not show a direct link (31n3); maps of which proteins touch, tested pair by pair, and webs of who eats whom are read with the same counts.</p>
+  <p data-pid="991c99">Weighted-link technique: <b>to find genes that work together, correlate every pair across samples, raise each correlation’s size to the least power that makes the counts of links fall on a straight line in logarithms, score pairs by the overlap of their neighbours, join them into a tree and cut it into groups, and sum up each group by its direction of most spread.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·bio4.6.1</span><span class="ph understand">understand</span>Why are correlations raised to a power before they become links, and how is the power chosen?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42bio47">
+  <h2 class="sthead"><span class="stno">42bio47</span>Moves to Watch Out For</h2>
+  <p data-pid="0a5106">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a foe’s foe, so a foe}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; in a settled triangle a foe’s foe is a friend (42bio41)
+\text{shortcuts, so neighbourhoods broken}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a shortcut touches only two neighbourhoods (42bio42)
+\text{best linked, so first to take it up}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; when each acts on a share of its neighbours, many links resist (42bio43)
+\text{one circle, so no order at all}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; straightness falls by a fixed amount per circle (42bio44)
+\text{order by wins alone}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; ties are broken by fewest reversals (42bio45)
+\text{correlated, so directly linked}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a shared driver correlates both (42bio46)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·bio4.7.1</span><span class="ph understand">understand</span>Which move above expects the best-linked member to act first, and under what rule does it act last instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·bio4.8.1</span><span class="tagq">do</span>Choose a group with + and − links, check every triangle, and either find the two camps or name the triangle that is not settled.</div>
+  <div class="chq"><span class="chid">42·bio4.8.2</span><span class="tagq">make</span>Make a win table for a group in which the wins tie in several places, and find the order with fewest reversals by moving one member at a time.</div>
+  <div class="chq"><span class="chid">42·bio4.8.3</span><span class="tagq">converse</span>A straight order has no circles of three. Decide whether a win table with no circles of three must be a straight order, and prove it or give a table that is not.</div>
+  <div class="chq"><span class="chid">42·bio4.8.4</span><span class="tagq">edge</span>Say what a tipping run does on a ring when each member meets more neighbours on either side, and find the largest threshold at which it still spreads.</div>
+  <div class="chq"><span class="chid">42·bio4.8.5</span><span class="tagq">open</span>Networks of genes, of roosts and of who eats whom often show a few members with very many links. Say what you would measure to tell whether that comes from growth by preference or from something else.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42bio3.html">← 42·bio3 · when do trees lie?</a><a href="r42chem10.html">42·chem10 · how do you change one group and leave the rest alone? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="616f07">A drawing of who relates to whom is a <b>sociogram</b>; a network with + and − links is a <b>signed graph</b>; a settled triangle is <b>balanced</b>, and the two-camp technique is the <b>structure</b> result of <b>structural balance theory</b>. Close neighbourhoods with short paths make a <b>small-world network</b>; the closeness of neighbours is the <b>clustering coefficient</b>, and the average steps the <b>characteristic path length</b>. A tipping run is a <b>threshold cascade</b>, on a network a <b>global cascade</b>; moving when too few neighbours match is <b>Schelling’s model</b>, and the S curve of adoption the <b>Bass diffusion model</b>; spreading a habit by watching is <b>social learning</b>. A pecking order is a <b>dominance hierarchy</b>; a win table where every pair met is a <b>tournament</b>; circles of three are <b>circular triads</b>; straightness is <b>Landau’s h</b>, the <b>linearity index</b>, and its version for unknown pairs <b>h′</b>; the fewest-reversal order is the <b>minimum violations ranking</b>, and its refinement <b>I&amp;SI</b>. The gene network is a <b>gene co-expression network</b>, built by <b>weighted correlation network analysis</b> (WGCNA); the power is the <b>soft threshold</b>, a few genes with many links make it <b>scale-free</b>, the overlap is the <b>topological overlap measure</b>, the groups are <b>modules</b>, and each group’s direction of most spread its <b>eigengene</b>. Finding direct links is <b>biological network inference</b>; maps of touching proteins are <b>interactomes</b>; webs of who eats whom are <b>ecological networks</b>, or <b>food webs</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="42c813">Jacob Moreno drew sociograms in 1934. Fritz Heider stated balance in 1946, and Dorwin Cartwright and Frank Harary proved the two-camp result in 1956. Stanley Milgram’s letter-passing study was published in 1967, and Duncan Watts and Steven Strogatz described small-world networks in 1998. Mark Granovetter gave threshold models of crowds in 1978, and Watts gave cascades on networks in 2002. Lucy Aplin and colleagues showed a way of opening a feeder box spreading through great tits in 2015. Thorleif Schjelderup-Ebbe described the pecking order of hens in 1921. Maurice Kendall and Bernard Babington Smith counted circular triads in 1940, and H. G. Landau gave his index in 1951. Han de Vries gave h′ in 1995 and the I&amp;SI ranking in 1998. Bin Zhang and Steve Horvath introduced weighted correlation network analysis in 2005, and Peter Langfelder and Horvath released WGCNA in 2008; Erzsébet Ravasz and colleagues introduced topological overlap in 2002.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

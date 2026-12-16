@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·math11 · How Many Ways Can You Bracket, Park or Fill?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42math10.html">← 42·math10 how is a graph drawn, built and covered?</a><a href="r42math12.html">next: 42·math12 what can you count in a web of links? →</a></p>
+  <div class="tags"><span class="tag vcls">combinatorics and counting</span><span class="tag math">42·math11 · mathematics</span></div>
+  <h1>How Many Ways Can You Bracket, Park or Fill?</h1>
+  <p data-pid="fc295c">How many ways can you bracket, park or fill? 42k1 counted trees with two branches, bracketings and paths that never dip by one building rule, and got the bracket counts Cₙ: 1, 1, 2, 5, 14, 42. The same counts turn up for groups round a table that never cross, and for the rows one siding can sort; the bracketings themselves form the frame of a solid; and trees with more branches are counted by turning a code round a circle. The circle trick also counts the ways cars can all find a space. Shuffles are counted by their falls and their zigzags; fillings of a staircase of boxes are counted by hooks and matched to shuffles by bumping; and stacks of cubes in a corner are counted by a product like 42k2’s. This page reads each with 42k’s building rule and storing products, 4k’s binomials, 19e’s shuffles, 40comp6’s siding and 42d1’s flat count.</p>
+  <p class="gesture" data-pid="50f82a">Find the first choice that splits a thing into smaller things of the same kind, and the count obeys a building rule. Where no rule splits cleanly, put the things on a circle: if every turning of the circle gives a different thing and exactly one turning is good, divide by the number of turnings. And where two families have the same count, look for the recipe that matches them one for one.</p>
+</header>
+
+<section class="class step" data-step="42math111">
+  <h2 class="sthead"><span class="stno">42math111</span>Groups That Do Not Cross</h2>
+  <p data-pid="969861">Jean seats n guests at a round table, numbered 1 to n round it, and splits them into groups. Each group stretches a ribbon across the table joining its members, and no two groups’ ribbons may cross. With four guests, 14 of the 15 ways to split them pass: only {1, 3} with {2, 4} crosses.</p>
+  <p data-pid="b60079">Look at guest 1. Let j be the next guest round the table in 1’s group, or n + 1 if 1 is alone. Guests 2 to j − 1 sit between 1 and j, and any ribbon from them to the far side would cross the ribbon from 1 to j; so they split among themselves. Guests j to n split among themselves, with 1 joined to j’s group.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the building rule">
+N_n = \textstyle\sum_{j=2}^{n+1} N_{j-2}\,N_{n+1-j} @@ inside 1 to j, and from j on
+= \textstyle\sum_{i=0}^{n-1} N_i\,N_{n-1-i},\ \ N_0 = 1 @@ 
+\htmlClass{new}{N_n = C_n:\ 1, 1, 2, 5, 14, 42, \ldots} @@ 42k1’s building rule
+  </pre>
+  <p data-pid="1cf4fd">Non-crossing technique: <b>the ways to split n points round a circle into groups whose ribbons do not cross are counted by the bracket counts Cₙ: the next point of the first point’s group cuts the rest into an inside and an outside that split on their own, which is 42k1’s building rule.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math11.1.1</span><span class="ph understand">understand</span>How does the next member of the first point’s group split a non-crossing grouping into two smaller ones, and why does that give the bracket counts?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math112">
+  <h2 class="sthead"><span class="stno">42math112</span>One Flip at a Time</h2>
+  <p data-pid="bddf52">Mike cuts a hexagonal tile into triangles by straight cuts from corner to corner. A flip takes out one cut and puts in the other diagonal of the four-sided piece it leaves. Make a graph: a dot for each way of cutting, and a link for each flip.</p>
+  <p data-pid="d12e02">A polygon of n + 2 corners is cut into n triangles by n − 1 cuts, and each cut can be flipped, so every dot has n − 1 links. The pentagon’s five cuttings form a ring of five. Bracketings are cuttings in disguise (42k1), and a flip is moving one pair of brackets: a(bc) to (ab)c.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the hexagon’s flip graph">
+V = C_4 = 14,\ \ E = \tfrac{14 \cdot 3}{2} = 21 @@ three cuts each (42a1)
+\text{faces: one for each of the } 9 \text{ diagonals} @@ cuttings that keep it
+\text{short diagonal: a ring of } 5 @@ a pentagon left; 6 such faces
+\text{long diagonal: } 2 \times 2 = 4,\ \text{a square} @@ 3 such faces
+\htmlClass{new}{14 - 21 + 9 = 2} @@ the count of a solid (34f)
+  </pre>
+  <p data-pid="a91179">The flip graph of the hexagon is the frame of a solid with six pentagons and three squares. For n + 2 corners it is the frame of a solid in n − 1 dimensions; that is stated and held in trust. If only cuttings that look the same after a half turn of the polygon are kept, and a flip swaps a pair of cuts that match under the half turn, or the one cut through the centre, the hexagon gives six cuttings in a ring of six, and larger polygons give a second family of solids.</p>
+  <p data-pid="aa80b3">Flip-frame technique: <b>the cuttings of a polygon with n + 2 corners into triangles, joined when one cut is swapped for the other diagonal of its four-sided piece, form a graph with Cₙ dots and n − 1 links at each, and the cuttings that keep one fixed diagonal form a face; the graph is the frame of a solid.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math11.2.1</span><span class="ph understand">understand</span>Why does every cutting of a polygon into triangles have the same number of flips, and which cuttings make up one face of the flip graph?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math113">
+  <h2 class="sthead"><span class="stno">42math113</span>Trees With More Branches</h2>
+  <p data-pid="4411b7">Sarah sets up a phone tree in which each person who calls anyone calls exactly three people. With n callers there are 2n + 1 people, and the question is how many shapes the tree can have. With two callers there are three: the second caller is the first, second or third person the first one calls.</p>
+  <p data-pid="e315f3">Write a tree as a code by reading it top down, each caller before the people she calls, left to right: a caller writes k − 1, here 2, and anyone else writes −1. The total is −1, and a code is a tree exactly when its running total stays at 0 or above until the last letter.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the turning count, k branches, n callers">
+\text{letters: } kn + 1,\ \text{of which } n \text{ say } k - 1 @@ 
+\text{codes: } \tbinom{kn + 1}{n} @@ choose where the callers go (4k)
+\text{one of its } kn + 1 \text{ turnings is a tree} @@ start after the first lowest point
+\htmlClass{new}{\tfrac{1}{kn + 1}\tbinom{kn + 1}{n} = \tfrac{1}{(k - 1)n + 1}\tbinom{kn}{n}} @@ k = 3, n = 2: 3
+  </pre>
+  <p data-pid="1b8d66">The good turning starts just after the first place where the running total is at its lowest: from there the total never drops below its start until the last letter. Starting anywhere else, the total dips below its start somewhere before the end. Since only one turning is good, the kn + 1 turnings are different codes, so the codes fall into groups of kn + 1 with one tree in each. With k = 2 this is Cₙ again. The same count gives the cuttings of a polygon with (k − 1)n + 2 corners into n pieces of k + 1 corners: a hexagon into two four-sided pieces in three ways.</p>
+  <p data-pid="153fda">Turning-count technique: <b>trees in which every inside dot has exactly k branches, with n inside dots, number (kn)! over n! ((k − 1)n + 1)!, the binomial of kn over n divided by (k − 1)n + 1: each code of n letters k − 1 and (k − 1)n + 1 letters −1 has exactly one turning that is a tree, the one starting after its first lowest point.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math11.3.1</span><span class="ph understand">understand</span>Why does exactly one turning of a code with total minus one keep its running total from dropping too soon, and how does that give the count of trees with many branches?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math114">
+  <h2 class="sthead"><span class="stno">42math114</span>Sorting Through One Siding</h2>
+  <p data-pid="657391">Terry shunts wagons through one dead-end siding, a pile (40comp67): a wagon goes in, or the nearest wagon comes out. 40comp67 found the order 2, 3, 1 stuck. Terry’s rule: let a wagon out whenever it is the next one wanted, and otherwise push the arriving wagon in.</p>
+  <p data-pid="6452f9">An order sticks exactly when three of its wagons, in their order of arrival, stand middle, highest, lowest: the middle one must wait in the siding for the lowest, the highest arrives while it waits and must go in on top of it, and then the highest blocks the middle one. With no such three, take the largest wagon. Every wagon before it is smaller than every wagon after it, or a middle, highest, lowest would appear. So the wagons before it are sorted out before it arrives, it waits in the siding, and the wagons after it, all smaller, come out above it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: counting the orders one siding sorts">
+\text{largest at place } k:\ \text{left } k - 1,\ \text{right } n - k @@ 
+\text{left: the lowest } k - 1,\ \text{right: the rest} @@ each sortable on its own
+S_n = \textstyle\sum_{k=1}^{n} S_{k-1}\,S_{n-k} @@ 42k1’s building rule
+\htmlClass{new}{S_n = C_n:\ 5 \text{ of } 6,\ 14 \text{ of } 24} @@ three and four wagons
+  </pre>
+  <p data-pid="32c7b3">Siding-count technique: <b>a row passes one pile into order exactly when no three of its items, in their order in the row, stand middle, highest, lowest; the largest item splits such a row into a lower part before it and a higher part after it, so the sortable rows of n items are counted by the bracket counts Cₙ.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math11.4.1</span><span class="ph understand">understand</span>Which pattern of three items blocks sorting through one pile, and why does the largest item split a row free of that pattern into two smaller rows of the same kind?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math115">
+  <h2 class="sthead"><span class="stno">42math115</span>Cars That All Find a Space</h2>
+  <p data-pid="802a4f">Claire’s street is one-way with n spaces, numbered 1 to n in the direction of travel. n cars arrive one by one, each with a favourite space. A car drives to its favourite and takes the first free space from there on; if there is none, it leaves. With two cars, three lists of favourites park both: (1, 1), (1, 2), (2, 1).</p>
+  <p data-pid="ae7e5e">Add space n + 1 and bend the street into a loop, so a car that passes space n + 1 comes round to space 1. Let favourites be any of 1 to n + 1. Now every car parks, and exactly one space is left empty.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the loop of n + 1 spaces">
+(n + 1)^n \text{ lists, every car parks} @@ one space stays empty
+\text{parks on the street} \iff \text{space } n + 1 \text{ empty} @@ no car reached it
+\text{favourites} + 1:\ \text{empty space moves } 1 @@ the whole picture turns
+\text{one turning in } n + 1 \text{ leaves } n + 1 \text{ empty} @@ 
+\htmlClass{new}{\tfrac{(n + 1)^n}{n + 1} = (n + 1)^{n - 1}} @@ three cars: 16
+  </pre>
+  <p data-pid="033355">The count is the number of trees on n + 1 named dots (42b4); a recipe matching the lists with the trees one for one exists, and is a standing question.</p>
+  <p data-pid="b63800">Loop-parking technique: <b>the lists of favourites that let n cars park on a street of n spaces number (n + 1)ⁿ⁻¹: on a loop of n + 1 spaces every list parks every car and leaves one space empty, adding one to every favourite turns the empty space by one, and a list parks on the street exactly when the added space is the empty one.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math11.5.1</span><span class="ph understand">understand</span>Why does closing a line of spaces into a loop with one extra space let every list of favourites park, and why is exactly one turning of each list one that parks on the line?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math116">
+  <h2 class="sthead"><span class="stno">42math116</span>Falls and Zigzags</h2>
+  <p data-pid="e96715">Joy deals the cards 1 to n in a row, a shuffle (19e). A <i>fall</i>, from here on, is a place where a card is followed by a smaller one. Put card n into a shuffle of 1 to n − 1 with j falls: at the end or into a fall, the falls stay j; at the start or into a rise, they become j + 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: shuffles of n cards by falls">
+A(n, k) = (k + 1)A(n - 1, k) @@ card n at the end or in a fall
+\qquad + (n - k)A(n - 1, k - 1) @@ at the start or in a rise
+n = 3:\ 1,\ 4,\ 1 @@ 
+\htmlClass{new}{n = 4:\ 1,\ 11,\ 11,\ 1} @@ adding to 24
+  </pre>
+  <p data-pid="ff3784">A zigzag shuffle goes up, down, up, down, and so on. Let Eₙ count them, with E₀ = E₁ = 1. Turning each card c into n + 1 − c swaps those starting up with those starting down, so they are equally many. Place the largest card of n + 1, with k cards before it: before it is a zigzag ending in a rise, after it one starting with a fall. Over both kinds, this gives 2Eₙ₊₁ as a sum.</p>
+  <pre class="lines" data-k="ember" data-label="this page: zigzag shuffles">
+2E_{n+1} = \textstyle\sum_{k=0}^{n} \tbinom{n}{k} E_k E_{n-k},\ n \ge 1 @@ choose the cards before it (4k)
+E_n:\ 1, 1, 1, 2, 5, 16, 61, \ldots @@ 
+y = \textstyle\sum E_n x^n / n!:\ \ 2y^{\prime} = 1 + y^2,\ y(0) = 1 @@ the sum is the product of such series
+(\sec x + \tan x)^{\prime} = \sec x\,(\sec x + \tan x) @@ 21g, 21l
+\htmlClass{new}{y = \sec x + \tan x} @@ one solution only (24d)
+  </pre>
+  <p data-pid="6f45e7">Fall-and-zigzag technique: <b>putting the largest card into a shuffle at each of its places gives A(n, k) = (k + 1)A(n − 1, k) + (n − k)A(n − 1, k − 1) for the shuffles with k falls; placing the largest card of a zigzag shuffle splits it into two zigzags, so 2Eₙ₊₁ = Σ C(n, k)EₖEₙ₋ₖ, and Eₙ/n! are the coefficients of the series of sec x + tan x.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math11.6.1</span><span class="ph understand">understand</span>How does putting the largest item into a shuffle change its falls, and how does placing the largest item of a zigzag shuffle split it into two zigzags?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math117">
+  <h2 class="sthead"><span class="stno">42math117</span>Filling a Staircase by Hooks</h2>
+  <p data-pid="85a144">Evita seats five people who arrive one at a time into a front row of three seats and a back row of two. A seat may be taken only when the seat to its left is taken, and a back seat only when the seat in front of it is taken. Writing each person’s arrival number on the seat gives a filling of the shape that rises along every row and down every column.</p>
+  <p data-pid="6a86ee">From here on, a box’s <i>hook</i> is the box itself, the boxes to its right in its row and the boxes below it in its column; its hook length is how many boxes that is.</p>
+  <pre class="lines" data-k="ember" data-label="this page: rows of three and two">
+\text{hooks: front } 4, 3, 1;\ \text{back } 2, 1 @@ 
+\tfrac{5!}{4 \cdot 3 \cdot 1 \cdot 2 \cdot 1} = \tfrac{120}{24} = 5 @@ five orders of arrival
+\text{two rows of } n:\ \tfrac{(2n)!}{(n + 1)!\,n!} @@ hooks n + 1 to 2, and n to 1
+\htmlClass{new}{= C_n} @@ a rise for the front, a fall for the back: 42k1’s paths
+  </pre>
+  <p data-pid="e6bc5d">Hook technique: <b>the fillings of a shape of n boxes, rows no longer than the row in front, with 1 to n rising along every row and down every column, number n! divided by the product of the hook lengths of the boxes.</b> The proof is longer than this footing and is held in trust; one known proof walks a random box along hooks, with 30’s chances.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math11.7.1</span><span class="ph understand">understand</span>What is a box’s hook, and how does the count of fillings of a shape follow from the hooks of its boxes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math118">
+  <h2 class="sthead"><span class="stno">42math118</span>Bumping Into Rows</h2>
+  <p data-pid="86ae15">Randy sorts a shuffled hand into rows. Each new card goes to the first row: if some card there is larger, the new card takes the place of the smallest such card, and that card is bumped to the next row by the same rule; if none is larger, the new card goes at the end of the row. Randy also keeps a second filling of the same shape, writing in each new box the step at which it appeared.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the hand 3, 1, 2">
+3:\ [3] @@ step 1: box in row 1
+1:\ [1],\ [3] @@ 1 bumps 3; step 2: box in row 2
+2:\ [1, 2],\ [3] @@ step 3: box in row 1
+\htmlClass{new}{\text{rows } [1, 2], [3];\ \text{steps } [1, 3], [2]} @@ a pair of the same shape
+  </pre>
+  <p data-pid="a8c05a">Both are fillings that rise along rows and down columns. The step filling says which box came last, so the last bump can be undone, then the one before; so different hands give different pairs, and every pair comes from a hand. Hence n! is the sum, over the shapes of n boxes, of the square of the number of fillings: for three cards, 1 + 4 + 1 = 6. The first row’s length is the most cards in the hand that rise in their order, here 1, 2; that is stated and held in trust.</p>
+  <p data-pid="63f3f3">Bumping technique: <b>row insertion, with the place of each new box recorded, matches the shuffles of 1 to n one for one with pairs of fillings of the same shape; so n! is the sum over the shapes of n boxes of the square of the number of fillings, and the first row’s length is the most items of the shuffle that rise in order.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math11.8.1</span><span class="ph understand">understand</span>Why can row insertion be undone once the step at which each box appeared is known, and what count of fillings does that give?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math119">
+  <h2 class="sthead"><span class="stno">42math119</span>Cubes Stacked in a Corner</h2>
+  <p data-pid="3734fc">Jean stacks toy cubes in the corner of a box, against two walls and the floor. Each cube sits on the floor or on a cube, and each is pushed back to the walls, so the heights in the rows of the floor grid never rise moving away from either wall.</p>
+  <pre class="lines" data-k="ember" data-label="this page: stacks by number of cubes">
+\textstyle\prod_{k \ge 1} \dfrac{1}{(1 - x^k)^k} @@ compare 42k2’s product
+1,\ 1,\ 3,\ 6,\ 13,\ 24,\ \ldots @@ stacks of 0 to 5 cubes
+x^2:\ 1 + 2 = 3 @@ two cubes in a column, or side by side two ways
+  </pre>
+  <p data-pid="be933f">Inside a box a cells by b cells by c cubes high, the count is a product over the cells (i, j, k) of the box.</p>
+  <pre class="lines" data-k="ember" data-label="this page: stacks inside a box">
+\textstyle\prod_{i, j, k} \dfrac{i + j + k - 1}{i + j + k - 2} @@ over every cell
+1 \times 1 \times c:\ \textstyle\prod_k \tfrac{k + 1}{k} = c + 1 @@ one column, height 0 to c
+\htmlClass{new}{2 \times 2 \times 2:\ 20} @@ checked by listing
+  </pre>
+  <p data-pid="3c1968">Corner-stack technique: <b>stacks of cubes pushed into a corner, no column higher than the columns between it and either wall, are counted by number of cubes by the product of 1/(1 − xᵏ)ᵏ, and those that fit in a box a by b by c by the product over its cells (i, j, k) of (i + j + k − 1)/(i + j + k − 2).</b> Both proofs are longer than this footing and are held in trust.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math11.9.1</span><span class="ph understand">understand</span>How does a stack of cubes in a corner become a grid of heights, and which product counts the stacks that fit in a box?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math1110">
+  <h2 class="sthead"><span class="stno">42math1110</span>Moves to Watch Out For</h2>
+  <p data-pid="776a45">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{splittings round a circle} = C_n\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only those whose groups do not cross; four guests split 15 ways, 14 pass (42math111)
+n + 2 \text{ corners, so } n \text{ flips at each}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; n triangles need n − 1 cuts, so n − 1 flips (42math112)
+\tfrac{1}{n + 1}\tbinom{kn}{n} \text{ for } k \text{ branches}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; divide by (k − 1)n + 1, the number of ends (42math113)
+(n + 1)^n \text{ lists park on the street}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; that counts the loop; one turning in n + 1 parks on the street (42math115)
+n! \text{ over the product of the row lengths}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the divisor is the product of the hook lengths (42math117)
+\text{a new card goes at the end of the row}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; only if no card there is larger; else it bumps the smallest larger one (42math118)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math11.10.1</span><span class="ph understand">understand</span>Which move above counts every turning of a circle when only one turning in each group is wanted, and how is the right count found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·math11.11.1</span><span class="tagq">do</span>List the non-crossing groupings of a handful of points round a circle by the next point in the first point’s group, and check the total against the bracket counts.</div>
+  <div class="chq"><span class="chid">42·math11.11.2</span><span class="tagq">make</span>Make a recipe that turns a list of favourites that parks every car into a tree on named dots with one more dot, and check it on the smallest cases.</div>
+  <div class="chq"><span class="chid">42·math11.11.3</span><span class="tagq">converse</span>Every row free of the middle, highest, lowest pattern passes one pile into order. Decide whether every row that passes a pair of piles, one after the other, is free of some single pattern, and say what you would test.</div>
+  <div class="chq"><span class="chid">42·math11.11.4</span><span class="tagq">edge</span>Say what the hook count gives for a shape of one row and for a shape of one column, and check both against the fillings directly.</div>
+  <div class="chq"><span class="chid">42·math11.11.5</span><span class="tagq">open</span>No one knows a fast recipe for the fewest flips between two given cuttings of a polygon into triangles. Say what such a recipe might try first, and why a short list of flips is easy to check but hard to prove shortest.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42math10.html">← 42·math10 · how is a graph drawn, built and covered?</a><a href="r42math12.html">42·math12 · what can you count in a web of links? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="a378cb">The bracket counts are the <b>Catalan numbers</b>. Groupings that do not cross are <b>noncrossing partitions</b>. The flip graph is the frame of the <b>associahedron</b>, or <b>Stasheff polytope</b>, and the half-turn family gives the <b>cyclohedron</b>. Trees with k branches are counted by the <b>Fuss-Catalan numbers</b>, and the turning count is the <b>cycle principle of Dvoretzky and Motzkin</b>, used by Raney. Rows one pile sorts are the <b>stack-sortable permutations</b>, those avoiding the <b>pattern 231</b>. The lists of favourites are <b>parking functions</b>. Falls are <b>descents</b>, counted by the <b>Eulerian numbers</b>; zigzag shuffles are <b>alternating permutations</b>, counted by the <b>zigzag numbers</b> or <b>Euler zigzag numbers</b>. Fillings of a shape are <b>standard Young tableaux</b>, counted by the <b>hook length formula</b>; bumping is <b>Schensted insertion</b>, and the matching is the <b>Robinson-Schensted correspondence</b>, extended as <b>RSK</b>. Stacks in a corner are <b>plane partitions</b>, counted by <b>MacMahon’s formula</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="f71a34">Nicolaus Fuss counted cuttings into pieces of more than three corners in 1791. Germain Kreweras studied noncrossing partitions in 1972. Dov Tamari described the bracketing order in 1951 and Jim Stasheff the solid in 1963; Raoul Bott and Clifford Taubes met the cyclohedron in 1994. Aryeh Dvoretzky and Theodore Motzkin gave the cycle principle in 1947, and George Raney used it in 1960. Donald Knuth showed in 1968 that the rows one pile sorts are those avoiding 231. Alan Konheim and Benjamin Weiss introduced parking functions in 1966, and Henry Pollak gave the loop argument. Leonhard Euler studied the falls numbers in 1755, and Désiré André counted zigzag shuffles by sec and tan in 1879. Alfred Young introduced the fillings in 1900; J. Sutherland Frame, Gilbert Robinson and Robert Thrall found the hook formula in 1954, and Curtis Greene, Albert Nijenhuis and Herbert Wilf gave the random hook walk in 1979. Robinson in 1938, Craige Schensted in 1961 and Knuth in 1970 built the bumping matching. Percy MacMahon counted plane partitions in 1896 and 1916.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

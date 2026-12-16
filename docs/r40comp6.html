@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>40·comp6 · Can Pancakes Be Sorted With One Spatula?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r40comp5.html">← 40·comp5 how does a machine do arithmetic it was not built for?</a><a href="r40comp7.html">next: 40·comp7 how does data sit in memory? →</a></p>
+  <div class="tags"><span class="tag vcls">algorithms</span><span class="tag comp">40·comp6 · computing</span></div>
+  <h1>Can Pancakes Be Sorted With One Spatula?</h1>
+  <p data-pid="2aaa35">Can pancakes be sorted with one spatula? A stack of pancakes of different sizes can be put in order, largest at the bottom, by sliding the spatula under any pancake and flipping everything above it, and it never takes more than about twice as many flips as there are pancakes. This page works a handful of such puzzle sorts, each with a tool the rung already has: three markers that split a row into three kinds in one pass, two sorts that are right and ruled out only by counting, a pile that finds each item’s nearest smaller neighbour, flips that sort a stack or turn a row round, cycles counted by the gcd, and short sidings that hold railway wagons as piles. Each is proved by what it keeps (40g1), stopped by a number that falls (40g3) and costed by counting its steps (39q).</p>
+  <p class="gesture" data-pid="76488f">Say what each turn keeps, find the whole number that falls, then count the turns. A tool that can touch only the top of a pile, or only two cells at a time, still sorts if the right thing is kept true; and a sort that is right can still be ruled out by its count.</p>
+</header>
+
+<section class="class step" data-step="40comp61">
+  <h2 class="sthead"><span class="stno">40comp61</span>Three Kinds in One Pass</h2>
+  <p data-pid="b4176a">Jean has a tray of marbles in a row, red, white and blue in no order, and wants all the reds first, then the whites, then the blues. She may only swap two marbles at a time (40c3). She keeps three fingers in the row: one just past the reds, one on the first marble not yet looked at, and one on the last marble not yet looked at. From here on, the <i>unlooked stretch</i> is the marbles from the second finger to the third.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the three fingers keep">
+\text{red} \mid \text{white} \mid \text{unlooked} \mid \text{blue} @@ fingers a, m and b mark the edges
+m \text{ red}:\ \text{swap with } a;\ a, m \text{ step on} @@ the reds grow by one
+m \text{ white}:\ m \text{ steps on} @@ the whites grow by one
+m \text{ blue}:\ \text{swap with } b;\ b \text{ steps back} @@ m stays: the marble from b is unlooked
+\htmlClass{new}{\text{unlooked stretch: one shorter}} @@ whatever the colour
+  </pre>
+  <p data-pid="bcc260">At the start the first three blocks are empty and every marble is unlooked, so the pattern holds; each turn keeps it, so it holds at the top of every turn (40g1). The unlooked stretch is a whole number that falls by one each turn, so the loop stops (40g3), and when it is empty the row reads red, white, blue.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the pass costs">
+n \text{ marbles}:\ n \text{ looks} @@ one a turn
+\text{at most } n \text{ swaps} @@ at most one a turn
+\htmlClass{new}{\text{no second tray}} @@ three fingers of extra room
+  </pre>
+  <p data-pid="08f1fa">Three-marker technique: <b>to split a row into three kinds in one pass, keep three markers so that the row reads first kind, second kind, not yet looked at, third kind; each look at the first unlooked item swaps it to the front block, leaves it, or swaps it to the back block and looks again at what came in, so the unlooked stretch shrinks by one each turn, and n items take n looks and at most n swaps with no second row.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp6.1.1</span><span class="ph understand">understand</span>What does the three-marker split keep true at the top of every turn, and why is the item swapped in from the back looked at before the middle marker moves?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp62">
+  <h2 class="sthead"><span class="stno">40comp62</span>Two Sorts Worth Counting</h2>
+  <p data-pid="8e94f6">Mike writes a sort that is plainly right and plainly slow, to practise counting. To sort a row: if the last item is smaller than the first, swap them; then, if there are three or more, sort the first two thirds, then the last two thirds, then the first two thirds again, each by the same sort. After the second call the largest third sits at the end in order, and the third call orders the rest, so the sort is right by 40e1’s induction on the length.</p>
+  <pre class="lines" data-k="ember" data-label="this page: counting the slow sort">
+T(n) = 3\,T\big(\tfrac{2n}{3}\big) + 1 @@ three calls and one compare (39q3)
+k \text{ levels}:\ \big(\tfrac{3}{2}\big)^k = n @@ each level shrinks the size by two thirds
+3^k \text{ calls at the bottom} @@ each level triples the calls
+3^k = n^{\ln 3 / \ln 1.5} @@ k = ln n / ln 1.5
+\htmlClass{new}{\approx n^{2.71}} @@ worse than comparing every pair, n²
+  </pre>
+  <p data-pid="a45a97">Joy’s sort is worse still: shuffle the row at random, look whether it is sorted, and shuffle again until it is. With n different items there are n! orders (4k11) and one of them is sorted. The chance of still waiting after k shuffles shrinks by the same share each time, and the average of a wait is the sum of the chances that it is still going (rung 30), one over the chance of success.</p>
+  <pre class="lines" data-k="ember" data-label="this page: counting the shuffling sort">
+p = \tfrac{1}{n!} @@ one order of the n! is sorted
+1 + (1 - p) + (1 - p)^2 + \cdots = \tfrac{1}{p} @@ the chances of still waiting, added
+\htmlClass{new}{\text{average shuffles} = n!} @@ each with up to n − 1 compares to check
+n = 10:\ 3\,628\,800 \text{ shuffles} @@ for ten items
+  </pre>
+  <p data-pid="13b070">Slow-sort counting technique: <b>a sort that calls itself three times on two thirds of the row takes about n raised to ln 3 over ln 1.5, near n to the power 2.71, steps; a sort that shuffles at random until the row is sorted waits on average n! shuffles; both are right, and only counting rules them out.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp6.2.1</span><span class="ph understand">understand</span>Why does a sort that calls itself three times on two thirds of its row cost more than comparing every pair, and why is the average wait of a shuffling sort one over its chance of success?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp63">
+  <h2 class="sthead"><span class="stno">40comp63</span>The Nearest Smaller Item Before Each</h2>
+  <p data-pid="dae76e">Claire walks along a fence and, for each post, wants the nearest post before it that is shorter. Looking back from every post costs up to n looks a post, about n²/2 in all. Instead she keeps a pile (39n1) of posts whose heights rise from bottom to top. At each new post she takes off the pile every post that is not shorter; the top, if any, is the answer; then she puts the new post on.</p>
+  <pre class="lines" data-k="ember" data-label="this page: posts of heights 4, 7, 5, 2, 6, 3">
+4:\ \text{none};\ \text{pile } 4 @@ 
+7:\ 4;\ \text{pile } 4, 7 @@ 
+5:\ \text{off } 7;\ 4;\ \text{pile } 4, 5 @@ 
+2:\ \text{off } 5, 4;\ \text{none};\ \text{pile } 2 @@ 
+6:\ 2;\ \text{pile } 2, 6 @@ 
+\htmlClass{new}{3:\ \text{off } 6;\ 2;\ \text{pile } 2, 3} @@ every answer found
+  </pre>
+  <p data-pid="78a226">Why may a post taken off never be wanted again? It was taken off by a later post no taller than it. For any post after that, the later one is nearer and at least as short, so it is shorter whenever the earlier one is, and the earlier one is never the nearest shorter post.</p>
+  <pre class="lines" data-k="ember" data-label="this page: counting the pile’s moves">
+\text{each post on once, off at most once} @@ 
+\htmlClass{new}{\text{at most } 2n \text{ pile moves}} @@ against about n²/2 looks back
+  </pre>
+  <p data-pid="aacf3b">Nearest-smaller technique: <b>to find for every item of a row the nearest earlier item that is smaller, pass along the row keeping a pile of items that rise from bottom to top; at each item take off every pile item not smaller, read the top as the answer, and put the item on; an item taken off is shadowed by a nearer one at least as small, so it is never an answer again, and since each item goes on once and off at most once, the pass costs at most 2n pile moves.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp6.3.1</span><span class="ph understand">understand</span>Why can an item taken off the pile never be the answer for any later item, and what does that give for the count of the whole pass?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp64">
+  <h2 class="sthead"><span class="stno">40comp64</span>Sorting by Flipping the Top</h2>
+  <p data-pid="d25df8">Evita has a stack of pancakes of different sizes and one spatula. A flip slides the spatula under a pancake and turns everything above it over as one block, so the top k pancakes come back in reverse order. She sorts by largest first: find the largest pancake not yet in place, flip it to the top, then flip it down to its place.</p>
+  <pre class="lines" data-k="ember" data-label="this page: sizes 2, 4, 1, 3, top first">
+\text{flip } 2:\ 4, 2, 1, 3 @@ the largest to the top
+\text{flip } 4:\ 3, 1, 2, 4 @@ and down to the bottom
+\text{flip } 3:\ 2, 1, 3, 4 @@ 3 is already on top: one flip
+\htmlClass{new}{\text{flip } 2:\ 1, 2, 3, 4} @@ four flips
+  </pre>
+  <p data-pid="a14e82">After each round the bottom pancakes are the largest, in order, and a flip of fewer pancakes never touches them: that is what the loop keeps. The number not yet in place falls each round, so it stops. Each round costs at most two flips, and when two pancakes are left one flip, or none, finishes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the most flips">
+\text{the largest } n - 2:\ \le 2 \text{ flips each} @@ up, then down
+\text{the last two}:\ \le 1 \text{ flip} @@ swap them or leave them
+\htmlClass{new}{\le 2(n - 2) + 1 = 2n - 3} @@ flips for any stack
+  </pre>
+  <p data-pid="8723fb">Largest-first flipping technique: <b>a stack that can be changed only by reversing some number of its top items is sorted by bringing the largest unplaced item to the top with one flip and down to its place with a second; the placed items at the bottom are never touched again, so n items take at most 2n − 3 flips.</b> Fewer flips often do; finding the fewest for a given stack is a much harder search.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp6.4.1</span><span class="ph understand">understand</span>What does the largest-first flipping method keep after each round, and why do the last two items need at most one flip?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp65">
+  <h2 class="sthead"><span class="stno">40comp65</span>Turning a Row Round by Three Reversals</h2>
+  <p data-pid="7f1941">Terry has a playlist in a row of cells and wants its last k songs moved to the front, each part keeping its order, with no second row. A reversal of a stretch is a flip of pancakes anywhere in the row: swap its two ends, then the next two in, until the swaps meet (40c3). Three reversals do the job: reverse the whole row, then the first k cells, then the rest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a, b, c, d, e, f, g with the last three to the front">
+\text{reverse all}:\ g, f, e, d, c, b, a @@ the last part is now first, backwards
+\text{reverse first } 3:\ e, f, g, d, c, b, a @@ 
+\htmlClass{new}{\text{reverse the rest}:\ e, f, g, a, b, c, d} @@ each part back in order
+  </pre>
+  <p data-pid="df26e7">Write the row as a first part A and a last part B, and a reversal as a little R above. Reversing a joined row puts the second part first, each part backwards; reversing each part again puts its inside right.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why three reversals turn the row">
+(AB)^R = B^R A^R @@ the last item comes first
+(B^R)^R = B,\ (A^R)^R = A @@ reversing twice changes nothing
+\htmlClass{new}{AB \to B^R A^R \to BA} @@ about n swaps in all
+  </pre>
+  <p data-pid="04397f">Three-reversal technique: <b>to turn a row round so that its last k items come first, reverse the whole row, then its first k items, then the rest; since reversing a joined row puts its parts in the other order, each backwards, and reversing a part twice changes nothing, the row comes out turned, for about n swaps and no second row.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp6.5.1</span><span class="ph understand">understand</span>Why does reversing the whole row and then each part turn the row round, and what does a reversal of a stretch cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp66">
+  <h2 class="sthead"><span class="stno">40comp66</span>Turning a Row Round Along Its Cycles</h2>
+  <p data-pid="2b7174">Sarah turns a row of n cells left by k places another way. Lift out the item in cell 0; move into cell 0 the item from cell k, into cell k the item from cell 2k, and so on, counting cells round the end of the row by remainders (4j7), until the next cell to empty from is cell 0, which takes the lifted item. From here on, such a round of moves is a <i>cycle</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: six cells turned left by two">
+\text{cell } i \text{ takes from } (i + k) \bmod n @@ turning left by k
+0 \leftarrow 2 \leftarrow 4 \leftarrow 0 @@ one cycle
+1 \leftarrow 3 \leftarrow 5 \leftarrow 1 @@ a second
+\htmlClass{new}{\gcd(6, 2) = 2 \text{ cycles of } 3} @@ a, b, c, d, e, f becomes c, d, e, f, a, b
+  </pre>
+  <p data-pid="c924fd">How many cycles? A cycle from cell 0 is back after j moves exactly when jk is a multiple of n. With g the gcd of n and k (4j12), n/g and k/g share no divisor above 1, so that happens exactly when j is a multiple of n/g (4j14).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the count of cycles">
+\text{back after } j \text{ moves} \iff n \mid jk @@ 
+\iff \tfrac{n}{g} \mid j @@ g the gcd; n/g and k/g share no divisor
+\htmlClass{new}{g \text{ cycles, each of } n/g \text{ cells}} @@ start one at each of cells 0 to g − 1
+  </pre>
+  <p data-pid="a78345">A third way swaps equal blocks: if the first part is shorter, swap it with the same length at the far end, which puts it in place, and turn what is left. The part lengths shrink as in Euclid’s loop by taking away (40g4), and the last swap is of two blocks as long as the gcd.</p>
+  <p data-pid="8da68d">Cycle technique: <b>turning a row of n cells by k places sends each cell’s item along a cycle of cells k apart, counted round the row by remainders; there are exactly gcd(n, k) cycles of n/gcd(n, k) cells each, so following one cycle from each of the first gcd(n, k) cells moves every item once, for n moves and one lift a cycle.</b> Swapping equal blocks turns the row along Euclid’s steps instead.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp6.6.1</span><span class="ph understand">understand</span>Why does turning a row round split its cells into as many cycles as the gcd of its length and the turn, and why must a cycle be started from more than one cell?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp67">
+  <h2 class="sthead"><span class="stno">40comp67</span>Wagons and Short Sidings</h2>
+  <p data-pid="d37135">Randy’s model railway has a short line with dead-end sidings. A wagon pushed into a siding last comes out first, so a siding is a pile (39n1), and a siding that holds d wagons is a pile that holds at most d. Wagons arrive in the order 2, 3, 1 and must leave through one siding in the order 1, 2, 3.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one siding, wagons 2, 3, 1">
+2:\ \text{not wanted yet, in} @@ siding 2
+3:\ \text{not wanted yet, in} @@ siding 2, 3, with 3 nearest the way out
+1:\ \text{wanted, out} @@ 
+\htmlClass{new}{\text{next wanted } 2,\ \text{but } 3 \text{ blocks it}} @@ stuck
+  </pre>
+  <p data-pid="3d1feb">So a single pile cannot sort every order, and short piles sort fewer still. A shunting puzzle asks for the fewest moves, and the plain way is to search the arrangements: list every arrangement one move from the start, then every one two moves away that is new, and so on, until the wanted train appears. The first level it appears on is the fewest moves, and there are finitely many arrangements, so the search ends.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a puzzle of eight wagons, five to make up a train">
+8 \times 7 \times 6 \times 5 \times 4 = 6720 @@ trains of five in order (4k6)
+\text{level } 0, 1, 2, \ldots @@ arrangements by fewest moves
+\htmlClass{new}{\text{first level with the train: the fewest}} @@ a shorter way would have shown it sooner
+  </pre>
+  <p data-pid="11a9d0">Siding technique: <b>a dead-end siding is a pile, and one that holds d wagons a pile of depth at most d; sorting through piles fails for some orders, so a shunting puzzle is solved by listing the arrangements reachable in one move, then in two, and so on, keeping only new ones; the first level that holds the goal gives the fewest moves, and the search ends because the arrangements are finitely many.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp6.7.1</span><span class="ph understand">understand</span>Why does a dead-end siding behave as a pile, and why does listing arrangements level by level find the fewest moves?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp68">
+  <h2 class="sthead"><span class="stno">40comp68</span>Moves to Watch Out For</h2>
+  <p data-pid="ea76fd">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{blue swapped in, so step } m \text{ on}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the item from the back is unlooked: look at it before m moves (40comp61)
+\text{it sorts every row, so it will do}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the slow sort is right and costs about n to the power 2.71 (40comp62)
+\text{nearest smaller: a look back each, so } n^2\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal, but the pile does it in at most 2n moves (40comp63)
+2 \text{ flips a pancake, so } 2n\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the last two need at most one flip: 2n − 3 (40comp64)
+\text{turn by } k\text{: shift one place, } k \text{ times}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal, but about nk moves; three reversals take about n swaps (40comp65)
+\text{one cycle from cell } 0 \text{ moves every item}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; there are gcd(n, k) cycles; start one at each of the first gcd(n, k) cells (40comp66)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp6.8.1</span><span class="ph understand">understand</span>Which move above follows only one cycle when turning a row round, and how many cycles must be followed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">40·comp6.9.1</span><span class="tagq">do</span>Choose a row of items of three kinds, split it by the three-marker technique turn by turn, and check that the looks and swaps keep within the bound.</div>
+  <div class="chq"><span class="chid">40·comp6.9.2</span><span class="tagq">make</span>Make a stack of pancakes that takes exactly the most flips the largest-first method allows, and check it flip by flip.</div>
+  <div class="chq"><span class="chid">40·comp6.9.3</span><span class="tagq">converse</span>Three reversals turn a row round. Decide whether every new order of a row can be made from reversals of stretches, and give a reason.</div>
+  <div class="chq"><span class="chid">40·comp6.9.4</span><span class="tagq">edge</span>Say what the cycle method does when the turn is by no places or by the whole length, and when the length and the turn share no divisor above one.</div>
+  <div class="chq"><span class="chid">40·comp6.9.5</span><span class="tagq">open</span>The fewest flips that sort the worst stack of a given size is known only for small stacks. Say what you would try first to narrow it for larger ones.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r40comp5.html">← 40·comp5 · how does a machine do arithmetic it was not built for?</a><a href="r40comp7.html">40·comp7 · how does data sit in memory? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="c227ee">Splitting a row into three kinds in one pass is the <b>Dutch national flag problem</b>, solved by <b>three-way partitioning</b>. The slow sort that calls itself three times is <b>stooge sort</b>, and the shuffling sort is <b>bogosort</b>, also called permutation sort or stupid sort. Finding each item’s nearest earlier smaller item is <b>all nearest smaller values</b>, and the pile of rising items a <b>monotonic stack</b>. Sorting by reversing the top is <b>pancake sorting</b>, a flip a <b>prefix reversal</b>, and the fewest flips for the worst stack of n the <b>pancake number</b>. Turning a row round is <b>array rotation</b>; the three reversals are the <b>reversal algorithm</b>, following cycles is the <b>juggling algorithm</b>, and swapping equal blocks is the <b>block swap algorithm</b>. A siding is a <b>stack</b> in the sense of 39n, orders that pass through one stack are <b>stack-sortable permutations</b>, and an order that blocks it contains the pattern <b>231</b>. Shunting puzzles include the <b>train shunting puzzle</b>, <b>Inglenook Sidings</b> and the <b>Timesaver</b>; searching level by level is <b>breadth-first search</b> on the <b>state space</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="ef9d1e">Edsger Dijkstra set the Dutch national flag problem in his book A Discipline of Programming in 1976. Jacob Goodman posed pancake sorting in the American Mathematical Monthly in 1975 under the name Harry Dweighter, and Bill Gates and Christos Papadimitriou gave a bound of about five thirds of n flips in 1979; finding the fewest flips for a given stack was shown to be hard in general by Laurent Bulteau, Guillaume Fertin and Irena Rusu in 2011. Stooge sort is named after the Three Stooges comedy act and appears as a problem in the textbook Introduction to Algorithms by Thomas Cormen, Charles Leiserson and Ronald Rivest. Omer Berkman, Baruch Schieber and Uzi Vishkin studied all nearest smaller values for parallel machines in 1993. David Gries and Harlan Mills described swapping sections in 1981, and Jon Bentley set out the three rotation methods in Programming Pearls in 1986. Donald Knuth showed in 1968 which orders one stack can sort. Alan Wright devised Inglenook Sidings and John Allen the Timesaver.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

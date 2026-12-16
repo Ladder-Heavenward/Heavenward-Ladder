@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·comp11 · How Does a Machine Play a Board Game?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42comp10.html">← 42·comp10 how does a machine plan a way to a goal?</a><a href="r42comp12.html">next: 42·comp12 how do you breed programs and networks? →</a></p>
+  <div class="tags"><span class="tag vcls">machine learning and AI</span><span class="tag comp">42·comp11 · computing</span></div>
+  <h1>How Does a Machine Play a Board Game?</h1>
+  <p data-pid="4ba242">How does a machine play a board game? 42comp5 gave the plan: search the moves, take the best of the other side’s worst replies, and score the board by a guess where the search stops. This page is the engineering under that plan. A board is held so that edges and moves cost one bit operation; a position reached by two move orders is known as the same one; the search goes on past a capture and averages where dice fall; a word game finds every play through a square; a Go program proves some stones can never be taken. Then the other side of the board: how a person beats a searcher, how boxes of beads learn noughts and crosses, and why a reward that comes only at the end must be passed back.</p>
+  <p class="gesture" data-pid="0b6e47">Make each question the search asks cheap: is this square on the board, have I seen this position, is this word a word. Stop only where the board is quiet, and average where chance moves. A searcher is blind past its depth, so a plan longer than that depth beats it; a learner that is paid only at the end must hand the pay back, move by move, to the positions that led there.</p>
+</header>
+
+<section class="class step" data-step="42comp111">
+  <h2 class="sthead"><span class="stno">42comp111</span>A Board With a Gap, and a Position on One Line</h2>
+  <p data-pid="1c33bd">Joy writes a chess program. Its first job is to hold a board so that the commonest question, “does this move leave the board?”, costs almost nothing. She numbers the squares on a board twice as wide as the real one: 16 columns by 8 rows, the left 8 columns real, the right 8 never used. Square number = 16 × row + column, rows and columns counted from 0.</p>
+  <p data-pid="e0ad72">Column 8 or more sets the bit worth 8; row 8 or more sets the bit worth 128. So one AND with 128 + 8 = 136, which is 88 in base 16 (4i6), catches both edges at once, by 39a1’s and taken bit by bit. A knight on the square numbered 6 tries two of its moves:</p>
+  <pre class="lines" data-k="ember" data-label="this page: one AND per move">
+136 = 1000\,1000_2 @@ the bits worth 128 and 8
+6 + 33 = 39 = 0010\,0111_2 @@ two rows up, one column right
+39 \text{ AND } 136 = 0 @@ on the board
+6 + 18 = 24 = 0001\,1000_2 @@ one row up, two columns right
+\htmlClass{new}{24 \text{ AND } 136 = 8 \ne 0} @@ off the right edge
+  </pre>
+  <p data-pid="d367f8">To save or send a position, Joy writes it as one line of text. The rows go from the far row to the near, a letter for each piece, capitals for White, a digit for a run of empty squares; then the side to move, the castling rights left, the square where a pawn may be taken in passing, the moves since the last capture or pawn move, and the move number.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the opening position">
+\text{rnbqkbnr/pppppppp/8/8/} @@ Black’s rows, two empty
+\text{8/8/PPPPPPPP/RNBQKBNR} @@ two empty, White’s rows
+\htmlClass{new}{\text{w KQkq - 0 1}} @@ White to move, all rights, no passing square
+  </pre>
+  <p data-pid="b1d286">Board-record technique: <b>number the squares 16 × row + column on a board twice as wide as the real one, so that a square is on the board exactly when its number AND 136 is 0, one test for every edge; and record a position by its pieces row by row, the side to move, the castling rights, the passing square and the two counts, because those are everything that fixes the legal moves and the draw by quiet moves.</b> The pieces alone are not enough: the same pieces with different rights allow different moves.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp11.1.1</span><span class="ph understand">understand</span>Why does one AND with a single number test both edges of a board numbered on a grid twice as wide, and what must a one-line record hold besides the pieces?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp112">
+  <h2 class="sthead"><span class="stno">42comp112</span>Sixty-Four Bits for Each Kind of Piece</h2>
+  <p data-pid="c036e6">Claire’s program holds the board another way. From here on, a <i>board mask</i> is a row of 64 bits, one for each square, the bit worth 2 to the power 8 × row + column set when the square holds what the mask is about. Her program keeps one mask for White’s pawns, one for Black’s knights, and so on, twelve in all, and two more for all White and all Black pieces.</p>
+  <p data-pid="6f627c">Moving one row up adds 8 to every square number, so it multiplies the whole mask by 2⁸: every pawn steps at once. A step to the up-right adds 9, but a pawn on the right edge would wrap round to the left edge of the next row, so those pawns are masked off first.</p>
+  <pre class="lines" data-k="ember" data-label="this page: all pawns at once">
+\text{pawns} = 2^8 + 2^9 + \cdots + 2^{15} @@ the second row
+\text{steps} = (\text{pawns} \times 2^8) \text{ AND empty} @@ every one-square step
+\text{right takes} = (\text{pawns AND not edge}) \times 2^9 @@ the right edge masked off
+\htmlClass{new}{\quad \text{AND Black’s pieces}} @@ every capture to the right
+  </pre>
+  <p data-pid="f0fd93">A knight’s reach is eight such shifts, each with its edge mask, joined by or. A square’s safety is one AND of its bit with the other side’s reach. What took a loop over pieces and squares takes a handful of operations on whole masks, and a 64-bit machine does each in one turn (39k1’s count).</p>
+  <p data-pid="f2dec1">Mask-shift technique: <b>hold each kind of piece as one row of bits, one bit per square; a move by the same step for every piece of that kind is one shift of the row, ANDed first with a mask that clears the pieces the step would carry over an edge, and then with the squares allowed; so every piece of a kind moves, and every reach is found, in a few operations.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp11.2.1</span><span class="ph understand">understand</span>How does shifting a row of bits move every piece of one kind at once, and why must some bits be cleared before the shift?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp113">
+  <h2 class="sthead"><span class="stno">42comp113</span>One Position, Two Move Orders</h2>
+  <p data-pid="6e0e4b">Evita’s program reaches the same position by knight then pawn, and by pawn then knight. Searching it twice wastes the work. She wants a key for each position that is quick to update move by move and the same whatever order led there.</p>
+  <p data-pid="69c428">Before play she gives every piece on every square a fixed random row of bits, and one more for “Black to move”. A position’s key is the exclusive or of the rows of everything on the board: 39a3’s remainder by two, bit by bit. A move takes a piece off one square and puts it on another, so the key changes by two exclusive ors. With four-bit rows for a small check:</p>
+  <pre class="lines" data-k="ember" data-label="this page: two orders, one key">
+\text{knight off, on: } 1011 \oplus 0110 = 1101 @@ 
+\text{pawn off, on: } 1100 \oplus 0101 = 1001 @@ 
+1101 \oplus 1001 = 1001 \oplus 1101 = 0100 @@ order does not matter
+\htmlClass{new}{x \oplus x = 0} @@ a piece moved back undoes itself
+  </pre>
+  <p data-pid="ce023d">From here on, a <i>seen table</i> is 39n4’s table of slots, indexed by the key’s low bits, holding for each searched position its key, the depth it was searched to, its value and its best move. Before searching a position, the program looks it up; a stored value from a search at least as deep is used at once, and the stored best move is tried first, which makes 42comp5’s skipping cut more. Real keys have 64 bits, so two positions share a key only rarely: 39n4’s chance that some two of n keys share a slot, with 2⁶⁴ slots.</p>
+  <p data-pid="6b8710">Order-free key technique: <b>give each piece on each square a fixed random row of bits and key a position by the exclusive or of the rows of its pieces and the side to move; a move updates the key by an exclusive or for each square it changes, and since exclusive or is order-free and undoes itself, every move order that reaches a position gives it the same key, so its stored value is found and reused.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp11.3.1</span><span class="ph understand">understand</span>Why does a key made by exclusive or come out the same whatever order of moves reached a position, and what does a table of such keys save?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp114">
+  <h2 class="sthead"><span class="stno">42comp114</span>Search On Until the Board Is Quiet</h2>
+  <p data-pid="648652">Randy’s program searches four moves deep. On the last of them its queen takes a knight, and the guess scores the board as a knight up. One move later Black takes the queen, but that move lies past the depth, so the program walks into it. From here on, a <i>quiet position</i> is one where the side to move has no capture worth making.</p>
+  <p data-pid="62e3a0">So the program does not score the board at the depth limit. It goes on with captures only, which are few, until each line reaches a quiet position. At each point of this extra search the side to move may also decline every capture and keep the board’s guess as it stands, so a bad capture is never forced on it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: pawn 1, knight 3, queen 9">
+\text{at the limit: queen took a knight} \to +3 @@ the guess, not trusted
+\text{Black: stand } +3 \text{ or take the queen } \to -6 @@ Black wants the least
+\text{White: no capture left} @@ quiet: stand
+\htmlClass{new}{\text{value } \min(+3, -6) = -6} @@ the queen was lost
+  </pre>
+  <p data-pid="84b7d1">Quiet-search technique: <b>at the depth limit, search on with captures only, letting the side to move at each point take the larger, for it, of the board’s guess as it stands and its best capture, until every line reaches a quiet position; only a quiet position’s guess is trusted, since an exchange half done is scored wrongly by any guess that looks at the pieces alone.</b> It shrinks the blind spot past the depth without removing it: a slow threat still lies beyond.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp11.4.1</span><span class="ph understand">understand</span>Why is a guess at the depth limit untrustworthy in the middle of an exchange, and why may the side to move decline every capture in the extra search?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp115">
+  <h2 class="sthead"><span class="stno">42comp115</span>Averages Where the Dice Fall</h2>
+  <p data-pid="447a16">Sarah’s program plays a race game with two dice. Between her move and the opponent’s, the dice are thrown. 7logi22 folded a tree of choices and chances back to its root: best at a choice, the average at a chance. Against an opponent there are now three kinds of point: Sarah’s, at the best; the opponent’s, at the worst for her; the dice’s, at the average weighted by the chances.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one chance point">
+\text{move a: a throw, then the reply} @@ 
+\text{good throw } \tfrac13 \to 4,\ \text{else } \tfrac23 \to 0.5 @@ values after the best reply
+\tfrac13 \cdot 4 + \tfrac23 \cdot 0.5 \approx 1.67 @@ the average (30g1)
+\htmlClass{new}{\text{move b: } 1 \text{ for sure; take a}} @@ 
+  </pre>
+  <p data-pid="8e8f60">Two dice give 21 different throws: 6 doubles with chance 1/36 each and 15 others with chance 2/36. So each chance layer multiplies the tree by 21, and an average needs all its branches, so 42comp5’s skipping works far less well. If every score lies between known bounds, an average may still be cut short once even the best remaining throws could not lift it past a value in hand.</p>
+  <p data-pid="4b04c3">Chance-point technique: <b>in a game with dice, add a chance point wherever the dice fall; fold the tree back taking the best at one’s own points, the worst at the opponent’s, and the average weighted by the chances at a chance point; since every throw counts in an average, a chance point can be cut short only when known bounds on the scores show the rest cannot change the choice.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp11.5.1</span><span class="ph understand">understand</span>How is a value folded back through a point where dice are thrown, and why does such a point make skipping branches harder?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp116">
+  <h2 class="sthead"><span class="stno">42comp116</span>Every Play Through One Square</h2>
+  <p data-pid="4bff7d">Jean’s program plays a crossword board game. Every play must touch the tiles already down, so it must cover an empty square next to one of them, or run through a letter on the board. From here on, an <i>anchor</i> is such a square. The program must find every word that passes through the anchor, fits the board, and uses tiles from the rack.</p>
+  <p data-pid="4a5ba0">39comp61’s letter tree reads words from their first letter. But at an anchor the first letter is unknown: it could be one to seven squares to the left. So the program stores each word turned at every letter. For a word of n letters it stores n strings: the first k letters backwards, a turn mark, then the rest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one word, four strings">
+\text{C}\diamond\text{ARE},\ \ \text{AC}\diamond\text{RE} @@ 
+\text{RAC}\diamond\text{E},\ \ \text{ERAC}\diamond @@ k from 1 to 4
+\text{R on the board; rack A, C, E} @@ 
+\htmlClass{new}{\text{R, left A, left C, turn, right E}} @@ the path RAC◇E: CARE
+  </pre>
+  <p data-pid="302031">All the strings of every word go into one letter tree, with shared starts merged. From the anchor’s letter, the program walks the tree leftwards square by square, placing a rack tile wherever the tree allows; at a turn mark it jumps back to the right of the anchor and walks on. Each step follows a branch that some word really has, so no time goes on a start that cannot reach the anchor. The tree holds every word several times, about five times the room of a plain one, and finds plays about twice as fast.</p>
+  <p data-pid="d1f9c2">Turned-word technique: <b>store each word of n letters as n strings, the first k letters backwards, a turn mark, then the rest, all in one letter tree; from an anchor letter walk the tree to the left placing tiles, turn at the mark and walk to the right, and every path that ends a word and fits the board and rack is a play through the anchor; each step follows a branch some word has, so dead starts are never tried.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp11.6.1</span><span class="ph understand">understand</span>Why does storing each word turned at every letter let a program grow plays outward from one square, and what does it pay for that speed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp117">
+  <h2 class="sthead"><span class="stno">42comp117</span>Stones That Can Never Be Taken</h2>
+  <p data-pid="0aeb02">Mike’s Go program must know which stones are safe whatever the other side does. A <i>chain</i> is stones of one colour joined through neighbouring points; a chain is taken when no empty point touches it. From here on, a <i>region</i> of Black is a set of points, joined through neighbours, that holds no Black stone and is walled off by Black; it may hold White stones. A region is <i>vital</i> to a Black chain when every empty point of the region touches that chain.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>shape on the edge of the board</th><th>regions</th><th>vital ones</th><th>verdict</th></tr>
+    <tr><th>●●●●●  over  ●·●·●</th><td>two single points</td><td>2</td><td>safe</td></tr>
+    <tr><th>●●●●  over  ●··●</th><td>one region of two</td><td>1</td><td>not proved safe</td></tr>
+    <tr><th>a wide region</th><td>one, some points touch no stone</td><td>0</td><td>not proved safe</td></tr>
+  </table></div>
+  <p data-pid="754c3d">Why two: to take a chain, White must fill every empty point touching it. Filling the last point of a vital region would leave White’s stone with no empty neighbour at once, unless it takes the chain; and it can take the chain only if the chain’s other regions are already full. With two vital regions, each waits on the other, so neither can ever be filled. But one chain’s safety may lean on another’s region, so the check must strike out and look again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the rounds of striking out">
+\text{start: all Black chains, all Black regions} @@ 
+\text{strike chains with fewer than two vital regions} @@ 
+\text{strike regions that touch a struck chain} @@ 
+\htmlClass{new}{\text{repeat until a round strikes nothing}} @@ the sets only shrink: it stops (7comp2)
+  </pre>
+  <p data-pid="2fe0f4">Never-taken technique: <b>list a side’s chains and the regions they wall off, a region vital to a chain when all its empty points touch the chain; strike out every chain with fewer than two vital regions among those left, and every region touching a struck chain, and repeat until a round strikes nothing; the chains left can never be taken, even if their owner never answers a move.</b> It proves safety and never claims danger: a chain it strikes may still live with good play.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp11.7.1</span><span class="ph understand">understand</span>Why do two vital regions make a chain safe even if its owner never answers, and why must the striking out be repeated until nothing changes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp118">
+  <h2 class="sthead"><span class="stno">42comp118</span>Beating a Searcher Past Its Depth</h2>
+  <p data-pid="71c921">Terry plays a program that searches some fixed number of moves ahead, d, and scores the board by a guess there. Within d moves it never misses a capture. So Terry avoids open fights. He locks the pawns so that no capture is near, and starts a plan that pays off only after more than d moves, such as walking a knight round to a weak square.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the blind spot">
+\text{program sees } d \text{ moves} @@ and the quiet search beyond
+\text{pawns locked: no capture within } d @@ the quiet search adds nothing
+\text{plan of } 2d \text{ moves} @@ its gain lies past the depth
+\htmlClass{new}{\text{the guess must see it, and often cannot}} @@ 
+  </pre>
+  <p data-pid="2036e8">Terry also searches better himself. From here on, his <i>candidate list</i> is every move worth a look in a position, written down before any is followed. He then follows each candidate once to the end and does not jump back and forth between them, so none is forgotten and none walked twice: the same discipline as listing every move at the root of 42comp5’s search.</p>
+  <p data-pid="e6f29d">Past-the-depth technique: <b>against a searcher that looks a fixed depth ahead and then guesses, steer to closed, slow positions where nothing is decided within that depth and the gain lies in a plan longer than it, since the searcher sees such a gain only if its guess does; and in one’s own thinking, list the candidate moves first, then follow each once to the end.</b> Programs whose guesses are learned from many games see long plans far better, and the trick now seldom works against the strongest.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp11.8.1</span><span class="ph understand">understand</span>Why does a plan whose pay-off lies beyond a searcher’s depth defeat it, and why should candidate moves be listed before any is followed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp119">
+  <h2 class="sthead"><span class="stno">42comp119</span>Beads Added for a Win</h2>
+  <p data-pid="915aa7">4math6’s bead boxes only took beads away after a loss. Evita builds a bigger learner for noughts and crosses that also rewards. A position and its turns and flips need the same move, so she keeps one box for each family of positions under the square’s eight symmetries, counted as 42l2 counts them. On the empty board there are three families of first move: corner, edge and centre.</p>
+  <p data-pid="53a647">The machine moves by drawing a bead: a move’s chance is its share of the beads in that box. After each game Evita changes every box the machine used in it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the first box">
+\text{corner } 4,\ \text{edge } 4,\ \text{centre } 4 @@ chance of centre 4/12
+\text{won after centre: } +3 @@ centre 7 of 15
+\text{drawn: } +1,\ \ \text{lost: } -1 @@ to every move played
+\htmlClass{new}{\text{a box used often moves its shares often}} @@ 
+  </pre>
+  <p data-pid="e1898f">Every move of a won game gains, not only the last, so credit reaches the opening moves that set up the win. A move that keeps winning grows its share as 6stat25’s bag grows the colour it draws. About three hundred boxes cover every position the first player can face once symmetry is used.</p>
+  <p data-pid="2cb264">Bead-reward technique: <b>keep one box of beads for each family of positions under the board’s symmetries, choose a move with chance equal to its share of the beads, and after each game add beads to every move played for a win, fewer for a draw, and take one away for a loss; good moves grow their shares in every position on the way to the result, not only the last.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp11.9.1</span><span class="ph understand">understand</span>Why does rewarding every move of a game teach the early moves too, and what does keeping one box per family of symmetric positions save?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp1110">
+  <h2 class="sthead"><span class="stno">42comp1110</span>A Car That Must Back Away First</h2>
+  <p data-pid="6ec998">Sarah tests a learner on a small car in a valley. Its engine is too weak to drive straight up the right-hand hill to the flag. The car can push left, push right or coast, once each step. The hill’s height is sin 3x, and the step rules are fixed:</p>
+  <pre class="lines" data-k="ember" data-label="this page: the car’s step">
+v \leftarrow v + 0.001\,a - 0.0025 \cos 3x @@ push a = −1, 0 or 1
+x \leftarrow x + v,\ \ -1.2 \le x @@ the flag at x = 0.5
+\text{steep part: } 0.0025\,|\cos 3x| > 0.001 @@ the hill outpulls the engine
+\htmlClass{new}{\text{reward } -1 \text{ each step until the flag}} @@ fewer steps, better
+  </pre>
+  <p data-pid="af46a8">Pushing right every step stalls on the steep part and rolls back. The car must first climb the left hill, gaining height to turn into speed, as 14phys2 kept kinetic energy plus height across a swing. The best first move points away from the flag, so no rule that judges a move by where it points can find it.</p>
+  <p data-pid="25bf63">From here on, a state’s <i>worth</i> is minus the fewest steps from it to the flag. Its worth is the best, over the three pushes, of −1 plus the worth of the state the push leads to. Only the flag’s worth, 0, is known at first. So worths are improved in rounds, as 42n2 improved distances: after k rounds every state within k steps of the flag has its true worth, and the pay at the flag has been passed back k steps. A learner that only drives the car does the same a sample at a time, moving each worth a share of its surprise (17bio41) toward −1 plus the next state’s worth.</p>
+  <p data-pid="99f538">Passed-back-reward technique: <b>when the reward comes only at the goal, give each state a worth, the best over moves of the step’s reward plus the worth of the state it leads to, and improve all worths in rounds; after k rounds every state within k steps of the goal has its true worth, and the best move is the one that climbs in worth, even when it heads away from the goal.</b> A real car’s position and speed are reals, so the table is kept over a grid of small cells, and the worth found is only as good as the grid.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp11.10.1</span><span class="ph understand">understand</span>Why can no rule that judges each move by its direction solve a task whose best first move heads away from the goal, and how is a reward at the goal passed back to the start?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp1111">
+  <h2 class="sthead"><span class="stno">42comp1111</span>Moves to Watch Out For</h2>
+  <p data-pid="8ce7a2">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{key a position by the moves that reached it}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; two orders reach one position; key the board by exclusive or of its pieces (42comp113)
+\text{score the board as soon as the depth runs out}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; an exchange may be half done; search captures on to a quiet position (42comp114)
+\text{at a dice point, take the best throw}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the dice choose, not the player: average with the chances (42comp115)
+\text{shift every pawn by } 9 \text{ with no mask}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; pawns on the edge wrap round to the other side; clear them first (42comp112)
+\text{a chain with one large region is safe}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; safety needs two vital regions, every empty point touching the chain (42comp117)
+\text{push toward the flag every step}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the hill outpulls the engine; climb in worth, even away from the goal (42comp1110)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp11.11.1</span><span class="ph understand">understand</span>Which move above judges a move by the direction it points, and what does a table of worths, improved in rounds, choose instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·comp11.12.1</span><span class="tagq">do</span>Number a board twice as wide as the real one, pick a square near a corner, and test each of a king’s moves from it with a single AND.</div>
+  <div class="chq"><span class="chid">42·comp11.12.2</span><span class="tagq">make</span>Make a small race game with one die and a short tree, fold it back with best, worst and average points, and say which branches could be cut short if the scores were known to lie between two bounds.</div>
+  <div class="chq"><span class="chid">42·comp11.12.3</span><span class="tagq">converse</span>A chain with two vital regions can never be taken. Decide whether a chain that can never be taken must have two vital regions, and give a reason or a shape that shows otherwise.</div>
+  <div class="chq"><span class="chid">42·comp11.12.4</span><span class="tagq">edge</span>Say what happens to a learner that adds beads for wins and draws and removes one for a loss when a box runs out of beads, and what rule you would give it then.</div>
+  <div class="chq"><span class="chid">42·comp11.12.5</span><span class="tagq">open</span>Programs that learn their guesses from self-play see plans far past their depth. Say what kind of position you would still expect to fool such a program, and how you would test the idea.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42comp10.html">← 42·comp10 · how does a machine plan a way to a goal?</a><a href="r42comp12.html">42·comp12 · how do you breed programs and networks? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="e2b153">The wide board is the <b>0x88 board representation</b>, named for 136 in base 16, and the one-line record <b>Forsyth-Edwards Notation</b> (FEN); the count of quiet moves serves the <b>fifty-move rule</b>, and the passing square is <b>en passant</b>. A board mask is a <b>bitboard</b>, and the shifted reaches are <b>attack sets</b>. The order-free key is <b>Zobrist hashing</b>, and the seen table a <b>transposition table</b>; a position reached by two orders is a <b>transposition</b>. Searching captures on is <b>quiescence search</b>, declining every capture <b>standing pat</b>, and the blind spot past the depth the <b>horizon effect</b>. Folding back through dice is <b>expectiminimax</b>, at <b>chance nodes</b>, and cutting averages short by bounds is <b>Star1</b> and <b>Star2</b> pruning. The turned-word tree is a <b>GADDAG</b>, beside the plain word graph or <b>DAWG</b>; anchors are <b>anchor squares</b> and the rack’s letters the <b>rack</b>. The never-taken check is <b>Benson’s algorithm</b>, and the chains it keeps are <b>unconditionally alive</b> or <b>pass-alive</b>; the regions are <b>enclosed regions</b> and the vital ones <b>healthy</b> regions or <b>eyes</b>. Beating a searcher this way is <b>anti-computer tactics</b>, and the candidate list the method of <b>candidate moves</b>. The bead learner is <b>MENACE</b>, the Machine Educable Noughts And Crosses Engine. The car is the <b>mountain car problem</b>; worths are <b>state values</b>, improving them in rounds <b>value iteration</b> on the <b>Bellman equation</b>, and learning them from samples <b>temporal-difference learning</b>, all of <b>reinforcement learning</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="4fa970">David Forsyth published his one-line record in 1883, and Steven Edwards extended it for computers in the early 1990s. Albert Zobrist described his keys in 1970 for a Go program. Claude Shannon wrote in 1950 that a chess program should search on until the position is quiet, and Hans Berliner named the horizon effect in the 1970s. Donald Michie proposed folding back through chance points in 1966. Andrew Appel and Guy Jacobson built a fast word-game player on a word graph in 1988, and Steven Gordon gave the turned-word tree in 1994. David Benson published the never-taken check in 1976. Alexander Kotov taught the candidate list in his book of 1971. Donald Michie built the matchbox learner by hand in 1961. Andrew Moore set the mountain car task in his thesis of 1990, and Richard Sutton and Andrew Barto made it a standard test of learning by reward.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

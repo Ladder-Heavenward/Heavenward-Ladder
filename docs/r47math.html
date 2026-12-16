@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>47·math · How Do Characters Count Symmetric Things?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r47chem2.html">← 47·chem2 why does a metal ion’s electron count set its colour and its place?</a><a href="r47math2.html">next: 47·math2 how is a group built from smaller pieces? →</a></p>
+  <div class="tags"><span class="tag vcls">algebra</span><span class="tag math">47·math · mathematics</span></div>
+  <h1>How Do Characters Count Symmetric Things?</h1>
+  <p data-pid="bed30e">How do characters count symmetric things? 47·cb27 sent a group to grids and read each whole piece by its character, and 47i filled in the table of a group. This page builds a representation of a group from one of a part-group, and counts how often a piece appears in it without building a grid; counts the polynomials a group of grids leaves unchanged, degree by degree, by one average; tells by another average whether a piece’s grids can be made real; spreads chance evenly over the turns of a circle, of a ball’s surface and of space; draws a piece of a group of turns as points stepped down from one top; and writes such pieces as fillings of shapes, multiplied by adding boxes.</p>
+  <p class="gesture" data-pid="18cc51">Average over the group. The average of one character against another counts pieces; the average of 1/det(I − tg) counts unchanged polynomials; the average of χ(g²) gives a piece’s type; and over an endless group of turns the average is an integral with the one spread that no turn changes. Then draw: a piece as points stepped down from a top, and the same points as the fillings of a shape, so that a product of pieces is a matter of adding boxes.</p>
+</header>
+
+<section class="class step" data-step="47math1">
+  <h2 class="sthead"><span class="stno">47math1</span>Building Up From a Part-Group</h2>
+  <p data-pid="d73efd">Claire’s round table has three seats, and the six symmetries of the triangle of seats (19f) move the people round it. 47·cb27 read that motion as the shuffle representation, with character 3, 1, 0 on e, the swaps and the 3-loops. It can be built from much less: the two symmetries that keep seat 1 in place, H = {e, (2 3)}, acting on a line by doing nothing.</p>
+  <p data-pid="7c5e51">From here on, take a part-group H of G and a representation of H with character ψ. Its <i>built-up</i> representation ψ↑ of G has one copy of ψ’s space for each copy xH of H (19d); G moves the copies as it moves the xH, and turns inside each copy by a member of H. Its dimension is |G|/|H| times dim ψ. A member g adds to the trace only on the copies it keeps in place, and x⁻¹gx is in H exactly when g keeps xH:</p>
+  <pre class="lines" data-k="ember" data-label="this page: built up from a part-group of S₃">
+\psi^{\uparrow}(g) = \tfrac{1}{|H|}\textstyle\sum_{x^{-1}gx \in H} \psi(x^{-1}gx) @@ x runs over G
+H = \{e, (2\ 3)\},\ \psi = 1:\ \ \psi^{\uparrow} = 3, 1, 0 @@ Claire’s seats, rebuilt
+H = A_3,\ \psi(r) = \omega:\ \ \psi^{\uparrow}(e) = \tfrac63 = 2 @@ r a turn by a third, ω its turning number
+\psi^{\uparrow}(r) = \tfrac13(3\omega + 3\omega^2) = -1 @@ half the x give r, half give r²
+\htmlClass{new}{\psi^{\uparrow} = 2, 0, -1:\ \text{the flat row of 47i3}} @@ a swap is never in A₃
+  </pre>
+  <p data-pid="251850">From here on, χ↓ is a character χ of G read on H alone, the representation <i>cut down</i>. The count of a whole piece in ψ↑ is an average over G (47·cb27.4), and it can be moved to H:</p>
+  <pre class="lines" data-k="ember" data-label="this page: swapping sides">
+\langle \psi^{\uparrow}, \chi \rangle_G = \tfrac{1}{|G||H|}\textstyle\sum_{x}\sum_{g} \psi(x^{-1}gx)\,\overline{\chi(g)} @@ ψ read as 0 off H
+= \tfrac{1}{|G||H|}\textstyle\sum_{x}\sum_{h \in H} \psi(h)\,\overline{\chi(h)} @@ h = x⁻¹gx; χ is the same on a family
+\htmlClass{new}{= \langle \psi, \chi\!\downarrow \rangle_H} @@ the |G| choices of x cancel
+\text{flat}\!\downarrow\ = 2, 0 = \text{plain} + \text{sign of } H @@ so the seats hold the flat piece once
+  </pre>
+  <p data-pid="14acbf">Building-up technique: <b>a representation of a part-group H with character ψ builds one of G of dimension (|G|/|H|) dim ψ, whose character at g is the sum of ψ(x⁻¹gx) over the x in G with x⁻¹gx in H, divided by |H|; and a whole piece of G appears in it exactly as often as ψ appears in that piece cut down to H.</b> So the pieces of a group can be hunted from those of a smaller group: build up, then count by swapping sides, without writing a single grid.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">47·math.1.1</span><span class="ph understand">understand</span>How is a representation of a group built up from one of a part-group, and why does a whole piece of the group appear in it as often as the part-group’s piece appears in the whole piece cut down?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="47math2">
+  <h2 class="sthead"><span class="stno">47math2</span>Counting What a Group Leaves Unchanged</h2>
+  <p data-pid="9cc13d">Terry designs a shading for a square floor tile: the darkness at the point (x, y), measured from the centre, is a polynomial, and it must look the same after each of the square’s eight symmetries (19f). Which polynomials of each degree will do? x² + y² and x²y² will, and so will their products. A count says there are no others.</p>
+  <p data-pid="634596">Each symmetry g is a grid, and it moves the polynomials of degree d among themselves. The ones it leaves unchanged are the copies of the plain piece, so their number is the average over G of the trace of g on degree d (47·cb27.4). In a basis where g only stretches, by λ₁ and λ₂ (27f), each term of degree d is stretched by a product of d of the λ’s, and all degrees together give 1/((1 − tλ₁)(1 − tλ₂)) = 1/det(I − tg). Every member of a finite group of grids only stretches in some basis, right-angled for 47·cb27.2’s averaged product. From here on, the <i>unchanged count</i> of a group of grids is the storing function (23j) of the numbers of unchanged polynomials of each degree.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the square’s eight symmetries">
+e:\ (1 - t)^2,\ \ \text{half turn}:\ (1 + t)^2 @@ det(I − tg)
+\text{quarter turns}:\ 1 + t^2,\ \ \text{flips}:\ 1 - t^2 @@ two quarter turns, four flips
+\tfrac18\Big(\tfrac{1}{(1-t)^2} + \tfrac{1}{(1+t)^2} + \tfrac{2}{1+t^2} + \tfrac{4}{1-t^2}\Big) @@ the average over the group
+= \tfrac{1}{(1 - t^2)(1 - t^4)} @@ over the bottom (1 − t²)²(1 + t²)
+\htmlClass{new}{1 + t^2 + 2t^4 + 2t^6 + 3t^8 + \cdots} @@ one maker of degree 2, one of degree 4
+  </pre>
+  <p data-pid="209f90">The counts 1, 1, 2, 2, 3 at degrees 0, 2, 4, 6, 8 are exactly the numbers of products (x² + y²)ᵃ(x²y²)ᵇ of those degrees. Those products are unchanged and no mix of them is 0, so they are all. No odd degree appears: the half turn sends each such polynomial to minus itself.</p>
+  <p data-pid="1a4fb5">Unchanged-count technique: <b>for a finite group G of grids acting on n letters, the storing function of the numbers of polynomials of each degree that every member leaves unchanged is the average over G of 1/det(I − tg); so the unchanged polynomials can be counted, degree by degree, from the stretches of the grids alone, before any is found.</b> When the count is a product of factors 1/(1 − t^d), it suggests makers of those degrees with no tie among them, and finding that many unchanged polynomials of those degrees with no tie proves it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">47·math.2.1</span><span class="ph understand">understand</span>How does one average over a group of grids count, degree by degree, the polynomials that every member leaves unchanged?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="47math3">
+  <h2 class="sthead"><span class="stno">47math3</span>Real, Turning or Doubled</h2>
+  <p data-pid="7ce626">The square’s symmetries move the plane by real grids, and their piece of dimension 2 has character 2, 0, −2, 0, 0 on e, the quarter turns, the half turn and the two families of flips. The quaternions of 20j give another group of eight, Q = {±1, ±i, ±j, ±k}, whose piece of dimension 2 has character 2 at 1, −2 at −1 and 0 on the rest: real numbers only, again. Yet no choice of basis makes Q’s grids real. One average tells the two apart.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two groups of eight, and a clock">
+i \mapsto \begin{pmatrix} i & 0 \\ 0 & -i \end{pmatrix},\ \ j \mapsto \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix} @@ k = ij; each squares to −I
+\text{square}:\ g^2 = e \text{ for six},\ g^2 = r^2 \text{ for two} @@ e, the half turn, four flips; the quarter turns
+\tfrac18\big(6 \cdot 2 + 2 \cdot (-2)\big) = 1 @@ χ(g²), averaged
+Q:\ g^2 = 1 \text{ for } \pm 1,\ g^2 = -1 \text{ for six} @@ 
+\htmlClass{new}{\tfrac18\big(2 \cdot 2 + 6 \cdot (-2)\big) = -1} @@ χ(g²), averaged
+\text{clock of } 3,\ r \mapsto \omega:\ \tfrac13(1 + \omega^2 + \omega) = 0 @@ a character that is not real
+  </pre>
+  <p data-pid="50f812">From here on, the <i>type number</i> of a whole piece V is the average of χ(g²). Why it works: pairs of vectors of V make a space of dimension (dim V)², which splits into a part unchanged when the two are swapped and a part that changes sign, as 38phys1’s two spins did. Their characters are (χ(g)² + χ(g²))/2 and (χ(g)² − χ(g²))/2, so the type number is the count of plain pieces in the first less the count in the second. The plain piece appears among the pairs once when χ is real and not at all otherwise. In the first part it is a kept product that stays when its two vectors swap, and that makes the grids real; in the second it is a kept product that changes sign, which forbids it.</p>
+  <p data-pid="125065">Type technique: <b>for a whole representation with character χ, the average of χ(g²) over the group is 1 when its grids can be chosen real, 0 when χ takes a value that is not real, and −1 when χ is real but no basis makes the grids real; and the sum over the whole pieces of type number times dimension is the number of members whose square is e.</b> That a kept product unchanged by swaps makes the grids real is held in trust. The check: S₃ has three real pieces, 1 + 1 + 2 = 4, and four members square to e; Q has four real pieces of dimension 1 and the doubled one, 1 + 1 + 1 + 1 − 2 = 2, the members ±1.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">47·math.3.1</span><span class="ph understand">understand</span>What does the average of a character at squares say about a whole representation, and how can a real character belong to grids that cannot be made real?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="47math4">
+  <h2 class="sthead"><span class="stno">47math4</span>Averaging Over Every Turn</h2>
+  <p data-pid="a57062">Evita scatters seeds over a globe by picking random places. Picking the latitude evenly between the poles and the longitude evenly round is wrong: the circles of latitude shrink toward the poles, and the seeds crowd there. Picking the height above the middle plane evenly between −1 and 1, with the longitude even, is right, because equal heights hold equal areas:</p>
+  <pre class="lines" data-k="ember" data-label="this page: an even spread on the ball">
+\text{band at height } z:\ \text{radius } \sqrt{1 - z^2} @@ the ball of radius 1
+\text{width along the surface}:\ \tfrac{dz}{\sqrt{1 - z^2}} @@ the slope of the circle
+\htmlClass{new}{\text{area} = 2\pi\sqrt{1 - z^2}\cdot\tfrac{dz}{\sqrt{1-z^2}} = 2\pi\,dz} @@ equal heights, equal areas
+\text{average of } z^2 = \tfrac12\textstyle\int_{-1}^{1} z^2\,dz = \tfrac13 @@ a random direction’s height, squared
+  </pre>
+  <p data-pid="f7f1f7">On a circle the even spread is dθ/2π, and a turn by α moves θ to θ + α, which leaves dθ unchanged. 47·cb27.2 averaged over a finite group by adding and dividing by |G|; over the turns of a circle it averages by the integral of f(θ) dθ/2π, and the averaged product keeps lengths as before. From here on, a <i>turn-blind spread</i> on a group, or on a space it moves, is a spread of total chance 1 that every member of the group leaves unchanged.</p>
+  <p data-pid="7fa6bb">An evenly chosen turn of space is not an even angle about an even axis. Write the turn by α about the axis n as the quaternion (cos(α/2), sin(α/2)n) of 20j; turns then match pairs of opposite points on the ball of four dimensions, and multiplying by a fixed quaternion moves that ball rigidly. So the turn-blind spread is the even spread there. The points at angle ψ from its pole form an ordinary ball surface of radius sin ψ, of area 4π sin²ψ:</p>
+  <pre class="lines" data-k="ember" data-label="this page: a random turn of space">
+\text{share at } \psi = \tfrac{\alpha}{2}:\ \propto \sin^2\tfrac{\alpha}{2} = \tfrac{1 - \cos\alpha}{2} @@ the ball of four dimensions
+\htmlClass{new}{p(\alpha) = \tfrac{1 - \cos\alpha}{\pi},\ \ 0 \le \alpha \le \pi} @@ its integral is 1
+\text{mean angle} = \tfrac{\pi}{2} + \tfrac{2}{\pi} \approx 2.21 @@ about 126.5°, not 90°
+\text{recipe: four bell numbers, divided by their length} @@ their spread depends on the length alone (30j)
+  </pre>
+  <p data-pid="e98adc">Turn-blind technique: <b>the circle, the ball’s surface and the turns of space each carry exactly one spread of total chance 1 that no turn changes: on the circle dθ/2π; on the ball’s surface, the height even between −1 and 1 and the longitude even; on the turns of space, an evenly spread axis with an angle α of chance density (1 − cos α)/π; and averaging with it does for these endless groups what adding and dividing by |G| does for a finite one.</b> That the spread is the only one is held in trust.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">47·math.4.1</span><span class="ph understand">understand</span>What makes a spread of chance over a group of turns blind to turns, and why is an evenly chosen angle about an evenly chosen axis not an evenly chosen turn?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="47math5">
+  <h2 class="sthead"><span class="stno">47math5</span>Weights Stepped Down From the Top</h2>
+  <p data-pid="ad18a6">47·phys3 sorted heavy particles into families of eight and ten by their kept labels. Draw each as a point, its isospin along the axis (47·phys2) across and its strangeness up. The quarks of 47·phys4 sit at three points, and their antiquarks at the same points with the signs flipped. A quark with an antiquark has the sum of their labels, as 38phys27 added m:</p>
+  <pre class="lines" data-k="ember" data-label="this page: a quark with an antiquark">
+u = (\tfrac12, 0),\ d = (-\tfrac12, 0),\ s = (0, -1) @@ isospin along the axis, strangeness
+\text{nine sums: six round a hexagon, three at } (0, 0) @@ u with anti-u, d with anti-d, s with anti-s
+\text{top: } u\bar s = (\tfrac12, 1),\ \text{reached once} @@ the start of the largest piece
+\htmlClass{new}{9 = 8 + 1:\ \text{the hexagon with its centre twice, then once}} @@ peeled from the top
+  </pre>
+  <p data-pid="0a8675">From here on, a <i>weight</i> of a representation of a group of turns is the list of stretches of its commuting turning grids on one shared direction (27f5): for the length-keeping grids of two letters it is 38phys’s m, for those of three letters a point in the plane. A piece is pictured by its weights, each with how often it appears. A <i>step down</i> is one of the moves that turn a u into a d, a d into an s or a u into an s; for two letters it is 41phys41’s move b†a.</p>
+  <pre class="lines" data-k="ember" data-label="this page: sizes from the top">
+\text{top } (p, q):\ \tfrac{(p + 1)(q + 1)(p + q + 2)}{2} \text{ members} @@ p and q whole
+(1, 0):\ 3,\ \ (0, 1):\ 3,\ \ (1, 1):\ 8 @@ quarks, antiquarks, the eight
+\htmlClass{new}{(3, 0):\ \tfrac{4 \cdot 1 \cdot 5}{2} = 10,\ \ (2, 2):\ 27} @@ the ten, and a larger piece
+  </pre>
+  <p data-pid="eced52">Top-weight technique: <b>every whole piece of a group of turns such as the length-keeping grids of two or three letters has exactly one top weight, reached once, and every other weight is stepped down from it; two pieces with the same top are matched, and every allowed top has a piece; so a product is split by finding its top weight, taking off that piece’s whole picture, and repeating.</b> The pieces with the smallest tops, the quarks and the antiquarks, make all others by products. The size count and the matching are held in trust, as 47·phys held the pieces; for two letters 38phys27 proved the splitting by this very peeling.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">47·math.5.1</span><span class="ph understand">understand</span>What is a weight of a representation, and how does finding the top weight again and again split a product into whole pieces?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="47math6">
+  <h2 class="sthead"><span class="stno">47math6</span>Fillings That Make Symmetric Polynomials</h2>
+  <p data-pid="efe504">The eight of footing 5 has six weights round the hexagon and two at the centre. Write the three quarks as letters x₁, x₂, x₃ and a weight as a product of letters, and count the eight another way. Randy fills a shape of a row of two boxes over a row of one (42math11) with numbers from 1 to 3, now with repeats allowed: the numbers never fall along a row and always rise down a column.</p>
+  <pre class="lines" data-k="ember" data-label="this page: shape (2, 1), numbers 1 to 3">
+\begin{smallmatrix}1&1\\2&\end{smallmatrix} \to x_1^2x_2 @@ each filling gives a term
+x_i^2x_j,\ i \ne j:\ \text{one filling each, six terms} @@ the hexagon
+x_1x_2x_3:\ \begin{smallmatrix}1&2\\3&\end{smallmatrix},\ \begin{smallmatrix}1&3\\2&\end{smallmatrix} @@ two fillings: the centre twice
+\htmlClass{new}{s_{21} = \textstyle\sum_{i \ne j} x_i^2x_j + 2x_1x_2x_3} @@ eight fillings, eight weights
+  </pre>
+  <p data-pid="e8343a">From here on, a <i>repeat filling</i> of a shape λ uses numbers from 1 to n that never fall along a row and rise down every column; the <i>shape polynomial</i> s_λ is the sum over the repeat fillings of the product of x_k over the boxes, one x_k for each box filled k; and the <i>filling count</i> K_λμ is the number of repeat fillings of shape λ with μ₁ ones, μ₂ twos, and so on. A second recipe gives the same polynomial as a ratio of determinants (27m):</p>
+  <pre class="lines" data-k="ember" data-label="this page: the ratio, in two letters">
+s_\lambda = \tfrac{\det(x_i^{\lambda_j + n - j})}{\det(x_i^{\,n - j})} @@ both change sign in a swap
+(2, 1):\ \tfrac{x^3y - y^3x}{x - y} = xy(x + y) @@ λ + (1, 0) = (3, 1)
+\htmlClass{new}{x^2y + xy^2:\ \begin{smallmatrix}1&1\\2&\end{smallmatrix},\ \begin{smallmatrix}1&2\\2&\end{smallmatrix}} @@ the fillings agree
+  </pre>
+  <p data-pid="056498">Shape-polynomial technique: <b>every shape polynomial is symmetric; the shape of one row of k boxes gives the sum of all terms of degree k, and one column of k gives 47b1’s eₖ; s_λ is the sum over μ of K_λμ times the plain symmetric sum m_μ of the terms with exponents μ, where K_λλ = 1 and K_λμ = 0 unless μ comes from λ by moving boxes down to lower rows; so the shape polynomials of degree d are a basis of the symmetric polynomials of degree d, as the products of e’s are (47b2).</b> The ratio of determinants is symmetric at sight, since a swap changes the sign of top and bottom; that it equals the sum over fillings is held in trust. The terms of s_λ in three letters are the weights of the piece whose top is λ: (1) gives the quarks, (2, 1) the eight, (3) the ten; that too is held in trust.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">47·math.6.1</span><span class="ph understand">understand</span>What is a shape polynomial, and what does a filling count say about how it is made from the plain symmetric sums?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="47math7">
+  <h2 class="sthead"><span class="stno">47math7</span>Multiplying by Adding Boxes</h2>
+  <p data-pid="e39808">47·phys4 split three quarks as 27 = 10 + 8 + 8 + 1 and held it in trust. In shape polynomials of three letters it is a sum of shapes, for multiplying by s₁ = x₁ + x₂ + x₃ adds one box to a shape in every way that leaves a shape.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three quarks">
+s_1 \cdot s_1 = s_2 + s_{11} @@ 9 = 6 + 3
+s_1(s_2 + s_{11}) = s_3 + s_{21} + s_{21} + s_{111} @@ a box added to each shape
+\htmlClass{new}{27 = 10 + 8 + 8 + 1} @@ repeat fillings with 1 to 3
+  </pre>
+  <p data-pid="63e2b9">Bigger factors add boxes with labels. Multiplying by the row s_k adds k boxes, no two in one column; multiplying by the column e_k adds k boxes, no two in one row. Multiplying by s_μ adds μ₁ boxes labelled 1, μ₂ labelled 2, and so on; the labels never fall along a row and rise down every column; and read from right to left, row by row from the top, they never show more of a label than of the label before it. A column of three boxes is x₁x₂x₃, which is 1 on grids of determinant 1, so in three letters a full column can be struck off.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two eights">
+s_{21}s_{21}:\ \text{boxes } 1, 1, 2 \text{ added to } (2, 1) @@ labelled from the second shape
+\text{onto } (3, 2, 1):\ \text{read } 1, 1, 2 \text{ or } 1, 2, 1 @@ two ways: the coefficient is 2
+s_{42} + s_{411} + s_{33} + 2s_{321} + s_{222} + s_{3111} + s_{2211} @@ every labelling
+\htmlClass{new}{8 \cdot 8 = 27 + 10 + 10 + 8 + 8 + 1} @@ four rows give 0 in three letters
+  </pre>
+  <p data-pid="cc2125">Box-adding technique: <b>a shape polynomial times a row of k adds k boxes in every way with no two in one column, and times a column of k adds k boxes with no two in one row; times s_μ, it adds μ’s boxes labelled by their rows, so that labels never fall along a row, rise down every column, and read from right to left, row by row from the top, never show more of a label than of the one before; the number of such labellings onto ν is the coefficient of s_ν.</b> The row rule is proved by matching fillings and is held in trust here, as is the labelled rule.</p>
+  <p data-pid="363bc2">Two more tools use the same shapes. Every shape is a determinant of hooks, the shapes of one row and one column joined at a corner: s₂₂ = s₂₁s₁ − s₂s₁₁, which the row and column rules check, since s₂₁s₁ = s₃₁ + s₂₂ + s₂₁₁ and s₂s₁₁ = s₃₁ + s₂₁₁. And a shape polynomial can be put inside another, its terms playing the part of letters: the polynomials of degree 2 in the polynomials of degree 2 of the letters split as s₄ + s₂₂. No box rule gives that simply, and it is held in trust.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">47·math.7.1</span><span class="ph understand">understand</span>How does multiplying shape polynomials by adding boxes split a product of representations, and what rule says which labelled additions count?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="47math8">
+  <h2 class="sthead"><span class="stno">47math8</span>Moves to Watch Out For</h2>
+  <p data-pid="f4f4b9">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\dim \psi^{\uparrow} = \dim \psi\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; there is one copy of ψ’s space for each copy of the part-group: |G|/|H| times dim ψ (47math1)
+\text{count} = \tfrac{1}{|G|}\textstyle\sum \det(I - tg)\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the average is of 1/det(I − tg), the storing function of g’s traces on every degree (47math2)
+\chi \text{ real, so the grids can be made real}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; Q’s piece of dimension 2 has a real character and type number −1 (47math3)
+\text{random turn: even axis, even angle}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the angle needs density (1 − cos α)/π; an even angle crowds small turns (47math4)
+q\bar q \text{ reaches the centre once}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; three pairs sit at the centre: twice in the eight, once alone (47math5)
+s_{21}s_{21} \text{ holds } s_{321} \text{ once}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; two labellings reach (3, 2, 1), so it is there twice (47math7)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">47·math.8.1</span><span class="ph understand">understand</span>Which move above takes a real character as proof that the grids can be made real, and which average tells the truth?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">47·math.9.1</span><span class="tagq">do</span>Build up the plain representation of a part-group of your choosing to the whole group, find its character, and split it into whole pieces by swapping sides.</div>
+  <div class="chq"><span class="chid">47·math.9.2</span><span class="tagq">make</span>Make a finite group of grids of your own, find its unchanged count by averaging, and find unchanged polynomials of the degrees the count suggests.</div>
+  <div class="chq"><span class="chid">47·math.9.3</span><span class="tagq">converse</span>The type technique fixes the number of members whose square is the identity from the pieces. Turn it round: does that number, with the dimensions of the pieces, fix every piece’s type? Find groups that test it.</div>
+  <div class="chq"><span class="chid">47·math.9.4</span><span class="tagq">edge</span>Find the turn-blind spread on the turns of the plane, and say what goes wrong when the slides of a line are asked for a spread of total chance one that no slide changes.</div>
+  <div class="chq"><span class="chid">47·math.9.5</span><span class="tagq">open</span>The filling counts and the labelled box rule count by positive whole numbers. For the products of the whole pieces of the shuffles of many things, the coefficients are known to be whole and not below zero, yet no rule that counts them in that way is known. Work small cases and say what such a rule would need to count.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r47chem2.html">← 47·chem2 · why does a metal ion’s electron count set its colour and its place?</a><a href="r47math2.html">47·math2 · how is a group built from smaller pieces? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="2c0c83">The built-up representation is the <b>induced representation</b>, cutting down is <b>restriction</b>, and swapping sides is <b>Frobenius reciprocity</b>. The unchanged count is the <b>Molien series</b> of the <b>ring of invariants</b>, and the unchanged-count technique is <b>Molien’s formula</b>; x² + y² and x²y² are the <b>basic invariants</b> of the <b>dihedral group</b> of order 8. The type number is the <b>Frobenius-Schur indicator</b>, and the three types are <b>real</b>, <b>complex</b> and <b>quaternionic</b> (or symplectic) representations; Q is the <b>quaternion group</b>, and the kept products are <b>invariant bilinear forms</b>, symmetric or alternating. A turn-blind spread is a <b>Haar measure</b>; on the ball’s surface it is the <b>spherical measure</b>, the even height is <b>Archimedes’ hat-box</b> result, and an evenly chosen turn is a <b>uniformly distributed rotation</b>, drawn from <b>unit quaternions</b>. Weights and the top weight are the <b>weights</b> and <b>highest weight</b>, and the top-weight technique is the <b>highest-weight classification</b>; a step down is a <b>lowering operator</b> along a <b>root</b>; the groups are <b>SU(2)</b> and <b>SU(3)</b>, the quarks and antiquarks their <b>fundamental representations</b>, and pieces whose weights are all reached from one another by the symmetries of the picture, as the quarks’ are, are <b>minuscule</b>; the size count is the <b>Weyl dimension formula</b>. A shape is a <b>Young diagram</b> of a <b>partition</b>, a repeat filling a <b>semistandard Young tableau</b>, the shape polynomial a <b>Schur polynomial</b>, the filling count a <b>Kostka number</b>, and m_μ a <b>monomial symmetric polynomial</b>; the ratio of determinants is the <b>bialternant formula</b>. The row and column rules are <b>Pieri’s formulas</b>, the labelled rule the <b>Littlewood-Richardson rule</b> with its <b>Littlewood-Richardson coefficients</b>, and the reading condition a <b>lattice word</b>; the hook determinant is <b>Giambelli’s formula</b>, and putting one shape polynomial inside another is <b>plethysm</b>. The open question asks for a counting rule for the <b>Kronecker coefficients</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="32b3ad">Georg Frobenius built induced representations and proved the reciprocity in 1898, and with Issai Schur gave the type number in 1906. Theodor Molien gave his formula in 1897. Archimedes found that a band of a ball has the area of the band of the same height on the surrounding cylinder. Alfréd Haar built his measure in 1933, and John von Neumann proved it the only one in the 1930s. Élie Cartan classified the pieces by their highest weights in 1913, and Hermann Weyl gave their characters and sizes in 1925 and 1926; Murray Gell-Mann and Yuval Ne’eman fitted particles to the pieces of SU(3) in 1961. Carl Jacobi wrote the ratio of determinants in 1841, Carl Kostka his numbers in 1882, and Schur the polynomials, as characters, in his thesis of 1901. Mario Pieri gave his rule in 1893 and Giovanni Giambelli his determinant in 1903. Dudley Littlewood and Archibald Richardson stated their rule in 1934; complete proofs came only decades later, among them Marcel-Paul Schützenberger’s of 1977.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

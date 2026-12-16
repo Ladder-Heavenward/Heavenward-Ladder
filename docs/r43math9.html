@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>43·math9 · How Do the Digits and Fractions of a Typical Number Behave?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r43math8.html">← 43·math8 how do you schedule everyone to meet once?</a><a href="r43phys2.html">next: 43·phys2 what else can electrons in a crystal do? →</a></p>
+  <div class="tags"><span class="tag vcls">number theory</span><span class="tag math">43·math9 · mathematics</span></div>
+  <h1>How Do the Digits and Fractions of a Typical Number Behave?</h1>
+  <p data-pid="1810f3">How do the digits and fractions of a typical number behave? 43q cut staircases short and found fractions within 1/q² of any number that is no fraction. Some numbers let fractions come much closer, and one, the golden number, holds them off as far as any can. This page finds the best constant that works for every number and the list of constants that follow it, grades numbers by how closely fractions approach them and builds a transcendental number from that grade, shows that almost every number has fair shares of every digit string and of every staircase step, reads a staircase as a binary number, and folds the upper half of the complex plane into one small region by two moves that are 4j’s gcd algorithm in disguise.</p>
+  <p class="gesture" data-pid="be39ee">Ask what is true of almost every number, and then whether a named number is typical. The typical behaviour is proved by a weight that a step leaves unchanged, and by 30h’s averages that settle. Named numbers are judged one by one: √2 and e break the step shares, a number with long runs of zeros is approached too well to be algebraic, and π is typical in every test anyone has run, which proves nothing.</p>
+</header>
+
+<section class="class step" data-step="43math91">
+  <h2 class="sthead"><span class="stno">43math91</span>How Close the Golden Number Lets Fractions Come</h2>
+  <p data-pid="b9f361">Sarah scores each convergent p/q of a number x by q² times its miss, q²|x − p/q|; 43q3 promised every score is below 1. For π the scores jump about: 0.062 at 22/7, 0.94 at 333/106, 0.0034 at 355/113, low just before a large step. For the golden number, every step 1, the scores never dip: 0.47, 0.44, 0.45, 0.446, 0.448, closing in on 0.4472, which is 1/√5.</p>
+  <p data-pid="83fdcf">Golden-bound technique: <b>every number x that is no fraction has endlessly many fractions with |x − p/q| < 1/(√5 q²), for of any three neighbouring convergents at least one comes that close; and √5 cannot be raised, because the golden number’s convergents score ever nearer 1/√5.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: one of three neighbours">
+\tfrac{1}{q_jq_{j+1}} = |x - \tfrac{p_j}{q_j}| + |x - \tfrac{p_{j+1}}{q_{j+1}}| @@ opposite sides (43q1, 43q3)
+\text{both fail:}\ \tfrac{1}{q_jq_{j+1}} \ge \tfrac{1}{\sqrt5}\big(\tfrac1{q_j^2} + \tfrac1{q_{j+1}^2}\big) @@ 
+r + \tfrac1r \le \sqrt5,\ \ r = q_{j+1}/q_j @@ multiply by q_j q_{j+1}
+r \lt \varphi = \tfrac{1 + \sqrt5}{2} @@ r is a fraction, so not equal
+\text{three fail:}\ \tfrac{q_{j+1}}{q_j} \ge 1 + \tfrac{q_{j-1}}{q_j} \gt 1 + \tfrac1\varphi @@ neighbour recursion (43q1)
+\htmlClass{new}{1 + 1/\varphi = \varphi:\ \text{contradiction}} @@ φ² = φ + 1 (5g)
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: the golden number’s scores">
+p_{j-1} = q_j,\ \ q_{j-1} = p_j - q_j @@ every step 1 (43q2)
+p^2 - pq - q^2 = \pm 1 @@ neighbour technique (43q1)
+|p - q\varphi| \cdot |p - q\varphi'| = 1 @@ φ, φ′ the roots of r² = r + 1
+q^2|\varphi - \tfrac pq| = \tfrac{1}{|p/q - \varphi'|} @@ divide by q|p − qφ′|
+\htmlClass{new}{\to \tfrac{1}{\varphi - \varphi'} = \tfrac1{\sqrt5}} @@ p/q → φ
+  </pre>
+  <p data-pid="dab63c">Leave out the golden number and every number whose staircase ends in endless 1s, and the best constant rises from √5 to √8, met by √2, whose scores close in on 1/√8 ≈ 0.354. Leave those out too and it rises to √221/5 ≈ 2.973, then √1517/13 ≈ 2.996. The list is √(9m² − 4)/m for the whole numbers m with x² + y² + m² = 3xym solvable, 1, 2, 5, 13, 29, …, and it creeps up to 3; that is held in trust.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math9.1.1</span><span class="ph understand">understand</span>Why must one of any three neighbouring convergents come within the golden bound, and why can that bound not be improved for every number?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math92">
+  <h2 class="sthead"><span class="stno">43math92</span>A Number Approached Too Well</h2>
+  <p data-pid="0f1068">Mike writes a decimal with a 1 in places 1, 2, 6, 24, 120, …, the factorials, and 0 everywhere else: L = 0.110001000…. Cut after the n-th 1, it is a fraction with bottom q = 10^(n!), and the next 1 lies so far down that the miss is tiny even against a high power of q.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s number">
+q = 10^{n!},\ \ \tfrac pq = \textstyle\sum_{k \le n} 10^{-k!} @@ cut after the n-th 1
+0 \lt L - \tfrac pq \lt 2 \cdot 10^{-(n+1)!} @@ a geometric sum beyond (15i)
+= 2\,q^{-(n+1)} @@ (n + 1)! = (n + 1) · n!
+\htmlClass{new}{\text{beats } 1/q^d \text{ for every fixed } d} @@ once n + 1 > d, q large
+  </pre>
+  <p data-pid="3ced81">From here on, the <i>closeness exponent</i> of a real x is the least upper bound (8c) of the μ for which |x − p/q| < 1/q^μ has endlessly many answers p/q. A fraction has exponent 1, a number that is no fraction at least 2 (43q3), and Mike’s number has no finite exponent at all.</p>
+  <p data-pid="413c54">Root-distance technique: <b>a root x, no fraction, of a polynomial f of degree d with whole coefficients has a number c > 0 with |x − p/q| > c/q^d for every fraction p/q; so its closeness exponent is at most d, and a number with no finite closeness exponent is transcendental.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: why roots keep their distance">
+q^d f(\tfrac pq) \in \mathbb{Z},\ \ne 0 \text{ near } x @@ x, no fraction, is the only root there
+|f(\tfrac pq)| \ge \tfrac{1}{q^d} @@ a whole number not 0
+|f(\tfrac pq) - f(x)| \le M\,|\tfrac pq - x| @@ mean value (14c); M bounds |f′|
+\htmlClass{new}{|x - \tfrac pq| \ge \tfrac{1}{Mq^d}} @@ far fractions: a smaller c
+  </pre>
+  <p data-pid="de66a7">So Mike’s number is transcendental: a named one, where 35b2’s diagonal only showed that some exist. The truth for roots is stronger and held in trust: every root that is no fraction has closeness exponent exactly 2, whatever its degree, and so does e; for π the exponent is known only to be at most about 7.1.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math9.2.1</span><span class="ph understand">understand</span>What does a number’s closeness exponent grade, and why does an exponent above the degree rule out every polynomial of that degree?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math93">
+  <h2 class="sthead"><span class="stno">43math93</span>Every Digit String at Its Fair Share</h2>
+  <p data-pid="a569c4">Evita writes 1, 2, 3, … in a row after a decimal point: 0.123456789101112131415…. Every block of digits turns up somewhere, since it is itself a number in the list. Counting shows more: in the long run each turns up its fair share.</p>
+  <pre class="lines" data-k="ember" data-label="this page: counting Evita’s digits">
+0, \ldots, 999 \text{ in three digits: } 3000 @@ with leading zeros
+\text{each digit } 300 \text{ times} @@ 100 in each place
+1, \ldots, 99:\ 189 \text{ digits; } 0 \text{ only } 9 \text{ times} @@ no leading zeros
+\htmlClass{new}{\text{shares} \to \tfrac1{10};\ m\text{-blocks} \to 10^{-m}} @@ slowly
+  </pre>
+  <p data-pid="4eec2d">From here on, a real is <i>fair</i> in base 10 when every block of m digits has long-run share 10^(−m) among the m-blocks of its decimal, for every m. A fraction never is: its decimal repeats (5h8, 43d4), so most blocks never show. Evita’s number is fair, held in trust: the missing leading zeros fade because the numbers of each length outnumber all shorter ones.</p>
+  <p data-pid="416ba6">Fair-digit technique: <b>if x is drawn evenly from [0, 1), its digits are independent fair draws, so by 30h the share of each digit settles at a tenth, and of each m-block at 10^(−m), taking the blocks in m interleaved runs of non-overlapping blocks; outside a set of length 0 (30a2) this holds for every block and every base at once, so almost every real is fair in every base.</b></p>
+  <p data-pid="4e0654">Yet no number met outside such constructions is known to be fair: not √2, not e, not π. In π’s first ten thousand decimals the digits come 968, 1026, 1021, 974, 1012, 1046, 1021, 970, 948, 1014 times, from 0 to 9, as a fair draw would; that is evidence, not proof. Even Evita’s number is not known to be fair in base 2.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math9.3.1</span><span class="ph understand">understand</span>Why is almost every real fair in its digits, and why does that not settle whether any one named number is?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math94">
+  <h2 class="sthead"><span class="stno">43math94</span>How Often Each Step Turns Up</h2>
+  <p data-pid="bf8b84">Joy lists the first thousand steps of π’s staircase after the 3. Steps of 1 are the commonest, then 2, and large steps are rare.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>step</th><th>share in π’s first 1000</th><th>the law</th></tr>
+    <tr><th>1</th><td>0.413</td><td>0.415</td></tr>
+    <tr><th>2</th><td>0.178</td><td>0.170</td></tr>
+    <tr><th>3</th><td>0.082</td><td>0.093</td></tr>
+    <tr><th>4</th><td>0.065</td><td>0.059</td></tr>
+    <tr><th>5</th><td>0.040</td><td>0.041</td></tr>
+  </table></div>
+  <p data-pid="993647">The law comes from a slide. For x in (0, 1), the first step is k exactly when 1/(k + 1) < x ≤ 1/k, and T(x) = 1/x − ⌊1/x⌋ removes it, so T moves the staircase one step along. From here on, the <i>step weight</i> of a stretch [0, y] is log₂(1 + y), and of [a, b] it is log₂(1 + b) − log₂(1 + a). The slide keeps it:</p>
+  <pre class="lines" data-k="ember" data-label="this page: the slide keeps the weight">
+T^{-1}[0, y] = \textstyle\bigcup_k \big[\tfrac1{k + y}, \tfrac1k\big] @@ first step k, the rest in [0, y]
+\text{weight} = \textstyle\sum_k \log_2 \tfrac{(k + 1)(k + y)}{k\,(k + 1 + y)} @@ log₂(1 + x) at each end
+\htmlClass{new}{= \log_2(1 + y)} @@ the sum telescopes (22)
+\text{step } k:\ \log_2\big(1 + \tfrac{1}{k(k + 2)}\big) @@ weight of [1/(k + 1), 1/k]
+  </pre>
+  <p data-pid="fc5ff7">Step-share technique: <b>the step weight log₂(1 + y) is kept by the slide that moves a staircase one step on, and for almost every number the long-run share of steps equal to k is the weight of [1/(k + 1), 1/k], which is log₂(1 + 1/(k(k + 2))).</b> That a kept weight gives the long-run shares for almost every start is a stronger form of 30h, held in trust. Two more laws follow for almost every number: the n-th root of the product of the first n steps settles near 2.685, and the n-th root of q_n near e^(π²/(12 ln 2)) ≈ 3.276. π’s first thousand steps give 2.663 and 3.247.</p>
+  <p data-pid="6c5bf2">√2, with steps 2, 2, 2, …, and e, with steps 1, 2, 1, 1, 4, 1, 1, 6, …, break the law: they lie in the set of length 0. Whether π obeys it is not known.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math9.4.1</span><span class="ph understand">understand</span>What does the slide keep, and how does a kept weight give the share of each step for almost every number?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math95">
+  <h2 class="sthead"><span class="stno">43math95</span>Fractions to Halves, Roots to Fractions</h2>
+  <p data-pid="8ea15a">Randy wants a rising function that sends 5h12’s list of fractions, built by fake sums, onto the binary halves 1/2, 1/4, 3/4, 1/8, …: 0 to 0, 1 to 1, and each fake sum of two neighbours (5h11) to the average of their images.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the first few images">
+?(0) = 0,\ \ ?(1) = 1 @@ 
+?\big(\tfrac{a + c}{b + d}\big) = \tfrac12\big(?(\tfrac ab) + ?(\tfrac cd)\big) @@ neighbours a/b, c/d
+?(\tfrac12) = \tfrac12,\ \ ?(\tfrac13) = \tfrac14,\ \ ?(\tfrac23) = \tfrac34 @@ 
+\htmlClass{new}{?(\tfrac25) = \tfrac12\big(\tfrac14 + \tfrac12\big) = \tfrac38} @@ 2/5 between 1/3 and 1/2
+  </pre>
+  <p data-pid="c79ec2">From here on, the <i>halving map</i> ? is this function, filled in between fractions by least upper bounds (8c). In staircase terms, for x = [0; a₁, a₂, a₃, …] it writes, in binary, a₁ − 1 zeros after the point, then a₂ ones, a₃ zeros, a₄ ones, and so on: the staircase read as run lengths. In sums, ?(x) = 2(2^(−a₁) − 2^(−(a₁ + a₂)) + 2^(−(a₁ + a₂ + a₃)) − ⋯).</p>
+  <pre class="lines" data-k="ember" data-label="this page: two roots sent to fractions">
+\sqrt2 - 1 = [0; 2, 2, 2, \ldots] @@ 43q2
+?(\sqrt2 - 1) = 0.0110011\ldots_2 @@ runs 1, 2, 2, 2, …
+= 2\big(\tfrac14 - \tfrac1{16} + \tfrac1{64} - \cdots\big) = \tfrac25 @@ a geometric sum (15i)
+\htmlClass{new}{?\big(\tfrac{\sqrt5 - 1}{2}\big) = 0.1010\ldots_2 = \tfrac23} @@ every step 1
+  </pre>
+  <p data-pid="bc7800">Halving-map technique: <b>the halving map rises and is continuous on [0, 1]; it sends fractions to binary halves and the roots of quadratics, whose staircases repeat (43q), to fractions, since repeating steps give repeating runs of binary digits; and yet its slope is 0 at almost every point.</b> Why, loosely: for a typical x the staircase cell of the first n steps has width about 1/q_n², near 10.7^(−n) by 43math94, while its image has width 2^(−(a₁ + ⋯ + aₙ)); the step shares make large steps common enough that the sum outruns every fixed multiple of n, so the image is far narrower. The full proof is held in trust.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math9.5.1</span><span class="ph understand">understand</span>How does the halving map read a staircase as runs of binary digits, and why does it send the roots of quadratics to fractions?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math96">
+  <h2 class="sthead"><span class="stno">43math96</span>Two Moves Fold the Half-Plane</h2>
+  <p data-pid="6fd5fb">Terry takes the point z = 0.3 + 0.1i in the upper half of the complex plane (25a) and two moves: T, z ↦ z + 1, and S, z ↦ −1/z. Each keeps the upper half; S sends the height y of z to y/|z|². His rule: slide by T or by its undo until the real part is between −½ and ½; if then |z| < 1, apply S; repeat.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s point">
+z = 0.3 + 0.1i,\ \ |z|^2 = 0.1 \lt 1 @@ real part already near 0
+S:\ -\tfrac1z = -\tfrac{\bar z}{|z|^2} = -3 + i @@ height 0.1 to 1
+T^3:\ \ i @@ |i| = 1: stop
+\htmlClass{new}{T^3 S\,z = i} @@ in the home region
+  </pre>
+  <p data-pid="a6cb18">From here on, the <i>home region</i> is the set of z in the upper half with real part from −½ to ½ and |z| ≥ 1. The moves built from S and T are exactly the maps z ↦ (az + b)/(cz + d) with whole a, b, c, d and ad − bc = 1, and writing one as S and T is the gcd algorithm of 4j on the bottom row, with rounded quotients.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a map written in S and T">
+\tfrac{7z + 2}{3z + 1}:\ \ 7 \cdot 1 - 2 \cdot 3 = 1 @@ 
+\tfrac73 = 2 - \tfrac{1}{-3} @@ a gcd step, quotients 2 and −3
+T^2 S\,T^{-3} S\,z = 2 - \tfrac{1}{-3 - 1/z} @@ 
+\htmlClass{new}{= 2 + \tfrac{z}{3z + 1} = \tfrac{7z + 2}{3z + 1}} @@ the quotients are powers of T
+  </pre>
+  <p data-pid="e0f4dc">Fold technique: <b>every point of the upper half-plane is carried into the home region by T, its undo and S, and every map z ↦ (az + b)/(cz + d) with whole entries and ad − bc = 1 is a product of S and T; both are the gcd algorithm, run on points and on bottom rows.</b> The rule stops because each S lifts the point, and only finitely many heights above the start can be reached:</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the rule stops">
+\operatorname{Im}\tfrac{az + b}{cz + d} = \tfrac{\operatorname{Im} z}{|cz + d|^2} @@ ad − bc = 1
+|cz + d| \lt 1 \text{ for few whole } (c, d) @@ a bounded patch of a grid
+\htmlClass{new}{\text{few heights above the start}} @@ each S climbs; T keeps height
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math9.6.1</span><span class="ph understand">understand</span>Why does the folding rule always stop, and how is it the gcd algorithm in disguise?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math97">
+  <h2 class="sthead"><span class="stno">43math97</span>Moves to Watch Out For</h2>
+  <p data-pid="985c0e">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{every convergent beats } 1/(\sqrt5 q^2)\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only one of any three neighbours is promised; π’s 333/106 scores 0.94 (43math91)
+\text{exponent } 2\text{, so a root of a quadratic}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; every number that is no fraction has exponent at least 2, and e has exactly 2 (43math92)
+\text{digits look even, so } \pi \text{ is fair}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a finite count proves no long-run share; π’s fairness is open (43math93)
+\text{every number has } 41\% \text{ steps of } 1\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; almost every number; √2 and e lie in the set of length 0 (43math94)
+?\ \text{rises, so its slope is mostly positive}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it rises with slope 0 at almost every point (43math95)
+z \mapsto -1/z \text{ lowers every point}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; inside |z| < 1 it lifts the height y to y/|z|² (43math96)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math9.7.1</span><span class="ph understand">understand</span>Which move above trusts a finite count of digits or steps, and what would a proof need instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">43·math9.8.1</span><span class="tagq">do</span>Run the folding rule on a point of your choosing close to the real line, record the moves, and check their product as a map with whole entries and the right determinant.</div>
+  <div class="chq"><span class="chid">43·math9.8.2</span><span class="tagq">make</span>Make a number in base two with no finite closeness exponent, and prove that it is transcendental.</div>
+  <div class="chq"><span class="chid">43·math9.8.3</span><span class="tagq">converse</span>The halving map sends the roots of quadratics to fractions. Prove the converse: if the halving map sends x to a fraction that is not a binary half, then x is a root of a quadratic with whole coefficients.</div>
+  <div class="chq"><span class="chid">43·math9.8.4</span><span class="tagq">edge</span>Score the convergents of the root of two, and show that once the golden number and its kin are left out, no constant above the root of eight works for every number.</div>
+  <div class="chq"><span class="chid">43·math9.8.5</span><span class="tagq">open</span>Nobody knows whether the steps of the staircase of π follow the step shares, or whether its digits are fair. Gather what evidence you can compute, and say what kind of argument could ever settle either question.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r43math8.html">← 43·math8 · how do you schedule everyone to meet once?</a><a href="r43phys2.html">43·phys2 · what else can electrons in a crystal do? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="933ef4">The golden-bound technique is <b>Hurwitz’s approximation bound</b>, and the list of constants after √5 is the <b>Lagrange spectrum</b>, its members the <b>Lagrange numbers</b>; the m are the <b>Markov numbers</b>, from the <b>Markov equation</b> x² + y² + z² = 3xyz. Numbers whose scores stay away from 0 are <b>badly approximable</b>. The closeness exponent is the <b>irrationality measure</b>; the root-distance technique is <b>Liouville’s approximation</b> result, Mike’s number <b>Liouville’s constant</b>, and the exponent 2 for roots the <b>Thue-Siegel-Roth</b> result. A fair real is a <b>normal number</b>, Evita’s number the <b>Champernowne constant</b>, and the fair-digit technique <b>Borel’s normal number</b> result. The slide is the <b>Gauss map</b>, the step weight the <b>Gauss measure</b>, the step shares the <b>Gauss-Kuzmin distribution</b>, 2.685 <b>Khinchin’s constant</b> and 3.276 <b>Lévy’s constant</b>; the stronger 30h is the <b>ergodic</b> result of Birkhoff. The halving map is <b>Minkowski’s question-mark function</b>, a <b>singular function</b>. S and T generate the <b>modular group</b>, written PSL(2, ℤ), and the home region is its <b>fundamental domain</b> in the <b>upper half-plane</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="07bc0c">Adolf Hurwitz proved the golden bound in 1891, and Andrey Markov found the list of constants and his equation in 1879 and 1880. Joseph Liouville proved his bound in 1844 and built his constant in 1851, the first number shown to be transcendental. Klaus Roth proved exponent 2 for every algebraic root in 1955. Émile Borel proved that almost every number is normal in 1909, and David Champernowne built his number in 1933. Carl Friedrich Gauss stated the step law in a letter to Pierre-Simon Laplace in 1812; Rodion Kuzmin proved it in 1928 and Paul Lévy, independently, in 1929. Aleksandr Khinchin found his constant in 1935 and Lévy his in 1936. Hermann Minkowski defined the question-mark function in 1904, and Arnaud Denjoy and Raphaël Salem studied its slope from the late 1930s. Felix Klein and Richard Dedekind drew the fundamental domain in the 1870s. Doron Zeilberger and Wadim Zudilin bounded π’s irrationality measure by about 7.10 in 2020.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

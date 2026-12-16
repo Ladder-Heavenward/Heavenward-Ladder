@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>44·comp2 · How Does a Message Check Itself?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r44chem3.html">← 44·chem3 how does a computer solve for a molecule’s electrons?</a><a href="r44comp3.html">next: 44·comp3 how are stronger error-correcting codes built? →</a></p>
+  <div class="tags"><span class="tag vcls">coding and information</span><span class="tag comp">44·comp2 · computing</span></div>
+  <h1>How Does a Message Check Itself?</h1>
+  <p data-pid="955a0a">How does a message check itself? 44·comp kept code words far apart so a damaged word is still nearest the one sent, and 4·comp7 caught a wrong digit by a weighted sum. This page builds the cheap checks that ride on almost every packet, file and disk: a sum with its carry wrapped round, a running sum of sums that sees order, a table from a pentagon’s symmetries that catches every swap of neighbours, and the remainder of a polynomial division that catches every short burst. Then it rebuilds what is lost: it spreads a burst over many words, rebuilds a whole disk as the exclusive-or of the rest, sends an endless stream of random mixes that any large enough handful can undo, and counts what each layout of disks costs and survives.</p>
+  <p class="gesture" data-pid="bc451a">Ask what damage is likely, and what it does to the check: a changed word, two words swapped, a run of neighbouring bits, a piece missing from a known place. Choose the check whose arithmetic that damage cannot leave unchanged, and the cheapest one that does it. When the place of the damage is known, a check can rebuild what it would only have found.</p>
+</header>
+
+<section class="class step" data-step="44comp21">
+  <h2 class="sthead"><span class="stno">44comp21</span>Sums With the Carry Wrapped Round</h2>
+  <p data-pid="4a73c6">Terry’s router checks the header of every packet that passes through it by adding the header’s words. Take words of 8 bits, numbers 0 to 255, and a header of three: 200, 100 and 50. Their sum, 350, does not fit in 8 bits. The carry, worth 256, is wrapped round and added back at the bottom as 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a three-word header">
+200 + 100 + 50 = 350 = 256 + 94 @@ one carry out
+94 + 1 = 95 @@ the carry wrapped round
+\text{check} = 255 - 95 = 160 @@ every bit flipped
+\htmlClass{new}{95 + 160 = 255:\ \text{all 1s, passed}} @@ the receiver adds all four
+  </pre>
+  <p data-pid="94b7d8">On the clock of 255 (43a), 256 is 1, so wrapping the carry round is taking the sum on that clock. Wrapped-sum technique: <b>add the words of k bits with each carry wrapped round to the bottom, which is adding on the clock of 2ᵏ − 1; send the sum with every bit flipped, and the receiver’s wrapped sum of all the words with it comes out all 1s; any one damaged word changes it, but any swap of whole words does not, since adding does not care about order.</b></p>
+  <p data-pid="e9ffb0">The check is cheap twice over. It costs one addition a word, and when a router changes one word of a header, as it does at every hop, it updates the check by taking away the old word and adding the new, without adding the rest again. Packets use words of 16 bits, on the clock of 65535.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·comp2.1.1</span><span class="ph understand">understand</span>Why does wrapping the carry round take a sum on a clock one less than a power of two, and which damage does a plain sum of words fail to see?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44comp22">
+  <h2 class="sthead"><span class="stno">44comp22</span>A Running Sum of Sums</h2>
+  <p data-pid="32f79c">Jean stores a file with a check that must notice if two of its words trade places. She keeps two running sums on the clock of 255: A, the sum of the words so far, and B, the sum of the values A has taken so far.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the same three words, and swapped">
+200, 100, 50:\ \ A = 200, 45, 95;\ \ B = 200, 245, 85 @@ on the clock of 255
+100, 200, 50:\ \ A = 100, 45, 95;\ \ B = 100, 145, 240 @@ first two swapped
+A \text{ the same},\ \ B:\ 85 \ne 240 @@ A misses it; B does not
+\htmlClass{new}{B = 3w_1 + 2w_2 + 1w_3} @@ each word weighted by its distance from the end
+  </pre>
+  <p data-pid="f3ac97">Sum-of-sums technique: <b>keep a running sum A of the words and a running sum B of the values of A; B weights each word by its count of places from the end, so swapping two neighbours moves B by their difference, and together A and B catch every single damaged word and every swap of two unequal neighbours, as long as the clock shares no factor with the differences that matter.</b> It is 4comp7’s place weights, made by adding alone.</p>
+  <p data-pid="3451d1">The clock matters. On the clock of 255 the words 0 and 255 are alike, so a word of all 0s turned to all 1s goes unseen. A later form uses the clock of 65521, the largest prime below 2¹⁶, and starts A at 1; its weakness is short messages, whose sums never get far round so large a clock.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·comp2.2.1</span><span class="ph understand">understand</span>How does a running sum of running sums weight each word by its place, and why does that catch a swap of neighbours that a plain sum misses?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44comp23">
+  <h2 class="sthead"><span class="stno">44comp23</span>A Table From a Pentagon’s Symmetries</h2>
+  <p data-pid="286549">Mike types long part numbers into a stock list. A weighted sum on the clock of 10 catches every single wrong digit but misses some swaps of neighbours (4comp73): adding swaps freely, and a clock of 10 has factors that some differences share. The cure is to combine the digits by something that does not swap freely.</p>
+  <p data-pid="e74d44">A pentagon has ten symmetries (19f1): five turns and five flips. Name them by the ten digits, turns 0 to 4 and flips 5 to 9; combining two is doing one then the other, and a turn then a flip is not the flip then the turn. Pentagon-check technique: <b>read the digits as the ten symmetries of a pentagon, shuffle the digit at each place by a fixed shuffle done as many times as its place number, and combine them all in order; choose the check digit so that the result is the symmetry that does nothing. Every single wrong digit changes the result, since combining with a fixed symmetry can be undone, and every swap of neighbours does too, since the shuffle is chosen so that two different neighbours never combine the same way round as swapped.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: two table checks">
+2, 3, 6 \to \text{check } 3:\ \ 2363 \text{ passes} @@ pentagon check
+3263,\ \ 2633:\ \text{both fail} @@ the two swaps of neighbours
+5, 7, 2:\ \ 0 \to 9 \to 7 \to 4 @@ one table: row the running digit, column the next
+\htmlClass{new}{5724 \to 0 \text{ passes};\ \ 7524 \to 5 \text{ fails}} @@ check digit 4
+  </pre>
+  <p data-pid="21393c">The last rows use a second kind of table: one grid of ten rows and ten columns in which every digit appears once in each row and each column, with 0 all down the diagonal, and arranged so that no swap of neighbours leaves the running digit the same. The running digit starts at 0, each new digit moves it by the table, and the check digit brings it back to 0. Table-walk technique: <b>a single table with each digit once in every row and column catches every single wrong digit, and one chosen with care catches every swap of neighbours as well, with no shuffle and no weights.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·comp2.3.1</span><span class="ph understand">understand</span>Why can no weighted sum on the clock of ten catch every swap of neighbours, and what does combining digits as symmetries that do not swap freely add?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44comp24">
+  <h2 class="sthead"><span class="stno">44comp24</span>The Remainder of a Polynomial Division</h2>
+  <p data-pid="9cc0c7">Claire’s network card appends 32 check bits to every frame it sends, and the card at the other end throws away any frame that fails. The bits are a remainder. Read the message’s bits as the coefficients of a polynomial over the field of two, multiply by xʳ to make room, and divide by a fixed polynomial g of degree r (44c2). Take a small g = x³ + x + 1, the bits 1011, and the message 1101.</p>
+  <pre class="lines" data-k="ember" data-label="this page: division on the field of two">
+1101\,000 \div 1011 @@ three 0s make room
+\to 0110\,000 \to 0011\,100 \to 0001\,010 \to 0000\,001 @@ subtract is exactly-one by place (39a3)
+\text{remainder } 001:\ \text{send } 1101\,001 @@ the message, then its remainder
+\htmlClass{new}{1101\,001 \div 1011 \text{ leaves } 0} @@ a multiple of g
+  </pre>
+  <p data-pid="5b47e6">Remainder-check technique: <b>read the message as a polynomial m over the field of two, multiply it by xʳ and append the remainder of that on division by a fixed g of degree r; the word sent is then a multiple of g, so the receiver’s remainder is 0 unless the damage, read as a polynomial e, is itself a multiple of g.</b> Damage adds e on the field of two, and the remainder of a sum is the sum of the remainders.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what g catches">
+e = x^i:\ \ g \text{ with two terms or more never divides it} @@ one flipped bit
+e = x^i b(x),\ \ \deg b < r,\ \ b(0) = 1 @@ a burst no longer than r
+g(0) = 1 \Rightarrow g \text{ shares no factor with } x @@ one factoring (44d2)
+\deg b < \deg g \Rightarrow g \nmid b @@ so g does not divide e
+\htmlClass{new}{(x + 1) \mid g \Rightarrow \text{every odd count of flips caught}} @@ e(1) = 1, and 44c3
+  </pre>
+  <p data-pid="2f95b7">The division needs no arithmetic unit, only r one-bit cells. Each incoming bit shifts the cells up by one; when a 1 falls out of the top, the cells are changed by exactly-one with the lower bits of g. After the last bit the cells hold the remainder. A few cells and gates do it as fast as the bits arrive, which is why every network card and disk does it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·comp2.4.1</span><span class="ph understand">understand</span>Why does a remainder on division by a fixed polynomial catch every burst no longer than its degree, and what extra factor makes it catch every odd count of flips?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44comp25">
+  <h2 class="sthead"><span class="stno">44comp25</span>Spreading a Burst</h2>
+  <p data-pid="f41c02">Sarah’s music disc has a scratch that wipes out a run of neighbouring bits. 44comp2’s code fixes one flip in each word of 7, so a burst of four in one word defeats it. Write four code words as the rows of a grid, and send the grid column by column, not row by row.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four words, sent by columns">
+\text{rows: words } w_1, w_2, w_3, w_4,\ \ 7 \text{ bits each} @@ the grid
+\text{send: } w_1[1], w_2[1], w_3[1], w_4[1], w_1[2], \ldots @@ down each column in turn
+\text{a burst of 4 sent bits hits 4 different rows} @@ one bit in each word
+\htmlClass{new}{\text{each word fixes its one flip}} @@ the flip-finder (44comp3)
+  </pre>
+  <p data-pid="28d75d">Spread technique: <b>write d code words as the rows of a grid and send it column by column; a burst of up to d neighbouring flips then hits each word at most once, so a code that fixes t flips a word fixes any burst of up to td, at the price of waiting for all d words before any can be read.</b> Discs and radio links spread over two codes, one inside the other, so that a burst too long for the inner code reaches the outer one as a few missing symbols.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·comp2.5.1</span><span class="ph understand">understand</span>How does sending a grid of code words by columns turn one long burst into one flip in each word, and what does it cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44comp26">
+  <h2 class="sthead"><span class="stno">44comp26</span>Rebuilding a Lost Disk</h2>
+  <p data-pid="e8513c">Terry’s file server keeps its files on three disks and a fourth that holds their exclusive-or. From here on, A ⊕ B is 39a3’s exactly-one taken place by place: adding on the field of two. When disk 2 stops answering, its contents come back from the other three.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one stripe">
+D_1 = 1011,\ \ D_2 = 0110,\ \ D_3 = 1100 @@ three data disks
+P = D_1 \oplus D_2 \oplus D_3 = 0001 @@ the check disk
+P \oplus D_1 \oplus D_3 = 0001 \oplus 1011 \oplus 1100 @@ D₂ lost
+\htmlClass{new}{= 0110 = D_2} @@ since D ⊕ D = 0
+  </pre>
+  <p data-pid="9136a9">A dead disk is not a flipped bit: its place is known. From here on, an <i>erasure</i> is a symbol known to be missing. Erasure technique: <b>a code with least distance d rebuilds any d − 1 erasures, about twice the flips it can fix, since two code words that agreed on every place but d − 1 known ones would lie within d − 1 of each other.</b> The check disk is a code with d = 2: one erasure. 44comp5’s value code has d = n − k + 1, and any k of its n values give back the polynomial (44c3), so with two check disks built that way any two disks can be lost.</p>
+  <p data-pid="19464e">While a disk is missing, the array still serves every file: each read of the lost disk becomes the exclusive-or of all the others, slower but whole, until a new disk is filled. Every write must change the check disk too, so the check is spread round, a different disk holding it for each stripe, and no one disk does all the writing.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·comp2.6.1</span><span class="ph understand">understand</span>Why can a code rebuild more missing symbols when their places are known than flipped symbols when they are not, and how does the exclusive-or of the rest rebuild a lost disk?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44comp27">
+  <h2 class="sthead"><span class="stno">44comp27</span>Endless Random Mixes</h2>
+  <p data-pid="e44d4f">Joy’s phone receives a map update broadcast to thousands of phones at once, over a link that drops pieces at random. No phone can ask for its own missing pieces. So the sender cuts the file into k blocks and sends an endless stream of drops, each the exclusive-or of a few blocks chosen at random, labelled with which.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three blocks, peeled">
+\text{drops received}:\ B_2,\ \ B_1 \oplus B_2,\ \ B_2 \oplus B_3 @@ others lost on the way
+B_2 \text{ alone: known} @@ a drop of one block
+B_1 = (B_1 \oplus B_2) \oplus B_2 @@ taken out of the second
+\htmlClass{new}{B_3 = (B_2 \oplus B_3) \oplus B_2} @@ and the third: the file is whole
+  </pre>
+  <p data-pid="fb3261">Drop technique: <b>send endless drops, each the exclusive-or of a random few of the k blocks with a label of which; a receiver collects any drops and peels: a drop of one block gives that block, which is then taken out of every drop that holds it, and so on; where peeling stalls, elimination over the field of two (27l on 43b5’s clock space) finishes, and slightly more than k drops rebuild the file with high chance, whichever drops they are.</b></p>
+  <p data-pid="ead914">Fewer than k drops cannot do it: k blocks are k unknowns, and k equations that build nothing twice are needed (27b). For drops that each mix a random half of the blocks, k of them build everything with chance about 0.29, and each extra drop roughly halves the chance of failing. Real streams make most drops of one or two blocks and a few of many, so peeling keeps going cheaply.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·comp2.7.1</span><span class="ph understand">understand</span>Why can a receiver rebuild a file from any large enough handful of random mixes, and why can it never do so from fewer than the number of blocks?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44comp28">
+  <h2 class="sthead"><span class="stno">44comp28</span>Disk Arrays by Arithmetic</h2>
+  <p data-pid="432e1e">Evita’s office buys eight disks of 4 TB and must choose a layout. Each layout trades space against how many dead disks it survives.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>layout</th><th>usable</th><th>losses survived, for certain</th></tr>
+    <tr><th>striped, no check</th><td>32 TB</td><td>0</td></tr>
+    <tr><th>mirrored pairs</th><td>16 TB</td><td>1, and up to 4 if each pair loses only one</td></tr>
+    <tr><th>one check, spread</th><td>28 TB</td><td>1</td></tr>
+    <tr><th>two checks, spread</th><td>24 TB</td><td>2</td></tr>
+  </table></div>
+  <p data-pid="58614c">Array-arithmetic technique: <b>for n disks of size s with c check disks’ worth, the usable space is (n − c)s and any c losses are survived; after a first loss, data is lost only if more of the n − 1 others fail during the rebuild than the c − 1 checks left can cover, a chance of about (n − 1)q with one check and about C(n − 1, 2)q² with two, when each disk fails during a rebuild with small chance q, independently.</b> For q small, 1 − (1 − q)ⁿ⁻¹ is close to (n − 1)q.</p>
+  <pre class="lines" data-k="ember" data-label="this page: eight disks, chance 1 in 1000 each during a rebuild">
+\text{one check}:\ 7 \times 0.001 = 0.007 @@ any of the other seven
+\text{two checks}:\ C(7, 2) \times 0.001^2 = 0.000021 @@ two of the seven
+\text{rebuild reads } 7 \times 4\text{ TB} \approx 2.2 \times 10^{14} \text{ bits} @@ every survivor, end to end
+\htmlClass{new}{\text{at 1 bad read in } 10^{14}:\ \text{about 2 expected}} @@ one check cannot finish cleanly
+  </pre>
+  <p data-pid="8d0bb4">The last rows are why large arrays keep two checks: with one check left gone, a single unreadable sector on a survivor during the rebuild leaves its stripe with nothing to rebuild it from. The chance is not small: with about 2.2 bad reads expected, the chance of none is about e^(−2.2) ≈ 0.11. A second check turns each such stripe back into one erasure.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·comp2.8.1</span><span class="ph understand">understand</span>How do the usable space and the losses survived follow from the number of check disks, and why does a rebuild make a second loss more likely than it looks?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44comp29">
+  <h2 class="sthead"><span class="stno">44comp29</span>Moves to Watch Out For</h2>
+  <p data-pid="43587f">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the wrapped sum catches two words swapped}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; adding does not care about order; the running sum of sums does (44comp21)
+\text{weights on the clock of 10 catch every swap}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; some differences share a factor with 10; a table that does not swap freely catches them all (44comp23)
+\text{remainder } 0, \text{ so no bit was flipped}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; damage that is a multiple of g leaves remainder 0 (44comp24)
+\text{the check disk finds which disk is wrong}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; one check rebuilds one erasure whose place is known; it cannot say which disk lies (44comp26)
+\text{exactly } k \text{ drops always rebuild } k \text{ blocks}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; k random drops may build something twice; slightly more are needed (44comp27)
+\text{two disks lost of eight, the chance is } q^2\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; any two of the seven survivors will do it: C(7, 2)q² (44comp28)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·comp2.9.1</span><span class="ph understand">understand</span>Which move above reads a remainder of zero as proof of no damage, and what kind of damage leaves the remainder unchanged?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">44·comp2.10.1</span><span class="tagq">do</span>Choose a short message and a divisor polynomial with a constant term, find the remainder by hand, flip a burst of bits no longer than its degree, and show the remainder is no longer zero.</div>
+  <div class="chq"><span class="chid">44·comp2.10.2</span><span class="tagq">make</span>Make a layout of disks of your own, with mirrors of striped groups or stripes of mirrors, and work out its usable space, the losses it survives for certain, and the losses it survives only if they fall in the right places.</div>
+  <div class="chq"><span class="chid">44·comp2.10.3</span><span class="tagq">converse</span>Every burst no longer than the divisor’s degree is caught. Decide whether every damage the remainder check catches must be a burst no longer than the degree, and give an example either way.</div>
+  <div class="chq"><span class="chid">44·comp2.10.4</span><span class="tagq">edge</span>Say what the running sum of sums does with a message of a single word, and with a message long enough that its weights go all the way round the clock.</div>
+  <div class="chq"><span class="chid">44·comp2.10.5</span><span class="tagq">open</span>A drop code that needs as few extra drops as possible and still peels cheaply must choose how many blocks each drop mixes. Say what such a choice must balance, and how you would test a choice of your own.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r44chem3.html">← 44·chem3 · how does a computer solve for a molecule’s electrons?</a><a href="r44comp3.html">44·comp3 · how are stronger error-correcting codes built? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="2b41b1">The wrapped sum is the <b>ones’ complement</b> sum of the <b>Internet checksum</b>, its quick update the <b>incremental update</b>. The running sum of sums is the <b>Fletcher checksum</b>, and with the clock of 65521 and A starting at 1 it is <b>Adler-32</b>. The pentagon check is the <b>Verhoeff algorithm</b>, its symmetries the <b>dihedral group</b> D₅, and the single table the <b>Damm algorithm</b>, its table a <b>quasigroup</b> or <b>Latin square</b> that is <b>weakly totally anti-symmetric</b>. The check digit methods of 4·comp7 include the <b>Luhn algorithm</b> and the <b>ISBN</b>. The remainder check is the <b>cyclic redundancy check</b> (CRC), g its <b>generator polynomial</b>, the cells a <b>linear-feedback shift register</b>, and Ethernet’s the <b>CRC-32</b>; a run of flips is a <b>burst error</b>. Spreading is <b>interleaving</b>, and the disc’s two codes the <b>cross-interleaved Reed-Solomon code</b> (CIRC), a <b>concatenated code</b>. A missing symbol at a known place is an <b>erasure</b>, and codes built for them <b>erasure codes</b>; the check disk is a <b>parity drive</b>, the layouts <b>RAID</b> levels: striped <b>RAID 0</b> (<b>data striping</b>), mirrored <b>RAID 1</b>, a fixed check disk <b>RAID 4</b>, one check spread <b>RAID 5</b>, two checks <b>RAID 6</b>, mirrors of stripes and stripes of mirrors the <b>nested RAID levels</b> such as <b>RAID 10</b>; serving reads with a disk missing is <b>degraded mode</b>, and a sector that cannot be read an <b>unrecoverable read error</b>. The endless stream is a <b>fountain code</b>: random mixes peeled are <b>LT codes</b>, with the choice of mix sizes the <b>robust soliton distribution</b>; their kin are <b>Tornado codes</b> and <b>Raptor codes</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="07f89a">The Internet checksum was set out with the Internet Protocol in 1981 and explained in 1988. John Fletcher published his checksum in 1982, and Mark Adler wrote Adler-32 for the zlib library in 1995. Jacobus Verhoeff published his check in 1969, and H. Michael Damm his table in 2004. W. Wesley Peterson set out the cyclic redundancy check in 1961. The compact disc, with its two interleaved codes, came from Philips and Sony in the early 1980s, using the codes Irving Reed and Gustave Solomon published in 1960. David Patterson, Garth Gibson and Randy Katz named the disk layouts in 1988. Michael Luby’s group described Tornado codes in 1997 and the digital fountain in 1998, Luby published LT codes in 2002, and Amin Shokrollahi Raptor codes in 2006.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

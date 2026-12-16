@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>40·crypt · How Does a Program Keep Data From Running as Code?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r40comp9.html">← 40·comp9 how does a compiler read a program?</a><a href="r40logi.html">next: 40·logi what if the formula does not fit? →</a></p>
+  <div class="tags"><span class="tag vcls">codebreaking</span><span class="tag crypt">40·crypt · cryptography</span></div>
+  <h1>How Does a Program Keep Data From Running as Code?</h1>
+  <p data-pid="23b13b">How does a program keep data from running as code? 39j4 made the machine’s great strength plain: an instruction is a number in a cell, like any other number, so a program can be loaded as data. The same fact is its weakness. If text typed by a stranger can land where the machine keeps its next instruction, or where a call keeps its way back, the stranger, not the programmer, decides what runs next. This page shows why a write past the end of a row is dangerous only far enough to see what guards against it: an index check on every write, a guard word before each way back, cells marked for data that may not run, and places chosen at random, with a count of the guesses they add. Then it reads two one-line mistakes as the test a reviewer should have added. It uses 39j’s stored list, 40b’s jumps, 40d’s pile of calls, 40g’s loop invariants, 40comp20’s ways of keeping data out of commands and 40comp185’s fooled helper.</p>
+  <p class="gesture" data-pid="1d52bc">Ask of every write: which cell does it land in, and who chose that? If the place comes from outside, check it against the row’s length before writing. Then add walls in case one check was missed: a guard word that must still be whole before a call returns, cells that may hold data or code but never both, and places that change at every start. When reviewing, look for the one test that is not there: a length taken on trust, a check that can be skipped, a check made on one thing and the use made on another.</p>
+</header>
+
+<section class="class step" data-step="40crypt1">
+  <h2 class="sthead"><span class="stno">40crypt1</span>A Write Past the End Reaches the Way Back</h2>
+  <p data-pid="0c6fcb">Joy’s small program asks for a user’s name and keeps it in a row of sixteen cells that belongs to the call that asked. The routine that copies the name copies letter after letter until the typed text ends. It never counts. A name of twenty letters fills the sixteen cells and writes four more.</p>
+  <p data-pid="3b07fa">By 40d4, a call’s own names sit on the pile beside its way back. So the cells after the row are not empty space: they are the call’s other names and, a little further on, the address RET will jump to. A row has no wall at its end; the next cell is simply the next cell.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one call’s part of the pile, in address order">
+\text{row: cells } 0 \text{ to } 15 @@ the name is copied here
+\text{the call’s other names} @@ written over if the name runs on
+\text{the way back} @@ RET jumps to what this cell holds
+\htmlClass{new}{\text{too long a name changes where RET goes}} @@ data has chosen the next jump
+  </pre>
+  <p data-pid="f978dd">From here on, an <i>overrun</i> is a write that lands past the end of the row it was meant for. Most overruns simply crash the program. Some let the typed data decide where the program jumps, and then 39j4’s stored list does the rest: a number the machine is sent to is run as an instruction.</p>
+  <p data-pid="aebd38">Overrun technique: <b>a row of cells has no wall at its end, so a write whose place is not checked against the row’s length lands in whatever is stored next; on the pile of calls that includes the call’s way back, so an unchecked write lets data choose where the program jumps.</b> Every defence on this page either stops the overrun or stops it from deciding the jump.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·crypt.1.1</span><span class="ph understand">understand</span>Why can a write past the end of a row change where a program goes next, and which fact about the pile of calls makes that possible?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40crypt2">
+  <h2 class="sthead"><span class="stno">40crypt2</span>Checking Every Index</h2>
+  <p data-pid="3131e8">The first defence is the plainest: Joy’s copy routine is told the row’s length and copies at most that many letters, refusing or cutting the rest. Every write to cell i of a row of n cells is preceded by the test that i is at least 0 and less than n.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the test before every write">
+0 \le i \lt n\ ? @@ inside the row: write
+\text{otherwise} @@ refuse, and stop the program
+\htmlClass{new}{\text{a stop is a fault, not a hijack}} @@ the next jump stays the programmer’s
+  </pre>
+  <p data-pid="00ab6a">A person will forget the test somewhere, so some languages make it impossible to forget. Each row carries its length, every index is checked by the compiled code, and there is no way to name a cell by a raw address. From here on, such a language is <i>index-safe</i>. The check costs a compare on each access, and a compiler may drop it where 40g’s loop invariant already proves the index is in range.</p>
+  <p data-pid="2fc3ff">Index-check technique: <b>before writing cell i of a row of n cells, test that i is at least 0 and less than n, and stop rather than write outside; a language that carries each row’s length and checks every index turns every overrun into a stop, and a check may be left out only where an invariant proves it can never fail.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·crypt.2.1</span><span class="ph understand">understand</span>What test stops an overrun, and what does a language gain by making that test on every index for you?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40crypt3">
+  <h2 class="sthead"><span class="stno">40crypt3</span>A Guard Word Before the Way Back</h2>
+  <p data-pid="c27b3b">Old programs written without checks cannot all be rewritten at once. So the compiler adds a wall that catches an overrun after it happens but before it can matter. When a call starts, it writes a guard word between its names and its way back. The guard word is chosen at random when the program starts, and a copy is kept elsewhere.</p>
+  <p data-pid="84ca2b">Before RET, the call compares its guard word with the kept copy. An overrun that runs along the row toward the way back must pass through the guard first. If the guard has changed, the program stops at once instead of jumping.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the guard’s check, and its chance">
+\text{row} \to \text{names} \to \text{guard} \to \text{way back} @@ the guard sits in the path
+\text{guard changed} \Rightarrow \text{stop before RET} @@ the jump never happens
+\text{a } k\text{-bit guard kept by luck: } 1/2^k @@ a writer must know it to keep it
+\htmlClass{new}{\text{reads and far writes are not seen}} @@ it guards one path only
+  </pre>
+  <p data-pid="37527c">From here on, the <i>guard word</i> is that random word. It does not stop a read past the end, a write that changes the call’s other names, or a write that jumps over it to a cell further on; it only checks the way back, and only at return.</p>
+  <p data-pid="ba73ef">Guard-word technique: <b>place a random word between a call’s names and its way back, keep a copy elsewhere, and compare the two before returning, stopping the program if they differ; an overrun running toward the way back must change the guard, which a writer who does not know a k-bit guard keeps by luck with chance 1/2ᵏ, but the guard sees nothing else.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·crypt.3.1</span><span class="ph understand">understand</span>Where does a guard word sit, when is it checked, and what kinds of bad write does it not catch?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40crypt4">
+  <h2 class="sthead"><span class="stno">40crypt4</span>Cells That Hold Data May Not Run</h2>
+  <p data-pid="dc6c4b">39j4’s stored list lets any cell hold an instruction. Few programs need that. Evita’s chip lets the system mark each block of memory: cells that may be written, or cells that may be run, never both. The pile, the rows and everything typed in are marked write-only-as-data; the program’s own instructions are marked run-but-not-write.</p>
+  <p data-pid="4baea9">Now a number that arrived as typed data and sits on the pile cannot be run: if the counter is ever sent there, the chip refuses to fetch it and the program stops. The stored list survives for the loader, which places the program before it is marked.</p>
+  <pre class="lines" data-k="ember" data-label="this page: each block, one of two marks">
+\text{program’s instructions: run, not write} @@ cannot be changed by data
+\text{pile, rows, input: write, not run} @@ data cannot be run
+\htmlClass{new}{\text{but a jump into the program’s own code}} @@ still lands on code that runs
+  </pre>
+  <p data-pid="900692">This closes one road and not another. A changed way back can still be sent to instructions that are really there, the program’s own and the shared routines every program loads. That is why the next wall moves them.</p>
+  <p data-pid="140ddc">Write-or-run technique: <b>mark every block of memory as writable or runnable, never both, with the pile and every input area writable only; the chip then refuses to run anything stored as data, so an overrun cannot bring new instructions, though it may still send a jump into code already present.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·crypt.4.1</span><span class="ph understand">understand</span>What does marking each block of memory as writable or runnable stop, and what does it leave possible?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40crypt5">
+  <h2 class="sthead"><span class="stno">40crypt5</span>Places Chosen at Random, and the Count of Guesses</h2>
+  <p data-pid="4e062e">To misuse a jump into existing code, a writer must know where that code sits. So at every start Terry’s system places the program, its shared routines and its pile at a random offset, one of 2ᵏ equally likely places. A wrong guess sends the jump to nothing useful, and the program crashes.</p>
+  <p data-pid="244c1b">The count of guesses depends on what happens after a crash. If the program restarts with a fresh random offset, each guess is a new draw with chance 1/2ᵏ, and the average wait for a first success of chance 1/2ᵏ is 2ᵏ tries. If it restarts with the same offset, each wrong guess is struck off the list, and the average is only (2ᵏ + 1)/2.</p>
+  <pre class="lines" data-k="ember" data-label="this page: average guesses for k bits of offset">
+\text{fresh offset each restart: } 2^k @@ independent tries
+\text{same offset each restart: } (2^k + 1)/2 @@ wrong places are struck off
+k = 16:\ 65\,536 \text{ against } 32\,768 @@ few bits are few guesses for a machine
+\htmlClass{new}{\text{one leaked address: } 1 \text{ guess}} @@ the offset is read, not guessed
+  </pre>
+  <p data-pid="9c41d3">Three rules follow for the defender. Use as many bits of offset as the address space allows. Draw a fresh offset at every restart, and treat a burst of crashes as an alarm. And never let an address leak in an error message or a reply, since one leaked address gives away the offset and the whole count collapses to one.</p>
+  <p data-pid="026416">Random-place technique: <b>load code and the pile at one of 2ᵏ random offsets at every start, so that a jump aimed at known code succeeds with chance 1/2ᵏ per try; with a fresh offset after each crash the average count of tries is 2ᵏ, with the same offset only (2ᵏ + 1)/2, and a single leaked address removes the protection entirely.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·crypt.5.1</span><span class="ph understand">understand</span>How does placing code at a random offset protect a program, how does restarting with the same offset change the count of guesses, and why must addresses never leak?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40crypt6">
+  <h2 class="sthead"><span class="stno">40crypt6</span>Data Read as Commands, and a Check That Goes Stale</h2>
+  <p data-pid="1cbd93">The overrun is one way for data to become a command. 40comp201 to 40comp203 covered the others that come from joining a stranger’s text into a command: a question with a gap for the data, text written so it can only be shown, and a token only the real page knows. A print routine’s pattern of blanks is one more small command language: a stranger’s text is passed as a value to be printed, never as the pattern. 40comp185’s fooled helper is the same mistake with rights instead of words.</p>
+  <p data-pid="5825c7">One more shape is new here. Mike’s print service may write any file. A user asks it to save output under a name; the service first checks that this user may write that name, then opens the name and writes. Between the check and the open, the user replaces that name with 40comp197’s name pointer to a file only the service may write. The check was true of one file; the write went to another.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the stale check, and the fix">
+\text{check name; } \dots \text{; open name} @@ two steps: the name can change between
+\text{open name; check the opened file} @@ the check is on what is actually held
+\htmlClass{new}{\text{open with the user’s own rights}} @@ one step: no gap to slip into
+  </pre>
+  <p data-pid="684fd8">Stale-check technique: <b>a check is a fact about a thing at the moment it is made, so make the use on exactly the thing that was checked, in a step that nothing can come between: open first and then check what was opened, or let the system check as part of the use, acting with the caller’s rights rather than the program’s own.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·crypt.6.1</span><span class="ph understand">understand</span>Why can a check made a moment before a use be wrong by the time of the use, and what two ways close the gap?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40crypt7">
+  <h2 class="sthead"><span class="stno">40crypt7</span>A Reply That Trusts the Stated Length</h2>
+  <p data-pid="a50ab6">Two programs keep a link open by sending small “still there?” messages. Each message says how many letters it carries, then carries them, and the reply must send the same letters back. Randy’s reply routine reads the stated count n, then copies n letters from where the message begins into the reply.</p>
+  <p data-pid="076851">If a message says forty but really carries four, the routine copies the four and then the thirty-six cells that lie after the message in memory, whatever they hold: other users’ data, perhaps keys. Nothing was written out of place; the fault is a read past the end, and it leaks.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the missing test, one line">
+\text{stated } n,\ \text{received } r \text{ letters} @@ two numbers that should agree
+n \le r\ ? @@ the test the routine left out
+\text{otherwise: drop the message, send nothing} @@ never copy on the sender’s word
+\htmlClass{new}{\text{review test: stated } n \gt r \text{ is refused}} @@ a test that must fail
+  </pre>
+  <p data-pid="ab9d1d">From here on, a <i>stated length</i> is any count the sender writes into its own message. The reviewer’s test is a message whose stated length is larger than what arrived, with the requirement that the routine sends nothing back. An index-safe language would have stopped the read; a careful reviewer stops it in either language.</p>
+  <p data-pid="ecff93">Stated-length technique: <b>never use a length, count or place taken from a message until it has been checked against what actually arrived; drop any message whose stated length exceeds its real length, and add a test that sends such a message and requires that nothing is returned.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·crypt.7.1</span><span class="ph understand">understand</span>What goes wrong when a routine copies as many letters as a message says it carries, and what test should a reviewer add?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40crypt8">
+  <h2 class="sthead"><span class="stno">40crypt8</span>A Doubled Jump Line Skips the Check</h2>
+  <p data-pid="b95a7e">Sarah reviews a routine that decides whether to trust a server. It runs several checks in turn. After each one, if the result is an error, it jumps to the exit, which cleans up and returns the result. If every check passes, the result is “no error” and the server is trusted.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the routine as written, with one line doubled">
+\text{err} \leftarrow \text{check}_1;\ \text{if err jump exit} @@ fine
+\text{err} \leftarrow \text{check}_2;\ \text{if err jump exit} @@ fine
+\text{jump exit} @@ a copy of the line above, by mistake
+\text{err} \leftarrow \text{check}_3 @@ the signature: never reached
+\htmlClass{new}{\text{exit: return err, which is “no error”}} @@ any server is trusted
+  </pre>
+  <p data-pid="38ead3">The doubled line jumps every time. By then err holds the result of the second check, which passed, so the routine returns “no error” without ever checking the signature. Every test that fed it a good server passed, because a good server should pass.</p>
+  <p data-pid="0f651c">Two habits catch this. First, 40b4: shapes beat jumps. Written as nested ifs, or with every branch in braces, the copied line would sit inside its if; and a compiler that warns of a line no path can reach flags the skipped check. Second, test each check by making it fail: for every check, a case that must be refused.</p>
+  <p data-pid="b2d27b">Skipped-check technique: <b>for every check a routine makes, add a test whose input fails that check alone and require that the routine refuses; a routine tested only on good inputs can skip any check unseen, and writing checks as nested shapes, with warnings for unreachable lines, keeps a stray jump from silently skipping one.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·crypt.8.1</span><span class="ph understand">understand</span>Why did every test on good inputs pass although a check was never made, and what kind of test would have caught it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40crypt9">
+  <h2 class="sthead"><span class="stno">40crypt9</span>Moves to Watch Out For</h2>
+  <p data-pid="0f22bb">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a guard word stops every overrun}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it sees only writes that run on toward the way back, and only at return (40crypt3)
+\text{data cells cannot run, so jumps are safe}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a jump may still land in code already there (40crypt4)
+\text{restart with the same random place}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal, but each crash strikes off a place: the guesses halve (40crypt5)
+\text{check the name, then open it}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the name can change between; check what was opened (40crypt6)
+\text{copy as many letters as the message says}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; check the stated length against what arrived (40crypt7)
+\text{all good inputs pass, so every check runs}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only a failing input shows a check is made (40crypt8)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·crypt.9.1</span><span class="ph understand">understand</span>Which move above tests a checking routine only with inputs that should pass, and what test must be added?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">40·crypt.10.1</span><span class="tagq">do</span>Take a routine that copies typed text into a row of fixed length, write the test before each write, and list the inputs a reviewer’s tests must try, including those that must be refused.</div>
+  <div class="chq"><span class="chid">40·crypt.10.2</span><span class="tagq">make</span>Make, in words, a routine that reads a record whose length is stated inside it, and write beside each step the check it needs and the failing test that shows the check is there.</div>
+  <div class="chq"><span class="chid">40·crypt.10.3</span><span class="tagq">converse</span>An index-safe language turns every overrun into a stop. Decide whether a program in such a language can still let a stranger’s data act as a command, and give a reason or a case.</div>
+  <div class="chq"><span class="chid">40·crypt.10.4</span><span class="tagq">edge</span>Suppose a program restarts after a crash with the same random places, and its operator watches for bursts of crashes. Say how the defender should choose the number of bits of offset and the alarm level, given how fast a machine can retry.</div>
+  <div class="chq"><span class="chid">40·crypt.10.5</span><span class="tagq">open</span>Much of the world’s software is written in languages without index checks, and rewriting it by hand is slow. Whether a tool can make such programs index-safe without changing what they do or how fast they run is still unsettled. Say what such a tool would have to guarantee.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r40comp9.html">← 40·comp9 · how does a compiler read a program?</a><a href="r40logi.html">40·logi · what if the formula does not fit? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="41c1ec">An overrun is a <b>buffer overflow</b>; on the pile of calls it is a <b>stack buffer overflow</b>, also called <b>stack smashing</b>, and the way back is the <b>return address</b>. The index check is <b>bounds checking</b>, and an index-safe language is a <b>memory-safe language</b>, giving <b>memory safety</b>. The guard word is a <b>stack canary</b>, added by a <b>stack protector</b>. Write-or-run marks are <b>executable space protection</b>: the <b>NX bit</b>, <b>W^X</b> (write xor execute) and <b>data execution prevention</b>; jumping into code already present is a <b>code-reuse attack</b>. Places chosen at random are <b>address space layout randomization</b> (ASLR), its bits of offset its <b>entropy</b>, and a leaked address an <b>information leak</b>. Text joined into commands is <b>code injection</b>, with the cases of 40comp20; the printing pattern is an <b>uncontrolled format string</b>. The fooled helper is the <b>confused deputy problem</b>, and the stale check a <b>time-of-check to time-of-use</b> (TOCTOU) race. The reply that trusted its stated length is the bug named <b>Heartbleed</b>, in the heartbeat extension of the OpenSSL library; the doubled jump line is the bug named <b>goto fail</b>, from the line “goto fail;” written twice.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="4726db">Tony Hoare recalled in his Turing Award lecture of 1980 that his ALGOL 60 compiler of the early 1960s checked every index, and that customers asked to keep the checks. Crispin Cowan and colleagues described stack canaries in StackGuard in 1998. The PaX project introduced layout randomization in 2001; write-or-run marks spread in 2003 with the NX bit in AMD’s 64-bit chips and W^X in OpenBSD. Hovav Shacham and colleagues counted the guesses a 16-bit offset adds in 2004. Matt Bishop and Michael Dilger studied check-then-use races in files in 1996. Heartbleed was found in 2014 by Neel Mehta of Google and by the firm Codenomicon; goto fail was made public by Apple in February 2014.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

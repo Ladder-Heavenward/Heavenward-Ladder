@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>43·crypt6 · Can a Chip Keep a Key Safe and Prove What It Runs?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r43crypt5.html">← 43·crypt5 can strangers play fair over a phone line?</a><a href="r43crypt7.html">next: 43·crypt7 can a key be held by many and opened by some? →</a></p>
+  <div class="tags"><span class="tag vcls">protocols and authentication</span><span class="tag crypt">43·crypt6 · cryptography</span></div>
+  <h1>Can a Chip Keep a Key Safe and Prove What It Runs?</h1>
+  <p data-pid="23b93c">Can a chip keep a key safe and prove what it runs? A key is only as safe as the machine that holds it. An old drive sold on may still hold every file that was deleted from it. A cipher that reads a table at a secret place takes a time that depends on the secret, as 39crypt found. And a server far away says it runs the program it promised, but a program can say anything. This page takes the designer’s side. It chooses how to erase a drive for good and shows why flash memory keeps what was written over. It rewrites a cipher’s table as a few logic gates and runs them on thirty two blocks at once, so there is no table to read. And it has a chip fingerprint each stage of its start-up into one running value and sign it with a key that never leaves, so a far party can check what is running. It reads each with 2logic’s truth tables, 22crypt’s fingerprints, 22crypt43’s chain, 17crypt31’s fresh question and 43o4’s signatures.</p>
+  <p class="gesture" data-pid="7e1cea">Ask where the secret really lives, and what is left behind. A deleted file lives on until its place is written over, and in flash memory it may never be. A secret address lives on in the time a look-up takes. A claim about software lives only in the chip that measured it and signed it. In each case put the secret where nothing else can reach it, and make the record of what happened one that cannot be rewritten.</p>
+</header>
+
+<section class="class step" data-step="43crypt61">
+  <h2 class="sthead"><span class="stno">43crypt61</span>Four Ways to Erase a Drive</h2>
+  <p data-pid="50a56d">Jean’s office is giving away its old computers. Deleting a file only strikes it from the drive’s list of files; the data stays until something is written over it. Jean has four choices: write over every place on the drive, wipe a magnetic drive with a strong magnet, break the drive into small pieces, or, if the drive was locked from new with a key held inside it, destroy that key.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a drive of a million million bytes">
+10^{12} \div (2 \times 10^{8}) = 5000 \text{ s} @@ one pass at 200 million bytes a second
+\text{about an hour and a half} @@ to write over everything
+\text{key: } 32 \text{ bytes},\ 2^{256} \text{ keys} @@ written over in a moment
+\htmlClass{new}{\text{locked data with no key: a search of } 2^{256}} @@ as long as any key search (17crypt)
+  </pre>
+  <p data-pid="d1e584">Each way fits some media and not others. One pass of writing over is enough for today’s magnetic drives. A magnet wipes only magnetic media, and it ruins the drive for further use. Breaking up works on anything if the pieces are small enough, and flash chips are small, so the pieces must be smaller still. Destroying the key works only if the whole drive was locked from the start and the key was never stored anywhere else.</p>
+  <p data-pid="bb431a">Erase-choice technique: <b>to erase a drive for good, choose by the medium and by what happens to the drive next: write over every place to reuse a magnetic drive, wipe with a magnet only magnetic media, break into pieces smaller than a chip any medium that will not be reused, and, for a drive locked from new with a key held inside it, destroy the key, which turns all the data into a key search.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·crypt6.1.1</span><span class="ph understand">understand</span>Why does the right way to erase a drive depend on the medium and on what happens to the drive next, and when is destroying a key enough?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43crypt62">
+  <h2 class="sthead"><span class="stno">43crypt62</span>Why Flash Keeps What Was Written Over</h2>
+  <p data-pid="fc50d3">Jean writes zeros over a file on a flash drive and checks: the file reads as zeros. But flash cannot write over a page in place. A page can be written only after the whole block it sits in has been cleared, which is slow and wears the chip. So the drive writes the new zeros to a fresh page and changes a map from the address the computer asked for to the page that now holds it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one address written twice">
+\text{address } 7 \to \text{page } A:\ \text{the file} @@ first write
+\text{zeros to address } 7 \to \text{page } B @@ the map moves
+\text{page } A:\ \text{the file, marked stale} @@ kept until its block is cleared
+\htmlClass{new}{\text{the computer sees zeros; the chip still holds the file}} @@ 
+  </pre>
+  <p data-pid="3d9748">The drive also keeps spare blocks the computer cannot name, to spread the wear and replace worn-out ones. So writing over every address the computer can see may still miss stale pages and spares. What works is the drive’s own clearing command, which clears every block, spares included; or a key held inside the drive and destroyed; or breaking it up.</p>
+  <p data-pid="7321ff">Remapped-flash technique: <b>flash memory writes each change to a fresh page and moves a map, leaving the old page, and keeps spare blocks the computer cannot name, so writing over a file, or over every address, does not erase it; flash is erased by its own command that clears every block, by destroying a key it was locked with from new, or by breaking it up.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·crypt6.2.1</span><span class="ph understand">understand</span>Why does writing over every address of a flash drive not erase what was written there before, and what does erase it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43crypt63">
+  <h2 class="sthead"><span class="stno">43crypt63</span>A Table Written as Gates</h2>
+  <p data-pid="be3b5d">Sarah writes the cipher for a door card. Each round puts small groups of bits through a fixed table, as 20crypt31’s rounds did. Reading the table at a place set by the secret takes a time that depends on that place (39crypt5). So she writes the table as logic instead: one formula of and, or and not per output bit, as 2logic turned truth tables into formulas.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>x₂ x₁ x₀</th><th>y₂ y₁ y₀</th><th>x₂ x₁ x₀</th><th>y₂ y₁ y₀</th></tr>
+    <tr><th>000</th><td>000</td><th>100</th><td>101</td></tr>
+    <tr><th>001</th><td>011</td><th>101</th><td>100</td></tr>
+    <tr><th>010</th><td>110</td><th>110</th><td>010</td></tr>
+    <tr><th>011</th><td>001</td><th>111</th><td>111</td></tr>
+  </table></div>
+  <p data-pid="1b2a0c">Each output bit is a column of the table. Read where it is 1, write it as a formula, and make the formula short. This table’s three columns come out as one pattern, turned round. Adding without carry is ⊕ (9crypt2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the table as gates">
+y_0 = x_0 \oplus (\lnot x_1 \land x_2) @@ 1 at 001, 011, 100, 111
+y_1 = x_1 \oplus (\lnot x_2 \land x_0) @@ 
+y_2 = x_2 \oplus (\lnot x_0 \land x_1) @@ 
+\htmlClass{new}{001:\ y_0 = 1,\ y_1 = 0 \oplus 1 = 1,\ y_2 = 0} @@ gives 011, as the table
+  </pre>
+  <p data-pid="092c92">Table-as-gates technique: <b>any fixed table from small groups of bits to small groups of bits is a set of logic formulas, one per output bit, read from where that bit is 1 and then shortened; working the formulas instead of reading the table takes the same steps whatever the input, so it reads nothing at a secret place.</b> A table of four bits in and four out works the same, with a few more gates.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·crypt6.3.1</span><span class="ph understand">understand</span>How is a fixed table of bits turned into logic formulas, and why does working the formulas take the same steps for every input?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43crypt64">
+  <h2 class="sthead"><span class="stno">43crypt64</span>One Gate on Thirty Two Blocks</h2>
+  <p data-pid="af9f60">Sarah’s chip works on words of 32 bits, and a gate on two words acts on all 32 places at once. A word-wide and is 32 ands. So she turns her data sideways. She takes 32 blocks of three bits. Word X₀ holds bit 0 of every block, word X₁ bit 1 of every block, word X₂ bit 2. Place j of every word belongs to block j.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 32 blocks through the table at once">
+Y_0 = X_0 \oplus (\lnot X_1 \land X_2) @@ three word steps
+Y_1,\ Y_2 \text{ alike} @@ six more
+\text{nine word steps for 32 blocks} @@ not, and, add without carry
+\htmlClass{new}{\text{place } j \text{ of } Y_0, Y_1, Y_2:\ \text{block } j \text{ out}} @@ no look-up at all
+  </pre>
+  <p data-pid="5577c9">The cost is turning blocks sideways and back, and a cipher designed for it makes that cheap by working on sideways data throughout. The gain is that every block passes through the same nine steps, so the time says nothing about any secret, and 32 blocks are done for the price of one.</p>
+  <p data-pid="3253d3">Sideways technique: <b>write a fixed table as logic formulas, store bit i of many blocks in word i, one block per place, and work the formulas with word-wide gates; every block goes through the table at once in the same steps, with no table read at a secret place, so the time is the same whatever the secret.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·crypt6.4.1</span><span class="ph understand">understand</span>Why does storing one bit position of many blocks in each word let word-wide gates put all the blocks through a table at once, and why does the time then say nothing about the secret?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43crypt65">
+  <h2 class="sthead"><span class="stno">43crypt65</span>A Running Fingerprint of Start-Up</h2>
+  <p data-pid="ecacae">Randy’s company rents a server in a far data centre and wants to know it started the system he chose, not a changed one. At power-on the chip runs a first small program from memory that cannot be rewritten. Before each stage runs, the stage before fingerprints it and adds the fingerprint to a running value held inside the chip, as 22crypt43 chained records.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three stages measured">
+R_0 = 0\ldots0 @@ set only at power-on
+R_1 = F(R_0 \parallel F(\text{loader})) @@ measured before it runs
+R_2 = F(R_1 \parallel F(\text{system})) @@ 
+\htmlClass{new}{R_3 = F(R_2 \parallel F(\text{program}))} @@ one value for the whole start
+  </pre>
+  <p data-pid="ec2999">The chip lets software only add to R, never set it. A changed stage changes its fingerprint and so every later R. To reach the expected R₃ with a changed stage, one would need two inputs with the same fingerprint (22crypt), or a first program that lies, which is why it cannot be rewritten.</p>
+  <p data-pid="cc0a10">Measured-start technique: <b>from a first program that cannot be rewritten, each stage fingerprints the next before running it and adds the fingerprint to a running value that software can only extend, as R becomes F(R joined with the new fingerprint); the final value names the whole chain of what was loaded, in order, and no changed chain reaches it without a fingerprint match.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·crypt6.5.1</span><span class="ph understand">understand</span>Why can a running value that software may only extend not be brought to the expected value by a changed start-up chain?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43crypt66">
+  <h2 class="sthead"><span class="stno">43crypt66</span>A Signed Report With a Fresh Question</h2>
+  <p data-pid="bbfc02">Randy cannot read the chip’s running value himself. So the chip signs it. The chip made its own home key inside itself and never lets it out; its maker signed the chip’s printed key at the factory. Randy sends a fresh question N (17crypt31), and the chip signs R together with N by 43o4’s turned key.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s three checks">
+\text{maker’s signature on the chip’s printed key} @@ a real chip
+s = F(R \parallel N)^{d}:\ \ s^{e} \equiv F(R \parallel N)\,? @@ signed by that chip, now
+\htmlClass{new}{R \text{ on the list of expected values}\,?} @@ the system Randy chose
+  </pre>
+  <p data-pid="6617b1">Without N, an old report from a good start could be sent again after a bad one. Without the maker’s signature, any program could make up a key and sign. And the check says only what was loaded: a program with a fault still measures as itself. Randy keeps the list of expected values up to date as his system changes.</p>
+  <p data-pid="18f218">Signed-report technique: <b>to prove to a far party what a machine started, a chip whose home key was made inside it and never leaves signs the running value together with a fresh question from that party; the party checks the maker’s signature on the chip’s printed key, the chip’s signature, and that the value is on its list of expected values.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·crypt6.6.1</span><span class="ph understand">understand</span>Why must a signed report of a running value include a fresh question from the checker, and what does a passing report not show?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43crypt67">
+  <h2 class="sthead"><span class="stno">43crypt67</span>A Sealed Room Inside the Processor</h2>
+  <p data-pid="1d6c49">Evita’s program must work on her customers’ records on Randy’s rented server, and she does not want the server’s own system, or anyone who runs it, to read them. Newer processors can set aside a sealed room: a part of memory whose contents leave the processor only locked, with a key held inside the processor, and tagged so a change is caught (22crypt6).</p>
+  <p data-pid="c3723c">When Evita’s code is loaded into the room, the processor fingerprints it, as footing 5 did a start-up, and signs that fingerprint as footing 6 did. Evita checks the report. Only then does her code make a fresh key pair inside the room and print its key, and she locks the records to that key, so they are opened only inside the room she checked.</p>
+  <pre class="lines" data-k="ember" data-label="what each side can see">
+\text{processor: everything in the room} @@ the trusted part
+\text{server’s own system: locked pages} @@ a change is caught by the tag
+\htmlClass{new}{\text{Evita: a signed fingerprint of the room’s code}} @@ then she sends the records
+  </pre>
+  <p data-pid="26d97c">Sealed-room technique: <b>a processor that locks and tags a room of memory with a key it never lets out, fingerprints the code loaded into the room and signs that fingerprint, lets a far owner check what runs there before sending secrets locked to a key made inside the room; the machine’s own system then holds only locked pages.</b> The room is as trustworthy as the processor and its maker.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·crypt6.7.1</span><span class="ph understand">understand</span>How does a far owner know that the secrets she sends will be opened only by the code she checked, and whom must she still trust?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43crypt68">
+  <h2 class="sthead"><span class="stno">43crypt68</span>Moves to Watch Out For</h2>
+  <p data-pid="c5b5d5">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{write zeros over the file on a flash drive}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the zeros go to a fresh page and the old page stays (43crypt62)
+\text{wipe a flash drive with a magnet}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; flash holds charge, not magnetism; clear it by its own command or break it up (43crypt61)
+\text{write over a magnetic drive many times}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; one pass is enough for today’s magnetic drives; the rest is time (43crypt61)
+\text{word } j \text{ holds all the bits of block } j\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; sideways: word i holds bit i of every block, so one gate acts on all blocks (43crypt64)
+\text{a measured start shows the system has no faults}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it shows what was loaded; a faulty program measures as itself (43crypt66)
+\text{sign the running value with no fresh question}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; an old good report can be sent again after a bad start (43crypt66)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·crypt6.8.1</span><span class="ph understand">understand</span>Which move above takes a record of what was loaded as proof that it is good, and what does the record actually show?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">43·crypt6.9.1</span><span class="tagq">do</span>Choose a drive, its medium and what happens to it next, and say which way of erasing fits, how long it takes and what it leaves behind.</div>
+  <div class="chq"><span class="chid">43·crypt6.9.2</span><span class="tagq">make</span>Make a small table from groups of bits to groups of bits that can be undone, write each output bit as a formula, and check the formulas against every row.</div>
+  <div class="chq"><span class="chid">43·crypt6.9.3</span><span class="tagq">converse</span>A changed start-up gives a different running value. Decide whether a different running value always means a changed start-up, and give a reason.</div>
+  <div class="chq"><span class="chid">43·crypt6.9.4</span><span class="tagq">edge</span>Say what a signed report of a running value is worth if the first program at power-on can be rewritten, and what if the maker’s key is lost.</div>
+  <div class="chq"><span class="chid">43·crypt6.9.5</span><span class="tagq">open</span>The fewest gates that write a table of bits grows hard to find as the table grows, and for the larger tables used in ciphers it is not known. Say how you would search for a short formula, and how you would know when to stop.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r43crypt5.html">← 43·crypt5 · can strangers play fair over a phone line?</a><a href="r43crypt7.html">43·crypt7 · can a key be held by many and opened by some? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="f3ad55">What is left on a drive after deleting is <b>data remanence</b>; erasing for good is <b>data erasure</b> or <b>media sanitization</b>, in three levels, <b>clear</b>, <b>purge</b> and <b>destroy</b>. Writing over is <b>overwriting</b>, wiping with a magnet <b>degaussing</b>, and destroying the key <b>cryptographic erasure</b> or <b>crypto-shredding</b>, on a <b>self-encrypting drive</b>. The flash map is the <b>flash translation layer</b>, spreading the wear <b>wear levelling</b>, the spares <b>over-provisioning</b>, clearing a block <b>block erase</b>, and the drive’s own command a <b>secure erase</b> or <b>sanitize</b> command. A fixed table in a cipher is an <b>S-box</b>, and writing it as gates on sideways words is <b>bitslicing</b>; code whose time does not depend on the secret is <b>constant-time</b> code. The table on this page is the <b>χ (chi)</b> map of the Keccak permutation, on three bits; the Serpent cipher was built for bitslicing. The running value is held in a <b>platform configuration register</b> (PCR), adding to it is <b>extending</b>, the first program the <b>core root of trust for measurement</b>, and the whole is <b>measured boot</b>. A chip that keeps its key inside is a <b>secure cryptoprocessor</b>, such as a <b>trusted platform module</b> (TPM) or a <b>secure element</b>, and the signed report is <b>remote attestation</b>, its fresh question a <b>nonce</b> and the signed value a <b>quote</b>. The sealed room is a <b>trusted execution environment</b> or <b>enclave</b>, as in Intel’s <b>Software Guard Extensions</b> (SGX) and <b>Trust Domain Extensions</b> (TDX), and working in one is <b>confidential computing</b>; checks on phones that a device and app are as shipped include Google’s <b>Play Integrity API</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="98c5a9">Peter Gutmann wrote on recovering overwritten data in 1996, with a pattern of thirty five passes for the drives of his day; NIST’s guide to media sanitization, SP 800-88, first appeared in 2006, and its 2014 revision accepts one pass for modern magnetic drives and accepts cryptographic erasure. Michael Wei and colleagues showed in 2011 that overwriting files on flash drives left much of the data in place. Eli Biham gave bitslicing in 1997 for a fast software version of the Data Encryption Standard, and Ross Anderson, Eli Biham and Lars Knudsen designed Serpent for it in 1998. The Trusted Computing Group, formed in 2003, set the standard for the trusted platform module, which became ISO/IEC 11889 in 2009. Intel brought Software Guard Extensions to its processors in 2015.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

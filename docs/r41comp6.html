@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>41·comp6 · Which Puzzles Are Hard, and Why?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r41comp5.html">← 41·comp5 can a program write, run or rewrite another?</a><a href="r41comp7.html">next: 41·comp7 what can be proved about time and space themselves? →</a></p>
+  <div class="tags"><span class="tag vcls">theory of computing</span><span class="tag comp">41·comp6 · computing</span></div>
+  <h1>Which Puzzles Are Hard, and Why?</h1>
+  <p data-pid="2b386c">Which puzzles are hard, and why? 41h3 showed that a whole crowd of questions are NP-complete, each as hard as any other, and 41k built one such reduction by hand. This page looks closer at a few everyday ones. Splitting numbers into two equal piles is hard, yet a table solves it whenever the numbers are small; splitting them into triples is hard even then. A cheapest tree is found by a greedy rule until a side condition is added. Folding a chain on squared paper is a search that no one knows how to shorten. A puzzle of yes and no letters is easy or hard by six tests on its rules, with nothing in between. And counting the answers can be hard when finding one is easy.</p>
+  <p class="gesture" data-pid="4571cf">Ask what the hardness lives in. If it lives in the size of the numbers, a table over the numbers beats it while they are small. If it survives small numbers, no table helps. Then ask what a side condition does to a fast method, which test a rule book passes, and whether the question asks for one answer or for how many.</p>
+</header>
+
+<section class="class step" data-step="41comp61">
+  <h2 class="sthead"><span class="stno">41comp61</span>Splitting Jobs Into Two Equal Piles</h2>
+  <p data-pid="38ab7c">Joy and Sarah share five jobs of 8, 7, 6, 5 and 4 hours and want to finish at the same moment. The total is 30, so a perfect split gives each 15. From here on, the <i>gap</i> of a split is the difference between the two piles’ totals.</p>
+  <p data-pid="30add5">Two quick rules come first. Largest first: take the jobs from the largest down and put each on the lighter pile. Differencing: replace the two largest numbers by their difference, a promise to put them on opposite piles, and repeat until one number is left; that number is the gap.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two quick rules on Joy’s jobs">
+8 \mid 7 \;\to\; 8 \mid 13 \;\to\; 13 \mid 13 \;\to\; 17 \mid 13 @@ largest first: 6, 5, 4 to the lighter
+\text{gap } 4 @@ 
+8, 7, 6, 5, 4 \;\to\; 6, 5, 4, 1 \;\to\; 4, 1, 1 @@ differencing: 8 and 7, then 6 and 5
+\to\; 3, 1 \;\to\; 2 @@ then 4 and 1, then 3 and 1
+\htmlClass{new}{\text{gap } 2} @@ better, and still not 0
+  </pre>
+  <p data-pid="ea2e4d">Neither finds 8 + 7 against 6 + 5 + 4. The exact method is 39comp11’s capacity table with each worth equal to its weight: list the totals some of the jobs can make, adding one job at a time, and stop at half the sum.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the totals table">
+\{0\} \to \{0, 8\} @@ with the 8
+\to \{0, 7, 8, 15\} @@ with the 7
+\htmlClass{new}{15 = \tfrac{30}{2}:\ \text{a perfect split}} @@ 
+\text{cells: about } n \times \tfrac{S}{2} @@ S the sum
+  </pre>
+  <p data-pid="4bede2">Pile-split technique: <b>largest first puts each number, from the largest down, on the lighter pile; differencing replaces the two largest numbers by their difference until one number, the gap, is left; both are fast and both can miss the best split, while a table of the totals some of the numbers can make, up to half the sum S, finds the best split exactly in about n times S/2 steps.</b> On most lists of random numbers differencing leaves the smaller gap, though not on every list.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·comp6.1.1</span><span class="ph understand">understand</span>Why can the two quick rules both miss the best split into two piles, and what does the exact table of totals cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41comp62">
+  <h2 class="sthead"><span class="stno">41comp62</span>Hard Only Through Big Numbers</h2>
+  <p data-pid="c04a4e">Randy loads parcels into two vans so that the vans weigh the same. Weighed in kilograms, his 50 parcels are each under 100, the sum under 5000, and the totals table of footing 1 has about 50 × 2500 cells. Weighed in grams, every number is a thousand times larger, and so is the table. The parcels have not changed; only the numbers have grown. The input’s length counts digits, not size. A number M takes about log₂ M bits (39k4), so adding ten bits to every number makes each about a thousand times larger while the input grows by only ten bits a parcel.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the table against the input’s length">
+\text{length} \approx n \log_2 M @@ n numbers, each below M
+\text{table} \approx n \times \tfrac{nM}{2} @@ half the largest possible sum
+M = 2^{\log_2 M} @@ 
+\htmlClass{new}{\text{a power of } n \text{ and } M, \text{ but a doubling in the bits}} @@ not fast by 41h1
+  </pre>
+  <p data-pid="e294a8">From here on, a method is <i>fast in the numbers’ size</i> when its steps are within a power of n and of the largest number M. Splitting into two equal piles is NP-complete, and yet such a method decides it, so it is fast whenever the numbers stay below a power of n. From here on, such a question is <i>hard only through big numbers</i>.</p>
+  <p data-pid="771189">Terry sets 9 cakes on 3 plates, three cakes a plate, every plate weighing the same. The weights are 23, 24, 25, 28, 30, 33, 34, 35 and 38 grams, 270 in all, so each plate holds 90. This question of triples stays NP-complete even when every number is below a power of n. From here on, it is <i>hard even with small numbers</i>: a method fast in the numbers’ size would then be fast outright.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s plates">
+24 + 28 + 38 = 90 @@ 
+23 + 33 + 34 = 90 @@ 
+\htmlClass{new}{25 + 30 + 35 = 90} @@ each weight between a quarter and a half of 90
+  </pre>
+  <p data-pid="0b57db">Number-size technique: <b>a number M takes about log₂ M bits, so a method whose steps are within a power of n and M is fast only while the numbers stay below a power of n; a number question is hard only through big numbers when it is NP-complete and has such a method, as splitting into two piles and packing a bag do, and hard even with small numbers when it stays NP-complete with every number below a power of n, as splitting into triples of equal sum does, and then it has no method fast in the numbers’ size unless every set in NP is fast.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·comp6.2.1</span><span class="ph understand">understand</span>Why is a table whose steps grow with the numbers themselves not fast, and what separates a question hard only through big numbers from one hard even with small numbers?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41comp63">
+  <h2 class="sthead"><span class="stno">41comp63</span>A Cheapest Tree With a Cap</h2>
+  <p data-pid="29460a">Jean cables a hub O to offices A, B and C. Each link from O costs 1; A to B costs 2, B to C costs 2 and A to C costs 3. Shortest first (21logi4) takes the three links from O, total 3. But the switch at O has only two sockets.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s cables">
+OA + OB + OC = 3 @@ the cheapest tree; three links at O
+OA + OB + BC = 1 + 1 + 2 = 4 @@ two links at O
+\htmlClass{new}{A - O - B - C:\ \text{a path}} @@ the best tree with a cap of two
+  </pre>
+  <p data-pid="bea290">With a cap of two links at every dot, a tree is a path through every dot once, 42c3’s question, one of the NP-complete crowd of 41h3. For a cap of k above two, hang k − 2 new dots, each on a single link, off every old dot. Every new dot must be joined by its one link, which uses k − 2 of its old dot’s sockets, and leaves two for the old map.</p>
+  <pre class="lines" data-k="ember" data-label="this page: any cap from a cap of two">
+G \;\mapsto\; G\text{, with } k - 2 \text{ new dots on each dot} @@ written fast
+\text{a tree with cap } k \text{ in the new map} @@ 
+\iff \text{a tree with cap } 2 \text{ in } G @@ the new dots fill k − 2 sockets
+\htmlClass{new}{\iff \text{a path through every dot of } G \text{ once}} @@ so cap k is NP-complete
+  </pre>
+  <p data-pid="b898ae">Other side conditions break the greedy rule as well: the cheapest tree reaching only k of the dots, the tree whose sum of distances over all pairs of dots is least, and the tree in which every pair’s distance is at most t times their distance in the map, for t of 4 or more. From here on, a question is <i>NP-hard</i> when every set in NP fast-reduces to it, whether or not it is in NP itself; all three are.</p>
+  <p data-pid="2ddfde">Side-condition technique: <b>shortest first finds a cheapest tree only when no side condition is added; capping the links at every dot at two makes a tree a path through every dot once, and hanging k − 2 new dots on every dot turns a cap of k into a cap of two, so the capped tree is NP-complete for every cap of two or more; reaching only k of the dots, making the sum of all pair distances least, or keeping every pair within t times its map distance are NP-hard as well.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·comp6.3.1</span><span class="ph understand">understand</span>Why does a cap of two links at every dot turn a tree into a path through every dot once, and how do hung dots carry the hardness to any larger cap?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41comp64">
+  <h2 class="sthead"><span class="stno">41comp64</span>Folding a Chain on Squared Paper</h2>
+  <p data-pid="7b030e">Sarah models a chain of beads of two kinds: H beads shun water, P beads like it. In water the chain folds so that the H beads huddle together. Her model lays the chain on a square grid: each bead on a crossing, chain neighbours on neighbouring crossings, never two beads on one crossing. A fold scores one for each pair of H beads on neighbouring crossings that are not chain neighbours. The best fold scores most.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s smallest fold">
+H\,P\,P\,H \text{ around one square} @@ beads 1 and 4 on neighbouring crossings
+\htmlClass{new}{\text{score } 1} @@ a straight chain scores 0
+  </pre>
+  <p data-pid="9a3b9d">A chain of n + 1 beads is a walk of n steps that never comes back to a crossing. For 1 to 7 steps there are 4, 12, 36, 100, 284, 780 and 2172 such walks, about 2.64 times more for each step. Turning and mirroring the grid give up to eight copies of each fold, so fixing the first step and the first turn cuts the search by about eight, and leaves it a doubling and more in n.</p>
+  <p data-pid="1169ec">Colour the crossings as a chessboard. Every step changes colour, so beads at odd places sit on one colour and beads at even places on the other, and two beads of the same parity never touch. Each inner bead has two free neighbouring crossings, each end bead three.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a bound on any fold’s score">
+\text{every touch: an odd-place } H \text{ with an even-place } H @@ the chessboard
+\text{touches} \le 2 \times \text{even-place } H\text{s} + 2 @@ two free crossings each, one more at each end
+\htmlClass{new}{\text{score} \le 2\min(\text{odd } H\text{s}, \text{even } H\text{s}) + 2} @@ the same on the odd side
+  </pre>
+  <p data-pid="441d9c">Grid-fold technique: <b>a chain of two kinds of bead is folded as a walk on a square grid that never revisits a crossing, scored by the touching pairs of water-shunning beads that are not chain neighbours; the folds grow about 2.64 times a step, beads at places of the same parity never touch since every step changes the chessboard colour, which bounds the score by twice the smaller count of odd-place and even-place H beads, plus two; finding the best fold is NP-complete on the square grid and on the cubic one.</b> The bound prunes a search and judges a quick fold; it does not make the search fast.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·comp6.4.1</span><span class="ph understand">understand</span>Why can two places of the same parity along a chain never touch when it is folded on a square grid, and what bound on the score does that give?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41comp65">
+  <h2 class="sthead"><span class="stno">41comp65</span>Six Tests on a Rule Book</h2>
+  <p data-pid="454640">Claire plans club evenings with yes or no letters, one for each evening and room, under rules of a few fixed kinds. With rules like “if a and b then c” and “not a or not b”, she sets every letter to no and turns to yes only what a rule forces: fast. With rules of two letters each, chains of forced letters settle it fast. With rules “an odd number of a, b, c are yes”, each rule is an equation in ⊕, and 27l’s row moves solve them fast. With rules “exactly one of a, b, c”, no fast method is known.</p>
+  <p data-pid="b6fce3">The test is on rows. List the rows of a rule’s 1e table that make it true, and combine true rows letter by letter. Six ways of combining sort every rule book.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>test on true rows</th><th>kept by every rule kind</th><th>why it is fast</th></tr>
+    <tr><th>all yes</th><td>the all-yes row is true</td><td>set every letter yes</td></tr>
+    <tr><th>all no</th><td>the all-no row is true</td><td>set every letter no</td></tr>
+    <tr><th>both</th><td>both of two true rows is true</td><td>start at no, force yeses</td></tr>
+    <tr><th>either</th><td>either of two true rows is true</td><td>start at yes, force noes</td></tr>
+    <tr><th>majority</th><td>majority of three true rows is true</td><td>two-letter rules, chains</td></tr>
+    <tr><th>⊕</th><td>⊕ of three true rows is true</td><td>equations, row moves (27l)</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s two hard and easy rules">
+\text{exactly one: } 100,\ 010,\ 001 @@ its true rows
+100 \land 010 = 000,\quad 100 \lor 010 = 110 @@ neither is a true row
+\text{maj}(100, 010, 001) = 000,\quad 100 \oplus 010 \oplus 001 = 111 @@ neither is
+\htmlClass{new}{\text{fails all six: NP-complete}} @@ 
+\text{odd: } 100,\ 010,\ 001,\ 111 @@ ⊕ of three odd rows is odd
+\htmlClass{new}{\text{passes } \oplus: \text{fast}} @@ 
+  </pre>
+  <p data-pid="56ea4b">Six-test technique: <b>for puzzles of yes or no letters under rules drawn from a fixed book of kinds, list each kind’s true rows; if one same test is passed by every kind in the book, the all-yes row, the all-no row, both of two rows, either of two rows, the majority of three rows, or the ⊕ of three rows always giving a true row, the puzzles are fast; if no one test is passed by every kind, they are NP-complete, with nothing in between.</b> 41k1’s clauses of three fail all six, as they must.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·comp6.5.1</span><span class="ph understand">understand</span>What are the six tests on a rule’s true rows, and what does a rule book become when no single test is passed by every kind in it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41comp66">
+  <h2 class="sthead"><span class="stno">41comp66</span>Counting the Answers</h2>
+  <p data-pid="a9c742">Terry has three helpers, Mike, Evita and Jean, and three jobs. A grid says who can do which: 1 for can, 0 for cannot. A perfect pairing gives every helper one job that helper can do, and every job one helper. Finding one is fast by 42e3’s growing method. Counting them is another matter.</p>
+<div class="eqline c6" data-tex="A = \begin{pmatrix} 1 &amp; 1 &amp; 0 \\ 1 &amp; 1 &amp; 1 \\ 0 &amp; 1 &amp; 1 \end{pmatrix}"></div>
+  <p data-pid="849e0b">Each way of giving the jobs out is an ordering of the columns, and it is a perfect pairing exactly when its three grid entries are all 1. So the count is the sum, over all orderings, of the products of the entries: 27m’s determinant without its signs. From here on, that sum is the <i>permanent</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s count">
+a_{11}a_{22}a_{33} + a_{11}a_{23}a_{32} + a_{12}a_{21}a_{33} @@ the orderings with no 0
+= 1 + 1 + 1 @@ 
+\htmlClass{new}{\text{permanent } 3:\ \text{three pairings}} @@ 
+\det A = 1 - 1 - 1 = -1 @@ two of the three carry a minus
+  </pre>
+  <p data-pid="6fff48">The determinant is fast by row moves (27l), because adding one row to another keeps it; the permanent is not kept by such moves, and no fast method for it is known. From here on, a <i>counting question</i> asks how many certificates (41h2) an input has. Counting the true rows of a statement is the plainest, and every counting question fast-reduces to counting perfect pairings.</p>
+  <p data-pid="360519">Count-not-find technique: <b>a counting question asks how many certificates an input has, and a fast count answers whether there is one, so counting is at least as hard as deciding; counting the perfect pairings of a 0 or 1 grid is its permanent, the determinant’s sum without signs, and although finding one pairing is fast, every counting question fast-reduces to counting pairings, so an easy search does not promise an easy count.</b> Two-letter rules (footing 5) are decided fast, and counting their true rows is as hard as counting pairings.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·comp6.6.1</span><span class="ph understand">understand</span>Why does a fast count settle the matching yes-or-no question, and why does an easy search not promise an easy count?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41comp67">
+  <h2 class="sthead"><span class="stno">41comp67</span>Moves to Watch Out For</h2>
+  <p data-pid="fd9d0a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{largest first left a gap, so no perfect split}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the quick rules miss splits; only the totals table settles it (41comp61)
+\text{the totals table is a power of } n \text{ and } S\text{, so fast}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the length counts bits, and S is a doubling in them (41comp62)
+\text{small numbers, so a table makes it fast}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; triples of equal sum stay NP-complete with small numbers (41comp62)
+\text{shortest first, skipping full dots, gives the capped tree}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with a cap of two it would find a path through every dot once fast (41comp63)
+\text{beads two places apart may touch}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; every step changes the chessboard colour: same parity never touches (41comp64)
+\text{each rule kind passes some test, so fast}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; one same test must be passed by every kind in the book (41comp65)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·comp6.7.1</span><span class="ph understand">understand</span>Which move above takes a quick rule’s failure to find an answer as proof that there is none, and what settles the question instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">41·comp6.8.1</span><span class="tagq">do</span>Choose a list of whole numbers, split it by largest first, by differencing and by the totals table, and compare the gaps and the steps each method took.</div>
+  <div class="chq"><span class="chid">41·comp6.8.2</span><span class="tagq">make</span>Make a list of numbers on which differencing leaves a larger gap than largest first, and say what made it go wrong.</div>
+  <div class="chq"><span class="chid">41·comp6.8.3</span><span class="tagq">converse</span>Every question hard only through big numbers has a method fast in the numbers’ size. Decide whether a question with such a method must be NP-complete, or might be fast outright, and give a case.</div>
+  <div class="chq"><span class="chid">41·comp6.8.4</span><span class="tagq">edge</span>Say what becomes of the capped tree question when the cap is one link at every dot, and when the cap is as large as the number of dots.</div>
+  <div class="chq"><span class="chid">41·comp6.8.5</span><span class="tagq">open</span>Nobody knows whether every set in NP is fast. Say what a fast method for the best fold on a square grid would give for splitting numbers into triples of equal sum, and why.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r41comp5.html">← 41·comp5 · can a program write, run or rewrite another?</a><a href="r41comp7.html">41·comp7 · what can be proved about time and space themselves? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="940b03">Splitting into two equal piles is the <b>partition problem</b>, its two quick rules the <b>greedy number partitioning</b> rule (largest first, the <b>LPT rule</b>) and the <b>largest differencing method</b> or method of <b>Karmarkar and Karp</b>, and the totals table <b>pseudopolynomial time number partitioning</b>. A method fast in the numbers’ size runs in <b>pseudo-polynomial time</b>; hard only through big numbers is <b>weakly NP-complete</b>, hard even with small numbers <b>strongly NP-complete</b>, and triples of equal sum the <b>3-partition problem</b>. Numbers written as strokes are in <b>unary</b>. The capped tree is the <b>degree-constrained spanning tree</b>, a path through every dot once a <b>Hamiltonian path</b>, the tree reaching k dots the <b>k-minimum spanning tree</b>, the least sum of pair distances the <b>minimum routing cost tree</b>, and the tree within t times every distance a <b>tree t-spanner</b>; NP-hard is <b>NP-hard</b>. The bead chain is the <b>lattice protein</b> or <b>HP model</b>, its folds <b>self-avoiding walks</b>, their growth rate the <b>connective constant</b>, about 2.638 on the square grid. The six tests are <b>Schaefer’s dichotomy</b>: <b>1-valid</b>, <b>0-valid</b>, <b>Horn</b>, <b>dual-Horn</b>, <b>bijunctive</b> and <b>affine</b>; the rules are <b>Boolean constraints</b>, and “exactly one of three” is <b>one-in-three satisfiability</b>. Counting questions form the class <b>♯P</b>, counting true rows is <b>♯SAT</b>, a perfect pairing in a grid of who can do what is a <b>perfect matching</b> in a <b>bipartite graph</b>, and the hardest counting questions are <b>♯P-complete</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="d23432">Richard Karp listed partition and the Hamiltonian path among his 21 NP-complete problems in 1972. Ronald Graham bounded largest first for machines in 1966 and 1969. Narendra Karmarkar and Richard Karp gave the differencing method in 1982. Michael Garey and David Johnson proved 3-partition strongly NP-complete in 1975 and named strong NP-completeness in 1978; their book of 1979 lists the degree-constrained spanning tree. David Johnson, Jan Karel Lenstra and Alexander Rinnooy Kan showed the minimum routing cost tree hard in 1978, and Leizhen Cai and Derek Corneil the tree spanners in 1995. Ken Dill and Kit Fan Lau proposed the HP model in 1989; Pierluigi Crescenzi and others proved the square-grid fold NP-complete in 1998, and Bonnie Berger and Tom Leighton the cubic one the same year. Thomas Schaefer proved the dichotomy in 1978. Leslie Valiant defined ♯P and proved the permanent ♯P-complete in 1979.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

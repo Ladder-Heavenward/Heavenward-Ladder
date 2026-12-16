@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>39·math · How Many Words Can a Machine or an Orbit Spell?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r39logi.html">← 39·logi can a table of best answers so far find the best plan?</a><a href="r39phys2.html">next: 39·phys2 how do you see inside a chip? →</a></p>
+  <div class="tags"><span class="tag vcls">combinatorics and counting</span><span class="tag math">39·math · mathematics</span></div>
+  <h1>How Many Words Can a Machine or an Orbit Spell?</h1>
+  <p data-pid="8e0cf3">How many words can a machine or an orbit spell? 24m4 ran the yearly logistic rule at its top knob and found a run that is fixed by its start and still cannot be foreseen. This page writes such a run as a string of letters, one for each region it visits, and counts. It counts the words that a rule of the form “this letter may follow that one” allows, by powers of a table of 0s and 1s, and reads their growth from the table’s largest stretch. It counts the points that come back after n steps by the middle sum of those powers, finds where a long run spends its time from a density that one step leaves unchanged, proves that a motion keeping volume in a bounded room comes back near its start, and finds why a gas that must come back is never seen to.</p>
+  <p class="gesture" data-pid="695810">Cut the space into a few regions and write down the regions a run visits: the run becomes a word, and the map becomes the shift that drops the first letter. Then counting runs is counting words, words are counted by powers of a table, and the largest stretch of the table sets how fast they grow.</p>
+</header>
+
+<section class="class step" data-step="39math1">
+  <h2 class="sthead"><span class="stno">39math1</span>A Run Written as Letters</h2>
+  <p data-pid="947a23">Jean runs 24m4’s yearly rule at the top knob, x ↦ 4x(1 − x), from 0.3, and each year writes L when the value is below ½ and R when it is ½ or more. From here on, the letters a run spells this way are its <i>word</i>, and the regions that give the letters are its <i>letter regions</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s run">
+0.3,\ 0.84,\ 0.5376,\ 0.9943,\ 0.0225 @@ x ↦ 4x(1 − x)
+L\ R\ R\ R\ L @@ its first five letters
+\text{tent: } L \text{ and } R \text{ each carried onto } [0, 1] @@ slopes 2 and −2, the twin of 24math33
+\text{a word of } n \text{ letters: one interval, length } 2^{-n} @@ coverings (24math31), induction (4c)
+\htmlClass{new}{\text{every endless word: exactly one start}} @@ nested intervals shrink to a point (12)
+  </pre>
+  <p data-pid="8bbacb">Through the tent the count is plain. Each letter region is carried by a straight piece onto the whole interval, so the starts whose word begins with a given n letters fill one interval, and each new letter halves it. The twin change of units is one to one (24math33), so the same holds for Jean’s rule: there are exactly 2ⁿ words of n letters, each the word of an interval of starts.</p>
+  <p data-pid="8401a4">Letters technique: <b>when each letter region is carried onto the whole space by a piece that stretches it, every word of letters marks out the starts that spell it, the starts that spell an endless word shrink to one point, and one step of the map is the shift that drops the first letter of the word.</b> So two starts that agree to forty letters part company at the forty-first: the run forgets one letter of its start each step, which is 24m4’s doubling of error, read as words.</p>
+  <p data-pid="17e45f">Below the top knob the top of the hump no longer reaches 1, and some words never appear. Which ones is decided by the word of the top itself, the run of x = ½ (24math32): that one word settles the rest is stated here, not proved.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·math.1.1</span><span class="ph understand">understand</span>What does the letters technique say, and why does every endless word mark out exactly one start when each letter region is carried across the whole space?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39math2">
+  <h2 class="sthead"><span class="stno">39math2</span>Words a Rule Forbids</h2>
+  <p data-pid="913ed7">Mike’s disc drive writes bits as flips of magnetisation along a track. Two flips side by side blur together, so the drive only writes words of 0s and 1s with no two 1s in a row. Of one letter it may write 2 words, of two letters 3 (00, 01, 10), of three letters 5. How many of n letters?</p>
+  <p data-pid="920468">From here on, a <i>follow table</i> is a square table of 0s and 1s with a 1 in row a and column b when letter b may follow letter a; the words it allows are those in which each letter may follow the one before. Multiplying two tables adds over a middle letter, so powers of the table count words. Follow-table technique: <b>the number of allowed words of n letters that begin with a and end with b is the entry in row a, column b of the (n − 1)th power of the follow table, the number of all allowed words of n letters is the sum of that power’s entries, and the count grows like λⁿ, with λ the table’s largest stretch.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s table">
+A = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix} @@ 1 may not follow 1
+(A^2)_{ab} = \textstyle\sum_c A_{ac}\,A_{cb} @@ a middle letter c, counted
+A^2 = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}:\ 5 \text{ words} @@ of three letters
+\lambda^2 = \lambda + 1,\ \ \lambda = \tfrac{1 + \sqrt5}{2} \approx 1.618 @@ stretches of A (27n1)
+\htmlClass{new}{\text{words of } n \text{ letters grow like } 1.618^n} @@ the largest stretch (27n2)
+  </pre>
+  <p data-pid="af74aa">The counts 2, 3, 5, 8, … are 4k20’s list, each the sum of the two before. From here on, the <i>growth in bits</i> of a follow table is log₂ λ, the bits each letter can carry in the long run (22comp1 counted ways in bits). For Mike’s drive it is log₂ 1.618 ≈ 0.694: a thousand letters written carry at most 694 bits of message, and a code that packs two message bits into three letters comes close.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·math.2.1</span><span class="ph understand">understand</span>What does the follow-table technique say, and why does a power of the table count the allowed words?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39math3">
+  <h2 class="sthead"><span class="stno">39math3</span>Counting Cycles by the Middle Sum</h2>
+  <p data-pid="1f2710">Randy sketches a simpler yearly rule from two straight pieces. With a = 1/φ², about 0.382, and φ ≈ 1.618 Mike’s largest stretch, the rule carries [0, a] rising onto [a, 1] and [a, 1] falling onto [0, 1]. So 0 goes to a, a to 1, and 1 back to 0: a cycle of three, and both pieces have slope of size φ. Call [0, a] letter 0 and [a, 1] letter 1: letter 0 may only be followed by 1, and 1 by either. It is Mike’s table with the letters swapped.</p>
+  <p data-pid="f60f7f">A point that returns after n steps spells a word that closes up: each letter may follow the one before, and the first may follow the last. From here on, such a word is a <i>closed word</i>. By 24math31’s coverings each closed word holds a returning point, and since the pieces stretch, only one. Closed words that begin and end at a are counted by the diagonal entry of the nth power, so all of them by its middle sum.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s returning points">
+\text{middle sum of } A^n = \lambda_1^n + \lambda_2^n @@ the stretches of Aⁿ (27f, 27n1)
+= \varphi^n + (-1/\varphi)^n @@ λ² = λ + 1
+n = 1, 2, 3, 4, 5:\ \ 1,\ 3,\ 4,\ 7,\ 11 @@ checked by machine to n = 10
+n = 3:\ \text{the fixed point, and } 0, a, 1 @@ 1 + 3 = 4
+\htmlClass{new}{\text{returning points grow like } \varphi^n} @@ as the allowed words do
+  </pre>
+  <p data-pid="cacd21">Closed-word technique: <b>when each of a map’s letter regions is carried by a stretching piece onto a whole union of letter regions, the points that return after n steps match the closed allowed words of n letters, one each, and their number is the middle sum of the nth power of the follow table, the sum of the nth powers of its stretches.</b> So returning points and allowed words grow at the same rate, the largest stretch, and the map makes new letters at the growth in bits of its table. Points on the border of two regions are counted once, with care.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·math.3.1</span><span class="ph understand">understand</span>What does the closed-word technique say, and why does the middle sum of a power of the follow table count the returning points?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39math4">
+  <h2 class="sthead"><span class="stno">39math4</span>Where a Long Run Spends Its Time</h2>
+  <p data-pid="af1161">Jean runs the yearly rule at the top knob for a million years from 0.3 and counts the years with the value below 0.1. The count is about 20.5% of the years, though that part is a tenth of the interval. The middle tenth, from 0.45 to 0.55, gets about 6.4%. The run hangs about the ends.</p>
+  <p data-pid="2d89ea">From here on, a density ρ of values is <i>kept</i> by a map when starts spread by ρ are spread by ρ again one step later. One step carries a density ρ to Pρ, adding over the starts x that land at y, each stretched by its own slope (30m’s stretched density, piece by piece; 28k). Jean’s rule has two such starts for each y.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the density Jean’s run keeps">
+(P\rho)(y) = \textstyle\sum_{g(x) = y} \rho(x)/|g^{\prime}(x)| @@ one step, on densities
+x_\pm = \tfrac12\big(1 \pm \sqrt{1 - y}\big),\ |g^{\prime}(x_\pm)| = 4\sqrt{1 - y} @@ g′(x) = 4(1 − 2x)
+\rho(x) = \tfrac{1}{\pi\sqrt{x(1 - x)}}:\ \rho(x_\pm) = \tfrac{2}{\pi\sqrt y} @@ x(1 − x) = y/4
+(P\rho)(y) = 2 \cdot \tfrac{2}{\pi\sqrt y} \cdot \tfrac{1}{4\sqrt{1 - y}} = \rho(y) @@ kept
+\htmlClass{new}{\textstyle\int_0^{0.1} \rho = \tfrac2\pi\arcsin\sqrt{0.1} \approx 0.205} @@ Jean’s count
+  </pre>
+  <p data-pid="a33182">Kept-density technique: <b>one step of a map carries a density ρ to the sum, over the starts x that land at y, of ρ(x) over the size of the map’s slope at x; a density that this step leaves unchanged says what share of its time a long run spends in each part, and a twin change of units carries a kept density of one map to a kept density of its twin.</b> The tent keeps the even density, since each y has two starts of slope size 2, and 24math33’s twin sin²(πθ/2) carries it to Jean’s ρ.</p>
+  <p data-pid="043b36">That almost every start spends its time by the kept density, as 30p3’s share-of-time technique does for a chance grid, is seen here by machine and stated, not proved. Some starts do not: a start on a cycle spends all its time on the cycle.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·math.4.1</span><span class="ph understand">understand</span>What does the kept-density technique say, and how does a kept density tell what share of time a long run spends in each part?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39math5">
+  <h2 class="sthead"><span class="stno">39math5</span>Every Patch Comes Back</h2>
+  <p data-pid="5f61bc">Claire kneads dough. She rolls the slab out to twice its length at half its height, cuts it across the middle and stacks the right half on the left. Every patch of dough keeps its area, and no two patches end up in the same place. A raisin sits in a small patch: will dough from that patch ever be back in it?</p>
+  <p data-pid="e99009">In units with the slab the square [0, 1] by [0, 1], one kneading carries (x, y) to (2x, y/2) when x is below ½, and to (2x − 1, (y + 1)/2) otherwise. Each piece stretches by 2 one way and squeezes by ½ the other, so it keeps area (28k), and the map is one to one. Its x letters are the doubling of 39math1, and its y side keeps the letters already dropped.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why a patch A comes back">
+\text{area}\,f^k(A) = \text{area}\,A = \alpha @@ the map keeps area
+A, f(A), \ldots, f^m(A) \text{ apart} \Rightarrow (m + 1)\alpha \le 1 @@ they fit in the room
+m + 1 > 1/\alpha \Rightarrow f^i(A) \cap f^j(A) \ne \varnothing @@ for some i < j
+A \cap f^{j - i}(A) \ne \varnothing @@ undo f, i times: one to one
+\htmlClass{new}{\text{some point of } A \text{ returns to } A} \quad \blacksquare @@ within about 1/α kneadings
+  </pre>
+  <p data-pid="70771f">Coming-back technique: <b>if a one-to-one map carries a room of finite volume into itself and keeps every volume, then every patch of positive volume has points that return to it, within about the room’s volume over the patch’s steps; taking smaller patches, runs come back as near their starts as wished.</b> That almost every point of the patch returns, and again and again, takes a little more and is not proved here.</p>
+  <p data-pid="1c4e60">The flows of mechanics keep volume in the space of places and pushes (29then5). So a gas sealed in a box, every molecule obeying those flows, must come back near its starting state, even if it started crowded into one corner. The next footing meets the clash.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·math.5.1</span><span class="ph understand">understand</span>What does the coming-back technique say, and why must two of the carried patches overlap?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39math6">
+  <h2 class="sthead"><span class="stno">39math6</span>A Return Too Long to Wait For</h2>
+  <p data-pid="bd3931">Joy keeps N marbles in two boxes, all in the left box at first. Each turn she picks a marble at random and puts it in a box chosen by a coin toss. The marbles spread out to near half and half, like 22comp3’s gas filling its room, and the count of ways (22comp1) seems only to grow. Will all of them ever be back in the left box?</p>
+  <p data-pid="cd5c76">Each marble, once picked, sits on either side with chance ½, apart from the others, so the settled list of the chance grid (30p) gives the state with all in the left box a share 2⁻ᴺ. By 30p3 the run spends that share of its turns there. Turns spent in a state, over a long run, are its visits, so the gaps between visits average one over the share.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s marbles">
+\text{share of all left} = 2^{-N} @@ each marble left with chance ½ (30p)
+\text{average gap between visits} = 2^{N} @@ one over the share of time (30p3)
+N = 10:\ 1024 \text{ turns} @@ an afternoon’s play
+N = 100:\ 2^{100} \approx 1.3 \times 10^{30} \text{ turns} @@ 
+\htmlClass{new}{10^{20} \text{ molecules}: 2^{10^{20}} \text{ steps}} @@ a little air, crowded to one side
+  </pre>
+  <p data-pid="e137f4">Return-time technique: <b>a state that takes a share s of a long run’s time is visited on average once every 1/s steps; a state with few ways, such as a gas crowded into one half of its room, takes a share of about one over two to the power of its number of molecules, so it does come back, but after a wait beyond any age of the world, and on every time anyone can wait the count of ways is seen only to grow.</b></p>
+  <p data-pid="fb3eb1">So the coming back of 39math5 and the one-way growth of the count of ways do not clash. One says what happens in the end, the other what is overwhelmingly likely on every time scale that can be watched. The one-way law is a law of shares, not of certainties.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·math.6.1</span><span class="ph understand">understand</span>What does the return-time technique say, and how does it settle the clash between coming back and the one-way growth of the count of ways?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39math7">
+  <h2 class="sthead"><span class="stno">39math7</span>Moves to Watch Out For</h2>
+  <p data-pid="85aa78">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{every word of letters is spelt by some run}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only when each letter region is carried across the whole space; a follow table forbids some (39math2)
+\text{allowed words grow like the letters to the } n\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; they grow like the follow table’s largest stretch to the n (39math2)
+\text{returning points: the sum of all the entries}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a returning point’s word must close up: the middle sum of the power (39math3)
+\text{a long run spends equal time in equal lengths}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the kept density decides; at the top knob the ends get far more (39math4)
+\text{a motion that keeps volume returns exactly to its start}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; points of every patch come back to the patch: near, not exactly (39math5)
+\text{a sealed gas comes back, so heat’s one-way law is false}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the return waits about two to the number of molecules steps (39math6)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·math.7.1</span><span class="ph understand">understand</span>Which move above confuses coming back near a start with coming back to it exactly, and why does the difference matter?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">39·math.8.1</span><span class="tagq">do</span>Write the follow table for words of two letters with no three equal letters in a row, and find how fast the count of allowed words grows.</div>
+  <div class="chq"><span class="chid">39·math.8.2</span><span class="tagq">make</span>Make a map of the interval from straight stretching pieces whose letter regions are each carried onto a union of letter regions; write its follow table and count its points that return after a few steps.</div>
+  <div class="chq"><span class="chid">39·math.8.3</span><span class="tagq">converse</span>The coming-back technique needs a map that keeps volume in a room of finite volume. Turn it round: if every patch comes back, must the map keep volume? Look for a map that does not keep volume and still sends points back.</div>
+  <div class="chq"><span class="chid">39·math.8.4</span><span class="tagq">edge</span>What happens to the kept density of the yearly rule at the top knob near the two ends of the interval, and why is its total still finite?</div>
+  <div class="chq"><span class="chid">39·math.8.5</span><span class="tagq">open</span>Nobody knows whether the binary digits of the square root of two hold every word equally often, which is whether the doubling run from it spends its time evenly. Say what a proof would need to show, and why knowing it for almost every start does not settle it for this one.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r39logi.html">← 39·logi · can a table of best answers so far find the best plan?</a><a href="r39phys2.html">39·phys2 · how do you see inside a chip? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="835c3c">Writing a run as letters is <b>symbolic dynamics</b>; a run’s word is its <b>itinerary</b>, and the step that drops the first letter is the <b>shift map</b>. The top’s word is the <b>kneading sequence</b>, from <b>kneading theory</b>. A follow table is a <b>transition matrix</b>, and the words it allows form a <b>subshift of finite type</b>, also a <b>topological Markov chain</b>; no two 1s in a row is the <b>golden mean shift</b>, and the drive’s rule is a <b>run-length limited code</b>, whose growth in bits is its <b>capacity</b>. The growth in bits of a map is its <b>topological entropy</b>. Letter regions carried onto unions of letter regions form a <b>Markov partition</b>; the middle sum is the <b>trace</b>, and 1, 3, 4, 7, 11 are the <b>Lucas numbers</b>. A kept density is an <b>invariant density</b> of an <b>invariant measure</b>; the step on densities is the <b>transfer operator</b>, or <b>Perron and Frobenius operator</b>, and 1/(π√(x(1 − x))) is the <b>arcsine density</b>. Runs that spend their time by a kept density make the map <b>ergodic</b>, after <b>Birkhoff’s ergodic result</b>. The dough map is the <b>baker’s map</b>. Coming back is <b>Poincaré recurrence</b>, and the clash with the one-way law is the <b>recurrence paradox</b>, or <b>Zermelo’s objection</b>. Joy’s marbles are the <b>Ehrenfest model</b>, and one over the share is <b>Kac’s return-time rule</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="3719fa">Jacques Hadamard coded paths on a curved surface by letters in 1898, and Marston Morse and Gustav Hedlund named symbolic dynamics in 1938. Claude Shannon counted the messages of a channel with forbidden words by the largest stretch of its table in 1948. Roy Adler, Alan Konheim and M. Harry McAndrew defined topological entropy in 1965, and John Milnor and William Thurston gave kneading theory in notes of 1977, published in 1988. Stanisław Ulam and John von Neumann found the arcsine density of the yearly rule at the top knob in 1947. Henri Poincaré proved coming back in his prize memoir on three bodies of 1890; Ernst Zermelo raised the objection in 1896, and Ludwig Boltzmann answered it with the length of the wait. Paul and Tatyana Ehrenfest gave the marbles in 1907, Mark Kac the return time in 1947, and George David Birkhoff the share of time in 1931.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

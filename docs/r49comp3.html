@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>49·comp3 · How Does a Machine Label Every Word in a Sentence?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r49comp12.html">← 49·comp12 how can meaning be tested word by word?</a><a href="r49comp4.html">next: 49·comp4 how does a machine line up two languages? →</a></p>
+  <div class="tags"><span class="tag vcls">machine learning and AI</span><span class="tag comp">49·comp3 · computing</span></div>
+  <h1>How Does a Machine Label Every Word in a Sentence?</h1>
+  <p data-pid="3d7200">How does a machine label every word in a sentence? A reader knows at once that “can” in “they can fish” is a helper verb, that “bank” by a river is land, and that “old” hangs from “cat”. A machine must work each of these out. This page cuts words down to their stems by ordered rewrites, tags each word with its kind by the chance of kind following kind, learns fix-up rules from its own errors, marks names as spans, picks a word’s sense by overlap with a dictionary entry or by clues grown from a few seeds, and hangs every word from one head word with a pile and three moves.</p>
+  <p class="gesture" data-pid="9ecc0c">Each word gets one label: a stem, a kind, a sense or a head. The labels of neighbours lean on each other, so the machine scores whole rows of labels and finds the best row by 49comp23’s table, keeping only the best way to each place.</p>
+</header>
+
+<section class="class step" data-step="49comp31">
+  <h2 class="sthead"><span class="stno">49comp31</span>Cutting Endings by Ordered Rewrites</h2>
+  <p data-pid="e4fa76">Evita searches her notes for “pony” and wants “ponies” found too. So both must be cut to one stem. She writes rules that rewrite an ending, runs them in order, and in each group uses only the longest ending that matches.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the first group of rules">
+\text{sses} \to \text{ss} @@ caresses: caress
+\text{ies} \to \text{i} @@ ponies: poni
+\text{ss} \to \text{ss} @@ caress stays
+\htmlClass{new}{\text{s} \to \text{(nothing)}} @@ cats: cat
+  </pre>
+  <p data-pid="aaaad2">The next group cuts “ed” and “ing”, but only when the stem left over has a vowel in it. So “hopping” becomes “hopp”, and a later rule undoes the double letter to give “hop”; “sing” keeps its “ing”, since “s” alone has no vowel. Later groups cut “ation”, “ness” and “ful” only from stems long enough to bear it, measured by their runs of vowel then consonant.</p>
+  <p data-pid="f9675a">From here on, a <i>stem</i> is what is left when the rules have run. Stem-cutting technique: <b>strip endings by an ordered list of rewrite rules, each one “this ending becomes that, when the stem left over passes a test”; in each group only the longest matching ending is used, and the groups run in a fixed order. The stem need not be a word, only shared.</b> These are 49p’s rewrites, run on spelling, and like 49p3’s they hold only by their order.</p>
+  <p data-pid="1230f0">A stem is not a dictionary form. “Poni” is no word, and no rule takes “went” to “go”, since 49d4 found the commonest verbs follow no rule. Finding the dictionary form needs a list of words with their kinds, and the kind of word decides it: “saw” is “see” as a verb and “saw” as a noun.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp3.1.1</span><span class="ph understand">understand</span>How does an ordered list of ending rewrites cut a word to its stem, and why can it not find the dictionary form of an irregular word?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49comp32">
+  <h2 class="sthead"><span class="stno">49comp32</span>Kinds by Their Chances, Along the Best Path</h2>
+  <p data-pid="1642e7">“They can fish.” Joy reads it as “they are able to fish”. It could also mean “they put fish in tins”, with “can” a verb and “fish” a noun. A machine weighs both with two sets of chances counted from text that people have tagged: the chance of each kind after each kind, and the chance of each word given its kind.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>made-up chances</th><th>value</th></tr>
+    <tr><th>helper after pronoun</th><td>0.3</td></tr>
+    <tr><th>verb after pronoun</th><td>0.5</td></tr>
+    <tr><th>verb after helper</th><td>0.9</td></tr>
+    <tr><th>noun after verb</th><td>0.4</td></tr>
+    <tr><th>“can”, given helper</th><td>0.2</td></tr>
+    <tr><th>“can”, given verb</th><td>0.001</td></tr>
+    <tr><th>“fish”, given verb</th><td>0.01</td></tr>
+    <tr><th>“fish”, given noun</th><td>0.02</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: two rows of kinds">
+\text{helper, verb: } 0.3 \cdot 0.2 \cdot 0.9 \cdot 0.01 @@ 
+= 0.00054 @@ able to fish
+\text{verb, noun: } 0.5 \cdot 0.001 \cdot 0.4 \cdot 0.02 @@ 
+\htmlClass{new}{= 0.000004} @@ put fish in tins
+  </pre>
+  <p data-pid="f75430">Kind-tagging technique: <b>score a row of kinds for a sentence by multiplying, word by word, the chance of each kind after the one before and the chance of the word given its kind; find the best row with a table that keeps, at each word and for each kind, only the best row that ends there.</b> The kinds are the states of 30p1’s chance grid, hidden behind the words; the table is 49comp23’s and 32comp45’s.</p>
+  <p data-pid="35276b">With k kinds and n words there are kⁿ rows, and the table looks at only about n · k · k pairs. Names can be tagged the same way, with kinds such as person, place and other.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp3.2.1</span><span class="ph understand">understand</span>How is a row of kinds scored from two sets of chances, and why may the machine keep only the best row into each kind at each word?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49comp33">
+  <h2 class="sthead"><span class="stno">49comp33</span>Commonest Kind First, Then Fix-Up Rules</h2>
+  <p data-pid="831caf">Randy has a long text tagged by hand. He starts a machine that gives each word its commonest kind and ignores the rest: “can” is always a helper. On his text it is right on most words. Its errors bunch: after “the”, “can” is nearly always a noun.</p>
+  <p data-pid="91a987">So he lets the machine try every rule of a few fixed shapes, such as “change kind A to kind B when the word before has kind Z”, and count, for each, the errors it fixes and the errors it makes. It keeps the rule with the best difference, applies it, and searches again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one round">
+\text{helper} \to \text{noun after “the”} @@ fixes 120, breaks 4
+\text{verb} \to \text{noun after “a”} @@ fixes 80, breaks 9
+\htmlClass{new}{\text{keep the first: } 116 > 71} @@ then search again
+  </pre>
+  <p data-pid="a81f42">Fix-up technique: <b>tag every word with its commonest kind, then learn an ordered list of rewrite rules: at each round try every rule of the allowed shapes on the tagged text, keep the one that removes most errors net, apply it, and repeat until no rule gains enough. On new text, run the list in the order learned.</b></p>
+  <p data-pid="3d0bfd">The list is short and can be read by a person, unlike a table of chances. Order matters, as in 49comp31: a later rule was chosen on text that the earlier ones had already changed.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp3.3.1</span><span class="ph understand">understand</span>How is each fix-up rule chosen, and why must the learned rules be run in the order they were learned?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49comp34">
+  <h2 class="sthead"><span class="stno">49comp34</span>Marking Spans, and Scoring a Whole Labelling</h2>
+  <p data-pid="169601">“Claire moved to Port Townsend.” “Port Townsend” is one place in two words. A label per word cannot say where a name starts and ends unless the labels themselves say so.</p>
+  <pre class="lines" data-k="ember" data-label="this page: begin, inside, outside">
+\text{Claire: begin-person} @@ 
+\text{moved: outside},\ \ \text{to: outside} @@ 
+\text{Port: begin-place} @@ 
+\htmlClass{new}{\text{Townsend: inside-place}} @@ the span is closed by the next begin or outside
+  </pre>
+  <p data-pid="43c4bc">From here on, a <i>span tag</i> is begin, inside or outside, joined to a kind of name. An inside tag must follow a begin or inside tag of the same kind. Now score a whole labelling at once. Give each <i>feature</i>, such as “this word has a capital and its tag is begin-place” or “the tag before is outside and this one is inside”, a weight. A labelling’s score is the sum of the weights of the features it switches on.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two labellings compared">
+\text{Townsend inside-place: score } 7.5 @@ 
+\text{Townsend begin-place: score } 5.0 @@ two places, not one
+\text{chance} \propto e^{\text{score}} @@ over all labellings
+\htmlClass{new}{e^{7.5}/e^{5.0} = e^{2.5} \approx 12} @@ the total cancels
+  </pre>
+  <p data-pid="39d9c6">Whole-labelling technique: <b>score a labelling of a sentence as the sum of the weights of its features, each looking at a word and at most its tag and the tag before; take its chance to be e to the score, over the total for all labellings; find the best labelling by the same table, adding scores where 49comp32 multiplied chances.</b> Adding scores is multiplying their exponentials, as 17c1 turned products into sums. The weights are fitted to text tagged by hand.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp3.4.1</span><span class="ph understand">understand</span>How do begin, inside and outside tags mark a name of several words, and how is the best whole labelling found when its score is a sum of feature weights?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49comp35">
+  <h2 class="sthead"><span class="stno">49comp35</span>The Sense Whose Entry Shares Most Words</h2>
+  <p data-pid="d18447">“Mike sat on the bank and watched the river run past.” A dictionary gives “bank” two senses. Lay each entry beside the sentence, drop the small words, and count the words they share.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>sense of “bank”</th><th>entry</th><th>shared with the sentence</th></tr>
+    <tr><th>land</th><td>sloping land beside a river or lake</td><td>river: 1</td></tr>
+    <tr><th>money</th><td>a business that keeps money and lends it</td><td>none: 0</td></tr>
+  </table></div>
+  <p data-pid="1c6b19">From here on, the <i>overlap</i> of two lists of words is the set of words in both (2g8). Overlap technique: <b>choose the sense of a word whose dictionary entry has the largest overlap with the words around it, after the small words are dropped; for two unclear words side by side, choose the pair of senses whose two entries overlap most.</b></p>
+  <p data-pid="da29bc">Shared words count best as a share, as 30stat13 did for trigrams, so that a long entry does not win by length alone. The method needs no tagged text, only a dictionary, and it fails when the entries are short and use other words than the text does.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp3.5.1</span><span class="ph understand">understand</span>How does a count of shared words choose a sense, and why should the count be taken as a share and not a bare number?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49comp36">
+  <h2 class="sthead"><span class="stno">49comp36</span>From a Few Seed Clues to Many</h2>
+  <p data-pid="928b97">Terry has a thousand sentences with “plant” in them, some about living things and some about factories. He labels none by hand. He picks one seed clue for each sense: “life” near “plant” means living, “manufacturing” near “plant” means factory.</p>
+  <p data-pid="a2336b">The seeds label a few sentences. From those, the machine counts every word that turns up near “plant” in each sense, and ranks it as a clue by the logarithm of the ratio of its two counts (17c2). Then it relabels every sentence by the strongest clue the sentence holds, and counts again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: clues ranked">
+\text{“leaf”: } \ln(24/1) \approx 3.2 @@ living
+\text{“workers”: } \ln(2/30) \approx -2.7 @@ factory
+\htmlClass{new}{\text{“the”: } \ln(400/390) \approx 0} @@ no clue
+  </pre>
+  <p data-pid="3b458b">Two facts steady the rounds. A word keeps one sense through one text: a page about a factory does not drift to gardens. And a word keeps one sense beside one neighbour. So the labels spread along texts and along neighbours.</p>
+  <p data-pid="a8b1fe">Seed-growing technique: <b>start with a few seed clues for each sense; label what they cover; learn new clues from the labelled part, ranked by the log of their ratio of counts; relabel by the strongest clue, give each text one sense throughout, and repeat until the labels stop changing.</b> It is 30stat271’s guess and refit, with clues in place of bells.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp3.6.1</span><span class="ph understand">understand</span>How do a few seed clues grow into many, and what two facts keep the rounds from drifting?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49comp37">
+  <h2 class="sthead"><span class="stno">49comp37</span>Every Word Hangs From One Head</h2>
+  <p data-pid="0cbe39">“Jean fed the old cat.” Draw an arrow to each word from the word it fills a gap of or describes. “Jean” and “cat” fill the gaps of “fed” (49f2). “The” and “old” describe “cat”. Each word but “fed” has exactly one word it hangs from.</p>
+  <p data-pid="098c05">From here on, a word’s <i>head</i> is the one word it hangs from, and the sentence’s main verb has none. The links form a tree, and a word with everything that hangs from it is one of 49e1’s groups: “the old cat” passes the swap test.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a pile and three moves">
+\text{shift Jean, shift fed} @@ pile: Jean fed
+\text{hang Jean from fed} @@ pile: fed
+\text{shift the, old, cat} @@ pile: fed the old cat
+\text{hang old, then the, from cat} @@ pile: fed cat
+\htmlClass{new}{\text{hang cat from fed}} @@ pile: fed, the tree is done
+  </pre>
+  <p data-pid="d4026c">Head technique: <b>give every word but the main verb one head, and build the links left to right with a pile and three moves: shift the next word onto the pile, hang the second word from the top word, or hang the top word from the second; a sentence of n words takes n shifts and n − 1 hangings.</b> It is 40comp94’s shift and reduce, with a link made at each reduce.</p>
+  <p data-pid="d36790">At each step a machine must choose a move. It learns the choice from a <i>treebank</i>: a large body of sentences whose trees people have drawn by hand. From each tree the right moves can be read off, and the machine learns which move fits which pile and next word.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp3.7.1</span><span class="ph understand">understand</span>How does a pile with three moves build the head links of a sentence, and how many moves does it take for a sentence of any length?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49comp38">
+  <h2 class="sthead"><span class="stno">49comp38</span>Moves to Watch Out For</h2>
+  <p data-pid="b18710">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the stem must be a word}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the stem need only be shared; a dictionary form needs a word list (49comp31)
+\text{try every row of kinds, then pick}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal, but the rows grow as a power; keep the best into each kind (49comp32)
+\text{run the fix-up rules in any order}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; each rule was chosen on text the earlier ones had changed (49comp33)
+\text{outside, then inside-place}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; an inside tag must follow a begin or inside tag of its kind (49comp34)
+\text{the longer entry shares more, so it wins}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; count shared words as a share of the entry (49comp35)
+\text{a word with two heads}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; every word but the main verb has exactly one head (49comp37)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp3.8.1</span><span class="ph understand">understand</span>Which move above lets a label break the rule for what may follow what, and which tag must come before it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">49·comp3.9.1</span><span class="tagq">do</span>Run the first group of ending rules on five plural words of your own, and say which of the stems are not words.</div>
+  <div class="chq"><span class="chid">49·comp3.9.2</span><span class="tagq">make</span>Make a fix-up rule of the shape “change kind A to kind B when the next word has kind Z” that would mend a common error, and say what errors it might make.</div>
+  <div class="chq"><span class="chid">49·comp3.9.3</span><span class="tagq">converse</span>Every tree of head links built by the three moves has no two links that cross when drawn above the sentence. Decide whether every such tree with no crossing links can be built by the three moves.</div>
+  <div class="chq"><span class="chid">49·comp3.9.4</span><span class="tagq">edge</span>Say what the overlap technique does when no sense’s entry shares any word with the sentence, and what a sensible machine should fall back on.</div>
+  <div class="chq"><span class="chid">49·comp3.9.5</span><span class="tagq">open</span>Machines now label words with learned functions and no stated rules, and they score higher. Say what is lost when a machine’s labels can no longer be read as rules, and whether the lists of fix-up rules could ever win back that ground.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r49comp12.html">← 49·comp12 · how can meaning be tested word by word?</a><a href="r49comp4.html">49·comp4 · how does a machine line up two languages? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="9522a1">Cutting to a stem is <b>stemming</b>, and the rule set here is the <b>Porter stemmer</b>; finding the dictionary form is <b>lemmatisation</b>. Kinds of word are <b>parts of speech</b>, and labelling them is <b>part-of-speech tagging</b>; chances of kind after kind with hidden kinds make a <b>hidden Markov model</b>, its two sets of chances the <b>transition</b> and <b>emission probabilities</b>, and the table is the <b>Viterbi algorithm</b>. Marking names is <b>named-entity recognition</b>. Commonest kind then fix-up rules is <b>transformation-based learning</b>, the <b>Brill tagger</b>. Begin, inside and outside tags are <b>IOB</b> or <b>BIO</b> tags, and scoring a whole labelling by weighted features is a <b>conditional random field</b>, here a <b>linear-chain</b> one; the total over all labellings is the <b>partition function</b>. Choosing a sense is <b>word-sense disambiguation</b>; the overlap method is the <b>Lesk algorithm</b>, and comparing the entry with the sentence alone is <b>simplified Lesk</b>. Growing clues from seeds is the <b>Yarowsky algorithm</b>, a kind of <b>bootstrapping</b> or <b>semi-supervised learning</b>; its ranked clues are a <b>decision list</b>, and its two steadying facts are <b>one sense per discourse</b> and <b>one sense per collocation</b>. Head links are a <b>dependency grammar</b>; building them with a pile is <b>transition-based dependency parsing</b>, the three moves being <b>shift</b>, <b>left-arc</b> and <b>right-arc</b> of the <b>arc-standard</b> system, and a tree with no crossing links is <b>projective</b>. A body of drawn trees is a <b>treebank</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="f0ada0">Julie Beth Lovins published the first stemmer in 1968, and Martin Porter his in 1980. Henry Kučera and W. Nelson Francis built the tagged Brown Corpus in the 1960s; Kenneth Church and Steven DeRose tagged by chances of kind after kind in 1988. Eric Brill gave his fix-up tagger in 1992 and 1995. Lance Ramshaw and Mitchell Marcus used begin, inside and outside tags in 1995; John Lafferty, Andrew McCallum and Fernando Pereira introduced conditional random fields in 2001. Michael Lesk gave the overlap method in 1986, and David Yarowsky his seed method in 1995. Lucien Tesnière set out dependency grammar in a book published in 1959. Mitchell Marcus and colleagues released the Penn Treebank in 1993, and Joakim Nivre, and Hiroyasu Yamada with Yuji Matsumoto, gave shift-based dependency parsers in 2003.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

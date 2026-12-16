@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·comp7 · How Do You Draw and Colour a Network Neatly?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42comp6.html">← 42·comp6 what can the links of a network reveal?</a><a href="r42comp8.html">next: 42·comp8 can a hard problem be easy when one number is small? →</a></p>
+  <div class="tags"><span class="tag vcls">algorithms</span><span class="tag comp">42·comp7 · computing</span></div>
+  <h1>How Do You Draw and Colour a Network Neatly?</h1>
+  <p data-pid="7f22f4">How do you draw and colour a network neatly? Rung 42 asks what a graph is, not where its dots sit, yet a person reads a graph from a picture, and a tangle hides what a tidy drawing shows at a glance. This page places dots by springs that pull and push until they balance, by putting each dot at the mean of its neighbours, and by layers down the page; it lays dots on one line with links as arcs and counts the crossings; it places a one-way graph so that “reaches” reads as “up and to the right”; it counts the bends and angles a drawing spends; and it colours dots in a chosen order with the first free colour, which never needs more than one colour beyond the most links at a dot. It builds on 42a’s ends count and two sides, 42d’s flat drawings and colourings, 42n2’s forward order, 28comp26’s mean places, 27l’s elimination and 7logi4’s first free room.</p>
+  <p class="gesture" data-pid="58a252">A drawing is a choice of places, and each method chooses by one rule: balance the forces, average the neighbours, follow the layers, keep the arcs apart, or line up two orders. Colouring is a choice of order: whatever the order, the first free colour is never far from the links at a dot, and a good order can make it exact.</p>
+</header>
+
+<section class="class step" data-step="42comp71">
+  <h2 class="sthead"><span class="stno">42comp71</span>Links Pull, Dots Push</h2>
+  <p data-pid="fe85ca">Sarah has the friendship list of her reading club, twelve members and the pairs who are friends, and wants a picture of it. She scatters the names on a page at random: a tangle. So she treats each friendship as a spring that pulls its two names together, harder the further apart they are, and every pair of names as pushing apart, harder the closer they are. She moves each name a short step the way its forces point, and does it again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the forces at one name">
+\text{pull along a link: } d^2 / \ell @@ d the distance, toward
+\text{push from every dot: } \ell^2 / d @@ away
+d^2/\ell = \ell^2/d \iff d = \ell @@ a joined pair alone balances
+\htmlClass{new}{u \leftarrow u + s \cdot \tfrac{F_u}{|F_u|}} @@ a step of length s along the total
+  </pre>
+  <p data-pid="21d1a1">From here on, the <i>spring length</i> ℓ is the distance a joined pair would settle at if nothing else acted. Each round adds the forces on each dot as vectors (27k1) and moves it a step s along the total. The steps shrink round by round, so the dots stop shaking and settle. Friends end near ℓ apart, and names with no friend in common drift apart.</p>
+  <p data-pid="20f2b0">Spring technique: <b>to draw a graph, treat each link as a spring that pulls its ends together and each pair of dots as pushing apart; move every dot a short step along its total force, shrinking the steps round by round, until the forces nearly balance.</b> Joined dots end near the spring length apart and groups of friends gather, but the balance found depends on the start, and nothing promises the fewest crossings.</p>
+  <p data-pid="13ce34">The push acts between every pair, so a round costs about n² steps for n dots (39k). Large drawings add up the push from far groups of dots as if each group were one dot at its centre, and keep the pull, which runs only along the links.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp7.1.1</span><span class="ph understand">understand</span>What does each link and each pair of dots do in a spring drawing, why do the steps shrink, and what does a balance found this way not promise?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp72">
+  <h2 class="sthead"><span class="stno">42comp72</span>Each Dot at the Mean of Its Neighbours</h2>
+  <p data-pid="77ae7c">Jean wants a flat picture of a cube’s corners and edges: eight dots, twelve links, no crossings. 28comp26 placed a mesh’s inner corners at a mean of their neighbours. She does the same: pin the four corners of one face at the corners of a square, and put each of the other four at the mean of its three neighbours.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cube, flat">
+A = (-3, -3),\ C = (3, 3) @@ pinned, with B and D
+a = \tfrac13 (A + b + d) @@ a joined to A, b and d
+a = tA,\ b + d = t(B + D) = 0 @@ by symmetry
+\htmlClass{new}{t = \tfrac13:\ a = (-1, -1)} @@ a small square inside
+  </pre>
+  <p data-pid="71ebe7">Without symmetry, the means are a system of linear equations, two for each free dot, and 27l’s elimination solves it. Each free dot pulls toward its neighbours and every free dot is joined through others to a pinned one, so the system has exactly one answer. Moving the free dots to the means of their neighbours over and over also approaches it, as each round shrinks the error.</p>
+  <p data-pid="ff5c8b">Pinned-mean technique: <b>pin the dots of one face of a flat graph round a convex polygon and put every other dot at the mean of its neighbours; the places are the one answer of a linear system, and if no two dots taken away split the graph, the drawing has no crossings and every face is convex.</b> The proof of the last part needs the flat graph’s faces to sit round each dot in one order, as 42d’s drawings do; it is held in trust.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp7.2.1</span><span class="ph understand">understand</span>What is pinned in a mean drawing, what system gives the other places, and what must be true of the graph for the drawing to have no crossings?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp73">
+  <h2 class="sthead"><span class="stno">42comp73</span>Layers Down the Page</h2>
+  <p data-pid="c2d18d">Claire draws the courses of her college as a one-way graph: a link from one course to each course that needs it first. There is no cycle, or no one could start. She wants every link pointing down the page, and as few crossings as she can manage.</p>
+  <p data-pid="bec3e6">First, layers. Walk the courses in forward order (42n2) and give each the length of the longest path ending at it. Every link then runs from a higher layer to a lower one. Second, a link that skips layers gets a stand-in dot on each layer it passes, so every link joins neighbouring layers. Third, order each layer: sweep down, placing each dot at the average place of its neighbours in the layer above and sorting, then sweep up the same way, and repeat while the crossings fall.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one sweep between two layers">
+\text{above: } p \text{ at } 1,\ q \text{ at } 2 @@ links p to s, q to r
+\text{below in order } r, s:\ \text{one crossing} @@ 
+\text{average above: } r = 2,\ s = 1 @@ 
+\htmlClass{new}{\text{sorted: } s, r:\ \text{no crossing}} @@ 
+  </pre>
+  <p data-pid="7a945b">Layer technique: <b>give each dot of a one-way graph with no cycle the length of the longest path ending at it as its layer, put a stand-in dot on each layer that a long link passes, and order each layer by the average place of its neighbours in the layer just done, sweeping down and up; two links between neighbouring layers cross exactly when their ends come in opposite orders.</b> The averages are a good guess, not the best: finding the order with fewest crossings is hard even for two layers.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp7.3.1</span><span class="ph understand">understand</span>How are the layers of a one-way graph chosen, why does a long link get stand-in dots, and when do two links between neighbouring layers cross?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp74">
+  <h2 class="sthead"><span class="stno">42comp74</span>Dots on a Line, Links as Arcs</h2>
+  <p data-pid="e28054">Mike plans a street fair: eight stalls in a row, and a power cable between some pairs of stalls. He draws the stalls on one line in their order and each cable as an arc, some above the line and some below. Two arcs on the same side cross when their ends take turns along the line.</p>
+  <pre class="lines" data-k="ember" data-label="this page: which arcs cross">
+a < b,\ c < d,\ a < c @@ two arcs, a to b and c to d
+a < c < b < d:\ \text{they cross} @@ ends take turns
+a < c < d < b:\ \text{nested, no crossing} @@ 
+\htmlClass{new}{\text{taking turns: put them on opposite sides}} @@ 
+  </pre>
+  <p data-pid="090a7e">From here on, two links <i>take turns</i> in an order when their ends alternate along the line. Counting an order’s crossings on one side means checking every pair of links, about m² checks for m links. To split the arcs above and below with none crossing, make a new graph with a dot for each link, joined when two links take turns: every joined pair must go on opposite sides, so a split exists exactly when that graph is two-sided, which 42a3 tests by looking for an odd cycle.</p>
+  <p data-pid="730859">Arc technique: <b>with the dots in a chosen order on a line, two arcs on one side cross exactly when their ends take turns; so an order’s crossings are counted pair by pair, and the links can be split above and below the line with none crossing exactly when the graph of pairs that take turns is two-sided.</b> Changing the order changes which pairs take turns, and finding the order with fewest crossings is hard in general.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp7.4.1</span><span class="ph understand">understand</span>When do two arcs on the same side of the line cross, and how does the graph of pairs that take turns decide whether the arcs can be split above and below with none crossing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp75">
+  <h2 class="sthead"><span class="stno">42comp75</span>Up and to the Right Means Reaches</h2>
+  <p data-pid="d20282">Evita plans a garden shed: the jobs are a one-way graph with a link from each job to each job that must wait for it. A forward order (42n2) gives every job a height, and with each job drawn at its height every link points up. She wants more: a picture in which one job must come before another exactly when the second is up and to the right of the first.</p>
+  <p data-pid="4e601a">She makes two forward orders. In the first, of the two side jobs, walls go before roof frame; in the second, roof frame goes before walls. Each job sits at its place in the first order across and its place in the second order up.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four jobs">
+\text{base} \to \text{walls},\ \text{base} \to \text{frame} @@ both then lead to the roof
+\text{base } (1,1),\ \text{walls } (2,3) @@ first order across, second up
+\text{frame } (3,2),\ \text{roof } (4,4) @@ 
+\htmlClass{new}{(2,3) \text{ vs } (3,2):\ \text{neither reaches}} @@ one is right, the other up
+  </pre>
+  <p data-pid="29be99">Up-right technique: <b>if two forward orders of a one-way graph with no cycle put u before v in both exactly when u reaches v, place each dot at its two places; then u reaches v exactly when v is up and to the right of u, every link points up and to the right, and whether u reaches v is read by two comparisons.</b> Every flat one-way graph with one start and one end, both on its outside face, has such a pair of orders. Some graphs need more than two orders, and then no such picture on a page exists.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp7.5.1</span><span class="ph understand">understand</span>What must two forward orders do for their places to show reaching as up and to the right, and how is reaching then read off the picture?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp76">
+  <h2 class="sthead"><span class="stno">42comp76</span>Fewer Bends, Wider Angles</h2>
+  <p data-pid="9ff670">Terry draws a circuit board’s wiring plan with every wire along grid lines, so each wire runs across or up and turns only at right angles. Each turn costs a little, so he counts the bends. Going once round a closed face of the drawing, the turns add to a full turn: four quarter turns more to one side than to the other.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a face of a grid drawing">
+\text{left quarter turns} - \text{right} = 4 @@ once round, the full turn
+\text{a rectangle: } 4 - 0 = 4 @@ no bends needed
+\text{an L shape: } 5 - 1 = 4 @@ six corners at dots
+\htmlClass{new}{\text{a triangle: } 3 \text{ corners, at least one bend}} @@ 
+  </pre>
+  <p data-pid="0c1d77">So a face whose corners at dots cannot give its four quarter turns must take bends, and bends go where the faces need them. Spending the fewest is a flow (42f): each dot hands out its four quarter turns to the faces round it, each face must collect its due, and a bend passes a quarter turn across a link at a cost of one. Angles matter too: at a dot with d links the d gaps between neighbouring links add to a full turn, so some gap is at most a full turn over d.</p>
+<div class="eqline c6" data-tex="\text{smallest gap at } v \le 360^\circ / d(v)"></div>
+  <p data-pid="7b4a43">Turn-count technique: <b>in a drawing along grid lines, going once round a face gives four more quarter turns one way than the other, so the bends a face needs are what its corners at dots cannot supply; and at a dot with d links some two neighbouring links meet at no more than a full turn over d.</b> A dot with many links forces some narrow angle, however the rest is drawn.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp7.6.1</span><span class="ph understand">understand</span>Why must a face of a grid drawing whose corners cannot supply its turns take bends, and why does a dot with many links force a narrow angle?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp77">
+  <h2 class="sthead"><span class="stno">42comp77</span>The First Free Colour</h2>
+  <p data-pid="0ee129">Joy sets the exam timetable for her school. Each exam is a dot, linked to every exam that some pupil sits as well, and a colour is a time slot, so linked exams need different slots. She takes the exams in some order and gives each the earliest slot that none of its already placed neighbours uses.</p>
+  <p data-pid="0e3ed2">An exam with d linked exams sees at most d slots taken when its turn comes, so one of the first d + 1 is free. Better, put the exams with most links first: the i-th exam in that order has at most i − 1 earlier neighbours as well as at most d of them. For meetings in order of start, 7logi4’s first free room is this same rule, and it uses exactly as many rooms as the most meetings at once.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bound">
+\text{colour}(v) \le (\text{earlier neighbours of } v) + 1 @@ one of them is free
+\le d(v) + 1 @@ every order
+\text{most links first: } \text{colour}(v_i) \le \min(d(v_i) + 1,\ i) @@ 
+\htmlClass{new}{\text{colours} \le \max_i \min(d(v_i) + 1,\ i)} @@ 
+  </pre>
+  <p data-pid="6bd39b">First-free technique: <b>colouring the dots in any order, each with the first colour that none of its earlier neighbours has, uses at most one more colour than the most earlier neighbours any dot has; so never more than the largest d(v) plus one, and with the dots sorted by links, most first, at most the largest over i of the smaller of d(vᵢ) + 1 and i.</b> Colouring a flat graph with its fewest-links dot taken last, again and again, gives the six colours of 42d4 the same way.</p>
+  <p data-pid="014d2b">The order decides a great deal. Listing the dots one colour class of a best colouring after another makes the first free colour exact, so some order is always best. But take two rows of k dots, each joined to every dot of the other row except the one opposite: two colours suffice, yet taking the opposite pairs in turn gives each pair a new colour, k in all.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp7.7.1</span><span class="ph understand">understand</span>Why does the first free colour never need more than one colour beyond the most earlier neighbours of a dot, and why does the order of the dots matter so much?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp78">
+  <h2 class="sthead"><span class="stno">42comp78</span>The Most Crowded Dot Next</h2>
+  <p data-pid="84660c">Randy colours the same kind of timetable, but chooses the order as he goes. At each turn he looks at the dots not yet coloured and takes the one whose coloured neighbours already show the most different colours, breaking ties by most links. From here on, that count of different colours is the dot’s <i>crowding</i>.</p>
+  <p data-pid="7784ba">Crowded dots have the fewest choices left, so they are coloured before their choices run out. On a two-sided graph (42a3) the rule is exact. After the first dot, each chosen dot touches the coloured part, since a dot with crowding 1 beats one with crowding 0. So the coloured part stays in one piece, coloured side by side, and a new dot sees only the other side’s colour.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two sides, X and Y">
+\text{coloured part: } X \to 1,\ Y \to 2 @@ in one piece
+v \in X \text{ chosen: its coloured neighbours are in } Y @@ 42a3
+\text{crowding}(v) = 1,\ \text{colour } 1 \text{ free} @@ 
+\htmlClass{new}{\text{two colours, whatever the ties}} @@ induction (4c)
+  </pre>
+  <p data-pid="12e323">Most-crowded technique: <b>colour next the uncoloured dot whose neighbours already show the most different colours, breaking ties by most links, and give it the first free colour; on a two-sided graph this uses two colours, since each new dot touches the coloured part only from the other side.</b> On other graphs it is a strong guess, not a promise: deciding whether three colours suffice is hard (41k), so no fast rule is known to be exact.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp7.8.1</span><span class="ph understand">understand</span>Why does the most crowded dot go next, and why does this rule colour every two-sided graph with two colours?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp79">
+  <h2 class="sthead"><span class="stno">42comp79</span>Moves to Watch Out For</h2>
+  <p data-pid="df6f6d">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the springs balanced, so crossings are fewest}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a balance depends on the start and promises nothing about crossings (42comp71)
+\text{average every dot, pin none}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with nothing pinned every dot sits at one point, the mean of all; pin a face round a convex polygon (42comp72)
+\text{a long link drawn straight across the layers}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; its crossings with links of the layers between are missed; give it a stand-in dot on each layer (42comp73)
+\text{two nested arcs on one side cross}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only arcs whose ends take turns cross; nested arcs do not (42comp74)
+\text{first free colour, any order, so fewest colours}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the order decides; a bad order of two rows needs a colour for every pair (42comp77)
+\text{most crowded first, so three colours found fast}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it is exact on two-sided graphs only; three colours is hard (42comp78)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp7.9.1</span><span class="ph understand">understand</span>Which move above trusts a drawing or colouring method to give the best answer, and what does that method promise instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·comp7.10.1</span><span class="tagq">do</span>Take a graph of your own with a few dots and no cycle in its one-way links, give its dots layers by the longest path ending at each, add the stand-in dots, and do one sweep down by average places, counting crossings before and after.</div>
+  <div class="chq"><span class="chid">42·comp7.10.2</span><span class="tagq">make</span>Make a graph and an order of its dots for which the first free colour uses more colours than the most-crowded rule does, and say where the first rule goes wrong.</div>
+  <div class="chq"><span class="chid">42·comp7.10.3</span><span class="tagq">converse</span>If two forward orders show reaching as up and to the right, every link points up and to the right. Decide whether a drawing in which every link points up and to the right must show reaching that way, and give a reason or a graph that says no.</div>
+  <div class="chq"><span class="chid">42·comp7.10.4</span><span class="tagq">edge</span>Say what the mean drawing does when two dots can be taken away to split the graph, and draw a small graph where faces come out flat or folded.</div>
+  <div class="chq"><span class="chid">42·comp7.10.5</span><span class="tagq">open</span>Nobody knows the fewest crossings with which the graph joining every pair of many dots can be drawn on a flat sheet; a formula is guessed and checked only for small counts. Draw such a graph for a few dots with as few crossings as you can, and say what you would have to show to be sure none fewer is possible.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42comp6.html">← 42·comp6 · what can the links of a network reveal?</a><a href="r42comp8.html">42·comp8 · can a hard problem be easy when one number is small? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="a5a0d2">Drawing a graph by forces is <b>force-directed graph drawing</b>, a <b>spring embedder</b>; the forms d²/ℓ and ℓ²/d are those of <b>Fruchterman and Reingold</b>, the shrinking steps a <b>cooling schedule</b>, and grouping far dots is the <b>Barnes and Hut</b> approximation. The pinned mean drawing is <b>Tutte’s embedding</b> or the <b>barycentric embedding</b>, a graph that two dots cannot split is <b>3-vertex-connected</b>, and a drawing with convex faces is a <b>convex drawing</b>. Layers down the page are <b>layered graph drawing</b>, also <b>hierarchical</b> or <b>Sugiyama-style</b> drawing; the longest-path layers are <b>longest-path layering</b>, stand-in dots <b>dummy vertices</b>, and the average-place sweep the <b>barycenter heuristic</b> for <b>crossing minimization</b>. Dots on a line with arcs make an <b>arc diagram</b>; arcs on two sides are a <b>two-page book embedding</b>, and the graph of pairs that take turns a <b>circle graph</b> or <b>conflict graph</b>. The up-right picture is a <b>dominance drawing</b>; drawing every link upward is <b>upward drawing</b>, flat and upward <b>upward planar drawing</b>, a one-way graph with one start and one end on the outside an <b>st-planar graph</b>, and the fewest orders needed the <b>order dimension</b>. Drawing along grid lines is <b>orthogonal drawing</b>, spending fewest turns <b>bend minimization</b>, and the smallest gap between links at a dot the <b>angular resolution</b>. The first free colour is <b>greedy colouring</b>; most links first is the <b>Welsh and Powell</b> order, fewest-links-last the <b>smallest-last</b> or <b>degeneracy</b> order, the two rows a <b>crown graph</b>, and the most-crowded rule <b>DSatur</b>, crowding being <b>saturation degree</b>. The fewest colours is the <b>chromatic number</b>; meetings as dots make an <b>interval graph</b>. The fewest crossings over all drawings is the <b>crossing number</b>, and the guessed formula for joining every pair is <b>Hill’s</b>, also called Guy’s.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="732b79">William Tutte published the pinned mean drawing in 1963 in a paper titled How to Draw a Graph. Peter Eades gave the spring embedder in 1984, Tomihisa Kamada and Satoru Kawai an energy form in 1989, and Thomas Fruchterman and Edward Reingold their forces in 1991. Kozo Sugiyama, Shojiro Tagawa and Mitsuhiko Toda set out layered drawing in 1981. Thomas Saaty and T. A. J. Nicholson used arc drawings in the 1960s. Giuseppe Di Battista, Roberto Tamassia and Ioannis Tollis studied dominance drawings about 1992, and Tamassia turned bend minimization into a cheapest flow in 1987. Ashim Garg and Roberto Tamassia showed in 2001 that testing for a flat upward drawing is hard. Michael Garey and David Johnson showed in 1983 that fewest crossings is hard. Dominic Welsh and Martin Powell gave their order in 1967, and Daniel Brélaz the most-crowded rule in 1979. Anthony Hill guessed the crossing count of the graph joining every pair about 1958, and Richard Guy published it in 1960.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

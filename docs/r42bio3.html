@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·bio3 · When Do Trees Lie?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42bio2.html">← 42·bio2 how do you find the tree with the fewest changes?</a><a href="r42bio4.html">next: 42·bio4 who passes what to whom? →</a></p>
+  <div class="tags"><span class="tag vcls">evolution</span><span class="tag bio">42·bio3 · biology</span></div>
+  <h1>When Do Trees Lie?</h1>
+  <p data-pid="af8737">When do trees lie? 42·bio built a tree of four animals and 42·bio2 found the tree with the fewest changes. Both took for granted that one gene tells the story of the kinds that carry it. It need not. A gene’s own tree can disagree with the tree of the kinds, because copies in an ancestor did not sort in time, or because the gene was copied and lost. Two lines that changed fast can be drawn together by the fewest changes, more surely the more data there are. Differences stop growing long before time stops. And kinds on a tree are not independent points for a fitted line. This page finds the chance a gene tree disagrees, fits a gene tree inside a tree of kinds, shows the fewest changes joining two long branches falsely, spots differences that have stopped rising, fits a line to differences between sisters, walks among trees by chance to say how sure each grouping is, and reads a population’s size through time from the waits in a gene tree.</p>
+  <p class="gesture" data-pid="34b17d">Ask what the tree would look like if it were wrong. Count the ways the data could arise from another tree, by sorting, by copying and losing, by two lines changing alike, and weigh them by their chances. Where a single answer hides doubt, report a share: the share of gene trees that disagree, the share of sampled trees that hold a grouping. And where kinds share ancestors, count each split once.</p>
+</header>
+
+<section class="class step" data-step="42bio31">
+  <h2 class="sthead"><span class="stno">42bio31</span>A Gene’s Tree Inside the Tree of Kinds</h2>
+  <p data-pid="a08f7c">Of the stretches of DNA compared across humans, chimpanzees and gorillas, roughly a third have a gene tree that puts humans with gorillas, or chimpanzees with gorillas, instead of humans with chimpanzees. The kinds split only once; the genes did not follow.</p>
+  <p data-pid="89f44d">Trace one stretch back (30bio4.1). The human and chimpanzee copies enter their shared ancestor, which lived for t units of 2N generations before the gorilla line split off. Two lines meet at rate 1 in those units, so they fail to meet in that time with chance e^(−t), the forgetting wait of 30m2. If they fail, three lines reach the older ancestor, and the first two to meet are any of the three pairs, equally likely.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the chance of each gene tree">
+P(\text{no meeting in time } t) = e^{-t} @@ the forgetting wait (30m2)
+P(\text{a wrong pair}) = \tfrac13 e^{-t} \text{ each} @@ two of the three pairs
+\htmlClass{new}{P(\text{gene tree disagrees}) = \tfrac23 e^{-t}} @@ 
+\tfrac23 e^{-t} = 0.3 \Rightarrow t = -\ln 0.45 \approx 0.8 @@ read backwards
+  </pre>
+  <p data-pid="c4e653">From here on, a gene tree that disagrees because copies had not yet met is <i>unsorted</i>. The two wrong trees are equally common, which tells unsorting apart from DNA passed between kinds, which favours one. The small ring of DNA in the cell’s power-house is passed down by mothers only, so its tree can disagree with the tree of the rest.</p>
+  <p data-pid="fdf721">Unsorted technique: <b>for three kinds whose two closest share an ancestor for t units of 2N generations, a gene tree disagrees with the tree of kinds with chance (2/3)e^(−t), split equally between the two wrong trees; a short shared time makes many genes disagree, and the share that disagree gives t back.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·bio3.1.1</span><span class="ph understand">understand</span>Why does a gene tree disagree with the tree of kinds with chance two thirds of the chance that the two closest copies fail to meet in time?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42bio32">
+  <h2 class="sthead"><span class="stno">42bio32</span>Copies and Losses</h2>
+  <p data-pid="397e15">Claire studies a gene family in three kinds of fish, A, B and C, with A and B closest. Fish A and B each carry two copies, a1, a2 and b1, b2, and C one copy, c1. The gene tree joins a1 with b1, a2 with b2, those two pairs, and then c1. A second gene, one copy in each fish, has a tree that joins a1 with c1 first, then b1.</p>
+  <p data-pid="36eeb5">Send each dot of the gene tree to the lowest dot of the tree of kinds that holds all its ends. A gene dot sent to the same dot as one of its children is a copying; any other is a split of kinds. Along each gene link, every dot of the tree of kinds that the link passes without leaving a copy behind is a loss.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two gene trees fitted">
+(a_1, b_1) \to AB,\ (a_2, b_2) \to AB @@ 
+\text{their join} \to AB:\ \text{a copying} @@ same as its children
+\text{tree } ((a_1, b_1), (a_2, b_2)), c_1:\ 1 \text{ copy},\ 0 \text{ losses} @@ 
+\text{tree } ((a_1, c_1), b_1):\ \text{both dots} \to \text{the top} @@ 
+\htmlClass{new}{1 \text{ copy},\ 3 \text{ losses}} @@ or no copy, if unsorted
+  </pre>
+  <p data-pid="f507e0">The second fit charges four events to a tree that unsorting (42bio31) explains with none. So the two kinds of story must be weighed together. Fitting technique: <b>to fit a gene tree inside a tree of kinds, send each gene dot to the lowest dot holding all its ends; a dot sent where one of its children is sent marks a copying, and each dot of the tree of kinds that a gene link passes without a copy marks a loss; the fit with the fewest copies and losses is the plainest story, to be weighed against unsorting.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·bio3.2.1</span><span class="ph understand">understand</span>How is each dot of a gene tree placed inside a tree of kinds, and how are copyings and losses read off the placing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42bio33">
+  <h2 class="sthead"><span class="stno">42bio33</span>Two Long Branches Drawn Together</h2>
+  <p data-pid="f5d29a">Randy has four kinds of worm. The true tree joins A with B and C with D, but A and C have changed fast: on their links each place flips between its two letters with chance 0.3, on the links of B and D with chance 0.05, and on the inside link with chance 0.05. He counts the places that join two kinds against the other two.</p>
+  <pre class="lines" data-k="ember" data-label="this page: chances of the three patterns">
+AC\,|\,BD:\ p^2(1 - q)^2(1 - r) \approx 0.08 @@ both long links flip
+AB\,|\,CD:\ r(1 - p)^2(1 - q)^2 \approx 0.02 @@ the inside link flips
+\quad +\ 2pq(1 - p)(1 - q)(1 - r) \approx 0.02 @@ a long and its sister
+\htmlClass{new}{AC\,|\,BD\ 0.08 > AB\,|\,CD\ 0.04} @@ the wrong grouping wins
+  </pre>
+  <p data-pid="b63805">From here on, a letter shared because it arose twice, not because it was inherited, is a <i>look-alike</i>. The two long links make look-alikes often, the short inside link makes true signal seldom, and the fewest changes (42bio21) choose the tree with A and C together. More data do not help: by 30h2 the shares settle at their chances, so over a thousand places the wrong grouping leads about 80 to 40, and the wrong tree is chosen ever more surely.</p>
+  <p data-pid="ec2c50">Long-branch technique: <b>when two kinds on separate sides of a short inside link sit on long links, chance look-alikes join them more often than the short link’s true signal, so the fewest changes join them falsely, and more surely with more places; break the long links by adding kinds that split from them, or fit a model of change that expects look-alikes.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·bio3.3.1</span><span class="ph understand">understand</span>Why can more data make the fewest-changes tree more surely wrong when two long links sit on separate sides of a short one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42bio34">
+  <h2 class="sthead"><span class="stno">42bio34</span>Differences That Stop Rising</h2>
+  <p data-pid="de4e3e">Jean compares one gene across pairs of kinds that split longer and longer ago. The share of places that differ rises, then levels off near 0.75 and stays there. 42·bio.5 corrected for changes nobody saw, but let no place change back. Now let every change land on any of the other three letters, equally.</p>
+  <p data-pid="6cec35">Measure time in changes per place, d. A place agrees with the start or does not: a chain with two states (30o3). It leaves agreeing at rate 1 and returns at rate 1/3, since one of the three letters it could change to is the old one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the share that differs">
+P(\text{agree}) = \tfrac14 + \tfrac34 e^{-4d/3} @@ the two-state technique (30o3)
+p = \tfrac34\big(1 - e^{-4d/3}\big) @@ the share that differs
+d = 0.5,\ 1,\ 2,\ 4:\ p \approx 0.37,\ 0.55,\ 0.70,\ 0.75 @@ 
+\htmlClass{new}{d = -\tfrac34 \ln\big(1 - \tfrac43 p\big)} @@ undo it (17)
+  </pre>
+  <p data-pid="9f66b7">Near the ceiling a small error in p is a large error in d: p of 0.70 gives d about 2.0, p of 0.72 gives about 2.4. From here on, a gene whose differences have stopped rising is <i>worn out</i> for that depth. Spot it by plotting the share that differs against the corrected distance, or against the time from fossils: a flat stretch means the gene no longer records the splits.</p>
+  <p data-pid="200050">Worn-out technique: <b>when each change lands on any other letter, the share of places that differ is (3/4)(1 − e^(−4d/3)), which rises toward 3/4 and flattens; where the share has stopped rising, the corrected distance is too uncertain to use, so the gene is worn out at that depth, and a slower gene, or slower places, must be used.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·bio3.4.1</span><span class="ph understand">understand</span>Why does the share of places that differ level off, and why is the corrected distance untrustworthy near that level?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42bio35">
+  <h2 class="sthead"><span class="stno">42bio35</span>Differences Between Sisters</h2>
+  <p data-pid="3c2f79">Mike measures leg length x and running speed y, as scores, in four kinds of lizard. The tree joins A with B and C with D, every link of length 1. The four points lie close to a rising line, with correlation 0.8 (31n1). But A and B share most of their history, and so do C and D.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four kinds">
+x:\ 2,\ 4,\ 8,\ 10;\ \ y:\ 5,\ 3,\ 11,\ 9 @@ A, B, C, D
+r = \tfrac{32}{\sqrt{40 \cdot 40}} = 0.8 @@ the four as independent points
+  </pre>
+  <p data-pid="b256eb">Take the difference across each split, divided by the square root of the total length between the two sides. An ancestor’s value is the average of its two sisters, weighted by one over their link lengths, and its own link is lengthened by the product over the sum of theirs. Three splits give three differences, each independent of the others.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three differences">
+A, B:\ \tfrac{-2}{\sqrt2},\ \tfrac{2}{\sqrt2};\ \ C, D:\ \tfrac{-2}{\sqrt2},\ \tfrac{2}{\sqrt2} @@ x, then y
+\text{ancestors } (3, 4),\ (9, 10);\ \text{links } 1 + \tfrac12 @@ 
+\text{the top}:\ \tfrac{-6}{\sqrt3},\ \tfrac{-6}{\sqrt3} @@ 
+\text{slope} = \tfrac{-2 - 2 + 12}{2 + 2 + 12} = 0.5 @@ a line through zero (31m3)
+\htmlClass{new}{\text{two splits fall, one rises}} @@ 
+  </pre>
+  <p data-pid="251981">Within each pair, longer legs go with less speed; only the one old split says the reverse, and it counts once. From here on, a difference across a split so scaled is a <i>sister difference</i>. Sister-difference technique: <b>kinds on a tree are not independent points, so fit the line not to the kinds’ values but to the differences across each split, each divided by the square root of the length between the two sides, with ancestors as weighted averages; fit it through zero, since the sign of each difference is arbitrary but shared by both traits.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·bio3.5.1</span><span class="ph understand">understand</span>Why are kinds on a tree not independent points for a fitted line, and why is the line through the differences between sisters fitted through zero?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42bio36">
+  <h2 class="sthead"><span class="stno">42bio36</span>Walking Among Trees by Chance</h2>
+  <p data-pid="3fd4a1">Sarah has four kinds and the three trees between them. A model of change gives each tree a likelihood (30r1), here in the ratio 6 : 3 : 1, and she gives every tree the same chance before the data. She wants the chance of each tree after the data, and for many kinds the trees cannot all be listed.</p>
+  <p data-pid="92a875">She walks by 30stat25.1’s propose-accept technique. The proposal is a swap round an inside link (42bio23); every tree with n ends has the same 2(n − 3) neighbours, so the proposal is as likely backward as forward, and the acceptance is the least of 1 and the ratio of heights. With four ends each tree’s neighbours are the other two.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the walk settles (30p)">
+T_1 \to T_2:\ \tfrac12 \cdot \tfrac36 = \tfrac14;\ \ T_2 \to T_1:\ \tfrac12 @@ 
+0.6 \cdot \tfrac14 = 0.3 \cdot \tfrac12 = 0.15 @@ flows balance
+0.6 \cdot \tfrac{1}{12} = 0.1 \cdot \tfrac12 = 0.05 @@ and with the third
+\htmlClass{new}{\text{settled shares } 0.6,\ 0.3,\ 0.1} @@ the chances after the data
+  </pre>
+  <p data-pid="f35670">The share of the walk’s visits to trees holding a grouping is that grouping’s chance after the data, given the model. The model is an input: places can change at different rates, and a place can switch between changing and resting along the tree; a wrong model gives confident wrong shares. Tree-walk technique: <b>to find how sure each grouping is, walk among trees by small rearrangements, accept each by the least of 1 and the ratio of prior times likelihood, and report the share of visited trees that hold the grouping; the shares are only as good as the model of change and the length of the walk.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·bio3.6.1</span><span class="ph understand">understand</span>Why is a swap round an inside link a fair proposal for a walk among trees, and what does the share of visits holding a grouping measure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42bio37">
+  <h2 class="sthead"><span class="stno">42bio37</span>A Population’s Size From the Waits</h2>
+  <p data-pid="9a0e31">Terry has five copies of one gene from deer on an island, with a dated gene tree. Going back, the five lines meet one pair at a time. By 30bio4.1, while k lines remain, the wait to the next meeting averages 4N/(k(k − 1)) generations, so each wait gives a guess of N for its stretch of time.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one guess per wait">
+N \approx \tfrac{w\,k(k - 1)}{4} @@ the average wait, turned round
+k = 5,\ w = 400:\ 2000;\ \ k = 4,\ w = 800:\ 2400 @@ the latest stretches
+\htmlClass{new}{k = 3,\ w = 3000:\ 4500;\ \ k = 2,\ w = 9000:\ 4500} @@ the oldest stretches
+  </pre>
+  <p data-pid="0f3f05">Drawn against time the guesses make steps, larger far back and smaller lately: the deer were once more numerous. Each step rests on one forgetting wait, whose spread width equals its average (30m2), so single steps are rough; neighbouring stretches are pooled, and many genes are used. From here on, the steps are the <i>wait skyline</i>.</p>
+  <p data-pid="a15210">Wait-skyline technique: <b>in a dated gene tree, each wait while k lines remain gives N ≈ w k(k − 1)/4; plotted against time the guesses show how the population’s size changed, roughly, since each rests on one wait; pool stretches and genes to steady them.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·bio3.7.1</span><span class="ph understand">understand</span>How does each wait between meetings in a gene tree give a guess of the population’s size, and why is one such guess rough?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42bio38">
+  <h2 class="sthead"><span class="stno">42bio38</span>Moves to Watch Out For</h2>
+  <p data-pid="01c7e7">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the gene tree disagrees, so the kinds’ tree is wrong}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with a short shared time many gene trees disagree by chance (42bio31)
+\text{a gene tree disagrees, so copies were made and lost}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; unsorting may explain it with no copy (42bio32)
+\text{more places, so surer of the true tree}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; look-alikes on long links win more surely with more places (42bio33)
+\text{twice the share differing, twice as long ago}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the share flattens near three quarters (42bio34)
+\text{one point per kind on the fitted line}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; kinds share history; use one difference per split (42bio35)
+\text{the walk’s share is the chance, whatever the model}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the share is the chance given the model (42bio36)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·bio3.8.1</span><span class="ph understand">understand</span>Which move above trusts more data to fix an error that more data make worse, and what would fix it instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·bio3.9.1</span><span class="tagq">do</span>Choose a shared time for three kinds, find the share of gene trees of each shape, and read the shared time back from the share that disagrees.</div>
+  <div class="chq"><span class="chid">42·bio3.9.2</span><span class="tagq">make</span>Make a four-kind tree with two long links on separate sides, choose the chances of change, and find how short the inside link must be for the fewest changes to choose the wrong tree.</div>
+  <div class="chq"><span class="chid">42·bio3.9.3</span><span class="tagq">converse</span>A short shared time makes many gene trees disagree. Decide whether many disagreeing gene trees prove a short shared time, and say what else could cause them.</div>
+  <div class="chq"><span class="chid">42·bio3.9.4</span><span class="tagq">edge</span>Say what the differences between sisters give when two sister kinds have exactly the same values, and what happens to the fit when a link has length near zero.</div>
+  <div class="chq"><span class="chid">42·bio3.9.5</span><span class="tagq">open</span>For many kinds, the most common gene tree can differ from the tree of kinds. Say how you would find for which trees of kinds this happens, and what it would mean for building a tree by votes of gene trees.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42bio2.html">← 42·bio2 · how do you find the tree with the fewest changes?</a><a href="r42bio4.html">42·bio4 · who passes what to whom? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="e80e5b">An unsorted gene tree is <b>incomplete lineage sorting</b> (ILS), described by the <b>multispecies coalescent</b>, and (2/3)e^(−t) is its chance for three kinds; disagreement between the cell’s power-house DNA, the <b>mitochondrial DNA</b>, and the rest is <b>cytonuclear discordance</b>; passing DNA between kinds is <b>introgression</b>. Fitting a gene tree into a tree of kinds is <b>phylogenetic reconciliation</b>, by the <b>lowest common ancestor</b> mapping, counting <b>duplications</b> and <b>losses</b>. Long branches drawn together is <b>long branch attraction</b>; a look-alike is <b>homoplasy</b>; a worn-out gene shows <b>saturation</b>, and the four-letter correction is the <b>Jukes and Cantor</b> distance. Sister differences are <b>phylogenetically independent contrasts</b>, part of the <b>comparative method</b>. The walk is <b>Bayesian inference in phylogeny</b> by <b>Markov chain Monte Carlo</b>; the shares are <b>posterior probabilities</b> of <b>clades</b>; rates varying across places are <b>gamma-distributed rate heterogeneity</b>, and switching between changing and resting is the <b>covarion</b> model. The wait skyline is the <b>skyline plot</b>, and its smoothed form the <b>Bayesian skyline</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="2dac79">John Kingman described lines meeting back in time in 1982; Pekka Pamilo and Masatoshi Nei gave the chances of gene trees in kinds in 1988, and Wayne Maddison set out gene trees in species trees in 1997. Morris Goodman and colleagues fitted gene trees into trees of kinds in 1979, and Roderic Page made it a recipe in 1994. Aylwyn Scally and colleagues found about 30% of the human, chimpanzee and gorilla genome unsorted in 2012. Joseph Felsenstein showed long branch attraction in 1978 and gave independent contrasts in 1985. Thomas Jukes and Charles Cantor gave their correction in 1969; Walter Fitch and Etan Markowitz proposed the covarion idea in 1970, and Ziheng Yang rates varying by a gamma pattern in 1994. Bruce Rannala and Ziheng Yang, Bob Mau and Michael Newton, and Shuying Li introduced Bayesian trees around 1996 and 1997, and John Huelsenbeck and Fredrik Ronquist released MrBayes in 2001. Oliver Pybus, Andrew Rambaut and Paul Harvey gave the skyline plot in 2000, and Alexei Drummond and colleagues the Bayesian skyline in 2005.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

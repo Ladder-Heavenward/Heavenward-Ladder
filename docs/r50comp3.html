@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>50·comp3 · How Are Chords Named and Swapped?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r50comp2.html">← 50·comp2 which scales and names do musicians use?</a><a href="r50comp4.html">next: 50·comp4 how does a bass line carry the harmony? →</a></p>
+  <div class="tags"><span class="tag vcls">machine learning and AI</span><span class="tag comp">50·comp3 · computing</span></div>
+  <h1>How Are Chords Named and Swapped?</h1>
+  <p data-pid="09504c">How are chords named and swapped? 50g2 made a chord a set of hours, 50i gave it a job, and 50x walked runs of chords. A player needs more: to read a chord off a page at a glance, to carry a whole song to another key, to choose which octave each note sits in, to lay one chord over another, and to reach outside the key for colour. This page writes chords as symbols by a small grammar, numbers them by their place in the key, spreads them by rule, stacks them, and borrows them from the minor key on the same home.</p>
+  <p class="gesture" data-pid="ef9d24">A chord is a set of hours with a root. Give the root and the shape, and the set follows; give the set, and try each member as the root until a shape fits. Everything else on this page moves that pair about: by a constant, for a new key; by octaves, for a new spread; by a union, for a stack; or by swapping the set the key draws on, for a borrowing.</p>
+</header>
+
+<section class="class step" data-step="50comp31">
+  <h2 class="sthead"><span class="stno">50comp31</span>Chord Symbols</h2>
+  <p data-pid="88e10b">Joy plays guitar from a sheet with a tune and letters above it: C, Am, F, G7, and once G/B. She plays each letter as a chord without reading a single note of it.</p>
+  <p data-pid="776b49">The letters follow a fixed grammar. From here on, a chord’s <i>root</i> is the note its shape is counted from. A symbol is a root letter, then a shape mark, then any added notes, then perhaps a slash and a lowest note. Each mark rewrites to hours counted from the root, as 37j’s rewrites turned one form into another, and the root slides them round the clock of twelve (43a).</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>mark</th><th>hours from the root</th><th>note</th></tr>
+    <tr><th>(none)</th><td>0, 4, 7</td><td>major</td></tr>
+    <tr><th>m</th><td>0, 3, 7</td><td>minor</td></tr>
+    <tr><th>dim</th><td>0, 3, 6</td><td>gaps 3, 3</td></tr>
+    <tr><th>aug</th><td>0, 4, 8</td><td>evenly cut (50j3)</td></tr>
+    <tr><th>sus4</th><td>0, 5, 7</td><td>fourth for third</td></tr>
+    <tr><th>7 / maj7 / 6</th><td>add 10 / add 11 / add 9</td><td>an added note</td></tr>
+    <tr><th>m7♭5</th><td>0, 3, 6, 10</td><td></td></tr>
+    <tr><th>/X</th><td>X is the lowest note</td><td>the slash</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s symbols">
+G7:\ 7 + \{0,4,7,10\} = \{7,11,2,5\} @@ way back with its added note (50j1)
+Dm7\flat5:\ 2 + \{0,3,6,10\} = \{2,5,8,0\} @@ 
+G/B:\ \{7,11,2\},\ 11 \text{ lowest} @@ the lowest note decides (50i4)
+\htmlClass{new}{\{9,0,4,7\}:\ Am7 \text{ or } C6} @@ one set, two names
+  </pre>
+  <p data-pid="e86f21">Chord-symbol technique: <b>a chord symbol rewrites to a set of hours by adding its root to the hours its shape mark and added notes stand for, on the clock of twelve; to name a set, try each member as root, take it away from every hour, and look for the result among the shapes; a set may fit two roots, and a slash names the lowest note, not the root.</b> A sheet of tune and symbols, and a sheet of symbols in bars alone, are the two usual forms.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·comp3.1.1</span><span class="ph understand">understand</span>How does a chord symbol rewrite to a set of notes, and how is a symbol found for a given set?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50comp32">
+  <h2 class="sthead"><span class="stno">50comp32</span>Chords by Place Number</h2>
+  <p data-pid="c4d391">Evita’s band plays a song in the key with home at 7, and the singer wants it lower, with home at 2. Evita’s chart does not say G, D, Em, C. It says 1, 5, 6m, 4: each chord by the place of its root counted up from home (50e1).</p>
+  <p data-pid="f7b2fb">From here on, a chord’s <i>place number</i> is the place of its root counted from home, with the shape added when it is not the key’s own. Roman numerals do the same job, upper case for major and lower case for minor: I, V, vi, IV. 50i1’s three jobs are I, IV and V, and 50x2’s borrowed way-back is written V of V.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>place</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr>
+    <tr><th>hours above home</th><td>0</td><td>2</td><td>4</td><td>5</td><td>7</td><td>9</td><td>11</td></tr>
+    <tr><th>chord in a major key</th><td>I</td><td>ii</td><td>iii</td><td>IV</td><td>V</td><td>vi</td><td>vii°</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: one chart, two keys">
+\text{home } 7:\ 7,\ 7+7,\ 7+9,\ 7+5 @@ places 1, 5, 6, 4
+= 7, 2, 4, 0 = G,\ D,\ Em,\ C @@ on the clock of twelve
+\text{home } 2:\ 2, 9, 11, 7 @@ add 2 instead
+\htmlClass{new}{= D,\ A,\ Bm,\ G} @@ the chart did not change
+  </pre>
+  <p data-pid="c0f732">Place-number technique: <b>write each chord by the place of its root counted from home, so a song is written once for all twelve keys; to play it in a key, add that key’s home to each root’s hours on the clock of twelve; to move it, add one constant to every root.</b> It is 50o2’s slide up or down, done on the names.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·comp3.2.1</span><span class="ph understand">understand</span>Why does writing chords by their place in the key let one chart serve every key, and how is it played in a chosen key?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50comp33">
+  <h2 class="sthead"><span class="stno">50comp33</span>Spreading a Chord</h2>
+  <p data-pid="d2bd73">Claire arranges the chord 0, 4, 7, 11 for four singers, with the tune on 11 at the top. Packed, every note sits within one octave under the tune. Then she takes the second note from the top and drops it an octave, and the chord opens out.</p>
+  <p data-pid="a3642e">Count pitches in hours from C4 as 0, up and down without folding on the clock. From here on, a <i>spread</i> of a chord is a choice of octave for each of its notes, with its set of classes kept. A packed spread sits within one octave; an open spread leaves gaps a note of the chord could fill.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s two spreads">
+\text{packed: } 0,\ 4,\ 7,\ 11 @@ within an octave under the tune
+\text{second from top: } 7 \to 7 - 12 = -5 @@ dropped an octave
+\htmlClass{new}{\text{open: } {-5},\ 0,\ 4,\ 11} @@ the same classes, wider below
+  </pre>
+  <p data-pid="71fc41">Dropping the second voice from the top keeps the tune on top and puts the wide gap at the bottom, as 50h4’s wide below, close above asks. A third rule harmonises a tune in packed chords: double the tune an octave below and pack the chord between the two, so every tune note gets its own chord and the hands move as one block.</p>
+  <p data-pid="d2fdf7">Spread technique: <b>keep a chord’s set of classes and choose an octave for each note by a stated rule: packed under the tune, the second voice from the top dropped an octave, or the tune doubled an octave below with the chord packed between; each rule moves notes only by whole octaves, so the chord’s symbol does not change, and only the choice of lowest note changes how firmly it does its job (50i4).</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·comp3.3.1</span><span class="ph understand">understand</span>What stays the same and what changes when a chord is spread, and what does the rule of dropping the second voice from the top achieve?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50comp34">
+  <h2 class="sthead"><span class="stno">50comp34</span>Two Chords at Once</h2>
+  <p data-pid="6160cc">Randy plays a C major chord with his left hand and a D major chord with his right. The sound is one chord, brighter than either.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s stack">
+\{0,4,7\} \cup \{2,6,9\} @@ left hand, right hand
+= \{0,2,4,6,7,9\} @@ the union on the clock
+2, 6, 9 \text{ above } 0 @@ ninth, raised eleventh, thirteenth
+\htmlClass{new}{C \text{ major with } 9,\ \sharp 11,\ 13} @@ one chord over C
+  </pre>
+  <p data-pid="539f4e">From here on, a <i>stack</i> is one chord laid over another and heard as one, named over the lower root. Its extra notes take numbers past the octave, since a number counts letters (50comp23): a second an octave up is a ninth, a fourth an eleventh, a sixth a thirteenth.</p>
+  <p data-pid="3af862">Run it the other way. Mike holds C7, 0, 4, 7, 10, in his left hand and wants the colour notes 2, 6 and 9 on top. He looks for a major or minor chord whose set is just those notes: D major. If he wants 8, 3 and 0 instead, A♭ major gives them. Two major chords six hours apart make one famous stack, every note of one a gap of six from a note of the other.</p>
+  <p data-pid="d1496d">Stack technique: <b>lay one three-note chord over another, take the union of their sets on the clock of twelve, and name the result as one chord over the lower root, its extra notes numbered past the octave; to colour a given chord, search the twenty-four major and minor chords (50x1) for one whose set holds the wanted notes.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·comp3.4.1</span><span class="ph understand">understand</span>How is a stack of two chords named as one chord, and how is the upper chord chosen to supply wanted notes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50comp35">
+  <h2 class="sthead"><span class="stno">50comp35</span>Chords Borrowed From Outside the Key</h2>
+  <p data-pid="baca74">Jean’s song is in the major key with home at 0. Near the end she plays the away chord as minor, 5, 8, 0, in place of 5, 9, 0, and then home. The minor chord is not in her key. It is in the minor key on the same home.</p>
+  <p data-pid="a3ea29">A key is a set with a home (50e2). Keep the home and swap the set for the minor one, 0, 2, 3, 5, 7, 8, 10, and its chords can be borrowed: 5, 8, 0 on place 4, 8, 0, 3 on the lowered sixth, 10, 2, 5 on the lowered seventh. Two more chords reach outside both sets: a major chord on the lowered second place, 1, 5, 8, and a chord that sets the lowered sixth against the raised fourth, 8, 0, 6. In each, the notes from outside the key sit one hour from notes of the chord that follows, and move to them by that hour.</p>
+  <pre class="lines" data-k="ember" data-label="this page: each borrowing and where it goes">
+5, 8, 0 \to 0, 4, 7 @@ borrowed away chord, then home
+0 \to 0,\ 8 \to 7,\ 5 \to 4 @@ one holds, two fall one hour
+1, 5, 8 \to 7, 11, 2 @@ lowered second, then way back
+8 \to 7 @@ falls one hour
+8, 0, 6 \to 7, 11, 7 @@ lowered sixth, raised fourth
+\htmlClass{new}{8 \to 7,\ 6 \to 7} @@ one hour each, opposite ways
+  </pre>
+  <p data-pid="45e8d2">Borrowing technique: <b>keep the key’s home and take a chord from the minor key on the same home, or build a major chord on the lowered second place, or set the lowered sixth against the raised fourth; the notes from outside the key then sit one hour from notes of the next chord and move to them by that hour.</b> The chord on the lowered second is usually spread with its own third lowest. From 8 up to 6 is ten hours: by letters an augmented sixth, the same sound as a minor seventh under another name (50comp23). An older use of “sixth chord” names any chord heard with a third and a sixth above its lowest note, and the symbol C6 adds the sixth place.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·comp3.5.1</span><span class="ph understand">understand</span>What is a borrowed chord borrowed from, and how do the notes from outside the key move into the chord that follows?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50comp36">
+  <h2 class="sthead"><span class="stno">50comp36</span>Moves to Watch Out For</h2>
+  <p data-pid="dc37a8">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{G/B is a chord built on B}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the slash names the lowest note; the root is still G (50comp31)
+\text{one set, so one name}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a set may fit two roots, as Am7 and C6 do (50comp31)
+\text{new key, so new place numbers}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the numbers stay; add the new home to every root (50comp32)
+\text{a voice dropped an octave makes a new chord}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; octave moves keep every class, so the symbol stays (50comp33)
+\text{D major over C is two chords}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a stack is heard as one, named over the lower root (50comp34)
+\text{a borrowed chord is a wrong note}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it comes from the minor key on the same home, and its outside notes move by one hour (50comp35)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·comp3.6.1</span><span class="ph understand">understand</span>Which move above takes the lowest note for the root, and how does a chord symbol mark each of them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">50·comp3.7.1</span><span class="tagq">do</span>Decode a symbol with a minor shape, an added note and a slash into its hours, and say which hour is lowest and which is the root.</div>
+  <div class="chq"><span class="chid">50·comp3.7.2</span><span class="tagq">make</span>Make a short chart in place numbers that uses one borrowed chord, play it in two keys, and mark the hour each borrowed note moves by.</div>
+  <div class="chq"><span class="chid">50·comp3.7.3</span><span class="tagq">converse</span>Every chord symbol rewrites to exactly one set of hours. Decide whether every set rewrites back to exactly one symbol, and say what extra rule would make it so.</div>
+  <div class="chq"><span class="chid">50·comp3.7.4</span><span class="tagq">edge</span>Find a stack of two three-note chords whose union has fewer than six notes, and say what that does to its name.</div>
+  <div class="chq"><span class="chid">50·comp3.7.5</span><span class="tagq">open</span>Players disagree on which name a set should get when two roots fit. Propose a rule that picks one, test it on several songs, and say what music it would get wrong.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r50comp2.html">← 50·comp2 · which scales and names do musicians use?</a><a href="r50comp4.html">50·comp4 · how does a bass line carry the harmony? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="7c9305">Chord symbols are <b>chord notation</b> or <b>chord names</b>; a slash for the lowest note makes a <b>slash chord</b>; tune and symbols together are a <b>lead sheet</b>, and symbols in bars a <b>chord chart</b>. Place numbers in Roman numerals are <b>Roman numeral analysis</b>, and in plain numerals the <b>Nashville Number System</b>; V of V is a <b>secondary dominant</b>. A packed spread is <b>close position</b> or <b>close harmony</b>, an open one <b>open position</b>, and any spread a <b>voicing</b>; dropping the second voice from the top is a <b>drop 2 voicing</b>; the tune doubled with the chord packed between is <b>block chords</b> or <b>locked hands</b>. A piano figure in which the hands take turns to sound octaves is called <b>blind octaves</b>. A stack is a <b>polychord</b>, written with a line between the two chords; the colouring chord over a seventh chord is an <b>upper structure</b> triad; the two majors six hours apart make the <b>Petrushka chord</b>, and the <b>Bridge chord</b> is another named stack. Borrowing is <b>modal mixture</b> and the chord a <b>borrowed chord</b>; the borrowed minor away chord then home is the <b>minor plagal cadence</b>; the major chord on the lowered second is the <b>Neapolitan chord</b>, spread with its third lowest the <b>Neapolitan sixth</b>; the lowered sixth against the raised fourth makes an <b>augmented sixth chord</b>, the three-note form the <b>Italian sixth</b>, with <b>French</b> and <b>German</b> four-note forms. A chord with its third lowest is a <b>sixth chord</b> in the older sense, or <b>first inversion</b>; C6 is an <b>added sixth chord</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="42d96d">Georg Joseph Vogler used Roman numerals for chord roots in 1776, and Gottfried Weber made them standard in his treatise of 1817 to 1821. Neal Matthews Jr. of the Jordanaires devised the Nashville numbers in the late 1950s, and Chas Williams published a guide to them in 1988. Milt Buckner played block chords in the 1940s and George Shearing made locked hands famous soon after. Igor Stravinsky stacked C major and F♯ major in Petrushka in 1911. The Neapolitan chord is named for opera composers of Naples around 1700, Alessandro Scarlatti among them. Frank Bridge, an English composer of the early 1900s, gave his name to the Bridge chord.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>41·comp4 · What Else Can Grammars and Small Machines Recognise?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r41comp3.html">← 41·comp3 what can no program ever decide?</a><a href="r41comp5.html">next: 41·comp5 can a program write, run or rewrite another? →</a></p>
+  <div class="tags"><span class="tag vcls">theory of computing</span><span class="tag comp">41·comp4 · computing</span></div>
+  <h1>What Else Can Grammars and Small Machines Recognise?</h1>
+  <p data-pid="450f68">What else can grammars and small machines recognise? 12·comp sorted grammars into four families, and 41g gave the second family a stack machine and a two-loop test. This page puts a grammar of the second family to work. It tidies the grammar into a fixed shape without changing its sentences, then decides whether a string is a sentence by filling a triangle of small answers, or by a stack that forks and shares its common part. It counts letters alone and finds that, so counted, the second family looks like the first. Then it lets the machines with no memory read runs that never end, and trees in place of strings.</p>
+  <p class="gesture" data-pid="045737">Put the grammar in a tidy shape first: then every tree has a known size, and a table can be filled from short pieces to long ones. When a choice cannot be made yet, make both and share what they have in common. To prove a set is outside a family, look for the cheapest thing every member of the family keeps, such as its letter counts. And when a run never ends, ask what it does again and again, not where it stops.</p>
+</header>
+
+<section class="class step" data-step="41comp41">
+  <h2 class="sthead"><span class="stno">41comp41</span>Tidying a Grammar</h2>
+  <p data-pid="c5954a">Evita writes a grammar for the sums her calculator reads, with x for a number, + for adding, and brackets. E is the start placeholder. Each line is one of 12·comp2’s techniques; on this page they are called rules.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s grammar">
+E \to E + T \mid T @@ a sum, or one term
+T \to (E) \mid x @@ a bracketed sum, or a number
+  </pre>
+  <p data-pid="c5997e">She tidies it in moves, each keeping the sentences. A rule E → T with one placeholder alone on the right is replaced by T’s right sides. A rule whose placeholder never ends in letters, or is never reached from E, is dropped. A rule A → ε is removed by adding copies of each rule with A left out. Then each letter in a long right side gets a placeholder of its own, and each right side longer than two is split in a chain.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the tidy form">
+E \to E\,X \mid L\,Y \mid x @@ E → T replaced
+X \to P\,T,\ \ Y \to E\,R @@ long sides split
+T \to L\,Y \mid x @@ 
+\htmlClass{new}{P \to +,\ \ L \to (,\ \ R \to )} @@ one letter each
+  </pre>
+  <p data-pid="b7f569">Now every rule is two placeholders or one letter. A sentence of n letters has a tree with n letter rules and n − 1 rules that split in two. Two other shapes matter. E → E + T calls E first and eats nothing, so a reader that follows rules from the top loops for ever; it is rewritten E → T E′ and E′ → + T E′ or ε, which makes the same sentences. And a grammar is two-faced when one sentence has two trees: E → E + E or x gives x + x + x two ways. That is found by showing one such sentence; no machine decides it for every grammar, by the matching puzzle of 41comp34.</p>
+  <p data-pid="8c11b5">Tidy-form technique: <b>every grammar of the second family can be rewritten, by moves that keep its sentences, the empty string aside, into a form where each rule is a placeholder making two placeholders or one letter, so every sentence of n letters has a tree with 2n − 1 rules; a rule that calls its own placeholder first can be turned to call it last, and a form where every rule starts with a letter can also be reached.</b> Whether a grammar is two-faced is not decided.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·comp4.1.1</span><span class="ph understand">understand</span>What does each tidying move do to a grammar of the second family, and why does the tidy form fix the size of every sentence’s tree?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41comp42">
+  <h2 class="sthead"><span class="stno">41comp42</span>Filling a Triangle</h2>
+  <p data-pid="325486">Evita’s calculator must decide whether x + x is a sentence. With the tidy form, a piece of the string is made by a placeholder A exactly when some rule A → B C fits a cut of the piece into a left part made by B and a right part made by C. Short pieces are settled first, as 39o filled its tables.</p>
+  <pre class="lines" data-k="ember" data-label="this page: x + x, one row per length">
+\text{length } 1:\ \{E, T\},\ \{P\},\ \{E, T\} @@ one letter rules
+\text{length } 2:\ x{+}:\ \text{none};\ \ {+}x:\ \{X\} @@ X → P T
+\text{length } 3:\ x \mid {+}x:\ E\,X @@ E → E X fits
+\htmlClass{new}{E \text{ makes the whole: a sentence}} @@ 
+  </pre>
+  <p data-pid="35d2e7">For a string of n letters there are about n² pieces, each with fewer than n cuts, and each cut tries each rule: about n³ times the size of the grammar, by 39q1’s loops inside loops. A second way needs no tidy form. It reads left to right and keeps, at each place, the rules it may be part way through, with a mark at the point reached; it fills one column per letter and is quicker when the grammar is not two-faced.</p>
+  <p data-pid="37e24a">The same triangle gives chances. Give each rule a chance, the chances of one placeholder’s rules adding to one (30f). Then a cell holds, for each placeholder, the chance it makes that piece: over every cut and rule, add the products of the rule’s chance and the two parts’ chances. Learning the chances themselves from sentences is carried by rung 49.</p>
+  <p data-pid="366787">Triangle technique: <b>with a grammar in tidy form, fill a triangle whose cell for each piece of the string lists the placeholders that make it, from pieces of one letter up, a placeholder entering when one of its two-placeholder rules fits some cut of the piece into two shorter listed parts; the string is a sentence exactly when the start placeholder is in the top cell, after about n³ steps, and with sums of products in place of lists the cell gives the chance of each piece.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·comp4.2.1</span><span class="ph understand">understand</span>How does a triangle of pieces decide whether a string is a sentence, and why does the tidy form make each cell depend only on shorter pieces?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41comp43">
+  <h2 class="sthead"><span class="stno">41comp43</span>A Stack That Forks</h2>
+  <p data-pid="0ef733">Sarah’s phone reads sums with E → E + E or x, a two-faced grammar, by a stack reader of 41g3’s kind. It shifts each letter onto the stack, and when the top matches a rule’s right side it may reduce: take those marks off and put the placeholder on. After x + x it holds E + E, and the next letter is +. It may reduce now, adding the first two first, or shift and wait. Either may be right.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two readings at once">
+\text{stack } E + E,\ \text{next } + @@ 
+\text{reduce, then shift: } E\,+ @@ (x + x) + …
+\text{shift: } E + E\,+ @@ x + (x + …)
+\htmlClass{new}{\text{one graph: the bottom } E \text{ stored once}} @@ two tops share it
+  </pre>
+  <p data-pid="7a8bdf">From here on, a <i>forked stack</i> keeps every stack the reader might hold as one graph: each entry points to the entry below it, and an entry below several tops is stored once. At each letter every top moves on; tops that reach the same state at the same place merge into one node. Each node is fixed by a state and a place, so there are at most that many nodes, however many readings there are.</p>
+  <p data-pid="eb6f00">Forked-stack technique: <b>when a stack reader may take two moves, take both, keeping all the stacks as one graph in which shared lower parts are stored once and tops with the same state at the same place are merged; then every reading of a two-faced sentence is followed in step, and the work grows as a power of the length instead of doubling at each fork.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·comp4.3.1</span><span class="ph understand">understand</span>Why does a reader that forks its stack not double its work at every fork, and what is shared and what is merged?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41comp44">
+  <h2 class="sthead"><span class="stno">41comp44</span>Counting Letters Only</h2>
+  <p data-pid="e7bb1a">Joy counts letters. For a set of strings over a and b she keeps only the pair of counts of each member. aⁿbⁿ, in the second family and no pattern (41g4), gives the pairs (n, n). The pattern of (ab) repeated gives the same pairs. So, counted, the two cannot be told apart.</p>
+  <pre class="lines" data-k="ember" data-label="this page: counts of two sets">
+a^nb^n:\ (0, 0) + k\,(1, 1) @@ k = n
+(ab)^k:\ (0, 0) + k\,(1, 1) @@ the same counts
+\text{a start list plus multiples of step lists} @@ one piece
+\htmlClass{new}{\text{finitely many pieces}} @@ every second-family set
+  </pre>
+  <p data-pid="abb82f">That is no accident. In 41g3’s proof, cutting a tree at a placeholder repeated on a path pumps v and y together, and each pump adds the fixed count list of v and y wherever it happens. Gathering these step lists over all the trees gives finitely many starts with finitely many steps each (the full proof is held in trust). And any such union is the count of some pattern: run each step’s letters in a loop.</p>
+  <pre class="lines" data-k="ember" data-label="this page: lengths that are squares">
+a^{m}:\ m \text{ a square} @@ one letter: counts are lengths
+\text{gaps } 3, 5, 7, \ldots @@ between squares, growing
+\text{a finite union: gaps repeat in the end} @@ with period the steps
+\htmlClass{new}{\text{in no grammar of the second family}} @@ 
+  </pre>
+  <p data-pid="710d3a">Letter-count technique: <b>the count lists of the members of a second-family set are a finite union of sets, each a start list plus every whole-number combination of a few step lists, and every such union is the count lists of some pattern; so a set whose count lists are not of that form, such as lengths that grow by ever larger gaps, is in no grammar of the second family.</b> The test is blind to order: aⁿbⁿcⁿ has counts of the right form, and 41g3’s two loops are needed for it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·comp4.4.1</span><span class="ph understand">understand</span>What survives of a second-family set when only its letter counts are kept, and why does that test miss sets whose trouble is the order of the letters?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41comp45">
+  <h2 class="sthead"><span class="stno">41comp45</span>Runs That Never End</h2>
+  <p data-pid="5e5441">Terry checks the controller of a crossing light. It never stops, so asking whether it ends in a good state means nothing. The rule is that the side road gets green again and again, for ever. Write g for a turn with the side road green and r for one without. A run is a string of g and r that never ends.</p>
+  <p data-pid="17c4a6">A machine with no memory can read it, with a new way to accept: some states are marked, and an endless run is accepted when it passes a marked state endlessly often.</p>
+  <pre class="lines" data-k="ember" data-label="this page: green again and again">
+\text{states } p, q;\ g \to q,\ r \to p;\ q \text{ marked} @@ 
+grgrgr\cdots:\ q \text{ endlessly often} @@ accepted
+grrrr\cdots:\ q \text{ once} @@ refused
+\htmlClass{new}{\text{accepted} \iff \text{endlessly many } g} @@ 
+  </pre>
+  <p data-pid="e56582">To check the controller, Terry builds a guessing machine for the denial of the rule, “from some turn on, never g”: it waits, guesses the turn, and from then refuses g. He runs it beside the controller as pairs, as 41g1 did. The controller breaks the rule exactly when the pair machine accepts some endless run, and that is a finite search: a path from the start to a marked state, and a loop from that state back to itself, a lasso.</p>
+  <p data-pid="e0f129">Endless-run technique: <b>a machine with no memory accepts an endless run when the run passes a marked state endlessly often; such machines join by and, or and not, and whether one accepts any endless run is decided, since it does exactly when a marked state is reached from the start and lies on a loop; so a system’s endless runs are checked against a rule by building a machine for the rule’s denial, running it beside the system, and searching the pair for a lasso.</b> Guessing cannot be removed by 38logic2’s sets of states here: some rules need it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·comp4.5.1</span><span class="ph understand">understand</span>How does a machine with no memory accept a run that never ends, and why does a lasso through a marked state settle whether it accepts any?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41comp46">
+  <h2 class="sthead"><span class="stno">41comp46</span>Machines That Read Trees</h2>
+  <p data-pid="1dd8d1">Jean’s spreadsheet holds a condition as a tree (40i): leaves true or false, nodes and or or. A machine reads it from the leaves up. Each leaf gets a state from its letter; each node gets a state from its own label and its children’s states, by a finite table. The tree is accepted when the top state is accepting.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a tree read from the leaves up">
+\text{states: } T, F @@ the value so far
+\text{and}(T, F) \to F,\ \ \text{or}(F, T) \to T @@ rows of the table
+\text{or}(\text{and}(T, F),\ T) \to \text{or}(F, T) @@ 
+\htmlClass{new}{\to T:\ \text{accepted}} @@ 
+  </pre>
+  <p data-pid="b8f550">The trees of 41g3’s building are of this kind: a tree machine whose states are placeholders checks that each node and its children fit a rule. So a second-family set is the set of strings read along the feet of the trees of a tree pattern. Tree patterns join by and, or and not, as 41g1’s did, and whether one accepts any tree is decided by marking, from the leaves up, every state some tree can reach.</p>
+  <p data-pid="dae9b8">Tree-machine technique: <b>a machine with finitely many states reads a tree from the leaves up, giving each node a state from its label and its children’s states; the tree sets it checks join by and, or and not, and whether it accepts any tree is decided by marking the reachable states from the leaves up; the strings along the feet of a tree pattern’s trees are exactly the second-family sets.</b> Machines on endless trees, which join the last two footings, are carried by later study.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·comp4.6.1</span><span class="ph understand">understand</span>How does a machine read a tree from the leaves up, and why is it decided whether such a machine accepts any tree at all?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41comp47">
+  <h2 class="sthead"><span class="stno">41comp47</span>Moves to Watch Out For</h2>
+  <p data-pid="0d32e8">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{tidying changes which strings are sentences}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; each move keeps the sentences, the empty string aside (41comp41)
+\text{a top cell without the start, so try another cut}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; every cut is tried in filling the cell; the top cell is the answer (41comp42)
+\text{every fork doubles the reader’s stacks}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; shared parts stored once, equal tops merged: nodes at most states times places (41comp43)
+a^nb^nc^n \text{ fails the count test}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; its counts are a start plus multiples; only the two loops catch it (41comp44)
+\text{the run ends in a marked state, so accepted}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; an endless run has no end; it must pass a marked state endlessly often (41comp45)
+\text{a tree machine reads from the top down, one path}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; each node’s state needs all its children: from the leaves up (41comp46)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·comp4.7.1</span><span class="ph understand">understand</span>Which move above uses a test that keeps only letter counts on a set whose trouble lies in the order of its letters, and what catches such a set instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">41·comp4.8.1</span><span class="tagq">do</span>Take a grammar of the second family with a rule that calls its own placeholder first, tidy it into the form with two placeholders or one letter, and fill the triangle for a short string.</div>
+  <div class="chq"><span class="chid">41·comp4.8.2</span><span class="tagq">make</span>Make a machine with marked states that accepts the endless runs in which a chosen letter appears only finitely often, and say why it must guess.</div>
+  <div class="chq"><span class="chid">41·comp4.8.3</span><span class="tagq">converse</span>Every second-family set has letter counts of some pattern. Turn it round: decide whether every set whose letter counts are those of a pattern is in the second family, and give a reason.</div>
+  <div class="chq"><span class="chid">41·comp4.8.4</span><span class="tagq">edge</span>Say what the triangle does on a string of one letter, and what changes in the tidy form if the empty string is a sentence.</div>
+  <div class="chq"><span class="chid">41·comp4.8.5</span><span class="tagq">open</span>Filling the triangle takes a power of the length near the cube, and faster table products can lower it. Say what you would try to learn how low it can go, and why the question is hard.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r41comp3.html">← 41·comp3 · what can no program ever decide?</a><a href="r41comp5.html">41·comp5 · can a program write, run or rewrite another? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="18df46">The tidy form is <b>Chomsky normal form</b>; the form where every rule starts with a letter is <b>Greibach normal form</b>; placeholders that never end in letters or are never reached are <b>useless symbols</b>; E → T is a <b>unit production</b>, A → ε an <b>ε-production</b>, and rewriting a rule that calls itself first is <b>removing left recursion</b>. A two-faced grammar is <b>ambiguous</b>, and that ambiguity is undecidable is shown from the <b>Post correspondence problem</b>. The triangle is the <b>CYK algorithm</b> (Cocke, Younger, Kasami), a <b>chart parser</b>; the left-to-right way with marked rules is the <b>Earley parser</b>, its marked rules <b>dotted items</b>; grammars with chances are <b>probabilistic context-free grammars</b>, the cell values <b>inside probabilities</b>, and learning them the <b>inside-outside algorithm</b>. The forked stack is a <b>graph-structured stack</b>, the reader a <b>generalised LR</b> (GLR) parser, and shift and reduce its two moves. The count lists are <b>Parikh vectors</b>, the unions <b>semilinear sets</b>, and the technique <b>Parikh’s result</b>. Machines on endless runs are <b>Büchi automata</b>, the rule <b>Büchi acceptance</b>, the search a check for a <b>lasso</b>, and the whole method <b>automata-theoretic model checking</b> of <b>linear temporal logic</b>. Machines on trees are <b>bottom-up tree automata</b>, their sets <b>regular tree languages</b>, and on endless trees <b>Rabin automata</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="61468e">Noam Chomsky gave the normal form in 1959 and Sheila Greibach hers in 1965. The triangle was found apart by John Cocke, Daniel Younger and Tadao Kasami in the 1960s; Jay Earley gave his parser in 1968. James Baker gave the inside-outside method in 1979. Masaru Tomita made the forked-stack reader practical in the mid 1980s, after Bernard Lang’s earlier work. Rohit Parikh proved the count result in 1961, published in 1966. J. Richard Büchi gave machines on endless runs in 1962; James Thatcher, Jesse Wright and John Doner machines on trees around 1968; Michael Rabin machines on endless trees in 1969. Amir Pnueli brought temporal logic to programs in 1977, and Moshe Vardi and Pierre Wolper the check by machines in 1986.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

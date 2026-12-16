@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·math3 · How Big Can a Family Be Without a Forbidden Pattern?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42math2.html">← 42·math2 how are special graphs built and recognised?</a><a href="r42math4.html">next: 42·math4 how can a determinant count trees and tilings? →</a></p>
+  <div class="tags"><span class="tag vcls">combinatorics and counting</span><span class="tag math">42·math3 · mathematics</span></div>
+  <h1>How Big Can a Family Be Without a Forbidden Pattern?</h1>
+  <p data-pid="aa51ca">How big can a family be without a forbidden pattern? A list of jobs with none to be done before another, committees none inside another, subsets that all meet, a graph with no square of links, a set of numbers whose sums stay few: each forbids a pattern and asks how large the family can grow. 42j3 answered one such question, a graph with no triangle has at most n²/4 links, and 42e4 matched covers to matchings. This page answers the others by two moves. Count a family along long runs, the full chains of sets or the arrangements round a circle, and see that each run holds few members. Or look at a family’s shadow, the smaller sets it covers, and show that a large family casts a large shadow.</p>
+  <p class="gesture" data-pid="e626a9">Find the runs: lists, each in order, on which the forbidden pattern lets only a few members of the family lie. Count the pairs (member, run) two ways. One way gives the size of the family times the runs through each member; the other gives the number of runs times the few members each can hold. The family can be no larger than the ratio.</p>
+</header>
+
+<section class="class step" data-step="42math31">
+  <h2 class="sthead"><span class="stno">42math31</span>Runs and Spreads</h2>
+  <p data-pid="486eac">Claire bakes a cake and lays the table. Weighing comes before mixing, mixing before baking, baking before cooling, cooling before icing, and the oven must be hot before baking; laying the table waits on nothing. Some jobs can be done at the same time, by different helpers; some must follow one another.</p>
+  <p data-pid="b530a3">From here on, an <i>order</i> on a set of jobs says for some pairs that x comes before y, never x before x, and x before y before z gives x before z. A <i>run</i> is a set of jobs each two of which are in order; a <i>spread</i> is a set of jobs no two of which are in order. A run meets a spread in at most one job.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s jobs">
+\text{weigh, mix, bake, cool, ice} @@ a longest run: five
+\{\text{weigh},\ \text{heat oven},\ \text{lay table}\} @@ a largest spread: three
+\text{rounds: label each job by its longest run ending there} @@ equal labels form a spread
+\htmlClass{new}{5 \text{ rounds},\ 3 \text{ helpers}} @@ neither can be fewer
+  </pre>
+  <p data-pid="09e50a">Round technique: <b>the fewest spreads that cover an order equals its longest run.</b> The labels give that many spreads, since two jobs in order get different labels; and a run needs a different round for each of its jobs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: fewest runs from 42e">
+x \mapsto x^-,\ x^+;\ \ x^- \sim y^+ \text{ when } x \text{ is before } y @@ a two-sided graph
+\text{a matching } M \text{ joins jobs into } n - |M| \text{ runs} @@ each link joins two runs
+\text{largest } |M| = \text{fewest dots } \tau \text{ in a cover} @@ cover-equals-matching (42e4)
+\text{jobs with neither half in the cover: at least } n - \tau @@ no two in order, or a link is uncovered
+\htmlClass{new}{\text{spread} \ge n - \tau = \text{runs} \ge \text{spread}} \quad \blacksquare @@ a run meets a spread once
+  </pre>
+  <p data-pid="858386">Helper technique: <b>the fewest runs that cover a finite order equals its largest spread.</b> So the number of helpers Claire needs, if each follows one run, is the most jobs that could be going on at once.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math3.1.1</span><span class="ph understand">understand</span>What are a run and a spread in an order, and what do the round technique and the helper technique say about covering an order by each?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math32">
+  <h2 class="sthead"><span class="stno">42math32</span>No Committee Inside Another</h2>
+  <p data-pid="426648">Mike’s club of four members sets up committees, with a rule that no committee may hold all the members of another, since the larger would then overrule the smaller on everything. The six pairs of members obey the rule. Can there be seven committees?</p>
+  <p data-pid="3f1dfc">From here on, a <i>full run</i> of subsets of a set of n members is a list ∅, {x₁}, {x₁, x₂}, …, all n, each with one more member. A full run is an arrangement of the n members, so there are n! of them (4k). A set of k members lies on k!(n − k)! of them: its own members first, in any order, then the rest. A full run holds at most one committee, since any two of its sets are one inside the other.</p>
+  <pre class="lines" data-k="ember" data-label="this page: counting committees along full runs">
+\textstyle\sum_{A} |A|!\,(n - |A|)! \le n! @@ no full run holds two
+\textstyle\sum_{A} 1 \big/ \binom{n}{|A|} \le 1 @@ divide by n!
+\binom{n}{|A|} \le \binom{n}{\lfloor n/2 \rfloor} @@ the middle choosing number is largest (4k)
+\htmlClass{new}{\text{committees} \le \binom{n}{\lfloor n/2 \rfloor}:\ \ n = 4 \text{ gives } 6} \quad \blacksquare @@ so not seven
+  </pre>
+  <p data-pid="8f6926">Full-run technique: <b>a family of subsets of an n-member set with none inside another has Σ 1/C(n, |A|) ≤ 1, and so at most C(n, ⌊n/2⌋) members, met by all the subsets of the middle size.</b> The subsets ordered by being inside are an order, and the family is a spread in it; the helper technique says the subsets can be covered by that many runs too.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math3.2.1</span><span class="ph understand">understand</span>What is a full run of subsets, how many full runs pass through a set of a given size, and how does counting committees along full runs bound their number?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math33">
+  <h2 class="sthead"><span class="stno">42math33</span>The Shadow of a Family</h2>
+  <p data-pid="a2bde3">Terry’s tea shop sells gift boxes of three teas. Before a box goes on sale he tastes each pair of its teas together. Each pair in a box is in its shadow. With five boxes on sale, how few pairs can he have tasted?</p>
+  <p data-pid="baecb3">From here on, the <i>shadow</i> of a family of k-member sets is the family of (k − 1)-member sets lying inside some member. Write every m in its <i>cascade</i>: take the largest aₖ with C(aₖ, k) ≤ m, then the largest aₖ₋₁ with C(aₖ₋₁, k − 1) at most what is left, and so on.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s five boxes">
+5 = \binom{4}{3} + \binom{2}{2} @@ the cascade of 5 with k = 3
+\text{shadow} \ge \binom{4}{2} + \binom{2}{1} = 8 @@ drop the bottom of each
+123,\ 124,\ 134,\ 234,\ 125 @@ the first five triples, by largest member
+\htmlClass{new}{\text{pairs: } 12, 13, 14, 23, 24, 34, 15, 25:\ 8} @@ the bound is met
+  </pre>
+  <p data-pid="0f39fa">From here on, the <i>largest-last order</i> puts one set before another when the largest member where they differ is smaller; it begins with all the subsets of {1, …, aₖ}. Shadow technique: <b>if m = C(aₖ, k) + C(aₖ₋₁, k − 1) + ⋯ is the cascade of m, every family of m sets of k members casts a shadow of at least C(aₖ, k − 1) + C(aₖ₋₁, k − 2) + ⋯, and the first m sets in the largest-last order meet it.</b></p>
+  <p data-pid="cbf1e4">The proof squeezes a family: replace a member j by a smaller member i wherever that makes a new set, which never enlarges the shadow, and then argue by induction on k and on the size of the set of members. It is long, and the cellar names it. A rougher form is easier: if m = C(x, k) for a real x, the shadow is at least C(x, k − 1).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math3.3.1</span><span class="ph understand">understand</span>What is the shadow of a family of sets, how is the cascade of a number made, and what lower bound on the shadow does the shadow technique give?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math34">
+  <h2 class="sthead"><span class="stno">42math34</span>Subsets as Dots</h2>
+  <p data-pid="f6ed9b">Evita’s class of five students works in pairs on projects. Two pairs can meet on the same afternoon only if they share no student. The ten pairs, joined when they share no student, are the five-pair graph of 42math25: each pair is joined to three others.</p>
+  <p data-pid="7a856f">From here on, the <i>apart graph</i> K(n, k) has the k-member subsets of n members as dots, joined when they share no member; it has C(n − k, k) links at each dot. The <i>one-swap graph</i> joins two subsets that share all but one member. The apart graph K(2k − 1, k − 1) is the <i>odd graph</i>, the five-pair graph its first interesting case. Doing the same with the spaces of dimension k inside a space (27b), joined when they meet in dimension k − 1, gives a cousin of the one-swap graph.</p>
+  <pre class="lines" data-k="ember" data-label="this page: colouring the apart graph">
+\text{colour a subset by its least member, if } \le n - 2k + 1 @@ subsets with one least member all meet
+\text{the rest lie in the last } 2k - 1 \text{ members} @@ two of them would need 2k
+\htmlClass{new}{n - 2k + 2 \text{ colours are enough}} @@ five pairs: 3 colours
+  </pre>
+  <p data-pid="e80ad0">Fewer colours never suffice, but the proof needs 34math41’s opposite-points technique in many directions, which this ladder does not carry. The largest set of dots with no two joined, a family whose every two members meet, is counted on a circle.</p>
+  <pre class="lines" data-k="ember" data-label="this page: arcs round a circle">
+\text{arrange the } n \text{ members round a circle} @@ (n − 1)! ways
+\text{at most } k \text{ of the } n \text{ arcs of } k \text{ can all meet} @@ n ≥ 2k: arcs meeting a given arc pair off
+\text{each } k\text{-set is an arc in } k!\,(n - k)! \text{ circles} @@ its members together, then the rest
+|F| \cdot k!\,(n - k)! \le k \cdot (n - 1)! @@ count pairs (member, circle) two ways
+\htmlClass{new}{|F| \le \binom{n - 1}{k - 1}} \quad \blacksquare @@ met by all the sets holding one member
+  </pre>
+  <p data-pid="c5edc6">Pairwise-meeting technique: <b>if n ≥ 2k, a family of k-member subsets of n members, every two of which meet, has at most C(n − 1, k − 1) members; and the apart graph K(n, k) can be coloured with n − 2k + 2 colours by least members.</b> For the five-pair graph: at most four pairs pairwise meet, the four that hold one student.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math3.4.1</span><span class="ph understand">understand</span>What are the dots and links of the apart graph and the one-swap graph, how does colouring by least members work, and how does arranging members round a circle bound a family whose every two members meet?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math35">
+  <h2 class="sthead"><span class="stno">42math35</span>No Square of Links</h2>
+  <p data-pid="2a648f">Claire runs a tea tasting with seven tasters and seven teas. To keep comparisons fair, no two tasters may taste the same two teas. Each taster tastes three, and any two tasters share exactly one tea. That makes twenty-one tastings. Can there be more?</p>
+  <p data-pid="87ce76">The rule says the two-sided graph of tasters and teas has no cycle of four links. Count the pairs (taster, two teas that taster tasted). Each pair of teas is tasted together by at most one taster.</p>
+  <pre class="lines" data-k="ember" data-label="this page: no four-cycle, by double counting">
+\textstyle\sum_t \binom{d(t)}{2} \le \binom{n}{2} @@ n teas; each pair of teas once at most
+\textstyle\sum_t d(t)^2 \ge e^2 / n @@ dot-bound (27k), e tastings
+e^2/n - e \le n(n - 1) @@ put together
+e \le \tfrac{n}{2}\big(1 + \sqrt{4n - 3}\big) @@ solve the square equation for e
+\htmlClass{new}{n = 7:\ e \le 21} \quad \blacksquare @@ Claire’s chart meets it
+  </pre>
+  <p data-pid="ce8ec7">Square-free technique: <b>a two-sided graph with n dots on each side and no cycle of four links has at most (n/2)(1 + √(4n − 3)) links, and a graph on n dots with no such cycle has at most (n/4)(1 + √(4n − 3)); forbidding a complete two-sided graph with s and t dots instead gives a bound that grows as n to the power 2 − 1/s.</b> These grow like n√n, far below 42j3’s n²/4 for no triangle.</p>
+  <p data-pid="e30220">From here on, the <i>colour count</i> of a graph is the fewest colours for its dots with joined dots different (42d). Split n dots into r − 1 equal parts and join every two dots in different parts: the colour count is r − 1, so no graph of colour count r sits inside. The forbidden graph’s colour count decides how many links are possible.</p>
+<div class="eqline c6" data-tex="\big(1 - \tfrac{1}{r - 1}\big)\tfrac{n^2}{2} + \text{a small fraction of } n^2"></div>
+  <p data-pid="1c6e01">Colour-count technique: <b>for a fixed graph of colour count r ≥ 3, the most links in a graph on n dots with no copy of it is (1 − 1/(r − 1)) n²/2 up to a part that is small beside n²; and for colour count 2 the share of all pairs heads to 0.</b> 42j3 is the triangle, r = 3. The proof of the upper part is long and the cellar names it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math3.5.1</span><span class="ph understand">understand</span>How does counting pairs of shared neighbours bound the links of a graph with no cycle of four links, and how does the colour count of a forbidden graph decide how many links a graph without it can have?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math36">
+  <h2 class="sthead"><span class="stno">42math36</span>Sums of Sets</h2>
+  <p data-pid="0e6032">Mike’s café lists main dishes and side dishes, and he wants to know how many different totals a meal of one of each can have. Some pairs give the same total. If the mains are A and the sides B, the totals are A + B, every a + b.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the totals">
+A = \{4, 5, 7\},\ B = \{2, 3\} @@ prices in pounds
+A + B = \{6, 7, 8, 9, 10\} @@ 7 twice, as 4 + 3 and 5 + 2
+|A| + |B| - 1 \le |A + B| \le |A|\,|B| @@ rising sums a₁ + b₁, …, a₁ + bₘ, a₂ + bₘ, …
+  </pre>
+  <p data-pid="902d85">The fewest totals come when A and B are evenly spaced with one step. A set whose sums with itself are few is close to such a set. The differences B − C, every b − c, are tied to sums and differences through a third set.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a map that shows the triangle bound">
+\text{for each } x \in B - C \text{ fix one } x = b_x - c_x @@ a choice for each difference
+(a, x) \mapsto (a - c_x,\ a - b_x) \in (A - C) \times (A - B) @@ the map
+(a - c_x) - (a - b_x) = x @@ so x, then b_x, then a, come back
+\htmlClass{new}{|A|\,|B - C| \le |A - B|\,|A - C|} \quad \blacksquare @@ a one-to-one map (9c)
+  </pre>
+  <p data-pid="af9998">Sumset technique: <b>for finite sets of whole numbers, |A| + |B| − 1 ≤ |A + B| ≤ |A||B|; the sums of two different members of A number at least 2|A| − 3; and for any three finite sets, |A||B − C| ≤ |A − B||A − C|, by a one-to-one map from A × (B − C).</b> The rising list of sums proves the first. Leaving out a₁ + a₁ and aₖ + aₖ from the same list, for A + A, gives the second.</p>
+  <p data-pid="2f9364">Two further bounds go the same way, with longer proofs. If |A + A| ≤ K|A|, then adding m copies and taking away n copies of A gives at most K^(m + n)|A| members. And for whole numbers, sums and products cannot both be few: the larger of |A + A| and |A · A| is at least |A| to a power above 1. How far above is not known.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math3.6.1</span><span class="ph understand">understand</span>Why does a finite set of whole numbers added to another have at least one fewer than their sizes together, and how does a one-to-one map prove the triangle bound for differences?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math37">
+  <h2 class="sthead"><span class="stno">42math37</span>Moves to Watch Out For</h2>
+  <p data-pid="987690">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{longest run} = \text{most jobs at once}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the most at once is the largest spread; the longest run counts the fewest rounds (42math31)
+\text{no set inside another: half of all subsets}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; full runs allow only the middle choosing number, six of sixteen for four (42math32)
+\text{five triples cast five pairs}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the cascade of five gives a shadow of at least eight (42math33)
+\text{pairwise meeting: at most } \tbinom{n-1}{k-1} \text{ for every } n\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; only when n ≥ 2k; below that every two subsets meet (42math34)
+\text{no four-cycle, so up to } n^2/4 \text{ links}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; n²/4 is for no triangle; no four-cycle allows about n√n/2 (42math35)
+|A + B| = |A|\,|B| \text{ always}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; totals can repeat; the fewest is |A| + |B| − 1 (42math36)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math3.7.1</span><span class="ph understand">understand</span>Which move above takes the longest run of an order for its largest spread, and which technique ties each of the two to a covering?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·math3.8.1</span><span class="tagq">do</span>Take a small order of your own, find a longest run and a largest spread, and cover it by as few runs as the spread demands.</div>
+  <div class="chq"><span class="chid">42·math3.8.2</span><span class="tagq">make</span>Make a family of subsets of one size in which every two meet but no member lies in all of them, as large as you can, and compare it with the bound of the pairwise-meeting technique.</div>
+  <div class="chq"><span class="chid">42·math3.8.3</span><span class="tagq">converse</span>A family with no set inside another has its full-run sum at most one. Turn it round: decide whether every family whose full-run sum is at most one has no set inside another.</div>
+  <div class="chq"><span class="chid">42·math3.8.4</span><span class="tagq">edge</span>Say what the pairwise-meeting bound gives when the whole set has fewer than twice as many members as each subset, and which step of the circle count breaks there.</div>
+  <div class="chq"><span class="chid">42·math3.8.5</span><span class="tagq">open</span>For a set of whole numbers, its sums of two and its products of two cannot both be few. Say how few each can be on its own, with a set for each, and what is still unknown about how many the larger of the two must have.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42math2.html">← 42·math2 · how are special graphs built and recognised?</a><a href="r42math4.html">42·math4 · how can a determinant count trees and tilings? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="ea14ed">An order is a <b>partial order</b> (a <b>poset</b>), a run a <b>chain</b> and a spread an <b>antichain</b>. The round technique is <b>Mirsky’s result</b> and the helper technique <b>Dilworth’s result</b>. A full run is a <b>maximal chain</b>, the full-run sum the <b>LYM inequality</b> (Lubell, Yamamoto, Meshalkin), and the bound C(n, ⌊n/2⌋) <b>Sperner’s result</b>; a family with no set inside another is a <b>Sperner family</b>. The shadow is the <b>shadow</b>, the cascade the <b>k-cascade</b> or <b>k-binomial representation</b>, the largest-last order the <b>colexicographic order</b>, and the shadow technique the <b>Kruskal-Katona result</b>, with <b>Lovász’s version</b> for C(x, k); squeezing is <b>compression</b> (or shifting). The apart graph is the <b>Kneser graph</b>, the one-swap graph the <b>Johnson graph</b>, the odd graph keeps its name, and the cousin is the <b>Grassmann graph</b>; the pairwise-meeting technique is the <b>Erdős-Ko-Rado result</b>, its family an <b>intersecting family</b>, and the circle count <b>Katona’s circle method</b>. The most links with no copy of a graph is its <b>extremal number</b> or <b>Turán number</b>; the square-free bound is the <b>Kővári-Sós-Turán bound</b> for the <b>Zarankiewicz problem</b>, Claire’s chart the <b>Fano plane</b>, the colour count the <b>chromatic number</b>, the equal-parts graph the <b>Turán graph</b>, and the colour-count technique the <b>Erdős-Stone result</b>. Sums of sets are <b>sumsets</b>; the triangle bound is the <b>Ruzsa triangle inequality</b>, the bound for many copies the <b>Plünnecke-Ruzsa inequality</b>, sums of different members a <b>restricted sumset</b>, and sums against products the <b>sum-product problem</b> of Erdős and Szemerédi.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="32cb33">Emanuel Sperner proved his bound in 1928. Robert Dilworth published his result in 1950 and Leon Mirsky his in 1971. David Lubell (1966), Koichi Yamamoto (1954) and Lev Meshalkin (1963) found the full-run sum independently. Paul Erdős, Chao Ko and Richard Rado proved their result around 1938 and published it in 1961; Gyula Katona gave the circle proof in 1972. Joseph Kruskal (1963) and Gyula Katona (1968) proved the shadow bound. Martin Kneser asked in 1955 for the colour count of his graphs, and László Lovász proved it in 1978. Willem Mantel settled the triangle in 1907 and Pál Turán all complete graphs in 1941; Paul Erdős and Arthur Stone proved their result in 1946. Kazimierz Zarankiewicz posed his problem in 1951, and Tamás Kővári, Vera Sós and Pál Turán bounded it in 1954. Helmut Plünnecke proved his inequality in 1970 and Imre Ruzsa gave the sumset form in 1989; Giorgis Petridis gave a short proof in 2012. Paul Erdős and Endre Szemerédi posed the sum-product problem in 1983.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

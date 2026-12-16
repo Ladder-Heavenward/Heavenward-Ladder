@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>43·math10 · How Often Does a Clock Pattern Repeat?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r43math.html">← 43·math can every pattern of lamps be switched off?</a><a href="r43math11.html">next: 43·math11 what hides in counting partitions? →</a></p>
+  <div class="tags"><span class="tag vcls">number theory</span><span class="tag math">43·math10 · mathematics</span></div>
+  <h1>How Often Does a Clock Pattern Repeat?</h1>
+  <p data-pid="b939f2">How often does a clock pattern repeat? The last digits of 4k20’s list, where each term is the two before added, run through sixty values and start again. A program that keeps squaring on a clock falls into a loop sooner or later. A shuffle repeated over and over brings the deck home, a juggler’s pattern of throws repeats every few beats, and a timetable repeats every hour. This page finds how soon the list repeats on a clock and why on some prime clocks the answer divides p − 1, finds a loop with two walkers and no memory, finds the shuffle that takes longest to come home, tells which lists of throws can be juggled and with how many balls, and sets departures on a clock face so that every connection works.</p>
+  <p class="gesture" data-pid="353d0b">A pattern on a clock repeats because a finite clock has only so many states, and a step that can be run backwards returns to where it began. So ask what the state is, how many states there are, and whether the step can be undone. Then the answers are least common multiples (5h3) and orders (19d5), and a pattern on a product of clocks that share nothing repeats at the least common multiple of its repeats on each.</p>
+</header>
+
+<section class="class step" data-step="43math101">
+  <h2 class="sthead"><span class="stno">43math101</span>How Soon the List Repeats on a Clock</h2>
+  <p data-pid="fe04fb">Randy writes 4k20’s list, each term the two before added, and keeps only last digits: 0, 1, 1, 2, 3, 5, 8, 3, 1, 4, 5, 9, 4, 3, 7, 0, 7, 7, … After sixty terms, 0 and 1 come back side by side, and from there everything repeats. On smaller clocks it comes round sooner.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the list on small clocks">
+\text{clock of } 2:\ 0, 1, 1, 0, 1, 1 @@ repeats after 3
+\text{clock of } 3:\ 0, 1, 1, 2, 0, 2, 2, 1, 0, 1 @@ after 8
+\text{clock of } 5:\ \text{after } 20 @@ 
+\htmlClass{new}{\text{clock of } 10:\ \operatorname{lcm}(3, 20) = 60} @@ two clocks that share nothing (43c1)
+  </pre>
+  <p data-pid="55eb15">Why it must come back to the start: each term is fixed by the pair before it, there are only n² pairs on the clock of n, and the step runs backwards too, since the term before is the next term less the one after it. So the first pair to come round again is the first pair, 0 and 1, by the pigeonhole technique (8·cb5). The pair 0, 0 never comes, since it would be followed by zeros for ever. From here on, the <i>repeat length</i> of the list on the clock of n is the number of terms before 0, 1 returns.</p>
+  <p data-pid="c84461">Repeat-length technique: <b>the list where each term is the two before added, read on the clock of n, comes back to 0, 1 and so repeats from its start, after at most n² − 1 terms; and if m and n share nothing, its repeat length on the clock of mn is the least common multiple of those on the clocks of m and n, since by the remainder technique a pair is 0, 1 on the clock of mn exactly when it is on both.</b> A sharper bound, at most 6n, with 6n reached exactly for twice a power of 5, needs more than this page.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math10.1.1</span><span class="ph understand">understand</span>Why must the list where each term is the two before added, read on a clock, return to its very start, and how do the repeat lengths on two clocks that share nothing give the repeat length on their product?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math102">
+  <h2 class="sthead"><span class="stno">43math102</span>Primes Whose Repeat Divides p − 1</h2>
+  <p data-pid="bd3d43">On the clock of 11 the list runs 0, 1, 1, 2, 3, 5, 8, 2, 10, 1, 0, 1: a repeat length of 10, which is 11 − 1. On the clock of 31 it is 30, and on 29 it is 14, a divisor of 28. On the clock of 7 it is 16, which does not divide 6. What sorts the primes?</p>
+  <p data-pid="1cbfa9">Look for numbers α with α² = α + 1. Their powers obey the list’s step, since αᵏ⁺² = αᵏ(α + 1). With two roots α and β, the mix F_k = (αᵏ − βᵏ)/(α − β) obeys the step, is 0 at k = 0 and 1 at k = 1, and so is the list itself, term by term. On a prime clock the roots exist when 5 is a square, for they are (1 ± √5)/2.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the clock of 11">
+4^2 = 16 \equiv 5:\ \ \sqrt5 \equiv 4 @@ 5 is a square
+\alpha \equiv (1 + 4) \cdot 2^{-1} \equiv 5 \cdot 6 \equiv 8 @@ 8² = 64 ≡ 9 = 8 + 1
+\beta \equiv (1 - 4) \cdot 6 \equiv 4 @@ 4² = 16 ≡ 5 = 4 + 1
+\alpha^{10} \equiv \beta^{10} \equiv 1 @@ the little technique (43d1)
+\htmlClass{new}{F_{10} \equiv 0,\ \ F_{11} \equiv \tfrac{\alpha - \beta}{\alpha - \beta} = 1} @@ so 10 terms bring back 0, 1
+  </pre>
+  <p data-pid="1eb993">By 43f4, with 5 one more than a multiple of 4, 5 is a square on the clock of a prime p exactly when p is a square on the clock of 5, that is, when p is 1 or 4 on the clock of 5. Prime-repeat technique: <b>for a prime p that is 1 or 4 on the clock of 5, the roots α and β of x² = x + 1 lie on the clock of p, the list is (αᵏ − βᵏ)/(α − β), and since αᵖ⁻¹ ≡ βᵖ⁻¹ ≡ 1 the pair 0, 1 returns after p − 1 terms; so the repeat length divides p − 1.</b> For p that is 2 or 3 on the clock of 5 the roots lie outside the clock, and the repeat length divides 2(p + 1); rung 44 builds the larger field where they lie.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math10.2.1</span><span class="ph understand">understand</span>For which primes does the repeat length of the list divide one less than the prime, and what do the roots of the list’s step have to do with it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math103">
+  <h2 class="sthead"><span class="stno">43math103</span>Two Walkers Find the Loop</h2>
+  <p data-pid="df37f4">Terry’s small program stretches a seed by squaring and adding 1 on the clock of 17, a toy of 43comp1’s streams. On a finite clock any such run must fall into a loop, and he wants to know where the loop starts and how long it is, keeping only two values in memory.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 0 under x ↦ x² + 1 on the clock of 17">
+0,\ 1,\ \mathbf{2},\ 5,\ 9,\ 14,\ 10,\ 16,\ \mathbf{2},\ \ldots @@ a tail of 2, a loop of 6
+(x_1, x_2), (x_2, x_4), \ldots = (1, 2), (2, 9), (5, 10) @@ one walker steps once, one twice
+(9, 2), (14, 9), (10, 10) @@ they meet at i = 6
+(x_0, x_6), (x_1, x_7), (x_2, x_8) = (0, 10), (1, 16), (2, 2) @@ restart one at the seed
+\htmlClass{new}{\text{tail } 2,\ \ \text{loop } 6} @@ then walk the loop once
+  </pre>
+  <p data-pid="cb7fb5">Why the walkers meet: write x_k for the map done k times to the seed (9b1). With a tail of μ and a loop of λ, x_i = x_(2i) exactly when i ≥ μ and λ divides i. So the first meeting is at the first multiple of λ at or past μ, within μ + λ steps. Then i is a multiple of λ, so walkers at x_0 and x_i, stepping together, meet first at x_μ.</p>
+  <p data-pid="0e5f17">Two-walker technique: <b>to find the loop of a map repeated from a seed on a finite set, step one walker once and another twice until they agree, at some i that is a multiple of the loop’s length λ; restart one at the seed and step both once until they agree, at the loop’s start; then walk the loop once to find λ; two values are kept, and the map is used a small multiple of μ + λ times.</b> A second way lets the faster walker run and moves the slower one up to it after 1, 2, 4, 8, … steps; the steps since the last move, when they meet, are λ, and the map is used fewer times on average.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math10.3.1</span><span class="ph understand">understand</span>How do two walkers moving at different speeds find a loop with almost no memory, and why does restarting one of them find where the loop begins?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math104">
+  <h2 class="sthead"><span class="stno">43math104</span>The Shuffle That Takes Longest to Come Home</h2>
+  <p data-pid="fc1d10">Jean deals ten cards in a row and repeats one fixed shuffle. By 19math32 the row comes home after the least common multiple of the shuffle’s loop lengths, and the loop lengths add to 10. Which shuffle takes longest? One loop of 10 comes home after 10. Loops of 5, 3 and 2 take 30.</p>
+  <p data-pid="e52908">A loop whose length is a product ab of two numbers that share nothing can be cut into loops of a and b. The least common multiple is unchanged, and a + b is at most ab, so the cards left over sit in loops of 1. So the best shuffle uses loops whose lengths are powers of different primes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the longest return for n cards">
+n = 1, \ldots, 6:\ \ 1, 2, 3, 4, 6, 6 @@ 5 = 3 + 2
+n = 7, \ldots, 12:\ \ 12, 15, 20, 30, 30, 60 @@ 12 = 5 + 4 + 3
+52 = 4 + 9 + 5 + 7 + 11 + 13 + 3 \cdot 1 @@ a whole deck
+\htmlClass{new}{4 \cdot 9 \cdot 5 \cdot 7 \cdot 11 \cdot 13 = 180\,180} @@ the most for 52, by search
+  </pre>
+  <p data-pid="81b82c">Longest-return technique: <b>the most times a shuffle of n things can be repeated before it first comes home is the largest least common multiple of numbers adding to n, and it is reached by loops whose lengths are powers of different primes, padded with loops of 1; so it is found by searching only those.</b> It grows faster than any fixed power of n and slower than any fixed number raised to the n: its log is about √(n ln n), a growth whose proof takes 43g’s prime counts and more.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math10.4.1</span><span class="ph understand">understand</span>Why does the shuffle that takes longest to come home use loops whose lengths are powers of different primes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math105">
+  <h2 class="sthead"><span class="stno">43math105</span>Throws That Never Land Together</h2>
+  <p data-pid="61f667">Evita juggles. On each beat one hand throws a ball, and a throw of height h lands h beats later, just in time to be thrown again. A pattern is a repeating list of heights: 3 is the plain cascade, and 531, 441 and 51 are tricks. But 432 is no pattern: its three throws all land on one beat.</p>
+  <pre class="lines" data-k="ember" data-label="this page: where each throw lands, on the clock of the length">
+531:\ 0 + 5,\ 1 + 3,\ 2 + 1 \equiv 2, 1, 0 @@ all different: it can be juggled
+441:\ 4, 5, 3 \equiv 1, 2, 0 @@ all different
+432:\ 4, 4, 4 \equiv 1, 1, 1 @@ three balls land together
+\htmlClass{new}{\text{balls} = \tfrac{5 + 3 + 1}{3} = 3} @@ the average height
+  </pre>
+  <p data-pid="7f20cb">Why the average counts the balls: follow one ball. Each time it lands it is thrown again, so the heights it is given add up to the beats it spends in play. Over N repeats of a pattern of length p with b balls, the heights given add to N times the pattern’s sum, and the beats in play are about b·Np, give or take the last throws. Divide by Np and let N grow.</p>
+  <p data-pid="00418c">Juggling-list technique: <b>a list of heights a₀, …, a_(p − 1), repeated, can be juggled with no two balls landing on one beat exactly when the beats i + aᵢ are all different on the clock of p, so that landing is a shuffle of the beats; and then the number of balls is the average height.</b> A list like 432 with a whole average can still fail; the test is the shuffle, and the average comes after.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math10.5.1</span><span class="ph understand">understand</span>When can a repeating list of throw heights be juggled without two balls landing together, and why is the number of balls the average height?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math106">
+  <h2 class="sthead"><span class="stno">43math106</span>A Timetable on a Clock Face</h2>
+  <p data-pid="b925ce">Claire’s town has a train that leaves the station every hour at five past. The bus from the square takes 12 minutes to the station, and passengers need between 3 and 8 minutes to change. When must the bus leave? The departure is an hour on the clock of 60, and so is every connection.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bus to the train">
+5 - (d + 12) \in [3, 8] \pmod{60} @@ the wait, taken on the clock
+d \in [45, 50] \pmod{60} @@ 
+\htmlClass{new}{\text{the bus leaves between } {:}45 \text{ and } {:}50} @@ every hour
+  </pre>
+  <p data-pid="6e7463">From here on, a <i>clock timetable</i> gives each event an hour on the clock of the period T, and each wait is a difference on that clock, between 0 and T − 1. A wait from i to j must fall in a window: t_j − t_i + Tz lies between l and u for some whole number z. Round any loop of waits and rides, the true times add to a whole number of periods.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one train, out and back every hour">
+28 + 28 = 56 \text{ minutes of riding} @@ each way
+\text{turns at each end: } 3 \text{ to } 4 \text{ minutes} @@ 
+56 + [6, 8] = [62, 64] @@ the loop’s true time
+\htmlClass{new}{\text{no multiple of } 60:\ \text{no timetable}} @@ with one train
+  </pre>
+  <p data-pid="9fe9d2">Clock-timetable technique: <b>to repeat a timetable every period T, give each event an hour on the clock of T and ask that each difference, taken on the clock, fall in its window; every loop of rides and waits must take a whole number of periods, so a loop whose least and greatest times bracket no multiple of T shows at once that no timetable exists.</b> Then the hours are found by trying the windows loop by loop. For large networks no fast method is known that always works.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math10.6.1</span><span class="ph understand">understand</span>How is a repeating timetable written on a clock, and why does every loop of rides and waits have to take a whole number of periods?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math107">
+  <h2 class="sthead"><span class="stno">43math107</span>Moves to Watch Out For</h2>
+  <p data-pid="4e4571">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the list may fall into a loop that misses } 0, 1\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the step runs backwards, so the first repeat is of the start (43math101)
+\text{repeat on the clock of } 15 = 8 \cdot 20\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the least common multiple, 40, not the product (43math101)
+\text{the walkers meet where the loop begins}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; they meet at a multiple of the loop length; a second walk finds the start (43math103)
+\text{the longest shuffle of } n \text{ is one loop of } n\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; loops of 5, 3 and 2 take 30, not 10 (43math104)
+\text{a whole average height can be juggled}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; 432 averages 3 and lands three balls together (43math105)
+\text{wait} = \text{departure} - \text{arrival as plain numbers}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; take it on the clock of the period, between 0 and T − 1 (43math106)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math10.7.1</span><span class="ph understand">understand</span>Which move above multiplies two repeat lengths, and what should be taken in its place?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">43·math10.8.1</span><span class="tagq">do</span>Find the repeat length of the list where each term is the two before added on the clock of a prime that is one more than a multiple of ten, and check that it divides one less than the prime.</div>
+  <div class="chq"><span class="chid">43·math10.8.2</span><span class="tagq">make</span>Make a juggling pattern of length four for three balls that uses a throw higher than any in the cascade, and draw its landing shuffle.</div>
+  <div class="chq"><span class="chid">43·math10.8.3</span><span class="tagq">converse</span>The juggling-list technique says a pattern that can be juggled has a whole average. Turn it round: can every list of heights with a whole average be put in some order that can be juggled? Test small lists and say what you find.</div>
+  <div class="chq"><span class="chid">43·math10.8.4</span><span class="tagq">edge</span>Run the two-walker technique on a map that is a shuffle of a finite set, so that there is no tail. What do the walkers find, and how many steps does it take?</div>
+  <div class="chq"><span class="chid">43·math10.8.5</span><span class="tagq">open</span>Nobody knows a prime whose repeat length on its own clock equals its repeat length on the clock of its square, nor whether one exists. Say what such a prime would have to satisfy, and how you would search for one.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r43math.html">← 43·math · can every pattern of lamps be switched off?</a><a href="r43math11.html">43·math11 · what hides in counting partitions? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="4e728d">The list is the <b>Fibonacci sequence</b>, and its repeat length on the clock of n is the <b>Pisano period</b> π(n); the roots α and β give <b>Binet’s formula</b>, and a prime with π(p) = π(p²) would be a <b>Wall-Sun-Sun prime</b>. The two walkers are <b>Floyd’s cycle-finding algorithm</b>, the <b>tortoise and the hare</b>, and the jumping walker is <b>Brent’s algorithm</b>; the tail and loop are the <b>rho</b> shape behind <b>Pollard’s rho</b> methods. The longest return of a shuffle is <b>Landau’s function</b> g(n), the largest <b>order</b> of a <b>permutation</b> of n things. A list of throw heights is a <b>siteswap</b>, the landing shuffle the <b>juggling permutation</b>, and the ball count from the average is known among jugglers as the <b>average</b> rule. A clock timetable is a <b>clock-face schedule</b> or <b>Taktfahrplan</b>, and choosing its hours is the <b>periodic event scheduling problem</b>; the loop condition is <b>cycle periodicity</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="c7422e">Joseph-Louis Lagrange noticed in 1774 that the last digits repeat every 60; D. D. Wall studied the repeat lengths on every clock in 1960. The tortoise and hare is credited to Robert Floyd by Donald Knuth in 1969; Richard Brent published his jumping walker in 1980, and John Pollard used the rho shape to factor numbers in 1975. Edmund Landau proved the growth of the longest return in 1903. Siteswap notation was devised about 1985 by Paul Klimek in Santa Cruz, by Bruce Tiemann and Bengt Magnusson in Pasadena, and by Mike Day, Colin Wright and Adam Chalcraft in Cambridge. Swiss railways ran a timetable repeating every hour across the country from 1982, and Paolo Serafini and Walter Ukovich stated the periodic scheduling problem in 1989.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

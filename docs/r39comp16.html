@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>39·comp16 · How Can a Truth Table Be Drawn Small?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r39comp15.html">← 39·comp15 how does a processor talk to its parts?</a><a href="r39comp17.html">next: 39·comp17 how does software keep track of every version? →</a></p>
+  <div class="tags"><span class="tag vcls">computer hardware and chips</span><span class="tag comp">39·comp16 · computing</span></div>
+  <h1>How Can a Truth Table Be Drawn Small?</h1>
+  <p data-pid="10af66">How can a truth table be drawn small? 39p merged neighbouring rows by hand and turned the result into not-ands, and 39f showed not-and alone builds every table. This page carries both further. Rows that can never happen are spent to make bigger blocks; a spare block is kept where its loss would make the output blink; a loop of grow, drop and shrink finds a small cover for tables too big for the grid; five families say at once whether any kit of gates builds everything; a switch net is sorted into five shapes to find paths nobody meant; and a table is held as a circuit of ands and nots, or as a diagram of shared splits, so that equal pieces are stored once.</p>
+  <p class="gesture" data-pid="4c28d5">Say each thing once. A row that never comes needs no answer, a block that is already covered needs no gate, and a piece of a table that appears twice needs to be built only once. But a small drawing must still be right: keep the spare block that holds the output steady, test every kit of gates against the families it cannot leave, and check every cross piece of a net both ways.</p>
+</header>
+
+<section class="class step" data-step="39comp161">
+  <h2 class="sthead"><span class="stno">39comp161</span>Rows That Never Happen</h2>
+  <p data-pid="891307">Jean’s display shows one digit, 0 to 9, sent as four bits a b c d in twos (4i14). A lamp lights for five or more. The rows for ten to fifteen never come, so whatever the circuit does on them does not matter. From here on, a <i>free row</i> is a row that never occurs, whose output may be chosen as 1 or 0 to suit.</p>
+  <pre class="lines" data-k="ember" data-label="this page: five or more, rows 5 to 9">
+\lnot a\,b\,d \lor \lnot a\,b\,c \lor a\,\lnot b\,\lnot c @@ merged by 39p2, free rows as 0
+\text{rows } 10 \text{ to } 15 \text{ free} @@ count them 1 where it helps
+a:\ \text{rows } 8 \text{ to } 15;\ \ b\,d:\ 5, 7, 13, 15 @@ blocks of 2³ and 2²
+\htmlClass{new}{f = a \lor b\,d \lor b\,c} @@ three small boths, not three large
+  </pre>
+  <p data-pid="e65191">The grid of 39p2 grows to four inputs, a b across and c d down, each in the order 00, 01, 11, 10, and the free rows are marked as either. A block may take in free rows to grow, and need not cover any of them.</p>
+  <p data-pid="8a993d">Free-row technique: <b>a row that can never occur may be counted as 1 when it lets a block double, and left out otherwise; every block must still avoid every row that must be 0, and every row that must be 1 must lie in some block.</b> The choice is made once: if a free row ever does occur, the circuit gives whatever the blocks chose for it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp16.1.1</span><span class="ph understand">understand</span>Why may a row that never occurs be counted as true in one block and ignored by another, and what is the risk if it does occur after all?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp162">
+  <h2 class="sthead"><span class="stno">39comp162</span>A Spare Block That Stops a Blink</h2>
+  <p data-pid="51348f">Mike’s valve opens on f = x y ∨ ¬x z. A third block, y z, adds nothing to the table: split on x, as 39f2 does.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the spare block">
+x = 1:\ y \lor 0 \lor y\,z = y @@ y z lies inside y
+x = 0:\ 0 \lor z \lor y\,z = z @@ y z lies inside z
+\htmlClass{new}{x y \lor \lnot x z \lor y z = x y \lor \lnot x z} @@ the table is the same
+  </pre>
+  <p data-pid="c196b1">So y z may be dropped to save a gate. But gates take time (39g). Hold y and z at 1, so the valve should stay open, and let x fall from 1 to 0. The both x y falls at once; ¬x z rises only after the not’s delay τ. For that τ both are 0, and the output blinks shut.</p>
+  <pre class="lines" data-k="ember" data-label="this page: x falls, y = z = 1">
+\text{before}:\ x y = 1,\ \lnot x z = 0 @@ open
+\text{for } \tau:\ x y = 0,\ \lnot x z = 0 @@ a blink
+\htmlClass{new}{\text{with } y z = 1 \text{ throughout}:\ \text{no blink}} @@ the spare block holds it
+  </pre>
+  <p data-pid="79c283">Spare-block technique: <b>from x P and ¬x Q the block P Q follows; adding it or dropping it leaves the table unchanged; but when one input changes between two rows that both give 1, an either of boths can blink to 0 unless some one block covers both rows, so a circuit that must not blink keeps the spare blocks that join every pair of neighbouring 1s.</b> A blink matters when the output is caught at a clock rise near it, or drives something that counts edges.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp16.2.1</span><span class="ph understand">understand</span>Why does adding the block implied by two others leave a table unchanged, and why may it still be worth its gate?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp163">
+  <h2 class="sthead"><span class="stno">39comp163</span>Grow, Drop, Shrink, Repeat</h2>
+  <p data-pid="3bd41e">A table of twenty inputs has a million rows and no grid. The exact method of 39p’s cellar lists every largest block, and their number can grow nearly like a power of three. Evita’s program instead improves a cover it already has. She tries it on Jean’s lamp, starting from one both per row with a 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: grow each both">
+0101:\ \lnot a\,b\,\lnot c\,d \to b\,\lnot c\,d \to b\,d @@ drop ¬a, then ¬c; dropping b takes in row 1
+0110:\ \to b\,c @@ the same way
+1000:\ \to a @@ all of 8 to 15 is 1 or free
+\htmlClass{new}{0111,\ 1001 \text{ now covered: drop}} @@ a ∨ b d ∨ b c
+  </pre>
+  <p data-pid="aa603c">To grow a block, drop one input at a time while the block still holds only 1s and free rows. To drop, remove every block whose 1s are all covered by the others. To shrink, cut each block back to the least that still covers the 1s that only it covers, so that the next grow can go a different way. Then grow again, and stop when a round no longer lowers the count of blocks or of inputs in them.</p>
+  <p data-pid="bcfcd4">Grow-drop-shrink technique: <b>a cover of a table by blocks is improved by turns: grow each block as far as it stays clear of every 0, drop the blocks that others cover, shrink each to what only it covers, and repeat until a round makes no gain.</b> The answer is good, not always the least possible: the loop stops at a cover no single round improves. That is the price of never listing every block.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp16.3.1</span><span class="ph understand">understand</span>What do growing, dropping and shrinking each do to a cover of a table, and why may the loop stop short of the smallest cover?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp164">
+  <h2 class="sthead"><span class="stno">39comp164</span>Five Families No Complete Kit Stays Inside</h2>
+  <p data-pid="3d136a">Sarah has a box of majority gates and nots, and wants an and. Five families of tables decide it. From here on, a table <i>keeps 0</i> if all 0s in give 0, <i>keeps 1</i> if all 1s give 1, <i>never falls</i> if raising an input never lowers it, as 39d3 found for valves, is <i>its own mirror</i> if notting every input nots the output, and is <i>straight</i> if it is the exactly-one (39a3) of some inputs, perhaps with 1.</p>
+  <p data-pid="2dd886">Each family is closed: wire gates from one family together, and the whole circuit is in it. Feed all 0s to gates that keep 0, and every wire is 0. Not every input of a circuit of mirror gates, and every wire is notted. So a kit inside any one family never leaves it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: majority and not">
+\mathrm{maj}(\lnot x, \lnot y, \lnot z) = \lnot\,\mathrm{maj}(x, y, z) @@ majority is its own mirror
+\lnot(\lnot x) = x = \lnot(\lnot x) @@ so is not
+x \land y:\ \text{not its own mirror} @@ 0, 1 notted is 1, 0: and gives 0 both times
+\htmlClass{new}{\text{no and; with a 0 wire, } \mathrm{maj}(x, y, 0) = x \land y} @@ a constant breaks out
+  </pre>
+  <p data-pid="8ef638">The other way also holds. A gate outside keeps 0 and one outside keeps 1 give a not or both constants; with a not, a gate outside the mirrors gives a constant; with constants, a gate outside never falls gives a not; and with nots and constants a gate outside the straight tables gives an and. Not with and builds every table (39f1, 39f2).</p>
+  <p data-pid="d2110b">Five-family technique: <b>a kit of gates builds every table exactly when, for each of the five families, keeps 0, keeps 1, never falls, its own mirror and straight, the kit has a gate outside it.</b> Not-and lies outside all five alone, which is 39f1 again; and, or and not need the not to leave never falls; exactly-one with 1 is stuck among the straight tables.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp16.4.1</span><span class="ph understand">understand</span>Why can a kit of gates that all lie in one closed family never build a table outside it, and what are the five families to test?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp165">
+  <h2 class="sthead"><span class="stno">39comp165</span>Five Shapes of a Switch Net</h2>
+  <p data-pid="1a6372">7eng37 found Terry’s sneak path by listing every path from supply to return. On a big net that list is long. Claire’s method first cuts the drawing down: each relay coil, lamp and switch is kept, and the wiring between them is redrawn as a tree of a few standard shapes.</p>
+  <p data-pid="e8f4d0">The shapes are a single line, supply to return through parts in a row; three domes, where branches fan out from or into a shared point; and the H, where a cross piece joins two branches. In the first four, current through each part can go only one way. In the H it can cross the bar either way, and that is where almost every sneak path lives.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s panel as an H">
+\text{legs}:\ S_1 \to L_1 \text{ and } S_2 \to L_2 @@ two feeds
+\text{bar}:\ L_3 \text{ between the legs} @@ the cross piece
+\text{bar one way}:\ S_1,\ L_3,\ L_2 @@ the path nobody meant
+\htmlClass{new}{\text{check each bar both ways, for each switch row}} @@ then compare with intent
+  </pre>
+  <p data-pid="cf09d9">Five-shape technique: <b>redraw a switch net as a tree of single lines, domes and H shapes; in each H, list the switch rows that drive current across the bar each way and compare the result with the statement the designer meant; a way across that was never meant is a sneak path.</b> A list of standard questions for each shape keeps the search the same from one net to the next; rung 42 carries searching for paths in general.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp16.5.1</span><span class="ph understand">understand</span>Why are sneak paths looked for in the cross piece of an H shape, and why must the cross piece be checked in both directions?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp166">
+  <h2 class="sthead"><span class="stno">39comp166</span>Ands and Nots, Each Built Once</h2>
+  <p data-pid="983ff1">Randy’s checker takes any circuit of ands, ors and nots and rewrites it with one kind of gate: the and of two wires. An or becomes the not of the and of the nots, as 39f1 did with not-ands. A not costs no gate at all: it is a mark on a wire.</p>
+  <pre class="lines" data-k="ember" data-label="this page: majority of three">
+x y,\ x z,\ y z @@ 3 ands
+x y \lor x z = \lnot\big(\lnot(x y) \land \lnot(x z)\big) @@ 1 and, nots as marks
+\htmlClass{new}{\lor\ y z:\ 1 \text{ more};\ 5 \text{ ands}} @@ the size of the graph
+  </pre>
+  <p data-pid="83a288">Before making an and, the checker looks its two inputs, with their marks, up in a table of slots (39n4). If that and exists, it is used again. Build a second majority circuit as x(y ∨ z) ∨ y z, and its y z is found already made and shared. Two circuits built into one graph this way share every piece they have in common, and the checker then looks only for a row where what is left differs, in place of 39p4’s 2ⁿ rows.</p>
+  <p data-pid="58178b">Ands-and-marks technique: <b>any circuit can be rewritten with two-input ands only, a not being a mark on a wire; looking each and up by its two marked inputs before making it means every equal piece is built once, so the graph’s size is its count of ands, and circuits built into one graph share all they have in common.</b> The same table can give different graphs; rewriting small pieces into smaller ones shrinks them further.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp16.6.1</span><span class="ph understand">understand</span>Why does a circuit of two-input ands need no gate for a not, and how does a lookup before each and make equal pieces shared?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp167">
+  <h2 class="sthead"><span class="stno">39comp167</span>A Table as Shared Splits</h2>
+  <p data-pid="44af53">39f2 split a table on its first input. Split majority of three on x, then y, then z, and the result is a tree of seven splits and eight ends. Joy shrinks it by three rules: keep one end 0 and one end 1; join two splits on the same input with the same two branches; and remove a split whose two branches are the same.</p>
+  <pre class="lines" data-k="ember" data-label="this page: majority, order x, y, z">
+x = 1:\ y = 1 \to 1;\ y = 0 \to z @@ 
+x = 0:\ y = 1 \to z;\ y = 0 \to 0 @@ 
+\text{the two } z \text{ splits are the same} @@ joined
+\htmlClass{new}{4 \text{ splits}:\ x,\ \text{two } y,\ \text{one } z} @@ not 7
+  </pre>
+  <p data-pid="2e0e58">For a fixed order of the inputs, the shrunk diagram of a table is one and only one. So two circuits do the same job exactly when their diagrams are the same, checked without running the rows. The order matters: for x₁y₁ ∨ x₂y₂ ∨ x₃y₃, taking each x beside its y gives six splits, and all the x’s first gives fourteen; with more pairs the second grows as 2ⁿ.</p>
+  <p data-pid="f347e7">Shared-split technique: <b>fix an order of the inputs, split the table on each in turn, keep one end of each value, join splits on the same input with the same branches, and remove splits whose branches agree; the result is the one diagram of that table in that order, so equal tables have equal diagrams, and equal pieces of a table are stored once.</b> The size depends on the order, and finding the best order is itself a hard search.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp16.7.1</span><span class="ph understand">understand</span>What three rules shrink a tree of splits into a diagram, and why does a fixed order make each table’s diagram unique?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp168">
+  <h2 class="sthead"><span class="stno">39comp168</span>Other Ends and Another Rule</h2>
+  <p data-pid="5997be">Jean packs a lunch from four things, a, b, c and d, and the allowed lunches are {a} and {b, c}. A set of things is a row, 1 for each thing in it, so a family of sets is a table (2h). Its diagram by footing 7’s rules must still test d on every path, to check it is 0, though d is in no lunch at all.</p>
+  <p data-pid="6f6ec8">Change the third rule. Remove a split whose 1-branch leads to the 0 end, and read a missing input as 0. A thing that is in no set then costs nothing.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the lunches, order a, b, c, d">
+\text{footing 7}:\ a;\ \text{two } b;\ \text{two } c;\ d @@ 6 splits
+\text{new rule}:\ a;\ b;\ c @@ d never appears
+\htmlClass{new}{\text{paths to } 1:\ 2 \text{ lunches}} @@ count from the ends up
+  </pre>
+  <p data-pid="190573">Counting the paths to the 1 end counts the sets, each split adding the counts of its two branches, and two families are joined or met split by split. A second change lets the ends be numbers, not just 0 and 1: the same rules then store a table of prices or counts, with equal sub-tables shared. A third splits on a group of inputs at a time instead of one.</p>
+  <p data-pid="abcc74">Empty-branch technique: <b>for a family of small sets, remove every split whose 1-branch leads to the empty family and read a missing thing as absent; then things in no set cost no split, the sets are counted by adding along the diagram, and families are joined split by split; with numbers at the ends instead of 0 and 1, the same sharing holds a table of numbers.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp16.8.1</span><span class="ph understand">understand</span>Why does removing splits whose in-branch leads to the empty family suit families of small sets, and how are the sets counted on the diagram?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp169">
+  <h2 class="sthead"><span class="stno">39comp169</span>Moves to Watch Out For</h2>
+  <p data-pid="21803f">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{free rows must be covered}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; use one only when it lets a block double (39comp161)
+x y \lor \lnot x z \lor y z:\ \text{always drop } y z\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; same table, but the output may blink (39comp162)
+\text{grow-drop-shrink gives the least cover}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it stops where no round gains, not always the least (39comp163)
+\text{and with or is complete}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; both never fall: a not is needed (39comp164)
+\text{check each cross piece one way}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; current crosses an H either way (39comp165)
+\text{any input order gives a small diagram}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the order can make it grow as a power of 2 (39comp167)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp16.9.1</span><span class="ph understand">understand</span>Which move above drops a block because the table is unchanged, and what can go wrong when it is dropped?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">39·comp16.10.1</span><span class="tagq">do</span>Choose a table of four inputs with some free rows, find a small cover by the grid, and then by growing, dropping and shrinking, and compare the two.</div>
+  <div class="chq"><span class="chid">39·comp16.10.2</span><span class="tagq">make</span>Make up a small kit of gates, test it against the five families, and if it is complete, build a not and an and from it.</div>
+  <div class="chq"><span class="chid">39·comp16.10.3</span><span class="tagq">converse</span>Equal tables in one input order have equal shrunk diagrams. Decide whether two equal diagrams in different orders must come from equal tables, and give a reason.</div>
+  <div class="chq"><span class="chid">39·comp16.10.4</span><span class="tagq">edge</span>Say what a diagram of shared splits looks like for a table that is true on every row, for one that is true on exactly one row, and for the exactly-one of all its inputs.</div>
+  <div class="chq"><span class="chid">39·comp16.10.5</span><span class="tagq">open</span>No method is known that finds the least circuit for every table quickly. Say what you would try first to find small circuits for tables of many inputs, and how you would know whether your answer was close to the least.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r39comp15.html">← 39·comp15 · how does a processor talk to its parts?</a><a href="r39comp17.html">39·comp17 · how does software keep track of every version? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="84db61">Free rows are <b>don’t-care</b> terms, and the grid is the <b>Karnaugh map</b>. The spare block P Q is the <b>consensus</b> of x P and ¬x Q, and the rule that it may be added or dropped is the <b>consensus</b> rule of Boolean algebra; a blink is a <b>static hazard</b> or <b>glitch</b>, and a circuit kept free of them <b>hazard-free</b>. A largest block is a <b>prime implicant</b>; grow, drop and shrink are the <b>expand</b>, <b>irredundant</b> and <b>reduce</b> steps of the <b>Espresso heuristic logic minimizer</b>; covers are <b>sum-of-products</b> or <b>two-level</b> forms. A kit that builds every table is <b>functionally complete</b>; the five families are the <b>maximal clones</b> of <b>Post’s lattice</b>: <b>0-preserving</b>, <b>1-preserving</b>, <b>monotone</b>, <b>self-dual</b> and <b>affine</b> (linear) functions, and the test is <b>Post’s completeness criterion</b>. Sorting a net into shapes is <b>sneak circuit analysis</b>; the shapes are <b>topographs</b>: the single line, <b>ground dome</b>, <b>power dome</b>, <b>combination dome</b> and <b>H pattern</b>, and the standard questions <b>clues</b>. The graph of ands with marks is an <b>and-inverter graph</b> (AIG), the lookup <b>structural hashing</b>. The diagram of shared splits is a <b>reduced ordered binary decision diagram</b> (ROBDD); the empty-branch rule gives a <b>zero-suppressed decision diagram</b> (ZDD); numbers at the ends give an <b>algebraic decision diagram</b> (ADD, also <b>multi-terminal BDD</b>); splitting on groups gives a <b>sentential decision diagram</b> (SDD).</p>
+  <h3>Who said it first</h3>
+  <p data-pid="cb71ef">Archie Blake described the consensus rule in 1937, and Willard Van Orman Quine named it consensus in the 1950s. David Huffman studied hazards in switching circuits in 1957. Robert Brayton and colleagues at IBM and Berkeley wrote Espresso in the early 1980s. Emil Post classified every closed family of truth functions in 1941. Boeing developed sneak circuit analysis in the late 1960s. C. Y. Lee described decision diagrams in 1959 and Sheldon Akers in 1978; Randal Bryant gave the reduced ordered form and its operations in 1986. Shin-ichi Minato introduced zero-suppressed diagrams in 1993; R. Iris Bahar and colleagues introduced algebraic decision diagrams in 1993; Adnan Darwiche introduced sentential decision diagrams in 2011. And-inverter graphs became the standard form of logic checking tools in the early 2000s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

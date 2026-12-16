@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>49·comp8 · How Do Words Build From Parts?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r49comp7.html">← 49·comp7 how do you rebuild a language no one wrote down?</a><a href="r49comp9.html">next: 49·comp9 where does the voice rise and fall? →</a></p>
+  <div class="tags"><span class="tag vcls">theory of computing</span><span class="tag comp">49·comp8 · computing</span></div>
+  <h1>How Do Words Build From Parts?</h1>
+  <p data-pid="876acf">How do words build from parts? 49d cut “unhappiness” into parts that join at the ends, each an arrow between kinds of word. Many languages build in other places: inside the root, around it, through it, or by changing a sound and adding nothing. This page widens 49d2’s arrows to parts with a place, counts a small child’s parts by fixed rules and takes their mean, fills a whole table of endings from two forms of a noun and lines the endings up across sister languages, chooses the sorter word that some languages put between a number and a noun, and builds a machine that writes as it reads and turns “fly” and a plural into “flies”. It spends 49d’s parts and arrows, 49f2’s gaps, 49p’s rewrites, 49bio’s evidence from children, 5stat1’s mean, 12comp5’s machine with no memory and 41g1’s joined machines.</p>
+  <p class="gesture" data-pid="4299e4">A part is an arrow and a place. Find the place by looking at the other words that carry the same part, then lay the parts out in a table: a table of endings is a lookup, a sorter word is a lookup by shape, and a spelling rule is a lookup that a small machine can run while it copies a word letter by letter.</p>
+</header>
+
+<section class="class step" data-step="49comp81">
+  <h2 class="sthead"><span class="stno">49comp81</span>Parts That Sit Inside, Around and Through</h2>
+  <p data-pid="33f57c">In Tagalog, “sulat” is writing and “sumulat” is wrote. The part “um” is not at either end of the word. It sits after the first sound of the root. “Bili” is buying and “bumili” is bought, and the part sits in the same place again.</p>
+  <p data-pid="830e05">In Arabic the root of writing is three consonants alone, k, t and b, and no vowel. A word is made by pouring the root into a pattern of vowels and slots. The pattern is the part, and it carries the meaning “one who does it” or “a thing made by it”.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one root, three patterns">
+k,t,b \text{ into } C a C a C a @@ “kataba”, he wrote
+k,t,b \text{ into } C \bar a C i C @@ “kātib”, a writer
+k,t,b \text{ into } C i C \bar a C @@ “kitāb”, a book
+\htmlClass{new}{\text{pattern}: \text{root} \to \text{noun}} @@ an arrow, laid through the root
+  </pre>
+  <p data-pid="3e4346">Every such part is still an arrow from one kind to another (49d2). What 49d left out is the place where the arrow joins. From here on, a part’s <i>place</i> is where it goes in the word it acts on. The places found across the world’s languages are few.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>place</th><th>example</th><th>job</th></tr>
+    <tr><td>after the first sound</td><td>Tagalog sulat, s<b>um</b>ulat</td><td>done in the past</td></tr>
+    <tr><td>around the stem</td><td>German spiel, <b>ge</b>spiel<b>t</b></td><td>done in the past</td></tr>
+    <tr><td>between two stems</td><td>German Arbeit<b>s</b>zimmer</td><td>joins the stems</td></tr>
+    <tr><td>through the root</td><td>Arabic k,t,b, k<b>i</b>t<b>ā</b>b</td><td>a thing made</td></tr>
+    <tr><td>on the stress</td><td>English RE-cord, re-CORD (49c3)</td><td>noun or verb</td></tr>
+    <tr><td>a sound swapped</td><td>English foot, f<b>ee</b>t</td><td>more than one</td></tr>
+    <tr><td>a sound taken away</td><td>French petite, petit</td><td>the form for the other gender</td></tr>
+  </table></div>
+  <p data-pid="a2491a">Placed-part technique: <b>a word part is an arrow between kinds of word together with a place: at an end, after the first sound, around the stem, between two stems, through the root’s consonants, on the stress or tone, as a sound swapped or as a sound taken away; to cut a word, find the place that every word carrying the same meaning shares, and write the part as an arrow with that place.</b> The last row is one way of seeing the French pair, and some describe it the other way round, as a sound added.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp8.1.1</span><span class="ph understand">understand</span>What does a word part carry besides the two kinds it runs between, and how is the place of a part that sits inside or around a root found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49comp82">
+  <h2 class="sthead"><span class="stno">49comp82</span>Counting a Child’s Word Parts</h2>
+  <p data-pid="53f291">Jean writes down what a small child, Evita, says in an afternoon at play. She wants one number that says how far Evita’s grammar has grown, so that next month’s afternoon can be set beside this one. Counting words is not enough: “cats” and “cat” are one word each, and only one of them shows the plural rule (49bio1).</p>
+  <p data-pid="96fb85">From here on, a <i>free part</i> is a word part that can stand alone as a word, such as “cat” or “bark”, and a <i>bound part</i> is one that must lean on another, such as “-s”, “-ing” or “’s”. Jean counts every free part and every bound part, by fixed rules, so that two people counting the same sayings get the same count.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>counting rule</th><th>count</th></tr>
+    <tr><td>each free part</td><td>one</td></tr>
+    <tr><td>each ending: -s, -ing, -ed, ’s</td><td>one more</td></tr>
+    <tr><td>a form with no cut: went, feet (49d4)</td><td>one</td></tr>
+    <tr><td>a name or a joined word: Gomez, outside</td><td>one</td></tr>
+    <tr><td>a pet form: doggie</td><td>one</td></tr>
+    <tr><td>“um”, “oh”, and a word stumbled and said again</td><td>none</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: six sayings">
+\text{“doggie eat”}: 2 @@ 
+\text{“Finn bark-ing”}: 3 @@ 
+\text{“two cat-s”}: 3 @@ 
+\text{“went outside”}: 2 @@ no cut in either
+\text{“um ball”}: 1 @@ “um” not counted
+\text{“Murphy-’s bowl”}: 3 @@ 
+\htmlClass{new}{\tfrac{2+3+3+2+1+3}{6} = \tfrac{14}{6} \approx 2.3} @@ parts per saying, the mean (5stat1)
+  </pre>
+  <p data-pid="714299">Six sayings are far too few: one long saying moves the mean a great deal. The rule is a hundred sayings in a row, each fully heard. The mean is then set on a chart of stages: up to two parts a saying, then two to two and a half, two and a half to three, three to three and three quarters, three and three quarters to four and a half. Past about four parts a saying the mean grows slowly and says little, since longer sayings are no longer the main sign of growth.</p>
+  <p data-pid="0feb53">Parts-per-saying technique: <b>to measure how far a young child’s grammar has grown, count the free and bound parts in each of a hundred sayings by fixed rules, so that every counter agrees, and take their mean; set the mean on a chart of stages, and trust it only for young children, while sayings are still getting longer.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp8.2.1</span><span class="ph understand">understand</span>Why are a child’s word parts counted rather than words, and why must the counting rules be fixed before the counting starts?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49comp83">
+  <h2 class="sthead"><span class="stno">49comp83</span>A Table of Endings</h2>
+  <p data-pid="ccdc27">A Latin dictionary lists every noun by two forms: “rosa, rosae”, a rose; “dominus, dominī”, a master; “rēx, rēgis”, a king. In Latin the ending of a noun says which gap of the verb it fills (49f2). “Puella rosam amat” and “rosam puella amat” both say that the girl loves the rose, since the ending “-am” marks the thing loved, wherever it stands.</p>
+  <p data-pid="c462af">From here on, a noun’s <i>case</i> is the gap its ending marks. A noun’s <i>class</i> is the set of endings it takes, and a language has a few classes. The second dictionary form, the one meaning “of the rose”, shows the class, and it also shows the stem, which may differ from the first form.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>case</th><th>first class</th><th>second class</th><th>third class</th></tr>
+    <tr><th>doer</th><td>ros<b>a</b></td><td>domin<b>us</b></td><td>rēx</td></tr>
+    <tr><th>of</th><td>ros<b>ae</b></td><td>domin<b>ī</b></td><td>rēg<b>is</b></td></tr>
+    <tr><th>to</th><td>ros<b>ae</b></td><td>domin<b>ō</b></td><td>rēg<b>ī</b></td></tr>
+    <tr><th>thing done to</th><td>ros<b>am</b></td><td>domin<b>um</b></td><td>rēg<b>em</b></td></tr>
+    <tr><th>by, with</th><td>ros<b>ā</b></td><td>domin<b>ō</b></td><td>rēg<b>e</b></td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: a new noun filled in">
+\text{“nox, noctis”}: \text{ends } \text{-is} @@ third class
+\text{stem: noctis less -is} = \text{noct-} @@ not “nox”
+\htmlClass{new}{\text{noctem, noctī, nocte}} @@ the table filled
+  </pre>
+  <p data-pid="469ba7">Line up one case across languages that 49p1’s kin technique joins, and the endings match as well as the roots. The word for wolf, as the doer and as the thing done to:</p>
+  <pre class="lines" data-k="ember" data-label="this page: one noun in five sister languages">
+\text{Latin: lupus, lupum} @@ 
+\text{Greek: lykos, lykon} @@ 
+\text{Sanskrit: vṛkas, vṛkam} @@ 
+\text{Lithuanian: vilkas, vilką} @@ 
+\htmlClass{new}{\text{doer in -s; thing done to in -m or its trace}} @@ one old pair of endings (49p2)
+  </pre>
+  <p data-pid="30e448">Table technique: <b>a noun’s class is read from the ending of a second dictionary form, the stem is that form less its ending, and every cell of the table is the stem with the class’s ending for that case; the table is a lookup from class and case to ending, learned from two forms, and the same case lined up across sister languages shows endings that match as roots do.</b> Russian, Czech and Lithuanian still fill six or seven cases this way. The plural is a second column of the same table.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp8.3.1</span><span class="ph understand">understand</span>What do the two dictionary forms of a noun supply, and how is every other cell of its table found from them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49comp84">
+  <h2 class="sthead"><span class="stno">49comp84</span>A Sorter Word Before the Number</h2>
+  <p data-pid="c03de0">Randy can buy two chairs, but not two furnitures. He can buy much furniture and many chairs, never many furniture. To count furniture he needs a word in between: two pieces of furniture. Bread is the same: two loaves of bread.</p>
+  <p data-pid="fc5da3">From here on, a <i>count noun</i> takes a number and a plural directly, and a <i>mass noun</i> does not. Three tests sort them: does it take “many” or “much”; can it stand in the plural with no “the”, as in “chairs are cheap”; can it take “a”.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three tests on two nouns">
+\text{many chairs; much furniture} @@ first test
+\text{chairs are cheap; furnitures are cheap}\,? @@ the second fails
+\htmlClass{new}{\text{furniture: mass; needs “piece of”}} @@ 
+  </pre>
+  <p data-pid="6304a9">In Mandarin every noun is like furniture. A number never sits beside a noun alone: a sorter word comes between, chosen by the thing’s shape or kind. From here on, that word is the <i>sorter</i>.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>the thing is</th><th>sorter</th><th>examples</th></tr>
+    <tr><td>an animal, mostly small</td><td>zhī</td><td>cat, bird</td></tr>
+    <tr><td>long and bendy</td><td>tiáo</td><td>fish, road, river</td></tr>
+    <tr><td>flat</td><td>zhāng</td><td>paper, table, bed</td></tr>
+    <tr><td>a bound book</td><td>běn</td><td>book, magazine</td></tr>
+    <tr><td>none of these</td><td>gè</td><td>person, apple</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: one cat, three books">
+\text{yì zhī māo} @@ one, animal sorter, cat
+\htmlClass{new}{\text{sān běn shū}} @@ three, book sorter, book
+  </pre>
+  <p data-pid="e5869b">Sorter technique: <b>to put a number before a noun, first sort the noun as count or mass by the tests of many or much, plural with no article, and “a”; a mass noun takes a measure word before it can be counted; in a language with sorters, every noun takes one, read from a short list in order, by kind, then shape, then the general sorter, with the nouns that break the list learned one at a time.</b> A fish is long and bendy, and its sorter follows its shape, but some nouns keep a sorter whose reason is lost, like 49d4’s irregulars.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp8.4.1</span><span class="ph understand">understand</span>How is a noun sorted as count or mass, and how is the sorter chosen for a noun in a language that needs one before every number?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49comp85">
+  <h2 class="sthead"><span class="stno">49comp85</span>A Machine That Writes as It Reads</h2>
+  <p data-pid="e19e9a">Sarah’s spelling program stores “fly” and “boy” once and builds the plurals. Gluing on “-s” gives “boys”, right, and “flys”, wrong. English writes y as “ie” before “-s” when a consonant comes before the y. Sarah wants a machine that copies the glued string “fly+s” letter by letter and fixes it as it goes.</p>
+  <p data-pid="956389">12comp5’s machine with no memory reads and answers yes or no. From here on, a <i>copying machine</i> is the same machine with a written output on every arrow: reading a letter, it moves by the table and writes the arrow’s output, which may be one letter, several, or nothing. The trick for y is to hold it: on a y after a consonant, write nothing and go to a state that remembers a held y.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>state</th><th>reads</th><th>writes</th><th>goes to</th></tr>
+    <tr><th>V, after a vowel</th><td>a consonant c</td><td>c</td><td>C</td></tr>
+    <tr><th>C, after a consonant</th><td>y</td><td>nothing</td><td>Y, y held</td></tr>
+    <tr><th>Y, y held</th><td>+</td><td>nothing</td><td>P</td></tr>
+    <tr><th>Y, y held</th><td>any other letter x</td><td>y then x</td><td>C or V</td></tr>
+    <tr><th>P, y held, part joined</th><td>s</td><td>ies</td><td>C</td></tr>
+    <tr><th>P, y held, part joined</th><td>any other letter x</td><td>y then x</td><td>C or V</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: two runs">
+f\!:\!f,\ l\!:\!l,\ y\!:\!\varnothing,\ +\!:\!\varnothing,\ s\!:\!ies @@ states V, C, C, Y, P, C
+\text{fly+s} \to \text{flies} @@ 
+b\!:\!b,\ o\!:\!o,\ y\!:\!y,\ +\!:\!\varnothing,\ s\!:\!s @@ y after a vowel is not held
+\htmlClass{new}{\text{boy+s} \to \text{boys}} @@ 
+  </pre>
+  <p data-pid="37badc">Elsewhere “+” writes nothing, every other letter writes itself, and a y still held at the end is written then. A second copying machine can run first, turning “fly” and “plural” into “fly+s”, and a third can put the e into “box+s”. Two copying machines in a row are one copying machine whose states are pairs, as 41g1 ran two machines side by side. Each of 49p’s rewrites with a setting is such a machine, and a list of rewrites run in order is their chain. Turn every arrow round, reading the output and writing the input, and the machine runs backwards: from “flies” it finds “fly+s”, as 49p2 ran sound changes back, though there may then be more than one answer to check against the dictionary.</p>
+  <p data-pid="305757">Copying-machine technique: <b>give a machine with no memory an output on every arrow, so that it writes as it reads; a letter whose spelling depends on what comes after is held in the state and written once the next letters settle it; machines in a row are one machine on pairs of states, so a list of spelling rules becomes one machine, and the same machine with its arrows turned round takes a written word back to its parts.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp8.5.1</span><span class="ph understand">understand</span>How can a machine with no memory change a letter whose spelling depends on what comes after it, and why are two such machines in a row still one machine?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49comp86">
+  <h2 class="sthead"><span class="stno">49comp86</span>Moves to Watch Out For</h2>
+  <p data-pid="36a22b">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{“um” in “sumulat” is a prefix}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it comes after the first sound of every root it joins; its place is inside (49comp81)
+\text{“went outside” counted as four parts}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a form with no cut is one part, and a joined word is one (49comp82)
+\text{a stage read from six sayings}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the rule is a hundred; a few long sayings move the mean (49comp82)
+\text{“corpus” ends in -us, so second class}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the second form “corporis” says third class; read the class from it (49comp83)
+\text{“three furnitures”}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a mass noun takes a measure word before a number (49comp84)
+\text{the y rule run before “+s” is glued on}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the rule needs the joined part in view; chain the machines in order (49comp85)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp8.6.1</span><span class="ph understand">understand</span>Which move above reads a noun’s class from the wrong form, and which form settles it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">49·comp8.7.1</span><span class="tagq">do</span>Take a short recording of a young child, or a page of written-down sayings, count the free and bound parts by the fixed rules, and find the mean and the stage.</div>
+  <div class="chq"><span class="chid">49·comp8.7.2</span><span class="tagq">make</span>Make a copying machine that writes the plural of English nouns whose spelling needs an extra e before the plural ending, and run it on nouns of your choosing, some that need the e and some that do not.</div>
+  <div class="chq"><span class="chid">49·comp8.7.3</span><span class="tagq">converse</span>A copying machine takes a stem and an ending to a written word. Decide whether, run backwards, it always gives back one stem and one ending, and give a case either way.</div>
+  <div class="chq"><span class="chid">49·comp8.7.4</span><span class="tagq">edge</span>Some languages build words by repeating part of the root, the whole root, or its first syllable. Say what place such a part has, and whether a machine with no memory can copy a whole root of any length twice.</div>
+  <div class="chq"><span class="chid">49·comp8.7.5</span><span class="tagq">open</span>Whether a learner of a language holds its forms as rules, as a stored list, or as both is argued over. Say what count of a child’s forms would tell the accounts apart.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r49comp7.html">← 49·comp7 · how do you rebuild a language no one wrote down?</a><a href="r49comp9.html">49·comp9 · where does the voice rise and fall? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="ec9827">A word part is a <b>morpheme</b>; a free part is a <b>free morpheme</b> and a bound part a <b>bound morpheme</b> or <b>affix</b>. A part after the first sound is an <b>infix</b>, one around the stem a <b>circumfix</b>, one between stems an <b>interfix</b> or linking element, one through the root a <b>transfix</b>, and the whole build <b>root-and-pattern</b> or <b>nonconcatenative morphology</b>, the pattern a <b>template</b>. A part on the stress or tone is a <b>suprafix</b>, a sound swapped a <b>simulfix</b> or <b>replacive</b>, and a sound taken away a <b>disfix</b> or <b>subtractive morphology</b>. The parts-per-saying count is the <b>mean length of utterance</b> (MLU), counted in morphemes, and the stages are <b>Brown’s stages</b>. A table of endings is a <b>declension</b> or <b>paradigm</b>, its gaps the <b>cases</b>: <b>nominative</b> for the doer, <b>genitive</b>, <b>dative</b>, <b>accusative</b> and <b>ablative</b>; the two dictionary forms are the noun’s <b>principal parts</b>, and Latin’s classes the <b>first</b>, <b>second</b> and <b>third declensions</b>. The old endings rebuilt behind the sister languages are the <b>Proto-Indo-European nominals</b>. Count and mass nouns are <b>count nouns</b> and <b>mass nouns</b>; a word like “piece” is a <b>measure word</b>, and a sorter is a <b>classifier</b>, used in <b>classifier languages</b>, with gè the <b>general classifier</b>. A copying machine is a <b>finite-state transducer</b>; holding a letter is <b>delay</b>; machines in a row are joined by <b>composition</b>; and spelling rules stated as pairs of letters on a written tape and a parts tape are <b>two-level morphology</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="0d0e41">Grammarians of Arabic described words as roots poured into patterns by the eighth century; Sibawayh’s grammar is the best known. Franz Bopp lined up the endings of Sanskrit, Greek, Latin, Persian and German in 1816. Roger Brown set out the counting rules and the stages in “A First Language” in 1973. George Mealy in 1955 and Edward Moore in 1956 described machines with no memory that write as they read. C. Douglas Johnson showed in 1972, and Ronald Kaplan and Martin Kay again from 1981, that ordered rewrite rules with settings are such machines, and Kimmo Koskenniemi built two-level morphology for Finnish in 1983.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

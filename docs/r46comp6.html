@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>46·comp6 · How Does a Message Find Its Way Across a Network?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r46comp5.html">← 46·comp5 how does the internet share a crowded line?</a><a href="r46comp7.html">next: 46·comp7 how do switches and rings keep packets moving? →</a></p>
+  <div class="tags"><span class="tag vcls">networks and the internet</span><span class="tag comp">46·comp6 · computing</span></div>
+  <h1>How Does a Message Find Its Way Across a Network?</h1>
+  <p data-pid="a9a652">How does a message find its way across a network? 46a4 sends a packet toward a number one hop at a time, and 46comp2 lets switches learn where each machine sits. But a person types a name, not a number; a machine on a wire knows the number of the next hop, not the wire’s own address for it; and some messages go to the nearest of many, or to a whole group, or across a network no one has mapped. This page finds the way by asking neighbours and remembering the answers: the wire address by one shout, a name by asking down a tree, a route by flooding a request only when one is needed, a file by asking every neighbour within a hop limit, a private network by wrapping packets inside packets, and the whole web by walking it. It reads them with 42m1’s layer-by-layer search, 42b’s trees, 39n4’s table of slots and 46a’s numbers.</p>
+  <p class="gesture" data-pid="1ae3ed">Ask the neighbours, remember the answer for a stated time, and pass on only what is new. Count the messages each way of asking costs, and see what a forged or stale answer does.</p>
+</header>
+
+<section class="class step" data-step="46comp61">
+  <h2 class="sthead"><span class="stno">46comp61</span>Who Has This Number?</h2>
+  <p data-pid="574df1">Sarah’s laptop wants to send a packet to her printer, on the same wire. 46a4 gives it the printer’s number. But the wire carries frames between wire addresses, fixed in each machine’s network card, and the laptop does not know the printer’s. So it shouts to every machine on the wire: who has this number? Only the printer answers, with its wire address, sent straight back.</p>
+  <p data-pid="39597c">The laptop writes the pair in a small table, from here on its <i>neighbour table</i>, and uses it for later packets without shouting again. Each line is kept only for a stated time, a few minutes, and then dropped, so a printer that is moved or replaced is found again. A packet for a number off the wire goes to the router, whose wire address is found the same way.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one shout, many packets">
+\text{shout: who has } 192.0.2.7\,? @@ to every machine on the wire
+\text{answer: } 192.0.2.7 \text{ is at wire address } P @@ to the asker only
+\text{table: } 192.0.2.7 \to P,\ \text{for a few minutes} @@ 
+\htmlClass{new}{\text{later packets: no shout}} @@ until the line runs out
+  </pre>
+  <p data-pid="c2fa67">Nothing checks the answer. A machine that sends a false answer, naming its own wire address for the router’s number, has every packet meant for the router sent to it instead. So careful networks fix the important lines by hand, or have the switch check each answer against its own list of which number was handed to which port.</p>
+  <p data-pid="74adda">Neighbour-shout technique: <b>to find the wire address for a number on the same wire, shout the question to every machine on it, take the answer from the owner, and keep the pair in a table for a stated time; later packets use the table, and lines run out so that changes are found; since answers are not checked, a false one sends traffic to the wrong machine, which fixed lines or checking switches prevent.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·comp6.1.1</span><span class="ph understand">understand</span>How does a machine find the wire address for a number on its own wire, why does each answer kept run out, and what does an unchecked answer allow?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46comp62">
+  <h2 class="sthead"><span class="stno">46comp62</span>Names Into Numbers by Referral</h2>
+  <p data-pid="1cf48a">Jean types www.example.org. Names are read from the right and form a tree (42b): a root, under it org, under that example, under that www. No one server knows every name, but each knows who is in charge of the level below.</p>
+  <p data-pid="1e29c5">Her machine asks one helper, from here on her <i>resolver</i>, which does the walking. It asks a root server, which does not know the number but refers it to the servers for org; they refer it to the servers for example.org; those give the number. Each answer carries a time to keep it, set by its owner.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one name, walked">
+\text{root: ask the org servers} @@ a referral
+\text{org: ask the example.org servers} @@ a referral
+\text{example.org: } 192.0.2.80,\ \text{keep } 1 \text{ hour} @@ the answer
+\htmlClass{new}{3 \text{ asks; the next hour, } 0} @@ from the resolver’s store
+  </pre>
+  <p data-pid="7d7370">The referrals are kept too, and for days. So the next time anyone using the same resolver asks for mail.example.org, it goes straight to the example.org servers: one ask. The root servers hear only from resolvers that have forgotten a top level, which is why a few hundred machines can serve the whole internet.</p>
+  <p data-pid="424bed">Keeping costs freshness. A number changed now is still handed out from stores until its time runs out, so an owner planning a move shortens the time a day ahead.</p>
+  <p data-pid="0a7579">Referral technique: <b>a name is read as a path down a tree whose every level is served by machines that know only the level below; a resolver walks the path from the root, following referrals to the answer, and keeps every answer and referral for the time its owner set, so most asks are answered from the store and the top of the tree is asked rarely; a change reaches askers only as old answers run out.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·comp6.2.1</span><span class="ph understand">understand</span>How is a name turned into a number by walking down a tree of servers, and what do kept answers save and cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46comp63">
+  <h2 class="sthead"><span class="stno">46comp63</span>The Nearest, a Group, or a Region</h2>
+  <p data-pid="136aab">Three new ways to address a packet change who receives it. For the first, many servers in different cities are given one and the same number. Each city’s routers announce that number’s prefix, and by 46a4 every router sends toward whichever announcement is nearest by its own routing. So each packet goes to the nearest server, and if one city fails its announcement stops and packets flow to the next. From here on, this is <i>nearest-of-many</i> addressing.</p>
+  <p data-pid="680560">For the second, Joy streams a talk to eight listeners. Sent one copy each, the stream crosses some links many times. Sent once to a group number, routers build a tree (42b) from Joy to the listeners and copy the packet only where the tree branches. Each link carries it once.</p>
+  <pre class="lines" data-k="ember" data-label="this page: eight listeners at the leaves of a tree three links deep">
+\text{one copy each: } 8 \times 3 = 24 @@ link crossings
+\text{group: } 2 + 4 + 8 = 14 @@ one per link of the tree
+\htmlClass{new}{\text{saved: } 10 \text{ of } 24} @@ more as the group grows
+  </pre>
+  <p data-pid="54a0f2">The saving grows with the group. For a full tree with two branches at each split and depth d, one copy each costs d times 2ᵈ crossings and the group tree costs 2ᵈ⁺¹ − 2, so the ratio grows like d/2.</p>
+  <p data-pid="42ef4f">For the third, the receivers are named by place: every machine in a region. The packet is sent toward the region by ordinary routing, and inside it is passed to every neighbour, as by 46j, until each machine in the region has it.</p>
+  <p data-pid="7323b9">Three-address technique: <b>a number given to many servers and announced from each reaches the nearest by routing and moves to the next if one fails; a group number is carried down a tree and copied only where the tree branches, so each link carries one copy, against one copy per receiver on every link of its path when sent separately; a region is reached by routing toward it and spreading inside.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·comp6.3.1</span><span class="ph understand">understand</span>How does giving many servers one number send each packet to the nearest, and why does sending to a group along a tree use fewer link crossings than sending a copy to each?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46comp64">
+  <h2 class="sthead"><span class="stno">46comp64</span>A Route Found Only When Needed</h2>
+  <p data-pid="e0c556">Evita’s field sensors pass messages by radio from one to the next, with no fixed routers and no map; they move and fade, so any map would soon be wrong. So no route is kept until someone needs one. When a sensor has a message for another it has no route to, it broadcasts a route request, numbered by itself.</p>
+  <p data-pid="6a7fd2">Each sensor that hears a request for the first time notes who it heard it from, rebroadcasts it, and ignores later copies with the same number. Since the request spreads layer by layer as in 42m1, the first copy to reach each sensor came along a path of fewest hops, and the notes form a tree pointing back to the asker.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one route found">
+\text{request floods out, once per sensor} @@ n broadcasts for n sensors
+\text{each notes: heard first from } u @@ a pointer back
+\text{target replies along the pointers} @@ one message a hop
+\htmlClass{new}{\text{each on the way notes the next hop forward}} @@ the route, both ways
+  </pre>
+  <p data-pid="61f67c">Routes not used for a while are dropped. When a link on a route breaks, the sensor before it sends an error back toward the senders, which ask again. Each target counts up a sequence number with every new reply (46d3), and a sensor takes a route only if its number is newer, so old routes cannot make loops.</p>
+  <p data-pid="c23168">Ask-when-needed technique: <b>keep no route until one is needed; then flood a numbered request, have each node rebroadcast it once and note who it first heard it from, so the notes point back along a path of fewest hops; the target replies along the pointers, setting the forward route as it goes; routes lapse when unused, breaks are reported back, and newer sequence numbers keep stale routes from forming loops.</b> One discovery costs a broadcast from every node, paid only when a route is wanted.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·comp6.4.1</span><span class="ph understand">understand</span>How does flooding a request and noting who it came from first give a route of fewest hops, and why is a route found only when needed suited to a network that keeps changing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46comp65">
+  <h2 class="sthead"><span class="stno">46comp65</span>Asking Every Neighbour</h2>
+  <p data-pid="8250d7">In an early file-sharing network, each machine knew a few others and nothing else: there was no ring of keys as in 46k. To find a file, Mike’s machine asks each of its 4 neighbours, each asks its other 3, and so on. Every question carries a hop limit that falls by one at each pass, and a number so that a machine drops a copy it has already seen.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four neighbours each, hop limit seven">
+4 + 4 \cdot 3 + 4 \cdot 3^2 + \dots + 4 \cdot 3^6 @@ new machines at each hop
+= 4 \cdot \tfrac{3^7 - 1}{3 - 1} = 4 \times 1093 @@ the ratio sum (15i)
+\htmlClass{new}{\approx 4400 \text{ messages per question}} @@ at most, where no two paths meet
+  </pre>
+  <p data-pid="d647d4">For d neighbours and hop limit h, one question costs about d(d − 1)ʰ⁻¹ messages, growing by a factor near d − 1 for each hop added. With millions of machines and every one asking, the network fills with questions. A short hop limit is cheaper but finds only files near the asker.</p>
+  <p data-pid="beefd6">The fix was to promote some machines, with good links and long uptimes, to <i>hubs</i>. Each ordinary machine joins a few hubs and tells them what files it holds. Questions flood only among hubs, and each hub answers for its hundred or so ordinary machines, so each message searches a hundred times as many files.</p>
+  <p data-pid="79ff63">Flood-search technique: <b>to search a network with no structure, send the question to every neighbour with a hop limit and a number that lets repeats be dropped; the messages grow like d(d − 1)ʰ⁻¹ with d neighbours and hop limit h, so wide searches are costly and short ones miss; promoting well-linked machines to hubs that hold an index of their ordinary members and flooding only among hubs multiplies what each message searches.</b> 46k’s ring of keys finds any key in a few steps instead, at the price of keeping the ring.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·comp6.5.1</span><span class="ph understand">understand</span>How fast does the cost of asking every neighbour grow with the hop limit, and how do hubs cut it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46comp66">
+  <h2 class="sthead"><span class="stno">46comp66</span>A Packet Inside a Packet</h2>
+  <p data-pid="224fbf">Claire works from home and needs her office’s private numbers, which the internet does not carry. 46comp6 wrapped a new packet inside an old one to cross the old network. Her laptop does the same: it wraps each packet for the office, private numbers and all, as the load of an outer packet from her home’s public number to the office gateway’s, usually locked by the methods of 46crypt. The gateway unwraps it and sends the inner packet on.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one packet, traced">
+\text{inner: } 10.1.1.5 \to 10.2.0.9 @@ Claire’s office number to a server
+\text{outer: home} \to \text{gateway} @@ all the internet routers read
+\text{each router: outer header only} @@ longest prefix, 46a4
+\htmlClass{new}{\text{gateway: unwrap, then } 10.2.0.9} @@ the office routes the inner
+  </pre>
+  <p data-pid="955f49">Wrapping costs room. A link carries packets up to a largest size, from here on its <i>size limit</i>, commonly 1500 bytes. The outer headers take some of that, so the inner packet must be smaller by their length. If it is not, it must be cut in two, or it is dropped; so the ends of a tunnel lower the size limit they tell their own machines.</p>
+  <pre class="lines" data-k="ember" data-label="this page: room inside the tunnel">
+1500 - 20 - 8 - 32 = 1440 @@ outer header, its port header, the lock
+1440 - 40 = 1400 @@ inner headers
+\htmlClass{new}{\tfrac{100}{1500} \approx 7\% \text{ spent on wrapping}} @@ 
+  </pre>
+  <p data-pid="f19429">Tunnels between many sites make a network of their own laid over the internet, from here on an <i>overlay</i>: its links are tunnels, and its routing runs on top of the routing below. A tunnel may carry a whole wire frame instead of a packet, so that two distant wires act as one. And Claire’s laptop may send only the office’s prefixes into the tunnel and everything else straight out, chosen by the longest prefix as in 46a4; that saves the office’s link but means her other traffic is not covered by the office’s protections.</p>
+  <p data-pid="fd05b6">Wrapping technique: <b>a packet is carried as the load of an outer packet between two tunnel ends, so routers between them read only the outer header and the inner packet’s numbers need make sense only beyond the far end; the inner packet must be smaller than the size limit by the outer headers’ length, or be cut or dropped; tunnels between many sites form an overlay network, a tunnel may carry whole wire frames, and sending only chosen prefixes into the tunnel splits the traffic by longest prefix.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·comp6.6.1</span><span class="ph understand">understand</span>What does each router read when a packet is carried inside another, and why must the inner packet be smaller than the link’s size limit?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46comp67">
+  <h2 class="sthead"><span class="stno">46comp67</span>Walking the Web</h2>
+  <p data-pid="ea1473">Terry builds a search engine and must first fetch the pages. Pages link to pages, so the web is a graph made as it is walked (42o4). He starts from a few addresses and walks it layer by layer, as in 42m1: a line of addresses still to fetch, from here on the <i>frontier</i>, and a set of addresses already seen, kept in a table of slots (39n4) so a check takes about one step.</p>
+  <p data-pid="3b1ce3">Many addresses name one page. Before checking the set, each is rewritten to one standard form: the scheme and host in small letters, a default port removed, steps like “/a/../b” worked out to “/b”, and the part after “#” dropped, since it names a place inside the page.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one address, five spellings">
+\text{HTTP://Example.ORG:80/a/../b\#top} @@ 
+\to \text{http://example.org/b} @@ small letters, no port, no steps, no #
+\htmlClass{new}{\text{one entry in the seen set}} @@ fetched once
+  </pre>
+  <p data-pid="6c09f7">A crawler can fetch far faster than one site can serve. So it waits a set time between calls to the same host, and reads the host’s own file saying what it may fetch. Waiting puts a floor on time: a host with 10 000 pages and a wait of one second takes nearly three hours. So the frontier is kept as one line per host, and thousands of hosts are fetched at once.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one host’s floor">
+10\,000 \times 1 \text{ s} = 10\,000 \text{ s} @@ 
+\htmlClass{new}{\approx 2.8 \text{ hours, whatever the machine}} @@ so many hosts at once
+  </pre>
+  <p data-pid="c0487e">A crawler that wants only pages on one subject orders its frontier by a score of how likely each address is to lead there, taking the best first from a heap (39n2) in place of a plain line. One spread over many machines gives each host to one machine by a hash of the host’s name, as 46k gives keys, so each host’s wait is kept by one machine.</p>
+  <p data-pid="f1b126">Crawl technique: <b>walk the web layer by layer from a few starting addresses, keeping a frontier of addresses to fetch and a set of those already seen; rewrite every address to one standard form before checking the set, so one page is fetched once; wait a set time between calls to one host and obey its own rules, and fetch many hosts at once to make up the time; order the frontier by a score to keep to one subject, and give each host to one machine by a hash to spread the work.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·comp6.7.1</span><span class="ph understand">understand</span>Why must every address be rewritten to one standard form before it is checked against the set already seen, and how does waiting between calls to one host shape the way a crawler is run?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46comp68">
+  <h2 class="sthead"><span class="stno">46comp68</span>Moves to Watch Out For</h2>
+  <p data-pid="2c4a06">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a neighbour-table line kept for ever}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a moved machine would never be found again; lines run out (46comp61)
+\text{every lookup starts at the root}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; kept referrals skip the top of the tree (46comp62)
+\text{a group stream: one copy per listener}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a tree carries one copy per link (46comp63)
+\text{flood with no hop limit or number}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; copies circle for ever; drop repeats and count hops down (46comp65)
+\text{inner packet of the full size limit}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the outer headers take room; it must be smaller by their length (46comp66)
+\text{check the seen set before rewriting}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; two spellings of one page pass; rewrite first (46comp67)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·comp6.8.1</span><span class="ph understand">understand</span>Which move above fetches one page more than once, and what step must come before the check?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">46·comp6.9.1</span><span class="tagq">do</span>Choose the depth and branching of a tree of listeners, and count the link crossings when each gets its own copy and when the group is sent along the tree.</div>
+  <div class="chq"><span class="chid">46·comp6.9.2</span><span class="tagq">make</span>Make up a small radio network as a graph, flood a route request from one node, record each node’s first pointer, and check that the reply follows a path of fewest hops.</div>
+  <div class="chq"><span class="chid">46·comp6.9.3</span><span class="tagq">converse</span>An answer kept for its full time is never stale when the owner shortens the time well before a change. Decide whether a short keeping time alone keeps every answer fresh, and give a reason.</div>
+  <div class="chq"><span class="chid">46·comp6.9.4</span><span class="tagq">edge</span>Say what flooding a question with a hop limit of one finds, and what it costs as the hop limit grows past the width of the network.</div>
+  <div class="chq"><span class="chid">46·comp6.9.5</span><span class="tagq">open</span>An unstructured network finds rare files poorly and a ring of keys handles machines that come and go at a cost. Say what mix of the two you would try for a network where machines join and leave often, and what you would measure.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r46comp5.html">← 46·comp5 · how does the internet share a crowded line?</a><a href="r46comp7.html">46·comp7 · how do switches and rings keep packets moving? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="ccfb67">The neighbour shout is the <b>Address Resolution Protocol</b> (ARP), the wire address a <b>MAC address</b>, the table the <b>ARP cache</b>, and the false answer <b>ARP spoofing</b>; the switch’s check is <b>dynamic ARP inspection</b>; the newer protocol does the same with <b>Neighbor Discovery</b>. The tree of names is the <b>Domain Name System</b> (DNS), its levels <b>zones</b> under the <b>root zone</b> and <b>top-level domains</b>, the helper a <b>recursive resolver</b>, the referral servers <b>authoritative name servers</b>, and the keeping time the <b>time to live</b> (TTL); the name example.org is reserved for examples. Nearest-of-many is <b>anycast</b>, group sending <b>multicast</b> along a <b>multicast distribution tree</b>, and sending to a region <b>geocast</b>; one copy each is <b>unicast</b>. The route found when needed is <b>ad hoc on-demand distance vector</b> routing (AODV), with <b>route request</b>, <b>route reply</b> and <b>route error</b> messages and <b>destination sequence numbers</b>; such networks are <b>mobile ad hoc networks</b> (MANETs). The flood search is that of <b>Gnutella</b>, the hop limit its <b>TTL</b>, and the hubs <b>supernodes</b> or <b>ultrapeers</b>, as in <b>FastTrack</b> and <b>Gnutella2</b>; the ring of keys is a <b>distributed hash table</b>. Wrapping is <b>tunnelling</b> or <b>encapsulation</b>, the private link a <b>virtual private network</b> (VPN), the size limit the <b>maximum transmission unit</b> (MTU), cutting a packet <b>fragmentation</b>, a network of tunnels an <b>overlay network</b>, a tunnel carrying wire frames a <b>pseudowire</b>, and sending only some prefixes through <b>split tunnelling</b>. The walker is a <b>web crawler</b> or <b>spider</b>, the frontier the <b>crawl frontier</b>, the standard form <b>URI normalization</b>, the waiting <b>politeness policy</b>, the host’s own file <b>robots.txt</b>, the subject crawler a <b>focused crawler</b>, and the spread one a <b>distributed web crawler</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="b357a4">David Plummer wrote ARP in 1982. Paul Mockapetris designed the Domain Name System in 1983. Steve Deering described internet multicast in 1988 and 1989; Craig Partridge, Trevor Mendez and Walter Milliken described anycast in 1993. Charles Perkins and Elizabeth Royer described AODV in 1999. Justin Frankel and Tom Pepper released Gnutella in 2000, and FastTrack with supernodes followed in 2001. Matthew Gray’s Wanderer of 1993 was among the first web crawlers, and Martijn Koster proposed robots.txt in 1994; Sergey Brin and Lawrence Page described their crawler in 1998.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

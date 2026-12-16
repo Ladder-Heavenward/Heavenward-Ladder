@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>40·comp13 · Can a Program Be Built From Folds and Pipes?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r40comp12.html">← 40·comp12 what does a language do behind your back?</a><a href="r40comp14.html">next: 40·comp14 how do you test and measure a program? →</a></p>
+  <div class="tags"><span class="tag vcls">programming languages</span><span class="tag comp">40·comp13 · computing</span></div>
+  <h1>Can a Program Be Built From Folds and Pipes?</h1>
+  <p data-pid="63163a">Can a program be built from folds and pipes? Most loops do one of a few things to a list: change each item, keep some items, or fold them all into one answer. Written as whole-list steps joined end to end, a program needs no loop counter and no names for its items. Then laws of joining let two passes become one, work can be put off until its answer is asked for, nested functions can be lifted to the top, and after a change only the answers that depend on it are worked again. This page builds each with 40i’s lists and shape-induction, 9b’s composing, 40d’s calls, 6e1’s partial orders, 2i18’s reached in one or more steps and 39o’s remembered answers.</p>
+  <p class="gesture" data-pid="8f6365">Name the pattern, not the loop. Change each, keep some, fold all: join them as 9b joins functions. Then treat the pipe as algebra: rewrite it by laws proved once by shape-induction, delay each piece until it is needed, and when an input changes, follow the arrows forward from it and redo each answer once, in an order where its inputs are already fresh.</p>
+</header>
+
+<section class="class step" data-step="40comp131">
+  <h2 class="sthead"><span class="stno">40comp131</span>Whole Lists Through a Pipe</h2>
+  <p data-pid="333be1">Evita has a list of parcel weights and wants the total of the squares of the even ones. A loop would walk the list with a counter and a running total. Instead she joins three whole-list steps: keep the even ones, square each, add them up. Each follows the list’s shape, as 40i2’s length and total did, with one line for empty and one for a number in front.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one pipe">
+3,\ 4,\ 1,\ 6 @@ the weights
+\text{keep even}:\ 4,\ 6 @@ keep some
+\text{each squared}:\ 16,\ 36 @@ change each
+\text{fold by } +:\ 52 @@ fold all
+\htmlClass{new}{\text{total} \circ \text{each}(sq) \circ \text{keep}(even)} @@ no name for the list
+  </pre>
+  <p data-pid="0bba98">From here on, <i>each f</i> changes every item by f, <i>keep p</i> keeps the items that pass the test p, and <i>fold</i> by an operation and a start value replaces “in front of” by the operation and empty by the start: total is fold by + from 0. A program written only by joining such steps never names its input. Some languages go further and let +, × and tests act on whole lists at once, item by item.</p>
+  <p data-pid="6a5b90">Pipe technique: <b>write a computation as whole-list steps joined by ∘, each one of change each, keep some or fold all, so that no item and no counter is named; the pipe is then a single function, and it may be rewritten by laws of joining as an expression is rewritten by algebra.</b> 9b3’s brackets-do-not-matter means the pipe needs no brackets.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp13.1.1</span><span class="ph understand">understand</span>What three patterns cover most loops over a list, and what is gained by joining them as functions with no names for the items?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp132">
+  <h2 class="sthead"><span class="stno">40comp132</span>Two Passes Made One</h2>
+  <p data-pid="f83466">Evita’s pipe squares into a new list and then folds that list. The in-between list is built, read once and thrown away. A law lets her skip it: changing each item by g and then each by f is changing each by f after g, in one pass.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the law, by shape-induction (40i3)">
+\text{empty: both sides give empty} @@ the start
+\text{each}(f)(\text{each}(g)(h \cdot t)) @@ h in front of t
+= f(g(h)) \cdot \text{each}(f)(\text{each}(g)(t)) @@ each, twice
+= f(g(h)) \cdot \text{each}(f \circ g)(t) @@ the hypothesis
+\htmlClass{new}{= \text{each}(f \circ g)(h \cdot t)} \quad \blacksquare @@ 
+  </pre>
+  <p data-pid="99bbab">The same induction joins a fold after a change: fold by ⊕ after each f is one fold whose step is “f of the item, ⊕ the rest”. So total after each square is one fold whose step adds the square of each item. A compiler that knows such laws applies them to the whole program, and the list in between is never built.</p>
+<div class="eqline c6" data-tex="\text{fold}_{\oplus} \circ \text{each}(f) = \text{fold}_{(h,\,r) \mapsto f(h) \oplus r}"></div>
+  <p data-pid="393ce2">Fusing technique: <b>two passes over a list joined by ∘ become one pass by a law proved once by shape-induction: each f after each g is each of f after g, and a fold after each f is a single fold whose step first applies f; the fused pass builds no list in between and gives the same answer on every list.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp13.2.1</span><span class="ph understand">understand</span>How can two passes over a list be fused into one, and why is the fused pass sure to give the same answer on every list?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp133">
+  <h2 class="sthead"><span class="stno">40comp133</span>Work Put Off Until Asked</h2>
+  <p data-pid="64a7da">Sarah wants the first three squares above 50. She does not know how far to go, so she writes the pipe on the endless list of whole numbers. If each step ran to the end first, nothing would ever come out. Instead each step works out an item only when the next step asks for one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: asked for three">
+\text{take 3} \circ \text{keep}(> 50) \circ \text{each}(sq) @@ on 0, 1, 2, ...
+\text{asks: } 0, 1, 4, \ldots, 49 \text{ kept back} @@ worked one by one
+64,\ 81,\ 100 @@ three pass
+\htmlClass{new}{\text{asked no more: } 11, 12, \ldots \text{ never worked}} @@ the rest stays a recipe
+  </pre>
+  <p data-pid="5f23c3">From here on, a <i>recipe box</i> holds a recipe for a value until the value is first asked for; then it is worked out once, and the box keeps the value. An endless list is a number in front of a recipe box for the rest. Each later ask gets the kept value, so nothing is worked twice.</p>
+  <p data-pid="dcc576">Put-off technique: <b>hold each value as a recipe box that is worked out the first time it is asked for and keeps its value after, so a pipe does only the work its last step asks for, endless lists can be used, and nothing is worked twice; the price is the boxes, and a long chain of unworked recipes can fill memory before anything asks.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp13.3.1</span><span class="ph understand">understand</span>How does putting off each piece of work until it is asked for make endless lists usable, and what does it cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp134">
+  <h2 class="sthead"><span class="stno">40comp134</span>Lifting Nested Functions to the Top</h2>
+  <p data-pid="9ff553">Randy’s routine scales a list of lengths by k. Inside it he writes a small function, times k, that multiplies one length by k, and hands it to each. The small function uses k but k is not one of its inputs: it is a name of the call that made it. Once that call has returned, 40d4’s pile no longer holds k.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one free name, two cures">
+\text{inside: } x \mapsto k \cdot x @@ k is free in it
+\text{lifted: } \text{times}(k, x) = k \cdot x @@ k made an input
+\text{boxed: } [\text{address of times},\ k] @@ built while k is known
+\htmlClass{new}{\text{call the box on } x:\ \text{times}(k, x)} @@ the box passes its k
+  </pre>
+  <p data-pid="c30f7c">From here on, a name used in a function but not one of its inputs is <i>free</i> in it (2c3’s letter that names nothing, until it is filled). Lifting makes every free name an extra input and moves the function to the top, where it can be compiled once; it works when every place that calls it is known and can pass the extra input. When the function is handed on, as to each, it is packed instead in a box with its code’s address and the values of its free names, and calling the box passes those values in.</p>
+  <p data-pid="ca7727">Lifting technique: <b>a nested function’s free names are made extra inputs, so it becomes a top-level function with no free names; where it is handed on as a value, it is packed with its code’s address and the values of its free names, and calling the pack passes them in, so it still works after the call that made it has returned.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp13.4.1</span><span class="ph understand">understand</span>What is a free name of a nested function, and how do lifting and packing each let the function run at the top level?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp135">
+  <h2 class="sthead"><span class="stno">40comp135</span>Every Cell Fresh After One Change</h2>
+  <p data-pid="e65bf5">Claire’s budget sheet has cells that read other cells: B is twice A, and C is A plus B. She changes A from 5 to 6. If each cell is worked again the moment any input changes, C may be worked first, with the new A and the old B, and shows 16 for a moment: a number that never belonged to any state of the sheet.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one change, two orders">
+A = 5,\ B = 10,\ C = 15 @@ before
+A \leftarrow 6;\ C \text{ first}: 6 + 10 = 16 @@ a stale mix
+\text{then } B = 12,\ C = 18 @@ C worked twice
+\htmlClass{new}{\text{in order } A, B, C:\ 12,\ 18} @@ each once, always fresh
+  </pre>
+  <p data-pid="b94a5a">“Reads from” is a partial order (6e1) when no cell reads itself through others, and is kept by a chain: take any cell whose inputs are all done, then the next, until none is left. If the cells read each other round a ring, no such cell exists and the sheet refuses. The cells to redo are those reached from the changed one in one or more steps (2i18). Rung 42 does the ordering of such arrows in full.</p>
+  <p data-pid="c6604e">Fresh-order technique: <b>after one change, redo only the cells reached from it along “is read by”, each once, in an order in which every cell comes after all the cells it reads; then no cell is worked from a mix of new and old inputs, and none is worked twice.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp13.5.1</span><span class="ph understand">understand</span>After one input changes, which cells must be worked again, and in what order, so that no cell ever shows a mix of new and old inputs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp136">
+  <h2 class="sthead"><span class="stno">40comp136</span>Redo Only What Changed</h2>
+  <p data-pid="8a61c1">Jean builds a book from twenty chapter files: each chapter becomes its pages, and the pages become the book. A full build takes an hour. She changes one comma in chapter 3. For each result the builder recorded which inputs it read and the stamp each input had then. Now only chapter 3’s stamp differs, so only its pages and the book are redone.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one comma">
+\text{chapter 3: stamp changed} @@ 
+\text{pages of 3: redone} @@ its input changed
+\text{pages of the other 19: stamps match; kept} @@ 39o’s remembered answers
+\htmlClass{new}{\text{book: redone from the new and kept pages}} @@ minutes, not an hour
+  </pre>
+  <p data-pid="c71109">One more saving: if a redone result comes out the same as before, as when the comma changes no page break, nothing downstream of it needs redoing, and the walk stops there. From here on, a <i>record of reads</i> is the list, kept for each result, of the inputs it read and their stamps.</p>
+  <p data-pid="94924b">Redo-only technique: <b>keep for each result a record of the inputs it read and their stamps; after a change, redo only the results downstream of a changed input, in an order where each comes after its inputs, and stop along any road where a redone result equals its old value.</b> The answer is the full build’s answer whenever every read is in the record.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp13.6.1</span><span class="ph understand">understand</span>What must be recorded about each result so that after a change only some results are redone, and when can the redoing stop early?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp137">
+  <h2 class="sthead"><span class="stno">40comp137</span>Moves to Watch Out For</h2>
+  <p data-pid="8bbabb">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{each}(f) \circ \text{each}(g) = \text{each}(g \circ f)\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; g acts first, so the fused step is f after g (40comp132)
+\text{an endless list cannot be held}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; its rest is a recipe box, worked only when asked for (40comp133)
+\text{a recipe box is worked each time it is asked}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it is worked once and keeps the value (40comp133)
+\text{lift a nested function with no new inputs}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each free name must become an input (40comp134)
+\text{redo a cell the moment an input changes}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; it may mix new and old inputs; redo in an order inputs first (40comp135)
+\text{redo all downstream though a result is unchanged}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; stop where a redone result equals its old value (40comp136)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp13.7.1</span><span class="ph understand">understand</span>Which move above redoes a cell before all of its inputs are fresh, and what order prevents it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">40·comp13.8.1</span><span class="tagq">do</span>Write a loop that adds up some function of the items that pass a test as a pipe of whole-list steps, then fuse the pipe into a single fold.</div>
+  <div class="chq"><span class="chid">40·comp13.8.2</span><span class="tagq">make</span>Make up a sheet of cells that read one another, change one input, and list the cells to redo in an order that never mixes new and old inputs.</div>
+  <div class="chq"><span class="chid">40·comp13.8.3</span><span class="tagq">converse</span>A fused pass gives the same answer as the two passes it came from. Decide whether every single pass over a list can be split into a change-each followed by a fold, and give a reason.</div>
+  <div class="chq"><span class="chid">40·comp13.8.4</span><span class="tagq">edge</span>Say what putting off work does when every item of a long list is asked for in the end, and what it does when the last step is a fold that must see every item.</div>
+  <div class="chq"><span class="chid">40·comp13.8.5</span><span class="tagq">open</span>A record of reads is only as good as its list of inputs. Say how a builder could miss an input a result really read, and what you would test first to find out.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r40comp12.html">← 40·comp12 · what does a language do behind your back?</a><a href="r40comp14.html">40·comp14 · how do you test and measure a program? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="f8b43b">Writing with no named items is <b>tacit</b> or <b>point-free programming</b>; joining whole functions is <b>function-level programming</b>, and acting on whole lists item by item <b>array programming</b>. Change each is <b>map</b>, keep some <b>filter</b>, and fold <b>fold</b> or <b>reduce</b>; joining by ∘ is <b>function composition</b>. Fusing passes is <b>deforestation</b>, its laws <b>fusion laws</b> such as map fusion and <b>short-cut fusion</b>. Putting work off is <b>lazy evaluation</b> or <b>call by need</b>, the recipe box a <b>thunk</b>, and an endless lazy list a <b>stream</b>. A free name is a <b>free variable</b>, an input a <b>bound variable</b>; making free names into inputs is <b>lambda lifting</b>, and a function with none is a <b>supercombinator</b>; the pack of code address and values is a <b>closure</b>, and making it <b>closure conversion</b>. A sheet that updates by itself is <b>reactive programming</b> or <b>dataflow programming</b>; the stale mix is a <b>glitch</b>, and the inputs-first order a <b>topological order</b>. Redoing only what changed is <b>incremental computing</b>, the record of reads a <b>dependency graph</b>, and stopping at an unchanged result <b>early cutoff</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="de308c">Kenneth Iverson set out the notation that became APL in 1962. John Backus argued for function-level programming in his 1977 Turing Award lecture. Christopher Wadsworth described call by need in 1971, and in 1976 Peter Henderson with James Morris, and Daniel Friedman with David Wise, gave lazy lists. Philip Wadler named deforestation in 1988. Peter Landin described closures in 1964. John Hughes gave supercombinators in 1982 and Thomas Johnsson lambda lifting in 1985. Dan Bricklin and Bob Frankston released VisiCalc, the first spreadsheet for personal computers, in 1979, and Conal Elliott and Paul Hudak gave functional reactive animation in 1997. Stuart Feldman wrote make, which rebuilds only what is out of date, in 1976.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

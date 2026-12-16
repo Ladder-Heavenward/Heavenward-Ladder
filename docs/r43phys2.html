@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>43·phys2 · What Else Can Electrons in a Crystal Do?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r43math9.html">← 43·math9 how do the digits and fractions of a typical number behave?</a><a href="r43concl.html">next: 43·∎ arithmetic works on a clock →</a></p>
+  <div class="tags"><span class="tag vcls">matter and materials</span><span class="tag phys">43·phys2 · physics</span></div>
+  <h1>What Else Can Electrons in a Crystal Do?</h1>
+  <p data-pid="ffe94c">What else can electrons in a crystal do? 43·phys built bands by hopping on a clock, filled them two to an hour, and found the run between knocks. The same picture does much more. This page reads a metal’s purity from one cold ratio, opens a gap from a weak ripple instead of hopping, finds a state that sits at the end of a chain, swings an electron back and forth in a steady field, traps waves with disorder, sorts orbits in a magnetic field into equal steps, counts conductance in whole channels, lets electrons onto a tiny island one at a time, and draws the field inside a superconductor with straight lines.</p>
+  <p class="gesture" data-pid="df3521">Each footing asks what quantity comes in whole numbers, and what condition makes it show. Levels come in equal steps when a field is strong and the cold is deep; conductance comes in channels when the path is shorter than the run between knocks; charge comes one electron at a time when the island’s charging cost beats kT. Check the condition before trusting the step: the formula alone shows nothing.</p>
+</header>
+
+<section class="class step" data-step="43phys21">
+  <h2 class="sthead"><span class="stno">43phys21</span>Purity Read From a Cold Ratio</h2>
+  <p data-pid="5e24af">Mike checks a reel of copper wire for a cold magnet. With a separate pair of contacts for the voltage (24meas3), a sample reads 0.0420 Ω at 293 K and 0.000140 Ω dipped in liquid helium at 4.2 K: 300 times less. 43phys8 split the resistivity into a shaking part and a stray part. Near 4 K the shaking has all but stopped; it falls about as T⁵ there, held in trust. What is left is the stray part.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s copper">
+\text{ratio} = \tfrac{0.0420}{0.000140} = 300 @@ the shape cancels
+\rho_{\text{stray}} = \tfrac{1.68 \times 10^{-8}}{300} = 5.6 \times 10^{-11}\ \Omega\,\text{m} @@ 
+\approx \tfrac{5.6 \times 10^{-11}}{1.1 \times 10^{-12}} \approx 50 \text{ ppm} @@ nickel-like strays (43phys8)
+\rho\ell = \tfrac{m v_F}{ne^2} = 6.6 \times 10^{-16}\ \Omega\,\text{m}^2 @@ drift-current (43phys7)
+\htmlClass{new}{\ell_{\text{cold}} = 6.6 \times 10^{-16}/5.6 \times 10^{-11} \approx 12\ \mu\text{m}} @@ against 39 nm warm
+  </pre>
+  <p data-pid="40430d">From here on, the <i>cold ratio</i> of a metal is its resistance at room temperature over its resistance near absolute zero. Because a ratio of two readings on one sample, its length and thickness cancel. The stray part does not change with temperature, so the cold ratio is 1 + ρ_shake/ρ_stray: the purer the metal, the higher the ratio.</p>
+  <p data-pid="83dd01">Cold-ratio technique: <b>a metal’s cold ratio is 1 plus its warm shaking resistivity over its stray resistivity, so it grades purity and lattice flaws without knowing the sample’s shape; the cold run between knocks is ρℓ, fixed for the metal, over the stray resistivity.</b> Two limits: a run longer than the wire is thick is cut by the wire’s own surface, which caps the ratio of a thin wire; and strays of different kinds spoil the metal by different amounts, so the ratio says how much and not which.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·phys2.1.1</span><span class="ph understand">understand</span>Why does the cold ratio grade a metal’s purity without its shape, and what can cap the ratio of a very pure sample?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43phys22">
+  <h2 class="sthead"><span class="stno">43phys22</span>A Weak Ripple Opens a Gap</h2>
+  <p data-pid="2694d9">In sodium and aluminium the electrons move almost as if free; the atoms’ pull, spread over the crystal, is only a weak ripple. 43·phys built bands from the other end, from tightly held electrons that hop. Start instead from free waves, E⁰ = ħ²k²/2m, in a row with spacing a, and add a ripple V(x) = 2V_G cos(Gx), with G = 2π/a. The ripple mixes the wave k only with the waves k ± G. Where two of these have equal energy, the mixing is strongest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the gap at the edge">
+E^0(k) = E^0(k - G) \iff k = \tfrac{G}{2} = \tfrac{\pi}{a} @@ the zone edge
+\begin{pmatrix} E^0 & V_G \\ V_G & E^0 \end{pmatrix} @@ the two waves, mixed
+E = E^0 \pm |V_G| @@ axes of a symmetric map (31d, 39phys1)
+\cos\tfrac{\pi x}{a},\ \sin\tfrac{\pi x}{a} @@ on the atoms, or between
+\htmlClass{new}{\text{gap} = 2|V_G|} @@ a weak ripple, a gap
+a = 0.3 \text{ nm}:\ E^0 = \tfrac{h^2}{8ma^2} \approx 4.2 \text{ eV} @@ V_G = 0.5 eV: 3.7 to 4.7 eV empty
+  </pre>
+  <p data-pid="e7ab56">At the edge the wavelength is 2a: a wave reflected by each row of atoms comes back in step with the rest, the Bragg condition of 35phys8, so the free wave cannot run and stands instead. A comb of thin walls a apart, each wall of strength P, can be solved exactly, held in trust: a wave of energy ħ²q²/2m is allowed only where cos ka = cos qa + P sin(qa)/(qa) can hold, that is where the right side lies between −1 and 1. It leaves that range first just past each qa = nπ, the same edges, and for weak walls the gaps it finds are the 2|V_G| above.</p>
+  <p data-pid="27b8d7">Weak-ripple technique: <b>for nearly free electrons, a weak periodic pull with Fourier part V_G mixes free waves that differ by G, and where they have equal energy, at the zone edges k = ±G/2, it splits them into two standing waves and opens a gap 2|V_G|; away from the edges the free parabola is barely moved.</b> The tight hopping of 43·phys and the weak ripple are two ends of one picture, and both give bands and gaps.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·phys2.2.1</span><span class="ph understand">understand</span>Why does a weak ripple open a gap only at the zone edges, and how wide is the gap there?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43phys23">
+  <h2 class="sthead"><span class="stno">43phys23</span>Two Hoppings in Turn</h2>
+  <p data-pid="75257e">In a chain of polyacetylene the carbon to carbon bonds are short and long in turn, so the hopping alternates: v inside each cell of two sites A and B, w from one cell to the next. Take v = 2.1 eV and w = 2.9 eV. The wrap-round of 43phys1, on the clock of cells, gives each hour a two by two grid.</p>
+  <pre class="lines" data-k="ember" data-label="this page: bands of the two-hopping chain">
+H(k) = -\begin{pmatrix} 0 & v + we^{-ika} \\ v + we^{ika} & 0 \end{pmatrix} @@ a: cell length
+E = \pm|v + we^{ika}| = \pm\sqrt{v^2 + w^2 + 2vw\cos ka} @@ stretches (27f)
+ka = \pi:\ E = \pm|v - w| @@ the band edges
+\htmlClass{new}{\text{gap} = 2|v - w| = 1.6 \text{ eV}} @@ the bands do not tell v < w from v > w
+  </pre>
+  <p data-pid="2e2f85">The ends tell them apart. Cut the chain after a B site, so that it starts with an A site and a weak inside bond. Look for a state at energy 0 that lives on A sites only. At each B site the hops in from its two A neighbours must cancel.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a state stuck to the end">
+v\,a_n + w\,a_{n+1} = 0 @@ the statement at B in cell n
+a_{n+1} = -\tfrac vw\,a_n @@ 
+v \lt w:\ 1,\ -0.72,\ 0.52,\ -0.38,\ \ldots @@ falls off into the chain
+\htmlClass{new}{\text{energy } 0, \text{ in the middle of the gap}} @@ v > w: it grows, so no end state
+  </pre>
+  <p data-pid="14cd5f">Two-hopping technique: <b>a chain whose hopping alternates between v and w has bands ±|v + we^(ika)| with a gap 2|v − w|; the bands are the same for v < w and v > w, but a chain that ends on the weak bond holds a state at the middle of the gap, on one kind of site only, falling off as (−v/w) per cell.</b> The end state cannot be removed by small changes that keep A sites linked only to B sites, since it must sit at energy 0 for that pattern; that is why it is robust.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·phys2.3.1</span><span class="ph understand">understand</span>What tells the two orders of hopping apart when their bands are the same, and why does the end state sit at the middle of the gap?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43phys24">
+  <h2 class="sthead"><span class="stno">43phys24</span>A Band That Swings Instead of Running</h2>
+  <p data-pid="6b6fea">Sarah’s laboratory grows a stack of thin layers of two semiconductors in turn, 10 nm a period, and puts a steady field E across it. With no knocks, 43phys6’s rule ħ dk/dt = −eE moves k steadily round the clock of the band. The speed (2ta/ħ) sin ka swings with it, so the electron goes forward, stops and comes back: it swings instead of running.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the swing">
+k(t) = k_0 - eEt/\hbar @@ held in trust (43phys6)
+T_B = \tfrac{2\pi/a}{eE/\hbar} = \tfrac{h}{eEa} @@ once round the clock
+a = 10 \text{ nm},\ E = 10^6 \text{ V/m}:\ T_B \approx 0.41 \text{ ps} @@ a few terahertz
+\text{swing} = \tfrac{4t}{eE} @@ the band’s width traded for height
+\htmlClass{new}{\text{levels } E_0 + n\,eEa} @@ a ladder, one rung per site
+  </pre>
+  <p data-pid="b726ae">Each rung of that ladder is a state packed near one site, and that is no accident: a band’s N waves can be mixed back into N waves each packed on one site. Sum the waves of the ring of 43phys1 over every hour, each with the phase that is 1 at site R: the sum is N at R and 0 elsewhere. So a band is as much one state per site as one state per hour.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one site from a whole band">
+w_R(j) = \tfrac1N \textstyle\sum_m \omega^{m(j - R)} @@ every hour, phased at R
+\htmlClass{new}{= 1 \text{ at } j = R,\ 0 \text{ elsewhere}} @@ roots of 1 add to 0 (43phys1)
+  </pre>
+  <p data-pid="8cd64a">Swing technique: <b>an electron in one band under a steady field, unknocked, moves its k round the clock at the rate eE/ħ, so it swings to and fro with period h/(eEa) over a length 4t/(eE), and its levels form a ladder spaced eEa; a band is equally well N waves, one per hour, or N states, one per site.</b> In copper, with a = 0.3 nm, the period at the same field is 14 ps, and a knock comes every 0.025 ps, so the swing never shows: knocks turn it into 43phys7’s drift. The long period of thin layers, and atoms cooled in rows of light, show it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·phys2.4.1</span><span class="ph understand">understand</span>Why does an electron in one band swing back and forth in a steady field instead of speeding up, and why is the swing never seen in copper?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43phys25">
+  <h2 class="sthead"><span class="stno">43phys25</span>Disorder That Traps a Wave</h2>
+  <p data-pid="b2fe5d">Jean traps cold atoms in a row of light and lays over it a second, weaker row of light whose spacing fits the first by no fraction. Each site now has its own energy, λ cos(2πβj + θ), with β no fraction; the atoms hop by t as before. As λ grows past a point the atoms stop spreading along the row and stay where they started.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the switch is at λ = 2t">
+-t(c_{j+1} + c_{j-1}) + \lambda\cos(2\pi\beta j + \theta)\,c_j = Ec_j @@ the row
+c_j = \textstyle\sum_m d_m\, e^{i(2\pi\beta m + \kappa)j} @@ a sum of turnings (32)
+\text{hops} \to -2t\cos(2\pi\beta m + \kappa)\,d_m @@ turnings add (21)
+\lambda\cos \to \tfrac\lambda2(e^{i\theta}d_{m-1} + e^{-i\theta}d_{m+1}) @@ a product into sums (21)
+\text{same form: } t \leftrightarrow \tfrac\lambda2 @@ the two rows swap roles
+\htmlClass{new}{\text{spread in } j \iff \text{packed in } m} @@ so the switch sits at λ = 2t
+  </pre>
+  <p data-pid="f90db9">Trap technique: <b>disorder in the site energies can trap every wave of a band in a patch of finite length; in a row whose site energies follow λ cos(2πβj) with β no fraction, rewriting the row as a sum of turnings gives a row of the same form with t and λ/2 swapped, so every wave is spread below λ = 2t and every wave is trapped above it.</b> For site energies drawn at random, any disorder at all traps every wave in one row, held in trust; the trap length grows as the disorder weakens.</p>
+  <p data-pid="1e3a7d">A single stray atom also leaves a mark. The electrons around it fill states only up to k_F, so the density they pile up round it cannot follow sharp changes; it ripples, with wavelength π/k_F, falling off with distance. In copper that is π/(1.36 × 10¹⁰ m⁻¹) ≈ 0.23 nm, and such rings are seen around stray atoms on clean copper faces in pictures made by a scanning tip.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·phys2.5.1</span><span class="ph understand">understand</span>Why does swapping the roles of hopping and site energy put the trapping switch at one exact strength, and what happens with random site energies in one row?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43phys26">
+  <h2 class="sthead"><span class="stno">43phys26</span>Orbits in a Field Come in Equal Steps</h2>
+  <p data-pid="f0090a">Claire cools a pure copper crystal to about 1 K in a strong magnet and reads its magnetism while sweeping the field. The reading wobbles, and the wobbles repeat evenly, not in B but in 1/B. 28phys22 sent a charge round a field in the time 2πm/(eB), whatever its speed. In the plane across the field, the electron’s energy is a spring of that pace, held in trust, centred at a point set by its momentum along one edge.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the levels and their room">
+\omega_c = \tfrac{eB}{m} @@ the circling pace (28phys22)
+E_n = (n + \tfrac12)\hbar\omega_c @@ the spring’s ladder (35phys5)
+x_0 = \tfrac{\hbar k_y}{eB},\ \ k_y \text{ spaced } \tfrac{2\pi}{L} @@ the centres, a sheet W by L
+\text{centres in } W:\ \tfrac{W eB}{\hbar} \cdot \tfrac{L}{2\pi} = \tfrac{eBA}{h} @@ per level, per spin
+\htmlClass{new}{B = 10 \text{ T}:\ \hbar\omega_c = 1.16 \text{ meV},\ 2.4 \times 10^{15} \text{ m}^{-2}} @@ kT at 4.2 K: 0.36 meV
+  </pre>
+  <p data-pid="64c779">From here on, the <i>orbit levels</i> are these equal steps, each holding eB/h states per unit area for each spin. As B grows, each level holds more and climbs; one by one they rise through the top filled level E_F and empty. The magnetism and the resistance wobble once each time a level passes E_F, and that happens at equal steps of 1/B. In a block, the area of the slice of the ball of states (43phys4) across the field sets the step.</p>
+  <pre class="lines" data-k="ember" data-label="this page: copper’s wobble">
+(n + \tfrac12)\tfrac{\hbar eB}{m} = E_F @@ level n at the top
+\tfrac1B = (n + \tfrac12)\tfrac{\hbar e}{mE_F} @@ equal steps in 1/B
+\Delta\big(\tfrac1B\big) = \tfrac{2\pi e}{\hbar A_F},\ \ A_F = \pi k_F^2 @@ E_F = ħ²k_F²/2m
+\htmlClass{new}{\text{copper: } \Delta(1/B) \approx 1.6 \times 10^{-5}\ \text{T}^{-1}} @@ a frequency of 6.1 × 10⁴ T
+  </pre>
+  <p data-pid="8c2d86">Orbit-level technique: <b>in a field B, motion across the field is a spring at ω_c = eB/m, so the levels are (n + ½)ħω_c, each holding eB/h states per unit area per spin; as B sweeps, levels pass the top level one by one, and properties wobble with a period in 1/B of 2πe/(ħA_F), which reads the area A_F of the filled region’s slice.</b> The steps show only when ħω_c is well above kT and knocks are rarer than turns. Light absorbed at ω_c gives the mass with which electrons move in the band, a sixth or less of the free mass in some semiconductors.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·phys2.6.1</span><span class="ph understand">understand</span>Why do the wobbles repeat in equal steps of one over the field, and what do they measure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43phys27">
+  <h2 class="sthead"><span class="stno">43phys27</span>Conductance Counted in Channels</h2>
+  <p data-pid="20d99b">Randy pulls a thin gold wire apart slowly while reading its conductance. Just before it breaks, the conductance falls in steps, and the last step, a neck one atom wide, sits near 7.7 × 10⁻⁵ siemens, one over 12.9 kΩ. In a sheet of electrons in a semiconductor, two gates that pinch a gap narrower step by step make the same steps, cleanly, in whole numbers.</p>
+  <p data-pid="099e4f">A narrow path is a box across its width (35phys3): only waves with a whole number of half wavelengths across fit, each a <i>channel</i>, from here on. Those whose sideways energy lies below E_F are open. In one channel, the electrons with energies between the two ends’ levels, eV apart, run one way with nothing coming back.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one channel’s current">
+I = 2e\int v\,\tfrac{dk}{2\pi} @@ two spins; states dk/2π per length
+v = \tfrac1\hbar\tfrac{dE}{dk} @@ the group speed
+I = \tfrac{2e}{h}\int dE = \tfrac{2e}{h}\,eV @@ the speed cancels the crowding (16d)
+\htmlClass{new}{G_0 = \tfrac{2e^2}{h} = 7.75 \times 10^{-5}\ \text{S}} @@ one over 12.9 kΩ, half of 24meas3’s R_K
+  </pre>
+  <p data-pid="962031">Channel technique: <b>a path shorter than the run between knocks carries, for each open channel, a conductance 2e²/h, whatever its length or material, because the speed of each electron cancels the thinning of the states; widening it opens channels one at a time, so the conductance rises in steps of 2e²/h, and a channel that lets only a share through gives that share.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: heat in a channel">
+\text{heat per channel: } \tfrac{\pi^2k^2T}{3h} \approx 0.95 \text{ pW/K at } 1 \text{ K} @@ held in trust
+\htmlClass{new}{\tfrac{\pi^2k^2T/3h}{e^2/h} = \tfrac{\pi^2}{3}\big(\tfrac ke\big)^2 T} @@ the ratio of 43phys9
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·phys2.7.1</span><span class="ph understand">understand</span>Why does one open channel carry the same conductance whatever its length and material, and when does that fail?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43phys28">
+  <h2 class="sthead"><span class="stno">43phys28</span>One Electron at a Time</h2>
+  <p data-pid="a428d8">Evita’s chip holds a metal island 50 nm across, joined to two leads by oxide walls thin enough to tunnel through (35phys4), with a third electrode, a gate, nearby. Adding one electron to the island costs the energy of charging its capacitance C (7phys25): e²/2C. If kT is well below that, electrons can cross only one at a time.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the island’s charging cost">
+C \approx 4\pi\varepsilon_0 r = 5.6 \times 10^{-18} \text{ F} @@ a ball, r = 50 nm
+\tfrac{e^2}{2C} \approx 14 \text{ meV} @@ the cost of one electron
+kT:\ 26 \text{ meV at } 300 \text{ K},\ 0.36 \text{ meV at } 4.2 \text{ K} @@ 
+\htmlClass{new}{\text{blocked when cold, not when warm}} @@ smaller islands work warmer
+  </pre>
+  <p data-pid="fb4ab7">From here on, an island <i>blocks</i> when its charging cost is far above kT and each wall resists far more than h/e², about 25.8 kΩ, so that the number of electrons on it is a whole number at every moment. The gate shifts the cost of each number N.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the staircase">
+U(N) = \tfrac{(Ne - C_gV_g)^2}{2C} @@ gate charge C_gV_g
+U(N + 1) = U(N) \iff C_gV_g = (N + \tfrac12)e @@ two counts tie
+\htmlClass{new}{\text{peaks spaced } e/C_g:\ 0.08 \text{ V for } C_g = 2 \times 10^{-18} \text{ F}} @@ one electron per peak
+  </pre>
+  <p data-pid="9de404">Blocking technique: <b>a small island with charging cost e²/2C well above kT and walls each above h/e² holds a whole number of electrons; current through it flows only where two numbers cost the same, so as the gate voltage sweeps, the current comes in peaks spaced e/C_g, one electron added per peak, and at a fixed gate the current against the lead voltage climbs in a staircase.</b> 24meas5’s pump moves one electron each cycle by working such islands in turn.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·phys2.8.1</span><span class="ph understand">understand</span>What two conditions make an island hold a whole number of electrons, and why are the current peaks evenly spaced in gate voltage?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43phys29">
+  <h2 class="sthead"><span class="stno">43phys29</span>Current That Is Full or Nothing</h2>
+  <p data-pid="480713">Terry winds a magnet from a superconducting tape. In such a material, cold, a field enters as thin threads of flux, each carrying a fixed amount, and flaws in the crystal pin the threads. A current pushes on them; up to a largest current density J_c the pins hold and nothing is lost. Above it the threads move and the current is cut back to J_c. So, the simplest assumption: wherever the field has ever changed, the current density is ±J_c, and elsewhere 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a slab of half-width a in a field B_a">
+\tfrac{dB}{dx} = \mu_0 J @@ swirl of B = μ₀J (34phys4)
+|J| = J_c:\ \text{straight lines of slope } \mu_0J_c @@ in from each face
+\text{depth } p = \tfrac{B_a}{\mu_0J_c};\ \ B^* = \mu_0J_ca @@ full at the middle
+\text{average inside} = \tfrac{B_a^2}{2B^*} @@ two triangles
+\htmlClass{new}{J_c = 10^8 \text{ A/m}^2,\ a = 1 \text{ mm}:\ B^* = 0.126 \text{ T}} @@ 
+  </pre>
+  <p data-pid="bebdad">Swing the outside field between +B_m and −B_m, with B_m below B*. Each reversal by ΔB cuts a new V into the profile, of depth ΔB/(2μ₀J_c), and its triangle lowers the average inside by ΔB²/(4B*). So the average traces a loop against B_a, and 42·phys.7 read the heat lost each cycle off a loop’s area.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the loss by triangles">
+\text{down branch} - \text{up branch} = \tfrac{B_m^2 - B_a^2}{2B^*} @@ the triangles of each branch
+Q = \tfrac{1}{\mu_0}\int_{-B_m}^{B_m} \tfrac{B_m^2 - B_a^2}{2B^*}\,dB_a @@ the loop’s area (42·phys.7)
+\htmlClass{new}{Q = \tfrac{2B_m^3}{3\mu_0B^*}} @@ B_m = 0.05 T: 530 J/m³ a cycle
+  </pre>
+  <p data-pid="fcd000">Full-or-nothing technique: <b>in a pinned superconductor the current density is either 0 or ±J_c, so by μ₀J = dB/dx the field falls in straight lines of slope μ₀J_c from each face; the profile, the magnetisation and the loop follow by drawing triangles, and a slab swung to ±B_m below full penetration loses 2B_m³/(3μ₀B*) per unit volume each cycle.</b> At 50 cycles a second the example loses 26 kW per cubic metre, which is why magnets on swinging current use thin filaments. Run the other way, many small sweeps of a field can push flux into a closed superconducting loop, a pump that charges a magnet with no wires to its terminals.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·phys2.9.1</span><span class="ph understand">understand</span>Why does the field fall in straight lines inside a pinned superconductor, and how does that make the loss per cycle a matter of triangles?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43phys210">
+  <h2 class="sthead"><span class="stno">43phys210</span>Moves to Watch Out For</h2>
+  <p data-pid="5beb3c">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{high cold ratio: the metal has no flaws}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it grades strays against the shaking, and a thin wire’s surface caps it (43phys21)
+\text{the ripple opens a gap at every } k\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only where two free waves differing by G have equal energy, at the zone edges (43phys22)
+\text{steady field, perfect band: ever faster}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; unknocked, the electron swings back with period h/(eEa) (43phys24)
+2e^2/h \text{ per channel, so a long wire too}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the steps hold only for a path shorter than the run between knocks (43phys27)
+e^2/2C \gg kT \text{ is enough to block}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each wall must also resist more than h/e², or the count on the island is not whole (43phys28)
+\text{a superconductor loses nothing in a swinging field}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a pinned one lets the field in at slope μ₀J_c and loses 2B_m³/(3μ₀B*) a cycle (43phys29)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·phys2.10.1</span><span class="ph understand">understand</span>Which move above trusts a quantised step without the condition that makes it show, and what is that condition?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">43·phys2.11.1</span><span class="tagq">do</span>Find from a maker’s figures, or measure, a metal wire’s resistance warm and cold, and work out its cold run between knocks and whether the wire is thick enough for that run.</div>
+  <div class="chq"><span class="chid">43·phys2.11.2</span><span class="tagq">make</span>Make a chain with three sites to a cell and hoppings of your choosing, find its bands from a three by three grid, and find whether a state at an end appears inside a gap.</div>
+  <div class="chq"><span class="chid">43·phys2.11.3</span><span class="tagq">converse</span>Steps in conductance come from counting open channels. Turn it round: if a contact shows a conductance between two steps, what can and cannot be said about how many channels are open and how fully each lets electrons through?</div>
+  <div class="chq"><span class="chid">43·phys2.11.4</span><span class="tagq">edge</span>Let the field on the full-or-nothing slab swing past full penetration, and find the loss per cycle once the straight lines reach the middle.</div>
+  <div class="chq"><span class="chid">43·phys2.11.5</span><span class="tagq">open</span>In a flat sheet with random site energies, theory says every wave is trapped but the trap length can be enormous, far beyond any sample. Say what a measurement on a finite sheet could decide, and what it could not.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r43math9.html">← 43·math9 · how do the digits and fractions of a typical number behave?</a><a href="r43concl.html">43·∎ · arithmetic works on a clock →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="bbecb0">The cold ratio is the <b>residual-resistance ratio</b> (RRR), the stray part the <b>residual resistivity</b>, and the T⁵ fall of the shaking part the <b>Bloch-Grüneisen</b> law; the cap from a thin wire’s surface is the <b>size effect</b>. The weak ripple is the <b>nearly free electron model</b>, the edges the boundaries of the <b>Brillouin zone</b>, and the comb the <b>Kronig-Penney model</b>. The two-hopping chain is the <b>Su-Schrieffer-Heeger</b> (SSH) model, its end state a <b>zero mode</b> or <b>topological edge state</b>, protected by <b>chiral</b> (sublattice) symmetry. Site-packed waves are <b>Wannier functions</b>; the swing is a <b>Bloch oscillation</b> and the ladder the <b>Wannier-Stark ladder</b>; thin alternating layers are a <b>superlattice</b>. Trapping by disorder is <b>Anderson localization</b>, the golden-row model the <b>Aubry-André model</b> with its <b>self-duality</b>, and the ripples round a stray atom <b>Friedel oscillations</b>. The orbit levels are <b>Landau levels</b>, ω_c the <b>cyclotron frequency</b>, the wobble in magnetism the <b>de Haas-van Alphen effect</b> (in resistance the <b>Shubnikov-de Haas effect</b>), the period rule the <b>Onsager relation</b>, light absorbed at ω_c <b>cyclotron resonance</b>, and the band mass the <b>effective mass</b>. A channel is a <b>mode</b> and the channel technique the <b>Landauer formula</b>, with 2e²/h the <b>conductance quantum</b>, a pinched gap a <b>quantum point contact</b>, travel without knocks <b>ballistic conduction</b>, and π²k²T/3h the <b>thermal conductance quantum</b>. Blocking is the <b>Coulomb blockade</b>, e²/2C the <b>charging energy</b>, the three-electrode device a <b>single-electron transistor</b>, and its staircase the <b>Coulomb staircase</b>. The full-or-nothing technique is <b>Bean’s critical state model</b>, J_c the <b>critical current density</b>, the threads <b>flux vortices</b> held by <b>flux pinning</b>, a material that lets them in a <b>type II superconductor</b>, and the pump a <b>flux pump</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="80fc3a">Augustus Matthiessen split resistance into a fixed and a warm part in the 1860s, and Eduard Grüneisen gave the fall of the warm part in 1933. Rudolf Peierls opened gaps from a weak ripple about 1930, and Ralph Kronig and William Penney solved the comb in 1931. Wu-Pei Su, Robert Schrieffer and Alan Heeger gave the two-hopping chain for polyacetylene in 1979. Gregory Wannier built his functions in 1937; Felix Bloch in 1928 and Clarence Zener in 1934 foresaw the swing, seen in superlattices by Jochen Feldmann, Karl Leo and colleagues in 1992 and in cold atoms by Maxime Ben Dahan and colleagues in 1996. Philip Anderson showed trapping by disorder in 1958; Serge Aubry and Gilles André found the swapped row in 1980, and Giacomo Roati and colleagues trapped cold atoms that way in 2008. Jacques Friedel described his ripples in the 1950s. Lev Landau found the orbit levels in 1930, the year Wander de Haas and Pieter van Alphen saw the wobble in bismuth, and Lars Onsager tied its period to the area in 1952. Rolf Landauer gave the channel picture from 1957; Bart van Wees and David Wharam, with their colleagues, saw the steps in 1988, and Keith Schwab and colleagues measured the heat quantum in 2000. Cornelis Gorter saw blocking in grains in 1951, and Theodore Fulton and Gerald Dolan built the single-electron transistor in 1987. Charles Bean gave the critical state in 1962.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

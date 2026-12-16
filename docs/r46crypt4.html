@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>46·crypt4 · How Do You Hide Who Is Talking to Whom?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r46crypt3.html">← 46·crypt3 how is a safe handshake designed?</a><a href="r46crypt5.html">next: 46·crypt5 how does the internet catch a forged sender? →</a></p>
+  <div class="tags"><span class="tag vcls">protocols and authentication</span><span class="tag crypt">46·crypt4 · cryptography</span></div>
+  <h1>How Do You Hide Who Is Talking to Whom?</h1>
+  <p data-pid="4920af">How do you hide who is talking to whom? The handshake of 46·crypt locks what two machines say, but every packet still carries both their numbers in the open (46a5), and anyone on the path can list who talks to whom, when and how much. This page builds the designs that hide the pairing itself. A message is locked once for each of several relays, so each relay learns only its neighbours. Relays that wait, shuffle and send equal sizes make a crowd to hide in, and the page counts how timing shrinks that crowd and what it costs to keep it whole. Then it counts the price of wrapping one packet inside another, shows how the name on the outside of a wrapping can differ from the name inside, and hides a request in a field that looks like coin tosses to everyone but one router. It reads each with 43r2’s shared secret, 22crypt6’s keyed fingerprint, 2crypt13’s groups and 46d1’s chance that every try fails.</p>
+  <p class="gesture" data-pid="4a7341">For every party on the path, list what it sees: which addresses, which names, what sizes, at what times. A design hides the pairing only if no single party sees both ends, and if what a watcher sees at the edges would look the same whoever was talking to whom. Then count the cost: the bytes each wrapping adds, the wait each batch adds, and the cover messages it takes to keep the crowd whole.</p>
+</header>
+
+<section class="class step" data-step="46crypt41">
+  <h2 class="sthead"><span class="stno">46crypt41</span>Layers of Lock, One for Each Relay</h2>
+  <p data-pid="459796">Evita wants to send a note to Jean without the network learning that the two of them talk. She picks three relays, run by Randy, Terry and Mike, and agrees a key with each by 43r2’s shared secret, each relay signing its half as in 46·crypt. Then she locks from the inside out.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s note, locked three times">
+c_3 = \text{lock}_{\text{Mike}}(\text{Jean},\ \text{note}) @@ innermost: for the last relay
+c_2 = \text{lock}_{\text{Terry}}(\text{Mike},\ c_3) @@ 
+c_1 = \text{lock}_{\text{Randy}}(\text{Terry},\ c_2) @@ outermost: for the first relay
+\htmlClass{new}{\text{Evita sends } c_1 \text{ to Randy}} @@ each relay peels one layer
+  </pre>
+  <p data-pid="cc1fdf">Randy takes off his layer and finds only Terry’s number and a locked block. Terry finds only Mike’s. Mike finds Jean’s number and the note, but not who sent it. So Randy knows Evita and not Jean, Mike knows Jean and not Evita, and Terry knows neither.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>relay</th><th>sees the sender as</th><th>sees the next hop as</th></tr>
+    <tr><th>Randy</th><td>Evita</td><td>Terry</td></tr>
+    <tr><th>Terry</th><td>Randy</td><td>Mike</td></tr>
+    <tr><th>Mike</th><td>Terry</td><td>Jean</td></tr>
+  </table></div>
+  <p data-pid="1903c0">Two design rules keep the layers from leaking. Every block between two relays must have the same size, so each relay pads what it passes on back to the full size; otherwise the size would say how many layers are left, and so where in the path the block is. And the keys are fresh for each path, so a relay’s key stolen later opens nothing recorded today, as in 46·crypt. From here on, a <i>layered path</i> is a route on which a message is locked once for each relay, the innermost lock for the last.</p>
+  <p data-pid="e9eeac">Layered-path technique: <b>lock the message and its destination under the last relay’s key, then that block and the last relay’s number under the one before, out to the first; each relay removes one layer and learns only the hop before and the hop after, so no one relay links sender to receiver; blocks are padded to one size at every hop so that size does not give away the position.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·crypt4.1.1</span><span class="ph understand">understand</span>Why does each relay on a layered path learn only its two neighbours, and why must every block between relays have the same size?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46crypt42">
+  <h2 class="sthead"><span class="stno">46crypt42</span>Who Holds Both Ends</h2>
+  <p data-pid="cb9e33">A layered path fails if the first and the last relay are run by the same watcher: one sees Evita’s packet go in, the other sees a packet come out to Jean a moment later, and the two compare notes. Say 100 relays are open to anyone, and Sarah runs 5 of them. Evita picks the first and last at random.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one path, then many">
+\Pr(\text{both ends}) = \tfrac{5}{100} \times \tfrac{5}{100} = \tfrac{1}{400} @@ one path
+\text{a fresh path every day for a year} @@ 
+1 - \big(1 - \tfrac{1}{400}\big)^{365} \approx 0.60 @@ every try fails: (46d1)
+\htmlClass{new}{\text{a fixed first relay: } \tfrac{5}{100} \text{ once, for good}} @@ safe for good with chance 0.95
+  </pre>
+  <p data-pid="4e728c">Fresh paths each day almost certainly give Sarah both ends on some day. Keeping the same first relay for months turns that near certainty into a single draw: with chance 0.95 the first relay is not hers, and then no later path is ever caught at both ends. From here on, a <i>kept first relay</i> is one the sender holds for a long time.</p>
+  <p data-pid="044ee2">Both-ends technique: <b>if a watcher runs a share s of the relays and the ends of a path are drawn at random, one path is caught at both ends with chance about s², and k fresh paths with chance 1 − (1 − s²)ᵏ, which climbs toward 1; holding the first relay fixed replaces those many draws with one, so most senders are never caught.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·crypt4.2.1</span><span class="ph understand">understand</span>Why does drawing a fresh path every time make it almost certain that some path is watched at both ends, and how does keeping the first relay change the count?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46crypt43">
+  <h2 class="sthead"><span class="stno">46crypt43</span>A Crowd to Hide In</h2>
+  <p data-pid="190997">A relay that passes each block on at once keeps its timing: a block in at one moment and a block out a moment later are plainly the same. Claire runs a different kind of relay. She waits until she holds 50 blocks, all the same size, takes off her layer from each, shuffles them, and sends all 50 at once.</p>
+  <p data-pid="f365e4">From here on, a <i>crowd</i> is the set of senders who, as far as a watcher can tell, could have sent a given message. 2crypt13 hid a record in a group of at least k; a batch hides a message the same way. To a watcher at Claire’s door every block that leaves could be any of the 50 that came in.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one batch, then two in a row">
+\text{batch of } 50:\ \text{best guess right with chance } \tfrac{1}{50} @@ one shuffle
+\text{a chain of three such relays, the same } 50 @@ 
+\text{two of them show their shuffles} @@ the third still hides the order
+\htmlClass{new}{\text{one honest shuffle in the chain is enough}} @@ the crowd stays 50
+  </pre>
+  <p data-pid="f07dec">Each batch costs a wait: a block waits until the batch fills. A relay with few users waits long or sends small batches and so small crowds. Every block must be the same size and locked afresh at each relay, or its size or its bytes would join input to output across the shuffle.</p>
+  <p data-pid="3c642c">Batch technique: <b>a relay that collects b blocks of one size, removes a layer from each, shuffles and sends them together makes every output equally likely to be any input, so a sender hides in a crowd of b, and a chain of such relays keeps the crowd if any one of them shuffles honestly; the price is the wait to fill the batch, and the crowd is no bigger than the number of people actually sending.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·crypt4.3.1</span><span class="ph understand">understand</span>Why does a relay that waits, shuffles and sends equal sizes hide which input became which output, and what does that cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46crypt44">
+  <h2 class="sthead"><span class="stno">46crypt44</span>Timing Shrinks the Crowd</h2>
+  <p data-pid="3fc682">A watcher who sees only the edges of the network can still learn a lot over time. Suppose 1000 people use the relays, and in any hour each is sending with chance one half, independently. Claire writes to Jean, and only Claire does. Every hour Jean receives, the watcher notes who was sending that hour and keeps only those who were sending every such hour.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the crowd after k hours">
+\Pr(\text{someone else sends in all } k) = \big(\tfrac12\big)^{k} @@ independent hours
+\text{left} \approx 1 + 999 \times \big(\tfrac12\big)^{k} @@ Claire, and the lucky ones
+k = 10:\ 1 + \tfrac{999}{1024} \approx 2 @@ 
+\htmlClass{new}{k = 20:\ \text{almost surely Claire alone}} @@ the crowd shrinks as a power
+  </pre>
+  <p data-pid="4ff186">No lock was broken: the watcher used only when people were sending. The one design that stops it is to make sending look the same whatever is said. If everyone sends one block every hour, a dummy when there is nothing to say, then everyone is sending in every hour and the crowd stays at 1000. From here on, a <i>cover block</i> is a dummy block sent only so that sending looks steady.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the price of steady sending">
+\text{real blocks an hour} \approx 500 @@ half send
+\text{blocks sent an hour} = 1000 @@ everyone, every hour
+\htmlClass{new}{\text{overhead: twice the traffic}} @@ and more, the less people say
+  </pre>
+  <p data-pid="fd2ec6">Timing technique: <b>if each other member of a crowd of N is sending in a given round with chance q, independently, a watcher who keeps only those sending in all k rounds where the receiver gets mail is left with about 1 + (N − 1)qᵏ, which falls as a power; only sending that looks the same in every round, with cover blocks to fill the gaps, keeps the crowd whole, and its price is the cover traffic, paid by everyone.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·crypt4.4.1</span><span class="ph understand">understand</span>Why does watching when people send, round after round, shrink a crowd as a power, and what design keeps the crowd whole, at what cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46crypt45">
+  <h2 class="sthead"><span class="stno">46crypt45</span>A Packet Inside a Packet</h2>
+  <p data-pid="51c6c6">Sarah works from a café and wants her laptop to act as if it sat on her office network. Her laptop takes each packet it would have sent at the office, locks it, and puts it as the load of a new packet addressed to the office’s gateway, which unwraps it and sends it on. From here on, a <i>tunnel</i> is a path on which whole packets travel as the load of other packets.</p>
+  <p data-pid="4ddd87">Each wrapping adds its own headers, and the link still carries at most a fixed size per packet. The inner packet must shrink by the outer headers, so less of each packet is the data Sarah wants.</p>
+  <pre class="lines" data-k="ember" data-label="this page: bytes in one packet of 1500">
+\text{plain: } 1500 - 20 - 20 = 1460 @@ inner number and connection headers
+\text{tunnel adds } 20 + 8 + 16 + 16 = 60 @@ outer number, port, tunnel header, tag
+\text{tunnelled: } 1500 - 60 - 40 = 1400 @@ 
+\htmlClass{new}{\tfrac{1400}{1500} \approx 93\%\ \text{against}\ \tfrac{1460}{1500} \approx 97\%} @@ data share of each packet
+  </pre>
+  <p data-pid="6dffad">If the inner packet is left at 1500, it no longer fits once wrapped, and the path must split it in two or drop it, which costs far more than the 60 bytes. So the tunnel tells the machines inside it that their limit is 1440. A layered path pays the same toll once per layer, which is why such relays send blocks of one fixed size with room for every layer.</p>
+  <p data-pid="0796f3">Nesting technique: <b>the data a packet carries is the link’s size limit less every header in it, inner and outer, so each wrapping costs its headers on every packet; the inner limit must be set to the outer limit less the wrapping, or wrapped packets are split or dropped.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·crypt4.5.1</span><span class="ph understand">understand</span>How is the data share of a wrapped packet found, and why must the inner size limit be lowered by the size of the wrapping?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46crypt46">
+  <h2 class="sthead"><span class="stno">46crypt46</span>An Outer Name and an Inner Name</h2>
+  <p data-pid="bcaa6e">Many sites share one hosting company and one number. When Joy’s browser opens a secure connection to such a number, its first message says in the open which site it wants, so the host knows which certificate to show. Once the handshake is done the browser names the site again, inside the lock, in each request. Two names travel: an outer one any watcher can read, and an inner one only the host reads.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what each party reads">
+\text{watcher: the number and the outer name} @@ before the lock
+\text{host: both names} @@ it acts on the inner one
+\htmlClass{new}{\text{if they differ, the watcher sees only the outer}} @@ the names are two fields
+  </pre>
+  <p data-pid="5a88f0">A tunnel through a go-between works the same way: the browser asks a go-between, in a plain request, to open a pipe to a named place and pass bytes both ways; the go-between sees the place, and everything inside the pipe is locked. So the design question is which name governs. Hosts that act on the inner name alone allow the two to differ; many now refuse a request whose inner name is not the outer one. The cleaner fix for privacy is to lock the outer name as well, under a key the host publishes, so a watcher reads only the host.</p>
+  <p data-pid="5b91c7">Outer-name technique: <b>a wrapped request carries a name on the outside that every hop can read and a name inside the lock that only the far end reads; a watcher learns only the outer name, so a design must say which name the far end acts on, and must check that they agree if it means the outer name to be the truth, or lock the outer name too if it means to hide it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·crypt4.6.1</span><span class="ph understand">understand</span>What does a watcher learn from a wrapped request, and what must a host decide about the outer and the inner name?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46crypt47">
+  <h2 class="sthead"><span class="stno">46crypt47</span>A Tag Only One Router Can Read</h2>
+  <p data-pid="9abbae">Terry is on a network that lets through only connections to a list of allowed sites. A friendly router somewhere on the path to an allowed site has published a key Y = gʸ, keeping y. The first message of every secure handshake carries a field of 32 bytes that is meant to be coin tosses (46·crypt). Terry fills it with a tag instead.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the hidden tag">
+\text{Terry: fresh } r,\ \text{sends } g^{r} @@ his half, in the random field
+\text{Terry: } K = Y^{r} = g^{yr} @@ shared with the router (43r2)
+\text{tag} = (g^{r},\ \text{keyed fingerprint of } K) @@ 22crypt6
+\htmlClass{new}{\text{router: } (g^{r})^{y} = K,\ \text{checks the fingerprint}} @@ a match: it takes over the session
+  </pre>
+  <p data-pid="ddced2">To the network the field still looks like coin tosses, so the connection looks like any other to an allowed site. The router, which sees every handshake that passes, tests each field; when the fingerprint matches, it lets the handshake to the allowed site go on to the end, learns the session keys from K, and from then on answers Terry itself, passing his requests where he asked. An ordinary field matches a check of b bits only by chance, 1 in 2ᵇ, so ordinary users are almost never caught up in it.</p>
+  <p data-pid="ec25fd">Three design rules carry it. The tag must look exactly like coin tosses to anyone without y, so g^r is written in a form whose bits are evenly spread (how that is done waits for a later rung on curves). r is fresh every time, so no two tags can be linked. And the router must sit where the connection passes, both ways; that placement, not the arithmetic, is the hard part to arrange.</p>
+  <p data-pid="36ef7c">Hidden-tag technique: <b>a sender hides its half of a key exchange with a router’s published key, and a keyed fingerprint of the shared secret, in a field that is meant to be random; only the holder of the router’s private key can find the secret and check the tag, so the router alone spots the request, while to everyone else the field looks like coin tosses and the connection like any other.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·crypt4.7.1</span><span class="ph understand">understand</span>Why can only the router that holds the private key spot a hidden tag, and what must be true of the tag for everyone else to see nothing unusual?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46crypt48">
+  <h2 class="sthead"><span class="stno">46crypt48</span>Moves to Watch Out For</h2>
+  <p data-pid="ca35a4">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{lock the note once, for the last relay only}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the first relay then sees the next hop and the sender together; lock once for each relay (46crypt41)
+\text{let each relay pass on a shorter block}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the size then tells where in the path the block is; pad to one size (46crypt41)
+\text{pick a fresh first relay every time}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; many draws make it nearly certain that some path is watched at both ends (46crypt42)
+\text{lock every message, so timing tells nothing}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; who sends in which round shrinks the crowd as a power; only steady sending stops it (46crypt44)
+\text{keep the inner size limit when wrapping}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the wrapped packet no longer fits and is split or dropped; lower the limit first (46crypt45)
+\text{put a fixed pattern in the random field}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a pattern is seen by everyone; the tag must look like coin tosses and be fresh each time (46crypt47)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·crypt4.8.1</span><span class="ph understand">understand</span>Which move above gives a watcher a size or a pattern to read, and what design rule removes it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">46·crypt4.9.1</span><span class="tagq">do</span>Lock a message for a path of several relays, write what each relay sees once it removes its layer, and check that none sees both ends.</div>
+  <div class="chq"><span class="chid">46·crypt4.9.2</span><span class="tagq">make</span>Design a relay that sends a batch either when it is full or when a set time has passed, and work out how the crowd and the wait change with the time you choose.</div>
+  <div class="chq"><span class="chid">46·crypt4.9.3</span><span class="tagq">converse</span>A layered path hides the pairing if no one relay sees both ends. Decide whether the pairing is hidden whenever no one relay sees both ends, and name what else a watcher could use.</div>
+  <div class="chq"><span class="chid">46·crypt4.9.4</span><span class="tagq">edge</span>Say what happens to a crowd when almost nobody else uses the relays, however well the locks and shuffles are made, and what a designer can do about it.</div>
+  <div class="chq"><span class="chid">46·crypt4.9.5</span><span class="tagq">open</span>Nobody knows how to hide who talks to whom against a watcher who sees the whole network, with low delay and little cover traffic, all at once. Choose two of the three and describe a design that gets them, and say what it gives up.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r46crypt3.html">← 46·crypt3 · how is a safe handshake designed?</a><a href="r46crypt5.html">46·crypt5 · how does the internet catch a forged sender? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="48217f">A layered path is <b>onion routing</b>, each layer of lock a layer of the <b>onion</b>, and the best-known network of such relays is <b>Tor</b>, whose relays carry fixed-size <b>cells</b> on a <b>circuit</b> of usually three relays. A kept first relay is an <b>entry guard</b>, and a watcher holding both ends is making an <b>end-to-end correlation</b>. A relay that batches and shuffles is a <b>mix</b>, a chain of them a <b>mix network</b> or <b>mixnet</b>, and the crowd is the <b>anonymity set</b>; a batch that leaves when full is a <b>threshold mix</b>, and one that leaves on a clock a <b>timed mix</b>. Learning who talks to whom from timing and sizes is <b>traffic analysis</b>; keeping only those present in every round is the <b>intersection attack</b>, and its gentler statistical form <b>statistical disclosure</b>. Cover blocks are <b>cover traffic</b> or <b>dummy traffic</b>, sometimes <b>chaff</b>, and steady sending is <b>constant-rate</b> sending. A tunnel is a <b>tunnelling protocol</b>, the wrapping <b>encapsulation</b>, and the size limit the <b>maximum transmission unit</b> (MTU); the data left per packet is the <b>maximum segment size</b> (MSS), and a tunnel that joins a laptop to an office is a <b>virtual private network</b> (VPN). A tunnel through a go-between is an <b>HTTP tunnel</b>, opened with the <b>CONNECT</b> method. The outer name is the <b>Server Name Indication</b> (SNI), the inner one the <b>Host</b> header; letting them differ is <b>domain fronting</b>, and locking the outer name is <b>Encrypted Client Hello</b> (ECH). The random field is the <b>client random</b> of the TLS <b>ClientHello</b>. A router on the path that takes over a tagged connection is <b>refraction networking</b>, also <b>decoy routing</b>, and the hidden-tag design is <b>Telex</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="c1c722">David Chaum described mixes in 1981. David Goldschlag, Michael Reed and Paul Syverson described onion routing in 1996, and Roger Dingledine, Nick Mathewson and Paul Syverson described Tor, its second generation, in 2004. Dogan Kesdogan and colleagues studied the intersection of crowds across rounds in 2002, and George Danezis gave statistical disclosure in 2003. Tunnels that carry one network’s packets inside another’s were written down in the mid 1990s, among them generic routing encapsulation in 1994. David Fifield and colleagues described domain fronting in 2015. Eric Wustrow, Scott Wolchok, Ian Goldberg and J. Alex Halderman described Telex in 2011, the same year as two other designs of the same kind, decoy routing by Josh Karlin and colleagues and Cirripede by Amir Houmansadr and colleagues.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·phys2 · How Do Many Small Magnets Settle Together?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42nav2.html">← 42·nav2 how does a robot find a way through?</a><a href="r42stat.html">next: 42·stat what do the links in a network say? →</a></p>
+  <div class="tags"><span class="tag vcls">matter and materials</span><span class="tag phys">42·phys2 · physics</span></div>
+  <h1>How Do Many Small Magnets Settle Together?</h1>
+  <p data-pid="2babbe">How do many small magnets settle together? 42·phys built arrows on a grid that save energy J for every agreeing link, solved the line exactly and guessed the flat grid by an average field. This page carries that model further. It reads the temperature of agreement off a straight-line plot, ties the powers that describe a magnet near that temperature to one another, thins a line of arrows into a shorter one and follows the pull from step to step, and finds where the sum over states can vanish. It lets the arrows tilt and sends a wave along them, sets arrows on a triangle where no arrangement pleases every link, follows one tiny grain as it flips and as heat flips it, and ends with the electric twin of 42phys7’s magnetising loop. It uses 42phys1 to 42phys3’s arrows, 30phys1’s energy share, 24m’s fixed points, 28a’s partial slopes, 25d’s roots and 24math4’s touching curve.</p>
+  <p class="gesture" data-pid="ada4d2">Keep one energy and ask three things of it. Where are its low points, and when does a low point merge with a high one? How many arrangements share the lowest value? And what happens to the pull between arrows when the system is looked at from further away? Every footing below is one of these questions, asked of linked magnets.</p>
+</header>
+
+<section class="class step" data-step="42phys21">
+  <h2 class="sthead"><span class="stno">42phys21</span>A Straight Line Finds the Temperature</h2>
+  <p data-pid="a6fb01">Evita measures the magnetism m of a nickel rod, as a share of its full value, in several small fields and at several temperatures near the temperature where its arrows begin to agree. Plotted as m against the field, every curve bends, and the one at the temperature of agreement is hard to pick out by eye.</p>
+  <p data-pid="357fb4">Read 42phys3’s average-field equation backwards for small m. With b = h/kT and τ = T_c/T as there, m = tanh(τm + b), so τm + b is the number whose tanh is m, which for small m is m + m³/3 by tanh’s series.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the average field, rearranged">
+\tau m + b \approx m + \tfrac13 m^3 @@ undoing tanh, small m
+b \approx (1 - \tau)\,m + \tfrac13 m^3 @@ 
+\tfrac{b}{m} \approx (1 - \tau) + \tfrac13 m^2 @@ divide by m
+\htmlClass{new}{m^2 \approx 3\,\tfrac{b}{m} - 3(1 - \tau)} @@ a straight line in b/m
+  </pre>
+  <p data-pid="dadaba">From here on, an <i>agreement plot</i> plots m² against field over magnetism, one line of points for each temperature. Every line has the same slope. At T = T_c, τ = 1, and the line runs through the corner (0, 0). Below T_c the line meets the m² axis above the corner, at the square of the magnetism kept with no field; above T_c it meets the other axis to the right, at the field over magnetism that the lean of 42phys4 gives.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s lines">
+T < T_c:\ m^2\text{ at } \tfrac bm = 0 \text{ is } 3(\tau - 1) > 0 @@ magnetism kept
+T = T_c:\ m^2 = 3\,\tfrac bm @@ through the corner
+\htmlClass{new}{T > T_c:\ \tfrac bm = 1 - \tau \text{ at } m^2 = 0} @@ one over the lean
+  </pre>
+  <p data-pid="320bf0">Agreement-plot technique: <b>near the temperature of agreement, plotting the square of the magnetism against field over magnetism gives parallel straight lines, one for each temperature; the line through the corner is at the temperature of agreement, a line meeting the m² axis above the corner gives the square of the magnetism kept with no field, and a line meeting the other axis gives one over the lean.</b> The same lines follow from any free energy that, near the point, is a(T − T_c)m² + um⁴ − hm with a and u above 0: set its slope in m to 0. Real magnets bend the lines a little, because their powers differ from the average field’s (footing 2).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·phys2.1.1</span><span class="ph understand">understand</span>Why does plotting the square of the magnetism against field over magnetism give straight lines near the temperature of agreement, and how is that temperature read from them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42phys22">
+  <h2 class="sthead"><span class="stno">42phys22</span>Powers That Are Tied Together</h2>
+  <p data-pid="7216d9">Claire lists, for a magnet near its temperature of agreement, how four things grow with t = (T − T_c)/T_c and with the field h: the magnetism kept below T_c as (−t)^β, the lean as |t|^(−γ), the magnetism at T_c as h^(1/δ), and the heat capacity as |t|^(−α). She fills one row from 42phys3 and 42phys4, one from the exact flat grid of 1944, and one from computations on a three-dimensional grid.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>row</th><th>α</th><th>β</th><th>γ</th><th>δ</th><th>α + 2β + γ</th></tr>
+    <tr><th>average field</th><td>0</td><td>½</td><td>1</td><td>3</td><td>2</td></tr>
+    <tr><th>flat grid, exact</th><td>0</td><td>⅛</td><td>7/4</td><td>15</td><td>2</td></tr>
+    <tr><th>grid in space</th><td>0.110</td><td>0.326</td><td>1.237</td><td>4.79</td><td>2.00</td></tr>
+  </table></div>
+  <p data-pid="f11515">The average field’s δ comes from footing 1 at τ = 1: b ≈ m³/3, so m grows as the cube root of the field. In every row α + 2β + γ = 2, and γ = β(δ − 1). From here on, α, β, γ and δ are the <i>point powers</i>.</p>
+  <p data-pid="bfd176">Guess that near the point the free energy per arrow has one shape, stretched: f(t, h) = |t|^(2 − α) g(h/|t|^Δ) for some function g and some power Δ. The magnetism is minus the slope of f in h, the lean is the slope of the magnetism in h, both with t held still (28a).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the powers from one shape">
+m = -\partial_h f \propto |t|^{2 - \alpha - \Delta} @@ so β = 2 − α − Δ
+\chi = \partial_h m \propto |t|^{2 - \alpha - 2\Delta} @@ so γ = 2Δ − 2 + α
+\Delta = \beta + \gamma @@ subtract
+\htmlClass{new}{\alpha + 2\beta + \gamma = 2} @@ put Δ back
+t \to 0,\ h \text{ fixed}:\ m \propto h^{\beta/\Delta} @@ g must cancel the t
+\htmlClass{new}{\delta = \tfrac{\Delta}{\beta},\ \ \gamma = \beta(\delta - 1)} @@ 
+  </pre>
+  <p data-pid="851781">Shape-stretch technique: <b>if, near the temperature of agreement, the free energy is one fixed shape stretched by powers of the distance from that temperature, then the point powers are tied: α + 2β + γ = 2 and γ = β(δ − 1), so two measured powers give the other two.</b> Without the guess, the rules of heat prove only α + 2β + γ ≥ 2. Footing 3 shows why the guess is natural: looked at from further away, a system near its point looks like itself.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·phys2.2.1</span><span class="ph understand">understand</span>What guess about the free energy near the temperature of agreement ties the point powers together, and how do partial slopes turn the guess into the ties?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42phys23">
+  <h2 class="sthead"><span class="stno">42phys23</span>Thinning a Line of Arrows</h2>
+  <p data-pid="5455e7">Jean’s crystal holds its magnetic atoms in long chains, each chain far from the next, so each chain is a line of arrows as in 42phys2. She sums out every other arrow, keeping the ones at odd places, and asks what pull the kept arrows feel from one another.</p>
+  <pre class="lines" data-k="ember" data-label="this page: summing out the middle arrow">
+\textstyle\sum_{s_2 = \pm 1} e^{K s_2 (s_1 + s_3)} = 2\cosh K(s_1 + s_3) @@ s₂ links to s₁ and s₃
+s_1 = s_3:\ 2\cosh 2K;\ \ s_1 \ne s_3:\ 2 @@ 
+= A\, e^{K' s_1 s_3},\ \ e^{2K'} = \cosh 2K @@ ratio of the two cases
+\tanh K' = \tfrac{\cosh 2K - 1}{\cosh 2K + 1} = \tanh^2 K @@ double-angle rules
+\htmlClass{new}{t' = t^2,\ \ t = \tanh K} @@ the thinning map
+  </pre>
+  <p data-pid="754d27">The thinned line is again a line of arrows with a nearest-neighbour pull, only half as long. From here on, a <i>thinning step</i> sums out part of the arrows and rewrites what is left as the same kind of system with a new pull. Repeat it, and the pull runs along the map t ↦ t², a run of 24m.</p>
+  <pre class="lines" data-k="ember" data-label="this page: where the map leads">
+t = 0:\ \text{slope } 0,\ \text{holds} @@ hot, no pull
+t = 1:\ \text{slope } 2,\ \text{pushes away} @@ cold, T = 0
+0 < t < 1:\ t^{2^n} \to 0 @@ every warm line
+\htmlClass{new}{\xi = -1/\ln t \text{ halves at each step}} @@ the agreement length
+  </pre>
+  <p data-pid="2fddd9">Arrows k apart agree by t^k (42phys6), which is e^(−k/ξ). Each step halves the distances, so it halves ξ; the line looks hotter at every step until it looks like no pull at all, which is 42phys2’s answer found a new way. Thinning technique: <b>sum out part of the arrows to get a smaller system of the same kind with a new pull, and follow the map from old pull to new as a run; a pull that flows to the fixed point with no pull means no agreement, and a fixed point between that pushes away marks a temperature of agreement, where the system looks the same at every scale.</b> On a flat grid a thinning step makes new links, along diagonals and among four arrows, so it must be cut short by a guess; the guessed map has a third fixed point that pushes, which is T_c, and the map’s slope there gives the point powers of footing 2.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·phys2.3.1</span><span class="ph understand">understand</span>What does a thinning step do to a line of arrows, and how do the fixed points of the map it gives decide whether the system can agree?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42phys24">
+  <h2 class="sthead"><span class="stno">42phys24</span>Where the Sum Over States Vanishes</h2>
+  <p data-pid="1a4b60">Sarah’s sample is made of molecules each holding two magnetic atoms that pull to agree, linked to nothing else. Each molecule is two linked arrows in a field, so its sum over states has four terms (42phys1). Write x = e^(2b).</p>
+  <pre class="lines" data-k="ember" data-label="this page: one molecule">
+Z = e^{K + 2b} + e^{K - 2b} + 2e^{-K} @@ four arrangements
+x e^{-K} Z = x^2 + 2e^{-2K} x + 1 @@ a polynomial in x
+x = -e^{-2K} \pm i\sqrt{1 - e^{-4K}} @@ its roots (25d)
+\htmlClass{new}{|x|^2 = e^{-4K} + 1 - e^{-4K} = 1} @@ both on the circle
+  </pre>
+  <p data-pid="5820eb">A real field gives x on the positive real line, which the circle meets only at x = 1, and the roots sit there only when K is 0. So no real field makes Z vanish. Since ln Z is a sum of terms ln(x − x_j), every average drawn from it is smooth along the real line wherever no root is near.</p>
+  <p data-pid="49e693">From here on, the <i>field roots</i> are the roots of Z as a polynomial in x. For any finite sample of arrows that pull to agree, they all lie on the circle |x| = 1. A ring of N arrows has its N field roots where λ₊ᴺ + λ₋ᴺ = 0 (42phys2), and they leave a gap around x = 1 at every temperature above zero. On a flat grid below T_c, as the grid grows, the roots crowd and close in on x = 1, and there the magnetism jumps as the field passes through 0.</p>
+  <p data-pid="07c8e6">Field-root technique: <b>write the sum over states of arrows that pull to agree as a polynomial in x = e^(2b); its roots all lie on the circle |x| = 1, so no real field makes it vanish, every average of a finite sample is smooth in the field, and a change of phase at zero field appears only in the limit of many arrows, where the roots close in on x = 1.</b> The proof that the roots stay on the circle for every graph and every number of arrows takes more than this page; the two-arrow case above is its smallest instance.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·phys2.4.1</span><span class="ph understand">understand</span>Why does the sum over states of a finite sample never vanish for a real field, and where must its roots go for a change of phase to appear?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42phys25">
+  <h2 class="sthead"><span class="stno">42phys25</span>A Wave of Tilt Along a Chain</h2>
+  <p data-pid="eb50ec">Randy measures a cold iron bar’s magnetism as it warms from near absolute zero. It falls below its full value slowly at first, far more easily than turning one arrow over would allow: that costs 2J at each of its links, which heat at a few kelvin almost never supplies.</p>
+  <p data-pid="cb479e">Real atomic magnets are not limited to up and down. Let each be an arrow S_j of fixed length S that may point anywhere, with energy −J Σ S_j · S_(j+1) along a chain of spacing a. Each carries turning, like a top, so its neighbours’ pull makes it sweep round instead of swinging into line: ħ dS_j/dt = J S_j × (S_(j−1) + S_(j+1)). Tilt each arrow a little, by u_j and v_j across the common direction.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a small tilt">
+\hbar \dot u_j = JS(2v_j - v_{j-1} - v_{j+1}) @@ keep first powers
+\hbar \dot v_j = -JS(2u_j - u_{j-1} - u_{j+1}) @@ 
+u_j + i v_j = A\, e^{i(kja - \omega t)} @@ try a wave (26a)
+\htmlClass{new}{\hbar\omega = 2JS(1 - \cos ka)} @@ 
+\approx JS a^2 k^2 \text{ for long waves} @@ cos x ≈ 1 − x²/2
+  </pre>
+  <p data-pid="a57e32">From here on, a <i>tilt wave</i> is such a wave: every arrow sweeps round the common direction by the same small angle, each a little behind the one before. A long tilt wave tilts neighbours by almost the same amount, so it costs almost nothing, unlike one arrow turned over. Tilt-wave technique: <b>on a chain of magnets that pull to agree, a small tilt runs along as a wave in which each magnet sweeps round the common direction a little behind its neighbour, with energy ħω = 2JS(1 − cos ka), close to JSa²k² for long waves; long tilt waves cost far less than turning one arrow over, so they are what heat stirs first in a cold magnet.</b> Each wave holds energy in lumps ħω, as 30phys5’s shakes do, and counting the lumps that heat excites gives how the magnetism falls.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·phys2.5.1</span><span class="ph understand">understand</span>Why does a long tilt wave cost far less energy than turning one magnet over, and how does its energy depend on its wavelength?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42phys26">
+  <h2 class="sthead"><span class="stno">42phys26</span>Three Arrows That Cannot All Disagree</h2>
+  <p data-pid="8dac4c">Mike sets three small magnets on pivots at the corners of a triangle. Side by side, two such magnets lie easiest pointing opposite ways. Model them as arrows up or down with energy +J for each agreeing link and −J for each disagreeing one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the triangle">
+E = J(s_1 s_2 + s_2 s_3 + s_3 s_1) @@ every link wants to disagree
+{+}{+}{+},\ {-}{-}{-}:\ E = 3J @@ two arrangements
+\htmlClass{new}{\text{the other six}:\ E = -J} @@ one link always agrees
+  </pre>
+  <p data-pid="ca79c7">A triangle is a cycle of odd length, so by 42a3 it cannot be split into two sides, and no arrangement makes every link disagree. From here on, a set of links is <i>at odds</i> when no arrangement pleases all of them. Six of the eight arrangements tie for lowest: the lowest energy is shared, not picked.</p>
+  <p data-pid="23458c">Some crystals set magnetic atoms on the corners of touching tetrahedra, each arrow pointing into or out of its tetrahedron, with the lowest energy when two point in and two out. Of the 16 arrangements of one tetrahedron, 6 obey that rule. For a crystal of N arrows and N/2 tetrahedra, guess that the tetrahedra pass the rule independently.</p>
+  <pre class="lines" data-k="ember" data-label="this page: counting the lowest arrangements">
+2^N \cdot \big(\tfrac{6}{16}\big)^{N/2} @@ all arrangements, times each pass
+= \big(4 \cdot \tfrac{6}{16}\big)^{N/2} = \big(\tfrac32\big)^{N/2} @@ 
+\htmlClass{new}{S = \tfrac N2\, k \ln \tfrac32} @@ entropy at the coldest (30phys1)
+  </pre>
+  <p data-pid="c8ea51">At-odds technique: <b>when the links round an odd cycle all pull to disagree, no arrangement pleases every link; the lowest arrangements leave some links unpleased, many arrangements tie for lowest, and a crystal built of such shapes has a count of lowest arrangements that grows as a power of its size, so it keeps entropy even at the coldest.</b> The count is a guess because neighbouring tetrahedra share corners; measured, it is within about one part in a hundred.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·phys2.6.1</span><span class="ph understand">understand</span>Why can no arrangement please every link of an odd cycle that pulls to disagree, and why does a crystal built of such shapes keep entropy at the coldest?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42phys27">
+  <h2 class="sthead"><span class="stno">42phys27</span>One Grain Flips: a Star-Shaped Curve</h2>
+  <p data-pid="d2fcc1">Randy’s old hard disk stores each bit in grains of a magnetic alloy. Each grain is so small that all its arrows agree, and the crystal makes one axis easy: the grain’s energy is lowest pointing either way along it. A field from the write head must turn it over.</p>
+  <p data-pid="9fd4b0">Measure the grain’s direction by its angle θ from the easy axis, and the field in units of the field that the grain’s stiffness alone could balance, with parts h_x along the axis and h_y across it. Its energy per unit, up to a scale, is e(θ) = ½ sin²θ − h_x cos θ − h_y sin θ. The grain sits at a low point (14f): e′ = 0, e″ > 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the field straight back along the axis">
+h_y = 0,\ h_x = -h:\ e = \tfrac12 \sin^2\theta + h\cos\theta @@ 
+e''(0) = 1 - h @@ θ = 0 is a low point while h < 1
+\htmlClass{new}{h = 1:\ \text{the grain flips}} @@ its low point is gone
+  </pre>
+  <p data-pid="eec6c3">For a field at any angle, the grain flips where its low point merges with a high point, e′ = 0 and e″ = 0 together. For each θ, e′ = 0 is a straight line in the plane of (h_x, h_y), and e″ is its slope in θ: so the flipping fields are 24math4’s touching curve of those lines.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the touching curve">
+e' = \sin\theta\cos\theta + h_x \sin\theta - h_y\cos\theta @@ a line for each θ
+e'' = \cos 2\theta + h_x\cos\theta + h_y\sin\theta @@ its knob slope
+h_x = -\cos^3\theta,\ \ h_y = \sin^3\theta @@ solve the pair
+\htmlClass{new}{|h_x|^{2/3} + |h_y|^{2/3} = 1} @@ a star with four points
+  </pre>
+  <p data-pid="b356e0">From here on, the <i>flip star</i> is that curve. Inside it the grain has two low points and keeps its bit; outside it, only one. Along the axis the star reaches 1, and at 45° only ½: a slanted field flips the grain with half the field. Flip-star technique: <b>a grain small enough that all its arrows agree, with one easy axis, keeps its direction until the field crosses the flip star |h_x|^(2/3) + |h_y|^(2/3) = 1, measured in units of its stiffness field; the star is where a low point of the energy merges with a high one, and it is the touching curve of the lines e′ = 0.</b> Along the axis the grain traces a square loop; across it, no loop at all.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·phys2.7.1</span><span class="ph understand">understand</span>Where does a grain with one easy axis flip, and why is the curve of flipping fields the touching curve of a family of lines?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42phys28">
+  <h2 class="sthead"><span class="stno">42phys28</span>Too Small to Remember</h2>
+  <p data-pid="73ff6e">Disk makers shrank grains to pack more bits on a disk. Below a certain size the bits fade by themselves, with no field at all. Footing 7’s grain has an energy hill between its two low points, its stiffness per volume K times its volume V; heat must lift it over.</p>
+  <p data-pid="e8ec76">By 30phys1 the share of the time a grain spends with energy KV above its low point goes as e^(−KV/kT). So it flips on its own after a time τ = τ₀ e^(KV/kT), where τ₀, about a billionth of a second, is how often it tries.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a bit kept for ten years">
+\tau \ge 3 \times 10^8 \text{ s}:\ \tfrac{KV}{kT} \ge \ln \tfrac{3 \times 10^8}{10^{-9}} \approx 40 @@ ten years, in seconds
+K = 3 \times 10^5 \text{ J/m}^3,\ kT = 4.1 \times 10^{-21} \text{ J} @@ a cobalt alloy, room heat
+V \ge \tfrac{40 \times 4.1 \times 10^{-21}}{3 \times 10^5} \approx 5.5 \times 10^{-25} \text{ m}^3 @@ 
+\htmlClass{new}{\text{side of a cube} \ge 8 \text{ nm}} @@ the cube root
+  </pre>
+  <p data-pid="5fb872">From here on, a grain that forgets faster than it is watched is <i>forgetful</i>. Watched for a time t_m, a grain is forgetful above T_B = KV/(k ln(t_m/τ₀)), and keeps its direction below it. Flip-time technique: <b>a grain whose energy hill is its stiffness times its volume flips by heat on its own after about τ₀e^(KV/kT); it keeps a bit for a time t only if KV/kT ≥ ln(t/τ₀), so for years KV must be about forty times kT, which sets the smallest grain and so the most bits on a disk; watched for a time t_m, it forgets above T_B = KV/(k ln(t_m/τ₀)).</b> A stiffer alloy allows a smaller grain, but needs a stronger field to write.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·phys2.8.1</span><span class="ph understand">understand</span>Why does a magnetic grain below a certain size forget its direction, and how does the size it needs depend on how long it must remember?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42phys29">
+  <h2 class="sthead"><span class="stno">42phys29</span>The Electric Twin of the Loop</h2>
+  <p data-pid="970d7e">Sarah has a thin disc of barium titanate with metal on both faces. Its electric lean, the charge per area its molecules shift, stays after the voltage is taken away, as iron’s magnetism stays (42phys7). She wires the disc in series with a known capacitor C₀ far larger than the disc’s own and drives both with a voltage that swings back and forth.</p>
+  <p data-pid="74cc96">In series the two carry the same charge Q, so the known capacitor’s voltage V₀ gives Q = C₀V₀. Being far larger, it takes only a small part of the voltage, so nearly all of it lies across the disc. A two-input screen with the drive voltage across and V₀ up draws charge against voltage.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s loop">
+P = \tfrac{Q}{A} = \tfrac{C_0 V_0}{A},\ \ E = \tfrac{V}{d} @@ disc of area A and thickness d
+P_r = 0.2 \text{ C/m}^2,\ \ E_c = 1 \times 10^6 \text{ V/m} @@ read at E = 0 and at P = 0
+\oint E\, dP \approx 4 P_r E_c @@ the loop near a slanted box
+\htmlClass{new}{\approx 8 \times 10^5 \text{ J/m}^3 \text{ each cycle}} @@ heat in the disc
+  </pre>
+  <p data-pid="60eb85">From here on, the <i>lean loop</i> is the curve of lean against field over a full cycle. Its area is the work done on each cubic metre round one cycle, which comes out as heat, by 28l’s total round a closed path. A memory chip can store a bit as the sign of the lean that stays. To read it, push the lean one way: a large charge flows if it turns over and a small one if it does not. The read wipes the bit, so the chip writes it back at once. Lean-loop technique: <b>put the sample in series with a known capacitor far larger than it, so that the known capacitor’s voltage times its capacitance is the sample’s charge; plotting charge per area against field traces the lean loop, from which the lean that stays at zero field, the reverse field that clears it and, in its area, the heat per volume each cycle are read, as for a magnetising loop.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·phys2.9.1</span><span class="ph understand">understand</span>How does a known capacitor in series measure a sample’s charge, and what three things are read from the loop it traces?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42phys210">
+  <h2 class="sthead"><span class="stno">42phys210</span>Moves to Watch Out For</h2>
+  <p data-pid="449b34">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the curve of } m \text{ against } h \text{ shows } T_c \text{ by eye}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; every curve bends; plot m² against h/m and find the line through the corner (42phys21)
+\beta,\ \gamma,\ \delta \text{ measured, so } \alpha \text{ is free}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; one stretched shape ties them: α + 2β + γ = 2 (42phys22)
+\text{thinning keeps the pull the same}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; summing out arrows gives a new pull, tanh K′ = tanh²K on a line (42phys23)
+\text{a strong real field can make } Z = 0\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the field roots lie on |x| = 1, met by the real line only at x = 1 (42phys24)
+\text{a cold magnet loses order one turned arrow at a time}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; long tilt waves cost far less than 2J a link (42phys25)
+\text{a field along the easy axis flips a grain most easily}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the flip star reaches 1 there and ½ at 45° (42phys27)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·phys2.10.1</span><span class="ph understand">understand</span>Which move above expects one arrow turned over where a shared tilt is cheaper, and how does the energy of a tilt wave show it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·phys2.11.1</span><span class="tagq">do</span>Sum out the middle arrow of three in a line in a field, and find the new pull and the new field the two end arrows feel.</div>
+  <div class="chq"><span class="chid">42·phys2.11.2</span><span class="tagq">make</span>Make an agreement plot from the average-field equation at three temperatures of your choosing, and check that the line through the corner is at the temperature of agreement.</div>
+  <div class="chq"><span class="chid">42·phys2.11.3</span><span class="tagq">converse</span>A system that looks the same at every scale sits at a fixed point of the thinning map. Decide whether every fixed point of such a map marks a temperature of agreement, and give a reason.</div>
+  <div class="chq"><span class="chid">42·phys2.11.4</span><span class="tagq">edge</span>Find what the flip star gives for a field exactly across the easy axis, and say why the grain then traces no loop.</div>
+  <div class="chq"><span class="chid">42·phys2.11.5</span><span class="tagq">open</span>For most crystals whose links are at odds, nobody knows the exact count of lowest arrangements. Choose a small piece of such a crystal, count its lowest arrangements by hand, and say what would be needed to carry the count to the whole crystal.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42nav2.html">← 42·nav2 · how does a robot find a way through?</a><a href="r42stat.html">42·stat · what do the links in a network say? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="f16ff2">The agreement plot is the <b>Arrott plot</b>, and the free energy a(T − T_c)m² + um⁴ − hm the start of a <b>Landau expansion</b>; with powers 1/β and γ/β on the axes it is the <b>modified Arrott plot</b> or <b>Arrott and Noakes plot</b>. The point powers are <b>critical exponents</b>; the stretched-shape guess is the <b>scaling hypothesis</b> or <b>Widom scaling</b>, α + 2β + γ = 2 is <b>Rushbrooke’s</b> relation (an inequality without the guess), and γ = β(δ − 1) is <b>Widom’s</b>. A thinning step is a <b>block spin</b> or <b>decimation</b> step of the <b>renormalization group</b>, its fixed points <b>fixed points of the renormalization group</b>, and ξ the <b>correlation length</b>. The field roots are <b>Lee and Yang zeros</b>, and their staying on the circle is the <b>Lee and Yang circle result</b>. A tilt wave is a <b>spin wave</b>, its lump of energy a <b>magnon</b>, its energy against k the <b>magnon dispersion</b>, and the counting of magnons the <b>Holstein and Primakoff</b> method and <b>Bloch’s T^(3/2) law</b>. Links at odds are <b>geometrical frustration</b>; the three magnets are the <b>triangular antiferromagnet</b>, the tetrahedra <b>spin ice</b> on a <b>pyrochlore lattice</b>, two in and two out the <b>ice rule</b>, and the count of (3/2)^(N/2) <b>Pauling’s estimate</b> of the <b>residual entropy</b>. The grain is a <b>single-domain</b> particle with <b>uniaxial anisotropy</b>; its model is the <b>Stoner and Wohlfarth model</b>, the flip star the <b>Stoner and Wohlfarth astroid</b>, and the touching-curve reading <b>Slonczewski’s</b> construction. A forgetful grain is <b>superparamagnetic</b>; τ is the <b>Néel relaxation time</b>, τ₀ the <b>attempt time</b>, T_B the <b>blocking temperature</b>, and the size limit on disks the <b>superparamagnetic limit</b>. The lean is <b>polarization</b>, the lean that stays <b>remanent polarization</b>, the reverse field <b>coercive field</b>; a material with a lean loop is <b>ferroelectric</b>, the series circuit the <b>Sawyer and Tower circuit</b>, the memory chip <b>ferroelectric RAM</b> with a <b>destructive read</b>, and the common materials <b>barium titanate</b>, <b>lead zirconate titanate</b> and <b>Rochelle salt</b> (potassium sodium tartrate).</p>
+  <h3>Who said it first</h3>
+  <p data-pid="4cc04f">Lev Landau wrote the free energy as a series in the order in 1937. Anthony Arrott proposed the plot in 1957. G. S. Rushbrooke proved his inequality in 1963, Benjamin Widom proposed the stretched shape in 1965, and Leo Kadanoff the block spins in 1966; Kenneth Wilson turned them into a working method in 1971 and received the physics prize of 1982. Tsung-Dao Lee and Chen-Ning Yang published the roots on the circle in 1952. Felix Bloch introduced spin waves in 1930, and Theodore Holstein and Henry Primakoff counted them in 1940. Linus Pauling estimated the leftover entropy of ice in 1935, and William Giauque and John Stout confirmed it by measurement in 1936; Gregory Wannier solved the triangular grid of disagreeing arrows in 1950; Gérard Toulouse named frustration in 1977; Steven Bramwell, Mark Harris and colleagues found spin ice in 1997, and Arthur Ramirez and colleagues measured its leftover entropy in 1999. Edmund Stoner and Erich Wohlfarth published their model in 1948. Louis Néel gave the flip time in 1949, and William Fuller Brown refined it in 1963. Joseph Valasek found the lean loop in Rochelle salt in 1920; Charles Sawyer and Charles Tower described their circuit in 1930; barium titanate was found to have a lean loop in the mid 1940s, and lead zirconate titanate in the early 1950s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

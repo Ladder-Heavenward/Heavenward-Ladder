@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>40·comp17 · Who Gets the Processor Next?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r40comp16.html">← 40·comp16 how do programs share one machine without clashing?</a><a href="r40comp18.html">next: 40·comp18 how does a chip keep programs in their own rooms? →</a></p>
+  <div class="tags"><span class="tag vcls">operating systems</span><span class="tag comp">40·comp17 · computing</span></div>
+  <h1>Who Gets the Processor Next?</h1>
+  <p data-pid="619f5f">Who gets the processor next? 40comp23 found that running the shortest job first makes the average wait least, and noted that real systems guess lengths and raise jobs that have waited long. This page writes the choice as a formula: a share drawn by tickets, a claim that grows with waiting, a run time divided by a weight. It prices the pick itself, reads the five-field patterns that start jobs at set times, and then turns to many machines: how close the free-first rule of 8logi5 comes to the best, a labelling that finishes jobs in a waiting order as soon as possible on two processors, a batch plant drawn as a graph whose longest path is the finish, and how much is gained when a job may be shared.</p>
+  <p class="gesture" data-pid="72781a">Write down what each job has: its tickets, its wait, its run so far, its weight. Pick by a formula on those, and ask two questions of the formula: what share does each job get over a long stretch, and how long can one job be kept waiting? For many machines, find a floor that no plan can beat, and bound the quick rule against that floor.</p>
+</header>
+
+<section class="class step" data-step="40comp171">
+  <h2 class="sthead"><span class="stno">40comp171</span>Tickets and a Draw</h2>
+  <p data-pid="81f218">Jean’s home server runs three jobs: an editor that should feel quick, a backup and a video job. She gives them 50, 30 and 20 tickets. At each slice the system draws one ticket at random and runs its holder.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the draw">
+\text{chance a slice} = \tfrac{t}{T} @@ tickets over all tickets
+\text{editor: } \tfrac{50}{100} = \tfrac12 @@ half the slices
+n \text{ slices: on average } n\,\tfrac{t}{T} @@ an average, as in 30g
+\text{video waits } k \text{ slices: } (\tfrac45)^k @@ small, never 0
+  </pre>
+  <p data-pid="df2f54">From here on, a job’s <i>share</i> is its tickets over all tickets. A new job needs no global plan: hand it tickets, and every share shifts at once. A user can be given tickets as a group and split them among their own jobs, so a user who starts many jobs gets no more than one who starts a single job.</p>
+  <p data-pid="807955">Ticket technique: <b>give each job tickets and draw one at random each slice; a job’s chance each slice, and its expected share of the slices, is its tickets over the total; its wait has no bound, but the chance of waiting k slices in a row is (1 − s)ᵏ for share s.</b> A rule that steps each job forward by one over its tickets each time it runs, and always runs the job furthest behind, gives the same shares with no draw and a bounded wait.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp17.1.1</span><span class="ph understand">understand</span>What is a job’s expected share under a ticket draw, and why does the draw give no bound on the longest wait?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp172">
+  <h2 class="sthead"><span class="stno">40comp172</span>Waiting Raises a Job’s Claim</h2>
+  <p data-pid="7aed7d">Jean’s batch machine runs whole jobs one at a time, with no slices. Shortest first lowers the average wait (40comp23), but a long job could wait for ever while short ones keep arriving. So each job is given a claim that grows while it waits.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three claims">
+\text{claim} = \tfrac{\text{wait} + \text{run}}{\text{run}} @@ at least 1
+\text{short: waited } 2,\ \text{runs } 1:\ 3 @@ a short job
+\text{long: waited } 20,\ \text{runs } 10:\ 3 @@ level
+\htmlClass{new}{\text{long: waited } 30:\ 4} @@ now it goes first
+  </pre>
+  <p data-pid="e94df0">Claim technique: <b>when the processor is free, run the waiting job with the largest (wait + run) over run; a short job’s claim climbs fast, but every claim climbs while its job waits, and a long job’s claim grows without bound, so every job is reached.</b></p>
+  <p data-pid="48006f">The same cure works for any rule of levels. From here on, <i>raising with age</i> is lifting a job’s level a little each time it is passed over, so that a job low at first cannot be passed over for ever.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp17.2.1</span><span class="ph understand">understand</span>How does the claim rule favour short jobs and still reach long ones, and what does raising with age add to any rule of levels?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp173">
+  <h2 class="sthead"><span class="stno">40comp173</span>Least Weighted Run Time First</h2>
+  <p data-pid="190a07">Mike’s laptop runs a music player of weight 2 and a compile of weight 1. The scheduler keeps, for each task, its run time so far divided by its weight, and always runs the task with the least; a tie goes to the music.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>slice</th><th>music’s weighted time</th><th>compile’s</th><th>runs</th></tr>
+    <tr><th>1</th><td>0</td><td>0</td><td>music</td></tr>
+    <tr><th>2</th><td>1/2</td><td>0</td><td>compile</td></tr>
+    <tr><th>3</th><td>1/2</td><td>1</td><td>music</td></tr>
+    <tr><th>4</th><td>1</td><td>1</td><td>music</td></tr>
+    <tr><th>5</th><td>3/2</td><td>1</td><td>compile</td></tr>
+    <tr><th>6</th><td>3/2</td><td>2</td><td>music</td></tr>
+  </table></div>
+  <p data-pid="21ebf5">Over six slices music ran four and compile two: shares in the ratio of the weights. From here on, a task’s <i>weighted time</i> is its run time over its weight. A task that slept comes back with its weighted time raised to the least among the others, so it gets no flood of saved-up slices.</p>
+  <p data-pid="680ee1">Weighted-time technique: <b>always run the task with least weighted time; over any long stretch in which all stay ready, each gets run time in proportion to its weight, and the processor never idles while a task is ready.</b> A task with deadlines is instead given a budget of run time in each period and runs first while its budget lasts; if the budgets over their periods add to at most 1, every such task can meet its deadlines.</p>
+<div class="eqline c6" data-tex="\tfrac{\text{run}_i}{w_i} \approx \tfrac{\text{run}_j}{w_j} \Rightarrow \tfrac{\text{run}_i}{\text{run}_j} \approx \tfrac{w_i}{w_j}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp17.3.1</span><span class="ph understand">understand</span>Why does always running the task with least weighted time give shares in proportion to weights, and where does a waking task’s weighted time start?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp174">
+  <h2 class="sthead"><span class="stno">40comp174</span>How Fast Is the Pick?</h2>
+  <p data-pid="ea0176">Mike’s laptop may hold hundreds of ready tasks, and the pick runs at every slice. Three ways of keeping them give three costs.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>how tasks are kept</th><th>a pick</th><th>adding a task</th></tr>
+    <tr><th>one list, scanned</th><td>a look per task</td><td>one step</td></tr>
+    <tr><th>a line per level, a bit per level</th><td>one find-first-one</td><td>one step</td></tr>
+    <tr><th>a search tree by weighted time</th><td>about log₂ n</td><td>about log₂ n</td></tr>
+  </table></div>
+  <p data-pid="702a90">With a fixed number of levels, say 140, keep a line of ready tasks for each level and a row of 140 bits with a 1 where the line is not empty. The highest level with a task is the first 1 in the row, found by one instruction on each of a few words: a cost that does not grow with the number of tasks. The weighted-time rule has no fixed levels, so it keeps the tasks in a balanced search tree (39n3) ordered by weighted time, and picks the leftmost.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a thousand ready tasks">
+\text{scan: } 1000 \text{ looks} @@ grows with n
+\text{row of bits: a few steps} @@ the same for any n
+\text{tree: about } \log_2 1000 \approx 10 @@ 17g4’s logs
+  </pre>
+  <p data-pid="602862">Pick-cost technique: <b>a scan costs a look per ready task; a row of bits over fixed levels finds the highest non-empty level in a fixed number of steps; a balanced search tree keyed by weighted time finds the least in about log₂ n steps; choose by how many tasks are ready and whether the levels are fixed.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp17.4.1</span><span class="ph understand">understand</span>Why does a row of bits make the pick cost the same however many tasks are ready, and what does a tree cost instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp175">
+  <h2 class="sthead"><span class="stno">40comp175</span>Five Fields for Repeated Jobs</h2>
+  <p data-pid="8a9993">Terry wants his backup to run at half past two each night, and a report at nine on weekday mornings. A line of five fields says when: minute, hour, day of the month, month, day of the week. Each field is a number, a list, a range, a step, or a star for any.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four patterns">
+30\ \ 2\ \ \ast\ \ \ast\ \ \ast @@ at 2:30 every day
+0\ \ 9\ \ \ast\ \ \ast\ \ 1\text{-}5 @@ at 9:00, Monday to Friday
+\ast/15\ \ \ast\ \ \ast\ \ \ast\ \ \ast @@ every quarter hour
+0\ \ 0\ \ 1\ \ \ast\ \ \ast @@ midnight on the first
+  </pre>
+  <p data-pid="6d1949">To list the next runs, start at the next minute and test the fields from the largest down. If a field fails, move it on by one, set every smaller field to its least value, and test again. From a Friday at ten, the weekday pattern fails on the hour until the day turns, fails on Saturday and Sunday, and first matches on Monday at nine. One rule surprises: when both day fields are given, not stars, a day matches if either matches.</p>
+<div class="eqline c6" data-tex="0\ \ 0\ \ 13\ \ \ast\ \ 5:\ \text{the 13th, or any Friday}"></div>
+  <p data-pid="27660a">Time-pattern technique: <b>a time matches when its minute, hour and month are each in their field’s set and its day is in the day-of-month set or the day-of-week set when both are given; list the next runs by moving on the largest field that fails and setting every smaller field to its least value, until all match.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp17.5.1</span><span class="ph understand">understand</span>How is the next run time found from a five-field pattern, and what happens when both day fields are given?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp176">
+  <h2 class="sthead"><span class="stno">40comp176</span>Free-First Loading, Bound Tightened</h2>
+  <p data-pid="8b58ef">Randy’s build farm hands each job to the machine that is free first, the rule 8logi5 bounded by twice the best. Look again at the job that finishes last, of length p, on m machines. Every machine was busy until it started, with jobs other than it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bound, sharpened">
+\text{start} \le \tfrac{\text{total} - p}{m} @@ all busy until then
+\text{finish} \le \tfrac{\text{total}}{m} + p\,(1 - \tfrac1m) @@ add its own p
+\le \text{best} + \text{best}\,(1 - \tfrac1m) @@ total/m and p are at most best
+\htmlClass{new}{= (2 - \tfrac1m)\ \text{best}} @@ for one machine, the best
+  </pre>
+  <p data-pid="b8f095">Some lists reach the bound. Take m(m − 1) jobs of length 1 and then one of length m. Free-first spreads the short jobs evenly, so every machine is free at m − 1, and the long job ends at 2m − 1. The best plan puts the long job alone on one machine and the short ones on the others, finishing at m.</p>
+<div class="eqline c6" data-tex="\tfrac{2m - 1}{m} = 2 - \tfrac1m"></div>
+  <p data-pid="b7e372">Free-first technique, tightened: <b>handing each job to the machine free first finishes within (2 − 1/m) times the best on m machines, and some lists reach that.</b> When jobs must wait for others, the same rule can finish later after a machine is added or a job is shortened; the bound is all it promises.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp17.6.1</span><span class="ph understand">understand</span>Why does the last job start no later than the total of the other jobs over the number of machines, and what kind of list reaches the bound?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp177">
+  <h2 class="sthead"><span class="stno">40comp177</span>Labelling Jobs in a Waiting Order</h2>
+  <p data-pid="a4e7cf">Evita’s compile has five jobs of one slice each on two processors. A must come before B, and B before C; D and E wait for nothing. Started free jobs first, D and E take the first slice and then the chain runs alone, one processor idle.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two plans">
+\text{free first: } \{D,E\},\ \{A\},\ \{B\},\ \{C\} @@ four slices
+\text{labels: } C{=}1,\ D{=}2,\ E{=}3,\ B{=}4,\ A{=}5 @@ from the end
+\text{highest first: } \{A,E\},\ \{B,D\},\ \{C\} @@ three slices
+  </pre>
+  <p data-pid="87c906">Label from the end. Each time, among the jobs whose followers are all labelled, give the next label to the one whose followers’ labels, read from highest down, come first in dictionary order, with no followers coming first of all. Then whenever a processor is free, start the ready job with the highest label.</p>
+  <p data-pid="114f5f">Label technique: <b>for jobs of one slice each in a waiting order on two processors, label from the end, choosing each time a job whose followers are all labelled and whose followers’ labels, highest first, are least in dictionary order; then always start the ready jobs of highest label; this finishes as soon as any plan can.</b> On more processors the same rule is only near the best, within 2 − 2/m.</p>
+  <p data-pid="59f527">Two machines in a row were settled by 6logi24’s two-machine rule. When each job takes its own route through many machines, no quick rule is known to give the best, and shops use 6logi29’s dispatch by a rule.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp17.7.1</span><span class="ph understand">understand</span>In what order does the label technique label jobs, and why does starting the jobs on a long chain early shorten the finish?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp178">
+  <h2 class="sthead"><span class="stno">40comp178</span>A Batch Plant as a Graph</h2>
+  <p data-pid="e29da5">Claire’s paint works makes a red batch and a blue batch on one mixer and one filler. Red mixes for 3 hours and fills for 1; blue mixes for 2 and fills for 2. There is no tank between, so the mixer stays full until the filler takes its batch.</p>
+  <p data-pid="78be55">From here on, a <i>plant graph</i> has a node for each task and a recipe arc from each task to the next one of its batch, weighted by the first task’s time. Each time a machine is given its next task, one more arc goes in, from the task that frees the machine to the next task on it; here the mixer is freed when the filling starts. The finish is the longest path, worked as 8logi21 worked earliest starts.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>order on both machines</th><th>longest path</th><th>finish</th></tr>
+    <tr><th>red, then blue</th><td>mix red 3, mix blue 2, fill blue 2</td><td>7</td></tr>
+    <tr><th>blue, then red</th><td>mix blue 2, mix red 3, fill red 1</td><td>6</td></tr>
+  </table></div>
+  <p data-pid="71ef27">Plant-graph technique: <b>draw tasks as nodes with recipe arcs; each time a machine is given its next task, add an arc from the task that frees it; the finish is the longest path, and a choice that closes a ring is impossible.</b> A search fixes the choices one machine at a time and drops any branch whose longest path already passes the best finish found. Finding the longest path in any graph without rings is the work of rung 42.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp17.8.1</span><span class="ph understand">understand</span>What does each arc of a plant graph stand for, and how is the finish read from it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp179">
+  <h2 class="sthead"><span class="stno">40comp179</span>Letting a Job Be Shared</h2>
+  <p data-pid="2b14e7">Randy’s three render machines have jobs of 5, 4, 3 and 3 hours. Whole jobs cannot finish before 6: some machine must hold two of the jobs. If a job may be stopped on one machine and finished on another, though never run on both at once, no plan can beat the larger of the total over the machines and the longest job.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the wrap">
+T = \max(\tfrac{15}{3},\ 5) = 5 @@ the floor
+\text{strip: } A\,|\,B\,|\,C\,|\,D,\ \text{cut every } 5 @@ jobs end to end
+\text{second: } B \text{ for } 4,\ C \text{ from } 4 \text{ to } 5 @@ C’s first hour
+\text{third: } C \text{ from } 0 \text{ to } 2,\ D \text{ to } 5 @@ C’s other two
+  </pre>
+  <p data-pid="c4664d">Wrap technique: <b>when a job may be stopped and moved, lay the jobs end to end, cut the strip into lengths T, the larger of the total over m and the longest job, and give one piece to each machine; a job cut in two runs late on one machine and early on the next, and since it is no longer than T its two parts never overlap.</b></p>
+  <p data-pid="1dcb39">18logi45 let jobs be shared among unequal machines, found a corner of the allowed shares and rounded it. A shared plan’s finish is always a floor for every whole-job plan, since every whole plan is a shared one too; so a shared plan both bounds the best and, rounded, nearly reaches it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp17.9.1</span><span class="ph understand">understand</span>What finish can a plan reach when a job may be stopped and moved, and why do the two parts of a job cut in two never overlap?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp1710">
+  <h2 class="sthead"><span class="stno">40comp1710</span>Moves to Watch Out For</h2>
+  <p data-pid="d53472">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{tickets bound every wait}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a draw gives the share on average; any one wait may be long (40comp171)
+\text{a waking task keeps its old weighted time}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it would hold the processor for a flood of slices; it starts at the least of the others (40comp173)
+\text{both day fields must match}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; when both are given, either one matching is enough (40comp175)
+\text{free first: twice, and no better}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the bound is 2 − 1/m, and some lists reach it (40comp176)
+\text{start the free jobs first}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; jobs on a long chain should start early; label from the end (40comp177)
+\text{finish} = \text{sum of task times}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the finish is the longest path through the plant graph (40comp178)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp17.10.1</span><span class="ph understand">understand</span>Which move above treats a random draw as a promise about every wait, and what does the draw actually promise?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">40·comp17.11.1</span><span class="tagq">do</span>Run the least-weighted-time rule by hand on several tasks with weights of your choice, for enough slices to see a pattern, and compare their shares with their weights.</div>
+  <div class="chq"><span class="chid">40·comp17.11.2</span><span class="tagq">make</span>Make a list of jobs for free-first loading on several machines that ends as far above the best as the tightened bound allows, and check the best plan by hand.</div>
+  <div class="chq"><span class="chid">40·comp17.11.3</span><span class="tagq">converse</span>The claim rule reaches every job. Decide whether every rule that reaches every job must raise claims with waiting, and give a rule that shows it or a reason none can.</div>
+  <div class="chq"><span class="chid">40·comp17.11.4</span><span class="tagq">edge</span>Say what the wrap technique gives when one job is longer than the total over the machines, and what the ticket draw gives a job holding every ticket.</div>
+  <div class="chq"><span class="chid">40·comp17.11.5</span><span class="tagq">open</span>For jobs of one slice each in a waiting order on three processors, no one knows whether a quick rule can always find the best finish. Say what such a rule would have to decide that two processors never force.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r40comp16.html">← 40·comp16 · how do programs share one machine without clashing?</a><a href="r40comp18.html">40·comp18 · how does a chip keep programs in their own rooms? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="243d3e">Drawing tickets is <b>lottery scheduling</b>, and the rule that steps each job by one over its tickets is <b>stride scheduling</b>; both are <b>proportional-share scheduling</b>, and tickets given by user groups are <b>fair-share scheduling</b>. The claim rule is <b>highest response ratio next</b> (HRRN), the claim the <b>response ratio</b>, and raising with age is <b>aging</b>. Weighted time is the <b>virtual runtime</b> of Linux’s <b>Completely Fair Scheduler</b> (CFS), whose weights come from <b>nice values</b>; a budget per period is the <b>SCHED_DEADLINE</b> class, built on <b>earliest deadline first</b>; never idling while a task is ready makes a scheduler <b>work-conserving</b>. The scan is the <b>O(n) scheduler</b>; lines per level with a row of bits make the <b>O(1) scheduler</b>, the row a <b>bitmap</b> searched by <b>find first set</b>; the tree of CFS is a <b>red-black tree</b>. The five-field line is a <b>cron expression</b> in a <b>crontab</b>, run by <b>cron</b>. Free-first loading is <b>list scheduling</b>, and its bound <b>Graham’s bound</b>; the later finish after a machine is added is a <b>Graham anomaly</b>; the two-machine rule is <b>Johnson’s rule</b> for a <b>flow shop</b>, and jobs on their own routes make a <b>job shop</b>. The label technique is the <b>Coffman-Graham algorithm</b>, and a waiting order a <b>precedence constraint</b>. The plant graph is an <b>S-graph</b>, the finish the <b>makespan</b>, and the search <b>branch and bound</b>. Stopping and moving a job is <b>preemption</b>, the wrap is <b>McNaughton’s wrap-around rule</b>, and letting a job be shared is <b>fractional job scheduling</b>, a <b>linear programming relaxation</b> of the whole-job problem.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="71adfd">Carl Waldspurger and William Weihl described lottery scheduling in 1994 and stride scheduling in 1995. Judy Kay and Piers Lauder described a fair-share scheduler in 1988. Per Brinch Hansen proposed the response ratio rule about 1971. Ingo Molnár wrote Linux’s O(1) scheduler, released in 2003, and the Completely Fair Scheduler, merged in 2007; the deadline class followed in 2014. Cron appeared in Version 7 Unix in 1979, and Paul Vixie’s version, the base of most today, in 1987. Selmer Johnson gave the two-machine rule in 1954. Ronald Graham proved the list-scheduling bound and its anomalies in 1966. Edward Coffman and Ronald Graham gave their labelling for two processors in 1972. Robert McNaughton gave the wrap-around rule in 1959. Ferenc Friedler and colleagues developed the S-graph for batch plants in the late 1990s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>41·logic2 · How Do You Prove a Process Must Stop?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r41logic.html">← 41·logic how does a machine hunt for a proof?</a><a href="r41phys2.html">next: 41·phys2 how does a quantum state leak into its surroundings? →</a></p>
+  <div class="tags"><span class="tag vcls">computability and limits</span><span class="tag logic">41·logic2 · logic</span></div>
+  <h1>How Do You Prove a Process Must Stop?</h1>
+  <p data-pid="80537d">How do you prove a process must stop? 40e2 proved a recursion stops by a whole number that falls at every call, and 40e4 met a function for which nobody knows such a number. 41d2 showed that no machine decides stopping in general, so every proof of stopping is made by hand, one process at a time. This page widens the tool kit. It lets a whole bag of numbers fall in place of one number; it proves a game must end because no endless run avoids an earlier term sitting inside a later one; it rewrites strings by rules until nothing applies, and checks that the answer does not depend on the order of the rewriting; it adds rules until every fork closes; it runs lists of rules as computers; and it meets a puzzle of dominoes that no machine can settle.</p>
+  <p class="gesture" data-pid="2fc798">To prove stopping, find something that falls in a good order, or show that the states can never avoid repeating an earlier one inside a later one. To prove one answer, stop first, then close every fork where two rules overlap. And remember 41d2: for rules strong enough to compute, no method settles every case.</p>
+</header>
+
+<section class="class step" data-step="41logic21">
+  <h2 class="sthead"><span class="stno">41logic21</span>A Bag of Numbers That Falls</h2>
+  <p data-pid="60d0b0">Mike has a jar of balls, each with a whole number painted on it. A turn takes out one ball and puts in as many balls as he likes, each with a smaller number than the one taken out; a ball marked 0 is simply taken out. Mike starts with 3, 2, 2. He takes out the 3 and puts in two 2s, three 1s and a 0. The jar now holds eight balls, more than before. Must the jar ever be empty?</p>
+  <p data-pid="544ad5">No single count falls: the number of balls can grow at every turn, and by as much as Mike likes, so no whole number read off the jar works as 40e2’s measure. From here on, a <i>bag</i> is a list in which order does not count and repeats do, and a bag N is <i>below</i> a bag M when N is made from M by taking out at least one member and putting in any finite number of members, each smaller than some member taken out. To compare two bags of numbers, write each in falling order and read them as a dictionary does: the first place they differ decides, and a list that runs out first is the smaller.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s turn, compared">
+M = \{3, 2, 2\} @@ the jar before
+N = \{2, 2, 2, 2, 1, 1, 1, 0\} @@ the jar after
+3 > 2 \text{ at the first place} @@ dictionary order on falling lists
+\omega^3 + \omega^2 \cdot 2 > \omega^2 \cdot 4 + \omega \cdot 3 + 1 @@ the same bags as points (35g3)
+\htmlClass{new}{N \text{ is below } M} @@ though N has more members
+  </pre>
+  <p data-pid="5fc825">Falling-bag technique: <b>if the members are in a good order, every run of bags in which each bag is below the one before stops.</b> For whole numbers the proof is 35g3’s base-ω form: the bag with members n₁ ≥ n₂ ≥ ⋯ ≥ nₖ is the point ω^(n₁) + ⋯ + ω^(nₖ), a turn of the jar lowers the point, and a falling run of points stops, since the points are a good order (35g1). For members in any good order the proof is the same in shape, with the bag’s point built from the good order’s own points.</p>
+  <p data-pid="3ac525">So the jar empties, though nobody can say in advance after how many turns: the first ball marked 3 alone allows as long a game as Mike likes, since each 2 he puts in may bring back as many 1s as he likes. Bags whose members are themselves bags, and so on, fall the same way, and they reach exactly the points below ε₀ that 38r2 used as labels.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·logic2.1.1</span><span class="ph understand">understand</span>What does it mean for one bag to be below another, and why must every run of falling bags stop even when the number of members grows?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41logic22">
+  <h2 class="sthead"><span class="stno">41logic22</span>No Endless Run Avoids an Earlier Term</h2>
+  <p data-pid="5f07f5">Joy and Claire play on a bar of chocolate squares that runs on without end to the right and upward, with corner square (0, 0). A turn names a square still there and eats it and every square to its upper right: every square (x, y) with x and y both at least as large. A named square must not be already eaten, so it may not be at or above an earlier one in both places. The game has no bound on its length in advance. Must it end?</p>
+  <p data-pid="4b02ba">Write the turns as a list of pairs p₁, p₂, p₃, …. The rule says that no later pair is at least an earlier pair in both places. Pick from the list a part whose first places never fall: take the place of the least first number in the whole list (4h14’s least member), then the least first number after it, and on. Inside that part, pick again a part whose second places never fall. Any two terms of that last part, the earlier and the later, have the earlier at most the later in both places.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the game ends">
+p_1, p_2, p_3, \ldots \text{ endless} @@ suppose the game never ends
+\text{a part with first places never falling} @@ least members, again and again (4h14)
+\text{inside it, second places never falling} @@ the same, on the second places
+p_i \le p_j \text{ in both places},\ i < j @@ its first two terms
+\htmlClass{new}{\bot:\ p_j \text{ was already eaten}} @@ so the game ends
+  </pre>
+  <p data-pid="900e79">From here on, an order is <i>free of bad runs</i> when every endless list in it has some earlier term at most some later term. Bad-run technique: <b>if the states of a process lie in an order free of bad runs, and no state is ever at least an earlier one, the process stops.</b> Pairs and lists of any fixed length of whole numbers are free of bad runs, by the argument above repeated once for each place.</p>
+  <p data-pid="a14abd">Two larger orders are free of bad runs as well, and both are held in trust here. Words over a finite alphabet, one word sitting inside another when it is got by crossing out letters of the other and keeping the rest in order. And finite trees, one sitting inside another when it is got by keeping some branch points and joining paths. These prove stopping where no falling count is known, but they give no bound on how long the process runs; for trees the run can be so long that a finite form of the result cannot be reached in PA (38r3).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·logic2.2.1</span><span class="ph understand">understand</span>What does it mean for an order to be free of bad runs, and how does it prove that a process stops without giving any count that falls?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41logic23">
+  <h2 class="sthead"><span class="stno">41logic23</span>One Answer, Whatever the Order</h2>
+  <p data-pid="4f61bc">Evita threads a string of red and blue beads and tidies it by two rules, each used anywhere along the string. Rule one: a blue just before a red swaps with it. Rule two: two blues side by side are taken off. Write b for blue and r for red. From bbr she can take off the two blues first, or swap the second blue with the red first. Does the order of the rules change the tidy string at the end?</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s fork">
+br \to rb,\quad bb \to \ \text{(nothing)} @@ the two rules
+\mathbf{bb}r \to r @@ rule two first
+b\mathbf{br} \to brb \to rbb \to r @@ rule one first, then on
+\htmlClass{new}{\text{both reach } r} @@ the fork closes
+  </pre>
+  <p data-pid="e6a9c4">From here on, a string is <i>finished</i> when no rule applies, as 41b4 called a term finished; a <i>fork</i> is a string with two different one-step rewrites; and a fork <i>closes</i> when both can be rewritten on to one string. Forks at two separate places always close: do the other rule next. So only forks where two left sides overlap need checking, and a finite list of rules has finitely many overlaps.</p>
+  <p data-pid="fd4102">One-answer technique: <b>if every run of rewrites stops, and every fork closes, then every string has exactly one finished form, whatever order the rules are used in.</b> Proof by strong induction (4h12) on a measure that falls at every step: a string’s two first steps lead to strings of smaller measure, each with one finished form by supposition; the fork closes at a string whose finished form both share. For Evita, the measure is the number of beads plus the number of pairs with a blue before a red; both rules lower it. Her finished strings are all reds, then at most one blue: one blue exactly when she started with an odd count of blues.</p>
+  <p data-pid="b98445">Stopping is needed. Take four letters and the rules a → b, b → a, a → c, b → d. Every fork closes, yet a reaches both c and d, which are finished, because the run a, b, a, b, … never stops. The feeding of 41b4 does not always stop either, so this technique does not discharge the trust held there; the cellar names the result that does.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·logic2.3.1</span><span class="ph understand">understand</span>Why must a rule set stop before closing every fork is enough for one finished form, and why do only overlapping forks need checking?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41logic24">
+  <h2 class="sthead"><span class="stno">41logic24</span>Adding Rules Until Every Fork Closes</h2>
+  <p data-pid="28fe3d">Jean’s lamp has a remote with two buttons: a sets it red, b sets it blue. A row of presses leaves the lamp as the last press set it. Jean writes two facts as rules that shorten a row: ab → b and ba → a. Do they settle every row of presses?</p>
+  <pre class="lines" data-k="ember" data-label="this page: two forks that do not close">
+\mathbf{ab}a \to ba \to a @@ the first rule first
+a\mathbf{ba} \to aa @@ the second rule first
+a \ne aa,\ \text{both finished} @@ a fork that stays open
+\htmlClass{new}{\text{add } aa \to a} @@ and, from bab, add bb → b
+  </pre>
+  <p data-pid="c81905">Each open fork names two rows that the facts make equal, so the rule between them may be added without changing what is equal. Pointing it from the longer row to the shorter keeps the length a falling measure. With aa → a and bb → b added, every overlap of two of the four rules closes, and every row of presses has one finished form: its last letter.</p>
+  <p data-pid="4d7666">Closing technique: <b>to turn a list of equations into rules that decide them, point each equation so that a chosen measure falls, find every overlap of two left sides, rewrite both ends of each fork to finished forms, and add the equation between any two that differ as a new rule, pointed the same way; repeat. If the process stops, two strings are equal by the equations exactly when they have the same finished form.</b></p>
+  <p data-pid="29de26">It need not stop. New rules make new overlaps, and for some equations the list grows without end; for some, two finished forms cannot be pointed by any measure at all. Footing 41logic26 shows that no method could succeed for every list of equations.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·logic2.4.1</span><span class="ph understand">understand</span>What does each fork that stays open tell you, and when does adding rules for open forks give a way to decide which strings are equal?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41logic25">
+  <h2 class="sthead"><span class="stno">41logic25</span>Rules That Compute</h2>
+  <p data-pid="c42ee3">Randy’s counter shows a number in twos, 101, and he wants it as tally marks. He uses three rules, tried in a fixed order: |0 → 0||, then 1 → 0|, then 0 → (nothing). At each step the first rule in the order whose left side appears is used, once, at the leftmost place it appears. When no rule applies, the string is the answer.</p>
+  <pre class="lines" data-k="ember" data-label="this page: from twos to tallies">
+101 \to 0|01 \to 00||1 @@ rule two, then rule one
+\to 00||0| \to 00|0||| @@ rule two, then rule one
+\to 000||||| \to 00||||| \to 0||||| @@ rule one, then rule three twice
+\htmlClass{new}{\to |||||} @@ five tallies
+  </pre>
+  <p data-pid="50aea2">Each |0 → 0|| moves a tally past a 0 and doubles it, as a place in twos is worth twice the place to its right. From here on, a <i>rule list</i> is an ordered list of rewrite rules, some marked as stop rules, run as Randy ran his. Rule-list technique: <b>a function on strings is computed by some rule list exactly when a tape machine computes it.</b> One way, the tape machine’s configuration (41a1) is a string with the state written beside the cell it reads, and each row of the table is a rule; the other way, a machine can search for the first rule and its leftmost place.</p>
+  <p data-pid="1267a7">A still plainer machine: read the first letter of the string, delete the first two letters, and add the word that the first letter names to the end; stop when fewer than two letters are left. With the words a → bc, b → a, c → aaa, a string of n letters a turns into a string of n/2 when n is even, and of (3n + 1)/2 when n is odd. That is 40e4’s halving and tripling, so whether this little machine stops on every start is as open as 40e4’s question. Machines of this kind with two letters deleted reach every tape machine (cellar).</p>
+  <pre class="lines" data-k="ember" data-label="this page: aaa, three letters a">
+aaa \to abc \to cbc \to caaa \to aaaaa @@ three becomes five
+\htmlClass{new}{3 \to 5 \to 8 \to 4 \to 2 \to 1} @@ counting the strings of a alone
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·logic2.5.1</span><span class="ph understand">understand</span>How is an ordered list of rewrite rules run as a computer, and why can a machine that only reads a first letter and adds to the end compute as much as a tape machine?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41logic26">
+  <h2 class="sthead"><span class="stno">41logic26</span>Dominoes No Machine Can Settle</h2>
+  <p data-pid="fad206">Sarah has three kinds of domino, as many of each as she likes. Each has a string on top and a string below: a over baa, ab over aa, and bba over bb. She wants a row, of at least one domino, in which the top strings joined read exactly as the bottom strings joined.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a match">
+\tfrac{bba}{bb}\ \tfrac{ab}{aa}\ \tfrac{bba}{bb}\ \tfrac{a}{baa} @@ the third, second, third, first
+\text{top: } bba \cdot ab \cdot bba \cdot a @@ 
+\text{bottom: } bb \cdot aa \cdot bb \cdot baa @@ 
+\htmlClass{new}{\text{both read } bbaabbbaa} @@ a match
+  </pre>
+  <p data-pid="f7468e">A machine can list every row and stop when it finds a match, so the sets of dominoes that have a match are listed (41a2). Domino technique: <b>no machine decides, for every finite set of dominoes, whether it has a match.</b> The proof carries stopping into dominoes by 41e1. From a machine M and an input w, build dominoes whose bottom string writes the first configuration of M on w, and whose top runs one configuration behind: each domino copies a cell, or carries out one row of the table where the state stands, so the bottom gains 41j1’s next line as the top catches up with the last. The top can draw level only after a stop state appears, using extra dominoes that swallow the tape around it. So the set has a match exactly when M stops on w, and 41d2 finishes it.</p>
+  <p data-pid="8b960f">The same carrying reaches rewriting. There is a finite list of two-way rules on strings for which no machine decides whether one string can be rewritten into another. So no method of footing 41logic24 succeeds on every list of equations, and every finished way of settling a rule set is a discovery about that rule set, not a run of a fixed recipe.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·logic2.6.1</span><span class="ph understand">understand</span>Why are the sets of dominoes with a match listed but not decided, and what does the domino technique say about settling rule sets in general?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41logic27">
+  <h2 class="sthead"><span class="stno">41logic27</span>Moves to Watch Out For</h2>
+  <p data-pid="32a892">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{more members after each turn, so it may run for ever}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a bag can fall while it grows, as long as each new member is smaller than one taken out (41logic21)
+\text{every state smaller in one place, so there is a bound}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; an order free of bad runs proves stopping and gives no bound in advance (41logic22)
+\text{every fork closes, so the answer is one}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the rules must stop first; four letters show forks closing with two finished forms (41logic23)
+\text{open forks were closed, so the rules now decide}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; each added rule may make new overlaps, and the adding may never stop (41logic24)
+\text{every start tried has stopped, so all do}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a list of runs is cases, not a proof; the halving and tripling machine is still open (41logic25)
+\text{a long search found no match, so there is none}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; matches are listed, not decided; the next row may match (41logic26)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·logic2.7.1</span><span class="ph understand">understand</span>Which move above takes closed forks as enough on their own, and what must be proved before them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">41·logic2.8.1</span><span class="tagq">do</span>Write a rule list that adds two numbers, each written as a row of marks, with a separating mark between them; run it on a small case, and prove that it stops by a falling measure.</div>
+  <div class="chq"><span class="chid">41·logic2.8.2</span><span class="tagq">make</span>Make a rule set on two letters that always stops but has a fork that stays open, then add rules until every fork closes, and say what its finished forms are.</div>
+  <div class="chq"><span class="chid">41·logic2.8.3</span><span class="tagq">converse</span>If every string has exactly one finished form, must every run of rewrites stop? Decide, and give a rule set or a proof.</div>
+  <div class="chq"><span class="chid">41·logic2.8.4</span><span class="tagq">edge</span>Find a process whose states are pairs of whole numbers that is proved to stop by the bad-run technique and by no single whole number that falls at every step, or explain why a bag of the two numbers can always serve.</div>
+  <div class="chq"><span class="chid">41·logic2.8.5</span><span class="tagq">open</span>Whether the halving and tripling machine stops on every start is not known. Say what a proof of stopping would have to find, and why the falling-bag technique and the bad-run technique have not supplied one.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r41logic.html">← 41·logic · how does a machine hunt for a proof?</a><a href="r41phys2.html">41·phys2 · how does a quantum state leak into its surroundings? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="07eea4">A bag is a <b>multiset</b>, and the order on bags is the <b>multiset ordering</b> or <b>Dershowitz-Manna ordering</b>; Mike’s jar is a form of the <b>ball game</b>. An order free of bad runs is a <b>well-quasi-ordering</b>; the pairs’ result is <b>Dickson’s</b> result, the words’ is <b>Higman’s</b>, with crossing out the <b>subsequence</b> order, and the trees’ is <b>Kruskal’s tree</b> result. The chocolate game is <b>Chomp</b>. A system of rules is a <b>rewriting system</b>, and on strings a <b>semi-Thue system</b>; a finished form is a <b>normal form</b>, stopping is <b>termination</b>, a fork that closes in one step’s reach is <b>local confluence</b>, one answer whatever the order is <b>confluence</b>, an overlap is a <b>critical pair</b>, and the one-answer technique is <b>Newman’s</b> result. For feeding, the result 41b4 held in trust is the <b>Church-Rosser</b> property. The closing technique is <b>Knuth-Bendix completion</b>. A rule list is a <b>Markov algorithm</b> or <b>normal algorithm</b>. The first-letter machine is a <b>tag system</b>, here a <b>2-tag system</b>, and the halving and tripling question is the <b>Collatz problem</b>. The dominoes are the <b>Post correspondence problem</b>, and deciding whether one string can be rewritten into another is the <b>word problem</b> for semigroups.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="023728">Leonard Dickson proved the pairs’ result for lists of numbers in 1913. Graham Higman gave the words’ result in 1952, Joseph Kruskal the trees’ in 1960, and Crispin Nash-Williams a short proof by the least bad run in 1963. Harvey Friedman showed in the 1980s that a finite form of Kruskal’s result outruns strong systems of arithmetic. Nachum Dershowitz and Zohar Manna set out the multiset ordering in 1979. Chomp was published by David Gale in 1974, after a number game of Frederik Schuh. Alonzo Church and J. Barkley Rosser proved one answer for feeding in 1936, and Max Newman gave the one-answer technique in 1942. Donald Knuth and Peter Bendix published completion in 1970. Axel Thue studied rules on strings in 1914. Emil Post invented tag systems in the 1920s and published the dominoes in 1946; Andrey Markov the younger and Post each showed in 1947 that the word problem for semigroups is not decided. Markov set out rule lists in the early 1950s. Marvin Minsky showed in 1961 that tag systems reach every tape machine, and Liesbeth De Mol gave the halving and tripling tag system in 2008.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

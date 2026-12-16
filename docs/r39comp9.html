@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>39·comp9 · Which Job Comes Next?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r39comp8.html">← 39·comp8 how do you add up any stretch of a list fast?</a><a href="r39eng.html">next: 39·eng what does an engineer’s rule of thumb leave out? →</a></p>
+  <div class="tags"><span class="tag vcls">data structures</span><span class="tag comp">39·comp9 · computing</span></div>
+  <h1>Which Job Comes Next?</h1>
+  <p data-pid="459c47">Which job comes next? A repair shop, a print queue, a bakery’s orders and a machine that runs many programs all keep a list of waiting jobs and must always know the most urgent. 39n2’s heap keeps the most urgent on top at a cost of its height, about log₂ n a change. This page asks what else a waiting list must do, and builds a heap for each. Two lists that must become one join like two binary numerals added with carries, or by walking down one edge, or lazily, with the tidying left for later. Wider heaps suit many raises, and a heap of alternating levels gives both ends. Urgencies that are small whole numbers go in buckets, or are split in half bit by bit. Then the heap becomes a clock: a simulation jumps from one event to the next, and a structure of moving things repairs itself only when one of its promises runs out. It reads each with 39n’s heap and doubling list, 39i’s carries, 39q’s halving loops and rung 4’s binary numerals.</p>
+  <p class="gesture" data-pid="ec4e54">List what the waiting list must do: add, take the most urgent, raise one, join two, take either end. Then choose the shape that makes the common jobs cheap. When one job is sometimes slow, add up the cost over the whole run, as 39n1 did for the doubling list, before you call the shape slow.</p>
+</header>
+
+<section class="class step" data-step="39comp91">
+  <h2 class="sthead"><span class="stno">39comp91</span>Joining Two Heaps Like Adding Two Numbers</h2>
+  <p data-pid="67d1ca">Sarah’s town has two repair shops, and one is closing: its 13 waiting jobs must join the other’s 11. Two heaps laid in lists, as in 39n2, cannot be joined without rebuilding. So each shop keeps its jobs as several heap trees, of sizes that are powers of two, at most one of each size. 13 is 1101 in binary, so the first shop has trees of 8, 4 and 1.</p>
+  <p data-pid="37722e">Two trees of one size join by one comparison: the less urgent top goes under the more urgent, and the result is a tree of twice the size. That is a carry. Joining the two shops is adding their numerals, place by place, as 39i2’s adder does.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 13 jobs join 11">
+1101 + 1011 @@ trees of 8, 4, 1 and of 8, 2, 1
+1 + 1:\ \text{join, carry } 2 @@ one comparison
+2 + 2 \text{ carried}:\ \text{join, carry } 4 @@ 
+4 + 4 \text{ carried}:\ \text{join, carry } 8 @@ 
+8 + 8 + 8:\ \text{keep one, join two} @@ carry 16
+\htmlClass{new}{11000 = 24:\ \text{trees of } 16,\ 8} @@ four joins in all
+  </pre>
+  <p data-pid="a33da5">A numeral for n has about log₂ n places, so a join costs at most that many comparisons, and the most urgent job is among the tops of those trees. Adding one job is adding 1, which carries far as rarely as a counter does: spread over a run of adds, fewer than two joins each. Taking the most urgent job leaves its tree’s children, which are trees of sizes 1, 2, 4 and so on: a heap of the same kind, joined back by one more addition. A variant writes its numerals with a carry that never runs on, and adds a job in a fixed number of steps every time.</p>
+  <p data-pid="b69328">Carry-join technique: <b>keep n items as heap trees whose sizes are the powers of two in n’s binary numeral; two trees of one size join by hanging the less urgent top under the other, so joining two such heaps is adding their numerals with carries, about log₂ n comparisons, and the most urgent item is among the tops.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp9.1.1</span><span class="ph understand">understand</span>Why is joining two heaps kept as trees of power-of-two sizes the same as adding two binary numerals, and what plays the part of the carry?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp92">
+  <h2 class="sthead"><span class="stno">39comp92</span>Joining Down the Right Edge</h2>
+  <p data-pid="e0cc35">Mike’s delivery firm has two depots, each with a heap of waiting deliveries kept as one tree, and they merge often. He joins two trees by walking down one edge of each: compare the two tops, keep the more urgent as the top, and join its right side with the other tree in the same way. The walk ends when one side runs out. A join costs the length of the two edges walked.</p>
+  <p data-pid="498138">So the right edges must stay short. From here on, a place’s <i>reach</i> is the number of places on the shortest path from it down to a gap. Mike keeps, at every place, the side of smaller reach on the right, swapping sides after a join where needed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the right edge is short">
+\text{right edge of } r \text{ places} @@ the top’s reach is r
+\text{every path down has} \ge r \text{ places} @@ reach is the shortest
+\text{so the top } r \text{ levels are full} @@ no gap above them
+\htmlClass{new}{n \ge 2^r - 1,\ \ r \le \log_2 (n + 1)} @@ a join walks at most that
+  </pre>
+  <p data-pid="9b26b3">Two simpler rules do almost as well. One keeps no reach at all and swaps the two sides after every join: a single join may walk far, but spread over the run each costs about log₂ n. The other chooses which side to walk down by a coin, and a join costs about log₂ n on average.</p>
+  <p data-pid="9d5dc4">Right-edge technique: <b>two heap trees join by walking down one edge of each, keeping the more urgent top at each place, so a join costs the length of those edges; keeping the side of smaller reach on the right holds that length below log₂ (n + 1) every time, swapping the sides after every join holds it to about log₂ n spread over the run, and choosing the side by a coin holds it to about log₂ n on average.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp9.2.1</span><span class="ph understand">understand</span>Why does keeping the side with the shorter path to a gap on the right make the right edge short, and what do the two simpler rules give up for their simplicity?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp93">
+  <h2 class="sthead"><span class="stno">39comp93</span>Join Now, Tidy Later</h2>
+  <p data-pid="f1498b">Jean’s print shop takes jobs all day, joins whole batches from other shops, and often raises a job’s urgency when a customer calls. She takes a job off the top far less often. So she makes the common jobs cost one step and leaves the tidying for the moment a job is taken.</p>
+  <p data-pid="13957f">A join compares the two tops and hangs the less urgent under the other: one comparison. An add is a join with a one-job heap. When the top is taken, its children are many loose tops. She pairs them off from left to right, joining each pair, then joins the pairs from right to left into one tree. That take may be slow, but every loose top it tidies was made by an earlier cheap join, and spread over the run, as 39n1 spread the copies, a take costs about log₂ n.</p>
+  <p data-pid="c4fe0b">Raising a job’s urgency may break the heap rule with the place above it. So she cuts the job out, with everything below it, and makes it a loose top. One more rule keeps the trees bushy: a place that loses a second child is cut out too. Then a top with k children holds at least the (k + 2)th number of the rabbit sequence, which grows as the golden ratio to the kth power, so no top has more than about 1.44 log₂ n children.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why a top cannot have many children">
+\text{size with } k \text{ children} \ge F_{k+2} @@ each child lost at most one of its own
+F_{k+2} \ge \varphi^{k},\ \ \varphi \approx 1.618 @@ the rabbit sequence’s growth
+\htmlClass{new}{k \le \tfrac{\log_2 n}{\log_2 \varphi} \approx 1.44 \log_2 n} @@ so tidying is short
+  </pre>
+  <p data-pid="4d95b9">Lazy-join technique: <b>join two heaps with one comparison, hanging the less urgent top under the other, and tidy the loose tops only when the top is taken, so that the tidying, spread over the run, costs about log₂ n a take; raise an item by cutting it out to be a loose top, and cut out any place that loses a second child, which keeps every top’s count of children below about 1.44 log₂ n.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp9.3.1</span><span class="ph understand">understand</span>Why is it fair to call a slow take cheap when the work it does was left by many earlier cheap joins?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp94">
+  <h2 class="sthead"><span class="stno">39comp94</span>Wider Heaps, and Heaps With Two Ends</h2>
+  <p data-pid="f00000">Claire’s print queue is a heap laid in a list, as in 39n2, but jobs are raised far more often than they are taken. A raise swaps up, one level a swap. So she gives each cell four children in place of two. The heap is half as tall, and a raise costs half as many swaps. A take now compares four children a level, not two, over half as many levels, so it costs about the same.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two children against four">
+\text{height with } d \text{ children} \approx \tfrac{\log_2 n}{\log_2 d} @@ each level d times wider
+d = 4:\ \text{half the height} @@ a raise: half the swaps
+\htmlClass{new}{\text{take}: d \text{ a level} \times \tfrac{\log_2 n}{\log_2 d}} @@ d = 4: about the same as d = 2
+  </pre>
+  <p data-pid="288f99">Claire also needs the least urgent job, to turn it away when the queue is full. She alternates the levels: the top level holds the most urgent of everything below it, the next level the least urgent of everything below it, and so on. The most urgent job is the top, and the least urgent is the lesser of the top’s two children. A new job goes in the first empty cell, is compared with the cell above to see which kind of level it belongs to, and then climbs two levels at a time among its own kind: about log₂ n steps. A third shape, a triangle in which each item has two above it and two below, can also find any item in about √(2n) steps.</p>
+  <p data-pid="376288">Wide-and-two-ends technique: <b>a heap whose cells have d children is about log₂ n / log₂ d tall, so adds and raises cost that many swaps while a take costs d comparisons a level; and a heap whose levels alternate between holding the most urgent and the least urgent of everything below gives both ends in a few steps and keeps each change to about log₂ n.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp9.4.1</span><span class="ph understand">understand</span>Why does a heap with more children per cell make raises cheaper but not takes, and how does a heap with alternating levels hold both ends at once?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp95">
+  <h2 class="sthead"><span class="stno">39comp95</span>One Line per Urgency</h2>
+  <p data-pid="8f1cbb">Joy’s bakery takes orders due from today to nine days ahead, and she always bakes the order due soonest. No order is ever due on a day already past. So she keeps ten lines, one per due day, and a pointer to the soonest day whose line is not empty. An add is one step: put the order on its day’s line.</p>
+  <p data-pid="f8a5a2">Because the due day taken never goes back, the pointer only moves forward. In all, n orders and a span of C days cost about n + C steps, with no comparisons at all. If the days wrap round, as the days of a year do, the lines become a circle of slots, each holding a day’s width of times.</p>
+  <p data-pid="427377">When the span C is large, one line per value is too many. If what is taken still never falls, the lines can be grouped by binary numerals. Each waiting value is placed by the highest binary place where it differs from the last value taken.</p>
+  <pre class="lines" data-k="ember" data-label="this page: lines by the highest differing place">
+\text{last taken: } 8 = 01000 @@ 
+9 = 01001:\ \text{highest place differing: } 1 @@ line 1
+13 = 01101:\ \text{highest place differing: } 4 @@ line 3
+\htmlClass{new}{20 = 10100:\ \text{highest place differing: } 16} @@ line 5
+  </pre>
+  <p data-pid="ff6a02">Only about log₂ C + 1 lines are needed. When the lowest lines are empty, the least value in the lowest line not empty is taken, and that line’s other values are placed again against it; each lands in a lower line, so each value moves at most about log₂ C times in all.</p>
+  <p data-pid="d88046">Bucket technique: <b>when urgencies are whole numbers in a span of C, keep one line per value and a pointer to the most urgent line not empty; an add is one step, and if the urgency taken never goes back, the pointer only moves one way, so n adds and takes cost about n + C steps; grouping values by the highest binary place where they differ from the last value taken cuts the lines to about log₂ C.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp9.5.1</span><span class="ph understand">understand</span>Why does one line per urgency need the urgency taken never to go back, and what does grouping the lines by binary places save?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp96">
+  <h2 class="sthead"><span class="stno">39comp96</span>Splitting the Key in Half</h2>
+  <p data-pid="a9119c">Randy’s network switch keeps a waiting list of packet numbers, each a whole number of 32 bits, and must find, again and again, the next number after a given one. A heap or a search tree of a million numbers takes about 20 steps. He splits each number into its top 16 bits and its bottom 16 bits.</p>
+  <p data-pid="2f9011">He keeps a summary saying which top halves are present, and for each present top half a list of the bottom halves under it, each kept the same way, split again. To find the next number after x: if x’s own top half has a bottom half larger than x’s, the answer is there, and only that one half-size store is asked. If not, the summary is asked for the next top half, and the smallest bottom half under it is kept ready. Either way, one question goes to a store of half the bits.</p>
+  <pre class="lines" data-k="ember" data-label="this page: halving the bits">
+T(b) = T(\tfrac b2) + c @@ one question to a half-size store
+b:\ 32 \to 16 \to 8 \to 4 \to 2 \to 1 @@ 39q2’s halving loop
+\htmlClass{new}{T \approx c \log_2 b = 5c} @@ against about 20 for a heap
+  </pre>
+  <p data-pid="2f316e">The price is room: the stores together can grow to one place per possible number, 2³² of them, unless only the present halves are kept in tables of slots (39n4).</p>
+  <p data-pid="ceec0b">Half-key technique: <b>for keys of b bits, keep a summary of which top halves are present and, for each, a store of bottom halves, each built the same way; finding the next key asks one question of one store of b/2 bits, so it costs about log₂ b steps, which is log₂ of log₂ of the number of possible keys.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp9.6.1</span><span class="ph understand">understand</span>Why does asking only one half-size store at each level give a cost that grows as the log of the number of bits?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp97">
+  <h2 class="sthead"><span class="stno">39comp97</span>A Clock That Jumps to the Next Event</h2>
+  <p data-pid="75c3a6">Terry wants to know how long customers wait at his bakery’s one counter. Customers arrive at minutes 0, 1, 2 and 6, and each takes 3 minutes to serve. He does not tick a clock minute by minute. He keeps a heap of future events by time, takes the earliest, moves the clock straight to it, and carries it out. Carrying out an event may put new events in the heap.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>clock</th><th>event</th><th>what happens</th><th>new event</th></tr>
+    <tr><th>0</th><td>first arrives</td><td>served at once</td><td>finish at 3</td></tr>
+    <tr><th>1</th><td>second arrives</td><td>waits</td><td></td></tr>
+    <tr><th>2</th><td>third arrives</td><td>waits</td><td></td></tr>
+    <tr><th>3</th><td>first finishes</td><td>second served, waited 2</td><td>finish at 6</td></tr>
+    <tr><th>6</th><td>second finishes</td><td>third served, waited 4</td><td>finish at 9</td></tr>
+    <tr><th>6</th><td>fourth arrives</td><td>waits</td><td></td></tr>
+    <tr><th>9</th><td>third finishes</td><td>fourth served, waited 3</td><td>finish at 12</td></tr>
+    <tr><th>12</th><td>fourth finishes</td><td>counter free</td><td></td></tr>
+  </table></div>
+  <p data-pid="9b3563">Eight events, each a take and perhaps an add, cost about log₂ of the heap’s size each. The quiet minutes cost nothing, however many there are; a clock that ticked every second would have done 720 ticks to learn the same thing. When two events fall at the same time, a fixed rule must say which goes first: here a finish before an arrival. Arrival times can be drawn by 30’s chance, and the run repeated to find an average wait. A model with many actors, each with its own rules, works the same way: each actor puts its own next action in the one heap.</p>
+  <p data-pid="4f31d5">Next-event technique: <b>keep every future event in a heap by its time; again and again take the earliest, move the clock straight to it and carry it out, which may add new events; each event costs about log₂ of the number waiting, no work is spent on the time between events, and a fixed rule must order events that fall at the same time.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp9.7.1</span><span class="ph understand">understand</span>Why does a simulation that jumps from event to event spend nothing on quiet time, and why must it fix an order for events that fall at the same moment?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp98">
+  <h2 class="sthead"><span class="stno">39comp98</span>Repairs Only When a Promise Breaks</h2>
+  <p data-pid="d41789">Evita films a race on a straight track and wants the order of three runners kept up to date. Each runs at a steady speed: P starts at 0 m at 6 m/s, Q at 10 m at 4 m/s, R at 30 m at 3 m/s. Sorting again every frame would waste nearly all its work. Instead she keeps one promise for each pair of neighbours in the order: “this one is ahead of that one”, and works out when each promise first fails.</p>
+  <pre class="lines" data-k="ember" data-label="this page: when neighbours meet">
+a_1 + v_1 t = a_2 + v_2 t @@ two positions equal
+t = \tfrac{a_2 - a_1}{v_1 - v_2} @@ one division, if positive
+\text{P meets Q: } \tfrac{10}{2} = 5;\ \ \text{Q meets R: } \tfrac{20}{1} = 20 @@ the event heap: 5, 20
+\text{at } 5:\ \text{P passes Q; P meets R at } \tfrac{30}{3} = 10 @@ Q and R no longer neighbours
+\text{at } 10:\ \text{P passes R; Q meets R at } 20 @@ new neighbours
+\htmlClass{new}{\text{at } 20:\ \text{Q passes R; order P, Q, R}} @@ three repairs, three passes
+  </pre>
+  <p data-pid="8b4b73">Each repair swaps two runners and makes at most three new promises, one for each new pair of neighbours, and drops the promises of pairs that are no longer neighbours. The failure times go into footing 7’s event heap. So the work is spent only where the order really changes. For runners whose speed changes smoothly, a failure time is the first root of a polynomial in time, which earlier rungs solve for low powers. The same idea keeps the leader of a moving crowd, the nearest pair, or the cheapest network joining moving points.</p>
+  <p data-pid="6d12f2">Promise-repair technique: <b>keep a short list of simple facts that together prove a structure of moving things right, work out from the motion the first time each fact fails, keep those times in an event heap, and repair the structure only at those times, making new facts for the places the repair touched.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp9.8.1</span><span class="ph understand">understand</span>Why does keeping one promise per pair of neighbours and repairing only when one fails spend work only where the order changes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp99">
+  <h2 class="sthead"><span class="stno">39comp99</span>Moves to Watch Out For</h2>
+  <p data-pid="8ca480">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{join two list-laid heaps by copying}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it rebuilds n items; keep power-of-two trees and add with carries (39comp91)
+\text{one slow take, so the heap is slow}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the tidying was left by cheap joins; count over the whole run (39comp93)
+\text{four children, so takes are faster}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; four comparisons a level over half the levels: about the same (39comp94)
+\text{one line per urgency, urgencies falling}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the pointer must move back; buckets need the taken urgency never to go back (39comp95)
+\text{tick the clock every second}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the quiet time costs work; jump the clock to the next event (39comp97)
+\text{sort the runners again every frame}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; repair only when a neighbour promise fails (39comp98)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp9.9.1</span><span class="ph understand">understand</span>Which move above calls a heap slow from one slow take, and how does counting over the whole run answer it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">39·comp9.10.1</span><span class="tagq">do</span>Join two heaps of your own sizes kept as power-of-two trees, writing the binary addition and every join it makes.</div>
+  <div class="chq"><span class="chid">39·comp9.10.2</span><span class="tagq">make</span>Make a run of adds and takes on which a heap with alternating levels is checked at every step, and show where a new item climbs two levels at a time.</div>
+  <div class="chq"><span class="chid">39·comp9.10.3</span><span class="tagq">converse</span>A heap kept as power-of-two trees has at most one tree of each size. Decide whether every heap of trees with at most one of each size has sizes matching the binary numeral of its count, and give a reason.</div>
+  <div class="chq"><span class="chid">39·comp9.10.4</span><span class="tagq">edge</span>Say what happens to the bucket lines when the urgency taken may go back by a little, and what the cost becomes.</div>
+  <div class="chq"><span class="chid">39·comp9.10.5</span><span class="tagq">open</span>A promise-repair structure for points moving along a line spends work only at passes. Say what promises would keep the nearest pair of points moving in a plane, how many might fail between two real changes, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r39comp8.html">← 39·comp8 · how do you add up any stretch of a list fast?</a><a href="r39eng.html">39·eng · what does an engineer’s rule of thumb leave out? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="786a43">A waiting list that always gives the most urgent is a <b>priority queue</b>; urgency is the <b>key</b>, raising it a <b>decrease-key</b>, and joining two a <b>meld</b> or <b>merge</b>. The power-of-two trees are a <b>binomial heap</b> of <b>binomial trees</b>, and the variant with carries that never run on a <b>skew binomial heap</b> using <b>skew binary numbers</b>. Reach is the <b>rank</b> or <b>s-value</b>, a heap kept with the short side right a <b>leftist heap</b>, the one that always swaps a <b>skew heap</b>, and the one that flips a coin a <b>randomized meldable heap</b>. Join now, tidy later is the <b>pairing heap</b> and, with cutting and the second-child rule (<b>cascading cuts</b>), the <b>Fibonacci heap</b>; the rabbit sequence is the <b>Fibonacci sequence</b> and the golden ratio φ. The <b>2-3 heap</b> and the <b>pagoda</b> are further heaps built for cheap joins. Spreading cost over a run is <b>amortized analysis</b>. A heap with d children is a <b>d-ary heap</b>, the alternating heap a <b>min-max heap</b>, a list that gives both ends a <b>double-ended priority queue</b>, and the triangle a <b>beap</b> (bi-parental heap). One line per urgency is a <b>bucket queue</b>, a list whose taken key never goes back a <b>monotone priority queue</b>, the circle of slots a <b>calendar queue</b>, and lines by the highest differing place a <b>radix heap</b>. Splitting the key in half is a <b>van Emde Boas tree</b>, and finding the next key a <b>successor query</b>. The clock that jumps is <b>discrete-event simulation</b> with a <b>future event list</b>, and the model of many actors an <b>agent-based model</b>. Promise repair is a <b>kinetic data structure</b>, its promises <b>certificates</b>, and its kinds include the <b>kinetic sorted list</b>, <b>kinetic heap</b>, <b>kinetic tournament</b>, <b>kinetic closest pair</b>, <b>kinetic convex hull</b> and <b>kinetic minimum spanning tree</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="4eeb5d">Jean Vuillemin gave the binomial heap in 1978, and Gerth Brodal and Chris Okasaki the skew binomial heap in 1996. Clark Crane described leftist trees in 1972, and Daniel Sleator and Robert Tarjan skew heaps in 1986. Michael Fredman and Robert Tarjan gave the Fibonacci heap in 1984, and Fredman, Robert Sedgewick, Sleator and Tarjan the pairing heap in 1986. Donald Johnson used d-ary heaps for shortest routes in 1975. Ian Munro and Hendra Suwanda gave the beap in 1980, and Michael Atkinson, Jörg-Rüdiger Sack, Nicola Santoro and Thomas Strothotte the min-max heap in 1986. Robert Dial used a bucket queue for shortest routes in 1969, Randy Brown gave the calendar queue in 1988, and Ravindra Ahuja, Kurt Mehlhorn, James Orlin and Tarjan the radix heap in 1990. Peter van Emde Boas gave his tree in 1975. Julien Basch, Leonidas Guibas and John Hershberger set out kinetic data structures in 1997.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

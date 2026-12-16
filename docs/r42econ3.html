@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·econ3 · Who Gets Which School, Seat or Room?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42econ2.html">← 42·econ2 what is the best plan when every resource has a price?</a><a href="r42econ4.html">next: 42·econ4 what changes when a game is played on a network? →</a></p>
+  <div class="tags"><span class="tag vcls">games and auctions</span><span class="tag econ">42·econ3 · economics</span></div>
+  <h1>Who Gets Which School, Seat or Room?</h1>
+  <p data-pid="c14881">Who gets which school, seat or room? 42·econ paired two sides that rank each other, by proposals and refusals, so that no two would rather swap. Many markets have no money in them and a different shape: people who already own a room and would trade, rooms with no owners, schools with many seats and rankings of their own, timetables of several courses, groups of any size. This page trades around the cycles of a pointing graph, finds a matching that more people prefer than any other, compares two ways of filling school seats by how honest each keeps the families, shows that the posts left empty are the same in every stable matching and what ties in the lists do, shares out course seats by equal budgets of points, finds a matching no one left out envies, tests when groups hold together, sorts the ways a bundle of items can be valued, and raises prices until every item has one taker.</p>
+  <p class="gesture" data-pid="595dd3">Draw the wants as a graph and follow it: who points at whom, who proposes where, who is linked to what. A cycle of pointing is a trade everyone in it welcomes; a chain of proposals ends at a matching that holds; a path that alternates between used and unused links shows who must be left out. Then ask two questions of every rule: does it leave a pair or a group that would rather break away, and can anyone gain by giving a false list?</p>
+</header>
+
+<section class="class step" data-step="42econ31">
+  <h2 class="sthead"><span class="stno">42econ31</span>Trading Around Cycles</h2>
+  <p data-pid="911f43">Joy, Evita, Sarah and Claire each rent one room, a, b, c and d, in a shared house, and each ranks the four rooms. They may swap, but no one has to. Each points at the owner of her favourite room. Every person points at exactly one person, so following the arrows must come back round: a finite graph walked for ever repeats a dot (42a2), and there is a cycle.</p>
+  <pre class="lines" data-k="ember" data-label="this page: rooms, best first">
+\text{Joy: } c, b, a, d;\ \ \text{Evita: } a, c, b, d @@ 
+\text{Sarah: } a, b, c, d;\ \ \text{Claire: } c, d, a, b @@ 
+\text{Joy} \to \text{Sarah} \to \text{Joy} @@ Joy wants c, Sarah wants a
+\text{Joy gets } c,\ \text{Sarah gets } a @@ trade round the cycle; both leave
+\htmlClass{new}{\text{Evita and Claire point at themselves: keep } b,\ d} @@ their best rooms left
+  </pre>
+  <p data-pid="9be79d">From here on, the <i>pointing run</i> is: each person still in points at the owner of her favourite room still in; every cycle trades round, each member taking the room she points at, and leaves; repeat until no one is left. A person pointing at herself is a cycle of one.</p>
+  <p data-pid="896173">Pointing technique: <b>the pointing run always finds a cycle and ends; its result leaves no group that, swapping only the rooms its members came with, could make one member better off and none worse; and no one gets a better room by giving a false list.</b> Why no group breaks away: those who leave in the first round have their very best room, so a group holding one of them must give her that same room, which brings in her whole cycle with the same rooms; round by round, the group can improve no one.</p>
+  <p data-pid="e8f451">If no one owns a room yet, draw an order at random and let each choose in turn from what is left. Handing out rooms at random as owned and then running the pointing run gives each person every room with the same chances as that drawn order does.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·econ3.1.1</span><span class="ph understand">understand</span>Why must a pointing graph in which every person points at exactly one person contain a cycle, and why does no group of owners want to break away from the result of the pointing run?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42econ32">
+  <h2 class="sthead"><span class="stno">42econ32</span>A Matching More People Prefer</h2>
+  <p data-pid="838c1a">Randy, Terry and Mike are given rooms x, y and z, which no one owns. From here on, one matching <i>beats</i> another when more people prefer the first than prefer the second, and a matching is <i>popular</i> when no matching beats it. If all three rank x first, y second and z last, no matching is popular: every matching is beaten by another, round a ring like 6econ4’s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: all three rank x, y, z">
+M_1:\ R\,x,\ T\,y,\ M\,z @@ 
+M_2:\ R\,z,\ T\,x,\ M\,y @@ Terry and Mike gain: beats M₁
+M_3:\ R\,y,\ T\,z,\ M\,x @@ Randy and Mike gain: beats M₂
+\htmlClass{new}{M_1 \text{ beats } M_3} @@ Randy and Terry gain
+  </pre>
+  <p data-pid="f6ae2e">Add for each person a last-resort room, her own and worse than every real room. From here on, a <i>first room</i> is a room that is someone’s first choice, and a person’s <i>fallback</i> is her favourite room that is no one’s first. If a first room stood empty, moving one of its fans into it would help her and hurt no one, so a popular matching fills every first room. A longer argument shows that each person must also get her first choice or her fallback, and that the two conditions together are enough.</p>
+  <p data-pid="515a0f">Popular technique: <b>with strict lists and a last-resort room for each person, a matching is popular exactly when every first room is filled and each person gets her first choice or her fallback; so look for a matching in the graph that links each person only to those two rooms, covering every person and every first room, by growing paths (42e3); if none exists, no matching is popular.</b> In the ring above the fallback of all three is y, and three people cannot share x and y.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·econ3.2.1</span><span class="ph understand">understand</span>Why must a popular matching fill every room that is someone’s first choice, and how does that turn the search for one into a matching in a smaller graph?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42econ33">
+  <h2 class="sthead"><span class="stno">42econ33</span>Schools With Seats and Priorities</h2>
+  <p data-pid="3b07e6">Three children, Joy, Randy and Terry, apply to schools X, Y and Z, one seat each. Each school ranks children by its own priority. Under the first-choice rule, every school first takes, by priority, the children who put it first, and those seats are gone; then the rest try their second choices among seats left, and so on. Under the proposal run of 42·econ.2, a school only holds an offer until a child with higher priority asks.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the lists">
+\text{Joy: } X, Y, Z;\ \ \text{Randy: } X, Y, Z;\ \ \text{Terry: } Y, X, Z @@ children
+X:\ \text{Randy, Joy, Terry};\ \ Y:\ \text{Joy, Terry, Randy} @@ priorities
+\text{first-choice rule: } X\ \text{Randy},\ Y\ \text{Terry},\ \text{Joy gets } Z @@ Y was gone in round one
+\text{Joy lists } Y \text{ first: } Y\ \text{Joy},\ X\ \text{Randy},\ \text{Terry gets } Z @@ the false list wins Y
+\htmlClass{new}{\text{proposal run, true lists: } X\ \text{Randy},\ Y\ \text{Joy},\ Z\ \text{Terry}} @@ Joy wins Y honestly
+  </pre>
+  <p data-pid="dfc9dd">Under the first-choice rule Joy gains by hiding her true first choice, so families must guess what others will write. Under the proposal run with children proposing, a true list is always best (42·econ.5). A school with k seats proposes and holds as k copies of a one-seat school with the same priority list, so every result of 42·econ carries over.</p>
+  <p data-pid="2f92e2">A third rule runs the pointing run of footing 1 with each child pointing at her favourite school with seats left and each school pointing at its highest-priority child left. It also keeps true lists best, and no other matching makes every child at least as well off and one better, but a child may lose a seat to one of lower priority, which the proposal run never allows.</p>
+  <p data-pid="b190ef">Seats technique: <b>to fill schools that rank children, the first-choice rule rewards ranking a school first and so rewards false lists; the children-proposing run, with a school of k seats as k copies, keeps true lists best and leaves no child preferring a school that ranks her above one of its pupils; the pointing run between children and schools keeps true lists best and wastes no swap, but can let lower priority win.</b> Which of the last two to use is a choice between respecting priorities and leaving no gain unshared.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·econ3.3.1</span><span class="ph understand">understand</span>Why does the first-choice rule reward a false list when the proposal run does not, and what does the pointing run between children and schools give up in exchange for wasting no swap?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42econ34">
+  <h2 class="sthead"><span class="stno">42econ34</span>Posts Left Empty, and Ties in the Lists</h2>
+  <p data-pid="eeca51">Graduates and posts rank each other, but lists may stop short: a name left off is never taken, and the two sides may differ in size. A far-off post that no graduate accepts after the proposal run asks whether a different stable matching could fill it. It cannot. Let M be the graduates’ run, which gives every graduate the best stable partner (42·econ.4), and M′ any stable matching.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the same people are matched">
+\text{a graduate matched in } M\prime \text{ is matched in } M @@ M is at least as good for her
+|M| \ge |M\prime| @@ 
+\text{a post filled in } M \text{ is filled in } M\prime @@ M is the worst stable result for posts
+|M\prime| \ge |M| @@ 
+\htmlClass{new}{\text{equal sizes: the same graduates and posts are matched}} @@ nested sets of equal size
+  </pre>
+  <p data-pid="76afce">Unfilled-post technique: <b>every stable matching matches the same people and fills the same posts; with several seats, a post short of its seats in one stable matching gets exactly the same people in every one.</b> No rule that keeps the matching stable can send anyone to a post that the proposal run left empty.</p>
+  <p data-pid="cb446b">Lists may also hold ties. From here on, a pair <i>blocks weakly</i> if both strictly prefer each other to their partners; <i>strongly</i> if one does and the other does not mind; <i>fully</i> if neither minds. Breaking each tie any way and running the proposals gives a matching that no pair blocks weakly. The other two can fail.</p>
+  <pre class="lines" data-k="ember" data-label="this page: ties with no answer">
+\text{Joy, Randy: } X \text{ over } Y;\ \ X: \text{Joy} = \text{Randy} @@ 
+\text{whoever gets } Y \text{ and } X \text{ block strongly} @@ no strong answer
+\text{everyone indifferent to everyone} @@ 
+\htmlClass{new}{\text{any unmatched pair blocks fully}} @@ no full answer
+  </pre>
+  <p data-pid="a48786">Ties technique: <b>with ties, a matching that no pair blocks with both strictly better always exists, by breaking ties and running the proposals, though different tie-breaks give different sizes; one that no pair blocks with one strictly better and the other content, or with both content, may not exist.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·econ3.4.1</span><span class="ph understand">understand</span>Why does every stable matching leave the same posts unfilled, and why can breaking ties always give a weakly stable matching when the stronger kinds can fail?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42econ35">
+  <h2 class="sthead"><span class="stno">42econ35</span>Equal Budgets of Points</h2>
+  <p data-pid="090298">Mike and Jean each want a seat in one popular course with one seat left, and other courses have room to spare. Their school gives each student the same budget of points to spend on course seats at prices it sets. With budgets of 100 each, any price up to 100 draws both of them and any price above draws neither: no price fills the seat exactly.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one seat, two equal budgets">
+p \le 100:\ \text{two takers} @@ too many
+p > 100:\ \text{no taker} @@ too few
+\text{budgets } 100 \text{ and } 101,\ \ p = 100.5 @@ 
+\htmlClass{new}{\text{one taker: the seat clears}} @@ a tiny difference breaks the tie
+  </pre>
+  <p data-pid="29eb78">With many students and courses, each student buys the best timetable she can afford at the prices, and the school searches prices until seats nearly clear. Budgets that differ by a little break the ties that make exact clearing impossible; even then, seats can miss by a few, but by an amount that does not grow with the number of students. Because budgets are almost equal, a student who envies another’s timetable stops envying once one course is taken from it.</p>
+  <p data-pid="e2b5bc">Points-budget technique: <b>to share seats without money, give everyone nearly equal budgets of points and find prices at which each student’s best affordable timetable fills every course nearly to its seats; tiny differences in budget break ties, the mismatch stays bounded however many students there are, and no student envies another by more than one course.</b> Points are worth nothing outside the market, so no one gains by saving them.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·econ3.5.1</span><span class="ph understand">understand</span>Why can equal budgets leave no price that fills a seat exactly, and what do tiny differences in budget repair?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42econ36">
+  <h2 class="sthead"><span class="stno">42econ36</span>A Matching No Outsider Envies</h2>
+  <p data-pid="4cc98b">Joy, Randy and Terry each accept some of two jobs: Joy only x, Randy only x, Terry x or y. Each likes every job she accepts and no other. From here on, a matching is <i>envy-free</i> when no person left out accepts a job that someone else was given. A largest matching, Joy with x and Terry with y, leaves Randy out while Joy has a job he accepts.</p>
+  <pre class="lines" data-k="ember" data-label="this page: cutting down to envy-free">
+\text{largest: Joy } x,\ \text{Terry } y;\ \text{Randy out} @@ 42e3
+\text{Randy} \to x \to \text{Joy} @@ unused link, then used link
+\text{Joy accepts only } x @@ no new job reached
+\htmlClass{new}{\text{drop Randy, Joy, } x:\ \text{Terry } y} @@ no one left out accepts y
+  </pre>
+  <p data-pid="6f04e1">Every job reachable from a left-out person by a path that alternates unused and used links is filled, since the matching is largest (42e3), and its holder is reachable too. So drop every reachable person and job. A dropped person accepts only dropped jobs, so she envies no one kept, and every kept person keeps her job.</p>
+  <p data-pid="06a6d6">No-envy technique: <b>from a largest matching, drop every person and job reachable from a left-out person by paths that alternate unused and used links; what is left is an envy-free matching, and it is the largest one.</b> It may be smaller than a largest matching: that is the price of no envy.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·econ3.6.1</span><span class="ph understand">understand</span>Why does dropping everyone reachable from a left-out person by alternating paths leave a matching that no left-out person envies?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42econ37">
+  <h2 class="sthead"><span class="stno">42econ37</span>Groups That Hold Together</h2>
+  <p data-pid="08385b">Joy, Randy and Terry form study groups of any size. Each ranks the groups that include her. From here on, a <i>breakaway group</i> for a split into groups is a group whose members all strictly prefer it to the group they are in, and a split <i>holds</i> when none exists. The four roommates of 42·econ.5 had no split into pairs that holds; here is one with no split of any shape.</p>
+  <pre class="lines" data-k="ember" data-label="this page: no split holds">
+\text{Joy: } \{J,R\} > \{J,T\} > \{J\} > \{J,R,T\} @@ each likes the next one round
+\text{Randy: } \{R,T\} > \{R,J\},\ \ \text{Terry: } \{T,J\} > \{T,R\} @@ then alone, then all three
+\{J,R\}, \{T\}:\ \{R,T\} \text{ breaks away} @@ Randy’s first, Terry’s better than alone
+\htmlClass{new}{\text{all alone, or all three: a pair breaks away}} @@ every split fails
+  </pre>
+  <p data-pid="bba803">From here on, a <i>top group</i> of a set of people is a group within it that each of its members likes best among all groups within the set. If every set has a top group, peel one off, then a top group of those left, and so on. The split holds: a breakaway group must meet some peeled group, and the first one it meets was chosen when all of the breakaway group were still in, so its members there liked it at least as well.</p>
+  <p data-pid="3d53c6">Top-group technique: <b>a split into groups holds when no group’s members all prefer it to their own; if every set of people has a top group that each member likes best among the groups within it, peeling off top groups one after another gives a split that holds.</b> A score known to all, by which everyone ranks groups alike, always gives top groups. Lists where each person ranks groups by their best members first also always have a split that holds, by a related peeling.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·econ3.7.1</span><span class="ph understand">understand</span>What makes a group break away from a split, and why does peeling off top groups one after another give a split that holds?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42econ38">
+  <h2 class="sthead"><span class="stno">42econ38</span>What a Bundle Is Worth</h2>
+  <p data-pid="833ce3">Sarah and Claire bid for two items, x and y, a bike rack and a shed. A bidder’s worth for each bundle can follow very different patterns, and which pattern decides whether prices can clear. Five common ones:</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>pattern</th><th>x</th><th>y</th><th>both</th></tr>
+    <tr><th>one only: the better one</th><td>5</td><td>3</td><td>5</td></tr>
+    <tr><th>adding</th><td>5</td><td>3</td><td>8</td></tr>
+    <tr><th>adding up to a cap of 6</th><td>5</td><td>3</td><td>6</td></tr>
+    <tr><th>both or nothing</th><td>0</td><td>0</td><td>7</td></tr>
+    <tr><th>each item worth more beside the other</th><td>2</td><td>2</td><td>6</td></tr>
+  </table></div>
+  <p data-pid="d7f961">From here on, a bundle’s worth is <i>below-adding</i> when two bundles together are never worth more than apart, and <i>above-adding</i> when never less. The first three rows are below-adding, the last two above. A bidder treats items as <i>swappable</i> when raising the prices of some items never makes her drop an item whose price did not rise.</p>
+  <pre class="lines" data-k="ember" data-label="this page: testing swappable">
+\text{one only, prices } (1, 0):\ \text{buys } x @@ 4 against 3
+\text{raise } y \text{ to } 5:\ \text{still } x @@ passes
+\text{both or nothing, prices } (0, 0):\ \text{buys both} @@ 
+\htmlClass{new}{\text{raise } y \text{ to } 8:\ \text{drops } x \text{ too}} @@ fails
+  </pre>
+  <p data-pid="6f13c6">Bundle-pattern technique: <b>sort a worth table by checking pairs of bundles: one item only, adding, and capped adding are below-adding; both-or-nothing and items worth more together are above-adding; items are swappable when a price rise on some never makes the bidder drop another, which holds for one item only and for adding, and fails whenever two items are wanted only together.</b> Swappable worths are always below-adding.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·econ3.8.1</span><span class="ph understand">understand</span>How is a worth table sorted into below-adding and above-adding patterns, and what does the swappable test ask when one price rises?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42econ39">
+  <h2 class="sthead"><span class="stno">42econ39</span>Prices That Rise Until Every Item Has One Taker</h2>
+  <p data-pid="519e1e">Sarah wants one item: x is worth 6 to her and y 4. Claire wants one: x is worth 7 and y 2. Both prices start at 0 and rise by 1 on any item that more than one bidder demands. Each bidder demands the items giving her most worth less price; a tie means she would take either.</p>
+  <pre class="lines" data-k="ember" data-label="this page: prices that rise">
+(0, 0):\ \text{Sarah } x,\ \text{Claire } x @@ x wanted twice
+(1, 0):\ \text{Sarah } x,\ \text{Claire } x @@ 
+(2, 0):\ \text{Sarah } x \text{ or } y,\ \text{Claire } x @@ Sarah is level
+\htmlClass{new}{\text{Claire } x \text{ at } 2,\ \text{Sarah } y \text{ at } 0} @@ cleared: worth 11, the most
+  </pre>
+  <p data-pid="520410">Now let Evita want x and y only together, at 3 for both, while Claire wants one of them at 2. Giving Evita both, the best use, needs prices adding to at most 3 that each put Claire off, so each at least 2: no such prices. Giving Claire one item fails too: the item left unsold must cost 0, so Claire takes it unless the other also costs 0, and then Evita wants both.</p>
+  <pre class="lines" data-k="ember" data-label="this page: no clearing prices">
+p_x + p_y \le 3 @@ Evita buys both
+p_x \ge 2,\ p_y \ge 2 @@ Claire buys neither
+\htmlClass{new}{4 \le p_x + p_y \le 3} @@ impossible
+  </pre>
+  <p data-pid="c6f8ca">Rising-price technique: <b>raise the price of every item demanded by more than one bidder, step by step; when every bidder’s worth is swappable, the prices stop where each item can go to one bidder who demands it, and the result gives nearly the most total worth; when some bidder wants items only together, prices that clear may not exist at all.</b> That is why sales of items wanted in bundles let bidders bid on bundles.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·econ3.9.1</span><span class="ph understand">understand</span>Why do rising prices clear when every bidder treats items as swappable, and why can no prices clear when some bidder wants items only together?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42econ310">
+  <h2 class="sthead"><span class="stno">42econ310</span>Moves to Watch Out For</h2>
+  <p data-pid="8465fe">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the first-choice rule is fair, so list honestly}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; ranking a school first wins seats there; a true list can lose (42econ33)
+\text{another stable matching may fill the empty post}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; every stable matching fills the same posts (42econ34)
+\text{equal budgets, so some price clears}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with equal budgets the demand jumps from two to none (42econ35)
+\text{a largest matching is envy-free}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a left-out person may accept a filled job; drop the reachable ones (42econ36)
+\text{some matching is always popular}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; three people with one list beat each other round a ring (42econ32)
+\text{prices rise, so they always clear}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; items wanted only together can leave no clearing prices (42econ39)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·econ3.10.1</span><span class="ph understand">understand</span>Which move above trusts a rule to reward honest lists, and which footing shows a family gaining by a false one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·econ3.11.1</span><span class="tagq">do</span>Run the pointing run for five owners of five rooms with lists of your own, and draw the pointing graph of each round.</div>
+  <div class="chq"><span class="chid">42·econ3.11.2</span><span class="tagq">make</span>Make lists for students and posts in which two different stable matchings exist, and check that both leave the same posts unfilled.</div>
+  <div class="chq"><span class="chid">42·econ3.11.3</span><span class="tagq">converse</span>The pointing run’s result leaves no group of owners wanting to break away. Show that it is the only allocation with that property for the lists you made.</div>
+  <div class="chq"><span class="chid">42·econ3.11.4</span><span class="tagq">edge</span>In the popular-matching test, what changes when lists may hold ties? Find lists with ties where the test of first rooms and fallbacks gives the wrong answer.</div>
+  <div class="chq"><span class="chid">42·econ3.11.5</span><span class="tagq">open</span>For course seats shared by budgets of points, no quick method is known to find prices that nearly clear in every case. Say what makes the search hard, and what a proof that no quick method exists would have to show.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42econ2.html">← 42·econ2 · what is the best plan when every resource has a price?</a><a href="r42econ4.html">42·econ4 · what changes when a game is played on a network? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="27df20">The pointing run is <b>top trading cycles</b>; owners with rooms make a <b>housing market</b>, its unbroken result the <b>core</b>, and rooms with no owners the <b>house allocation problem</b>, solved by <b>random serial dictatorship</b>. A matching that no other beats is a <b>popular matching</b>, and the fallback is called <b>s(a)</b>. The first-choice rule is the <b>immediate acceptance</b> or <b>Boston mechanism</b>, the children-proposing run <b>deferred acceptance</b> for <b>school choice</b>, the school with k seats a <b>many-to-one</b> or <b>college admissions</b> problem, and a child losing to lower priority <b>justified envy</b>. That the same posts stay unfilled is the <b>rural hospitals</b> result. Weak, strong and full blocking give <b>weak</b>, <b>strong</b> and <b>super stability</b>. Budgets of points and nearly clearing prices are <b>approximate competitive equilibrium from equal incomes</b> for <b>course allocation</b>, and envy up to one course is <b>envy-freeness up to one good</b>. An <b>envy-free matching</b> is found from a largest matching by <b>alternating paths</b>. Study groups form a <b>hedonic game</b>; a breakaway group is a <b>blocking coalition</b>, a split that holds is <b>core stable</b>, and top groups give the <b>top coalition property</b>; ranking by best members is <b>top responsiveness</b>. The patterns are <b>unit demand</b>, <b>additive</b>, <b>budget-additive</b>, <b>single-minded</b> and <b>superadditive</b>, with <b>subadditive</b> for below-adding; swappable worths are <b>gross substitutes</b>, and the rising prices an <b>ascending auction</b> reaching a <b>Walrasian equilibrium</b>. Bids on bundles make a <b>combinatorial auction</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="667922">Lloyd Shapley and Herbert Scarf gave the housing market in 1974, crediting David Gale with the pointing run; Alvin Roth and Andrew Postlewaite showed its result is the only one no group breaks away from in 1977, and Roth that true lists are best in 1982. Atila Abdulkadiroğlu and Tayfun Sönmez showed in 1998 that random ownership with the pointing run matches the drawn order, and in 2003 set out school choice. David Abraham, Robert Irving, Telikepalli Kavitha and Kurt Mehlhorn gave the popular-matching test in 2007. Roth proved the unfilled-post result for many-to-one markets in 1986. Irving studied stability with ties in 1994. Eric Budish gave the budgets of points for course seats in 2011. Envy-free matchings were set out by Elad Aigner-Horev and Erel Segal-Halevi around 2019. Jacques Drèze and Joseph Greenberg posed hedonic games in 1980; Suryapratim Banerjee, Hideo Konishi and Sönmez gave the top coalition property in 2001. Alexander Kelso and Vincent Crawford gave the rising prices for gross substitutes in 1982, and Faruk Gul and Ennio Stacchetti showed in 1999 that clearing can fail outside that class.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

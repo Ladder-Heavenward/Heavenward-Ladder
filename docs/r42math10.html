@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·math10 · How Is a Graph Drawn, Built and Covered?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42math.html">← 42·math can you win a game played on dots and lines?</a><a href="r42math11.html">next: 42·math11 how many ways can you bracket, park or fill? →</a></p>
+  <div class="tags"><span class="tag vcls">graphs and networks</span><span class="tag math">42·math10 · mathematics</span></div>
+  <h1>How Is a Graph Drawn, Built and Covered?</h1>
+  <p data-pid="0cc2db">How is a graph drawn, built and covered? A flat graph’s faces can prove that it has no round of the dots; a polygon can be cut into triangles one ear at a time; every flat graph can be redrawn with straight links, and a good straight drawing comes from putting every dot at the average of its neighbours. A graph that no single link splits is built from a cycle by adding ears, and that build makes every street one-way without stranding anyone. Its links can be covered by a few forests, and a graph that is nearly a tree lets a table over small bags solve problems that are hopeless in general. This page reads each with 42d’s flat count and ceilings, 42b’s trees, 42comp4’s watchers, 27’s linear equations and 39o’s tables of remembered answers.</p>
+  <p class="gesture" data-pid="62c3cf">For a drawing, count the faces and their sides, and build the drawing up a dot or an ear at a time. For a build, start from a cycle and add what is missing a path at a time. For a cover, count links against dots in every part. And when a graph is nearly a tree, work up the tree keeping a small table at each step.</p>
+</header>
+
+<section class="class step" data-step="42math101">
+  <h2 class="sthead"><span class="stno">42math101</span>Faces That Forbid a Round</h2>
+  <p data-pid="85dd2c">Evita plans a garden walk that passes every bench once and comes home, along paths drawn flat on the garden plan. Before searching, she checks the faces. Suppose a round of the dots (42c3), C, exists. It is a closed curve in the drawing, so it splits the faces into those inside it and those outside (42d1, held in trust there).</p>
+  <p data-pid="12aa5b">From here on, a face’s <i>excess</i> is its number of sides less two.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the faces inside a round of n dots">
+d \text{ links inside, so } d + 1 \text{ faces inside} @@ each inside link splits a face
+\text{sides of inside faces} = n + 2d @@ round links once, inside links twice
+\text{excess inside} = n + 2d - 2(d + 1) @@ 
+\htmlClass{new}{= n - 2,\ \text{and the same outside}} @@ both sides balance
+  </pre>
+  <p data-pid="03265c">Now take a flat graph whose faces have 5, 8 and 9 sides, with excess 3, 6 and 7, and exactly one face of nine sides. The excesses inside and outside must be equal. Every face but one has an excess divisible by 3, so the two totals differ by a multiple of 3 plus or minus 7, which leaves remainder 1 or 2 on division by 3 (4j) and cannot be 0. So the graph has no round, and no search was needed. Such a graph exists with 46 dots, three links at each.</p>
+<div class="eqline c6" data-tex="3a \pm 7 \ne 0 \text{ for every whole } a"></div>
+  <p data-pid="950d55">Excess-balance technique: <b>if a flat graph has a round of the dots, the faces inside it and the faces outside it have equal totals of excess, sides less two, each n − 2; so if remainders show the faces cannot be split into two equal totals, the graph has no round.</b> The count only forbids: a balance does not give a round. A flat graph that stays in one piece after any three dots are taken away always has a round; that is stated, and its proof held in trust.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math10.1.1</span><span class="ph understand">understand</span>What is a face’s excess, why do the faces inside and outside a round have equal totals of it, and how can remainders turn that into a proof that no round exists?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math102">
+  <h2 class="sthead"><span class="stno">42math102</span>Cutting Off Ears</h2>
+  <p data-pid="6b77eb">Randy has a cardboard floor plan to cut into triangles along straight cuts from corner to corner. 42comp47 cut a room into triangles to place its watchers, and found an ear at the end of the tree of triangles. Here is the recipe that finds the cuts. From here on, a corner is an <i>ear tip</i> when the triangle it makes with its two neighbours lies inside the room: the walls turn inward there, and no other corner lies in that triangle.</p>
+  <p data-pid="647db1">Which way the walls turn at a corner is the sign of 20g’s D, taken in order round the room. Randy’s plan has corners (0, 0), (4, 0), (4, 3), (2, 1), (0, 3), in order with the inside on the left.</p>
+  <pre class="lines" data-k="ember" data-label="this page: testing the corners of the plan">
+(2,1):\ D < 0 @@ the walls turn outward: no ear
+(0,0):\ (2,1) \text{ in its triangle} @@ no ear
+(4,0):\ (2,1) \text{ in its triangle} @@ no ear
+\htmlClass{new}{(4,3) \text{ and } (0,3) \text{ are ear tips}} @@ two ears
+  </pre>
+  <p data-pid="82f4ab">Every room with four or more corners has two ears that do not overlap: cut it into triangles any way, join triangles sharing a cut, and the tree that results (42comp47) has at least two ends (42b1), each a triangle with two sides on the walls. So the recipe never stalls. Cut off an ear, and the room left has one corner fewer; only the ear tip’s two neighbours need testing again.</p>
+  <p data-pid="4d15c7">Ear-clipping technique: <b>a polygon with four or more corners always has two ears that do not overlap; so finding a corner where the walls turn inward and whose triangle holds no other corner, cutting it off and repeating, cuts any polygon with n corners into n − 2 triangles, testing about n corners for each cut.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math10.2.1</span><span class="ph understand">understand</span>What makes a corner an ear tip, why does every polygon with four or more corners have two ears, and why does that keep the clipping recipe from stalling?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math103">
+  <h2 class="sthead"><span class="stno">42math103</span>Straight Links Will Do</h2>
+  <p data-pid="eac610">Claire has drawn the footpaths of a park as a flat graph, with curved links. For a printed plan she wants every link straight, with no crossings. She works by induction on the dots (4c), keeping the outside face a triangle drawn straight.</p>
+  <p data-pid="8200b5">First she adds links, keeping the drawing flat, until every face is a triangle; she will rub them out at the end. Then E = 3V − 6 (42d2 with equality).</p>
+  <pre class="lines" data-k="ember" data-label="this page: a dot to take away">
+\textstyle\sum_v d(v) = 6V - 12 @@ ends-count (42a1)
+\text{outside three: } d \ge 3 \text{ each} @@ every face a triangle, V ≥ 4
+\text{all inside } d \ge 6:\ \textstyle\sum \ge 6V - 9 @@ too many
+\htmlClass{new}{\text{an inside dot } v \text{ with } d(v) \le 5} @@ 
+  </pre>
+  <p data-pid="352a1e">Take v away. Its neighbours ring a face of at most five sides; fill it with triangles and draw the whole straight by induction. Rub out the fill: the ring is a polygon of at most five corners, drawn straight. One watcher sees a room of five corners (42comp47); that some point strictly inside sees every corner of such a ring is a short case check, held in trust here. Put v there and draw its links straight: none crosses another.</p>
+  <p data-pid="e168b2">Straight-redraw technique: <b>every flat graph has a flat drawing in which every link is a straight segment: add links until every face is a triangle, take away an inside dot with at most five links, redraw the rest straight by induction, and put the dot back at a point inside its ring that sees every corner of it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math10.3.1</span><span class="ph understand">understand</span>Why must a flat graph whose faces are all triangles have an inside dot with at most five links, and how does that dot let the straight drawing be built by induction?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math104">
+  <h2 class="sthead"><span class="stno">42math104</span>Every Dot at the Average</h2>
+  <p data-pid="d1cefb">Mike draws the cube’s graph for a poster. He pins the four dots of one face at the corners of a square and ties every other dot to its neighbours with equal rubber bands. The bands pull each free dot to the average of its neighbours.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cube, outer square pinned at (±3, ±3)">
+\text{inner dot near } (3, 3) \text{ at } (s, s) @@ by the turns of the square
+\text{neighbours: } (3,3),\ (-s, s),\ (s, -s) @@ 
+x:\ s = \tfrac{3 + (-s) + s}{3} @@ the average
+\htmlClass{new}{s = 1:\ \text{inner square at } (\pm 1, \pm 1)} @@ a straight flat drawing
+  </pre>
+  <p data-pid="667b9b">In general each free dot’s two coordinates satisfy a linear equation, so the drawing is the answer of a linear system (27). It has exactly one answer. Take the difference of two answers: every free dot is at the average of its neighbours, and the pinned dots are at 0. The free dot with the largest value equals the average of its neighbours, so they all share that value; spreading through the graph in one piece reaches a pinned dot, so the largest value is 0, and likewise the least. A square system that loses nothing reaches everything (27c2).</p>
+  <p data-pid="0172fc">The rubber bands make a good drawing for a reason held in trust: if the graph is flat and stays in one piece after any two dots are taken away, and the pinned face is a convex polygon, the answer has no crossings and every face convex. For graphs that are not flat, a drawing program uses springs of a set length and a push between all dots, moved in small steps; it gives no guarantee, only a picture that is usually clear.</p>
+  <p data-pid="366809">Average-placing technique: <b>pin the dots of one face of a graph at the corners of a convex polygon and put every other dot at the average of its neighbours; the positions are the one answer of a linear system, and for a flat graph that stays in one piece after any two dots are taken away, they give a straight flat drawing with every face convex.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math10.4.1</span><span class="ph understand">understand</span>Why does putting every free dot at the average of its neighbours have exactly one answer once a face is pinned, and what does pinning prevent?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math105">
+  <h2 class="sthead"><span class="stno">42math105</span>Built by Ears</h2>
+  <p data-pid="755106">Sarah’s town wants every street one-way, with every corner still reachable from every other. Each street is a link and each corner a dot. A street whose loss would split the town must stay two-way, so suppose no single link splits it. Then every link lies on a cycle (42b2).</p>
+  <p data-pid="34f3ef">From here on, an <i>ear</i> added to a built part is a path whose two ends are in the built part, perhaps the same dot, and whose middle dots and links are new.</p>
+  <pre class="lines" data-k="ember" data-label="this page: building the town by ears">
+\text{start: a cycle, made one-way round it} @@ a link lies on a cycle
+uv \text{ unbuilt, } u \text{ built} @@ the graph is in one piece
+\text{a cycle through } uv \text{ back to it} @@ that path is an ear
+\text{make the ear one-way from end to end} @@ 
+\htmlClass{new}{\text{new corners reach it and are reached}} @@ so every corner reaches every other
+  </pre>
+  <p data-pid="2db5bf">Each ear with k new dots adds k + 1 links, one more link than dots. A cycle has as many links as dots. So however the ears are chosen, a graph with V dots and E links takes E − V + 1 ears. If no single dot splits the graph, every ear can be chosen with two different ends.</p>
+  <p data-pid="9299db">Ear technique: <b>a graph in one piece that no single link splits can be built from one cycle by adding ears, paths whose ends are already built and whose middle is new; it takes E − V + 1 ears, and making the cycle and each ear one-way from end to end lets every dot reach every other, so such a graph can always be given one-way links.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math10.5.1</span><span class="ph understand">understand</span>What is an ear, why can every graph that no single link splits be built from a cycle by ears, and how does that build make every link one-way without stranding a dot?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math106">
+  <h2 class="sthead"><span class="stno">42math106</span>The Fewest Forests</h2>
+  <p data-pid="f286ce">Joy paints the bars of a climbing frame, a graph of bars and joints, so that no colour closes a loop. From here on, a <i>forest</i> is a graph with no cycle, and each colour must be one. Each forest on n dots has at most n − 1 links (42b2). So any part of the frame with n dots and m links needs at least m/(n − 1) colours, rounded up.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the count on small frames">
+K_4:\ \tfrac{6}{3} = 2 @@ paths 1, 2, 3, 4 and 3, 1, 4, 2
+K_5:\ \tfrac{10}{4} \to 3 @@ rounded up
+\text{flat: } m \le 3n - 6 < 3(n - 1) @@ every part flat too (42d2)
+\htmlClass{new}{\text{a flat graph needs at most } 3} @@ if the bound is reached
+  </pre>
+  <p data-pid="b29af2">The count must be taken over every part, not just the whole: a dense corner can need more forests than the whole graph’s average suggests. That the largest count over the parts is always enough is the hard half; its proof swaps links between forests until each fits, and is held in trust here.</p>
+  <p data-pid="9e263b">Forest-cover technique: <b>covering the links of a graph by forests needs, for every part with n dots and m links, at least m/(n − 1) forests rounded up, and the largest such count over the parts is always enough; so the links of every flat graph split into three forests.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math10.6.1</span><span class="ph understand">understand</span>Why does every part of a graph give a lower bound on the number of forests that cover its links, and why must every part be checked, not only the whole?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math107">
+  <h2 class="sthead"><span class="stno">42math107</span>A Table Over Bags</h2>
+  <p data-pid="5745dd">Evita places ice-cream stalls at the junctions of a park, never two at junctions joined by a path, and wants as many as possible. On a general graph this is one of 41h’s hardest questions. On a tree it is easy: work up from the ends, keeping for each junction two numbers, the most stalls below it with a stall there, and without.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a path of five junctions a, b, c, d, e">
+e:\ \text{with } 1,\ \text{without } 0 @@ 
+d:\ 1 + 0 = 1,\ \ \max(1, 0) = 1 @@ 
+c:\ 1 + 1 = 2,\ \ \max(1, 1) = 1 @@ 
+b:\ 1 + 1 = 2,\ \ \max(2, 1) = 2 @@ 
+\htmlClass{new}{a:\ 1 + 2 = 3,\ \ \max(2, 2) = 2;\ \text{best } 3} @@ stalls at a, c, e
+  </pre>
+  <p data-pid="4f7554">Many graphs are nearly trees. From here on, a <i>tree of bags</i> for a graph is a tree whose dots are bags of the graph’s dots, with every link inside some bag, and the bags holding any one dot forming one piece of the tree. A ring of four dots a, b, c, d has the bags {a, b, c} and {a, c, d}. The dots of a bag cut what lies below it from what lies above, so a table at each bag, with one row for each choice of stalls inside the bag, carries all that matters upward, as 39o’s tables do.</p>
+  <p data-pid="3c1c5e">Bags come from taking dots away one at a time: each dot, with its neighbours at that moment, makes a bag, and its neighbours are then joined to each other. The graphs where some order adds no links are the ones whose every cycle of four or more has a shortcut. Finding the order with the smallest bags is itself hard in general.</p>
+  <p data-pid="914b86">Bag-table technique: <b>if a graph has a tree of bags, every link inside a bag and every dot’s bags forming one piece, a table over the bags, one row for each choice inside a bag, solves questions such as the most dots with no two joined in about n · 2ᵏ steps, k the size of the largest bag, against about 2ⁿ for trying every set.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math10.7.1</span><span class="ph understand">understand</span>What is a tree of bags, and why does a table with one row for each choice inside a bag carry everything that the rest of the graph needs to know?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math108">
+  <h2 class="sthead"><span class="stno">42math108</span>Moves to Watch Out For</h2>
+  <p data-pid="0e86a1">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the excesses balance, so a round exists}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the balance only forbids; it never builds a round (42math101)
+\text{the walls turn inward, so it is an ear}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; no other corner may lie in its triangle (42math102)
+\text{put the dot back anywhere in its ring}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it must see every corner of the ring, or a link crosses (42math103)
+\text{every dot at the average, nothing pinned}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; all dots at one point solves it; pin a face first (42math104)
+\text{forests} = m/(n - 1) \text{ for the whole}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a dense part can need more; check every part (42math106)
+\text{try every set of junctions}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal, but about 2ⁿ sets; a table over small bags is far cheaper (42math107)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math10.8.1</span><span class="ph understand">understand</span>Which move above treats a count that only forbids something as a count that builds it, and what would build it instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·math10.9.1</span><span class="tagq">do</span>Draw a flat graph of your own whose faces are all triangles, find an inside dot with at most five links, and redraw the graph with straight links by the induction of this page.</div>
+  <div class="chq"><span class="chid">42·math10.9.2</span><span class="tagq">make</span>Make a polygon in which as few corners as possible are ear tips, and check that clipping one of them leaves a polygon that again has at least as many as the technique promises.</div>
+  <div class="chq"><span class="chid">42·math10.9.3</span><span class="tagq">converse</span>A graph that no single link splits can be given one-way links that keep every dot reachable. Decide whether a graph with such one-way links must be one that no single link splits, and give a reason.</div>
+  <div class="chq"><span class="chid">42·math10.9.4</span><span class="tagq">edge</span>Say what the average-placing technique gives when the pinned face holds every dot of the graph, and when one free dot has a single neighbour.</div>
+  <div class="chq"><span class="chid">42·math10.9.5</span><span class="tagq">open</span>Deciding whether a flat graph with three links at each dot has a round of the dots is hard in general. Say what the excess-balance count can and cannot tell about such a graph, and what you would try on one where the count is silent.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42math.html">← 42·math · can you win a game played on dots and lines?</a><a href="r42math11.html">42·math11 · how many ways can you bracket, park or fill? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="f0e6dc">The excess balance is <b>Grinberg’s result</b>, and the graph of 46 dots is the <b>Grinberg graph</b>; that flat graphs which stay in one piece after any three dots are removed are Hamiltonian is <b>Tutte’s result on Hamiltonian cycles</b>, and a graph with no round whose every one-dot removal has one is <b>hypohamiltonian</b>. Ear clipping and the <b>two ears result</b> belong to <b>polygon triangulation</b>; the watchers are the <b>art gallery problem</b>. Straight redrawing is <b>Fáry’s result</b>. The average drawing is <b>Tutte’s barycentric embedding</b>, or <b>Tutte embedding</b>, and spring pictures are <b>force-directed graph drawing</b>. Built by ears is an <b>ear decomposition</b>; one with different ends is an <b>open ear decomposition</b>; one-way links that keep everything reachable are a <b>strong orientation</b>, given by <b>Robbins’ result</b>. The fewest forests is the <b>arboricity</b>, given by the <b>Nash-Williams formula</b>. A tree of bags is a <b>tree decomposition</b>, its largest bag less one the <b>treewidth</b>, the taking-away order an <b>elimination ordering</b>, and graphs where some order adds no links are <b>chordal graphs</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="ea31b2">Emanuel Grinberg gave the face balance in 1968, and William Tutte proved the round for such flat graphs in 1956. Klaus Wagner in 1936, István Fáry in 1948 and Sherman Stein in 1951 found straight redrawing independently. Tutte gave the average drawing in 1963, and Peter Eades the spring method in 1984. Hassler Whitney gave ear decompositions in 1932, and Herbert Robbins the one-way streets in 1939. Gary Meisters proved the two ears in 1975. Crispin Nash-Williams found the forest count in 1964. Rudolf Halin, and then Neil Robertson and Paul Seymour in the 1980s, set out trees of bags and treewidth.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

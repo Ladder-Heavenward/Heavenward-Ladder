@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>40·comp10 · How Does a Compiler Make a Program Faster?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r40bio2.html">← 40·bio2 how do you find a read or a motif in a genome?</a><a href="r40comp11.html">next: 40·comp11 how does a program become machine code? →</a></p>
+  <div class="tags"><span class="tag vcls">programming languages</span><span class="tag comp">40·comp10 · computing</span></div>
+  <h1>How Does a Compiler Make a Program Faster?</h1>
+  <p data-pid="18850d">How does a compiler make a program faster? 40l compiled by hand, pattern by pattern, and the numbers it wrote do what the program says and no more cleverly. A good compiler then rewrites them, again and again, into a program with the same runs and fewer turns. Every rewrite rests on a fact found without running: this name always holds 12 here, this sum was already worked out on every path, nothing in this loop changes that value, these two names never share a cell. This page cuts a program into blocks joined by arrows and finds which blocks every path must pass; rewrites inside a block, across a loop and a call; gives every value one number; moves work to where every path needs it; reorders loops to walk memory in order; finds which names may share a cell; and cuts a program down to the lines one value depends on. Each rewrite is allowed by 40j4: keep the runs, not the form.</p>
+  <p class="gesture" data-pid="a657f2">First find a fact that holds on every run, by following the arrows of the program until nothing more changes. Then use it to remove, move or merge work. A rewrite that holds on most runs is wrong; a fact must hold on every path, or the rewrite must only be made where it does.</p>
+</header>
+
+<section class="class step" data-step="40comp101">
+  <h2 class="sthead"><span class="stno">40comp101</span>Blocks, Arrows, and the Blocks Every Path Must Pass</h2>
+  <p data-pid="d53d72">Mike takes 40l’s compiled program, twelve lines from LOAD zero to done: STOP, and cuts it where a run can turn aside. A block begins at the first line, at every line a jump can reach, and just after every jump; it runs straight through, with no way in but its top and no way out but its bottom.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 40l’s program, in blocks">
+B_1:\ \text{lines } 0, 1 @@ set s to 0
+B_2:\ \text{lines } 2, 3\ (\text{top: LOAD n; JZ done}) @@ the test
+B_3:\ \text{lines } 4 \text{ to } 10 @@ the body, ending JMP top
+B_4:\ \text{line } 11\ (\text{done: STOP}) @@ 
+\htmlClass{new}{B_1 \to B_2,\ B_2 \to B_3,\ B_2 \to B_4,\ B_3 \to B_2} @@ the arrows
+  </pre>
+  <p data-pid="d726eb">From here on, the <i>block map</i> of a program is its blocks with an arrow wherever a run can go from the bottom of one to the top of another. A block A <i>guards</i> a block B when every path from the start to B passes through A. Each block is guarded by itself and by every block that guards all the blocks with arrows into it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: guards, found until nothing changes">
+G(B_1) = \{B_1\} @@ the start
+G(B) = \{B\} \cup \bigcap_{P \to B} G(P) @@ every other block, all blocks to begin with
+G(B_2) = \{B_2\} \cup (G(B_1) \cap G(B_3)) = \{B_1, B_2\} @@ 
+G(B_3) = \{B_1, B_2, B_3\},\ G(B_4) = \{B_1, B_2, B_4\} @@ 
+\htmlClass{new}{B_3 \to B_2 \text{ and } B_2 \text{ guards } B_3:\ \text{a loop}} @@ B₂ is its head
+  </pre>
+  <p data-pid="b4df25">An arrow back into a block that guards its tail marks a loop, and the guard is the one way in. The sets only shrink as the rule is applied, so the work stops.</p>
+  <p data-pid="c039ab">Block-map technique: <b>cut a program into blocks that run straight through, beginning at the start, at each jump’s target and after each jump, and draw an arrow wherever a run can pass from one to the next; a block guards another when every path from the start reaches it through the first, found by giving each block itself and the common guards of the blocks with arrows into it, repeated until nothing changes; an arrow into a block that guards its tail marks a loop with that block as its one way in.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp10.1.1</span><span class="ph understand">understand</span>What makes a line the start of a new block, and why does an arrow into a block that guards its tail mark a loop?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp102">
+  <h2 class="sthead"><span class="stno">40comp102</span>Rewrites Inside a Block</h2>
+  <p data-pid="44883b">Before rewriting, write each step with one operation and at most three names, from here on <i>three-name steps</i>. Sarah’s block, with x read from outside and only c used afterwards:</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s block">
+w \leftarrow 4;\ t \leftarrow w \times 3 @@ 
+a \leftarrow x + t;\ b \leftarrow x + t @@ 
+d \leftarrow a - 1;\ c \leftarrow a \times b @@ only c is used after the block
+  </pre>
+  <p data-pid="329c8b">Each rewrite is backed by a fact about which value reaches where. Only w ← 4 reaches the step t ← w × 3, so w may be put in, and 4 × 3 worked out now. Between a ← x + t and b ← x + t neither x nor t is written, so b is a. A name that no later step reads before writing it is not needed, and the step that writes it can go.</p>
+  <pre class="lines" data-k="ember" data-label="this page: six steps to two">
+t \leftarrow 4 \times 3 \to t \leftarrow 12 @@ put in the value, then work it out
+a \leftarrow x + 12;\ b \leftarrow a @@ the same sum, once
+c \leftarrow a \times a @@ b is a
+\text{d, b, t, w: read by no later step} @@ remove their steps
+\htmlClass{new}{a \leftarrow x + 12;\ c \leftarrow a \times a} @@ same runs, a third of the steps
+  </pre>
+  <p data-pid="f840de">Every run of the new block leaves c as the old did, so 40j4 allows it. The order matters: putting in the value made the two sums alike, and that made b and then t and w unread.</p>
+  <p data-pid="cd8351">In-block technique: <b>with steps of one operation each, put in a name’s value where only one known value can reach it, work out operations on known values at once, replace a sum already worked out by its name when nothing it reads has been written since, and remove every step whose result no later step reads; each rewrite rests on a fact about which values reach where, and one rewrite opens the way for the next.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp10.2.1</span><span class="ph understand">understand</span>What fact allows a repeated sum to be replaced by the name that holds it, and why does removing an unread step keep the runs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp103">
+  <h2 class="sthead"><span class="stno">40comp103</span>Rewrites Across a Loop and a Call</h2>
+  <p data-pid="3f8f7f">Randy’s loop runs while i ≠ n. Each turn it works out t ← y × y and j ← i × 4, then s ← s + t + j, then i ← i + 1. Nothing in the loop writes y.</p>
+  <p data-pid="09bc1a">So t is the same on every turn: work it out once, before the loop. And j goes up by 4 each time i goes up by 1, so a multiply can become an add: set j to 0 before the loop and add 4 at the end of each turn.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the loop, rewritten">
+\text{before: } t \leftarrow y \times y;\ j \leftarrow 0 @@ moved out, and started
+\text{each turn: } s \leftarrow s + t + j @@ 
+\quad i \leftarrow i + 1;\ j \leftarrow j + 4 @@ an add for a multiply
+\htmlClass{new}{\text{two multiplies a turn} \to \text{one in all}} @@ over a thousand turns, a thousand times fewer
+  </pre>
+  <p data-pid="e1402e">Moving t out is safe because y is unchanged in the loop and working out y × y cannot fail; if the loop may run no times and t is read after it, the move must keep that case. A call has two rewrites too. A small function may be copied in place of its call, saving the CALL and RET of 40d and opening its body to the rewrites of footing 2, at the cost of a longer program. And a call that is the last thing a function does may be made a plain jump, since 40d’s pile already holds the way back the caller would use, so a function that calls itself last never grows the pile.</p>
+  <p data-pid="bd57da">Loop-and-call technique: <b>work out before a loop any step whose inputs nothing in the loop writes and that cannot fail; replace a multiply by a name that steps up by a fixed amount each turn with an add of that amount; copy a small function’s body in place of its call, trading length for the call’s cost and for further rewrites; and turn a call that is a function’s last act into a jump, so the pile does not grow.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp10.3.1</span><span class="ph understand">understand</span>When may a step be moved out of a loop, and why does a call that is a function’s last act not need its own way back on the pile?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp104">
+  <h2 class="sthead"><span class="stno">40comp104</span>One Number for Each Value</h2>
+  <p data-pid="13df0f">Joy’s steps: a ← x + y; b ← y + x; x ← 5; c ← x + y. The sums b and a are the same value, and c is not, though its words match a’s. Telling them apart by words fails both ways.</p>
+  <p data-pid="ce3c6e">So give each value a number as it is made. A name read gets the number of the value it holds now; a sum gets a number for its operation and the numbers of its inputs, with the two inputs in a fixed order since adding turns about. A step whose operation and input numbers have been seen already makes nothing new.</p>
+  <pre class="lines" data-k="ember" data-label="this page: numbering the values">
+x: 1,\ y: 2;\ a \leftarrow x + y:\ (+, 1, 2) \to 3 @@ 
+b \leftarrow y + x:\ (+, 1, 2) \to 3 @@ seen: b is a
+x \leftarrow 5:\ x \text{ now } 4 @@ a new value
+\htmlClass{new}{c \leftarrow x + y:\ (+, 4, 2) \to 5} @@ not seen: a new sum
+  </pre>
+  <p data-pid="567151">Numbering is easiest when every name is written once. So rename: each write makes a new name, x₁, x₂, and where two paths join with different names for one value, a step x₃ ← join(x₁, x₂) takes whichever came. From here on this is the <i>written-once form</i>. Each read then has exactly one write behind it; in the plain form a read may have several, and the list of them is kept for each read. A copy b ← a then lets every read of b read a, and the copy can go.</p>
+  <pre class="lines" data-k="ember" data-label="this page: written once, at a join">
+\text{if p: } x_1 \leftarrow 1 \text{ else } x_2 \leftarrow 2 @@ 
+x_3 \leftarrow \text{join}(x_1, x_2) @@ whichever path came
+\htmlClass{new}{y_1 \leftarrow x_3 + 1} @@ one write behind each read
+  </pre>
+  <p data-pid="cbb520">Value-number technique: <b>give each value a number as it is made, a name the number of what it holds now and an operation the number of its operation and inputs, in a fixed order where order does not matter; a step that makes a number already made is a repeat; renaming so that each name is written once, with a join step where paths meet, gives every read one write, so repeats and copies are found in one pass.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp10.4.1</span><span class="ph understand">understand</span>Why does matching words both miss repeats and find false ones, and what does writing each name once give every read?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp105">
+  <h2 class="sthead"><span class="stno">40comp105</span>Work Needed on Every Path</h2>
+  <p data-pid="15d8c6">Claire’s program works out x + y on one branch of an if, and again after the two branches meet. On the path through that branch the second sum repeats work; on the other path it does not. From here on, a sum is <i>ready</i> at a point when every path to that point works it out with no write to x or y since.</p>
+  <pre class="lines" data-k="ember" data-label="this page: ready on one path only">
+\text{if p: } a \leftarrow x + y \text{ else: nothing} @@ 
+b \leftarrow x + y @@ ready only if p was true
+\text{else: } t \leftarrow x + y;\ \text{then: } t \leftarrow a @@ add it where it was missing
+\htmlClass{new}{b \leftarrow t:\ \text{ready on every path}} @@ one sum on each path, never two
+  </pre>
+  <p data-pid="07fad0">Ready sums are found like 40comp101’s guards: a sum is ready entering a block when it is ready leaving every block with an arrow in, repeated until nothing changes. Where it is ready on some paths only, adding it on the others makes it ready on all, and no path then works it out twice.</p>
+  <p data-pid="4b3dec">Two more facts come from following only the arrows a run can take. If k ← 1 and a later test k = 0 can never be true, the branch it guards is never reached, so its writes do not spoil k’s value after the join: start with every block unreached, and mark one reached only when an arrow from a reached block whose test can pass leads in. And when a path into a test already settles that test, its jump can go straight to the test’s answer.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a branch never taken">
+k \leftarrow 1;\ \text{if } k = 0:\ k \leftarrow 2 @@ 
+\text{plain: two values meet, } k \text{ unknown} @@ 
+\htmlClass{new}{\text{branch unreached: } k = 1 \text{ after}} @@ a fact plain following misses
+  </pre>
+  <p data-pid="43feba">Every-path technique: <b>a sum is ready where every path to it has worked it out with its inputs unwritten since, found by meeting the blocks with arrows in until nothing changes; a sum ready on some paths only is made ready on all by adding it on the rest, so no path works it twice; following only arrows a run can take, with blocks unreached until shown reached, finds values and dead branches that plain following misses, and a test already settled on a path is jumped past.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp10.5.1</span><span class="ph understand">understand</span>Why must a sum be worked out on every path to a point before a later copy can be removed, and what is gained by treating every block as unreached until shown otherwise?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp106">
+  <h2 class="sthead"><span class="stno">40comp106</span>Loops That Walk Memory in Order</h2>
+  <p data-pid="c745aa">Terry sums a big grid stored row by row, but his outer loop runs over columns and his inner loop over rows, so each look lands on a new line of memory, which 39comp3 found ten times slower. Swapping the two loops walks the grid in storage order.</p>
+  <p data-pid="51471a">Swapping changes the order of the turns, which 40c4 allows only when no turn reads what another turn it now passes writes. For a sum of whole numbers adding turns about and the swap is safe. For a grid in which each cell is set from the cell one row up and one column to the right, it is not.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a dependence that forbids the swap">
+a[i][j] \leftarrow a[i{-}1][j{+}1] + 1 @@ 
+\text{turn } (i, j) \text{ reads what } (i{-}1, j{+}1) \text{ wrote} @@ 
+\text{distance } (1, -1):\ \text{first entry forward} @@ legal in row order
+\htmlClass{new}{\text{swapped: } (-1, 1),\ \text{first entry back}} @@ the read comes before the write
+  </pre>
+  <p data-pid="61af58">From here on, a loop’s <i>distance</i> is how far, in each loop, a turn that writes is before the turn that reads it. A reordering is legal when every distance stays forward in the new order. The same check allows other reshapings: two loops over one range joined into one, so each value is used while still near; one loop split in two; a test whose answer never changes in the loop taken outside, giving two plain loops; and a body copied four times, giving one test for four turns. With the turns as whole-number points in a region and the reordering as a change of axes, rung 27’s vectors carry the full form.</p>
+  <p data-pid="453a98">Loop-order technique: <b>reorder, join, split or copy loops so that memory is walked in storage order and each value is used while near, after checking from each read’s distance to the write it needs that every distance still points forward in the new order; a reordering that turns any distance back changes the runs and is not allowed.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp10.6.1</span><span class="ph understand">understand</span>What must stay true of every dependence for two loops to be swapped, and why does swapping help when the grid is stored by rows?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp107">
+  <h2 class="sthead"><span class="stno">40comp107</span>Which Names May Share a Cell</h2>
+  <p data-pid="39fcaa">From here on, a <i>pointer</i> is a name whose value is the address of a cell, as 39j’s instructions name cells. Evita’s program sets p to point at a, q at b, and r ← p; then it stores 5 through r. Has a changed? Has b? A rewrite that keeps a’s value in the accumulator across the store must know.</p>
+  <p data-pid="13569e">Give each pointer one class of cells it may point at. Pointing p at a puts a in p’s class. Copying one pointer to another merges their two classes into one, for good. Two names may share a cell only if they are in one class.</p>
+  <pre class="lines" data-k="ember" data-label="this page: classes merged on each copy">
+p \to a:\ \{a\};\quad q \to b:\ \{b\} @@ 
+r \leftarrow p:\ r\text{’s class merged with } \{a\} @@ 
+\text{store through } r:\ a \text{ may change, } b \text{ not} @@ 
+\htmlClass{new}{\text{later } q \leftarrow p:\ \{a, b\}} @@ now a store through q may change either
+  </pre>
+  <p data-pid="7dc9b3">The answer is rough, since a merge is never undone, but each line is looked at once, and 42m’s quick merging makes the whole pass nearly one step a line. Kindred facts are found the same way: whether a value made in a call can be reached after the call returns, and if not it may live on 40d’s pile and go with the call; whether every path to a read passes a write, found as guards are; what shapes of linked cells a program can build; which inputs a function always reads; and which functions a call through a name may reach.</p>
+  <p data-pid="82f7a3">Shared-cell technique: <b>without running, give each pointer one class of cells it may point at, merging the two classes whenever one pointer is copied to another, so that names in different classes never share a cell; the classes are rough but found in one pass, and the same following of copies tells whether a value can outlive the call that made it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp10.7.1</span><span class="ph understand">understand</span>Why does copying one pointer to another merge their classes for good, and what does it cost the answer that merges are never undone?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp108">
+  <h2 class="sthead"><span class="stno">40comp108</span>Cutting a Program Down to One Value</h2>
+  <p data-pid="f564f7">Jean’s loop works out a sum s and a product p of the numbers below k, then prints both. The sum is wrong. She wants only the lines that can affect s at its print.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the program">
+1\ s \leftarrow 0;\ 2\ p \leftarrow 1;\ 3\ i \leftarrow 1 @@ 
+4 \text{ while } i \ne k: @@ 
+\quad 5\ s \leftarrow s + i;\ 6\ p \leftarrow p \times i;\ 7\ i \leftarrow i + 1 @@ 
+8 \text{ print } s;\ 9 \text{ print } p @@ 
+  </pre>
+  <p data-pid="064664">A line depends on the lines whose writes it may read, and on the test that decides whether it runs. Start at line 8 and walk those links backwards, marking each line met.</p>
+  <pre class="lines" data-k="ember" data-label="this page: walking back from line 8">
+8 \text{ reads } s:\ \text{from } 1 \text{ and } 5 @@ 
+5 \text{ reads } s, i:\ \text{from } 1, 3, 5, 7;\ \text{runs if } 4 @@ 
+4 \text{ reads } i, k;\ 7 \text{ reads } i @@ 
+\htmlClass{new}{\{1, 3, 4, 5, 7, 8\}:\ \text{lines } 2, 6, 9 \text{ cut}} @@ the error is in what is left
+  </pre>
+  <p data-pid="ea30c4">The same walk along paths checks order of use. A file must be opened before it is read and not read after it is closed: give it a state at each point, the set of states any path can leave it in, merged where paths meet, and refuse any read where closed is among them.</p>
+  <p data-pid="c46f42">Slice technique: <b>to find every line that can affect a name at one line, walk backwards from it along the links to the lines whose writes it may read and to the tests that decide whether it runs, marking each line met; the marked lines are a smaller program that gives the same value there; and an object whose operations are allowed only in some states is checked by carrying the set of states each path can leave it in, merged where paths meet.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp10.8.1</span><span class="ph understand">understand</span>Which two kinds of link does the backward walk follow, and why must the test that decides whether a line runs be kept?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp109">
+  <h2 class="sthead"><span class="stno">40comp109</span>Moves to Watch Out For</h2>
+  <p data-pid="5fe1e9">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{same words, so the same value}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a name read may hold a new value; number the values, not the words (40comp104)
+\text{move a step out of a loop because it repeats}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; its inputs must be unwritten in the loop and it must not fail (40comp103)
+\text{ready on the likely path, so drop it}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a sum must be ready on every path; add it where it is missing first (40comp105)
+\text{swap two loops to walk memory in order}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; check every distance first; one turned back changes the runs (40comp106)
+\text{two pointers, two different cells}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a copy merges their classes; they may share a cell (40comp107)
+\text{keep only the lines that write the name}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the tests that decide whether they run belong too (40comp108)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp10.9.1</span><span class="ph understand">understand</span>Which move above treats a fact that holds on most paths as if it held on all, and which footing shows how to make it hold on all?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">40·comp10.10.1</span><span class="tagq">do</span>Choose a short program with a loop inside an if, cut it into blocks, draw its arrows, find every block’s guards by repeating the rule until nothing changes, and name each loop’s head.</div>
+  <div class="chq"><span class="chid">40·comp10.10.2</span><span class="tagq">make</span>Make up a block of steps in which putting in a known value, then removing a repeated sum, then removing unread steps each opens the way for the next, and show the block before and after.</div>
+  <div class="chq"><span class="chid">40·comp10.10.3</span><span class="tagq">converse</span>Every rewrite on this page keeps the runs. Decide whether a compiler that keeps every run must also keep how long each run takes, and give a reason.</div>
+  <div class="chq"><span class="chid">40·comp10.10.4</span><span class="tagq">edge</span>Say what the shared-cell classes become when every pointer is at some point copied to every other, and what rewrites the compiler can still make.</div>
+  <div class="chq"><span class="chid">40·comp10.10.5</span><span class="tagq">open</span>Some rewrites help one program and slow another, such as copying a function’s body in place of its calls. Say how a compiler might decide when to make such a rewrite, and what you would measure first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r40bio2.html">← 40·bio2 · how do you find a read or a motif in a genome?</a><a href="r40comp11.html">40·comp11 · how does a program become machine code? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="0c1926">A block is a <b>basic block</b> and the block map the <b>control-flow graph</b>; a guard is a <b>dominator</b>, the arrow back a <b>back edge</b>, and the loop it marks a <b>natural loop</b>. Three-name steps are <b>three-address code</b>. Putting in known values is <b>constant propagation</b>, working them out <b>constant folding</b>, removing a repeated sum <b>common subexpression elimination</b>, removing unread steps <b>dead-code elimination</b> after <b>liveness analysis</b>, moving steps out of a loop <b>loop-invariant code motion</b>, an add for a multiply <b>strength reduction</b>, copying a body <b>inlining</b>, and a last call as a jump <b>tail-call elimination</b>. Numbering values is <b>value numbering</b>, the written-once form <b>static single assignment</b> (SSA), its join a <b>φ-function</b>, the lists of writes behind each read <b>use-define chains</b>, and dropping copies <b>copy propagation</b>. Ready sums are <b>available expressions</b>, adding them where missing <b>partial-redundancy elimination</b>, following only reachable arrows <b>sparse conditional constant propagation</b>, and jumping past a settled test <b>jump threading</b>. Swapping loops is <b>loop interchange</b>, joining and splitting <b>loop fusion</b> and <b>loop fission</b>, taking a test out <b>loop unswitching</b>, copying the body <b>loop unrolling</b>, the distances <b>dependence distance vectors</b>, and the full form the <b>polytope model</b>. Which names may share a cell is <b>alias analysis</b>, and the merging classes <b>Steensgaard’s algorithm</b>; outliving a call is <b>escape analysis</b>, a write on every path <b>definite assignment</b>, shapes of linked cells <b>shape analysis</b>, inputs always read <b>strictness analysis</b>, and calls through names <b>k-CFA</b>. Cutting a program down is <b>program slicing</b>, and states of use <b>typestate analysis</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="fbe1f1">John Backus’s team built the first optimising compiler, for FORTRAN, in 1957. Frances Allen gave control-flow analysis and many of these rewrites around 1970, and won the Turing Award in 2006. Reese Prosser defined dominators in 1959. Gary Kildall framed data-flow facts as repeated meeting in 1973. Etienne Morel and Claude Renvoise gave partial-redundancy elimination in 1979. Ron Cytron, Jeanne Ferrante, Barry Rosen, Mark Wegman and Kenneth Zadeck made the written-once form practical in 1991, and Wegman and Zadeck gave sparse conditional constant propagation in 1991. Bjarne Steensgaard published his merging analysis in 1996. Mark Weiser gave program slicing in 1981, and Robert Strom and Shaula Yemini typestate in 1986. Olin Shivers gave k-CFA in 1991. Paul Feautrier and others built the polytope model around 1991 and 1992.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

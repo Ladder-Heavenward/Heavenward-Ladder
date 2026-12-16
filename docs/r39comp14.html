@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>39·comp14 · How Does a Cache Decide What to Keep?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r39comp13.html">← 39·comp13 how do gates multiply and divide?</a><a href="r39comp15.html">next: 39·comp15 how does a processor talk to its parts? →</a></p>
+  <div class="tags"><span class="tag vcls">computer hardware and chips</span><span class="tag comp">39·comp14 · computing</span></div>
+  <h1>How Does a Cache Decide What to Keep?</h1>
+  <p data-pid="e44c92">How does a cache decide what to keep? 39comp showed that a small fast memory in front of a big slow one pays, because programs ask again for what they asked for lately. It did not say where in the cache a line goes, which line is thrown out, or what happens when two processors keep copies of one line. This page cuts an address into three fields, sets lines in groups with a rule for eviction, prices the tricks that cut misses, steps the states that keep copies in agreement, turns memory timings into nanoseconds and bytes a second, looks memory up by its contents, and counts how long flash lasts and how the memories before the chip stored and read a bit.</p>
+  <p class="gesture" data-pid="99f31e">An address is three numbers in one: which byte, which set, and a tag that says whose line sits there. Every rule for what stays is priced in the same coin, 39comp2’s average wait, and every kind of cell, latch, charge, magnet or groove, sets its own speed, size and wear.</p>
+</header>
+
+<section class="class step" data-step="39comp141">
+  <h2 class="sthead"><span class="stno">39comp141</span>Tag, Set and Offset</h2>
+  <p data-pid="a95093">Mike’s laptop has a cache of 32 KiB in lines of 64 bytes, 512 lines in all. Where may the line holding address 70 000 go? In the simplest cache, one place only: the line number, taken round 512, picks it, as 39comp5 cut an address into page and offset.</p>
+  <pre class="lines" data-k="ember" data-label="this page: address 70 000">
+70\,000 = 1093 \cdot 64 + 48 @@ offset 48: the byte
+1093 = 2 \cdot 512 + 69 @@ set 69: the place
+\htmlClass{new}{\text{tag } 2 \text{ is stored beside the line}} @@ it tells who is there
+102\,768 = 70\,000 + 32\,768:\ \text{set } 69,\ \text{tag } 3 @@ the same place
+  </pre>
+  <p data-pid="d280cf">Three-field technique: <b>with lines of 2ᵇ bytes and 2ˢ sets, an address’s lowest b bits name the byte in the line, the next s bits name the set, and the rest, the tag, is stored with the line and compared on every look to tell which of the many addresses that share the set is there.</b> Because the sizes are powers of two, the cut is free: the fields are just bits of the address (4i6).</p>
+  <p data-pid="3eabab">A loop that uses 70 000 and 102 768 in turn misses on every look: each throws the other out of set 69, though the rest of the cache stands empty.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp14.1.1</span><span class="ph understand">understand</span>How does an address split into three fields to find its place in a cache, and why do two addresses a cache’s size apart throw each other out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp142">
+  <h2 class="sthead"><span class="stno">39comp142</span>Several Ways in a Set</h2>
+  <p data-pid="94da32">Mike’s cache is in fact built with 8 lines in each set: 64 sets of 8. Address 70 000 now lands in set 1093 taken round 64, set 5, with tag 17, and may sit in any of the 8 lines there. Each look compares all 8 tags at once.</p>
+  <p data-pid="4f3ffb">Ways technique: <b>a set that holds w lines lets any w addresses that share it stay at once, at the price of w tag comparisons on each look; when a new line arrives in a full set, the line unused for longest is thrown out.</b> One way is the cache of 39comp141; one set holding every line lets any line go anywhere.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a set of two, unused-longest out">
+A:\ \text{miss};\ B:\ \text{miss} @@ set holds A, B
+A:\ \text{hit} @@ B is now unused longest
+C:\ \text{miss, B out} @@ set holds A, C
+\htmlClass{new}{B:\ \text{miss, A out}} @@ one hit in five
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: what the order costs">
+8! = 40\,320 \text{ orders of } 8 \text{ lines} @@ every order of the lines
+\log_2 40\,320 \approx 15.3:\ 16 \text{ bits a set} @@ storage count (39k4)
+\htmlClass{new}{\text{a tree of } 7 \text{ bits only guesses}} @@ chips accept nearly right
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp14.2.1</span><span class="ph understand">understand</span>What does holding several lines in each set buy and cost, and which line does the rule throw out when the set is full?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp143">
+  <h2 class="sthead"><span class="stno">39comp143</span>How Misses Fall as the Cache Grows</h2>
+  <p data-pid="93dedc">Joy times one program with caches of several sizes. At 32 KiB it misses 4 times in 100; at 128 KiB, 2 times. On log paper (38comp3) the points lie near a line of slope −½: each doubling of the cache divides the misses by about √2.</p>
+<div class="eqline c6" data-tex="m = m_0 \Big(\frac{C}{C_0}\Big)^{-\alpha},\quad \alpha \approx \tfrac12"></div>
+  <p data-pid="994de4">Tuning-sums technique: <b>misses fall roughly as a power of the cache’s size, a straight line on log paper; each trick that cuts misses is priced by putting its share of misses and their new cost into 39comp2’s average wait.</b> A bigger cache answers more slowly, so the hit time grows as the misses fall.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a small side store">
+1 + 0.04 \times 100 = 5 \text{ ns} @@ no side store
+\tfrac14 \text{ of misses found in it, at } 3 \text{ ns} @@ the last few thrown out
+1 + 0.04\,(0.25 \cdot 3 + 0.75 \cdot 100) @@ 
+\htmlClass{new}{= 4.03 \text{ ns}} @@ a quarter of the misses nearly free
+  </pre>
+  <p data-pid="4b42a0">Fetching the next line before it is asked for, while walking an array (39comp3), turns misses into hits when it arrives in time and wastes room when it does not. A second, larger cache behind the first either holds a copy of every line of the first, so 256 KiB behind 32 KiB holds 256 KiB of different data, or holds only lines the first does not, 288 KiB.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp14.3.1</span><span class="ph understand">understand</span>How do misses change as a cache grows, and how is any trick that cuts misses priced?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp144">
+  <h2 class="sthead"><span class="stno">39comp144</span>Two Cores, One Line</h2>
+  <p data-pid="36fc20">Terry’s chip has two cores, A and B, each with its own cache, and both use the line holding a shared count. If A changes its copy and B goes on reading its own, B reads a stale count. So each copy carries a state, and each core watches what the other asks for.</p>
+  <p data-pid="a9fe0d">From here on, a copy is <i>changed</i> when it is the only copy and differs from memory, <i>alone</i> when it is the only copy and matches memory, <i>shared</i> when it matches memory and others may hold it, and <i>invalid</i> when it must not be used.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>step</th><th>A</th><th>B</th><th>message</th></tr>
+    <tr><th>A reads</th><td>alone</td><td>invalid</td><td>memory answers</td></tr>
+    <tr><th>B reads</th><td>shared</td><td>shared</td><td>A sees the read</td></tr>
+    <tr><th>A writes</th><td>changed</td><td>invalid</td><td>A tells all to drop it</td></tr>
+    <tr><th>B reads</th><td>shared</td><td>shared</td><td>A answers, memory updated</td></tr>
+    <tr><th>B writes</th><td>invalid</td><td>changed</td><td>B tells all to drop it</td></tr>
+  </table></div>
+  <p data-pid="8a16a1">Four-state technique: <b>give each cached copy of a line one of four states, changed, alone, shared or invalid; a core may write only a copy it holds alone or changed, so a write first makes every other copy invalid, and a read of a line another core has changed is answered by that core.</b> A fifth state lets the changing core keep its copy changed and shared at once, answering reads without writing memory.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp14.4.1</span><span class="ph understand">understand</span>Why must each cached copy of a line carry a state, and what must happen to the other copies before a core writes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp145">
+  <h2 class="sthead"><span class="stno">39comp145</span>Where Data Lands Decides the Misses</h2>
+  <p data-pid="92e3ab">Terry gives core A its own count and core B its own, and stores them side by side. The two counts share one 64-byte line, so each write by A makes B’s copy invalid, and each write by B makes A’s copy invalid, though neither core ever reads the other’s count.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a thousand writes each, in turn">
+\text{one line: } 2000 \text{ invalidations} @@ each write drops the other copy
+\text{each a miss of about } 100 \text{ ns} @@ 39comp2
+\htmlClass{new}{\text{counts } 64 \text{ bytes apart: } 0} @@ pad them to separate lines
+  </pre>
+  <p data-pid="f4e1f8">Same-line technique: <b>a cache tracks lines, not values, so two values written by different cores in one line make every write invalidate the other core’s copy; place values that different cores write in different lines.</b></p>
+  <p data-pid="83bd2c">Placement also decides which set a page lands in. A cache of 256 KiB with 4 ways and pages of 4096 bytes has 256 KiB over 4 · 4096, 16 page <i>colours</i>: pages of one colour all fall in the same sixteenth of the sets. The operating system hands a program pages of every colour in turn, so its data spreads over the whole cache.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp14.5.1</span><span class="ph understand">understand</span>Why can two values that no core shares still make every write a miss, and how does choosing where data lands prevent it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp146">
+  <h2 class="sthead"><span class="stno">39comp146</span>Nanoseconds From Clock Ticks</h2>
+  <p data-pid="7e6e82">Randy compares two memory sticks. One moves 3200 million transfers a second with a wait of 16 ticks; the other 3600 million with a wait of 18 ticks. The sticks move data on both edges of the clock (39h3), so the clock runs at half the transfer rate.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the wait">
+16 \div 1.6 \text{ GHz} = 10 \text{ ns} @@ clock 1600 MHz
+18 \div 1.8 \text{ GHz} = 10 \text{ ns} @@ clock 1800 MHz
+\htmlClass{new}{\text{the same wait}} @@ more ticks, shorter ticks
+  </pre>
+  <p data-pid="8461bb">Ticks-to-time technique: <b>a wait quoted in clock ticks is the count divided by the clock rate, and memory that moves data on both edges has a clock half its transfer rate; the most bytes a second is the transfer rate times the width of the bus in bytes times the number of channels.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: the flow">
+3200 \times 10^6 \times 8 = 25.6 \text{ GB/s} @@ a bus 64 bits wide
+3600 \times 10^6 \times 8 = 28.8 \text{ GB/s} @@ 
+\text{two channels: } 51.2 \text{ and } 57.6 @@ 
+\htmlClass{new}{\text{a line: } 8 \text{ transfers} = 2.5 \text{ ns}} @@ at 3200, after the 10 ns wait
+  </pre>
+  <p data-pid="c08604">So the second stick is no quicker to start a line and about an eighth quicker to stream one. A cache miss of 39comp2 pays the wait and the line together.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp14.6.1</span><span class="ph understand">understand</span>How is a memory wait quoted in clock ticks turned into time, and how is the most data a second found from the bus?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp147">
+  <h2 class="sthead"><span class="stno">39comp147</span>Looking Up by Contents</h2>
+  <p data-pid="a8dc4b">The small cache of the page table (39comp5) holds 64 pairs: a made-up page and its real page. Asked for a page, it must find the row holding it. Searching row by row would take 64 looks; instead every row compares itself with the key at the same moment.</p>
+  <p data-pid="e813b8">Beside each stored bit x sits a gate that compares it with the key’s bit y and gives 1 when they agree: 39a3’s exactly-one, turned over. The both of a row’s gates is its <i>match line</i>, 1 only when every bit agrees.</p>
+  <pre class="lines" data-k="ember" data-label="this page: key 1011">
+\text{agree}(x, y) = xy + (1 - x)(1 - y) @@ not exactly-one (39a)
+\text{row } 1011:\ 1 \cdot 1 \cdot 1 \cdot 1 = 1 @@ match
+\htmlClass{new}{\text{row } 1001:\ 1 \cdot 1 \cdot 0 \cdot 1 = 0} @@ one place differs
+  </pre>
+  <p data-pid="b9be5b">Match-line technique: <b>a memory looked up by contents keeps beside each stored bit a gate that gives 1 when the bit equals the key’s, and the both of a row’s gates is its match line; every row answers at once, in a few gate depths, at the cost of a comparison gate for every stored bit and of power drawn by every row on every look.</b> A third state, match either, lets a row stand for a whole family of keys.</p>
+  <p data-pid="351d32">A cache with one set, any line anywhere, keeps its tags this way. Its cost in gates and power is why big caches use a few ways and small special stores use contents.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp14.7.1</span><span class="ph understand">understand</span>How does a memory find a stored word by its contents in one step, and what does that cost compared with looking it up by address?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp148">
+  <h2 class="sthead"><span class="stno">39comp148</span>How Long Flash Lasts</h2>
+  <p data-pid="10b228">Sarah’s drive stores each bit as charge trapped on a gate that floats inside insulation, and reads it by the voltage at which the cell starts to pass current, against thresholds (39b4). Two levels hold one bit; more levels hold more, but the levels crowd the same window.</p>
+  <pre class="lines" data-k="ember" data-label="this page: levels and bits">
+L = 2, 4, 8, 16:\ \ \log_2 L = 1, 2, 3, 4 \text{ bits} @@ 
+\text{gap: } \tfrac11,\ \tfrac13,\ \tfrac17,\ \tfrac1{15} \text{ of the window} @@ L − 1 gaps
+\htmlClass{new}{\text{more bits, less margin}} @@ misreads and wear rise
+  </pre>
+  <p data-pid="6d0c88">Each erase pushes charge through the insulation and wears it, so a block bears only so many erases. Levels-and-wear technique: <b>a cell with L charge levels holds log₂ L bits, with gaps 1/(L − 1) of the window; a drive that spreads its writes evenly over its blocks lasts for its capacity times the erases a block bears, divided by the bytes it writes inside for each byte it is asked to write.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s drive">
+1 \text{ TB},\ 1000 \text{ erases},\ \text{twice inside} @@ 
+1 \text{ TB} \times 1000 \div 2 = 500 \text{ TB} @@ written in its life
+\htmlClass{new}{500 \text{ TB} \div 50 \text{ GB a day} \approx 27 \text{ years}} @@ 
+\text{one block takes every write: } 1000 \text{ writes} @@ without spreading
+  </pre>
+  <p data-pid="bdfd02">The drive’s controller spreads the writes, keeps spare blocks to stand in for worn ones, and maps each address the computer names to whichever block is freshest, a table like 39comp5’s.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp14.8.1</span><span class="ph understand">understand</span>How do the number of charge levels and the number of erases a block bears set how much a flash drive holds and how long it lasts?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp149">
+  <h2 class="sthead"><span class="stno">39comp149</span>Cores Picked by Two Half Currents</h2>
+  <p data-pid="d70972">Jean’s museum shows a plane of 64 by 64 small magnetic rings on a mesh of wires, 4096 bits. Each ring flips its magnetism only when the current through it passes a threshold. Each row wire and each column wire carries half that current, so only the ring where a chosen row and column cross sees the whole.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the plane">
+\tfrac12 + \tfrac12 = 1:\ \text{the crossing flips} @@ 
+\tfrac12 < 1:\ \text{the rest of its row and column stay} @@ 
+\htmlClass{new}{64 + 64 = 128 \text{ drivers for } 4096 \text{ bits}} @@ 
+  </pre>
+  <p data-pid="424a37">Half-current technique: <b>a ring flips only when the current through it passes a threshold, so a row wire and a column wire each carrying half that current pick out the one ring where they cross; n² rings need only 2n drivers, and since reading sets the ring to 0, every read must write the bit back.</b> A third wire through every ring feels a pulse on reading exactly when the ring flipped, so when it held 1.</p>
+  <p data-pid="9b6f5e">A fixed program can be woven instead: a wire threaded through a ring reads 1 there, a wire led round it reads 0, and many wires pass each ring. Such woven stores could not be changed and could not forget.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp14.9.1</span><span class="ph understand">understand</span>How do two half currents pick out one ring of many, and why must every read be followed by a write?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp1410">
+  <h2 class="sthead"><span class="stno">39comp1410</span>A Turning Drum and a Fading Spot</h2>
+  <p data-pid="29364b">An early machine at Claire’s museum kept its words on a drum turning 50 times a second, read by fixed heads. A word asked for at a random moment lies anywhere round the turn, spread evenly, so the wait averages half a turn (30g).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the drum">
+\text{one turn: } \tfrac{1}{50} \text{ s} = 20 \text{ ms} @@ 
+\text{average wait} = \tfrac12 \cdot 20 = 10 \text{ ms} @@ an even spread (30g)
+\htmlClass{new}{\text{next word placed where the head will be}} @@ waits cut toward 0
+  </pre>
+  <p data-pid="10649b">Another kept bits as spots of charge on the face of a picture tube. A spot leaks away within a fraction of a second, so the machine reads every spot and writes it again, over and over. Today’s main memory of charged cells (39comp1) does the same.</p>
+  <p data-pid="0f3c86">Turn-and-leak technique: <b>a store that carries its words past one fixed reader waits half a turn on average for a word placed at random; a store whose cells leak must rewrite each one within the time it holds, so its refresh work is the number of rows over that time.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: refreshing main memory">
+8192 \text{ rows, each within } 64 \text{ ms} @@ 
+\htmlClass{new}{64 \text{ ms} \div 8192 \approx 7.8\ \mu\text{s a row}} @@ one refresh every 7.8 µs
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp14.10.1</span><span class="ph understand">understand</span>Why does a store that carries words past a fixed reader wait half a turn on average, and what must a store whose cells leak keep doing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp1411">
+  <h2 class="sthead"><span class="stno">39comp1411</span>Moves to Watch Out For</h2>
+  <p data-pid="39bdc5">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the set is the top bits of the address}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the lowest bits name the byte, the next the set, the top the tag (39comp141)
+\text{double the cache, halve the misses}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; misses fall as a power of the size, often about one over √2 a doubling (39comp143)
+\text{each core writes its own value, so no misses}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; values in one line share its state; pad them apart (39comp145)
+\text{more ticks of wait, slower memory}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; divide by the clock: more ticks may be the same time (39comp146)
+\text{four levels a cell, four bits}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; L levels hold log₂ L bits (39comp148)
+\text{read a ring and it keeps its bit}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; reading sets it to 0; write it back after (39comp149)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp14.11.1</span><span class="ph understand">understand</span>Which move above counts a power of two as if it were a number of bits, and what is the right count?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">39·comp14.12.1</span><span class="tagq">do</span>Choose a cache size, a line size and a number of ways, and cut an address of your own into its tag, set and byte.</div>
+  <div class="chq"><span class="chid">39·comp14.12.2</span><span class="tagq">make</span>Make a short list of addresses that misses on every look in a cache with one way and hits after the first round in a cache with two ways, and say which sets they use.</div>
+  <div class="chq"><span class="chid">39·comp14.12.3</span><span class="tagq">converse</span>Spreading writes evenly makes a flash drive last longest. Decide whether a drive that lasts longest must have spread its writes evenly, and say what else could give the same life.</div>
+  <div class="chq"><span class="chid">39·comp14.12.4</span><span class="tagq">edge</span>Step the four states when both cores try to write the same line at the same moment, and say what must break the tie.</div>
+  <div class="chq"><span class="chid">39·comp14.12.5</span><span class="tagq">open</span>No rule for what to throw out of a cache is best for every program without knowing the future. Say what a rule that knew the future would throw out, and how close a rule that does not can be guaranteed to come.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r39comp13.html">← 39·comp13 · how do gates multiply and divide?</a><a href="r39comp15.html">39·comp15 · how does a processor talk to its parts? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="d661c7">The three fields are the <b>tag</b>, <b>index</b> and <b>offset</b>; one way is a <b>direct-mapped cache</b>, w ways a <b>w-way set-associative cache</b>, and one set a <b>fully associative cache</b>; throwing out the line unused longest is <b>least recently used</b> (LRU), and the tree of bits <b>pseudo-LRU</b>. The misses two addresses cause each other are <b>conflict misses</b>. The power rule is the <b>power law of cache misses</b>, with α ≈ ½ the <b>√2 rule</b>; the side store is a <b>victim cache</b>, fetching ahead <b>prefetching</b>, and the two ways of stacking caches <b>inclusive</b> and <b>exclusive</b> <b>inclusion policies</b>. The four states are the <b>MESI protocol</b>: <b>modified</b>, <b>exclusive</b>, <b>shared</b> and <b>invalid</b>; the fifth is <b>owned</b>, in <b>MOESI</b>; keeping copies in agreement is <b>cache coherence</b>, and watching the others’ requests <b>snooping</b>. Two values in one line make <b>false sharing</b>; page colours are <b>cache coloring</b> or page colouring. The wait in ticks is the <b>CAS latency</b> (CL), one of the <b>memory timings</b>; the sticks are <b>DDR SDRAM</b>, the transfers a second <b>MT/s</b>, and the flow <b>memory bandwidth</b> with <b>multi-channel memory</b>. Looking up by contents is <b>content-addressable memory</b> (CAM), with a third state <b>ternary CAM</b>; the page table’s cache is the <b>TLB</b>. The floating gate is a <b>floating-gate transistor</b>; one, two, three and four bits a cell are <b>SLC</b>, <b>MLC</b>, <b>TLC</b> and <b>QLC</b>; the erases are <b>program/erase cycles</b>, writing more inside <b>write amplification</b>, spreading writes <b>wear leveling</b>, and spares <b>over-provisioning</b>, all run by the <b>flash memory controller</b>; the older erasable chip is <b>EEPROM</b>. The rings are <b>magnetic-core memory</b> with <b>coincident-current</b> selection and a <b>destructive read</b>; the woven store is <b>core rope memory</b>. The drum is <b>drum memory</b>, the tube the <b>Williams tube</b>, and rewriting <b>memory refresh</b>. Other stores of the time were <b>bubble memory</b>, <b>plated-wire memory</b>, the <b>twistor</b> and the <b>Selectron tube</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="aedaef">Set-associative caches followed Maurice Wilkes’s slave memory of 1965; Norman Jouppi proposed the victim cache in 1990. The √2 rule was measured by Allan Hartstein and colleagues in 2006. Mark Papamarcos and Janak Patel described the four-state protocol at the University of Illinois in 1984. Dudley Allen Buck described content-addressable memory in 1955. Fujio Masuoka invented flash memory at Toshiba around 1980, announced in 1984; Dawon Kahng and Simon Sze made the floating gate in 1967. Jay Forrester and An Wang worked on core memory around 1949 to 1951, and Forrester’s coincident-current plane ran in Whirlwind in 1953. Freddie Williams and Tom Kilburn built the Williams tube in 1946 to 1947. Gerhard Dirks and others developed drum memory in the 1930s and 1940s. Core rope stored the programs of the Apollo guidance computer in the 1960s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

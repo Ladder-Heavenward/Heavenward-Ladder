@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>44·chem3 · How Does a Computer Solve for a Molecule’s Electrons?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r44chem2.html">← 44·chem2 can counting ring levels predict a reaction?</a><a href="r44comp2.html">next: 44·comp2 how does a message check itself? →</a></p>
+  <div class="tags"><span class="tag vcls">atoms and bonds</span><span class="tag chem">44·chem3 · chemistry</span></div>
+  <h1>How Does a Computer Solve for a Molecule’s Electrons?</h1>
+  <p data-pid="6938ec">How does a computer solve for a molecule’s electrons? 31·chem mixed two atoms’ orbitals by a grid, 38phys25 found helium’s orbitals by a loop of guess, average and solve again, and 44·chem read a ring’s levels off its grid of links. A program for a real molecule does all three, at scale. This page builds orbitals from a chosen list of bell-shaped functions; fills a cheap grid from measured atom data; reads removal energies straight off the levels; shares the cloud out to atoms and sees how the answer depends on the recipe; adds back the dodging of electrons that the loop leaves out; gets the energy from the density alone; solves two electrons on springs exactly to test the rest; and checks a computed energy by subtraction.</p>
+  <p class="gesture" data-pid="501d94">Choose the functions, then the method; every choice is a price paid in time for an answer nearer the truth, and the two choices must move together. Then test the answer where the truth is known: far-apart pieces must add, borrowed functions must be paid back, the spin must come out whole, and a model solved exactly must come out right.</p>
+</header>
+
+<section class="class step" data-step="44chem31">
+  <h2 class="sthead"><span class="stno">44chem31</span>Orbitals Built From Chosen Functions</h2>
+  <p data-pid="636abc">Joy asks her program for hydrogen’s lowest orbital, which 35phys6 found exactly: e^(−r/r₀), at −13.6 eV. The program does not use that shape. It builds every orbital from bells, e^(−ar²), and finds the best mix of one bell, then two, then three. Each bell added brings the energy down toward the true level, and never below it, by 38phys3’s upper-bound technique.</p>
+  <pre class="lines" data-k="ember" data-label="this page: hydrogen from bells">
+1 \text{ bell}:\ -11.55\text{ eV} @@ best a, by the flat point (14a)
+2:\ -13.22,\ \ 3:\ -13.52,\ \ 4:\ -13.59 @@ the best mix of each list
+\htmlClass{new}{\text{true}:\ -13.6\text{ eV}} @@ approached from above
+  </pre>
+  <p data-pid="91de02">Why bells, when the true shape is a fade? Because the product of two bells on two atoms is one bell between them. Completing the square, e^(−a(x − A)²)e^(−b(x − B)²) is a fixed number times e^(−(a + b)(x − P)²), with P = (aA + bB)/(a + b). So every push between two electrons, each spread over two atoms, becomes a push between two single bells, and that has a short formula. A fade has no such product.</p>
+<div class="eqline c6" data-tex="P = \tfrac{aA + bB}{a + b},\ \ \text{width } a + b"></div>
+  <p data-pid="75d016">From here on, the <i>function list</i> is the chosen list of functions on the atoms. Function-list technique: <b>write each orbital as a mix of the functions in a chosen list, find the best mixes as the stretches of the grid of the statement in that list, and grow the list; by the upper-bound technique the lowest energy can only fall toward the true one, and the cost grows fast with the list, about as the fourth power of its length for the pushes.</b> The functions on different atoms are not at right angles, so the stretch test becomes det(H − λS) = 0, with S the grid of their products (31a). A small list gives each atom one function per filled orbital; a better one gives two to each outer orbital, so an orbital can swell or shrink; then shapes of the next ℓ, so a cloud can lean toward a neighbour; then wide bells, for electrons held loosely.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·chem3.1.1</span><span class="ph understand">understand</span>Why does a program build orbitals from bells rather than from the true fading shape, and why can adding functions to the list only lower the energy it finds?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44chem32">
+  <h2 class="sthead"><span class="stno">44chem32</span>Grid Entries From Measured Atoms</h2>
+  <p data-pid="666ccb">Evita wants to rank several hundred candidate dyes for a solar panel by the colour each takes in. A full calculation of one takes a day. She needs only the gap between the top filled level and the first empty one, and roughly. So she keeps 44chem1’s grid but fills its entries from measurements instead of computing them.</p>
+  <p data-pid="ccf230">Every outer orbital of every atom gets a row. The diagonal entry is minus the measured energy to take an electron out of that orbital of the atom alone. The entry between two orbitals is set by their overlap S, from the functions’ product, and the average of their two diagonal entries, times a fitted number 1.75.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one carbon to hydrogen entry">
+H_{\text{H}} = -13.6\text{ eV},\ \ H_{\text{C}\,2p} = -11.4\text{ eV} @@ measured on the atoms
+S = 0.5 @@ the overlap at a C-H length, say
+1.75 \times 0.5 \times \tfrac{-13.6 - 11.4}{2} @@ the entry between them
+\htmlClass{new}{\approx -10.9\text{ eV}} @@ no loop, no pushes: one grid, one stretch test
+  </pre>
+  <p data-pid="f49e21">Measured-entries technique: <b>keep the grid, or keep the loop of 38phys25, but fill the entries from measured atom data in place of computing them, and drop most of the pushes between overlapping pairs of functions; the result runs hundreds of times faster, and is right only for molecules like those its numbers were fitted on.</b> The simplest form, as here, has no loop at all. Later forms keep the loop but drop every push between two functions on different atoms that overlap, and fit what is left to the measured heats of making many molecules. Evita’s ranking is good enough to choose twenty dyes for the slow calculation.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·chem3.2.1</span><span class="ph understand">understand</span>What does a cheap method keep from the full calculation, what does it set from measurement instead, and why does that limit the molecules it can be trusted on?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44chem33">
+  <h2 class="sthead"><span class="stno">44chem33</span>Removal Energies Read From the Levels</h2>
+  <p data-pid="438767">Sarah shines ultraviolet light of one fixed energy, 21.2 eV per photon, on a gas of nitrogen and measures the energy of motion of the electrons knocked out. Each electron leaves with the photon’s energy less what it cost to remove. The counts at each energy form bands, one for each orbital an electron can be taken from.</p>
+  <pre class="lines" data-k="ember" data-label="this page: nitrogen’s bands">
+21.2 - 5.6 = 15.6\text{ eV} @@ the fastest electrons: the top filled orbital
+\text{bands at } 15.6,\ 16.7,\ 18.8\text{ eV} @@ σ, the π pair, σ
+\text{loop}:\ -\varepsilon_\sigma \approx 17.3,\ -\varepsilon_\pi \approx 17.1 @@ the order comes out reversed
+\htmlClass{new}{\text{helium}:\ 24.4 \text{ against } 24.6\text{ eV}} @@ 38phys25: close
+  </pre>
+  <p data-pid="96cda7">Removal technique: <b>the energy to take one electron out of an orbital is about minus that orbital’s energy from the loop; removing it without letting the others settle into the hole overstates the cost, leaving out the electrons’ dodging understates it, and the two errors nearly cancel; so each band of a spectrum of knocked-out electrons can be named by an orbital, in order.</b> 38·phys2’s cellar named the reading; the new part is the two errors. In nitrogen they fail to cancel for the σ orbital, and the loop puts the π pair on top where the spectrum puts σ: the order needs the dodging (44chem35).</p>
+  <p data-pid="6d554a">Every such energy is counted from an electron at rest far away. The same zero sets a battery’s electrodes on one scale: the energy to take an electron from the hydrogen electrode to rest far away is about 4.44 eV, so its potential of 0 V stands about 4.44 V below that zero, and every other electrode’s potential can be read against it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·chem3.3.1</span><span class="ph understand">understand</span>Why is minus an orbital’s energy close to the energy needed to remove an electron from it, and which two errors nearly cancel?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44chem34">
+  <h2 class="sthead"><span class="stno">44chem34</span>Sharing the Cloud Out to the Atoms</h2>
+  <p data-pid="fd6de8">Mike wants the charge on each atom of carbon monoxide, the fuel gas. 31chem4 shared a pair between two atoms by the squares of the mix, (1, 2.41), giving 0.85 to the atom that pulls harder. But two functions on neighbouring atoms overlap, and the size of a mix then carries a cross term, 2c₁c₂S, that belongs to neither atom alone.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the same mix, with overlap S = 0.25">
+1 + 2.41^2 + 2(2.41)(0.25) \approx 8.01 @@ c₁² + c₂² + 2c₁c₂S
+\text{atom 1}:\ \tfrac{1 + 0.60}{8.01} \approx 0.20 @@ c₁² and half the cross term
+\text{atom 2}:\ \tfrac{5.81 + 0.60}{8.01} \approx 0.80 @@ c₂² and the other half
+\htmlClass{new}{\text{pair}:\ 0.40,\ 1.60;\ \ \text{charges } \pm 0.60} @@ without S: ± 0.70
+  </pre>
+  <p data-pid="b05ee4">From here on, a <i>share-out</i> is a recipe that gives each atom a part of the cloud. Share-out technique: <b>a charge on an atom is a recipe, not a measurement: share each overlap term half and half, or cut space into basins along the cloud’s thinnest surfaces between atoms, or choose charges on the atoms that best reproduce the push the molecule exerts outside itself; the recipes disagree, and the half-and-half share moves as functions are added to the list, so charges compare only within one recipe and one list.</b></p>
+  <p data-pid="82f9b6">Carbon monoxide shows why. Its measured lean is tiny, with the carbon end slightly negative, while many recipes put a positive charge on carbon; the lean is the sum of the atoms’ charges and of each atom’s own lopsided cloud, and a recipe that keeps only charges loses the second. A related reading asks where the cloud grows when the molecule takes one more electron: the atom where it grows most is where an electron giver attacks.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·chem3.4.1</span><span class="ph understand">understand</span>How does the half-and-half share give each atom a charge, and why do different share-outs give different charges for one molecule?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44chem35">
+  <h2 class="sthead"><span class="stno">44chem35</span>Adding Back the Dodging</h2>
+  <p data-pid="d88d4d">Joy runs the loop of 38phys25 on helium with a long function list and gets −77.87 eV. The true energy is −79.01 eV. The 1.14 eV missing is not the list’s fault: the loop has each electron move in the average cloud of the other, so they never dodge each other. From here on, the <i>dodging energy</i> is the true energy less the loop’s, with the longest list.</p>
+  <p data-pid="55e7b4">The first way back: the loop’s filling is one vector in a space of fillings, and the others lift one or two electrons into empty orbitals. Write the statement as a grid in that basis of fillings and take its lowest stretch. Hydrogen pulled apart shows why it must: the loop puts both electrons in the bonding mix, which is half the time both on one atom, even when the atoms are far apart. Mixing in the filling with both in the undoing mix cancels that half.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two filled mixes, atoms far apart">
+(\varphi_1 + \varphi_2)(\varphi_1 + \varphi_2) = \text{one each} + \text{both on one} @@ the loop’s filling
+(\varphi_1 - \varphi_2)(\varphi_1 - \varphi_2) = -\,\text{one each} + \text{both on one} @@ both in the undoing mix
+\htmlClass{new}{\text{first less second} = 2 \times \text{one each}} @@ the mix of fillings is right
+  </pre>
+  <p data-pid="af47b4">Dodging technique: <b>add back the dodging in rising steps of cost: mix in fillings with electrons lifted, as a grid (all fillings give the exact answer for the list, at a cost that grows faster than any power of its length); or count each lifted pair as a small push to second order, lowering the energy by its coupling squared over its gap, as 31chem35’s lean did; or build the state as all lifts and all products of lifts at once, which keeps far-apart pairs dodging independently.</b> The second costs about the fifth power of the list, the third the sixth or seventh.</p>
+  <p data-pid="83bf3b">Lay the choices out as a table: methods across, from the loop to all fillings, and function lists down, from small to long. The true answer is at the far corner. Moving along only one edge stops short of it, at the best that edge allows; good work moves the method and the list together.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·chem3.5.1</span><span class="ph understand">understand</span>Why does the loop of guess, average and solve again leave some energy out, and what are three ways of adding it back, in order of cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44chem36">
+  <h2 class="sthead"><span class="stno">44chem36</span>The Energy From the Density Alone</h2>
+  <p data-pid="0bfb64">Claire screens solids for a battery’s positive plate, each with a hundred atoms in its repeating box. The methods of 44chem35 are far too slow there. 38phys24 found an atom’s energy from its density alone, by packing its electrons like a gas, but that crude form binds no molecule at all.</p>
+  <p data-pid="71c054">Density technique: <b>the lowest energy of a molecule’s electrons is fixed by their density alone; to find it, solve for the orbitals of stand-in electrons that do not push each other but have the same density, and add up their energy of motion, the pull of the nuclei, the average push of the cloud on itself, and one more term for swapping and dodging, which is not known exactly and is modelled or fitted.</b> That the density fixes the energy is proved by an argument from 38phys3’s upper bound, held in trust here. The stand-ins carry most of the energy of motion exactly, which is what the packed gas got wrong.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the simplest swap term">
+\text{swap energy per volume} \propto -\rho^{4/3} @@ from a uniform gas of density ρ
+\text{cost: about the loop’s} @@ one set of orbitals
+\text{silicon’s gap}:\ \text{measured } 1.12,\ \text{simplest form} \approx 0.5\text{ eV} @@ too small
+\htmlClass{new}{\text{good shapes and energies, poor gaps}} @@ 
+  </pre>
+  <p data-pid="aba954">Better forms add how fast the density changes, and mix in a part of the loop’s own swap term. None is right everywhere: the simplest gaps come out too small, and the weak pull between molecules far apart is missing unless a separate term adds it. So a result is checked against a slower method on a few cases before the many are trusted.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·chem3.6.1</span><span class="ph understand">understand</span>What must be added to stand-in electrons that do not push each other to get the energy from the density, and why is that term the weak point?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44chem37">
+  <h2 class="sthead"><span class="stno">44chem37</span>Two Electrons Solved Exactly</h2>
+  <p data-pid="d7936c">Terry wants a test case where the true answer is known, to judge the methods above. Two electrons held to a centre by springs, not by a nucleus’s pull, but pushing each other as electrons do, can be solved exactly. In units where lengths are in r₀ and energies in 27.2 eV, as 38phys25 used, take the spring constant k = ¼.</p>
+  <p data-pid="3fc361">Change to the middle point R = (r₁ + r₂)/2 and the gap u = r₁ − r₂, as 38phys21 joined two masses. The springs and the motion split exactly into a part in R alone and a part in u alone, and the push depends on u alone. The R part is a spring with rate ½ in three directions, lowest at 3 × ½ × ½ = ¾ by 35phys5’s ladder. The u part is solved by a bell with one extra factor.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the gap part">
+-\nabla_u^2 f + \tfrac{u^2}{16} f + \tfrac1u f = E_u f @@ motion, spring, push
+f = \big(1 + \tfrac u2\big)e^{-u^2/8} @@ the trial
+f^{\prime\prime} + \tfrac2u f^{\prime}\ \text{worked out, then divided by } f @@ the round form of 35phys6
+E_u = \tfrac54 @@ the same at every u
+\htmlClass{new}{E = \tfrac34 + \tfrac54 = 2} @@ exactly
+  </pre>
+  <p data-pid="9a71cb">Exact-model technique: <b>where a model of interacting electrons splits into parts that can each be solved, solve it exactly and use it as a judge: run each approximate method on the same model and read its error straight off.</b> On this one the loop of 38phys25 lands about 2 % high, and the gap’s factor 1 + u/2 is exactly the dodging the loop leaves out. Two electrons confined to the surface of a ball can be solved the same way for some sizes, and one electron shared by two nuclei, hydrogen’s molecule ion, exactly for every distance.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·chem3.7.1</span><span class="ph understand">understand</span>Why can two electrons on springs be solved exactly, and how does an exact model judge an approximate method?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44chem38">
+  <h2 class="sthead"><span class="stno">44chem38</span>Checks on a Computed Energy</h2>
+  <p data-pid="a984fb">Sarah computes how strongly two flat benzene rings stack, as the layers of graphite do: the energy of the pair less twice the energy of one. With a short function list, each ring in the pair borrows the other’s functions to improve its own cloud, and is lowered for that reason alone. Her plain subtraction overstates the binding.</p>
+  <pre class="lines" data-k="ember" data-label="this page: paying back the borrowing">
+E_{AB} - 2E_A = -16\text{ kJ/mol} @@ plain subtraction, her run
+E_A(\text{with } B\text{’s functions}) = E_A - 3 @@ one ring, the other’s functions present, no atoms
+-16 + 2 \times 3 = -10\text{ kJ/mol} @@ each part in the pair’s list
+\htmlClass{new}{\text{the 6 was borrowing, not binding}} @@ 
+  </pre>
+  <p data-pid="5926db">Energy-check technique: <b>subtract the energies of a pair and its parts only when every part is computed with the whole pair’s function list; test that two copies far apart give twice one; and test that the spin comes out as the count of lone electrons requires; a result that fails any test is not to be trusted at the size it gives.</b></p>
+  <p data-pid="fb4b55">The second test catches a method that lifts at most two electrons in all: two helium atoms far apart need two lifted in each at once, which it forbids, so it misses part of the pair’s dodging. A common patch adds (1 − c₀²) times the dodging it found, where c₀ is the loop’s filling’s share of the answer. Lifts as products, the third way of 44chem35, pass the test without a patch. The third test: a molecule with one lone electron must have total spin ½, and the average of the spin squared, s(s + 1), must come out ¾ (38phys26). A loop that lets up and down electrons take different orbitals can mix in spin 3/2 and give more; much more, and its energy is suspect.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·chem3.8.1</span><span class="ph understand">understand</span>Why must each part of a pair be computed with the whole pair’s functions before subtracting, and what does testing two far-apart copies check?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44chem39">
+  <h2 class="sthead"><span class="stno">44chem39</span>Moves to Watch Out For</h2>
+  <p data-pid="4ec7a7">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{more functions, so the energy may fall below the true one}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; by the upper-bound technique it falls toward the true one from above (44chem31)
+-\varepsilon \text{ is the removal energy exactly}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; two errors, the hole not settling and the missing dodging, nearly cancel and sometimes do not (44chem33)
+\text{the charge on an atom is measured}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it is a recipe, and recipes disagree (44chem34)
+\text{a longer list fixes the loop’s missing energy}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the dodging energy is what the loop misses with the longest list (44chem35)
+\text{binding} = E_{AB} - 2E_A \text{ with each list its own}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it runs, but borrowed functions overstate the binding (44chem38)
+\text{fitted entries, so right for every molecule}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only for molecules like those fitted (44chem32)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·chem3.9.1</span><span class="ph understand">understand</span>Which move above subtracts energies computed with different function lists, and what does the subtraction then count as binding?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">44·chem3.10.1</span><span class="tagq">do</span>Find the best single bell for hydrogen’s lowest orbital by the flat point, taking the energy of a bell of width a as a sum of a motion term growing with a and a pull term growing with its square root, and compare it with the true level.</div>
+  <div class="chq"><span class="chid">44·chem3.10.2</span><span class="tagq">make</span>Make up a two-orbital molecule with an overlap between its functions, find the half-and-half charges, and then change the overlap and say how the charges move though the mix does not.</div>
+  <div class="chq"><span class="chid">44·chem3.10.3</span><span class="tagq">converse</span>Every method that passes the far-apart test gives twice one for two far copies. Decide whether a method that gives twice one for two far copies of one kind of molecule must pass the test for every molecule.</div>
+  <div class="chq"><span class="chid">44·chem3.10.4</span><span class="tagq">edge</span>Say what the two errors in reading a removal energy from an orbital do for an inner electron near the nucleus, where the hole draws the others in strongly, and which error wins.</div>
+  <div class="chq"><span class="chid">44·chem3.10.5</span><span class="tagq">open</span>Nobody knows the exact swap-and-dodge term of the density technique. Say what a candidate term would have to get right on the exact models of this page and on far-apart copies, and how you would test it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r44chem2.html">← 44·chem2 · can counting ring levels predict a reaction?</a><a href="r44comp2.html">44·comp2 · how does a message check itself? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="342340">A function list is a <b>basis set</b>; the bells are <b>Gaussian-type orbitals</b>, the fades <b>Slater-type orbitals</b>, and the product of bells the <b>Gaussian product</b> rule; a list of n bells fitted to a fade is <b>STO-nG</b>, two per outer orbital <b>split-valence</b>, extra shapes <b>polarization functions</b>, wide bells <b>diffuse functions</b>, as in <b>6-31G*</b> and the <b>cc-pVXZ</b> lists. The stretch test with S is the <b>generalized eigenvalue problem</b> with the <b>overlap matrix</b>, and the loop in a function list the <b>Roothaan-Hall equations</b> of <b>Hartree-Fock</b>. Measured entries make <b>semi-empirical methods</b>: the grid without a loop is the <b>extended Hückel method</b>, its entry the <b>Wolfsberg-Helmholz</b> formula; dropping overlapping pushes is <b>zero differential overlap</b>, as in <b>CNDO</b>, <b>INDO</b>, <b>MNDO</b>, <b>AM1</b> and <b>PM3</b>. The removal technique is <b>Koopmans’ rule</b>, the settling into the hole <b>orbital relaxation</b>, the spectrum <b>ultraviolet photoelectron spectroscopy</b> with the helium lamp’s <b>He I</b> line, the far zero the <b>vacuum level</b>, and the 4.44 V the <b>absolute electrode potential</b> of the <b>standard hydrogen electrode</b>. The half-and-half share is <b>Mulliken population analysis</b>, its cross term the <b>overlap population</b>, the result a <b>partial charge</b>; basins are <b>atoms in molecules</b> (QTAIM), charges fitted to the outside push <b>CHELPG</b>, and other recipes <b>natural bond orbitals</b>, <b>Hirshfeld</b> charges and the <b>Voronoi deformation density</b>. Where the cloud grows on adding an electron is the <b>Fukui function</b>; a map of where pairs sit is the <b>electron localization function</b>. The dodging energy is the <b>correlation energy</b>, and the methods that add it are <b>post-Hartree-Fock</b>: mixing fillings is <b>configuration interaction</b> (all fillings <b>full CI</b>, at most two lifted <b>CISD</b>), the second-order push <b>Møller-Plesset perturbation theory</b>, <b>MP2</b>, and lifts as products <b>coupled cluster</b>, <b>CCSD</b> and <b>CCSD(T)</b>. The table is a <b>Pople diagram</b>. The density technique is <b>density functional theory</b>: density fixes energy by the <b>Hohenberg-Kohn</b> result, the stand-ins are the <b>Kohn-Sham</b> scheme, the extra term the <b>exchange-correlation functional</b>, its simplest form the <b>local density approximation</b>, with gradients <b>GGA</b>, with a part of the loop’s swap a <b>hybrid functional</b> such as B3LYP; the small gaps are the <b>band gap problem</b>, and the added far pull a <b>dispersion correction</b>. Two electrons on springs are <b>Hooke’s atom</b> or <b>harmonium</b>; on a ball <b>spherium</b>; one electron and two nuclei the <b>dihydrogen cation</b>. Borrowing is <b>basis set superposition error</b>, paying it back the <b>counterpoise correction</b> with <b>ghost atoms</b>; the far-apart test is <b>size consistency</b>, with <b>size extensivity</b>; the patch is the <b>Davidson correction</b>; and too much spin is <b>spin contamination</b>, from <b>unrestricted Hartree-Fock</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="08b61a">S. Francis Boys proposed bells in 1950, and Clemens Roothaan and George Hall put the loop into a function list in 1951. John Pople’s group built the STO-nG and split lists from 1969, and Thom Dunning the cc lists in 1989. Max Wolfsberg and Lindsay Helmholz gave their entry in 1952, and Roald Hoffmann the extended grid in 1963; Pople, David Santry and Gerald Segal gave CNDO in 1965, Michael Dewar and Walter Thiel MNDO in 1977, and James Stewart PM3 in 1989. Tjalling Koopmans gave the removal reading in 1934, and David Turner’s group measured spectra of knocked-out electrons from 1962. Robert Mulliken gave his share-out in 1955; Richard Bader built the basins from the 1960s, Curt Breneman and Kenneth Wiberg CHELPG in 1990, Frank Weinhold’s group the natural bond orbitals in the 1980s, Robert Parr and Weitao Yang the Fukui function in 1984, and Axel Becke and Kenneth Edgecombe the localization map in 1990. Christian Møller and Milton Plesset gave the second-order push in 1934; Fritz Coester and Hermann Kümmel began lifts as products in nuclear physics around 1960, and Jiří Čížek brought them to molecules in 1966. Pierre Hohenberg and Walter Kohn proved that density fixes energy in 1964, and Kohn and Lu Jeu Sham gave the stand-ins in 1965; Kohn and Pople shared the Nobel Prize in Chemistry in 1998. Neil Kestner and Oktay Sinanoğlu studied two electrons on springs in 1962, Sabre Kais, Dudley Herschbach and Raphael Levine found the exact case in 1989, and Pierre-François Loos and Peter Gill solved the ball in 2009. Øyvind Burrau solved the molecule ion in 1927. S. Francis Boys and Fernando Bernardi gave the counterpoise in 1970, and Stephen Langhoff and Ernest Davidson the patch in 1974.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>50·comp5 · How Do Long Cycles of Beats Fit Together?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r50comp4.html">← 50·comp4 how does a bass line carry the harmony?</a><a href="r50comp6.html">next: 50·comp6 can a tune be written as data? →</a></p>
+  <div class="tags"><span class="tag vcls">algorithms</span><span class="tag comp">50·comp5 · computing</span></div>
+  <h1>How Do Long Cycles of Beats Fit Together?</h1>
+  <p data-pid="cb1924">How do long cycles of beats fit together? A drummer keeps a pattern of eight going against a friend’s pattern of ten, a conductor’s hand marks a bar of seven, and a player at a party lays one record over another without a bump. Each job is a string laid on a ring of places (50y1), and each is settled by counting that rung 50 already has: weights of places (50m2), twos and threes (50m5), a clock that picks the next clock (50c3), the meeting of two counts (50y2) and the twelve hours of pitch (50d). This page speaks drum parts as strings, counts them, draws the hand’s path through a bar, reads old notes worth two or three at four levels, finds when a rhythm and a tune of unequal lengths come round together, and matches two records beat for beat and key to key.</p>
+  <p class="gesture" data-pid="bf1d18">Write the pattern as a string on a ring, one symbol for each kind of stroke, one place for each beat. Then count: strings by the number of symbols to the power of the places, meetings by the least common multiple, levels by multiplying their twos and threes. When two patterns must sound together, ask after how many places they come round together, and whether every place of one meets every place of the other.</p>
+</header>
+
+<section class="class step" data-step="50comp51">
+  <h2 class="sthead"><span class="stno">50comp51</span>Three Sounds From the Mouth</h2>
+  <p data-pid="cb7068">Randy keeps a beat with no drum at all. A hard “b” with the lips closed is the kick drum, a short “t” on the teeth is the hat, and a “k” at the back of the mouth is the snare. He says b t k t, b t k t, a bar of four over and over.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s bar of four">
+\text{place: } 0\ \ 1\ \ 2\ \ 3 @@ a ring of four (50y1)
+\text{sound: } b\ \ t\ \ k\ \ t @@ kick, hat, snare, hat
+\text{weight: } 2\ \ 0\ \ 1\ \ 0 @@ count of 2s (50m2)
+  </pre>
+  <p data-pid="b4ed8a">The kick sits on place 0, the heaviest, and the snare on place 2, the next. The hat fills the weak places. Each sound uses its own shape of the mouth, so one voice plays three drums, one after another. From here on, a <i>mouth kit</i> is a small set of sounds, each made by one shape of the mouth and each standing for one drum.</p>
+  <p data-pid="2275c5">Every sound so far is made breathing out, so a bar said over and over soon runs out of air. Randy pulls the “k” inward instead: the snare is made on the in-breath. Now each bar takes in air once and gives it out three times, and the loop can run as long as he likes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the breath through the bar">
+b\ (\text{out})\ \ t\ (\text{out})\ \ k\ (\text{in})\ \ t\ (\text{out}) @@ one breath in per bar
+\htmlClass{new}{\text{no stop for air}} @@ the loop closes on itself
+  </pre>
+  <p data-pid="6af078">Mouth-kit technique: <b>a drum part can be spoken as a string over a few mouth sounds, one sound for each drum, set on the places of a repeating bar; it runs for good only if some of its strokes are made on the in-breath, so that breathing never has to stop the loop.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·comp5.1.1</span><span class="ph understand">understand</span>How is a drum part spoken by mouth as a string of sounds, and why must some of its strokes be made breathing in?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50comp52">
+  <h2 class="sthead"><span class="stno">50comp52</span>Strong Strokes and Light Ones on a Ring</h2>
+  <p data-pid="558a77">Evita plays a hand drum held in her lap. A blow at the middle of the skin gives a low, full sound, “dum”. A flick at the rim gives a high, dry sound, “tek”. Her cycle has eight places, and a dot is a rest.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>place</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr>
+    <tr><th>stroke</th><td>dum</td><td>tek</td><td>·</td><td>tek</td><td>dum</td><td>·</td><td>tek</td><td>·</td></tr>
+  </table></div>
+  <p data-pid="95a1e5">Place 7 is followed by place 0, so the cycle is a ring (50y1). The two dums sit on places 0 and 4, the heaviest of the eight (50m2); the teks and rests fill in between. Jean joins with a cycle of ten of her own: dum on places 0, 5 and 6, tek on 3 and 7, rests elsewhere. Started together, the two come round together only after 40 places, by 50y2’s meeting technique.</p>
+  <pre class="lines" data-k="ember" data-label="this page: eight against ten">
+\operatorname{lcm}(8, 10) = 40 @@ 50y2: five rounds against four
+\text{Evita’s dums: } k \equiv 0, 4 \pmod 8 @@ that is, 4 divides k
+\text{Jean’s dums: } k \equiv 0, 5, 6 \pmod{10} @@ 
+\htmlClass{new}{\text{both: } k = 0,\ 16,\ 20,\ 36} @@ four shared dums in forty
+  </pre>
+  <p data-pid="56d672">Ring-cycle technique: <b>a rhythm cycle is a string over a strong stroke, a light stroke and a rest, laid on a ring of n places, with the strong strokes on the heavy places to frame the cycle; two cycles laid together come round together after the least common multiple of their lengths, and where their strong strokes coincide is found by solving both clocks at once (43c).</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·comp5.2.1</span><span class="ph understand">understand</span>What makes a cycle of strong strokes, light strokes and rests a ring, and how are two such cycles of unequal length laid together?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50comp53">
+  <h2 class="sthead"><span class="stno">50comp53</span>Syllables for Every Stroke</h2>
+  <p data-pid="3a60da">Claire learns a part for a large Japanese drum by saying it before she plays it. Each kind of stroke has a fixed syllable: “don” for a full stroke at the centre, “ka” for a stroke on the rim, “do ko” for two quick strokes in the time of one, and a silent “su” for a rest held in its place.</p>
+  <p data-pid="236be6">Under every part, Terry plays a ground: a short pattern, “don doko don doko”, that never changes. Claire says her part on the same places, and where her “don” falls on his, the two drums sound as one heavy stroke.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a part over its ground">
+\text{ground: don, do, ko, don, do, ko} @@ repeats without end
+\text{part: don, ka, su, don, ka, ka} @@ one syllable a place
+\text{syllables } \{\text{don, ka, do, ko, su}\} @@ five kinds
+\htmlClass{new}{5^6 = 15\,625 \text{ parts of six}} @@ counted functions (4k9)
+  </pre>
+  <p data-pid="6b8229">Drum-syllable technique: <b>a drum part is a string over a fixed alphabet of syllables, one for each kind of stroke, and it is fitted over a repeating ground by laying both strings on the same places; with k syllables there are kⁿ parts of n places (4k9), and two players who share the syllables share the part without writing a note.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·comp5.3.1</span><span class="ph understand">understand</span>How do fixed syllables turn a drum part into a string, and how is a part laid over a repeating ground?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50comp54">
+  <h2 class="sthead"><span class="stno">50comp54</span>One Limb at a Time</h2>
+  <p data-pid="0352fc">Terry plays a drum kit with a kick drum under his foot and a snare and a hat under his hands. He practises a pattern in which no two of them ever strike together: kick, hat, snare, hat, kick, kick, hat, snare, and so on, one stroke on each of sixteen places or a rest.</p>
+  <p data-pid="9ccaa5">Because only one voice sounds at each place, the pattern is a single string over four symbols: kick, snare, hat, rest. A layered pattern, where any of the three may strike together, chooses a set of voices at each place instead: 2³ = 8 choices a place (4k10).</p>
+  <pre class="lines" data-k="ember" data-label="this page: patterns of sixteen places">
+\text{one voice or none: } 4^{16} @@ about 4.3 thousand million
+\text{any set of voices: } 8^{16} = 2^{48} @@ about 2.8 × 10¹⁴
+\text{hands only, right or left: } 2^{16} @@ 65,536 stickings
+\htmlClass{new}{R\,L\,R\,R\ \ L\,R\,L\,L} @@ one sticking, eight strokes
+  </pre>
+  <p data-pid="39e9e8">A second string says which hand plays each stroke, R or L. Terry’s sticking R L R R, L R L L puts the same hand twice in a row at the end of each half, so the lead hand changes every four strokes.</p>
+  <p data-pid="79b2b7">Linear-pattern technique: <b>a pattern in which no two limbs strike together is one string over the voices and the rest, so k voices on n places give (k + 1)ⁿ patterns, against 2ᵏⁿ for layered ones; a sticking is a second string, over the hands, laid on the same places.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·comp5.4.1</span><span class="ph understand">understand</span>Why is a pattern in which no two limbs strike together a single string, and how does its count compare with layered patterns?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50comp55">
+  <h2 class="sthead"><span class="stno">50comp55</span>The Hand’s Path Through a Bar</h2>
+  <p data-pid="5a9f45">Jean conducts a choir. In a bar of four her hand drops straight down on the first beat, crosses inward on the second, swings outward on the third and rises on the fourth, ready to drop again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the paths">
+2:\ \text{down, up} @@ 
+3:\ \text{down, out, up} @@ 
+4:\ \text{down, in, out, up} @@ 
+6:\ \text{down, in, in, out, out, up} @@ or two strokes, each in three
+\htmlClass{new}{\text{first always down, last always up}} @@ place 0 is the heaviest (50m2)
+  </pre>
+  <p data-pid="3c29c2">The drop marks place 0, the cut every singer must find. The rise just before it says the drop is coming. At a quick speed a bar of five or seven cannot have a stroke for every beat, so Jean gives one stroke to each group of 50m5’s twos and threes, and makes the stroke for a three a little longer.</p>
+  <pre class="lines" data-k="ember" data-label="this page: bars that will not halve">
+5 = 2 + 3:\ \text{down (short), up (long)} @@ a two path, uneven
+7 = 2 + 2 + 3:\ \text{down, out, up (long)} @@ a three path, uneven
+\htmlClass{new}{7 = 3 + 2 + 2:\ \text{down (long), out, up}} @@ the long stroke moves with the three
+  </pre>
+  <p data-pid="982329">Beat-pattern technique: <b>a beat pattern sends the hand down on the bar’s first beat and up on its last, with the beats between sent across, inward before outward; a bar built of twos and threes is beaten with one stroke for each group, the stroke for a three made longer, so the path itself shows where the three falls.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·comp5.5.1</span><span class="ph understand">understand</span>Why does a beat pattern always begin with a downward stroke and end with an upward one, and how is a bar built of twos and threes beaten?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50comp56">
+  <h2 class="sthead"><span class="stno">50comp56</span>Twos and Threes, Four Levels Deep</h2>
+  <p data-pid="3a559f">Mike reads a score written some seven hundred years ago. Its notes have four shapes, from the longest to the shortest. A sign at the start says, for each step from one shape to the next shorter, whether a note is worth two of the shorter or three.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s four levels">
+\text{longest} \to \text{long}:\ 2 @@ 
+\text{long} \to \text{square}:\ 3 @@ 
+\text{square} \to \text{diamond}:\ 2 @@ 
+\text{diamond} \to \text{shortest}:\ 3 @@ 
+\htmlClass{new}{\text{longest} = 2 \cdot 3 \cdot 2 \cdot 3 = 36 \text{ shortest}} @@ levels multiply (4k6)
+  </pre>
+  <p data-pid="90bf09">Each level is a clock of two or three, and finishing one ticks the next: 50c3’s clock that picks the next clock, with a fixed pick at each level. Four levels with two choices each give 2⁴ = 16 metres. The same notes on the page last different times under different signs.</p>
+  <p data-pid="73e34a">One rule keeps every group whole. Where a note that should be worth three stands beside a single note of the next shorter kind, the pair must still fill one group of three, so the long note is read as worth two. A neighbour shortens a three to a two.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the neighbour’s rule, squares in threes">
+\text{square} + \text{diamond} @@ a group of three diamonds
+3 + 1 = 4 \ne 3 @@ read plainly, it overflows
+\htmlClass{new}{2 + 1 = 3} @@ the square is read as two
+  </pre>
+  <p data-pid="f633a4">Level technique: <b>when each note is worth two or three of the next shorter, set level by level, the length of any note in the shortest unit is the product of the levels below it, so four levels give sixteen metres; and a note that should be worth three is read as worth two when a single note of the next shorter kind beside it must complete its group.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·comp5.6.1</span><span class="ph understand">understand</span>How do levels of twos and threes fix how long each note lasts, and why does a neighbour sometimes shorten a three to a two?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50comp57">
+  <h2 class="sthead"><span class="stno">50comp57</span>A Rhythm and a Tune of Unequal Lengths</h2>
+  <p data-pid="ed328f">Sarah writes a slow line for low voices. She takes a tune of twelve pitches and a rhythm of five lengths, and sets them going together: the first pitch gets the first length, the sixth pitch starts the rhythm again, and the tune starts again after the twelfth.</p>
+  <pre class="lines" data-k="ember" data-label="this page: five lengths over twelve pitches">
+\text{pitch } k \bmod 12,\ \text{length } k \bmod 5 @@ note number k
+\operatorname{lcm}(12, 5) = 60 @@ both restart together (50y2)
+\gcd(12, 5) = 1 @@ so every pitch meets every length
+\htmlClass{new}{\text{a rhythm of } 4:\ \operatorname{lcm}(12, 4) = 12} @@ each pitch keeps one length
+  </pre>
+  <p data-pid="0940ae">Note k has pitch k on the clock of twelve and length k on the clock of five. The pair comes round after 60 notes, and because 12 and 5 share no divisor but 1, every pitch meets every length once in that span (43c). With a rhythm of four the two restart together after one pass of the tune, and the line is plain repetition.</p>
+  <p data-pid="0b0d4b">Sarah then splits the line between two voices. Each note goes to one voice or the other, and the other rests. Neither voice sings the tune; together they sing all of it, passed back and forth like a ball. The split is a string over two letters, one letter for each note, and the second voice’s part is the first’s complement.</p>
+  <p data-pid="6627b6">Unequal-cycle technique: <b>a rhythm of m lengths laid over a tune of n pitches, both repeated, gives note k the pitch at k on a clock of n and the length at k on a clock of m; the pairing comes round after lcm(m, n) notes, and every pitch meets every length only when m and n share no divisor but 1; a line split between two voices is a string over two letters that hands each note to one voice and rests the other.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·comp5.7.1</span><span class="ph understand">understand</span>When do a repeated rhythm and a repeated tune of unequal lengths come round together, and when does every note of the tune meet every length?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50comp58">
+  <h2 class="sthead"><span class="stno">50comp58</span>Two Records Matched Beat for Beat</h2>
+  <p data-pid="3d403f">Joy plays records at a party. The track now playing runs at 120 beats a minute; the next runs at 126. To slide one into the other without a stumble she slows the new one until its beats fall on the old one’s. Left even a hair apart, the two drift out of step and back, as 50y3’s two clappers did.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the speed and the key">
+r = \tfrac{120}{126} \approx 0.952 @@ play at this share of speed
+12 \log_2 r \approx -0.84 @@ hours of pitch (50d, 17)
+\htmlClass{new}{\text{down nearly one hour}} @@ unless pitch is held
+  </pre>
+  <p data-pid="d9093b">Playing slower lowers every frequency by the same share, so the whole track drops by 12 log₂ r hours: here nearly a full hour, and its key moves with it. Some players hold the pitch while the speed changes; on a plain turntable the key and the speed move together.</p>
+  <p data-pid="464298">Then the key. Joy picks a next track whose key shares the most notes with the one playing. The same seven notes with another home share all seven (50e2). A key whose home is 7 hours up, a fifth, shares six: one fifth more of 50f1’s stack, one note changed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: near keys">
+\{0, 2, 4, 5, 7, 9, 11\},\ \text{home } 0 @@ now playing
+\text{same set, home } 9 @@ all seven shared (50e2)
+\{0, 2, 4, 6, 7, 9, 11\},\ \text{home } 7 @@ six shared: 5 becomes 6
+\htmlClass{new}{\text{home } 5:\ 11 \text{ becomes } 10} @@ six shared, the other way
+  </pre>
+  <p data-pid="94041b">Record-matching technique: <b>to lay one track over another, play it at the ratio of their beat rates; unless its pitch is held, that moves its key by twelve times the base-2 log of the ratio, in hours; and a next track mixes smoothly when its key shares all of the current key’s notes, with another home, or all but one, a fifth up or down.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·comp5.8.1</span><span class="ph understand">understand</span>How is a second track brought to the first one’s beat, what does the change of speed do to its key, and which keys mix smoothly?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50comp59">
+  <h2 class="sthead"><span class="stno">50comp59</span>Moves to Watch Out For</h2>
+  <p data-pid="c2e199">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{eight against ten meet after eighty}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; they meet at the least common multiple, forty, not the product (50comp52)
+\text{every pitch meets every length, whatever the counts}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only when the two counts share no divisor but 1 (50comp57)
+\text{a linear pattern of sixteen: } 2^{3 \cdot 16}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; one voice or a rest at each place gives four choices a place, not eight (50comp54)
+\text{a note worth three always lasts three}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a single shorter neighbour that completes its group reads it as two (50comp56)
+\text{slow the new track by the gap in beat rates}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it is the ratio of the rates that sets both the speed and the pitch shift (50comp58)
+\text{a bar of seven at speed: seven equal strokes}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; one stroke for each group of twos and threes, the stroke for the three longer (50comp55)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·comp5.9.1</span><span class="ph understand">understand</span>Which move above multiplies two cycle lengths where it should take their least common multiple, and what is the right count?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">50·comp5.10.1</span><span class="tagq">do</span>Lay a cycle of strong strokes, light strokes and rests on a ring, lay a second cycle of another length beside it, and list every place in one full turn of both where their strong strokes coincide.</div>
+  <div class="chq"><span class="chid">50·comp5.10.2</span><span class="tagq">make</span>Make a mouth kit of your own with a fourth sound, write a bar for it as a string, and mark which strokes are made on the in-breath so the loop never stops.</div>
+  <div class="chq"><span class="chid">50·comp5.10.3</span><span class="tagq">converse</span>When two counts share no divisor but one, every place of one meets every place of the other before they come round together. Decide whether, when every place of one meets every place of the other, the two counts must share no divisor but one.</div>
+  <div class="chq"><span class="chid">50·comp5.10.4</span><span class="tagq">edge</span>Say what the level rule gives when every level is worth two, and when every level is worth three, and which of the sixteen metres makes the longest note.</div>
+  <div class="chq"><span class="chid">50·comp5.10.5</span><span class="tagq">open</span>Players say some rhythm cycles feel complete and others do not, though both fill their rings. Propose a measure on strings of strokes that might predict which feel complete, and say what you would have to count to test it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r50comp4.html">← 50·comp4 · how does a bass line carry the harmony?</a><a href="r50comp6.html">50·comp6 · can a tune be written as data? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="aed773">Mouth drumming is <b>beatboxing</b>; an older style of rhythmic breath sounds is <b>eefing</b>, and singing words while beatboxing is <b>beatrhyming</b>; the inward snare is an <b>inward</b> or <b>inhaled</b> sound. A cycle of dum and tek strokes is an <b>iqa’</b> in Arabic music, and Evita’s cycle of eight is <b>maqsum</b>. Drum syllables for Japanese drums are <b>kuchi shōga</b>, the drum is a <b>taiko</b>, and the ground is the <b>jiuchi</b>. A pattern with no two limbs together is <b>linear drumming</b>; which hand plays each stroke is the <b>sticking</b>, and R L R R L R L L is the <b>paradiddle</b>. The hand’s path is a <b>beat pattern</b> or conducting pattern, and the first beat is the <b>downbeat</b>, the last the <b>upbeat</b>. Old notes worth two or three are <b>mensural notation</b>: the four shapes are the <b>maxima</b>, <b>long</b>, <b>breve</b> and <b>semibreve</b> down to the <b>minim</b>; the levels are <b>modus maior</b>, <b>modus</b>, <b>tempus</b> and <b>prolation</b>; a three is <b>perfect</b>, a two <b>imperfect</b>, and the neighbour’s rule is <b>imperfection</b>. A rhythm repeated over a tune of another length is <b>isorhythm</b>: the rhythm is the <b>talea</b>, the tune the <b>color</b>. A line split between voices is a <b>hocket</b>. Matching tracks is <b>beatmatching</b>, the speed control is the <b>pitch control</b>, holding pitch while changing speed is <b>time stretching</b> or <b>key lock</b>, and choosing near keys is <b>harmonic mixing</b>, often read off a wheel of keys such as the <b>Camelot wheel</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="2d7f75">Mouth drumming grew in hip hop in New York in the early 1980s, where Doug E. Fresh was billed as the human beatbox; eefing is older, recorded in the American South by the 1930s. Franco of Cologne set out a long worth two or three breves, about 1280, in his Ars cantus mensurabilis; a treatise of about 1320 tied to Philippe de Vitry added the two shorter levels and imperfect time. Friedrich Ludwig coined the word isorhythm in 1904 for a practice of the 1300s. Daihachi Oguchi formed the first large ensemble of Japanese drums in 1951. Francis Grasso, in New York in the late 1960s, is credited with laying one record over another beat for beat; Technics gave its SL-1200 turntable a speed control in 1972. Mark Davis drew the Camelot wheel.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

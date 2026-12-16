@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>40·comp9 · How Does a Compiler Read a Program?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r40comp8.html">← 40·comp8 how is data packed for the wire and the disk?</a><a href="r40crypt.html">next: 40·crypt how does a program keep data from running as code? →</a></p>
+  <div class="tags"><span class="tag vcls">programming languages</span><span class="tag comp">40·comp9 · computing</span></div>
+  <h1>How Does a Compiler Read a Program?</h1>
+  <p data-pid="00f785">How does a compiler read a program? 40j’s compiler starts from a program already held as a tree of shapes, but a programmer types a line of letters. Between the two, the compiler cuts the line into words, builds the tree by a grammar, settles which sign binds more tightly, turns indentation into brackets, hangs values on the tree, and keeps a table of names so that each use of a name finds the declaration it means. This page writes the grammar in a small notation, builds the tree three ways, mends a grammar that gives one line two trees, and follows names through nested blocks. It uses 12comp’s grammars and machine with no memory, 1logic21’s pile of gaps, 39logi8’s remembered reading, 40d’s pile of calls and 40i’s trees.</p>
+  <p class="gesture" data-pid="79277b">Write the grammar down first, in a notation a person and a program can both read. Cut the text into words with a machine with no memory, then build the tree either from the top, one routine per rule, or from the leaves, with a pile. Where a line could have two trees, change the grammar until it has one. Then walk the tree, computing what each node needs from its neighbours, and keep a pile of name tables so that every name is looked up from the innermost block outward.</p>
+</header>
+
+<section class="class step" data-step="40comp91">
+  <h2 class="sthead"><span class="stno">40comp91</span>A Grammar Written in Bars and Drawn as Tracks</h2>
+  <p data-pid="232eb6">Jean is writing a manual for a small language of sums that her team uses for price rules. She must tell readers, and the program that reads the rules, exactly which lines are allowed. 12comp2’s grammar does this, but its rewrites are long to read when one placeholder has many choices.</p>
+  <p data-pid="8f1728">So she writes each placeholder once, in angle brackets, with “::=” and its choices separated by bars. Braces mean “any number of times, perhaps none”, and square brackets mean “perhaps”. Words in quotes are letters of the language.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a grammar for sums, written two ways">
+\langle\text{sum}\rangle ::= \langle\text{term}\rangle \mid \langle\text{sum}\rangle\ \text{“+”}\ \langle\text{term}\rangle @@ plain: a choice by a bar
+\langle\text{term}\rangle ::= \langle\text{num}\rangle \mid \text{“(”}\ \langle\text{sum}\rangle\ \text{“)”} @@ a number or a bracketed sum
+\langle\text{sum}\rangle ::= \langle\text{term}\rangle\ \{\ \text{“+”}\ \langle\text{term}\rangle\ \} @@ extended: braces repeat
+\langle\text{num}\rangle ::= [\ \text{“−”}\ ]\ \text{digit}\ \{\ \text{digit}\ \} @@ square brackets: perhaps
+  </pre>
+  <p data-pid="b599a2">The same rule can be drawn. A track runs from left to right; each quoted word sits in a rounded box and each placeholder in a square one. A bar becomes a fork where the track splits and joins again, braces a loop that runs back under the boxes, and square brackets a bypass that skips them. A reader spells a string by walking the track and reading the boxes passed.</p>
+  <p data-pid="d58c51">Notation technique: <b>write each rule as a placeholder, “::=” and its choices separated by bars, with braces for “any number of times” and square brackets for “perhaps”; every extended rule turns back into 12comp2’s plain rewrites by adding a new placeholder for each brace or bracket, and every rule draws as a track with a fork for a bar, a loop for braces and a bypass for square brackets, whose walks spell exactly the rule’s strings.</b> A grammar written this way with one placeholder on each left side is 12comp4’s second family.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp9.1.1</span><span class="ph understand">understand</span>How do bars, braces and square brackets shorten a grammar, and how is each drawn on a track?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp92">
+  <h2 class="sthead"><span class="stno">40comp92</span>Cutting the Line Into Words</h2>
+  <p data-pid="05a48e">Mike types the rule <code>total = price*12 + tax</code>. Before any grammar is used, the compiler cuts the letters into words: a name, a sign, a name, a sign, a number, a sign, a name. The spaces are thrown away. Each word is handed on with its kind and its letters.</p>
+  <p data-pid="b881e0">From here on, a <i>word</i> of a program is one such piece with its kind. Each kind is a pattern of the first family: a name is a letter followed by letters or digits, a number is digits. So each is checked by 12comp5’s machine with no memory, and one machine run over all the patterns at once reads the whole line.</p>
+  <pre class="lines" data-k="ember" data-label="this page: cutting a line, longest piece first">
+\texttt{total}\ \ \texttt{=}\ \ \texttt{price}\ \ \texttt{*}\ \ \texttt{12} @@ name, sign, name, sign, number
+\lt\!=\ \text{is one word, not two} @@ take the longest piece that fits
+\texttt{if}\ \text{fits name and keyword} @@ a tie: the earlier pattern wins
+\htmlClass{new}{\texttt{iffy}\ \text{is a name}} @@ longest first, then order
+  </pre>
+  <p data-pid="a02c71">Word-cutting technique: <b>describe each kind of word by a pattern of the first family, run one machine with no memory for all of them from the current place, take the longest piece that some pattern accepts, break a tie by the order of the patterns, hand on the word, and start again after it.</b> Cutting first keeps the grammar small: it speaks of names and numbers, never of single letters.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp9.2.1</span><span class="ph understand">understand</span>Why does a compiler cut its input into words before it uses the grammar, and which two rules decide where one word ends?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp93">
+  <h2 class="sthead"><span class="stno">40comp93</span>One Routine for Each Rule</h2>
+  <p data-pid="75b880">Claire writes a reader for Jean’s sums by hand. She gives each placeholder a routine. The routine for sum calls the routine for term, then, while the next word is “+”, takes it and calls term again. The routine for term looks at the next word: a number, take it; an open bracket, take it, call sum, then take the close bracket.</p>
+  <p data-pid="c8c4e1">Each routine returns the tree it built, and the calls nest as the brackets nest, so 40d’s pile of calls holds the reader’s place. A routine must choose a choice by the next word alone. From here on, the <i>starters</i> of a choice are the words that can begin it; when a choice can be empty, the words that can come after its placeholder count too.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the plain rule for sum fails here">
+\langle\text{sum}\rangle ::= \langle\text{sum}\rangle\ \text{“+”}\ \langle\text{term}\rangle @@ sum’s routine first calls sum
+\text{sum calls sum calls sum} \dots @@ no word is taken: it never stops
+\htmlClass{new}{\langle\text{term}\rangle\ \{\ \text{“+”}\ \langle\text{term}\rangle\ \}} @@ the braces form: a loop instead
+  </pre>
+  <p data-pid="b25c8c">Routine-per-rule technique: <b>give each placeholder a routine that reads its choices in order, taking quoted words and calling the routine of each placeholder; it works with one word of look-ahead when the starters of a placeholder’s choices never overlap, and a rule whose first item is its own placeholder must first be rewritten as a loop, or the routine calls itself for ever.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp9.3.1</span><span class="ph understand">understand</span>What does each routine of a top-down reader do, what must be true of the starters of its choices, and why must a rule that begins with itself be rewritten?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp94">
+  <h2 class="sthead"><span class="stno">40comp94</span>Shift Onto a Pile, Then Reduce</h2>
+  <p data-pid="fd4f48">Randy reads Jean’s sums from the leaves up, with one more rule: a term is now a product of numbers joined by ×. He keeps a pile and does one of two things at each turn: shift the next word onto the pile, or, when the words on top of the pile spell the right side of a rule, reduce them to that rule’s placeholder.</p>
+  <pre class="lines" data-k="ember" data-label="this page: reading 2 + 3 × 4 from the leaves">
+2 \to \langle\text{term}\rangle \to \langle\text{sum}\rangle @@ shift 2, reduce twice
+\langle\text{sum}\rangle\ +\ 3 \to \langle\text{sum}\rangle\ +\ \langle\text{term}\rangle @@ shift + and 3, reduce
+\text{next is } \times:\ \text{shift, do not reduce} @@ the table says wait
+\langle\text{sum}\rangle + \langle\text{term}\rangle \times 4 \to \langle\text{sum}\rangle + \langle\text{term}\rangle @@ shift × and 4, reduce
+\htmlClass{new}{\langle\text{sum}\rangle} @@ reduce the sum: the tree is built
+  </pre>
+  <p data-pid="cf31c4">The hard part is the choice between shifting and reducing. A table, made from the grammar by a program, gives it for each state of the pile and each next word. Because products have their own rule, with “×” next the table says shift, and the product is reduced before the sum.</p>
+  <p data-pid="40a43a">Shift-reduce technique: <b>build the tree from the leaves by keeping a pile, shifting each word onto it and reducing the top of the pile to a placeholder whenever it spells a rule’s right side and the table, indexed by the state of the pile and the next word, says so; rules that begin with their own placeholder cause no trouble, and the grammars it reads include every grammar the routine-per-rule reader can read.</b> How the table is made from the grammar is left to a later course; this page only runs it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp9.4.1</span><span class="ph understand">understand</span>What are the two moves of a reader that builds from the leaves, and what decides between them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp95">
+  <h2 class="sthead"><span class="stno">40comp95</span>Marks After Their Parts, Worked on a Pile</h2>
+  <p data-pid="8626ca">Sarah’s old pocket calculator has an Enter key and no brackets. To work out three plus four, all times two, she keys 3, Enter, 4, +, 2, ×. Each number goes on a pile; each sign takes the top two numbers off, works them, and puts the answer back.</p>
+  <p data-pid="3306c2">This is 1logic21’s front-writing turned round: each sign is written after its parts, so no brackets are needed and the order of signs is the order of work. From here on, <i>back-writing</i> is this way of writing.</p>
+  <p data-pid="cba87b">To turn an ordinary sum into back-writing, give each sign a rank, × above +. Read left to right: numbers go straight out; a sign first sends out every sign on the pile of rank at least its own, then goes on the pile; an open bracket goes on the pile, and a close bracket sends out signs down to its open bracket; at the end the pile is sent out.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 2 + 3 × 4 into back-writing">
+2 \quad \text{out: } 2 @@ a number goes straight out
++ \quad \text{pile: } + @@ pile empty: push
+3,\ \times \quad \text{out: } 2\ 3,\ \text{pile: } +\ \times @@ × outranks +: push
+4,\ \text{end} \quad \text{out: } 2\ 3\ 4\ \times\ + @@ empty the pile
+\htmlClass{new}{2\ 3\ 4\ \times\ + = 14} @@ worked on a pile
+  </pre>
+  <p data-pid="3872e5">Rank technique: <b>a back-written sum is worked by pushing each number and letting each sign replace the top two numbers by its result; an ordinary sum is turned into one by sending numbers out at once and holding signs on a pile, where each new sign first sends out the held signs that bind at least as tightly; the same ranks, kept as binding numbers inside a routine-per-rule reader, read signs without a rule for each rank.</b> For a sign that groups from the right, such as a power, “at least as tightly” becomes “more tightly”.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp9.5.1</span><span class="ph understand">understand</span>How is a sum written with each sign after its parts worked on a pile, and how do ranks turn an ordinary sum into one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp96">
+  <h2 class="sthead"><span class="stno">40comp96</span>One Line, Two Trees</h2>
+  <p data-pid="912556">Terry’s language has “if … then …” with an optional “else”. He writes <code>if a then if b then p else q</code>. The grammar allows two trees: the else can belong to the inner if or to the outer one. In the first, q runs when a holds and b fails; in the second, q runs when a fails. One line, two programs.</p>
+  <p data-pid="534c04">From here on, a grammar is <i>two-tree</i> when some string has two different trees. Showing the two trees proves it. Most languages give the else to the nearest if that has none, and the grammar can be made to say so by splitting statements into two kinds.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a grammar where each else finds one if">
+\langle\text{st}\rangle ::= \langle\text{closed}\rangle \mid \langle\text{open}\rangle @@ two kinds of statement
+\langle\text{closed}\rangle ::= s @@ a plain statement
+\qquad \mid \text{if } c \text{ then } \langle\text{closed}\rangle \text{ else } \langle\text{closed}\rangle @@ or an if with its else
+\langle\text{open}\rangle ::= \text{if } c \text{ then } \langle\text{st}\rangle @@ an if still waiting
+\qquad \mid \text{if } c \text{ then } \langle\text{closed}\rangle \text{ else } \langle\text{open}\rangle @@ 
+\htmlClass{new}{\text{before an else: only a closed statement}} @@ so the else takes the nearest if
+  </pre>
+  <p data-pid="80a5ca">Two-tree technique: <b>a grammar is two-tree when one string has two trees, and two trees for one string prove it; mend it by splitting a placeholder by what may follow it, so that only one tree survives, or change the language so that every opened shape has its own closing word.</b> No single method finds every two-tree grammar; each must be checked by reasoning like this.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp9.6.1</span><span class="ph understand">understand</span>How do you show that a grammar gives a line two trees, and what two ways are there to mend it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp97">
+  <h2 class="sthead"><span class="stno">40comp97</span>A Choice Tried in Order</h2>
+  <p data-pid="efff52">Evita writes her reader’s grammar a third way: each bar is a choice tried in order. The reader tries the first choice; only if it fails does it go back to where it started and try the next. The first choice that succeeds is kept, even if a later one would also fit.</p>
+  <p data-pid="eee755">With ordered choice no line has two trees, because the order settles every choice. But the order now carries meaning. If “&lt;” is tried before “&lt;=”, the reader takes “&lt;” and leaves “=” behind, and the line fails further on.</p>
+  <pre class="lines" data-k="ember" data-label="this page: ordered choice, wrong way and right way">
+\text{sign} \leftarrow \text{“}\lt\text{”} \ /\ \text{“}\lt\!=\text{”} @@ the short sign wins; the long is never reached
+\text{sign} \leftarrow \text{“}\lt\!=\text{”} \ /\ \text{“}\lt\text{”} @@ longer first: both are read
+\htmlClass{new}{\text{remember each rule at each place}} @@ 39logi8: each tried once
+  </pre>
+  <p data-pid="9d10ed">Ordered-choice technique: <b>write each choice as an ordered list tried from the first, keeping the first that succeeds and going back to the start on failure; the grammar then gives at most one tree for any line, the order must put the longer of two overlapping choices first, and 39logi8’s table of each rule at each place keeps the reading time growing like the length of the line.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp9.7.1</span><span class="ph understand">understand</span>Why does a grammar of ordered choices never give two trees, and why does the order of its choices matter?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp98">
+  <h2 class="sthead"><span class="stno">40comp98</span>Indentation as Brackets</h2>
+  <p data-pid="7b41e0">In Joy’s language a block is shown by moving its lines to the right, not by brackets. A loop’s body is the lines below it that start further right; the body ends at the first line that starts back at the loop’s own column or further left.</p>
+  <p data-pid="39e3c7">The compiler turns this into brackets with a pile of column numbers, starting with the leftmost column. At each new line it reads the column c of its first letter. If c is right of the top, it pushes c and hands on an open bracket. If c equals the top, it hands on a line break. If c is left of the top, it pops and hands on a close bracket until the top is not right of c; if the top is then not c, the line sits between two levels, and the program is refused.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the pile of columns">
+\text{column } 0:\ \text{pile } 0 @@ the loop line
+\text{column } 4:\ \text{pile } 0\ 4,\ \text{open} @@ the body starts
+\text{column } 4:\ \text{line break} @@ more of the body
+\htmlClass{new}{\text{column } 0:\ \text{pile } 0,\ \text{close}} @@ the body ends
+  </pre>
+  <p data-pid="b1f484">Layout technique: <b>keep a pile of column numbers; at each line’s first letter, push and open a block when it starts right of the top, break a line when it starts at the top, and pop and close a block while the top is right of it, refusing the line if it then matches no column on the pile; the grammar after this step sees ordinary brackets.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp9.8.1</span><span class="ph understand">understand</span>How does a pile of column numbers turn indentation into open and close brackets, and when is a line refused?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp99">
+  <h2 class="sthead"><span class="stno">40comp99</span>Values Hung on the Tree</h2>
+  <p data-pid="492662">Once Mike’s rule is a tree, the compiler needs facts about each node: its value if it is all numbers, its kind, the cell it will use. Each fact is computed by a small rule attached to the grammar rule that made the node.</p>
+  <p data-pid="20ff68">Some facts flow up. The value of a sum node is the value of its left part plus the value of its right part, so values are computed from the leaves to the top. Other facts flow down. In a declaration such as “whole a, b, c”, the kind “whole” is known at the top and must be handed down to each name.</p>
+  <pre class="lines" data-k="ember" data-label="this page: facts that flow up and down">
+\text{sum} \to \text{sum}_1 + \text{term}:\ v = v_1 + v_2 @@ up: from the parts
+\text{decl} \to \text{kind}\ \text{names}:\ \text{names.k} = \text{kind} @@ down: from the parent
+\text{names} \to \text{name}, \text{names}_1:\ \text{names}_1.\text{k} = \text{names.k} @@ down again, to each name
+\htmlClass{new}{\text{up only: done while reducing}} @@ the shift-reduce reader
+  </pre>
+  <p data-pid="9af3a3">Facts that flow only up can be worked out by the shift-reduce reader at each reduce, since the parts are finished. Facts that flow down are fine in one pass of the routine-per-rule reader as long as each comes only from the parent and from parts to its left, which are already read.</p>
+  <p data-pid="ef6367">Hung-value technique: <b>attach to each grammar rule small rules that compute a node’s facts from its parts, flowing up, or from its parent and the parts to its left, flowing down; when every fact flows up, a leaf-up reader computes them all as it reduces, and when each down fact uses only the parent and parts to its left, one left-to-right pass of a top-down reader computes them all.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp9.9.1</span><span class="ph understand">understand</span>Which facts on a tree flow up and which flow down, and which reader can compute each kind as it reads?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp910">
+  <h2 class="sthead"><span class="stno">40comp910</span>A Pile of Name Tables</h2>
+  <p data-pid="75e7ff">Jean’s program declares <code>count</code> at the top. Inside a loop it declares another <code>count</code> of its own, then uses <code>count</code> and <code>price</code>. The compiler must decide which <code>count</code> each use means, and find <code>price</code> in an outer block.</p>
+  <p data-pid="9af09c">It keeps a pile of tables, one per open block. Entering a block pushes an empty table. A declaration writes the name into the top table, refusing it if it is already there. A use looks in the top table, then the one below, and so on. Leaving a block pops its table, and its names are gone.</p>
+  <pre class="lines" data-k="ember" data-label="this page: looking up two names inside the loop">
+\text{pile: } \{\text{count, price}\}\ \{\text{count}\} @@ outer table below, loop’s on top
+\text{count: found in the top table} @@ the loop’s own count
+\text{price: not on top; found below} @@ the outer price
+\htmlClass{new}{\text{leave the loop: pop}} @@ the outer count is seen again
+  </pre>
+  <p data-pid="a1bde8">Name-table technique: <b>keep a pile of tables, one for each open block; push an empty table on entering a block, write each declaration into the top table and refuse a second one there, look each use up from the top table downward and take the first match, and pop the table on leaving the block.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp9.10.1</span><span class="ph understand">understand</span>How does a pile of name tables decide which declaration a use of a name means, and what happens to a block’s names when the block ends?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp911">
+  <h2 class="sthead"><span class="stno">40comp911</span>Which Declaration a Name Means</h2>
+  <p data-pid="2a3ebb">Randy’s program declares <code>rate</code> at the top with the value one, and a routine <code>show</code> that prints <code>rate</code> without declaring it. A second routine, <code>test</code>, declares its own <code>rate</code> with the value two and calls <code>show</code>. What does <code>show</code> print?</p>
+  <p data-pid="a6c41b">Under the rule by text, <code>show</code> looks outward through the blocks around it where it is written: the top block, so it prints one. Under the rule by calls, it looks back through the calls waiting on 40d’s pile: <code>test</code> is waiting and has a <code>rate</code>, so it prints two. From here on, an inner declaration <i>hides</i> an outer one of the same name in the inner block.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>question</th><th>rule by text</th><th>rule by calls</th></tr>
+    <tr><th>where is the search?</th><td>blocks around the use, as written</td><td>calls waiting on the pile</td></tr>
+    <tr><th>what does show print?</th><td>one</td><td>two</td></tr>
+    <tr><th>known when compiling?</th><td>yes</td><td>only when running</td></tr>
+  </table></div>
+  <p data-pid="f3d2ec">A name’s reach is the part of the text where it can be named; its life is the stretch of the run while its cell exists. By 40d4 a call’s names live while the call waits on the pile. A name declared inside a routine but kept between calls has a small reach and a life as long as the run.</p>
+  <p data-pid="fcb518">Binding technique: <b>by the rule by text a free name means the declaration in the nearest enclosing block of the place it is written, which the compiler settles with its pile of tables; by the rule by calls it means the most recent declaration still alive on the pile of calls, which only the run settles; and a name’s reach, a stretch of text, is a different thing from its life, a stretch of the run.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp9.11.1</span><span class="ph understand">understand</span>How do the rule by text and the rule by calls each find the declaration a free name means, and how does a name’s reach differ from its life?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp912">
+  <h2 class="sthead"><span class="stno">40comp912</span>Moves to Watch Out For</h2>
+  <p data-pid="7a3d53">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{read a + b} \times \text{c left to right}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; × outranks +, so it is worked first (40comp95)
+\text{a rule may begin with itself}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a top-down routine calls itself for ever; use a loop (40comp93)
+\text{the else goes with the first if}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the mended grammar gives it to the nearest if (40comp96)
+\text{ordered choices: any order will do}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the first that succeeds is kept; put the longer first (40comp97)
+\text{a name lives only where it is written}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; reach is a stretch of text, life a stretch of the run (40comp911)
+\text{both binding rules print the same}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; by text looks outward in the writing, by calls down the pile (40comp911)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp9.12.1</span><span class="ph understand">understand</span>Which move above confuses where a name can be written with how long its cell exists, and what is each?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">40·comp9.13.1</span><span class="tagq">do</span>Write a grammar in bars and braces for a list of numbers separated by commas inside square brackets, draw it as a track, and read one such list with a routine for each rule.</div>
+  <div class="chq"><span class="chid">40·comp9.13.2</span><span class="tagq">make</span>Make a small program with three nested blocks and one routine whose free name gives a different answer under the rule by text and the rule by calls, and trace the pile of tables and the pile of calls for each.</div>
+  <div class="chq"><span class="chid">40·comp9.13.3</span><span class="tagq">converse</span>An ordered-choice grammar never gives a line two trees. Decide whether every grammar of the second family can be turned into an ordered-choice grammar that accepts exactly the same lines, and give a reason or a grammar that resists.</div>
+  <div class="chq"><span class="chid">40·comp9.13.4</span><span class="tagq">edge</span>Feed the pile of columns a file whose lines mix tabs and spaces. Say what column each line seems to start at, and what rule the reader needs so that the blocks come out the same for every reader.</div>
+  <div class="chq"><span class="chid">40·comp9.13.5</span><span class="tagq">open</span>No one knows a method that reads every grammar of the second family in time growing like the length of the line. Say what such a method would have to do that the readers of this page cannot, and why remembering answers alone does not reach it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r40comp8.html">← 40·comp8 · how is data packed for the wire and the disk?</a><a href="r40crypt.html">40·crypt · how does a program keep data from running as code? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="0eb27c">The bar notation is <b>Backus-Naur form</b> (BNF), with braces and brackets <b>extended Backus-Naur form</b> (EBNF); the tracks are <b>syntax diagrams</b> or <b>railroad diagrams</b>. Cutting into words is <b>lexical analysis</b> by a <b>lexer</b> or <b>tokenizer</b>, a word is a <b>token</b>, and longest-piece-first is <b>maximal munch</b>. A routine for each rule is a <b>recursive descent parser</b>; with one word of look-ahead it is a <b>predictive</b> or <b>LL(1)</b> parser, the starters are the <b>FIRST</b> and <b>FOLLOW sets</b>, and a rule that begins with itself is <b>left recursion</b>. Shift and reduce make a <b>shift-reduce parser</b>; with a table built from the grammar it is an <b>LR parser</b>, often in its <b>LALR</b> form, and the part reduced is the <b>handle</b>. Back-writing is <b>reverse Polish notation</b> or <b>postfix notation</b>, worked by <b>stack evaluation</b>; the conversion by ranks is the <b>shunting-yard algorithm</b>, ranks are <b>operator precedence</b> with <b>associativity</b>, and binding numbers inside a routine make a <b>Pratt parser</b> or <b>precedence climbing</b>. The else that fits two ifs is the <b>dangling else</b>, and a two-tree grammar is an <b>ambiguous grammar</b>; the split is into <b>matched</b> and <b>unmatched</b> statements. Ordered choice makes a <b>parsing expression grammar</b> (PEG), and the remembering reader is a <b>packrat parser</b>. Indentation as brackets is the <b>off-side rule</b>, the brackets handed on being <b>INDENT</b> and <b>DEDENT</b> tokens. Values hung on the tree are an <b>attribute grammar</b>; facts flowing up are <b>synthesized attributes</b> and down <b>inherited attributes</b>, and the two easy cases are <b>S-attributed</b> and <b>L-attributed</b> grammars. The pile of name tables is a <b>symbol table</b> with nested <b>scopes</b>. Hiding is <b>variable shadowing</b>, a free name is a <b>non-local variable</b>, the rule by text is <b>lexical</b> or <b>static scope</b> and the rule by calls <b>dynamic scope</b>; reach is <b>scope</b>, life is <b>lifetime</b> or <b>extent</b>, and a name kept between calls is a <b>static local variable</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="5802b5">John Backus gave the bar notation for ALGOL in 1959, and Peter Naur used it to define ALGOL 60 in the report of 1960. Niklaus Wirth drew syntax diagrams in the Pascal manual of 1974, written with Kathleen Jensen, and proposed a standard extended notation in 1977. Jan Łukasiewicz introduced front-writing for logic in the 1920s; back-writing was proposed for machines by Arthur Burks, Don Warren and Jesse Wright in 1954, and by Charles Hamblin in 1957. Edsger Dijkstra described the shunting-yard method in 1961. Donald Knuth defined LR parsing in 1965 and attribute grammars in 1968; Philip Lewis and Richard Stearns studied LL grammars in 1968, and Vaughan Pratt published his binding-number reader in 1973. Peter Landin named the off-side rule in 1966. Bryan Ford described packrat parsing in 2002 and parsing expression grammars in 2004. ALGOL 60 had the rule by text; early Lisp, from John McCarthy’s work of 1960, had the rule by calls, and Scheme, from Gerald Sussman and Guy Steele in 1975, went over to the rule by text.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

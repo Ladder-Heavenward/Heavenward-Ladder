@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>39·comp4 · How Does a Computer Solve the Flow Equations?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r39comp3.html">← 39·comp3 how do clever layouts save time and memory?</a><a href="r39comp5.html">next: 39·comp5 how does a computer find a key among billions? →</a></p>
+  <div class="tags"><span class="tag vcls">algorithms</span><span class="tag comp">39·comp4 · computing</span></div>
+  <h1>How Does a Computer Solve the Flow Equations?</h1>
+  <p data-pid="4f33d2">How does a computer solve the flow equations? Rung 33 stepped heat and waves on a grid (33k, 33comp) and 33phys6 balanced slow flows by hand. A real flow of water or air is harder: each bit of fluid is pushed by pressure, dragged by stickiness and carried by the flow itself, and the whole must keep its mass. This page steps flow by simple local rules, the way 39’s machine steps any list. Particles hop on a grid and collide by a rule that keeps their number and push; shares of particles hop instead; moving points carry the fluid or the grains; a grid guesses the pressure and corrects it until every cell keeps its mass; and for wings and blades, a few unknowns along the surface stand in for the whole flow. It uses 39h4’s rows of bits, 33comp8’s offset grids, 33comp2’s particles and grids, 33k4’s four-neighbour average, 33phys4’s free swirl and 14aero2’s blade slices.</p>
+  <p class="gesture" data-pid="a5d413">Keep the books first: whatever rule moves the fluid must keep its mass and its push, cell by cell or pair by pair. Then let the rule be local, so that each step looks only at neighbours, and run it many times. Read the flow from averages over many cells or many points. Where the flow is thin and fast round a body, put the unknowns on the body alone and solve for them together.</p>
+</header>
+
+<section class="class step" data-step="39comp41">
+  <h2 class="sthead"><span class="stno">39comp41</span>Particles That Hop and Collide</h2>
+  <p data-pid="d333d5">Jean writes a toy flow on a square grid. Each cell holds at most one particle moving in each of the four directions, so its state is a row of four bits (39h4). Each tick, every particle hops one cell along its direction; then, in each cell, a pair meeting head on, east with west and nothing else, leaves north with south, and the other way round. Every other state is left alone.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one collision, books kept">
+\text{east} + \text{west} \to \text{north} + \text{south} @@ the only change
+\text{number: } 2 \to 2 @@ 
+\text{push: } (1,0) + (-1,0) = (0,0) = (0,1) + (0,-1) @@ 
+\htmlClass{new}{\text{a 16-row table of 4 bits in, 4 out}} @@ wired as in 39p
+  </pre>
+  <p data-pid="931bad">One cell is noise, but the average over a block of, say, 32 by 32 cells gives a density and a speed that flow like a fluid: pressure waves run, and a stream bends round an obstacle. The square grid keeps too much, though: it keeps the push along every row separately, so the averaged flow depends on direction. Six directions on a grid of triangles cure that, with collisions that turn a head-on pair by a sixth of a turn.</p>
+  <p data-pid="954244">Particles need not sit on a grid. Let them fly freely, then group them in cells and, in each, turn every particle’s speed relative to the cell’s average by the same angle. The sum of the relative speeds is 0 before and after, so push is kept; turning keeps each speed’s length, so energy is kept too.</p>
+  <p data-pid="b760f7">Hop-and-collide technique: <b>move particles one cell along a few fixed directions each tick, then apply in each cell a collision rule that keeps their number and push; the averages over blocks of cells then flow like a fluid, provided the directions are many enough that nothing more than number and push is kept; turning speeds about each cell’s average does the same without a grid.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp4.1.1</span><span class="ph understand">understand</span>What must a collision rule keep for the averages to flow like a fluid, and why do four directions on a square grid keep too much?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp42">
+  <h2 class="sthead"><span class="stno">39comp42</span>Hop the Shares Instead</h2>
+  <p data-pid="3f4fa2">Sarah models water seeping through a bed of gravel from a scan of the stones. Hopping single particles is noisy, so she hops shares instead: in each cell she keeps nine numbers, the share of fluid at rest and moving to each of eight neighbours, side and corner. Each tick every share hops to its neighbour, then relaxes part of the way toward the shares a calm fluid of the same density and speed would have.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one tick, nine shares">
+f_i \leftarrow f_i - \tfrac{1}{\tau}\big(f_i - f_i^{\text{calm}}\big) @@ relax, after hopping
+\textstyle\sum f_i^{\text{calm}} = \sum f_i,\ \ \sum f_i^{\text{calm}} e_i = \sum f_i e_i @@ calm shares keep the books
+\htmlClass{new}{\nu = \tfrac{1}{3}\big(\tau - \tfrac12\big)} @@ stickiness, grid units
+  </pre>
+  <p data-pid="b3682a">The calm shares are built from the cell’s own density and speed, with weights 4/9 at rest, 1/9 to each side and 1/36 to each corner, so the relax step keeps mass and push exactly. The time τ sets the stickiness. A stone is a cell whose shares bounce straight back, which makes the flow stop at its face with no geometry beyond marking cells.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s tick in seconds">
+\tau = 1:\ \nu = \tfrac16 \text{ grid units} @@ 
+\Delta x = 0.1 \text{ mm},\ \nu_{\text{water}} = 10^{-6} \text{ m}^2/\text{s} @@ 
+\htmlClass{new}{\Delta t = \tfrac{1}{6}\cdot\tfrac{(10^{-4})^2}{10^{-6}} \approx 1.7 \text{ ms}} @@ grid units to seconds
+  </pre>
+  <p data-pid="9af0c8">Share-hopping technique: <b>keep in each cell the shares of fluid moving along a few fixed directions; each tick hop every share to its neighbour and relax it part way toward the calm shares of the cell’s own density and speed, which keeps mass and push; the relaxing time sets the stickiness, walls are cells that bounce shares back, and the averages obey the flow statement with no noise.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp4.2.1</span><span class="ph understand">understand</span>Why does relaxing toward calm shares built from the cell’s own density and speed keep mass and push, and what sets the stickiness?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp43">
+  <h2 class="sthead"><span class="stno">39comp43</span>Points That Carry the Fluid</h2>
+  <p data-pid="665856">Mike animates water sloshing in a tank for a game, with a free surface that splashes. A grid would have to track where the surface is. Instead he lets each of thousands of points carry a fixed mass of water and move with it. A point’s density is a weighted sum of the masses near it, with weights falling to 0 at a distance set in advance, as 15’s areas and 33comp2’s shares weighted neighbours.</p>
+  <p data-pid="7b04a6">Check on a row of points, each of mass m and s apart, with tent weights of reach h = 2s: height 1/h at distance 0, falling straight to 0 at h, so the weights total 1. A point and its two neighbours count.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a density by weights">
+\rho = m\big(W(0) + 2W(\tfrac h2)\big) @@ itself and two neighbours
+= m\big(\tfrac1h + 2\cdot\tfrac{1}{2h}\big) = \tfrac{2m}{h} @@ 
+\htmlClass{new}{= \tfrac{m}{s}} @@ mass per length, exactly
+  </pre>
+  <p data-pid="2ed32c">From the density comes a pressure, by a stiff law that pushes back hard when points crowd. Each pair of near points pushes apart along the line between them with forces equal and opposite, so push is kept exactly. Points are filed in cells of the reach’s size, so each looks only in its own and neighbouring cells, and the work grows with the number of points, not its square. Then each point is stepped as 24k steps a motion.</p>
+  <p data-pid="7e2944">Carried-points technique: <b>carry the fluid on moving points of fixed mass; find each point’s density as a weighted sum of its neighbours’ masses, with weights that total 1 and vanish beyond a set reach, take the pressure from the density, and push each near pair apart with equal and opposite forces; file the points in cells of the reach so that each looks only nearby, and step them as any motion.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp4.3.1</span><span class="ph understand">understand</span>How do carried points find their density without a grid, and why must each pair push on each other equally and oppositely?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp44">
+  <h2 class="sthead"><span class="stno">39comp44</span>Grains That Touch, and Points on a Passing Grid</h2>
+  <p data-pid="26b6df">Claire models glass beads pouring out of a hopper. Each bead is a ball. Two beads overlapping by a small depth push apart as a stiff spring on that depth, with a damper that takes away some of their closing speed; along the touching face, a friction force holds them up to a share of the push. Gravity does the rest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how short the tick must be">
+t_{\text{touch}} = \pi\sqrt{m_{\text{pair}}/k} @@ half a swing of the spring (24h2)
+m = 5 \text{ g},\ m_{\text{pair}} = 2.5 \text{ g},\ k = 10^5 \text{ N/m} @@ 
+t_{\text{touch}} \approx 0.5 \text{ ms} @@ 
+\htmlClass{new}{\text{tick} \approx t_{\text{touch}}/20 \approx 25\ \mu\text{s}} @@ 40 000 ticks a second
+  </pre>
+  <p data-pid="d83c71">For snow, mud or soil, which flow and also hold a shape, a third way mixes points and grid. Points carry mass, speed and how much they are squeezed. Each tick, their mass and push are spread to the nodes of a grid by shares, as 33comp2’s particles spread charge; the forces are worked out on the grid, the node speeds stepped, and read back to the points, which move. The grid is then thrown away and made fresh, so it never tangles.</p>
+  <p data-pid="2a2bbf">Touching-grains technique: <b>step each grain as a ball pushed apart from those it overlaps by a stiff spring with a damper and held along the face by friction up to a share of the push; the tick must be a small part of the time of one touch, the square root of mass over stiffness; for materials that both flow and hold shape, let points carry the state and use a fresh grid each tick to find the forces.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp4.4.1</span><span class="ph understand">understand</span>What sets how short the tick must be when grains touch, and why is a fresh grid used each tick when points carry snow or soil?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp45">
+  <h2 class="sthead"><span class="stno">39comp45</span>Guess the Pressure, Then Fix It</h2>
+  <p data-pid="9816c0">Evita computes the steady air flow through a room with a vent. On her grid she keeps each cell’s pressure at its middle and each speed on the face between two cells, offset by half a cell, as 33comp8 did for a wave. A speed on a face then sees the pressure difference across that very face.</p>
+  <p data-pid="6ed8d2">Why offset? With both stored at the middles, the slope at a cell is taken across two cells, and a pressure that rises and falls in alternate cells, 1, 0, 1, 0, has slope 0 everywhere. The flow never feels it, and it can sit in the answer unseen. On the offset grid each face sees it.</p>
+  <p data-pid="b33f49">Each round: take the pressure as guessed, step the face speeds by the flow statement, push from pressure, drag from stickiness, carrying by the flow. These speeds do not yet keep mass. In one cell, 1.0 comes in from the west and 0.2 from the south, but only 0.9 leaves to the east and 0.1 to the north: 0.2 too much in. A pressure correction p′ in the cell pushes each face outward by d p′, with d from the face’s step.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one cell, neighbours unchanged">
+(1.0 - 0.9) + (0.2 - 0.1) = 0.2 @@ too much in
+4\,d\,p' = 0.2 @@ every face pushed out
+d = 0.5:\ p' = 0.1 @@ 
+\htmlClass{new}{4p'_P - \textstyle\sum p'_{\text{nb}} = \tfrac{\text{excess}}{d}} @@ 33k4’s average, with a source
+  </pre>
+  <p data-pid="6d4d3c">With neighbours changing too, the corrections form 33k4’s four-neighbour statement with each cell’s excess as a source, solved by sweeps or 33comp2’s ladder of grids. Add the corrections, but only a part of the pressure one, to keep the rounds calm, and repeat until no cell gains or loses. Variants drop less from the correction step, or correct twice per tick for flows that change in time.</p>
+  <p data-pid="71b1cc">Pressure-correction technique: <b>keep pressures at cell middles and speeds on faces, offset by half a cell, so a pressure that alternates cell by cell is felt; guess the pressure, step the speeds, then solve a four-neighbour statement for the pressure correction whose source is each cell’s excess of inflow, correct the speeds and part of the pressure, and repeat until every cell keeps its mass.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp4.5.1</span><span class="ph understand">understand</span>Why are speeds kept on faces offset from the pressures, and what statement does the pressure correction solve?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp46">
+  <h2 class="sthead"><span class="stno">39comp46</span>Carrying a Value Across a Face</h2>
+  <p data-pid="45a38f">Terry follows smoke from a chimney carried by the wind across a grid. The step needs the smoke on each cell face. Taking the cell upwind is safe but smears the plume, the plain both-ways average ripples (33comp7). A curve through three cells, two upwind of the face and one downwind, gives a face value of third order.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a face value from three cells">
+\phi_f = \tfrac68\phi_C + \tfrac38\phi_D - \tfrac18\phi_U @@ upwind U, C; downwind D
+U = 0,\ C = 0,\ D = 1:\ \phi_f = \tfrac38 @@ the front arriving
+\htmlClass{new}{U = 0,\ C = 1,\ D = 1:\ \phi_f = \tfrac98 > 1} @@ a new peak
+  </pre>
+  <p data-pid="6c3528">The weight below 0 on the far upwind cell is what buys third order, and 33comp7 showed why any such step must make new peaks at a jump. So the three-cell curve is used where the smoke varies smoothly, and blended toward the upwind value where it jumps.</p>
+  <p data-pid="41314b">Three-cell technique: <b>for a value carried across a face, fit a curve through two cells upwind and one downwind and read it at the face, giving six eighths of the near upwind cell plus three eighths of the downwind less one eighth of the far upwind; it is third order but, with a weight below 0, overshoots at a jump, so it is limited there toward the upwind value.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp4.6.1</span><span class="ph understand">understand</span>What does fitting a curve through three cells, two upwind and one downwind, gain at a face, and why must it be limited at a jump?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp47">
+  <h2 class="sthead"><span class="stno">39comp47</span>Match the Slice to the Stream Through It</h2>
+  <p data-pid="5b2559">Mike’s propeller slice at 0.6 m from 14aero23 was worked as if the air reached it at the flying speed. But the propeller speeds the air it pushes, so the slice meets air a little faster from ahead and at a flatter path, and its bite falls. From here on, the <i>speed-up share</i> a is how much faster the air passes the slice’s ring than the flying speed, as a share of it.</p>
+  <p data-pid="8ee3f9">Two counts must agree. The slices push with a thrust found from their lift at the felt air (14aero23), with a lift figure now rising 0.1 for each degree of bite; the slice’s face is set at 21.7°, its rise of 0.40 in 14aero22. The ring of air they pass, 2πr wide, gains push at the rate its mass flow times its added speed, as 14mech33’s disc. Guess a, find the slice’s thrust, set the ring’s push equal, solve for a, and repeat.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the slice and the ring, by rounds">
+4\pi r\rho V^2 a(1 + a) = \text{thrust per metre} @@ the ring’s push
+a = 0:\ \text{bite } 3.4^\circ,\ 1476 \text{ N/m} \to a = 0.060 @@ 
+a = 0.060:\ \text{bite } 2.3^\circ,\ 1031 \text{ N/m} \to 0.043 @@ 
+a = 0.043:\ 2.6^\circ \to 0.048;\ \text{then } 0.046 @@ swinging in
+\htmlClass{new}{a \approx 0.047,\ \text{about } 1130 \text{ N/m}} @@ settled
+  </pre>
+  <p data-pid="d23506">The rounds overshoot and swing back, so codes average each new guess with the last to settle faster. With every slice matched, the blade’s thrust is the area under its push per metre (15), with corrections where the ring theory fails: at the tips, and when a turbine is loaded so hard that its ring nearly stops.</p>
+  <p data-pid="d3e539">Slice-and-ring technique: <b>for each slice of a blade, guess how much the blade speeds or slows the air through its ring, find the slice’s felt air, bite and lift, and so its thrust, then set that thrust equal to the ring’s change of push and solve for a new share; repeat, averaging guesses if they swing, until the share settles, and add the slices along the blade.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp4.7.1</span><span class="ph understand">understand</span>Which two counts of a slice’s thrust must agree, and why must the share of speed-up be found by repeated rounds?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp48">
+  <h2 class="sthead"><span class="stno">39comp48</span>A Wing Made of Swirls</h2>
+  <p data-pid="766021">Joy designs a model glider’s wing and wants its lift without a full flow solution. She cuts the wing into panels across the span. On each panel she places a straight swirl a quarter of the way back from the front edge, running along the span and trailing back from both ends to far behind, as 14aero3’s tip vortices trail. Its strength is unknown.</p>
+  <p data-pid="2f35ed">Check on a single panel of an endless wing, where the swirl is 33phys45’s free swirl, flowing round at Γ over 2π times the distance. Ask that the air pass along the wing, not through it, at one point three quarters of the way back, half a chord behind the swirl.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one panel, an endless wing">
+\tfrac{\Gamma}{2\pi (c/2)} = V\alpha @@ no flow through, at three quarters
+\Gamma = \pi c V \alpha @@ 
+\text{lift per span} = \rho V \Gamma = \rho V^2 \pi c\,\alpha @@ swirl times stream
+\htmlClass{new}{\text{lift figure} = 2\pi\alpha} @@ the thin wing’s known slope
+  </pre>
+  <p data-pid="da6d7b">With many panels, each check point feels every swirl and its trailing legs, so the conditions form one straight system of as many equations as panels (27), solved together. The answer gives the spread of lift across the span, the drag of making it (14aero1), and the lift of swept or twisted wings that no formula covers.</p>
+  <p data-pid="716202">Swirl-panel technique: <b>cut a thin wing into panels, put on each a swirl of unknown strength a quarter chord back, trailing to far behind at both ends, and require no flow through the wing at a point three quarters back on each panel; the conditions are a straight system for the strengths, and each panel’s lift is the density times the stream times its strength, which for one panel gives the thin wing’s lift figure of two pi times the bite.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp4.8.1</span><span class="ph understand">understand</span>Why is the check point placed three quarters of the way back on each panel, and what system do the conditions form?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp49">
+  <h2 class="sthead"><span class="stno">39comp49</span>A Long Thin Body, Slice by Slice</h2>
+  <p data-pid="67f8d3">Randy flies a small blimp, long and thin, a little nose up in the wind. For such a body the flow round each cross-section is close to the flow round a circle in the plane of that section, moving sideways at the stream speed times the angle. So each slice of the body is worked in the plane, and the slices are joined along the length.</p>
+  <p data-pid="06bef1">Where the section widens toward the back, the sideways push on the fluid grows, and the body feels a force along its slice in proportion to how fast the section’s area grows. Add along the length: the total force depends only on the area at the back end. A blimp closes to a point at its tail, so the forces cancel and leave only a turning effect, which turns its nose further up.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the blimp’s turning effect">
+\tfrac{dN}{dx} = \rho V^2 \alpha\,\tfrac{dS}{dx} @@ force per length, S the section area
+N = \rho V^2 \alpha\,S_{\text{back}} = 0 @@ closed at the tail
+M = \rho V^2 \alpha \times \text{volume} @@ the turning effect left
+\htmlClass{new}{1.225 \times 20^2 \times 0.05 \times 5000 \approx 122\,500 \text{ N m}} @@ fins must answer it
+  </pre>
+  <p data-pid="321a72">Long-body technique: <b>for a long thin body at a small angle, treat each cross-section as the flow round that section in its own plane; the sideways force per length is the density times the speed squared times the angle times the rate the section’s area grows, so the total depends only on the area at the back, and a body closed at both ends feels no net force but a turning effect of the density times the speed squared times the angle times its volume.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp4.9.1</span><span class="ph understand">understand</span>Why does a long thin body closed at both ends feel no net sideways force, and what does it feel instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp410">
+  <h2 class="sthead"><span class="stno">39comp410</span>Moves to Watch Out For</h2>
+  <p data-pid="a6d0dc">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{any collision rule will do}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it must keep number and push, and no more than that (39comp41)
+\text{relax each share toward a fixed calm}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the calm shares must carry the cell’s own density and speed (39comp42)
+\text{one-sided pushes between near points}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; each pair must push equally and oppositely, or push is lost (39comp43)
+\text{pressures and speeds at the same points}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; an alternating pressure then goes unfelt; offset by half a cell (39comp45)
+\text{a slice meets air at the flying speed}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the blade speeds its ring of air first; match slice and ring (39comp47)
+\text{a closed blimp, so no aerodynamic effect}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the forces cancel but a turning effect remains (39comp49)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp4.10.1</span><span class="ph understand">understand</span>Which move above keeps pressures and speeds at the same points, and what pressure pattern does it miss?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">39·comp4.11.1</span><span class="tagq">do</span>Run the head-on collision rule by hand on a small grid of your own for a few ticks and check that the number of particles and the push stay the same.</div>
+  <div class="chq"><span class="chid">39·comp4.11.2</span><span class="tagq">make</span>Make a cell with given face speeds that do not keep mass, and find the pressure correction that does, with its neighbours held fixed.</div>
+  <div class="chq"><span class="chid">39·comp4.11.3</span><span class="tagq">converse</span>A collision rule that keeps number and push gives averages that keep them too. Decide whether averages that keep number and push need a rule that keeps them in every cell.</div>
+  <div class="chq"><span class="chid">39·comp4.11.4</span><span class="tagq">edge</span>Say what happens to the slice-and-ring rounds as a turbine is loaded so hard that the air through its ring nearly stops.</div>
+  <div class="chq"><span class="chid">39·comp4.11.5</span><span class="tagq">open</span>Points, shares and grids each suit some flows. Say what you would test to decide which to use for water breaking over a sea wall, and why.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r39comp3.html">← 39·comp3 · how do clever layouts save time and memory?</a><a href="r39comp5.html">39·comp5 · how does a computer find a key among billions? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="5c61a1">Hopping particles are a <b>lattice gas automaton</b>; the square one is the <b>HPP model</b> and the one on triangles the <b>FHP model</b>; turning speeds about a cell’s average is <b>multi-particle collision dynamics</b> (MPC), also <b>stochastic rotation dynamics</b>. Hopping shares is the <b>lattice Boltzmann method</b>, the nine-share grid <b>D2Q9</b>, the relax step the <b>BGK collision</b> with <b>relaxation time</b> τ, the calm shares the <b>equilibrium distribution</b>, and the bounce at walls <b>bounce-back</b>. Carried points are <b>smoothed-particle hydrodynamics</b> (SPH), their weights the <b>smoothing kernel</b> and the reach the <b>smoothing length</b>; filing points in cells is a <b>cell list</b>. Touching grains are the <b>discrete element method</b> (DEM), the spring and damper a <b>soft-sphere contact model</b> with <b>Coulomb friction</b>; points on a fresh grid are the <b>material point method</b> (MPM); all are <b>meshfree methods</b>. Guessing and fixing the pressure is the <b>SIMPLE algorithm</b>, with variants <b>SIMPLEC</b> and <b>PISO</b>; taking only part of the correction is <b>under-relaxation</b>, the offset grid the <b>staggered grid</b> of the <b>marker-and-cell method</b>, and the <b>Arakawa C-grid</b> in the naming of <b>Arakawa grids</b>; the hidden alternating pressure is the <b>checkerboard</b> pattern. The three-cell face value is the <b>QUICK scheme</b>, and its limiting a <b>flux limiter</b>. The slice-and-ring match is <b>blade element momentum theory</b>, the speed-up share the <b>axial induction factor</b>, and the tip correction <b>Prandtl’s tip loss factor</b>. The swirl panels are the <b>vortex lattice method</b>, each swirl a <b>horseshoe vortex</b>, lift as density times stream times strength the <b>Kutta and Joukowski relation</b>. The slice-by-slice body is <b>slender-body theory</b>, and its turning effect the <b>Munk moment</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="bdf8d8">Jean Hardy, Yves Pomeau and Olivier de Pazzis set out the square lattice gas in 1973, and Uriel Frisch, Brosl Hasslacher and Pomeau the triangle one in 1986. Guy McNamara and Gianluigi Zanetti turned it into hopping shares in 1988. Anatoly Malevanets and Raymond Kapral introduced multi-particle collisions in 1999. Leon Lucy, and Robert Gingold with Joe Monaghan, introduced smoothed particles in 1977 for stars. Peter Cundall and Otto Strack published the discrete element method in 1979, and Deborah Sulsky and coworkers the material point method in 1994. Suhas Patankar and Brian Spalding gave SIMPLE in 1972, after Francis Harlow and Eddie Welch’s marker-and-cell method of 1965; Raad Issa gave PISO in 1986, and Brian Leonard QUICK in 1979. Hermann Glauert set out blade element momentum theory in the 1930s, and Max Munk the slender-body account of airship hulls in 1924.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

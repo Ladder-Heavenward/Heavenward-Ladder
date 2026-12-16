@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>41·crypt3 · Can Light Carry a Key No One Can Copy?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r41crypt2.html">← 41·crypt2 can a strong cipher be built from weaker parts?</a><a href="r41logic.html">next: 41·logic how does a machine hunt for a proof? →</a></p>
+  <div class="tags"><span class="tag vcls">keys and key exchange</span><span class="tag crypt">41·crypt3 · cryptography</span></div>
+  <h1>Can Light Carry a Key No One Can Copy?</h1>
+  <p data-pid="f0174b">Can light carry a key no one can copy? 9·crypt’s pad is perfect, and its price is a fresh key as long as the message, carried by hand. 41·crypt showed that the pad wins the secrecy game outright. This page sends the key down a fibre as single photons. Each is set in one of two right-angled pairs of directions picked at random, and read in a pair picked at random, so the two ends keep only the rounds where their pairs agree. A listener who reads a photon in the wrong pair spoils it, and by 41phys1’s square-chance law the spoiling shows as errors at a known rate. So the two ends spend a sample to count errors, fix the rest, and squeeze the key shorter until what the listener could know is gone. A second form uses 41phys2’s entangled pairs and checks the source with 41phys3’s bound.</p>
+  <p class="gesture" data-pid="5586c8">Pick at random, then compare the choices in public and keep only what agrees. Any reading by a third party must pick too, and a wrong pick leaves a mark the two ends can count. Count it on a sample, pay for every bit said aloud, and squeeze the key until the listener’s share is used up. If the count is too high, throw the round away: the method never makes a key safe, it only finds out whether it is.</p>
+</header>
+
+<section class="class step" data-step="41crypt31">
+  <h2 class="sthead"><span class="stno">41crypt31</span>Two Pairs of Directions, Kept When They Agree</h2>
+  <p data-pid="3d9d39">Randy’s office and Terry’s office, across town, share a fibre and an ordinary phone line. Randy sends single photons. For each he tosses two coins: one for the bit, and one for the pair of directions to use. In the straight pair, 0 is level and 1 is upright. In the slanted pair, 0 is at 45° and 1 at 135°. Terry tosses his own coin for each photon and reads it in the straight or the slanted pair.</p>
+  <p data-pid="9be581">By the square-chance law (41phys1), a photon set in one pair and read in the same pair gives back its bit for certain. Read in the other pair, it is 45° from both readings, so it gives each with chance cos² 45°, one half: a coin, with no trace of Randy’s bit.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>round</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr>
+    <tr><th>Randy’s bit</th><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+    <tr><th>Randy’s pair</th><td>straight</td><td>slanted</td><td>straight</td><td>straight</td><td>slanted</td><td>slanted</td><td>straight</td><td>slanted</td></tr>
+    <tr><th>Terry’s pair</th><td>straight</td><td>straight</td><td>straight</td><td>slanted</td><td>slanted</td><td>straight</td><td>slanted</td><td>slanted</td></tr>
+    <tr><th>Terry reads</th><td>0</td><td>coin</td><td>1</td><td>coin</td><td>1</td><td>coin</td><td>coin</td><td>1</td></tr>
+    <tr><th>kept</th><td>0</td><td></td><td>1</td><td></td><td>1</td><td></td><td></td><td>1</td></tr>
+  </table></div>
+  <p data-pid="af9d82">Then they talk on the phone. Terry says which pair he used each time; Randy says which rounds match. Neither says a bit. They keep the matching rounds, about half, and the kept bits agree. From here on, <i>sifting</i> is keeping only the rounds whose pairs match, after both pairs are said aloud.</p>
+  <p data-pid="9cdf52">Sift technique: <b>send each bit in one of two right-angled pairs of directions that sit at 45° to each other, chosen at random, read in a pair chosen at random, then say the pairs, never the bits, in public and keep the rounds where they match; the kept bits agree when no one interferes, and about half the rounds are kept.</b> Saying the pairs aloud is safe only after every photon has arrived, since a listener who knew the pair in advance could read each photon without spoiling it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·crypt3.1.1</span><span class="ph understand">understand</span>Why does reading a photon in the other pair of directions give a coin, and why are the pairs said aloud only after every photon has arrived?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41crypt32">
+  <h2 class="sthead"><span class="stno">41crypt32</span>A Listener Leaves Errors</h2>
+  <p data-pid="34f753">Suppose a listener cuts the fibre, reads each photon, and sends on a fresh photon set as she read it. She does not know Randy’s pair, so she tosses for it, as Terry does. Count only the kept rounds, where Randy and Terry used the same pair.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one kept round, read on the way">
+\text{her pair right: chance } \tfrac12 @@ she reads the bit and resends it truly
+\text{her pair wrong: chance } \tfrac12 @@ she gets a coin, and resends in the wrong pair
+\text{then Terry reads a coin: wrong with chance } \tfrac12 @@ square-chance law, 45° again
+\htmlClass{new}{\text{error} = \tfrac12 \cdot \tfrac12 = \tfrac14} @@ in every kept round she read
+  </pre>
+  <p data-pid="19dc26">She learns half the bits she read, and spoils a quarter of them. Reading fewer photons spoils fewer and teaches her less, in proportion. Other tricks trade differently, but none reads without spoiling: a state can be learned only by measuring it, and a measurement in the wrong pair moves it. Rung 45 shows that no device can copy an unknown photon’s state, so she cannot keep a copy and read it after the pairs are said.</p>
+  <p data-pid="ba219b">Spoil technique: <b>a listener who does not know the pair cannot read a photon without, some of the time, sending on one in the wrong pair; read and resent, every kept round she touched is wrong with chance one quarter, so her knowledge shows up as errors in the kept bits.</b> Errors also come from the fibre and the detectors, and the two ends cannot tell those from a listener, so every error is charged to her.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·crypt3.2.1</span><span class="ph understand">understand</span>Why does a listener who reads and resends every photon spoil a quarter of the kept bits, and why must every error be charged to her?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41crypt33">
+  <h2 class="sthead"><span class="stno">41crypt33</span>Spending a Sample to Count the Errors</h2>
+  <p data-pid="eadfe7">After sifting, Randy and Terry hold a few thousand kept bits each. They pick a random sample, say every bit in the sample aloud on the phone, count the mismatches, and throw the sample away. The rest stays secret. Their sample gives the error rate with a spread that shrinks as the sample grows: the spreads of independent bits add (30g3), and the average settles (30h2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: a sample of the kept bits">
+\text{sample } 1000,\ \text{mismatches } 31 @@ said aloud, then thrown away
+\hat e = 0.031,\ \ \text{spread} \approx \sqrt{0.031 \times 0.969 / 1000} @@ about 0.005
+\text{a full read-and-resend gives } 0.25 @@ far above
+\htmlClass{new}{\text{go on: errors near } 3\%} @@ below the limit
+  </pre>
+  <p data-pid="7ef9db">The errors left in the secret bits must be fixed. They split the bits into blocks and say aloud whether each block has an even or odd count of 1s; a block that differs holds an error, and halving it, as 40comp35 halved a failure, finds the bit. Each parity said aloud is one bit the listener now knows, and it is counted against the key.</p>
+  <p data-pid="249da4">The phone line need not be secret, but it must be tagged, with 27crypt2’s tag and a short key they already share. Otherwise a listener could sit in the middle and talk to each as the other, and every check would pass. So the method grows a shared key; it does not start one from nothing.</p>
+  <p data-pid="5fbd17">Sample technique: <b>say a random sample of the kept bits aloud, count the mismatches to estimate the error rate, throw the sample away, and stop if the rate is above the limit; otherwise fix the errors in the rest by saying parities of blocks and halving, count every bit said aloud as known to the listener, and tag every public message with a key already shared.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·crypt3.3.1</span><span class="ph understand">understand</span>What does the sample of kept bits tell the two ends, and why must every public message be tagged?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41crypt34">
+  <h2 class="sthead"><span class="stno">41crypt34</span>Squeezing the Key Shorter</h2>
+  <p data-pid="72d8e9">Terry and Randy now hold the same n bits, but the listener may know something about them: from photons she read, and from the parities said aloud. They agree in public on a random grid of 0s and 1s, m rows by n columns, and each makes the new key: the grid times the old key, adding without carry (20crypt22). The listener sees the grid, but not the key.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a key of three bits">
+\text{key } x_1 x_2 x_3;\ \text{she knows } x_1 @@ one bit known
+\text{grid row } (1\ 1\ 1):\ \ y = x_1 \oplus x_2 \oplus x_3 @@ one bit out
+x_2 \oplus x_3 \text{ is a fair coin to her} @@ x₂ and x₃ unknown
+\htmlClass{new}{y \text{ is a fair coin to her}} @@ three bits squeezed to one
+  </pre>
+  <p data-pid="095764">A grid row like (1 0 0) would give her y outright. Chosen at random, the grid is unlikely to line up with what she knows: if she knows at most t bits’ worth of the n, a grid that squeezes to m bits leaves her a share of about 2^(−(n − t − m)/2) of an advantage, so a margin of some tens of bits makes it tiny.</p>
+  <p data-pid="87c7b8">Squeeze technique: <b>if the listener may know at most t bits’ worth of an n-bit key, multiply the key by a random public grid of m rows with m a margin below n − t; the new m-bit key is as good as fresh coins to her, up to a tiny advantage that halves with every two bits of margin.</b> With 22comp2’s count h, a sifted key with error rate e costs about n h(e) bits to fix and n h(e) to the listener, so about n(1 − 2h(e)) bits survive. That reaches zero near e = 0.11, which is why the limit sits there.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what survives">
+e = 0.03:\ h \approx 0.19,\ \ 1 - 2h \approx 0.61 @@ most of the key kept
+e = 0.11:\ h \approx 0.50,\ \ 1 - 2h \approx 0 @@ nothing left
+\htmlClass{new}{e = 0.25:\ \text{stop}} @@ a full read-and-resend
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·crypt3.4.1</span><span class="ph understand">understand</span>Why does multiplying the key by a random public grid leave the listener almost nothing, and what sets how short the new key must be?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41crypt35">
+  <h2 class="sthead"><span class="stno">41crypt35</span>Pairs From a Shared Source</h2>
+  <p data-pid="752006">Jean’s lab sits halfway between Randy and Terry and makes entangled pairs, each in 41phys2’s state Φ, sending one photon of each pair to each end. Read at the same angle, the two photons agree for certain, since they agree with chance cos²(α − β). Read at different angles, they agree less, in the way 41phys3 counted.</p>
+  <p data-pid="a698f0">Neither end need trust Jean. Each picks an angle at random for each photon, from a small set such as 0°, 45° and 22.5° at one end and 22.5°, −22.5° and 0° at the other. Afterwards they say the angles aloud. Rounds with equal angles give key bits. Rounds with the four angles of 41phys3 give the sum S, which they work out by saying those results aloud.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the check rounds show">
+S \approx 2\sqrt2 \approx 2.83 @@ the pairs are as Φ
+\text{any plan of answers: } |S| \le 2 @@ the hidden-answers technique (41phys3)
+\htmlClass{new}{S \text{ near } 2\sqrt2 \Rightarrow \text{no plan fixed in advance}} @@ so the key bits were not settled by anyone
+  </pre>
+  <p data-pid="905861">A listener, or a dishonest source, who fixed the answers in advance would be a plan of answers, and the sum could not pass 2. The further S falls toward 2, the more she could know, and the shorter the squeezed key must be.</p>
+  <p data-pid="0ff56b">Shared-source technique: <b>send the halves of entangled pairs to the two ends, read each at an angle chosen at random from a small set, keep the rounds with equal angles as key bits, and use the rounds with the four angles of the bound to work out S; a sum near 2√2 shows no answers were fixed in advance, so the source itself need not be trusted, and a smaller sum is charged to the listener as errors are.</b> Sampling, fixing and squeezing then run as in the footings above.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·crypt3.5.1</span><span class="ph understand">understand</span>How do the check rounds of a shared source show that no one fixed the answers in advance, and why does that let the ends distrust the source?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41crypt36">
+  <h2 class="sthead"><span class="stno">41crypt36</span>Moves to Watch Out For</h2>
+  <p data-pid="db9713">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{keep every round: half are right anyway}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a round read in the other pair is a coin; keep only matching pairs (41crypt31)
+\text{say the pairs before the photons arrive}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a listener who knows the pair reads without spoiling (41crypt31)
+\text{errors come from the fibre, so ignore them}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; no one can tell fibre errors from a listener; charge them all (41crypt32)
+\text{the line is quantum, so the phone needs no tag}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; without a tag a listener sits in the middle and talks to each (41crypt33)
+\text{keep every bit she does not know}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; parities said aloud count too, and a margin must be left (41crypt34)
+\text{equal angles agree, so no one listened}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; agreement alone fits a plan of answers; the sum S tells (41crypt35)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·crypt3.6.1</span><span class="ph understand">understand</span>Which move above trusts agreement where a check of the bound is needed, and what does the check add?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">41·crypt3.7.1</span><span class="tagq">do</span>Write out a short run of the two-pair method with your own coins, a listener who reads and resends some rounds, and the sample, and count the errors she leaves.</div>
+  <div class="chq"><span class="chid">41·crypt3.7.2</span><span class="tagq">make</span>Make a listener who reads only in the slanted pair every time, and find her error rate on the kept bits and how much of the key she learns.</div>
+  <div class="chq"><span class="chid">41·crypt3.7.3</span><span class="tagq">converse</span>A listener always leaves errors. Decide whether errors always mean a listener, and say what the two ends do in either case.</div>
+  <div class="chq"><span class="chid">41·crypt3.7.4</span><span class="tagq">edge</span>Real senders use faint laser flashes that sometimes carry more than one photon. Say what a listener could do with the extra photon and why it spoils nothing.</div>
+  <div class="chq"><span class="chid">41·crypt3.7.5</span><span class="tagq">open</span>The proofs here assume the devices at each end do exactly what they are said to do. Say what would have to be checked to drop that assumption, and what the bound’s check rounds already give.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r41crypt2.html">← 41·crypt2 · can a strong cipher be built from weaker parts?</a><a href="r41logic.html">41·logic · how does a machine hunt for a proof? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="974bfe">Sending a key by single photons is <b>quantum key distribution</b> (QKD). The two-pair method is <b>BB84</b>; the pairs are <b>bases</b>, the straight pair the <b>rectilinear basis</b> and the slanted pair the <b>diagonal basis</b>, and keeping matching rounds is <b>sifting</b>, which leaves the <b>sifted key</b>. Reading and resending is the <b>intercept-resend attack</b>, and the error rate is the <b>quantum bit error rate</b> (QBER). That no device copies an unknown state is the <b>no-cloning</b> result. Fixing errors by parities is <b>information reconciliation</b>, often the <b>Cascade</b> protocol. The phone line is the <b>authenticated classical channel</b>, and growing a key from a short shared one is <b>key growing</b>. Squeezing is <b>privacy amplification</b>, the random grid a <b>universal hash function</b>, and the bound on what is left is the <b>leftover hash</b> bound. The surviving share 1 − 2h(e) is the <b>Shor-Preskill</b> rate, with h the <b>binary entropy</b>. The shared-source form is <b>E91</b>, with the sum of 41phys3 the <b>CHSH</b> value; dropping trust in the devices is <b>device-independent QKD</b>. Faint flashes with more than one photon open the <b>photon-number-splitting attack</b>, met by <b>decoy states</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="582dac">Stephen Wiesner wrote of coding in two conjugate pairs about 1970; it was published in 1983. Charles Bennett and Gilles Brassard gave the two-pair method in 1984, and with colleagues ran it over 32 cm of open air in 1989. Bennett, Brassard and Jean-Marc Robert gave privacy amplification in 1988; J. Lawrence Carter and Mark Wegman defined universal hashing in 1979. Russell Impagliazzo, Leonid Levin and Michael Luby proved the leftover hash bound in 1989. Artur Ekert gave the shared-source form in 1991. Dominic Mayers, and Hoi-Kwong Lo with H. F. Chau, proved the method secure in 1996 to 1999, and Peter Shor and John Preskill gave a short proof with the 11% limit in 2000. In 2017 a satellite sent keys to ground stations over more than a thousand kilometres.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

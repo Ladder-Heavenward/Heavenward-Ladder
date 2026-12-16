@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·math15 · How Do Graph Tricks Put Things in Order and Tell Them Apart?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42math14.html">← 42·math14 which puzzles become easy as dots and lines?</a><a href="r42math2.html">next: 42·math2 how are special graphs built and recognised? →</a></p>
+  <div class="tags"><span class="tag vcls">graphs and networks</span><span class="tag math">42·math15 · mathematics</span></div>
+  <h1>How Do Graph Tricks Put Things in Order and Tell Them Apart?</h1>
+  <p data-pid="85adf4">How do graph tricks put things in order and tell them apart? A dig turns up sherds of pots with no dates on them; a field bag holds minerals to be named with as few tests as will do; a chair seat waits for one long cane; two editions of a book hold the same chapters in different orders; a scanned chain may or may not be knotted. Each becomes dots and links. This page orders finds along the longest path of 42m3’s cheapest tree, picks the fewest tests that split every pair, lays a strand by 42c2’s count of odd dots and places its ties by 5eng5’s stepping round a ring, counts the fewest cut-and-rejoin moves between two orders from a graph of cycles and paths, and reads a knot from a chain by cutting corners that nothing passes through. Balancing what flows into and out of each depot of a network is 42·logi7’s work and is not repeated here.</p>
+  <p class="gesture" data-pid="d8c6b1">Turn the question into dots and links, then count something about the graph: a longest path, pairs still together, dots of odd count, steps round a ring, cycles and odd paths. The count gives a bound one way, a recipe that meets it gives the other, and where no fast recipe is known, a greedy one with a proved distance from the best will do.</p>
+</header>
+
+<section class="class step" data-step="42math151">
+  <h2 class="sthead"><span class="stno">42math151</span>Finds as Dots, Likeness as Length</h2>
+  <p data-pid="ef84f0">Sarah sorts seven sherds, A to G, from one dig. Pots made close in time tend to look alike, so she measures each sherd: the width of its rim and the thickness of its wall, in millimetres.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>sherd</th><th>rim, mm</th><th>wall, mm</th></tr>
+    <tr><th>A</th><td>8</td><td>3</td></tr>
+    <tr><th>B</th><td>9</td><td>5</td></tr>
+    <tr><th>C</th><td>12</td><td>6</td></tr>
+    <tr><th>D</th><td>14</td><td>9</td></tr>
+    <tr><th>E</th><td>11</td><td>9</td></tr>
+    <tr><th>F</th><td>17</td><td>10</td></tr>
+    <tr><th>G</th><td>13</td><td>4</td></tr>
+  </table></div>
+  <p data-pid="267878">From here on, the <i>gap</i> between two finds is the sum of the differences of their measurements: A and B differ by 1 in rim and 2 in wall, a gap of 3. Each sherd is a dot, each pair a link whose length is its gap, and 42m3’s greedy tree joins them by a cheapest spanning tree.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the greedy tree on the sherds">
+AB,\ CG,\ DE:\ \text{gap } 3 @@ all kept
+BC,\ CE,\ DF:\ \text{gap } 4 @@ all kept; seven dots, six links
+BG,\ CD:\ \text{gap } 5,\ \dots @@ each would close a cycle
+\htmlClass{new}{A - B - C - E - D - F,\ \ G \text{ on } C} @@ the cheapest tree
+  </pre>
+  <p data-pid="70731b">Likeness technique: <b>to put finds in order by likeness, make each a dot, give each pair a length that grows as the finds differ, and keep a cheapest spanning tree; it links each find to near neighbours without a cycle, so finds that look alike sit close along it.</b> Any fair measure of difference will do: the straight-line distance by the right-triangle rule (18a4) is another, and more measurements, such as the share of a sherd’s face that is glazed, add more terms.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math15.1.1</span><span class="ph understand">understand</span>Why does a cheapest spanning tree, with differences as lengths, place finds that look alike near each other, and what may serve as the length?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math152">
+  <h2 class="sthead"><span class="stno">42math152</span>Order Read Along the Longest Path</h2>
+  <p data-pid="50e9c2">The tree is not yet an order: it branches at C. Sarah reads the order along its longest path. In a tree one path joins any two dots (42b2), so she adds lengths out from A and finds F farthest. Then she adds lengths out from F, and A is farthest: the path from A to F, length 18, is the longest in the tree.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two sweeps">
+\text{from } A:\ B\,3,\ C\,7,\ G\,10,\ E\,11 @@ 
+D\,14,\ F\,18 @@ F is farthest
+\text{from } F:\ D\,4,\ E\,7,\ C\,11,\ G\,14 @@ 
+B\,15,\ A\,18 @@ A is farthest
+\htmlClass{new}{A,\ B,\ C \text{ with } G,\ E,\ D,\ F} @@ by distance from A
+  </pre>
+  <p data-pid="0ed243">Each find takes its place by its distance along the path; G, off the path, takes the place of the path dot it hangs from, C. The tree cannot say which end is older: one find dated another way, a coin in the same layer, fixes the direction. From here on, an order found this way is a <i>likeness order</i>.</p>
+  <p data-pid="94db9d">Why the first sweep lands on an end. Let x to y be a longest path and u the dot farthest from the start s. The path from s to u first meets the x to y path at some dot m, or reaches it through one branch dot m. From m, the farther of x and y is at least as far as u, else swapping the piece from m to u into the x to y path would make it longer. So a path from u through m to that end is as long as any.</p>
+  <p data-pid="5115e7">Two-sweep technique: <b>in a tree with lengths of at least 0, the dot farthest from any start is one end of a longest path, and the dot farthest from it is the other end; numbering the finds by distance along that path, each find off the path at the dot it hangs from, gives a likeness order, fixed only up to reversal.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math15.2.1</span><span class="ph understand">understand</span>Why does the dot farthest from any start end a longest path of a tree, and what can a likeness order never say on its own?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math153">
+  <h2 class="sthead"><span class="stno">42math153</span>Tests That Tell Every Pair Apart</h2>
+  <p data-pid="22f6f8">Claire has four mineral samples from a field trip: quartz, calcite, gypsum and pyrite. She can run five yes-or-no tests on the spot: is the streak dark, does a fingernail scratch it, does it fizz in vinegar, does a magnet pull it, does it scratch glass. Each sample answers with a pattern of yeses and noes.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>sample</th><th>dark streak</th><th>nail scratches</th><th>fizzes</th><th>magnet pulls</th><th>scratches glass</th></tr>
+    <tr><th>quartz</th><td>no</td><td>no</td><td>no</td><td>no</td><td>yes</td></tr>
+    <tr><th>calcite</th><td>no</td><td>no</td><td>yes</td><td>no</td><td>no</td></tr>
+    <tr><th>gypsum</th><td>no</td><td>yes</td><td>no</td><td>no</td><td>no</td></tr>
+    <tr><th>pyrite</th><td>yes</td><td>no</td><td>no</td><td>no</td><td>yes</td></tr>
+  </table></div>
+  <p data-pid="82d1c5">From here on, a set of tests <i>tells the samples apart</i> when no two samples give the same pattern on those tests alone: every pair of samples is split by at least one chosen test. The magnet splits no pair here, so it is never worth running.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how few tests">
+k \text{ tests}:\ \le 2^k \text{ patterns} @@ yes or no, k times (4k)
+2^k \ge n \iff k \ge \log_2 n @@ crowded box (42i1), logs (17g)
+n = 4:\ k \ge 2 @@ 
+\text{glass alone leaves two pairs} @@ quartz with pyrite, calcite with gypsum
+\text{no other test splits both} @@ 
+\htmlClass{new}{\text{fewest: } 3} @@ glass, streak, nail
+  </pre>
+  <p data-pid="e0966c">Split-pairs technique: <b>a set of yes-or-no tests tells n samples apart exactly when every pair differs on at least one chosen test, and it needs at least log₂ n tests, since k tests give at most 2ᵏ patterns.</b> The bound is not always met: here it says 2, and 3 are needed.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math15.3.1</span><span class="ph understand">understand</span>When does a set of yes-or-no tests tell every sample apart, and why can it never use fewer tests than the log to base two of the number of samples?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math154">
+  <h2 class="sthead"><span class="stno">42math154</span>Taking the Test That Splits Most</h2>
+  <p data-pid="d5e0f1">With many samples and many tests, trying every set of tests is too slow, and finding the fewest is as hard as any quickly checked question (41h). So Claire chooses greedily: first the test that splits the most pairs, then the one that splits most of the pairs still together, until none are.</p>
+  <pre class="lines" data-k="ember" data-label="this page: greed on four samples">
+4 \text{ samples}:\ 6 \text{ pairs} @@ 
+\text{glass } 4;\ \text{streak, nail, fizz } 3;\ \text{magnet } 0 @@ pairs split
+\text{take glass: } 2 \text{ pairs left} @@ 
+\text{streak, nail, fizz: } 1 \text{ each} @@ take streak, then nail
+\htmlClass{new}{3 \text{ tests, the fewest}} @@ 
+  </pre>
+  <p data-pid="57c0c4">Greed is not always best, but it is never far off. Suppose the fewest tests that do the job number t, and P pairs are still together. Those t tests split all P between them, so one of them splits at least P/t; greed takes a test at least that good. Each pick leaves at most a share 1 − 1/t of the pairs, and 22j bounds the product.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how far greed can be off">
+P_s \le P\,(1 - \tfrac1t)^s @@ after s picks
+< P\,e^{-s/t} @@ 1 − x < e^(−x) (22j)
+s \ge t \ln P \Rightarrow P_s < 1 @@ so no pair is left
+\htmlClass{new}{\text{greed} \le t \ln P + 1 \text{ tests}} @@ 
+  </pre>
+  <p data-pid="eb39df">Greedy-test technique: <b>taking at each turn the test that splits the most pairs still together tells all n samples apart in at most t ln P + 1 tests, where t is the fewest possible and P = n(n − 1)/2 is the number of pairs; since ln P < 2 ln n, that is less than 2t ln n + 1.</b> It is 42math135’s argument run until nothing is left, instead of stopped after k picks.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math15.4.1</span><span class="ph understand">understand</span>Why must one of a best set of tests split at least its share of the pairs still together, and how does that bound the number of tests greed takes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math155">
+  <h2 class="sthead"><span class="stno">42math155</span>One Strand Through Every Hole</h2>
+  <p data-pid="a6cc43">Mike re-canes a chair seat. The frame has five holes along the front rail and five along the back. The first layer runs front to back: up through a front hole, across the seat to the hole opposite, down, along under the rail to the next hole, up, and back across. One long cane does the whole layer.</p>
+  <p data-pid="f2aa34">Each hole is a dot, and each run of cane, across the top or along underneath, is a link. A hole with one run across and one underneath has 2 links; the first hole and the last have 1. By 42c2’s count, one strand that uses every run once, an open tour of the links, exists exactly when the plan is in one piece with 0 or 2 holes of odd count.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the first layer">
+F_1 B_1,\ B_1 B_2,\ B_2 F_2,\ F_2 F_3,\ \dots @@ across, under, across, under
+\dots,\ F_4 F_5,\ F_5 B_5 @@ nine runs
+\text{count } 2 \text{ at every hole but } F_1,\ B_5 @@ 
+\htmlClass{new}{2 \text{ odd holes: one strand}} @@ from F₁ to B₅
+  </pre>
+  <p data-pid="0e037a">A later layer runs on the slant, and Mike’s plan for it has six holes of odd count. No one strand will do. Each strand has two ends, and a hole of odd count must hold an end, since a strand passing through uses its runs in pairs; so at least three strands. Three are enough: join the odd holes in pairs by three pretend links, take a closed tour (42c2), and delete the pretend links, which cuts the tour into three strands.</p>
+  <pre class="lines" data-k="ember" data-label="this page: half the odd holes">
+2k \text{ odd holes} + k \text{ pretend links} @@ every count even
+\text{one closed tour} @@ 42c2
+\text{delete the } k \text{ pretend links} @@ k strands
+\htmlClass{new}{\text{fewest strands} = k} @@ each strand ends at two odd holes
+  </pre>
+  <p data-pid="a9c09a">Strand technique: <b>a plan of runs in one piece with 2k holes of odd count, k at least 1, can be laid with k strands and no fewer; with no hole of odd count, one closed strand lays it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math15.5.1</span><span class="ph understand">understand</span>Why must every dot with an odd number of links hold the end of a strand, and how do pretend links show that half that many strands are enough?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math156">
+  <h2 class="sthead"><span class="stno">42math156</span>Ties Counted Round a Twist</h2>
+  <p data-pid="f263fa">Evita binds the rim of a round seat with 24 holes. Two canes twisted round each other run round the rim, making one full turn every 4 holes, and she ties them down at every kth hole. At hole j the twist faces one of four ways, top, out, under, in, set by the remainder of j on dividing by 4.</p>
+  <pre class="lines" data-k="ember" data-label="this page: which face each tie meets">
+k = 4:\ 0, 0, 0, \dots @@ every tie at the top
+k = 6:\ 0, 2, 0, 2, \dots @@ two faces
+k = 3:\ 0, 3, 2, 1, 0, \dots @@ all four faces
+\htmlClass{new}{\text{faces met} = 4 / \gcd(4, k)} @@ stepping round a ring (5eng5)
+  </pre>
+  <p data-pid="9ac66e">That is 5eng5’s stepping: steps of k round a ring of p reach p / gcd(p, k) places, evenly spread (4j12). The rim is a ring too. With ties every 6, the 24 holes take 4 ties that close up evenly, each at the top of the twist; with ties every 5, the last gap is short.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the rim closes">
+24 = 4 \times 6 @@ four ties, even gaps
+24 = 4 \times 5 + 4 @@ the fifth gap is 4
+\htmlClass{new}{k = 4,\ 8,\ 12 \text{ or } 24} @@ multiples of 4 that divide 24
+  </pre>
+  <p data-pid="8a44f2">Count-round technique: <b>marks set every k steps along a pattern that repeats every p steps fall at p / gcd(p, k) places of the pattern, evenly spread, and at one place every time exactly when p divides k; round a closed ring of n steps they close up evenly exactly when k divides n.</b> So for every tie to meet the same face all round the rim, k must be a multiple of p that divides n. Evita’s 6 closes up evenly but meets two faces; a k of 4, 8, 12 or 24 does both.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math15.6.1</span><span class="ph understand">understand</span>Where along a repeating pattern do marks fall when they are set a fixed number of steps apart, and when do they all meet the same place of the pattern round a closed ring?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math157">
+  <h2 class="sthead"><span class="stno">42math157</span>Two Editions as One Graph</h2>
+  <p data-pid="9d62a9">A book of four chapters comes out in two editions. Jean’s first edition runs 1, 2, 3, 4; her second runs 1, 3, 2, 4. Some printings also bind a chapter back to front; write it with a minus sign, so 1, −3, −2, 4 has chapters 2 and 3 swapped and each reversed. How few cuts and rejoins turn one edition into the other?</p>
+  <p data-pid="22a014">From here on, each chapter has a <i>start</i> end and a <i>finish</i> end, written 2s and 2f. A <i>join</i> is the pair of ends where two chapters touch, and the book’s first and last ends are <i>loose ends</i>. The <i>join graph</i> of two editions has one dot for each join and loose end of the first edition, one for each of the second, and a link between a dot of one and a dot of the other for each chapter end they share.</p>
+  <pre class="lines" data-k="ember" data-label="this page: joins of each edition">
+1, 2, 3, 4:\ \{1s\},\ \{1f, 2s\},\ \{2f, 3s\} @@ 
+\{3f, 4s\},\ \{4f\} @@ 
+1, 3, 2, 4:\ \{1s\},\ \{1f, 3s\},\ \{3f, 2s\} @@ 
+\{2f, 4s\},\ \{4f\} @@ 
+  </pre>
+  <p data-pid="62132e">Every chapter end lies in exactly one join or loose end of each edition, so every dot has 2 links, or 1 at a loose end. A walk from any dot can never branch, so the graph falls into cycles and paths. Links run only between the two editions, so the graph is two-sided and every cycle is even (42a3). From here on, an <i>odd path</i> is a path with an odd number of links.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s join graph">
+\{1s\} \overset{1s}{-} \{1s\} @@ an odd path, 1 link
+\{4f\} \overset{4f}{-} \{4f\} @@ an odd path, 1 link
+\{1f, 2s\} \overset{1f}{-} \{1f, 3s\} \overset{3s}{-} \{2f, 3s\} @@ 
+\overset{2f}{-} \{2f, 4s\} \overset{4s}{-} \{3f, 4s\} @@ 
+\overset{3f}{-} \{3f, 2s\} \overset{2s}{-} \{1f, 2s\} @@ 
+\htmlClass{new}{C = 1 \text{ cycle},\ I = 2 \text{ odd paths}} @@ a cycle of 6 links
+  </pre>
+  <p data-pid="a068c8">Join-graph technique: <b>the join graph of two orders of the same N pieces, each with two ends, has 1 or 2 links at every dot, so it splits into cycles, all even, and paths; when the orders agree it has N − 1 cycles of 2 links and 2 odd paths of 1 link.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math15.7.1</span><span class="ph understand">understand</span>Why does the graph that links the joins of two orders through shared ends fall into cycles and paths, and why is every cycle even?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math158">
+  <h2 class="sthead"><span class="stno">42math158</span>The Fewest Cut-and-Rejoin Moves</h2>
+  <p data-pid="fa3ccf">From here on, a <i>cut-and-rejoin</i> cuts an order at two joins, or at one join and a loose end, and reattaches the cut ends the other way. Write C for the cycles of the join graph and I for its odd paths. When the editions agree, C + I/2 = (N − 1) + 1 = N. Each move raises C + I/2 by at most one, and while the editions differ some move raises it by exactly one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s two editions">
+C + \tfrac{I}{2} = 1 + 1 = 2 @@ 
+\text{fewest} = 4 - 2 = 2 @@ 
+\{1f, 2s\},\{2f, 3s\} \to \{1f, 3s\},\{2f, 2s\} @@ chapter 2 set aside as a loop
+\{3f, 4s\},\{2f, 2s\} \to \{3f, 2s\},\{2f, 4s\} @@ and put back
+\htmlClass{new}{1, 2, 3, 4 \to 1, 3, 2, 4 \text{ in } 2} @@ 
+  </pre>
+  <p data-pid="562af9">The move that gains one: take a join {p, q} of the second edition that the first lacks. In the first, p and q sit in joins {p, u} and {q, v}. Cut both and rejoin as {p, q} and {u, v}: the first edition now shares {p, q}, a 2-link cycle splits off, and the rest of that piece stays one piece of the same kind. That no move gains more than one is a check of cases on the pieces the two cut dots lie in; held in trust, and proved, though not on the Ladder.</p>
+  <p data-pid="eb4c2e">Reversing one block is one move: cut the joins at its two sides and rejoin crosswise, so 1, −3, −2, 4 is one move from 1, 2, 3, 4. Moving a block without reversing it takes two, through a loop set aside, as Jean’s pair did. 19math35’s flip reverses the top block of a stack, and a pancake that must end burnt side down is a piece with a direction, like a chapter.</p>
+  <p data-pid="8b3e04">Cut-and-rejoin technique: <b>the fewest cut-and-rejoin moves between two orders of the same N pieces, each with a start and a finish, is N − (C + I/2), where the join graph has C cycles and I odd paths.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math15.8.1</span><span class="ph understand">understand</span>Why does each cut-and-rejoin raise the count of cycles plus half the odd paths by at most one, and how is a move found that raises it by exactly one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math159">
+  <h2 class="sthead"><span class="stno">42math159</span>A Knot Read From a Chain</h2>
+  <p data-pid="03af28">Randy drops a fine jewellery chain in a box, and a scanner records the place in space of every link of it, as points p₀, p₁, …, pₘ in order. Joined by straight pieces, the points make an open string of corners. Is it knotted?</p>
+  <p data-pid="fa0d3c">A knot is a closed loop (34p1), and an open chain can always be slid loose, so first close it. Carry each end straight out, far from the middle of the box, and join the two far points by a path that stays far away. Different far directions can close the same open chain into different knots, so the closing is done for many directions and the commonest knot is taken.</p>
+  <p data-pid="e407d6">Then shorten it. From here on, a corner is <i>free</i> when no straight piece other than its own two passes through the flat triangle made by the corner and its two neighbours. Cutting a free corner, putting the one straight piece between its neighbours in place of its two, sweeps the loop across that triangle without passing through itself, so the knot is unchanged (34p1). Cut free corners until none is left.</p>
+  <pre class="lines" data-k="ember" data-label="this page: cutting a corner">
+\triangle\, p_{i-1}\, p_i\, p_{i+1} @@ the corner’s triangle
+\text{no other piece passes through it} @@ so the corner is free
+p_{i-1} p_i,\ p_i p_{i+1} \to p_{i-1} p_{i+1} @@ one corner fewer, same knot
+\text{thousands of corners} \to \text{a handful} @@ repeat
+\htmlClass{new}{\text{draw it; read it by } 34p2,\ 34p4} @@ three colours, the table
+  </pre>
+  <p data-pid="6d247c">Corner-cut technique: <b>close an open chain far away, then cut any corner whose triangle no other piece passes through, again and again; each cut keeps the knot, and the short loop left is drawn and read by its three-colourings (34p2) and the table of prime knots (34p4).</b> The cutting can stop with more corners than the knot needs, so the knot is read from counts, not from the number of corners. A loop of 3 corners lies flat and is the plain ring; the overhand knot needs at least 6 straight pieces.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math15.9.1</span><span class="ph understand">understand</span>Why does cutting a corner whose triangle no other piece passes through leave the knot unchanged, and why must an open string of points be closed before it has a knot at all?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math1510">
+  <h2 class="sthead"><span class="stno">42math1510</span>Moves to Watch Out For</h2>
+  <p data-pid="945230">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the likeness order runs oldest first}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the tree gives the order only up to reversal; a find dated another way fixes the direction (42math152)
+k \text{ tests tell apart more than } 2^k \text{ samples}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; k yes-or-no tests give at most 2ᵏ patterns, so two samples must share one (42math153)
+\text{the greedy test set is the fewest}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; greed is within a factor of about t ln P plus one of the fewest, not always equal to it (42math154)
+2k \text{ odd holes need } 2k \text{ strands}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each strand has two ends, so half the odd holes, k strands, is enough (42math155)
+\text{fewest moves} = N - C\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the odd paths count too, each as a half: N − (C + I/2) (42math158)
+\text{cut any corner to shorten the chain}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; only a free corner, whose triangle no other piece passes through, keeps the knot; check first, then cut (42math159)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math15.10.1</span><span class="ph understand">understand</span>Which move above forgets that an order read from a tree can run either way, and what outside fact settles the direction?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·math15.11.1</span><span class="tagq">do</span>Take two orders of the same pieces, some reversed, draw their join graph, and find the fewest cut-and-rejoin moves and a list of moves that meets it.</div>
+  <div class="chq"><span class="chid">42·math15.11.2</span><span class="tagq">make</span>Make a table of yes-or-no tests on which taking the test that splits most pairs first ends with more tests than the fewest set, and say what greed misses.</div>
+  <div class="chq"><span class="chid">42·math15.11.3</span><span class="tagq">converse</span>If the finds truly lie along one line of change, with differences growing the farther apart they are in time, the cheapest tree is a path in time order. Say whether the converse holds: if the cheapest tree is a path, must its order be the order in time?</div>
+  <div class="chq"><span class="chid">42·math15.11.4</span><span class="tagq">edge</span>Say what the strand technique gives when the graph falls into several pieces, and when a piece has no dot of odd count.</div>
+  <div class="chq"><span class="chid">42·math15.11.5</span><span class="tagq">open</span>Nobody knows a recipe that decides whether a closed loop of straight pieces is the plain ring in a number of steps bounded by a fixed power of its number of corners. Say what a yes answer could be checked by, and why cutting free corners alone does not settle it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42math14.html">← 42·math14 · which puzzles become easy as dots and lines?</a><a href="r42math2.html">42·math2 · how are special graphs built and recognised? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="83e067">Putting finds in order by likeness is <b>seriation</b>, in archaeology also <b>sequence dating</b>; the gap is the <b>Manhattan</b> or <b>taxicab distance</b>, the cheapest spanning tree the <b>minimum spanning tree</b>, and a longest path of a tree its <b>diameter</b>, found by the <b>double sweep</b> of two tree searches. A set of tests that tells samples apart is a <b>test cover</b>, and finding the fewest is the <b>test cover problem</b>, a case of the <b>set cover problem</b> with pairs as the things covered; the log₂ n floor is the <b>information-theoretic lower bound</b>, and greed’s t ln P + 1 the <b>greedy set cover bound</b>. The streak, fingernail, vinegar and glass tests are standard <b>field tests</b> of minerals, the scratch tests reading the <b>Mohs scale</b>. A strand that uses every run once is an <b>Eulerian trail</b>, and k strands for 2k odd holes is the splitting of a connected graph into <b>edge-disjoint trails</b>. Re-caning is <b>cane seating</b> or <b>chair caning</b>, the rim strand the <b>binding</b>, and stepping round a ring is <b>modular arithmetic</b>. A cut-and-rejoin is a <b>double cut and join</b>, or <b>DCJ</b>, move; the join graph is the <b>adjacency graph</b>, and N − (C + I/2) the <b>DCJ distance</b>. Reversing a block is a <b>reversal</b> or <b>inversion</b>, moving one a <b>transposition</b>, and the burnt-side stack is the <b>burnt pancake problem</b>. A loop of straight pieces is a <b>polygonal knot</b>, the fewest pieces a knot needs its <b>stick number</b>, and cutting a free corner a <b>triangle move</b> or <b>Δ-move</b>; closing far away is <b>closure at infinity</b>, and the corner cutting is the <b>KMT reduction</b>. Telling the plain ring is the <b>unknotting problem</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="32a342">Flinders Petrie put finds from sites in Egypt in order by their pottery in 1899, calling it sequence dating; ordering by a spanning tree came with the use of graphs in archaeology in the later 1900s. Test covers were studied by Bernard Moret and Henry Shapiro in 1985, and the problem is among those that Michael Garey and David Johnson listed in 1979 as hard as any quickly checked question. David Johnson in 1974, László Lovász in 1975 and Václav Chvátal in 1979 gave the greedy bound for covers. Leonhard Euler counted odd dots for the bridges of Königsberg in 1736. Cane seating spread in Europe in the later 1600s. Sophia Yancopoulos, Oliver Attie and Richard Friedberg brought in the cut-and-rejoin move in 2005, and Anne Bergeron, Julia Mixtacki and Jens Stoye gave the count by cycles and odd paths in 2006. William Gates and Christos Papadimitriou posed the burnt pancake problem in 1979. Kurt Reidemeister, and James Alexander and Garland Briggs, used triangle moves on loops of straight pieces in 1927. Kleanthes Koniaris and Murugappan Muthukumar set out the corner cutting in 1991. That the overhand knot needs 6 sticks and the figure-eight knot 7 was shown in the 1990s; Joel Hass, Jeffrey Lagarias and Nicholas Pippenger showed in 1999 that a yes to the unknotting problem can be checked quickly.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>49·comp9 · Where Does the Voice Rise and Fall?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r49comp8.html">← 49·comp8 how do words build from parts?</a><a href="r49stat2.html">next: 49·stat2 how do you measure speech in a community? →</a></p>
+  <div class="tags"><span class="tag vcls">machine learning and AI</span><span class="tag comp">49·comp9 · computing</span></div>
+  <h1>Where Does the Voice Rise and Fall?</h1>
+  <p data-pid="9ee4aa">Where does the voice rise and fall? 49c3 put stress and pitch on the syllable, and 49comp2’s recogniser cut speech into sounds. But timing, pitch and stress do not sit inside one sound: they run on a row of their own beside the sounds, and rules say where they land. This page measures the gap between opening the lips and starting the voice, writes tones on a separate row tied to the syllables by lines, places a word’s accent by counting back from its end, and writes the tune of a whole sentence as high and low targets read off a pitch track. It spends 37a1’s wave against time, 37b3’s pitch by ratios, 37comp27’s pitch by self-match, 49b2’s sounds as classes, 49·cb37’s borders, 49c’s syllables, 49p’s rewrites and 17c’s logarithms.</p>
+  <p class="gesture" data-pid="69ff02">Do not write timing, pitch or stress into the sounds. Give them a row of their own, measure them on the wave or the pitch track, and tie them to the syllables with lines. Then every rule is a rule about drawing, moving or counting those lines, and the language decides where its borders fall.</p>
+</header>
+
+<section class="class step" data-step="49comp91">
+  <h2 class="sthead"><span class="stno">49comp91</span>The Gap Before the Voice</h2>
+  <p data-pid="12413a">Mike records himself saying “pa” and “ba” and looks at the wave, pressure against time (37a1). Each starts with a silence while the lips are shut. Then comes a sharp spike as the lips open, from here on the <i>release</i>. After it, in “pa”, a ragged stretch of breath, and then a wave that repeats, the voice, whose period 37comp27’s self-match finds. In “ba” the repeating wave starts almost at once.</p>
+  <p data-pid="39cf98">From here on, the <i>voice gap</i> is the time the voice starts less the time of the release. It is below zero when the voice starts first, while the lips are still shut, as it does in Spanish “ba”.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three voice gaps">
+\text{“pa”}: 178 - 112 = 66 \text{ ms} @@ a long gap
+\text{“ba”}: 105 - 95 = 10 \text{ ms} @@ a short gap
+\htmlClass{new}{\text{Spanish “ba”}: 15 - 105 = -90 \text{ ms}} @@ voice first
+  </pre>
+  <p data-pid="01f1ba">Measured over many speakers, the gaps fall in three bands: voice first, below zero; a short gap, from zero to about thirty milliseconds; and a long gap, above about forty. Each language draws its own borders on that one line, as 49·cb37 drew vowel borders on a plane.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>band</th><th>English</th><th>Spanish</th><th>Thai</th></tr>
+    <tr><th>voice first</th><td></td><td>b</td><td>b</td></tr>
+    <tr><th>short gap</th><td>b</td><td>p</td><td>p</td></tr>
+    <tr><th>long gap</th><td>p</td><td></td><td>p with a puff</td></tr>
+  </table></div>
+  <p data-pid="80aac5">Voice-gap technique: <b>read off the wave the time of the release and the time the repeating voice starts, and take the second less the first; place each stop of a language on that one line by its gaps over many speakers, and read the language’s classes (49b2) as the bands it keeps apart, which differ from language to language.</b> The same short gap is a b to an English listener and a p to a Spanish one.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp9.1.1</span><span class="ph understand">understand</span>What is the voice gap measured from and to, and why can one gap be heard as different sounds by speakers of different languages?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49comp92">
+  <h2 class="sthead"><span class="stno">49comp92</span>Tones on a Row of Their Own</h2>
+  <p data-pid="d3f429">In Mende, a language of Sierra Leone, a word carries a tune taken from a short list: high, low, high then low, low then high, low then high then low. The tune is the same whatever the number of syllables it falls on. With three syllables each tone takes one. With two, the last syllable carries two tones and glides. With one, it glides through all three.</p>
+  <p data-pid="32295e">From here on, the <i>tone row</i> is a line of tones written apart from the syllables, and <i>tie lines</i> join each tone to the syllables it is said on. The rule for Mende is to tie one to one from the left; tones left over crowd onto the last syllable, and syllables left over take the last tone.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one tune, three words">
+L\,H\,L \text{ on three syllables} @@ one each
+L\,H\,L \text{ on two}: \text{low, then high falling} @@ two tones crowd on the last
+L\,H\,L \text{ on one}: \text{rising, then falling} @@ all three crowd
+\htmlClass{new}{H \text{ on three syllables}: \text{high, high, high}} @@ one tone spreads
+  </pre>
+  <p data-pid="1197b7">Tone rules are then rules about tie lines. In Mandarin a low third tone before another low third tone is said rising: the tone row is rewritten, as 49p rewrote sounds, with the setting “before a low”. A tone can lose its syllable, when the syllable drops out, and stay on the row untied. From here on, it is a <i>loose tone</i>. It is not heard itself, but in many languages a loose low between two highs pulls the second high down a step, and every later high stays on the lower step.</p>
+  <pre class="lines" data-k="ember" data-label="this page: rewrites on the tone row">
+L \to LH \ /\ \_\ L @@ Mandarin, before a low
+H\ (L)\ H:\ \text{second } H \text{ a step down} @@ a loose low
+\htmlClass{new}{\text{the syllables are untouched}} @@ only the row and its lines change
+  </pre>
+  <p data-pid="7ff929">Tone-row technique: <b>write a word’s tones on a row of their own and tie them to syllables with lines, one to one from the left, crowding leftover tones onto the last syllable and spreading the last tone over leftover syllables; write every tone rule as a rewrite on that row or a change of its lines, with a tone whose syllable is lost kept on the row, untied, where it can still lower the highs after it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp9.2.1</span><span class="ph understand">understand</span>Why is a tune written on a row apart from the syllables, and what happens to tones and syllables left over when they are tied?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49comp93">
+  <h2 class="sthead"><span class="stno">49comp93</span>Counting Back From the End</h2>
+  <p data-pid="ab5a65">Latin speakers said “amícus”, a friend, but “dóminus”, a master: three syllables each, the accent in different places. The difference is in the next to last syllable. In “amícus” it holds a long vowel; in “dóminus” a short one, with no consonant closing it.</p>
+  <p data-pid="e65da1">From here on, a <i>light</i> syllable ends in a short vowel and a <i>heavy</i> one has a long vowel or ends in a consonant (49c1’s end). A light syllable is one beat and a heavy one is two. The Latin rule counts from the end: if the next to last syllable is heavy, the accent sits there; if it is light, the accent sits one further back.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Latin accents">
+\text{a-mī-cus}: \text{mī heavy} @@ “amícus”
+\text{do-mi-nus}: \text{mi light} @@ “dóminus”
+\text{do-mi-nō-rum}: \text{nō heavy} @@ “dominórum”, of the masters
+\htmlClass{new}{\text{an ending added moves the accent}} @@ the count starts from the new end
+  </pre>
+  <p data-pid="2df253">Japanese loanwords obey a rule of the same kind counted in beats: a long vowel is two beats, and so is a syllable closed by n. The accent falls on the syllable that holds the third beat from the end.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Japanese loanwords">
+\text{ku ri su ma su} @@ third beat from the end: su
+\text{“kurisúmasu”} @@ Christmas
+\text{ko o hi i} @@ third beat from the end: the second o
+\htmlClass{new}{\text{“kóhī”}} @@ coffee, the accent on its first syllable
+  </pre>
+  <p data-pid="268793">Ancient Greek set a limit and left the rest to the word: the accent may stand no further back than the third syllable from the end, and no further than the second when the last is long, a window counted in beats. Lithuanian nouns fall into a few accent classes by where the accent stands as the endings of their table change.</p>
+  <p data-pid="9dee5a">Count-back technique: <b>sort each syllable as light or heavy, count beats from the end of the word, and place the accent by the language’s rule, a fixed beat from the end or a window it may not leave; when an ending is added, count again from the new end, since the rule is about the end and not the root.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp9.3.1</span><span class="ph understand">understand</span>Why does a rule that counts from the end of a word move the accent when an ending is added, and what makes a syllable heavy?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49comp94">
+  <h2 class="sthead"><span class="stno">49comp94</span>The Tune Marked as Highs and Lows</h2>
+  <p data-pid="ab080b">Claire records “Joy made the marmalade.” said twice, once as news and once as a surprised question. The sounds are the same, so the difference is in the pitch. A program runs 37comp27’s self-match every ten milliseconds and draws the pitch against time.</p>
+  <p data-pid="96d968">Hertz mean little across voices, so Claire reads the track in semitones above the speaker’s own floor, by 37b3’s ratios: twelve times the logarithm to base two (17c) of the pitch over the floor.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the news, floor 100 Hz">
+\text{“Joy”}: 12\log_2 \tfrac{200}{100} = 12 @@ a high on the stressed syllable
+\text{“mar-”}: 12\log_2 \tfrac{160}{100} \approx 8.1 @@ a lower high
+\htmlClass{new}{\text{end}: 12\log_2 \tfrac{105}{100} \approx 0.8} @@ down to the floor
+  </pre>
+  <p data-pid="490ec2">From here on, a <i>target</i> is a high or a low on a stressed syllable, written H* or L*, and an <i>edge tone</i> is a high or a low at the end of a phrase, written with a dash for the end of a short phrase and a % for the end of a long one. The news is H* on “Joy”, H* on “mar-”, and L- L% at the end. The question is L* on “Joy”, L* on “mar-”, and H- H%, a climb to the top at the end. Through a long sentence each high sits a little lower than the one before. When the top jumps back up, from here on a <i>reset</i>, a new phrase has begun.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two tunes written">
+\text{news}: H^{*}\ H^{*}\ L\text{-}\ L\% @@ 
+\htmlClass{new}{\text{question}: L^{*}\ L^{*}\ H\text{-}\ H\%} @@ 
+  </pre>
+  <p data-pid="0f19ac">Tune technique: <b>draw the pitch track, read it in semitones above the speaker’s floor, and write the tune as a row of tones: a high or low target on each stressed syllable that carries one, and a high or low edge tone at the end of each short and each long phrase, with a reset marking where a new phrase begins; everything between the marks is filled in by gliding.</b> It is the tone row of footing 2 again, tied to stressed syllables and phrase ends instead of to every syllable.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp9.4.1</span><span class="ph understand">understand</span>Why is a pitch track read in semitones above each speaker’s floor, and which places in a sentence carry the marks of its tune?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49comp95">
+  <h2 class="sthead"><span class="stno">49comp95</span>Moves to Watch Out For</h2>
+  <p data-pid="107a43">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{voice gap from the start of the silence}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the gap runs from the release, the spike, to the start of the repeating voice (49comp91)
+\text{same voice gap, so the same sound everywhere}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; each language draws its own borders on the line (49comp91)
+\text{three tones, two syllables: drop one}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; leftover tones crowd onto the last syllable and it glides (49comp92)
+\text{Latin accent counted from the start}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the rule counts from the end, so an ending moves it (49comp93)
+\text{the highs of two voices compared in hertz}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; read each in semitones above its own floor (49comp94)
+\text{a lower high means a new phrase}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; highs fall through a phrase; a jump back up marks the new one (49comp94)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp9.5.1</span><span class="ph understand">understand</span>Which move above compares pitch in a way that confuses the voice with the tune, and what fixes it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">49·comp9.6.1</span><span class="tagq">do</span>Record a word that starts with a stop, find the release and the start of the voice on its wave with any free sound program, and place the stop in a band.</div>
+  <div class="chq"><span class="chid">49·comp9.6.2</span><span class="tagq">make</span>Make up a language with a list of word tunes and a rule for tying them, and write the tunes of words of one, two and three syllables.</div>
+  <div class="chq"><span class="chid">49·comp9.6.3</span><span class="tagq">converse</span>An ending added to a word moves its accent. Decide whether that shows the language counts from the end, or whether another rule could give the same moves.</div>
+  <div class="chq"><span class="chid">49·comp9.6.4</span><span class="tagq">edge</span>Say what the voice-gap measure gives for a stop at the end of a word, before silence, and what other sign of the stop a listener might use there.</div>
+  <div class="chq"><span class="chid">49·comp9.6.5</span><span class="tagq">open</span>Machines that turn text into speech still sometimes get a sentence’s tune wrong. Say what a machine would need to know, beyond the words, to place its targets and edge tones.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r49comp8.html">← 49·comp8 · how do words build from parts?</a><a href="r49stat2.html">49·stat2 · how do you measure speech in a community? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="2c26d3">The voice gap is <b>voice onset time</b> (VOT); the release is the <b>release burst</b>; voice first is <b>prevoicing</b> or negative VOT, a short gap is <b>short lag</b> or <b>tenuis</b>, and a long gap <b>long lag</b> or <b>aspiration</b>. Tones on a row of their own are <b>autosegmental phonology</b>; the row is a <b>tier</b>, tie lines are <b>association lines</b>, tying from the left is the <b>association convention</b>, a word’s tune is its <b>melody</b>, a glide is a <b>contour tone</b>, a loose tone is a <b>floating tone</b>, the step down is <b>downstep</b>, and a tone rewritten by its neighbour is <b>tone sandhi</b>, the Mandarin case <b>third-tone sandhi</b>. A beat is a <b>mora</b>, a light and a heavy syllable differ in <b>syllable weight</b>, the Latin rule is the <b>penultimate law</b>, the Greek window the <b>law of limitation</b>, stated in beats the <b>Dreimorengesetz</b>, and the Japanese rule one of the <b>Japanese pitch accent rules</b>, the loanword rule the <b>antepenultimate mora rule</b>; Lithuanian’s classes are the <b>accent paradigms</b> of <b>Lithuanian accentuation</b>. Writing a tune as targets and edge tones is <b>ToBI</b>, Tones and Break Indices; a target is a <b>pitch accent</b>, the short-phrase edge a <b>phrase accent</b>, the long-phrase edge a <b>boundary tone</b>, the gradual fall <b>declination</b> or <b>downdrift</b>, and the jump back <b>pitch reset</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="340236">Leigh Lisker and Arthur Abramson measured voice onset time across eleven languages in 1964. William Leben described Mende tunes as melodies apart from syllables in 1973, and John Goldsmith set out autosegmental phonology in 1976. The Latin accent rule was stated by Roman grammarians. James McCawley described the Japanese accent rules in 1968. Janet Pierrehumbert set out the analysis of English tunes as highs and lows in 1980, and ToBI was agreed among a group of researchers in 1992.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

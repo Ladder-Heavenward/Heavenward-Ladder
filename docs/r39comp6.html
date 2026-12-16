@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>39·comp6 · How Does a Computer Find a Word in a Book?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r39comp5.html">← 39·comp5 how does a computer find a key among billions?</a><a href="r39comp7.html">next: 39·comp7 how can a few scrambled bits remember a crowd? →</a></p>
+  <div class="tags"><span class="tag vcls">algorithms</span><span class="tag comp">39·comp6 · computing</span></div>
+  <h1>How Does a Computer Find a Word in a Book?</h1>
+  <p data-pid="1df467">How does a computer find a word in a book? The plain way lines the word up under the text, compares, and slides it one place along: for a word of m letters and a text of n, up to about n times m comparisons. This page never reads again what is already matched. It stores words along shared branches; keeps a table of how a word overlaps itself; compares from the word’s end and skips; slides a fingerprint along the text; sends only the changed parts of a file; sorts every ending of a text once and counts a word inside the sorted text; finds a block in a grid; and finds the stretches of DNA that read the same on both strands.</p>
+  <p class="gesture" data-pid="fe58db">What has been matched already says where the next match can start, so keep it: in a table of overlaps, in a fingerprint that slides, or in a sorted list of endings. A text read once from left to right, never stepping back, costs about its own length.</p>
+</header>
+
+<section class="class step" data-step="39comp61">
+  <h2 class="sthead"><span class="stno">39comp61</span>Words Along Shared Branches</h2>
+  <p data-pid="acafb0">Evita’s phone keeps her contacts, and as she types “ca” it offers every name that begins that way. It stores the names along a tree: from the top, one branch for each first letter, and below each node one branch for each next letter. Names that begin alike share their first branches.</p>
+  <pre class="lines" data-k="ember" data-label="this page: car, cart, care, cat, dog">
+\text{root} \to c \to ca \to car \to cart,\ care @@ 
+ca \to cat;\ \ \text{root} \to d \to do \to dog @@ 
+10 \text{ nodes with the root} @@ one per different beginning
+\text{“ca”: two steps, then all below} @@ car, care, cart, cat
+\htmlClass{new}{\text{joined: root},\ ca,\ car,\ cart,\ care,\ cat,\ dog} @@ seven nodes
+  </pre>
+  <p data-pid="e654b5">From here on, a <i>letter tree</i> stores words letter by letter from a root, each node marking whether a word ends there. A <i>joined letter tree</i> merges each chain of nodes with one child and no word ending into one branch labelled by a string. A letter tree for a fixed set of words is a machine with no memory (12comp5): its nodes are the states, and each letter read moves it down one branch.</p>
+  <p data-pid="e52e97">Shared-branch technique: <b>store words letter by letter along a tree from a root; a lookup, or a search for every word with a given beginning, costs the length of the word asked, whatever the number of words stored; and joining each chain of single children into one branch leaves at most about twice as many nodes as words.</b> In a joined tree every node that is not the root and ends no word has at least two children, so such nodes are fewer than the leaves, and every leaf ends a word.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp6.1.1</span><span class="ph understand">understand</span>What does a lookup in a letter tree cost, and why does joining its chains of single children leave few nodes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp62">
+  <h2 class="sthead"><span class="stno">39comp62</span>A Table of Overlaps</h2>
+  <p data-pid="2d3d97">Joy searches a long text for the word “tartan”. At one place five letters match, t, a, r, t, a, and the sixth fails. Sliding the word one place would read those letters again. But the last two matched letters, “ta”, are also how the word begins, so the word can slide on so that its “ta” sits there, and the search goes on from the same text letter.</p>
+  <pre class="lines" data-k="ember" data-label="this page: overlaps of “tartan”">
+t,\ ta,\ tar:\ 0 @@ no shorter beginning is also an ending
+tart:\ 1 @@ “t”
+tarta:\ 2 @@ “ta”
+tartan:\ 0 @@ 
+\htmlClass{new}{\text{in “tartartan”: fail at place 6, fall back to 2}} @@ then r, t, a, n match: found at 4
+  </pre>
+  <p data-pid="8a7b41">From here on, the <i>overlap</i> of a beginning of the word is the length of the longest shorter beginning that is also its ending. The table of overlaps is built by running the same search on the word against itself.</p>
+  <p data-pid="1400e5">Overlap-table technique: <b>for each beginning of the word, record its overlap; scanning the text, on a mismatch after j matched letters fall back to the overlap of those j letters and compare again with the same text letter; the text is read once from left to right, never stepping back, in at most 2n comparisons for a text of n letters.</b> Each comparison either moves on in the text, at most n times, or slides the word, at most n times.</p>
+  <p data-pid="69066b">Many words at once: put them in a letter tree (39comp61), and give each node a fall-back link to the node of the longest ending of its string that is also a node. One pass over the text then finds every word in it, at a cost of the text’s length plus the number of matches.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp6.2.1</span><span class="ph understand">understand</span>What is the overlap of a beginning of a word, and why does falling back to it mean no text letter is ever read twice?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp63">
+  <h2 class="sthead"><span class="stno">39comp63</span>Compare From the End, and Skip</h2>
+  <p data-pid="eaeea4">Claire searches a book for “needle”. She lines the word up and compares its last letter first. The text letter under it is “x”, which is nowhere in the word, so no placement covering that letter can match: she slides the word six places at once, past it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: slides for “needle”">
+\text{a letter not in the word: } 6 @@ the whole word
+n:\ 5,\ \ e:\ 3,\ \ d:\ 2,\ \ l:\ 1 @@ line up its rightmost copy
+\text{text } \ldots x \ldots:\ \text{one look, slide } 6 @@ 
+\htmlClass{new}{\text{about } n/6 \text{ looks for a text of } n} @@ when most letters are not in the word
+  </pre>
+  <p data-pid="ceeb74">Skip technique: <b>line the word up under the text and compare from its last letter backwards; on a mismatch, slide the word so that its rightmost copy, before its last place, of the text letter under that last place lines up with it, or right past that letter if the word has none; a long word over many letters is found by looking at about one text letter in every word length.</b></p>
+  <p data-pid="b98488">The longer the word, the faster the search: the opposite of the plain way. A second rule, which slides by what the matched ending of the word allows, as the overlap table does from the other end, keeps the worst case to about the length of the text.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp6.3.1</span><span class="ph understand">understand</span>Why does comparing from the end of the word let the search skip text letters, and why does a longer word make it faster?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp64">
+  <h2 class="sthead"><span class="stno">39comp64</span>A Fingerprint That Slides</h2>
+  <p data-pid="b321c8">Mike searches a long row of digits for 1592. He reads each window of four digits as a number and keeps only its remainder on 13: a fingerprint. Remainders of sums and products are the sums and products of remainders (4j7), so sliding the window takes a few steps, not four.</p>
+  <pre class="lines" data-k="ember" data-label="this page: windows of 31415926">
+1000 \bmod 13 = 12 @@ the weight of the leaving digit
+3141 \bmod 13 = 8 @@ the first window
+(8 - 3 \cdot 12) \cdot 10 + 5 \equiv 11 @@ 1415
+(11 - 1 \cdot 12) \cdot 10 + 9 \equiv 12 @@ 4159
+\htmlClass{new}{(12 - 4 \cdot 12) \cdot 10 + 2 \equiv 6} @@ 1592: the word’s fingerprint is 6; check the digits
+  </pre>
+  <p data-pid="e8cad3">Sliding-fingerprint technique: <b>read each window of m letters as a number in base B and keep its remainder on a prime p; to slide one place, take away the leaving letter times the remainder of Bᵐ⁻¹, multiply by B, add the new letter and take the remainder again, in a fixed number of steps; windows whose fingerprint differs from the word’s cannot match it, and those that agree are checked letter by letter.</b></p>
+  <p data-pid="5b920e">Two different windows share a fingerprint only when p divides their difference, so with p a large prime picked at random a false alarm is rare, and the check catches it anyway. Put the fingerprint of every window in a table of slots (39n4) and two equal fingerprints flag a chunk that repeats. A game program fingerprints a board the same way: a random number for each piece on each square, combined by exactly-one bit by bit (39a3), so a move changes the fingerprint by two such steps.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp6.4.1</span><span class="ph understand">understand</span>How does a fingerprint slide one place in a fixed number of steps, and why must a window whose fingerprint agrees still be checked?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp65">
+  <h2 class="sthead"><span class="stno">39comp65</span>Send Only What Changed</h2>
+  <p data-pid="006934">Jean has yesterday’s copy of a long file and Randy has today’s, with a few lines changed somewhere. Sending the whole file wastes the line. Jean cuts hers into blocks of a thousand bytes and sends, for each block, a quick sliding checksum and a strong fingerprint: a few bytes a block.</p>
+  <p data-pid="ccb86a">Randy slides a window of a thousand bytes along his file one byte at a time. The quick checksum slides in a fixed number of steps; he looks it up among Jean’s (39n4), checks the strong fingerprint only on a hit, and sends “your block j” for a match and plain bytes for the rest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the quick checksum">
+a = x_1 + x_2 + \cdots + x_m @@ all on the remainder of 2¹⁶
+b = m x_1 + (m - 1) x_2 + \cdots + x_m @@ 
+a' = a - x_1 + x_{m+1} @@ slide one byte
+\htmlClass{new}{b' = b - m x_1 + a'} @@ each weight drops by one
+  </pre>
+  <p data-pid="bd3578">Changed-parts technique: <b>the side with the old file sends a quick sliding checksum and a strong fingerprint for each block; the side with the new file slides a window one byte at a time, updating the quick checksum in a fixed number of steps, checks the strong fingerprint only where the quick one is found, and sends block numbers for what matched and plain bytes for the rest.</b> The line carries the checksums and the changed bytes, not the file, and a change that shifts everything after it costs nothing extra, since the window finds each old block wherever it now sits.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp6.5.1</span><span class="ph understand">understand</span>Why must the quick checksum slide one byte at a time, and what crosses the line when only a few lines of a long file changed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp66">
+  <h2 class="sthead"><span class="stno">39comp66</span>Every Ending, Sorted</h2>
+  <p data-pid="66f7c5">Sarah wants to find any word in “banana” at once. She lists every ending of the text with the place it starts, and sorts the endings in dictionary order. The endings that begin with a word sit together, so halving (39l1) finds them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: endings of “banana”">
+a\,(6),\ ana\,(4),\ anana\,(2) @@ sorted
+banana\,(1),\ na\,(5),\ nana\,(3) @@ 
+\text{list: } 6,\ 4,\ 2,\ 1,\ 5,\ 3 @@ places only
+\htmlClass{new}{\text{“ana”: } 4 \text{ and } 2} @@ one block of the list, by halving
+  </pre>
+  <p data-pid="8b8229">From here on, the <i>sorted endings</i> of a text are the places of its endings in the order the endings sort. Put a mark $ at the end, smaller than every letter, and the letter before each sorted ending, read down the list, is the last column of 30comp210’s rotation sort: for “banana$” it is a, n, n, b, $, a, a.</p>
+  <p data-pid="c23d8d">Sorted-endings technique: <b>list the places of all endings of a text in the sorted order of the endings; the endings that begin with a word of m letters form one block of the list, found by halving in about m log₂ n letter comparisons, and the letter before each sorted ending, read down the list, is the rotation sort’s last column.</b></p>
+  <p data-pid="dc9da7">All the endings stored in a joined letter tree (39comp61) make an ending tree with at most about 2n nodes. It finds a word in time like the word’s length, and its deepest node with two children names the longest chunk that repeats: in “banana”, “ana”.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp6.6.1</span><span class="ph understand">understand</span>Why do the endings that begin with a word form one block of the sorted list, and how is the rotation sort’s last column read from it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp67">
+  <h2 class="sthead"><span class="stno">39comp67</span>Counting Backward Through the Sorted Text</h2>
+  <p data-pid="66a881">The rotation sort’s last column compresses well (30comp210), so Terry keeps only it, with a few counts, and throws the text away. He can still count every match of a word, by reading the word from its last letter to its first.</p>
+  <p data-pid="df8976">Let L be the last column, C(c) the number of letters of the text smaller than c, and Occ(c, i) the number of c among the first i letters of L. The rows of the sorted endings that begin with a string P are the rows after lo up to hi. The rows that begin with c then P keep the order of their P rows, since they sort by what follows the c, so they are found by counting the c in L before each end.</p>
+  <pre class="lines" data-k="ember" data-label="this page: “ana” in “banana$”">
+L = a\,n\,n\,b\,\$\,a\,a @@ C: $ 0, a 1, b 4, n 5
+a:\ (1, 4] @@ from C(a) to C(b)
+na:\ (5 + 0,\ 5 + 2] = (5, 7] @@ n among the first 1 of L: 0; the first 4: 2
+ana:\ (1 + 1,\ 1 + 3] = (2, 4] @@ a among the first 5 of L: 1; the first 7: 3
+\htmlClass{new}{4 - 2 = 2 \text{ matches}} @@ rows 3 and 4: ana$ and anana$
+  </pre>
+  <p data-pid="f1ae89">Backward-count technique: <b>with the last column L of the sorted endings, C(c) the number of text letters smaller than c, and Occ(c, i) the number of c among the first i letters of L, the rows whose endings begin with c then P are found from those that begin with P by lo′ = C(c) + Occ(c, lo) and hi′ = C(c) + Occ(c, hi); m such steps count the matches of a word of m letters without the text.</b></p>
+  <p data-pid="aaa7b2">Occ is kept as running counts stored every so many rows, so each step costs a fixed number of looks. Keeping the place of every so many sorted endings lets matches be placed too. Machines that line up short reads of DNA against a whole genome use this, in a few gigabytes of memory.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp6.7.1</span><span class="ph understand">understand</span>Why does the backward count read the word from its last letter, and what two counts does each step need?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp68">
+  <h2 class="sthead"><span class="stno">39comp68</span>A Block in a Grid</h2>
+  <p data-pid="ee5a3f">Randy looks for a three by three block of tiles in a huge tiled floor, written as a grid of letters. Checking the block at every place costs nine looks a place. Instead he names each different row of the block and turns the job into two searches along lines.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the block">
+\text{rows: } aba,\ bab,\ aba @@ 
+aba \to 1,\ \ bab \to 2 @@ name each different row
+\text{block as a column of names: } 1,\ 2,\ 1 @@ 
+\text{each grid row: write the name ending at each place} @@ many words at once (39comp62)
+\htmlClass{new}{\text{each column of names: search for } 1,\ 2,\ 1} @@ one overlap table
+  </pre>
+  <p data-pid="b8e79b">Named-rows technique: <b>give each different row of the block a name, run a many-word search along every row of the grid writing at each place the name of the block row that ends there, then search each column of names for the block’s column of names with an overlap table; the grid is read about twice, whatever the size of the block.</b></p>
+  <p data-pid="8111fb">A match in the column of names at row r and place c means the block’s rows end at place c in rows r to r + 2, in order: the block itself. Each search reads its line once, so the cost is about the grid’s area plus the block’s.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp6.8.1</span><span class="ph understand">understand</span>How does naming the rows of a block turn a search in a grid into searches along lines, and why is the grid read only about twice?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp69">
+  <h2 class="sthead"><span class="stno">39comp69</span>Stretches That Read the Same on Both Strands</h2>
+  <p data-pid="cb7926">Evita has a long strand of DNA and wants every stretch that is its own reverse complement, which 4bio41 met as the sites cutting enzymes in bacteria read. GAATTC is one: pair each letter, A with T and C with G, read backwards, and GAATTC comes back.</p>
+  <pre class="lines" data-k="ember" data-label="this page: GAATTC from its centre">
+GAA \mid TTC @@ the centre between two letters
+A{-}T,\ \ A{-}T,\ \ G{-}C @@ pairs, from the centre out
+\htmlClass{new}{\text{reach } 3:\ \text{six letters}} @@ the next pair outside fails
+  </pre>
+  <p data-pid="3bf3f6">Mirror-centre technique: <b>a stretch is its own reverse complement exactly when, from a centre between two letters, each letter pairs with the letter as far on the other side; so try every centre and grow the reach while the letters pair; with sliding fingerprints of the strand and of its reverse complement, the longest reach at each centre is found by halving, about n log₂ n steps for a strand of n letters.</b> Halving works because a reach that pairs at r pairs at every smaller reach.</p>
+  <p data-pid="c3e6b8">A stretch, a short loop, then its reverse complement lets one strand fold back and pair with itself: GGAC, TTTT, GTCC folds into a hairpin with four pairs and a loop of four. The same search finds them, by allowing a gap of a few letters at the centre.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a hairpin">
+GGAC\ \ TTTT\ \ GTCC @@ stem, loop, stem
+\htmlClass{new}{G{-}C,\ G{-}C,\ A{-}T,\ C{-}G} @@ the stem pairs with itself
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp6.9.1</span><span class="ph understand">understand</span>How is every stretch that is its own reverse complement found from its centre, and why can its reach be found by halving?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp610">
+  <h2 class="sthead"><span class="stno">39comp610</span>Moves to Watch Out For</h2>
+  <p data-pid="8c1289">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a letter-tree lookup costs } \log_2 \text{ of the words}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it costs the length of the word asked, whatever the number stored (39comp61)
+\text{on a mismatch, slide the word one place}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but rereads letters, up to n times m; fall back by the overlap (39comp62)
+\text{equal fingerprints, so the windows match}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; different windows can share a remainder; check letter by letter (39comp64)
+\text{work out each window’s fingerprint afresh}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; m steps a window; slide it in a fixed number (39comp64)
+\text{the backward count reads the word from its first letter}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; each step puts a letter in front, so it starts from the last (39comp67)
+GAATTC \text{ reversed is } CTTAAG\text{, so no mirror}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; reverse and pair each letter; the pairing brings it back (39comp69)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp6.10.1</span><span class="ph understand">understand</span>Which move above trusts a fingerprint alone, and what must follow every agreement of fingerprints?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">39·comp6.11.1</span><span class="tagq">do</span>Build the overlap table of a word of your choosing that overlaps itself, and run the overlap-table search on a text of your own, showing every fall-back.</div>
+  <div class="chq"><span class="chid">39·comp6.11.2</span><span class="tagq">make</span>Make a quick sliding checksum of your own that slides in a fixed number of steps, and find two different windows it cannot tell apart.</div>
+  <div class="chq"><span class="chid">39·comp6.11.3</span><span class="tagq">converse</span>Every match of a word begins some ending of the text. Turn it round: decide whether every block of sorted endings that share a beginning names the matches of that beginning, and say how the block’s size counts them.</div>
+  <div class="chq"><span class="chid">39·comp6.11.4</span><span class="tagq">edge</span>Search a text made of one letter repeated for a word made of the same letter, and count the comparisons of sliding one place, of the overlap table and of comparing from the end.</div>
+  <div class="chq"><span class="chid">39·comp6.11.5</span><span class="tagq">open</span>Nobody knows a way to find the fewest edits between two long texts that is much faster than filling this rung’s whole alignment table. Say why never reading a letter twice does not carry over to it, and what you would have to show to settle the question.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r39comp5.html">← 39·comp5 · how does a computer find a key among billions?</a><a href="r39comp7.html">39·comp7 · how can a few scrambled bits remember a crowd? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="5d41a7">A letter tree is a <b>trie</b>, also a <b>prefix tree</b> or <b>digital tree</b>; the joined letter tree is a <b>radix tree</b>, <b>compact prefix tree</b> or <b>Patricia trie</b>. The overlap is the length of a <b>border</b>, the table of overlaps the <b>failure function</b>, <b>prefix function</b> or <b>partial match table</b>, and the search the <b>Knuth-Morris-Pratt algorithm</b>; another way to the same overlaps is the <b>Z algorithm</b>. The many-word search with fall-back links is the <b>Aho-Corasick algorithm</b>. Comparing from the end and skipping is the <b>Boyer-Moore algorithm</b>, whose two rules are the <b>bad character rule</b> and the <b>good suffix rule</b>; the bad-letter rule alone is <b>Boyer-Moore-Horspool</b>. The sliding fingerprint is a <b>rolling hash</b>, a <b>Rabin fingerprint</b>, and the search the <b>Rabin-Karp algorithm</b>; the board fingerprint is <b>Zobrist hashing</b>. Sending only what changed is <b>delta encoding</b>, by the <b>rsync algorithm</b> with its <b>rolling checksum</b>. The sorted endings are a <b>suffix array</b>, the ending tree a <b>suffix tree</b>, its deepest branching node the <b>longest repeated substring</b>, and the last column the <b>Burrows-Wheeler transform</b>. The backward count is <b>backward search</b> in an <b>FM-index</b>, Occ is a <b>rank</b> query, and such an index is a <b>compressed suffix array</b>; read aligners such as <b>Bowtie</b> and <b>BWA</b> use it. A block in a grid is <b>two-dimensional pattern matching</b>, and the named-rows method the <b>Baker-Bird algorithm</b>. A stretch that is its own reverse complement is a <b>palindromic sequence</b>; GAATTC is the <b>restriction site</b> of the enzyme <b>EcoRI</b>; a stretch, loop and reverse complement is an <b>inverted repeat</b> that folds into a <b>hairpin</b> or <b>stem-loop</b>; growing reaches from every centre in one pass is <b>Manacher’s algorithm</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="6f23f9">René de la Briandais stored words letter by letter in 1959, and Edward Fredkin named the trie in 1960; Donald Morrison described Patricia in 1968. Donald Knuth, James Morris and Vaughan Pratt published their search in 1977, after Morris and Pratt had found it in 1970. Alfred Aho and Margaret Corasick published theirs in 1975. Robert Boyer and J Strother Moore published theirs in 1977, and Nigel Horspool his simplification in 1980. Richard Karp and Michael Rabin published the sliding fingerprint search in 1987; Albert Zobrist described board fingerprints in 1970. Andrew Tridgell and Paul Mackerras described rsync in 1996. Peter Weiner built the suffix tree in 1973, Esko Ukkonen gave an online build in 1995, and Udi Manber and Gene Myers introduced the suffix array about 1990. Michael Burrows and David Wheeler published their transform in 1994, and Paolo Ferragina and Giovanni Manzini the FM-index in 2000. Richard Bird in 1977 and Theodore Baker in 1978 found the named-rows method. Glenn Manacher published his centre method in 1975.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

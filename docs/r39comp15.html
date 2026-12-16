@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>39·comp15 · How Does a Processor Talk to Its Parts?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r39comp14.html">← 39·comp14 how does a cache decide what to keep?</a><a href="r39comp16.html">next: 39·comp16 how can a truth table be drawn small? →</a></p>
+  <div class="tags"><span class="tag vcls">computer hardware and chips</span><span class="tag comp">39·comp15 · computing</span></div>
+  <h1>How Does a Processor Talk to Its Parts?</h1>
+  <p data-pid="dd2f7d">How does a processor talk to its parts? 39j built a machine that fetches a number, moves its counter on and runs it, and 39h4 built the rows of catches it keeps numbers in. This page opens the machine up. Each instruction turns out to be a short stored list of moves between registers; parts on a chip pass words only when both sides say yes on a clock rise; a word can be sent upside down to save flipping wires; a block of dots is copied onto a screen through a mask of ands and ors; one instruction can work on a whole row of numbers, and a grid of small cells can pass numbers to its neighbours tick by tick; and the cost of all this, over the years, falls along straight lines on log paper.</p>
+  <p class="gesture" data-pid="892090">Every part of a processor is a table and a clock, so the questions are always the same: which wires carry what, on which rise, and how many rises it takes. Store the control as rows, move a word only when both ends agree, flip as few wires as you can, do one operation on many numbers at once, and let neighbours hand numbers on instead of going back to memory. Then count.</p>
+</header>
+
+<section class="class step" data-step="39comp151">
+  <h2 class="sthead"><span class="stno">39comp151</span>Each Instruction a Little Stored List</h2>
+  <p data-pid="79ad3d">39j’s machine runs add, 2n, in one turn. Inside, Claire finds that the turn is four smaller moves. From here on, the <i>shared lines</i> are a bundle of wires, one per bit, that every register can put a number on and any can take from, one sender at a time. Each move opens some doors onto the shared lines and some doors off them, and nothing else.</p>
+  <pre class="lines" data-k="ember" data-label="this page: add, as four moves">
+\text{row } 0:\ C \to \text{address} @@ fetch: every instruction starts here
+\text{row } 1:\ \text{memory} \to I,\ \ C + 1 @@ then go to the row I’s first digit names
+\text{row } 10:\ n \to \text{address} @@ add, first move
+\htmlClass{new}{\text{row } 11:\ A + \text{memory} \to A;\ \text{next } 0} @@ add, last move
+  </pre>
+  <p data-pid="38cb70">Each row is a list of 1s and 0s, one for each door: C out, address in, memory out, I in, C up, n out, add, A in. So the control of the machine is itself a table, kept in a small memory that is only read, and a small counter of its own steps through it. Jump if zero needs one choice: its row names two next rows, and A’s zero wire picks between them, as 39f2 picks between f₁ and f₀.</p>
+<div class="eqline c6" data-tex="\text{bits} = \text{rows} \times \text{doors}"></div>
+  <p data-pid="f902e7">Stored-steps technique: <b>each machine instruction is a short list of moves between registers, each move a row of 1s and 0s saying which doors open onto and off the shared lines; the rows sit in a small read-only memory, and a step counter runs through them, starting at the row the instruction’s code names, taking the next row or a choice of two on a condition, and going back to the fetch rows at the end.</b> So the processor’s control is a stored program, and a new instruction is a few new rows, not new wiring.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp15.1.1</span><span class="ph understand">understand</span>How can the control of a processor be held as a stored list, and what decides which row comes next?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp152">
+  <h2 class="sthead"><span class="stno">39comp152</span>A Word Moves When Both Sides Say Yes</h2>
+  <p data-pid="d236c1">On Mike’s chip the processor sends words to a memory part over shared lines on one clock. The sender raises a wire, valid, when its word is on the lines. The receiver raises another, ready, when it can take one. At each rise of the clock (39h3) both look: if valid and ready are both 1, the word moves; otherwise nothing does. The move is 39a1’s both.</p>
+  <pre class="lines" data-k="ember" data-label="this page: six clock rises">
+\text{rise } 1:\ \text{valid } 0,\ \text{ready } 1 @@ nothing to send
+\text{rise } 2:\ \text{valid } 1,\ \text{ready } 0 @@ word waits, held steady
+\text{rise } 3:\ \text{valid } 1,\ \text{ready } 1 @@ word 1 moves
+\text{rises } 4, 5:\ 1,\ 1 @@ words 2 and 3 move
+\htmlClass{new}{\text{rise } 6:\ \text{valid } 1,\ \text{ready } 0} @@ word 4 waits
+  </pre>
+  <p data-pid="681a74">Two rules keep it safe. Once valid is up, the sender keeps the same word and valid up until it moves. And the sender may not wait for ready before raising valid, because a receiver is allowed to wait for valid first; if both waited, neither would ever move.</p>
+  <p data-pid="394e81">Often the sender asks for a run of words at once. From here on, a <i>burst</i> is a run of L words, each S bytes, starting at address a. Each word is one beat, and the addresses rise by S each beat.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one burst">
+a = 1000,\ S = 4,\ L = 8 @@ start, bytes a beat, beats
+1000,\ 1004,\ \ldots,\ 1028 @@ a + kS for k from 0 to L − 1
+\htmlClass{new}{8 \times 4 = 32 \text{ bytes, in at least } 8 \text{ rises}} @@ one rise per beat at best
+  </pre>
+  <p data-pid="6c2b36">Handshake technique: <b>a word crosses between two parts at a rise of their shared clock exactly when the sender’s valid and the receiver’s ready are both 1 at that rise; the sender, once valid, holds its word until it moves, and may not wait for ready first; a burst of L beats of S bytes from address a moves the words at a, a + S, up to a + (L − 1)S, and takes L rises plus every rise on which either side was not ready.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp15.2.1</span><span class="ph understand">understand</span>Why does a word move only on a rise where both signals are up, and why must the sender not wait for the receiver before raising its own?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp153">
+  <h2 class="sthead"><span class="stno">39comp153</span>Sending a Word Upside Down</h2>
+  <p data-pid="72a02b">Every wire that changes from one word to the next fills or empties a little store of charge and warms the chip by 39comp21’s heat of one flip. Terry’s eight data wires show 0000 0000 and must next carry 1111 1101: seven of the eight would flip. So she sends the not of the word, 0000 0010, and raises a ninth wire, a flag that says “turn this over”. The receiver nots it back.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two words on eight wires">
+00000000 \to 11111101:\ 7 \text{ flips} @@ more than half
+\text{send } 00000010,\ \text{flag } 1 @@ 1 data flip, 1 flag flip
+\text{next } 11111111 \text{ against } 00000010:\ 7 @@ compare with what the wires show
+\htmlClass{new}{\text{send } 00000000,\ \text{flag stays } 1:\ 1 \text{ flip}} @@ 3 flips in all, not 8
+  </pre>
+  <p data-pid="0fe153">The count of flips is the count of 1s in the exactly-one of the old and the new (39a3), place by place. The test is against what the wires show now, which may already be turned over, not against the last word as meant.</p>
+  <p data-pid="54a667">Turn-over technique: <b>before sending a word on n wires, count the places where it differs from what the wires show; if more than half would flip, send its not and set a flag wire to 1, otherwise send it as it is with the flag at 0; the receiver nots the word when the flag is 1, and no more than half the data wires ever flip at once, plus at most the flag.</b> The worst case halves; the average saving is smaller, and shrinks as the bus widens, so wide buses are split into groups of eight, each with a flag of its own.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp15.3.1</span><span class="ph understand">understand</span>How does sending the not of a word limit the number of wires that flip, and what must the count be made against?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp154">
+  <h2 class="sthead"><span class="stno">39comp154</span>Copying a Block of Dots Through a Mask</h2>
+  <p data-pid="da52ee">Joy’s game draws Serena the cat over a striped background. Each dot of the screen is one bit, eight dots to a word. Serena’s picture comes with a mask: 1 where she is, 0 where the background should show. For each word, clear her shape out of the background with an and of the not of the mask, then put her in with an or, place by place.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one word of the screen">
+\text{screen } 10101010,\ \text{mask } 00111100 @@ stripes; her shape
+10101010 \land \lnot 00111100 = 10000010 @@ a hole where she goes
+\htmlClass{new}{10000010 \lor 00100100 = 10100110} @@ her picture put in
+  </pre>
+  <p data-pid="166cb4">To erase her, Joy copies back the background words she saved before drawing. A second way needs no saving: draw with exactly-one, screen ⊕ picture, and drawing the same again gives the screen back, since x ⊕ y ⊕ y = x (39a3). When Serena stands three dots into a word, her mask and picture are shifted right by three, and the bits that fall off the end go into the next word; the mask keeps every dot outside her shape as it was in both words.</p>
+  <p data-pid="4f8286">A machine that does this for whole rectangles lets each new dot be any table of three: the source dot, a pattern dot and the old screen dot. 39f counted the tables of three inputs: there are 2⁸ = 256, so one byte names the operation.</p>
+  <p data-pid="498458">Block-copy technique: <b>a rectangle of bits is copied onto a screen word by word, each new word a table of the source, the mask or pattern, and the old screen, done place by place; drawing over a background is screen and not mask, or picture; exactly-one draws and the same again erases; a rectangle that starts part way into a word is shifted, its overflow carried into the next word, and the mask guards every dot outside it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp15.4.1</span><span class="ph understand">understand</span>How do a mask, an and and an or draw a shape over a background without disturbing the dots around it, and how is the shape erased again?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp155">
+  <h2 class="sthead"><span class="stno">39comp155</span>One Instruction, a Whole Row of Numbers</h2>
+  <p data-pid="94b1ef">Randy brightens a row of 64 dots by adding the same amount to each, one byte a dot. 39j’s machine fetches an add for every dot: one stream of instructions, one stream of numbers. A wider register holds eight bytes side by side, and one add, cut into eight lanes with no carry between them, adds eight dots at once: one stream of instructions, many streams of numbers.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th></th><th>one stream of numbers</th><th>many streams of numbers</th></tr>
+    <tr><th>one stream of instructions</th><td>one plain processor</td><td>one instruction on a row</td></tr>
+    <tr><th>many streams of instructions</th><td>rare: several programs on one number</td><td>many cores (39comp24)</td></tr>
+  </table></div>
+  <p data-pid="443768">A row instruction has a fixed cost s to set up, whatever the row’s length. With v lanes, n numbers take about n/v turns plus s, against n turns one at a time.</p>
+  <pre class="lines" data-k="ember" data-label="this page: v = 8 lanes, setting up s = 4 turns">
+\text{speed-up} = \tfrac{n}{n/v + s} @@ a ratio
+n = 64:\ \tfrac{64}{8 + 4} \approx 5.3 @@ well short of 8
+n = 8:\ \tfrac{8}{1 + 4} = 1.6 @@ a short row gains little
+\htmlClass{new}{n \text{ large}:\ \text{close to } v} @@ the setting up is shared out
+  </pre>
+  <p data-pid="9cb9f2">Four-kinds technique: <b>a machine is sorted by one or many streams of instructions against one or many streams of numbers; an instruction that acts on a row of numbers in v lanes does n numbers in about n/v + s turns against n, a speed-up near v for long rows and little for short ones; any part of the job that will not go into rows limits the whole by 17comp5’s speed-up limit.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp15.5.1</span><span class="ph understand">understand</span>How are machines sorted by their streams of instructions and of numbers, and why does working on a whole row at once gain little on short rows?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp156">
+  <h2 class="sthead"><span class="stno">39comp156</span>Cells That Hand Numbers On</h2>
+  <p data-pid="f45601">Evita’s chip multiplies grids (27d2) with a square of small cells. Each cell holds a total. At every tick it takes a number from its left and one from above, adds their product to its total, and hands the left one on to the right and the upper one on downward. The rows of the first grid enter from the left and the columns of the second from the top, each started one tick later than the one before, so that matching pairs meet.</p>
+  <pre class="lines" data-k="ember" data-label="this page: rows 1 2, 3 4 times rows 5 6, 7 8">
+\text{tick } 1:\ c_{11} = 1 \cdot 5 = 5 @@ only the corner has both
+\text{tick } 2:\ c_{11} = 5 + 2 \cdot 7 = 19;\ c_{12} = 6;\ c_{21} = 15 @@ 
+\text{tick } 3:\ c_{12} = 22;\ c_{21} = 43;\ c_{22} = 18 @@ 
+\htmlClass{new}{\text{tick } 4:\ c_{22} = 18 + 4 \cdot 8 = 50} @@ the product, in four ticks
+  </pre>
+  <p data-pid="ec1ccf">For grids of side n the last pair reaches the far corner after 3n − 2 ticks, and each cell works on n of them, so the n³ multiply-adds of the product are spread over 3n − 2 ticks. Each number is read from memory once, at the edge, and then passed from cell to cell. That is the point: memory is slow and far (39comp1), and a neighbour is near.</p>
+  <p data-pid="a765a6">Hand-on technique: <b>lay simple cells in a row or grid, each doing one small step per tick on what it receives and passing what it received to its neighbour, with the inputs fed in at the edges, each line one tick behind the last, so that the right pairs meet; two grids of side n are multiplied in 3n − 2 ticks with each number read from memory once.</b> The design is fixed to one job, so it pays where that job is done again and again.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp15.6.1</span><span class="ph understand">understand</span>Why does a grid of cells that hand numbers to their neighbours read memory so seldom, and why must the inputs enter one tick apart?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp157">
+  <h2 class="sthead"><span class="stno">39comp157</span>Cost and Energy on Log Paper</h2>
+  <p data-pid="a8d9f2">Sarah plots the work a computer does for each unit of energy, one dot a machine, against the year it was built, on paper whose up axis is a log (17h5). From the earliest machines to about the year 2000 the dots lie close to a straight line. A straight line on that paper means equal factors in equal times (17j1), so it has a doubling time.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two points read off the fitted line">
+\text{factor } 100 \text{ in } 10.5 \text{ years} @@ 
+\text{doubling time} = \tfrac{10.5 \log 2}{\log 100} @@ 17h4: from two measurements
+\htmlClass{new}{= \tfrac{10.5 \times 0.301}{2} \approx 1.6 \text{ years}} @@ 
+  </pre>
+  <p data-pid="20f547">Plot the speed of machines against their price with both axes in logs, and a straight line has a slope that is a power. An old rule said a machine costing four times as much did sixteen times the work: the slope is log 16 over log 4, which is 2. A third rule says that each decade or so a new, smaller and cheaper kind of computer appears and sells far more.</p>
+  <p data-pid="d55df2">Fitted-line technique: <b>plot a measure of computers against the year with a log up axis, and a straight line gives a doubling time of the years between two points times log 2 over the log of their ratio; plot it against size or price with both axes in logs, and the slope is the power that links them.</b> Such a line describes the machines that were built; it is not a law of nature, and it breaks when what drove it changes: the speed-for-price power fell when cheap chips made many small machines beat one large one, and the energy line bent toward a slower doubling after about 2000, when voltages stopped falling (39comp23).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp15.7.1</span><span class="ph understand">understand</span>How is a doubling time read from a straight line on paper with a log axis, and why may such a line stop holding?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp158">
+  <h2 class="sthead"><span class="stno">39comp158</span>Moves to Watch Out For</h2>
+  <p data-pid="fbde1c">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{each instruction is one indivisible move}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; inside, a list of moves between registers, stored as rows (39comp151)
+\text{the sender waits for ready, then raises valid}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the receiver may wait for valid: both wait for ever (39comp152)
+\text{turn over when the new word has many 1s}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; count the flips against what the wires show now (39comp153)
+\text{draw a shape by or alone}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the background’s 1s show through; and with not mask first (39comp154)
+v \text{ lanes, so } v \text{ times faster on every row}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; setting up costs turns: short rows gain little (39comp155)
+\text{a straight fit, so it holds for ever}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a fitted line describes what was built, and bends (39comp157)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp15.8.1</span><span class="ph understand">understand</span>Which move above compares a new word with the wrong thing before deciding to turn it over, and what is the right comparison?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">39·comp15.9.1</span><span class="tagq">do</span>Write the rows of moves for a load and a store on the list machine, and count the bits the control memory needs for every kind of instruction.</div>
+  <div class="chq"><span class="chid">39·comp15.9.2</span><span class="tagq">make</span>Make up a run of words for a bus of a few wires, send them with and without the turn-over flag, and count the flips each way.</div>
+  <div class="chq"><span class="chid">39·comp15.9.3</span><span class="tagq">converse</span>When the receiver is always ready, the handshake moves a word on every rise the sender is valid. Decide whether a word moving on every rise means the receiver was always ready, and give a reason.</div>
+  <div class="chq"><span class="chid">39·comp15.9.4</span><span class="tagq">edge</span>Say what happens to the speed-up of a row instruction as rows grow very short and very long, and what happens to a grid of handing-on cells when the grids to be multiplied are larger than the grid of cells.</div>
+  <div class="chq"><span class="chid">39·comp15.9.5</span><span class="tagq">open</span>Lines fitted to the cost and energy of computing have bent before. Say which physical limit you would expect to bend the energy line next, and what measurement would show it first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r39comp14.html">← 39·comp14 · how does a cache decide what to keep?</a><a href="r39comp16.html">39·comp16 · how can a truth table be drawn small? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="49d255">The stored rows are <b>microcode</b>, each row a <b>microinstruction</b>, the small read-only memory the <b>control store</b>, and the step counter the <b>micro-sequencer</b>; moves between registers are <b>register transfers</b>, the shared lines a <b>bus</b>, and I the <b>instruction register</b>. Control made of fixed gates instead is <b>hardwired control</b>. The handshake is the <b>valid/ready handshake</b> of the <b>Advanced eXtensible Interface</b> (AXI), part of the <b>Advanced Microcontroller Bus Architecture</b> (AMBA); its words are <b>beats</b>, a run a <b>burst</b> with a <b>burst length</b> and <b>burst size</b>, and a chip of several processors so joined a <b>multiprocessor system on a chip</b>. Sending the not of a word is <b>bus-invert coding</b> or <b>inversion encoding</b>, in memory chips <b>data bus inversion</b>; the count of differing places is the <b>Hamming distance</b>. Copying a block through a mask is a <b>bit block transfer</b> (<b>BitBLT</b>), the machine a <b>blitter</b>, the table of three a <b>raster operation</b> (<b>ternary raster operation</b>), and the moving picture a <b>sprite</b>. The four kinds are <b>Flynn’s taxonomy</b>: <b>SISD</b>, <b>SIMD</b>, <b>MISD</b>, <b>MIMD</b>; a machine built on row instructions is a <b>vector processor</b>, and lanes in one wide register <b>SIMD within a register</b>. Cells that hand numbers on are a <b>systolic array</b>. The energy line is <b>Koomey’s law</b>, the square of price <b>Grosch’s law</b>, and the new kind each decade <b>Bell’s law of computer classes</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="1d6539">Maurice Wilkes proposed microprogramming in 1951, and IBM’s System/360 of 1964 used it across a whole family of machines. Michael Flynn sorted machines by their streams in 1966. Dan Ingalls and colleagues at Xerox PARC wrote BitBLT for the Alto in about 1975. H. T. Kung and Charles Leiserson described systolic arrays in 1978. Mircea Stan and Wayne Burleson published bus-invert coding in 1995. ARM introduced AMBA in 1996 and AXI in 2003. Herb Grosch stated his rule in the early 1950s; Gordon Bell stated his in 1972; Jonathan Koomey and colleagues published the energy line in 2011.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>41·phys5 · Can You Look Without Disturbing?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r41phys4.html">← 41·phys4 how do physicists compute with strange numbers?</a><a href="r41phys6.html">next: 41·phys6 how does one atom trade energy with light? →</a></p>
+  <div class="tags"><span class="tag vcls">quantum</span><span class="tag phys">41·phys5 · physics</span></div>
+  <h1>Can You Look Without Disturbing?</h1>
+  <p data-pid="93d2ab">Can you look without disturbing? 41·phys made a reading of a qubit a jump: it gives one answer with its square-chance and leaves the state along that answer. That sounds as if every look must disturb. This page finds looks that are gentler, partial or indirect. A photon can show that an object sits in one arm of a two-path device without ever reaching it; looking often enough holds a state still; a mark of which way can be wiped out, even afterwards; two states that overlap can be told apart as well as the overlap allows, and no better; a faint look followed by a sorting gives averages far outside the possible answers; and two alike photons at a splitter, or many photons sharing one state, measure more finely than photons sent one at a time.</p>
+  <p class="gesture" data-pid="cdf505">Write the whole state, the system and whatever records it, as one vector. Add the parts that end in the same result before squaring; parts that end in different records never add. Then ask what each reading can and cannot tell, and what it costs in runs thrown away.</p>
+</header>
+
+<section class="class step" data-step="41phys51">
+  <h2 class="sthead"><span class="stno">41phys51</span>A Look Through the Dark Exit</h2>
+  <p data-pid="190828">Claire builds a two-path device for single photons. A splitter sends each photon into two arms evenly, a second splitter joins the arms, and a detector waits at each exit. With the arms set equal, every photon leaves by one exit, the bright one; the other, the dark one, never clicks. Each splitter acts on the arm, a qubit with |0⟩ and |1⟩ for the two arms, as 41phys5’s even-spread gate G.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the empty device, then with a film in arm 1">
+G^2 = I:\ |0\rangle \to \tfrac{1}{\sqrt2}(|0\rangle + |1\rangle) \to |0\rangle @@ the dark exit |1⟩ never clicks
+\text{film in arm } 1:\ \text{taken with chance } \tfrac12 @@ the arm-1 part meets the film
+\text{else } |0\rangle \to \tfrac{1}{\sqrt2}(|0\rangle + |1\rangle) @@ the second splitter alone
+\htmlClass{new}{\text{dark exit: } \tfrac12 \cdot \tfrac12 = \tfrac14} @@ and that photon never met the film
+  </pre>
+  <p data-pid="cf1b93">Now a speck of film that one photon would mark sits in arm 1. Half the photons mark it. Of the rest, half reach the dark exit, which never clicks when the arms are free. So a click there says the film is in arm 1, and that photon did not touch it: had it reached the film, it would be gone. A quarter of all runs find the film and leave it unmarked.</p>
+  <p data-pid="0ba74b">Dark-exit technique: <b>in a two-path device set so that one exit is dark, an object that takes in any photon reaching one arm spoils the cancelling, and a photon then reaches the dark exit with chance one quarter; each such click shows the object is there with no photon having touched it.</b> The look is indirect: what is seen is the loss of a road, not anything sent along it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·phys5.1.1</span><span class="ph understand">understand</span>What does the dark-exit technique say, and why can a click at the dark exit show an object that no photon reached?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41phys52">
+  <h2 class="sthead"><span class="stno">41phys52</span>A Watched State Stays Put</h2>
+  <p data-pid="76c2b3">Jean turns a photon’s shaking from level to upright in N small steps of π/(2N), with N clear plates. Left alone, it leaves upright. After each plate she sets a level filter. Each filter passes cos² of the small angle and sets the shaking back to level (31phys6).</p>
+  <pre class="lines" data-k="ember" data-label="this page: N filters after N small turns">
+\text{pass all } N:\ \cos^{2N}\tfrac{\pi}{2N} @@ each passes cos² (31phys5)
+\approx \big(1 - \tfrac{\pi^2}{8N^2}\big)^{2N} \approx 1 - \tfrac{\pi^2}{4N} @@ cos x ≈ 1 − x²/2
+N = 10:\ 0.78;\ \ N = 50:\ 0.95 @@ 
+\htmlClass{new}{\text{checked often, it stays level}} @@ the chance heads to 1 as N grows
+  </pre>
+  <p data-pid="cd959f">Put the film to work as the filter. The photon circles N times through a turning plate and a splitter that sends upright shaking into an arm with the film and level shaking into a free arm. With no film, the turns add up and the photon leaves upright. With the film, each pass takes away the upright part, as a filter would, and the photon leaves level with chance cos²ᴺ(π/2N). A level photon says the film is there, and it was taken only with chance about π²/(4N).</p>
+  <p data-pid="40cd7b">Watched-state technique: <b>a state turned steadily in N small steps and checked after each step stays where it began with chance cos²ᴺ(θ/N) for a total turn θ, which heads to 1 as N grows; an object that takes in the turned part does the checking, so in the dark-exit device repeated N times it is found with chance near 1 and touched with chance about π²/(4N) for a quarter turn.</b> Real devices lose light at every pass, which sets how large N can usefully be.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·phys5.2.1</span><span class="ph understand">understand</span>What does the watched-state technique say, and how does checking often keep a steadily turned state from turning?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41phys53">
+  <h2 class="sthead"><span class="stno">41phys53</span>Wiping Out Which Way, Even Afterwards</h2>
+  <p data-pid="b566ff">Terry marks the arms of the two-path device: a plate in arm 1 turns the shaking upright, while arm 0 stays level. As he slides the delay φ between the arms, the bands vanish, as 31phys23 found for beams shaking at right angles. Now send one photon at a time, and write the arm and the mark as one state (41phys2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the arm and its mark, one state">
+\tfrac{1}{\sqrt2}\big(|0\rangle|\text{lv}\rangle + e^{i\varphi}|1\rangle|\text{up}\rangle\big) @@ before the second splitter
+\text{bright exit: } \tfrac12\big(|\text{lv}\rangle + e^{i\varphi}|\text{up}\rangle\big) @@ the |0⟩ part after G
+\text{chance } \tfrac14(1 + 1) = \tfrac12 @@ for every φ: no bands
+\text{mark read at } 45°:\ \tfrac14(1 + \cos\varphi) @@ along (lv + up)/√2
+\htmlClass{new}{\text{at } {-45}°:\ \tfrac14(1 - \cos\varphi)} @@ bands and anti-bands, adding to ½
+  </pre>
+  <p data-pid="b973eb">Reading the mark at 45° wipes out which arm it recorded. The photons sorted by that reading show bands, and the others the opposite bands, which add to none. Now let the mark be a second photon, the partner of an entangled pair, flown far off and read after the first has landed. The sorting still finds the bands. Nothing went back in time: the landed photons alone show no bands whatever is done to the partner (41phys4), and the bands appear only when the two lists are compared.</p>
+  <p data-pid="9d6f8e">Wiping technique: <b>a mark that records which arm a photon took, in any other system, removes the bands, since the two arms’ parts then end at right angles; reading the mark along a pair that mixes the arms sorts the photons into bands and anti-bands that add to none; the reading may come after the photon has landed, and the landed photons alone never change, so nothing is sent back.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·phys5.3.1</span><span class="ph understand">understand</span>What does the wiping technique say, and why does reading the mark late send nothing back to the landed photons?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41phys54">
+  <h2 class="sthead"><span class="stno">41phys54</span>Telling Two States Apart</h2>
+  <p data-pid="5bc610">Randy’s sender sends one photon shaking at α above level or α below, each half the time, and the receiver must say which. The two states overlap, c = |⟨ψ₊, ψ₋⟩| = cos 2α, so no reading tells them apart every time. The best single guess reads along the pair at 45° and −45°.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the best guess">
+\psi_\pm = \cos\alpha\,|0\rangle \pm \sin\alpha\,|1\rangle @@ c = cos 2α
+|\langle d_{45}, \psi_+\rangle|^2 = \tfrac12(\cos\alpha + \sin\alpha)^2 @@ say + when 45° clicks
+= \tfrac12(1 + \sin 2\alpha) @@ 
+\htmlClass{new}{\text{wrong: } \tfrac12\big(1 - \sqrt{1 - c^2}\big)} @@ sin 2α = √(1 − c²)
+\alpha = 15°:\ c = 0.866,\ \text{wrong } 0.25 @@ 
+  </pre>
+  <p data-pid="62fe42">Or never be wrong, and sometimes say “don’t know”. From here on, a <i>sorting reading</i> is a list of symmetric grids E_k with no stretch below zero that add to I; answer k comes with chance ⟨ψ, E_kψ⟩. 41phys1’s readings are the case where each E_k is one dd*. Let ψ₋⊥ be at right angles to ψ₋, and ψ₊⊥ to ψ₊.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the reading that never errs">
+E_+ = k\,\psi_-^{\perp}\psi_-^{\perp *},\ \ E_- = k\,\psi_+^{\perp}\psi_+^{\perp *} @@ “+” never said for ψ₋
+E_+ + E_- = 2k\begin{pmatrix}\sin^2\alpha & 0\\ 0 & \cos^2\alpha\end{pmatrix} @@ 
+E_? = I - E_+ - E_- \text{ needs } k \le \tfrac{1}{1 + c} @@ no stretch below zero
+\htmlClass{new}{\text{sure answer: } k\sin^2 2\alpha = 1 - c} @@ α = 15°: 0.134
+  </pre>
+  <p data-pid="6a8134">Telling-apart technique: <b>two states of overlap c, sent equally often, are told apart by one reading with error at best ½(1 − √(1 − c²)); a sorting reading with a third answer, “don’t know”, never errs and gives a sure answer with chance at best 1 − c.</b> That no reading does better than either is held in trust. A sorting reading is made by joining the photon to a second system and reading both, as 41·phys2 builds.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·phys5.4.1</span><span class="ph understand">understand</span>What does the telling-apart technique say, and what does a reading that never errs give up?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41phys55">
+  <h2 class="sthead"><span class="stno">41phys55</span>A Faint Look, Then a Sorting</h2>
+  <p data-pid="9043a5">Mike passes photons through a thin tilted plate that shifts each one sideways by g if it shakes along one line and by −g along the other: a reading A with values ±1. The shift is far less than the spot’s width σ, so one landing says almost nothing, and the average of many is g⟨A⟩. Then he keeps only the photons that pass a last filter f, set nearly crossed to the starting state i.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the pointer after the sorting">
+\textstyle\sum_a \langle a, i\rangle\,|a\rangle\,\phi(x - ga) @@ each value shifts the spot by ga
+\to \textstyle\sum_a \langle f, a\rangle\langle a, i\rangle\,\phi(x - ga) @@ keep the runs that pass f
+\approx \langle f, i\rangle\big(\phi(x) - gA_w\phi^{\prime}(x)\big) @@ φ(x − ga) ≈ φ − gaφ′, g far below σ
+\htmlClass{new}{\approx \langle f, i\rangle\,\phi(x - gA_w),\ \ A_w = \tfrac{\langle f, Ai\rangle}{\langle f, i\rangle}} @@ A_w real
+  </pre>
+  <p data-pid="810ebb">Take i = (|0⟩ + |1⟩)/√2, f = cos β|0⟩ − sin β|1⟩ and A = Z, with Z|0⟩ = |0⟩ and Z|1⟩ = −|1⟩.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s numbers">
+A_w = \tfrac{\cos\beta + \sin\beta}{\cos\beta - \sin\beta} @@ 
+\beta = 40°:\ A_w \approx \tfrac{1.409}{0.123} \approx 11.4 @@ the values are only ±1
+\htmlClass{new}{\text{kept: } \tfrac12(\cos\beta - \sin\beta)^2 \approx 0.0076} @@ fewer than one run in a hundred
+  </pre>
+  <p data-pid="8dc64f">Faint-look technique: <b>a reading coupled so faintly that its pointer moves far less than its own width, followed by keeping only the runs that end in a chosen state f, moves the kept pointers on average by g times A_w = ⟨f, Ai⟩/⟨f, i⟩, which can lie far outside the reading’s values when f is nearly at right angles to i; the price is that only |⟨f, i⟩|² of the runs are kept.</b> A shift of eleven is not one photon’s value; it is an average over a sorted crowd, and it magnifies a tiny tilt so that it can be seen above other noise.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·phys5.5.1</span><span class="ph understand">understand</span>What does the faint-look technique say, and why is a pointer shift far outside the possible values not a value any single run had?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41phys56">
+  <h2 class="sthead"><span class="stno">41phys56</span>Two Photons Leave Together</h2>
+  <p data-pid="52d614">Sarah sends two photons, made together in a crystal (41phys), into the two inputs of an even splitter at the same moment, alike in colour, shaking and timing, with a detector at each exit. Two balls would leave by different exits half the time. The photons almost never do. Delay one, and the joint clicks come back: a dip, as wide as a photon is long in time.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one photon at each exit">
+\text{both pass, or both bounce} @@ two roads to one result
+tt^{\prime} + rr^{\prime} @@ add before squaring (41phys1); r′ = −r (32phys51)
+= \tfrac{1}{\sqrt2}\cdot\tfrac{1}{\sqrt2} - \tfrac{1}{\sqrt2}\cdot\tfrac{1}{\sqrt2} = 0 @@ an even splitter
+\htmlClass{new}{\text{both leave by one exit}} @@ the dip in joint clicks
+  </pre>
+  <p data-pid="e8ffa4">The two roads add only because they end in the same state, and that needs the photons alike. Photons that differ in colour, shaking or arrival by more than their own length end in different states, the roads’ chances add, and the joint clicks come half the time. So the depth of the dip measures how alike two photons are, which is checked before photons from two sources are used together as qubits.</p>
+  <p data-pid="b3c958">Leave-together technique: <b>two alike photons entering the two inputs of an even splitter at once leave by the same exit, since the two roads to one photon at each exit, both passing and both bouncing, cancel; any difference that tells the photons apart brings the joint clicks back toward one half, so the dip in joint clicks against delay is as wide as the photons are long and as deep as they are alike.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·phys5.6.1</span><span class="ph understand">understand</span>What does the leave-together technique say, and why must the photons be alike for the dip to appear?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41phys57">
+  <h2 class="sthead"><span class="stno">41phys57</span>Finer Than Counting Allows</h2>
+  <p data-pid="4b1fa3">Joy measures a small delay φ between the arms with N photons sent one at a time. Each lands in the bright exit with chance P = (1 + cos φ)/2, a coin. Her estimate of φ wanders as the share of N coins does (30q1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: photons one at a time">
+\Delta P = \sqrt{P(1 - P)/N} @@ the spread of a share
+|dP/d\varphi| = \tfrac12|\sin\varphi| = \sqrt{P(1 - P)} @@ 
+\htmlClass{new}{\Delta\varphi = \tfrac{\Delta P}{|dP/d\varphi|} = \tfrac{1}{\sqrt N}} @@ the counting floor
+  </pre>
+  <p data-pid="d2fb29">Now put all N photons in one state: all in arm 0, or all in arm 1. The second part takes up the delay N times. Read at the end by a test that sees both parts together, its bands are N times finer, as N slits make lines N times narrower (32phys4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: N photons sharing one state">
+\tfrac{1}{\sqrt2}\big(|N, 0\rangle + e^{iN\varphi}|0, N\rangle\big) @@ all in one arm or all in the other
+P = \tfrac12(1 + \cos N\varphi) @@ 
+\htmlClass{new}{\Delta\varphi = \tfrac1N} @@ against 1/√N
+  </pre>
+  <p data-pid="9e1bb0">Shared-state technique: <b>N independent photons measure a delay with spread 1/√N, the counting floor; N photons sharing one state that is all in one arm or all in the other pick up the delay N times and can reach a spread of 1/N, and no state of N photons does better.</b> Such states are frail: losing any one photon tells which arm all of them took, and the bands vanish (footing 3). The best made so far hold a few photons; large instruments that listen for space bending (29now) squeeze the noise of ordinary light instead.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·phys5.7.1</span><span class="ph understand">understand</span>What does the shared-state technique say, and why is the gain over photons sent one at a time hard to keep?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41phys58">
+  <h2 class="sthead"><span class="stno">41phys58</span>Moves to Watch Out For</h2>
+  <p data-pid="53423d">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{dark-exit click: the photon went through the film}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; had it reached the film it would be gone; the click means its road was blocked (41phys51)
+\text{reading the mark late moves the landed photons}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the landed photons alone show no bands; bands appear only on comparing lists (41phys53)
+\text{overlapping states told apart every time}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; error at least ½(1 − √(1 − c²)), or a “don’t know” (41phys54)
+A_w = 11.4, \text{ so one photon had the value } 11.4\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each run has ±1; A_w is the average of a sorted crowd (41phys55)
+\text{two alike photons split half the time}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the two roads cancel: they leave together (41phys56)
+N \text{ photons one at a time: spread } 1/N\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; independent photons reach only 1/√N; 1/N needs one shared state (41phys57)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·phys5.8.1</span><span class="ph understand">understand</span>Which move above reads an average over a sorted crowd as the value of a single run, and what does each run actually give?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">41·phys5.9.1</span><span class="tagq">do</span>Choose two states of a qubit with a chosen overlap, and find the error of the best single guess and the chance of a sure answer of the reading that never errs; check that the second is never more than one less the first doubled.</div>
+  <div class="chq"><span class="chid">41·phys5.9.2</span><span class="tagq">make</span>Make up a starting state, a final state and a reading of a qubit for which the faint-look average is a negative number of a size far above the largest value, and find what share of runs is kept.</div>
+  <div class="chq"><span class="chid">41·phys5.9.3</span><span class="tagq">converse</span>Alike photons at an even splitter leave together. Decide whether photons that always leave together must be alike, and say what else could make the joint clicks vanish.</div>
+  <div class="chq"><span class="chid">41·phys5.9.4</span><span class="tagq">edge</span>Find what the watched-state technique gives when the number of checks is one, and what happens to the dark-exit device when the object takes in only a share of the light that reaches it.</div>
+  <div class="chq"><span class="chid">41·phys5.9.5</span><span class="tagq">open</span>Shared states can beat the counting floor, but losses destroy the gain. Say what is known about how much of the gain survives a given loss, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r41phys4.html">← 41·phys4 · how do physicists compute with strange numbers?</a><a href="r41phys6.html">41·phys6 · how does one atom trade energy with light? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="716884">Finding an object by the dark exit is <b>interaction-free measurement</b>, first set as the <b>Elitzur-Vaidman tester</b>, in a <b>Mach-Zehnder interferometer</b>; the watched state is the <b>quantum Zeno effect</b>, the watched-pot effect, and its use to find an object nearly every time is <b>high-efficiency interaction-free measurement</b>. Wiping out which way is the <b>quantum eraser</b>, and doing it after the landing the <b>delayed-choice quantum eraser</b>; the general idea of choosing late is <b>Wheeler’s delayed-choice experiment</b>. Telling states apart is <b>quantum state discrimination</b>; the best guess is the <b>Helstrom measurement</b> and its error the <b>Helstrom bound</b>; the reading that never errs is <b>unambiguous state discrimination</b>, and its bound 1 − c the <b>Ivanovic-Dieks-Peres limit</b>. A sorting reading is a <b>positive operator-valued measure</b> (POVM), and making it by joining a second system is <b>Naimark’s dilation</b>. The faint look is a <b>weak measurement</b>, the keeping of runs <b>postselection</b>, and A_w the <b>weak value</b>; its use to magnify a tilt is <b>weak-value amplification</b>. Two photons leaving together is the <b>Hong-Ou-Mandel effect</b> and its dip the <b>HOM dip</b>. The counting floor is the <b>shot-noise limit</b> or <b>standard quantum limit</b>, the floor 1/N the <b>Heisenberg limit</b>, the shared state a <b>NOON state</b>, its finer bands <b>super-resolution</b>, and the light with squeezed noise <b>squeezed light</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="e5240c">Mauritius Renninger argued in 1960 that the absence of a click is a reading. Avshalom Elitzur and Lev Vaidman set out the dark-exit test in 1993, and Paul Kwiat, Harald Weinfurter, Thomas Herzog, Anton Zeilinger and Mark Kasevich did it in 1995, with the repeated version soon after. Baidyanath Misra and George Sudarshan named the watched state after Zeno in 1977, and Wayne Itano and others saw it with trapped ions in 1990. John Wheeler set the delayed choice in 1978; Marlan Scully and Kai Drühl proposed the eraser in 1982, and Yoon-Ho Kim and others did the delayed-choice eraser in 1999. Carl Helstrom found the best guess in the late 1960s; Igor Ivanovic, Dennis Dieks and Asher Peres found the reading that never errs in 1987 and 1988. Yakir Aharonov, David Albert and Lev Vaidman defined the weak value in 1988; Onur Hosten and Paul Kwiat used it to see a tiny shift of light in 2008. Chung Ki Hong, Zhe Yu Ou and Leonard Mandel saw two photons leave together in 1987.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

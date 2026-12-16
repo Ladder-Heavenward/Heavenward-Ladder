@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>43·crypt4 · What Other Locks Can Be Built on a Clock?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r43crypt3.html">← 43·crypt3 why must number-clock keys be made with care?</a><a href="r43crypt5.html">next: 43·crypt5 can strangers play fair over a phone line? →</a></p>
+  <div class="tags"><span class="tag vcls">modern ciphers</span><span class="tag crypt">43·crypt4 · cryptography</span></div>
+  <h1>What Other Locks Can Be Built on a Clock?</h1>
+  <p data-pid="0dc339">What other locks can be built on a clock? 43o built one lock from powers on the clock of pq, and 43r let two strangers agree a secret with powers on a prime clock. The same few facts build many more. Powers commute, so a box can be locked twice and unlocked in either order, and a message can cross with no key shared at all. Squaring in a row has no shortcut for anyone without the count of units, so a message can be sealed until a fixed amount of work is done. A product of small primes can be read back by trial division, and a message in an exponent can be read back by a small log, so locks can be built that add under the lock. A check value can make a lock refuse to open once it is changed. Square roots on the clock of pq let a lock be made for a name instead of a printed key. And one lock made of matrices shows how a clever lock falls when its key solves straight equations. This page reads each with 43d3’s exponent clock, 43f2’s square test, 43c2’s remainder pairs, 43r’s clock logs and 27crypt’s matrices.</p>
+  <p class="gesture" data-pid="30d5ed">Ask what the hidden key does to the arithmetic, and what a listener can do with what is printed. A lock is good when the holder of the key has a shortcut, such as an undo on the clock of p − 1, a count of units, a root or a log that is small, and everyone else is left with a search or a long chain of squarings. A lock is bad when what is printed pins the key down by equations a listener can solve.</p>
+</header>
+
+<section class="class step" data-step="43crypt41">
+  <h2 class="sthead"><span class="stno">43crypt41</span>Locked Twice, Opened in Either Order</h2>
+  <p data-pid="dc4029">Mike wants to send Jean a note in a box. They share no key. Mike puts on his padlock and posts the box. Jean adds her own padlock and posts it back. Mike takes his off and posts it again. Jean takes hers off and reads. The box was never unlocked on the way, and no key travelled.</p>
+  <p data-pid="0efb4b">Powers on a prime clock act like padlocks. Mike picks a power a that shares nothing with p − 1, and its undo a′ on the clock of p − 1 (43b2). Jean does the same with b and b′. By the exponent-clock technique (43d3), raising to a and then to a′ gives back every unit, and powers commute: (mᵃ)ᵇ = (mᵇ)ᵃ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a note crosses the clock of 23">
+a = 5,\ a\prime = 9;\ \ b = 7,\ b\prime = 19 @@ 5·9 = 45 and 7·19 = 133 are 1 on the clock of 22
+m = 10:\ \ 10^5 \equiv 19 @@ Mike locks
+19^7 \equiv 15 @@ Jean adds her lock
+15^9 \equiv 14 @@ Mike takes his off
+\htmlClass{new}{14^{19} \equiv 10 = m} @@ Jean takes hers off
+  </pre>
+  <p data-pid="0ddb8c">A listener sees 19, 15 and 14. To get a from 10⁵ ≡ 19 is a clock log (43r1), and so is every road from the three numbers back to m that anyone knows. Nothing here shows Jean that the box came from Mike: a listener who can change what is posted plays Jean to Mike, as in 43r4.</p>
+  <p data-pid="cb8508">Three-pass technique: <b>on the clock of a prime p, each side picks a power that shares nothing with p − 1 and its undo on the clock of p − 1; the sender raises m to her power, the receiver raises that to his, the sender raises the result to her undo, and the receiver to his, so m arrives with no key shared, because powers on a clock commute; a listener who sees the three passes must take a clock log to follow.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·crypt4.1.1</span><span class="ph understand">understand</span>Why does a message locked by two commuting powers come out whole when the locks are taken off in the other order, and what does a listener need to follow it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43crypt42">
+  <h2 class="sthead"><span class="stno">43crypt42</span>Sealed Until the Work Is Done</h2>
+  <p data-pid="b2c080">Sarah wants to seal a note so that it can be read in about a year, and not before, with nobody trusted to hold it. She hides its key behind a chain of squarings. Each squaring needs the result of the one before, so no number of machines working side by side can do them faster than one machine doing them in turn.</p>
+  <p data-pid="82b21b">She takes n = pq and a count t. The key is masked by 2 raised to 2ᵗ on the clock of n. Anyone can reach that hour by squaring 2 t times. Sarah has a shortcut: she knows the count of units c = (p − 1)(q − 1), so she cuts the exponent 2ᵗ on the clock of c first (43d3), and then needs only one power by square-and-multiply (43n1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: n = 11 · 23 = 253, t = 10">
+c = 10 \cdot 22 = 220 @@ Sarah’s count
+2^{10} = 1024 \equiv 144 \pmod{220} @@ the exponent cut first
+2^{144} \equiv 71 \pmod{253} @@ one power: Sarah’s shortcut
+2,\ 4,\ 16,\ 3,\ 9,\ 81,\ 236,\ 36,\ 31,\ 202,\ 71 @@ everyone else: ten squarings
+\htmlClass{new}{\text{key } 100 \text{ is sent as } 100 + 71 = 171} @@ opened by whoever reaches 71
+  </pre>
+  <p data-pid="6221b8">For a real seal t is in the many millions of millions, and n has hundreds of digits, so nobody can find c by splitting n (43o3). Sarah sets t by how many squarings the fastest machine does in a second. Whether some road avoids the squarings without c is not known.</p>
+  <p data-pid="7cc346">Sealed-squarings technique: <b>to seal a key for a set amount of work, take n = pq and a count t and publish the key plus 2 to the power 2ᵗ on the clock of n; the maker reaches that hour at once by cutting 2ᵗ on the clock of (p − 1)(q − 1), and everyone else by t squarings in a row, each needing the last, so more machines do not speed the opening.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·crypt4.2.1</span><span class="ph understand">understand</span>Why can the maker of a sealed squaring chain open it at once, and why does sharing the squarings among many machines not help anyone else?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43crypt43">
+  <h2 class="sthead"><span class="stno">43crypt43</span>Small Primes Read Back by Trial Division</h2>
+  <p data-pid="e44260">Terry sends Joy a row of bits. Joy has chosen a prime p and a few small primes whose product is less than p. Each bit says whether its small prime is in a product. If Joy could see the product itself, she would read the bits by trial division (43p1), and so would everyone. So she hides each small prime behind a power.</p>
+  <p data-pid="1af026">Joy picks s sharing nothing with p − 1 and its undo s′ on the clock of p − 1. She prints vᵢ = pᵢ to the power s′. Terry multiplies the vᵢ whose bits are 1. Joy raises his product to s, which takes every s′ off at once (43d3), and the true product of the small primes comes back, because it is less than p and so never went round the clock.</p>
+  <pre class="lines" data-k="ember" data-label="this page: p = 211, small primes 2, 3, 5, 7">
+2 \cdot 3 \cdot 5 \cdot 7 = 210 < 211 @@ the product never goes round
+s = 11,\ s\prime = 191:\ \ 11 \cdot 191 = 2101 \equiv 1 \pmod{210} @@ Joy’s pair
+v = 2^{191}, 3^{191}, 5^{191}, 7^{191} \equiv 202, 92, 87, 72 @@ printed
+\text{bits } 1011:\ \ 202 \cdot 87 \cdot 72 \equiv 172 @@ Terry sends 172
+172^{11} \equiv 70 = 2 \cdot 5 \cdot 7 @@ Joy’s trial division
+\htmlClass{new}{\text{bits } 1, 0, 1, 1} @@ no 3 in the product
+  </pre>
+  <p data-pid="8852b8">A listener holds 172 and the printed numbers, and must find which of them multiply to 172 on the clock: a search over all rows of bits. Real locks of this kind use hundreds of small primes and a prime of many hundred digits.</p>
+  <p data-pid="002210">Small-primes technique: <b>choose small primes whose product is less than a prime p, a power s sharing nothing with p − 1 and its undo s′, and print each small prime raised to s′; a row of bits is sent as the product of the printed numbers it picks, and the holder of s raises the product to s, gets back the true product of small primes, and reads the bits by trial division.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·crypt4.3.1</span><span class="ph understand">understand</span>Why must the product of all the small primes stay below the prime, and how does one power take every printed power off at once?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43crypt44">
+  <h2 class="sthead"><span class="stno">43crypt44</span>A Message in the Exponent, Added Under the Lock</h2>
+  <p data-pid="e7dee2">Gomez and Finn are at training class. Each trainer sends Joy a locked count of tricks learned this week, and the office multiplies the two locked counts without opening either. Joy opens only the product, and reads the sum. The lock hides the count in an exponent, and the product of two powers of one hour adds their exponents (4g).</p>
+  <p data-pid="6e908a">Joy takes n = pq with a small prime r dividing p − 1 and sharing nothing with (p − 1)/r or with q − 1. She prints n and an hour y whose power by c/r is not 1, where c is the count of units. A count m below r is locked as yᵐuʳ, with u a fresh unit chosen at random each time. Raising to c/r kills uʳ, since u to the c is 1 (43d3), and leaves x to the m, where x is y to the c/r. Joy finds m by a small log: a list of r powers of x (43r1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: n = 7 · 11 = 77, r = 3, c = 60">
+y = 2:\ \ x = 2^{20} \equiv 67;\ \ x^0, x^1, x^2 \equiv 1, 67, 23 @@ Joy’s little list
+m = 1,\ u = 5:\ \ 2 \cdot 5^3 \equiv 19 @@ one trainer’s lock
+m = 1,\ u = 4:\ \ 2 \cdot 4^3 \equiv 51 @@ the other’s
+19^{20} \equiv 67 = x^1 @@ each opens to 1
+19 \cdot 51 \equiv 45,\ \ 45^{20} \equiv 23 = x^2 @@ the product opens to 2
+\htmlClass{new}{y^{m_1}u_1^{\,r} \cdot y^{m_2}u_2^{\,r} = y^{m_1 + m_2}(u_1u_2)^r} @@ a sum under the lock
+  </pre>
+  <p data-pid="6f27dc">The sum is read on the clock of r, so real locks take r large, and then the small log is found by 43r3’s steps and strides, or by 43r4’s split when r is a product of small primes. The fresh u makes the same count lock to a different hour each time, so a listener cannot lock a guess and compare (43o5).</p>
+  <p data-pid="f0d384">Exponent-lock technique: <b>with n = pq, r a prime dividing p − 1 and c the count of units, lock m below r as yᵐuʳ with u fresh each time; raising to c/r takes off uʳ and leaves x to the m, read by a small log; and the product of two locks is a lock of the sum of their messages on the clock of r, so sums are made without opening.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·crypt4.4.1</span><span class="ph understand">understand</span>Why does raising a lock of this kind to the count of units over the small prime leave only a power of one fixed hour, and why does multiplying two locks add their messages?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43crypt45">
+  <h2 class="sthead"><span class="stno">43crypt45</span>A Check That Refuses a Changed Lock</h2>
+  <p data-pid="b69b00">Randy locks a note to Claire with 43r2’s hours: she printed A = gᵃ, and he sends gᵏ and m · Aᵏ for a fresh k. She unlocks by dividing by (gᵏ)ᵃ. A listener cannot read m, but she can change it without reading it: doubling the second number doubles the note Claire reads.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s clock, p = 23, g = 5, a = 6, A = 8">
+m = 10,\ k = 3:\ \ (5^3, 10 \cdot 8^3) \equiv (10, 14) @@ Randy’s lock
+14 \div 10^6 \equiv 14 \div 6 \equiv 14 \cdot 4 \equiv 10 @@ Claire opens it
+\htmlClass{new}{(10, 2 \cdot 14) \equiv (10, 5):\ \ 5 \cdot 4 \equiv 20} @@ changed: twice the note
+  </pre>
+  <p data-pid="14c301">So Claire prints more: two hours g₁ and g₂, and c, d and h built from five secret powers. Randy adds a check value v that only someone who chose k can make, and that ties all the parts together through a fingerprint α of them (22crypt). Claire works the check with her secret powers before she opens anything, and refuses on a mismatch.</p>
+  <pre class="lines" data-k="ember" data-label="the check, in letters">
+c = g_1^{x_1}g_2^{x_2},\ \ d = g_1^{y_1}g_2^{y_2},\ \ h = g_1^{z} @@ printed
+u_1 = g_1^{k},\ u_2 = g_2^{k},\ e = h^{k}m @@ the lock
+\alpha = F(u_1, u_2, e),\ \ v = c^{k}d^{k\alpha} @@ the check value
+u_1^{x_1}u_2^{x_2} = g_1^{kx_1}g_2^{kx_2} = c^{k} @@ and likewise for d
+\htmlClass{new}{u_1^{x_1 + y_1\alpha}\,u_2^{x_2 + y_2\alpha} = v\,?} @@ Claire’s test, then m = e ÷ u₁ᶻ
+  </pre>
+  <p data-pid="7ef617">Change any part and α changes, so the old v no longer fits, and making a new one needs k. That nobody without the secret powers can make a passing check rests on a guess a little stronger than 43r2’s: that g to the ab cannot even be told from a random hour. The proof uses 41crypt’s games and is longer than this page.</p>
+  <p data-pid="56555e">Check-value technique: <b>a lock that can be changed without being read is made to refuse changes by sending, with it, a check value that ties all its parts together through a fingerprint and that only the maker of the lock could compute; the holder works the check with her secret powers before opening, and refuses any lock that fails.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·crypt4.5.1</span><span class="ph understand">understand</span>Why can a power lock of this kind be changed without being read, and how does a check value tied to all the parts make the holder refuse a changed one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43crypt46">
+  <h2 class="sthead"><span class="stno">43crypt46</span>A Lock for a Name</h2>
+  <p data-pid="2a155f">Claire wants to send Randy a secret before he has printed any key. A key centre holds two primes p and q, both 3 more than a multiple of 4, and prints only n = pq. Randy’s name, run through a fingerprint, gives an hour a of the clock of n. The centre, knowing p and q, finds a square root r of a or of −a and gives it to Randy alone. Without p and q, finding a root is as hard as splitting n (43comp2).</p>
+  <p data-pid="d1ccec">From here on, the <i>pair sign</i> of an hour b is its square sign on the clock of p times its square sign on the clock of q (43f2). The swapping of 43f5 carries over to this product, so Claire finds a pair sign from n alone, as quickly as a gcd; we take that carrying on trust here. Claire sends one bit as a sign, +1 or −1. She picks t whose pair sign is her bit and sends s = t + a/t.</p>
+  <pre class="lines" data-k="ember" data-label="this page: n = 77, a = 23, Randy’s root r = 10">
+10^2 = 100 \equiv 23 @@ the centre’s root
+s + 2r = \tfrac{t^2 + 2rt + r^2}{t} = t\Big(\tfrac{t + r}{t}\Big)^{2} @@ r² = a
+\text{bit } {+1}:\ t = 6,\ s = 6 + 23 \cdot 13 \equiv 74 @@ 6 · 13 = 78 ≡ 1
+s + 2r \equiv 94 \equiv 17:\ \ \text{pair sign } (-1)(-1) = +1 @@ 17 is 3 on the clock of 7, 6 on that of 11
+\text{bit } {-1}:\ t = 2,\ s \equiv 52,\ s + 2r \equiv 72 @@ 
+\htmlClass{new}{72:\ \text{pair sign } (+1)(-1) = -1} @@ Randy reads the bit
+  </pre>
+  <p data-pid="97f7cc">Claire cannot tell whether Randy’s root is of a or of −a, since both have pair sign +1. So she sends a second value, made the same way with −a, and Randy reads the one that matches his root. Each bit costs two numbers as long as n, which makes this lock slow for long notes; it is used to send a short key.</p>
+  <p data-pid="5a123e">Name-lock technique: <b>a key centre that knows n = pq gives the holder of a name a square root r of the name’s hour a; a sender sends a bit as the pair sign of t, by sending t + a/t, and the holder reads it as the pair sign of t + a/t + 2r, which equals the pair sign of t because the two differ by a square.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·crypt4.6.1</span><span class="ph understand">understand</span>Why does adding twice the root to the sent value give back the pair sign of the hidden choice, and why must the sender send a second value?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43crypt47">
+  <h2 class="sthead"><span class="stno">43crypt47</span>A Lock of Matrices, and Its Break</h2>
+  <p data-pid="719ea2">Evita wants a lock faster than big powers. Two-by-two matrices on the clock of n = pq multiply in eight products of hours, and 27crypt showed that matrices on a clock lock letters. Matrices need not commute, which looks like a strength. She keeps a matrix χ hidden, and prints α, β = χ⁻¹α⁻¹χ and γ = χʳ, with α and χ chosen so that they do not commute.</p>
+  <pre class="lines" data-k="ember" data-label="lock and unlock, in letters">
+\delta = \gamma^{s},\ \ \varepsilon = \delta^{-1}\alpha\,\delta,\ \ \kappa = \delta^{-1}\beta\,\delta @@ s fresh
+\text{send } \varepsilon \text{ and } \mu\prime = \kappa\,\mu\,\kappa @@ μ the message, as a matrix
+\lambda = \chi^{-1}\varepsilon\,\chi = \delta^{-1}\chi^{-1}\alpha\,\chi\,\delta @@ δ is a power of χ, so they commute
+= \delta^{-1}\beta^{-1}\delta = \kappa^{-1} @@ β⁻¹ = χ⁻¹αχ
+\htmlClass{new}{\lambda\,\mu\prime\,\lambda = \mu} @@ Evita unlocks
+  </pre>
+  <p data-pid="98974e">The break. The hidden χ obeys two conditions a listener can write down: it commutes with γ, and χβ = α⁻¹χ. Each is a straight equation in the four entries of an unknown matrix X, and the matrices that commute with γ, when γ is not a multiple of I, are the xI + yγ. Putting that into α⁻¹X = Xβ gives a straight equation in x and y, solved by 43b’s undo. Any answer is tχ for some hour t, and tχ unlocks as well as χ, since t cancels in (tχ)⁻¹ε(tχ).</p>
+<div class="eqline c6" data-tex="X = xI + y\gamma,\ \ \alpha^{-1}X = X\beta \Rightarrow X = t\chi"></div>
+  <p data-pid="1cd4be">Straight-equation technique: <b>a lock whose hidden key is fixed, up to a multiple that does no harm, by straight equations in what is printed is broken by solving those equations, however clever the arithmetic around it; a lock must rest on a problem with no straight route, such as a clock log or splitting n.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·crypt4.7.1</span><span class="ph understand">understand</span>Why is a hidden key that obeys straight equations in the printed numbers no key at all, and why does a multiple of the key unlock as well?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43crypt48">
+  <h2 class="sthead"><span class="stno">43crypt48</span>Moves to Watch Out For</h2>
+  <p data-pid="cb0e64">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{three passes adding keys without carry}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the three passes added together cancel both keys and show m: the locks must be powers (43crypt41)
+a\prime \text{ the undo of } a \text{ on the clock of } p\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; exponents live on the clock of p − 1, so the undo is taken there (43crypt41)
+\text{a thousand machines open the seal a thousand times faster}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; each squaring needs the one before, so the chain runs in turn (43crypt42)
+\text{small primes with a product above } p\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the product goes round the clock and trial division reads the wrong primes (43crypt43)
+\text{the same count always locks to the same hour}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a fresh u each time, or a listener locks a guess and compares (43crypt44)
+\text{matrices do not commute, so the key is hard to find}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; straight equations in what is printed give a multiple of the key, and that unlocks (43crypt47)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·crypt4.8.1</span><span class="ph understand">understand</span>Which move above trusts that a lock is hard because its arithmetic looks unusual, and what does a listener solve to undo it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">43·crypt4.9.1</span><span class="tagq">do</span>Choose a small prime clock and two powers with their undos, send a message by three passes, and list what a listener sees at each pass.</div>
+  <div class="chq"><span class="chid">43·crypt4.9.2</span><span class="tagq">make</span>Make a lock that hides a row of bits in a product of small primes, choose a prime, a power and its undo, lock a row and read it back by trial division.</div>
+  <div class="chq"><span class="chid">43·crypt4.9.3</span><span class="tagq">converse</span>A lock that adds under the lock lets anyone add to a locked message without reading it. Decide whether a lock that refuses changed messages can also add under the lock, and give a reason.</div>
+  <div class="chq"><span class="chid">43·crypt4.9.4</span><span class="tagq">edge</span>Say what goes wrong with a sealed squaring chain if the maker’s modulus is a prime instead of a product of two primes, and what goes wrong if the count of squarings is small.</div>
+  <div class="chq"><span class="chid">43·crypt4.9.5</span><span class="tagq">open</span>Nobody knows whether a sealed squaring chain can be opened faster than by squaring in turn without the count of units. Say what such a shortcut would have to do, and what you would try first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r43crypt3.html">← 43·crypt3 · why must number-clock keys be made with care?</a><a href="r43crypt5.html">43·crypt5 · can strangers play fair over a phone line? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="290e23">The padlocked box is the <b>three-pass protocol</b>, and with powers on a prime clock it is <b>Shamir’s no-key protocol</b>, also the <b>Massey-Omura cryptosystem</b> when the clock is a finite field of the form 2ᵏ. Locks with this property are <b>commutative encryption</b>. The sealed chain of squarings is a <b>time-lock puzzle</b>, and the work that cannot be shared among machines is <b>inherently sequential</b> computation; its relative is the <b>verifiable delay function</b>. The lock read back by trial division is the <b>Naccache-Stern knapsack cryptosystem</b>. The lock with the message in the exponent is <b>Benaloh’s cryptosystem</b>, and its relatives are the <b>Naccache-Stern</b> higher-residue scheme, the <b>Okamoto-Uchiyama</b>, <b>Schmidt-Samoa</b> and <b>Damgård-Jurik</b> cryptosystems and the <b>Paillier cryptosystem</b>; adding under the lock is <b>additively homomorphic encryption</b>, and r is the <b>block size</b>. The lock of 43r2’s hours is <b>ElGamal encryption</b>; a lock that can be changed without being read is <b>malleable</b>, and the lock with a check value is the <b>Cramer-Shoup cryptosystem</b>, secure against <b>adaptive chosen-ciphertext attack</b> under the <b>decisional Diffie-Hellman assumption</b>. A lock for a name is <b>identity-based encryption</b>, the key centre the <b>private key generator</b>, and this one is the <b>Cocks IBE scheme</b>; the pair sign is the <b>Jacobi symbol</b>, and its swapping is <b>quadratic reciprocity for the Jacobi symbol</b>. The lock of matrices is the <b>Cayley-Purser algorithm</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="e42d83">Adi Shamir devised the three-pass protocol around 1980; James Massey and Jim Omura gave their version in 1982. Timothy May described sealing messages for a time in 1993, and Ronald Rivest, Adi Shamir and David Wagner gave the squaring chain in 1996; Rivest set a public chain of this kind in 1999, meant to take about thirty five years, and it was opened in 2019. Josh Benaloh gave his lock in 1994. David Naccache and Jacques Stern gave the knapsack lock in 1997 and the higher-residue lock in 1998, the year Tatsuaki Okamoto and Shigenori Uchiyama gave theirs. Pascal Paillier published his in 1999, Ivan Damgård and Mads Jurik theirs in 2001, and Katja Schmidt-Samoa hers in 2006. Taher ElGamal published his lock in 1985, and Ronald Cramer and Victor Shoup the check-value lock in 1998. Adi Shamir asked for locks keyed to names in 1984; Clifford Cocks gave the square-root lock in 2001. Sarah Flannery built the matrix lock from an idea of Michael Purser in 1998 and 1999, and herself showed the straight-equation break.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

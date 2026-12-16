@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>45·math · How Are Polynomial Systems Sorted and Solved?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r45comp.html">← 45·comp can a qubit be protected without being looked at?</a><a href="r45math2.html">next: 45·math2 how many tangents, flexes and crossings does a curve have? →</a></p>
+  <div class="tags"><span class="tag vcls">algebra</span><span class="tag math">45·math · mathematics</span></div>
+  <h1>How Are Polynomial Systems Sorted and Solved?</h1>
+  <p data-pid="cdf4c6">How are polynomial systems sorted and solved? Rung 45 reads a shape in its ideal, splits it into whole pieces, and divides with several letters by a good set of makers. This page solves a system one new letter at a time, splitting the work wherever a top coefficient might be 0; looks at a ring near one prime, where everything outside it can be divided by; counts the makers an ideal needs near a point by a space of values; splits an ideal the way 12 splits into 4 and 3; counts the terms that survive an ideal degree by degree and reads dimension and degree from the count; and follows the ties among makers, and the ties among those, to a chain that stops.</p>
+  <p class="gesture" data-pid="23a775">Sort before solving. Put a system in an order where each equation brings one new letter, split the cases a division cannot see, and look near one point at a time, where everything not zero there can be divided by. Then count: the terms that survive an ideal, degree by degree, and the ties among its makers, step by step, give one storing function (23j), and dimension, degree and the points two curves share are read off it.</p>
+</header>
+
+<section class="class step" data-step="45math1">
+  <h2 class="sthead"><span class="stno">45math1</span>One New Letter at a Time</h2>
+  <p data-pid="82fbdc">Evita marks a round flower bed whose edge is x² + y² = 2y, the circle of radius 1 about (0, 1). Two straight paths cross the garden, one along x = 0 and one along y = 1, together x(y − 1) = 0. Where do the paths cut the edge of the bed?</p>
+  <p data-pid="4ff7a5">Aim for equations in which the first has x alone and the next brings in y. Read both polynomials in y, with coefficients in x. The paths’ polynomial xy − x has top coefficient x in y. Multiply the circle’s polynomial by that top as often as needed, so that dividing by xy − x leaves no fraction, as in 45h1’s division.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bed and the paths">
+x^2(y^2 - 2y + x^2) @@ multiply by the top, twice
+= (xy - x)^2 + x^2(x^2 - 1) @@ a remainder free of y
+x \ne 0:\ \ y = 1,\ \ x^2 - 1 = 0 @@ the top can be divided by
+x = 0:\ \ y^2 - 2y = 0 @@ the paths’ equation says nothing
+\htmlClass{new}{\{x^2 - 1,\ y - 1\},\ \ \{x,\ y^2 - 2y\}} @@ two stacked systems
+(\pm1, 1),\ (0, 0),\ (0, 2) @@ each solved from the top
+  </pre>
+  <p data-pid="3e55f9">From here on, a <i>stacked system</i> in the letters x₁, …, xₙ is a list of polynomials, the first in x₁ alone and each next bringing in one new letter, whose top coefficient in that letter is not 0 at the answers of those before. It is solved like 27l’s stair: find the values of the first letter, put each into the next equation, solve for one letter, and go on.</p>
+  <p data-pid="051d75">Stacking technique: <b>every system of polynomial equations splits into finitely many stacked systems whose answers together are exactly the system’s: divide by the latest letter after multiplying by the divisor’s top coefficient, and split the work wherever that coefficient might be 0, into one branch where it is not and one where it is added to the system.</b> It removes letters as 45h3’s good set does, and keeps the cases apart. It also checks statements of geometry: write the hypotheses as a stacked system and the conclusion as a polynomial; if dividing the conclusion down the system leaves 0, the conclusion holds wherever no top coefficient is 0.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">45·math.1.1</span><span class="ph understand">understand</span>How does dividing by the latest letter, with the work split wherever a top coefficient may vanish, turn a polynomial system into systems solved one new letter at a time?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="45math2">
+  <h2 class="sthead"><span class="stno">45math2</span>Looking Near One Prime</h2>
+  <p data-pid="bd5136">Jean halves a stack of cards again and again and cares only how many times 2 divides a count. Odd factors do not matter to her, so she may divide by them. The fractions with odd bottoms form a ring: sums and products keep odd bottoms. In it every member other than 0 is a power of 2 times an undoable member.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the whole numbers seen near 2">
+12 = 4 \cdot 3,\ \ \tfrac13 \text{ allowed} @@ 3 is undoable
+(12) = (4) @@ only the power of 2 is left
+\text{ideals: } (0),\ (1),\ (2),\ (4),\ \ldots @@ each made by a power of 2
+\htmlClass{new}{\text{one largest ideal: } (2)} @@ every member outside it is undoable
+  </pre>
+  <p data-pid="ea901e">The same move on a shape. Near the point 0 of the line, allow division by every polynomial that is not 0 at 0. The shape of x(x − 1), two points, then has the ideal (x): x − 1 is undoable near 0, and the point 1 has gone out of view. From here on, a ring R <i>seen near</i> a prime ideal P is the ring of fractions a/s with a in R and s outside P; outside P is closed under times because P is prime.</p>
+  <p data-pid="e6ff94">Near-a-prime technique: <b>R seen near a prime ideal P is a ring with exactly one largest ideal, the fractions whose tops lie in P; and its prime ideals match the prime ideals of R that lie inside P; so near a point of a shape, only the whole pieces through that point remain.</b> Why one largest: a fraction whose top is outside P has a reciprocal, and the fractions with tops in P form an ideal, which then holds every ideal but the whole ring (44b1’s undoable-fills technique). A prime of R that meets the outside of P becomes the whole ring, since it then holds an undoable member.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">45·math.2.1</span><span class="ph understand">understand</span>What ring do you get by allowing division by every member outside a prime ideal, and why does it have exactly one largest ideal?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="45math3">
+  <h2 class="sthead"><span class="stno">45math3</span>Counting Makers Near a Point</h2>
+  <p data-pid="842486">Sarah’s ideal I = (x(x − 1), y(x − 1)) cuts out the line x = 1 and the point (0, 0). How few polynomials make it? Near a point of the line, such as (1, 5), x is undoable, so (x, y) is the whole ring and I is (x − 1): one maker. Near the origin x − 1 is undoable, and I is (x, y): surely two. The proof is a count of a space of values.</p>
+  <pre class="lines" data-k="ember" data-label="this page: makers near the origin">
+I = (x - 1)\cdot(x, y) @@ the line x = 1, and the origin
+\text{near } (1, 5):\ I = (x - 1) @@ x is undoable there
+\text{near } (0, 0):\ I = (x, y) = m @@ x − 1 is undoable there
+I/mI = (x, y)/(x, y)^2:\ \text{basis } x,\ y @@ first terms only
+\htmlClass{new}{\text{two makers at the origin, one at } (1, 5)} @@ the few-makers technique
+  </pre>
+  <p data-pid="6d7bc9">Write mM for the mixes of a·u with a in m and u in M. Few-makers technique: <b>in a ring with one largest ideal m, a finitely made module M with mM = M is 0; so members of M whose classes make the space M/mM over the field R/m already make M, and the least number of makers of M is the dimension of that space.</b></p>
+  <p data-pid="7892f9">Why: if M = mM with makers u₁, …, u_k, each u_i = Σ a_ij u_j with every a_ij in m. Then (I − A) times the list u is 0, and 27g’s stand-in technique gives det(I − A) u_j = 0 for each j, as in 44math25. Multiplying out, det(I − A) is 1 plus a member of m, so it lies outside m and is undoable; so every u_j is 0. For the rest, let N be made by the chosen members: their classes make M/mM, so M = N + mM, so m(M/N) = M/N, and M/N is 0.</p>
+  <p data-pid="8ff29f">The space M/mM is M read at the point. That is how a question about makers near a point becomes rung 27’s dimension count.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">45·math.3.1</span><span class="ph understand">understand</span>Why must a finitely made module that equals the largest ideal times itself be zero, and how does that count the makers a module needs near a point?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="45math4">
+  <h2 class="sthead"><span class="stno">45math4</span>Splitting an Ideal Like a Number</h2>
+  <p data-pid="82a0ec">Claire writes 12 = 4 · 3, and also (12) = (4) ∩ (3): a number is a multiple of 12 exactly when it is a multiple of 4 and of 3. Each piece is the ideal of a power of a prime. Polynomials split the same way, and the pieces see more than the shape: the ideal (x², xy) cuts out the line x = 0, yet it is not the line’s ideal (x).</p>
+  <pre class="lines" data-k="ember" data-label="this page: two splittings">
+(12) = (4) \cap (3) @@ powers of primes that share nothing
+(x^2, xy) = (x) \cap (x^2, y) @@ a line, and a thick point on it
+xg \in (x^2, y) \iff g(0, 0) = 0 @@ why the meet is right
+\htmlClass{new}{\text{roots: } (x) \text{ and } (x, y),\ \text{both prime}} @@ the second inside the first’s shape
+  </pre>
+  <p data-pid="9a6b80">From here on, an ideal Q is <i>prime-led</i> when ab in Q with a not in Q makes some power of b lie in Q. Its root, the members with a power in Q (45d3), is then prime. (4) and (3) are prime-led with roots (2) and (3); (x², y) is prime-led with root (x, y), the origin counted with a thickness that its shape cannot show.</p>
+  <p data-pid="346af8">Prime-led technique: <b>in a ring whose ideals are finitely made, every ideal is the meet of finitely many prime-led ideals; the meet can be chosen with different roots and none to spare, and then the set of roots is fixed by the ideal.</b> The roots not inside others are the primes of the whole pieces of 45e3; a root that holds another, like (x, y) holding (x), marks a thick point stuck to a piece. Existence rests on 45a’s rising chains. If I is not prime-led, take ab in I with a not in I and no power of b in I; the ideals of members whose product with bᵏ lies in I rise with k and stop at some N, and then I is the meet of I + (a) and I + (b^N), both larger. So an ideal with no such meet, chosen largest among them since chains stop, would be the meet of two larger ideals that have one: impossible. That the roots are fixed is held in trust.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">45·math.4.1</span><span class="ph understand">understand</span>What is a prime-led ideal, and how does a meet of such ideals see more than the shape an ideal cuts out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="45math5">
+  <h2 class="sthead"><span class="stno">45math5</span>Counting the Terms That Survive</h2>
+  <p data-pid="8d9d4f">Terry lists the terms of degree d in three letters x, y, z: 1 of degree 0, 3 of degree 1, 6 of degree 2, and C(d + 2, 2) of degree d. Then he sets the conic xz − y² to 0, a curve of 45i’s plane. Which terms survive? With x before y before z, the top of xz − y² is xz, and division by it (45h2) leaves mixes of exactly the terms that xz does not divide.</p>
+  <p data-pid="9f31af">Take an ideal made by polynomials each of whose terms share one degree, as 45i’s curves are. From here on, its <i>survivor count</i> h(d) is the number of terms of degree d that no top of a good set of makers divides: the dimension of the degree-d part of the quotient. Its storing function (23j) is the <i>survivor series</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the conic xz − y²">
+h(d) = C(d + 2, 2) - C(d, 2) @@ less the terms xz divides
+= 2d + 1 @@ multiply out
+\textstyle\sum h(d)\,t^d = \dfrac{1 - t^2}{(1 - t)^3} @@ one equation of degree 2
+\htmlClass{new}{2d + 1:\ \text{dimension } 1,\ \text{degree } 2} @@ a curve that a line meets twice
+  </pre>
+  <p data-pid="1d6543">Survivor technique: <b>the survivor count of such an ideal in n + 1 letters agrees, for all large d, with a polynomial in d; its degree r is the dimension of the shape in 45i’s projective space, and its top coefficient times r! is the shape’s degree; the survivor series is a fraction with (1 − t)^(r + 1) below.</b> That these agree with 45g’s dimension and 45j’s count is held in trust.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a curve of degree e, and two curves">
+h(d) = C(d + 2, 2) - C(d - e + 2, 2) @@ the multiples of f fill the rest
+= ed + 1 - \tfrac{(e - 1)(e - 2)}{2} @@ for d ≥ e − 1
+\tfrac{(1 - t^m)(1 - t^n)}{(1 - t)^3}:\ \ h(d) = mn @@ no shared piece, d large
+\htmlClass{new}{mn \text{ points, as in 45j}} @@ dimension 0, degree mn
+  </pre>
+  <p data-pid="5dfa09">The constant term of the curve’s count hides 45k3’s handles: it is 1 less the handle count of a smooth curve of degree e.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">45·math.5.1</span><span class="ph understand">understand</span>How does counting the terms that survive an ideal, degree by degree, give a polynomial from which the dimension and the degree of its shape are read?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="45math6">
+  <h2 class="sthead"><span class="stno">45math6</span>Ties Among Ties</h2>
+  <p data-pid="3fccfd">Mike makes the thick point at the origin with three makers, x², xy, y², in two letters. They are tied: y · x² − x · xy = 0, and y · xy − x · y² = 0. From here on, a <i>tie</i> among makers f₁, …, f_k is a list (g₁, …, g_k) with g₁f₁ + ⋯ + g_kf_k = 0. The ties form a module (44i1), with makers of its own, and those may be tied too.</p>
+  <pre class="lines" data-k="ember" data-label="this page: (x², xy, y²)">
+(y, -x, 0),\ \ (0, y, -x) @@ two ties; they make every tie
+a(y, -x, 0) + b(0, y, -x) = 0 @@ first entry: ay = 0
+a = b = 0 @@ no tie among the ties
+\htmlClass{new}{\tfrac{1 - 3t^2 + 2t^3}{(1 - t)^2} = 1 + 2t} @@ survivors: 1, x, y
+  </pre>
+  <p data-pid="06c759">From here on, a <i>tie chain</i> of a module is a list of free modules and maps, each map reaching exactly what the next one loses (27c), ending at the module. Each step’s makers, counted by degree, add to or take from the survivor series: three makers of degree 2 take 3t², two ties of degree 3 give back 2t³.</p>
+  <p data-pid="b17576">For the point’s ideal (x₁, …, xₙ) the ties follow a swap pattern: x_j times x_i less x_i times x_j, then ties among those, with C(n, k) makers at step k, so the chain ends after n steps.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three letters x, y, z">
+1,\ 3,\ 3,\ 1 @@ makers at each step: C(3, k)
+(y, -x, 0),\ (z, 0, -x),\ (0, z, -y) @@ the ties among x, y, z
+z(y, -x, 0) - y(z, 0, -x) + x(0, z, -y) = 0 @@ the one tie among them
+\htmlClass{new}{\tfrac{1 - 3t + 3t^2 - t^3}{(1 - t)^3} = 1} @@ only the constant survives
+  </pre>
+  <p data-pid="f288b1">Tie-chain technique: <b>every finitely made module over the polynomials in n letters over a field has a tie chain of finitely made free modules that stops after at most n steps; the point’s ideal needs all n, with C(n, k) makers at step k.</b> The swap pattern is checked above for three letters; that n steps always suffice is held in trust, its proof running through good sets of makers (45h2).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">45·math.6.1</span><span class="ph understand">understand</span>What is a tie among makers, why do ties have ties of their own, and why must the chain of ties stop after as many steps as there are letters?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="45math7">
+  <h2 class="sthead"><span class="stno">45math7</span>Moves to Watch Out For</h2>
+  <p data-pid="510ec3">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{divide by } xy - x \text{ and forget } x = 0\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; where the top coefficient is 0 the division says nothing; that branch holds (0, 0) and (0, 2) (45math1)
+\tfrac{1}{x - 1} \text{ is not allowed near } 0\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; x − 1 is not 0 at 0, so near 0 it can be divided by (45math2)
+M = mM \Rightarrow M = 0 \text{ for any module}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; M must be finitely made and m the one largest ideal (45math3)
+(x^2, xy) = (x)\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; x is not in (x², xy); the origin is thick (45math4)
+h(d) = C(d + 2, 2) \text{ for the conic}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; take away the terms its top divides: 2d + 1 survive (45math5)
+\text{three makers, so three steps of ties}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the chain’s length is bounded by the letters, not the makers: (x², xy, y²) stops after two (45math6)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">45·math.7.1</span><span class="ph understand">understand</span>Which move above divides by a top coefficient without asking where it is zero, and what does splitting the work recover?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">45·math.8.1</span><span class="tagq">do</span>Split a polynomial system of your choosing into stacked systems, and solve each from the top.</div>
+  <div class="chq"><span class="chid">45·math.8.2</span><span class="tagq">make</span>Make an ideal whose shape is a line but which is thick at several points of it, and write it as a meet of prime-led ideals.</div>
+  <div class="chq"><span class="chid">45·math.8.3</span><span class="tagq">converse</span>The prime-led technique writes every ideal as a meet of prime-led ideals. Turn it round: is a meet of finitely many prime-led ideals with one root itself prime-led? Prove it or find where it fails.</div>
+  <div class="chq"><span class="chid">45·math.8.4</span><span class="tagq">edge</span>Find the survivor count of the ideal made by all the letters of the projective plane, whose shape there is empty, and say what the survivor polynomial is and what dimension it reports.</div>
+  <div class="chq"><span class="chid">45·math.8.5</span><span class="tagq">open</span>It is believed, and not proved in general, that a module of finite dimension over the field, over the polynomials in n letters, needs at least as many makers at each step of its tie chain as the point’s ideal does. Test it on the thick point on this page and on one of your own.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r45comp.html">← 45·comp · can a qubit be protected without being looked at?</a><a href="r45math2.html">45·math2 · how many tangents, flexes and crossings does a curve have? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="ca28cc">A stacked system is a <b>triangular set</b>, and with its condition on the tops a <b>regular chain</b>; splitting a system into them is <b>triangular decomposition</b>, and dividing after multiplying by the top is <b>pseudo-division</b>. Checking geometry this way is <b>Wu’s method</b> of <b>characteristic sets</b>. A ring seen near a prime is its <b>localization</b> at P, and a ring with one largest ideal is a <b>local ring</b>; the fractions with odd bottoms are ℤ localized at (2). The few-makers technique is <b>Nakayama’s</b> result, and the least number of makers the <b>minimal number of generators</b>. A prime-led ideal is a <b>primary ideal</b>, its root the <b>radical</b>; the meet is a <b>primary decomposition</b>, and the prime-led technique the <b>Lasker-Noether</b> result; the roots are the <b>associated primes</b>, and a root holding another is an <b>embedded prime</b>, its thick point an <b>embedded point</b>. The survivor count is the <b>Hilbert function</b>, the survivor series the <b>Hilbert series</b>, and the polynomial the <b>Hilbert polynomial</b>; its form near one point is the <b>Hilbert-Samuel function</b>. A tie is a <b>syzygy</b>, a tie chain a <b>free resolution</b>, each map reaching what the next loses an <b>exact</b> chain; the swap pattern is the <b>Koszul complex</b>, the tie-chain technique <b>Hilbert’s syzygy</b> result, and the counts of makers at each step the <b>Betti numbers</b>; the open question is the <b>Buchsbaum-Eisenbud-Horrocks</b> rank question.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="0214db">Joseph Ritt built characteristic sets in the 1930s, and Wu Wenjun turned them into a method for proving geometry by machine in 1977; Michael Kalkbrener and Daniel Lazard defined regular chains about 1991. Wolfgang Krull studied rings with one largest ideal in 1938, and Claude Chevalley named them local rings; the few-makers result was found by Krull, Gorô Azumaya and Tadashi Nakayama, and published by Azumaya and Nakayama in 1951. Emanuel Lasker proved the splitting for polynomial rings in 1905, and Emmy Noether for every ring with finitely made ideals in 1921. David Hilbert brought in the survivor count and proved the tie-chain result in 1890, and Pierre Samuel the version near a point in 1951. Jean-Louis Koszul built the swap pattern in 1950. David Buchsbaum and David Eisenbud in 1977 and Geoffrey Horrocks about 1979 asked the rank question.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

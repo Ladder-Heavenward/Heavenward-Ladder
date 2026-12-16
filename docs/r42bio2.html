@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·bio2 · How Do You Find the Tree With the Fewest Changes?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42comp.html">← 42·comp how does a machine search for a plan?</a><a href="r42bio3.html">next: 42·bio3 when do trees lie? →</a></p>
+  <div class="tags"><span class="tag vcls">evolution</span><span class="tag bio">42·bio2 · biology</span></div>
+  <h1>How Do You Find the Tree With the Fewest Changes?</h1>
+  <p data-pid="dc43ca">How do you find the tree with the fewest changes? 42·bio built a tree from a table of distances. A table of letters holds more: at each place of a gene, which kinds share a letter and which differ. Of all the trees for a set of kinds, the one that needs the fewest changes, counted place by place, is the plainest story the letters tell. This page counts the fewest changes on a given tree by sets of letters passed up it, and by a table of costs when some changes are dearer; roots the tree on a kind that split off first; steps from tree to neighbouring tree when there are too many to try, and cuts whole families of trees unseen by a bound; tests a table of present and absent traits for a perfect tree; draws conflicting groupings as boxes instead of forcing a tree; builds one tree out of many; infers a fossil’s soft parts from its living relatives; and dates a gene by its furthest relative, with a check on how that date can mislead.</p>
+  <p class="gesture" data-pid="d0ffeb">Count, place by place, what each tree costs, and keep the cheapest. A tree’s cost is found from the ends inward, one dot at a time, as 42n found best routes from best pieces. When the trees are too many to cost, walk among them, or cut off any branch of the search that already costs too much. And when the letters refuse every tree, say so: a box in a drawing, or a pair of columns that shows all four combinations, is a finding, not a failure.</p>
+</header>
+
+<section class="class step" data-step="42bio21">
+  <h2 class="sthead"><span class="stno">42bio21</span>Sets of Letters Passed Up a Tree</h2>
+  <p data-pid="3c2a86">Sarah has read the same six places of one gene in four kinds of beetle she calls P, Q, R and S. By 42·bio.1 there are three trees with four named ends, and she wants the one that needs the fewest changes of letter.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>kind</th><th>place 1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+    <tr><th>P</th><td>A</td><td>C</td><td>G</td><td>T</td><td>A</td><td>A</td></tr>
+    <tr><th>Q</th><td>A</td><td>C</td><td>G</td><td>C</td><td>G</td><td>A</td></tr>
+    <tr><th>R</th><td>G</td><td>T</td><td>G</td><td>C</td><td>A</td><td>C</td></tr>
+    <tr><th>S</th><td>G</td><td>T</td><td>A</td><td>C</td><td>G</td><td>C</td></tr>
+  </table></div>
+  <p data-pid="8efba8">Hang the tree from any dot. Give each end the set holding its own letter. Then, from the ends up, give each inside dot the letters its two children share; if they share none, give it every letter either has, and count one change. The count at the top is the fewest changes that place needs on that tree, wherever it was hung.</p>
+  <pre class="lines" data-k="ember" data-label="this page: place 5 on the tree PQ | RS">
+\{A\} \cap \{G\} = \varnothing \to \{A, G\},\ +1 @@ P with Q
+\{A\} \cap \{G\} = \varnothing \to \{A, G\},\ +1 @@ R with S
+\{A, G\} \cap \{A, G\} = \{A, G\} @@ the two halves: no change
+\htmlClass{new}{\text{place 5 needs } 2 \text{ changes on } PQ\,|\,RS} @@ 
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: all six places, three trees">
+PQ\,|\,RS:\ 1 + 1 + 1 + 1 + 2 + 1 = 7 @@ 
+PR\,|\,QS:\ 2 + 2 + 1 + 1 + 1 + 2 = 9 @@ 
+PS\,|\,QR:\ 2 + 2 + 1 + 1 + 2 + 2 = 10 @@ 
+\htmlClass{new}{\text{keep } PQ\,|\,RS} @@ places 3 and 4 cost 1 on every tree
+  </pre>
+  <p data-pid="4ae73c">Places 3 and 4 cost the same on every tree, so they cannot choose between trees; a place helps choose only when at least two letters each sit in at least two kinds. Set-passing technique: <b>to count the fewest changes a place needs on a given tree, give each end its own letter, and from the ends inward give each dot the letters its two children share, or, if they share none, every letter either has and one change more; add the counts over the places, and of all the trees keep the one with the smallest total.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·bio2.1.1</span><span class="ph understand">understand</span>How does passing sets of letters inward give the fewest changes a place needs on a tree, and why can some places never help choose between trees?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42bio22">
+  <h2 class="sthead"><span class="stno">42bio22</span>Dearer Changes, and Where the Root Goes</h2>
+  <p data-pid="ec4569">In DNA, a change between A and G, or between C and T, swaps letters of the same shape and happens more often than a change across the two shapes. Sarah prices a same-shape change at 1 and a cross-shape change at 2. On the tree PQ | RS, a new place reads A, G, C, C.</p>
+  <p data-pid="bd1edb">Now each dot keeps a list: for each letter, the least cost of the part of the tree below it, if the dot had that letter. An end costs 0 at its own letter and is barred at the others. A dot’s cost for a letter adds, for each child, the least over the child’s letters of the change’s price plus the child’s cost. That is 42n’s best-pieces technique run up a tree, a table filled from the ends as in rung 40.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>dot</th><th>A</th><th>C</th><th>G</th><th>T</th></tr>
+    <tr><th>P with Q</th><td>1</td><td>4</td><td>1</td><td>4</td></tr>
+    <tr><th>R with S</th><td>4</td><td>0</td><td>4</td><td>2</td></tr>
+    <tr><th>the top</th><td>3</td><td>3</td><td>3</td><td>4</td></tr>
+  </table></div>
+  <p data-pid="603657">The least at the top is 3: one same-shape change between A and G, and one cross-shape change to C. Counting by sets would say 2 changes, and miss that one of them is dear. Cost-table technique: <b>when changes have prices, give each dot a cost for every letter, an end 0 at its own letter and barred elsewhere, and each inside dot, for each letter, the sum over its children of the least of price plus the child’s cost; the least cost at the top is the cheapest story for that place on that tree.</b></p>
+  <p data-pid="633325">Neither count depends on where the tree is hung, so the fewest changes cannot place the root. Sarah adds a fifth beetle known from other evidence to have split off before the four. The root goes on the link that joins it to the rest. From here on, that kind is the <i>outside kind</i>. Root-outside technique: <b>to root a tree, include a kind that split off before all the others, and put the root on the link that joins it to them; the fewest changes are counted as before, since the count does not depend on the root.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·bio2.2.1</span><span class="ph understand">understand</span>When changes have different prices, what list does each dot keep, and why does a kind that split off first place the root when the count of changes cannot?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42bio23">
+  <h2 class="sthead"><span class="stno">42bio23</span>Stepping to a Neighbouring Tree</h2>
+  <p data-pid="d42868">For twenty kinds there are about 2.2 × 10²⁰ trees (42·bio.1), so Sarah cannot cost them all. She starts from one tree and changes it a little, keeping the change if it costs fewer changes.</p>
+  <p data-pid="eaed80">An inside link of a tree has four pieces hanging round it, two at each end. Swapping one piece at one end with one piece at the other gives a new tree; there are two such swaps for each inside link. A tree with n ends has 2n − 3 links (42·bio.1), of which n go to ends.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how many swaps">
+(2n - 3) - n = n - 3 @@ inside links
+\htmlClass{new}{2(n - 3) \text{ neighbours by a swap}} @@ two swaps each
+n = 4:\ 2 \text{ neighbours} @@ the other two trees
+  </pre>
+  <p data-pid="36aaa6">Bolder moves see further. Cut a piece off and graft it onto any link of the rest: that reaches a few times n² trees. Or cut the tree at a link into two parts and join them again by any link of one to any link of the other: more still. Each step is costed, and the walk climbs down to a tree that no move improves. From here on, such a tree is a <i>local best</i>: better than all its neighbours, but perhaps not the best of all.</p>
+  <p data-pid="7e4eed">Step technique: <b>when trees are too many to cost, start from one, cost its neighbours under a chosen move (swap the pieces round an inside link, prune and regraft a piece, or cut in two and rejoin), step to a cheaper one, and stop at a local best; repeat from several starts, since bolder moves reach further but cost more to try.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·bio2.3.1</span><span class="ph understand">understand</span>Why does every tree with a given number of ends have the same number of neighbours by a swap, and what can stepping to cheaper neighbours fail to find?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42bio24">
+  <h2 class="sthead"><span class="stno">42bio24</span>Cutting Off a Branch of the Search</h2>
+  <p data-pid="115de9">Sarah adds a fifth beetle, T, reading G, T, A, C, G, A at the six places. She grafts T onto each of the five links of the best four-kind tree and costs each: the cheapest is 8. That is her bound: the best tree costs at most 8.</p>
+  <p data-pid="1e5d12">Adding an end never lowers the fewest changes, since taking it away again leaves a story for the smaller tree with no more changes. So every tree built by grafting onto PR | QS, which costs 9 already, costs at least 9. Neither it nor PS | QR at 10 needs any of its grafts tried.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the search for five kinds">
+\text{all trees: } 1 \cdot 3 \cdot 5 = 15 @@ 42·bio.1
+\text{bound from a quick tree: } 8 @@ 
+PR\,|\,QS:\ 9 \ge 8,\ \ PS\,|\,QR:\ 10 \ge 8 @@ cut, with their 10 grafts
+\htmlClass{new}{5 \text{ of } 15 \text{ costed; the best is } 8} @@ grafts of T onto PQ | RS
+  </pre>
+  <p data-pid="568d4e">From here on, the <i>search tree</i> is the tree of choices: the three trees of four kinds, each with its five grafts of T, and so on, one end added at each level. Bound technique: <b>build trees by adding the ends one at a time as in the graft count; take a bound from any whole tree found quickly; since adding an end never lowers the count, cut every partial tree whose count already reaches the bound, with all that would grow from it; what is left is searched, and the best found is the best of all.</b> It gives the true best, but how much it cuts depends on the data, and for many kinds it can still be far too slow.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·bio2.4.1</span><span class="ph understand">understand</span>Why can a partial tree whose count already reaches the bound be cut with everything that would grow from it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42bio25">
+  <h2 class="sthead"><span class="stno">42bio25</span>Columns That Nest</h2>
+  <p data-pid="130584">Claire scores five kinds of snail, A to E, for traits each either present or absent, and knows that their shared ancestor had none of them. If each trait arose once, on one link, and was never lost, the kinds that have it are exactly the ends below that link.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>kind</th><th>t1</th><th>t2</th><th>t3</th><th>t4</th><th>t5</th></tr>
+    <tr><th>A</th><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+    <tr><th>B</th><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><th>C</th><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+    <tr><th>D</th><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+    <tr><th>E</th><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+  </table></div>
+  <p data-pid="abd40b">So any two traits’ sets of kinds are nested, one inside the other, or have no kind in common. Sort the columns by how many kinds have the trait, most first, and check each pair. Here every pair passes, and each column names one link of a tree: ABC splits off DE, AB splits from C, and A carries t4 alone.</p>
+  <p data-pid="5f4bc8">A sixth trait held by C and D fails against t1: C has both, A has t1 alone, D has the sixth alone, E has neither. From here on, a pair of columns that shows all four of 00, 01, 10 and 11 is a <i>four-combination pair</i>. No tree lets both traits arise once and never be lost: one of them arose twice, or was lost, or pieces of DNA were swapped between lines.</p>
+  <pre class="lines" data-k="ember" data-label="this page: t1 against the sixth trait">
+A:\ 10,\ \ C:\ 11,\ \ D:\ 01,\ \ E:\ 00 @@ 
+\htmlClass{new}{\text{all four: no perfect tree}} @@ 
+  </pre>
+  <p data-pid="cfcf14">Nesting technique: <b>a table of present and absent traits fits a tree on which each trait arises once and is never lost exactly when every pair of columns is nested or has no kind in common; then each column names one link, and the tree is unique; when the ancestor’s state is unknown, a pair fails exactly when it shows all four of 00, 01, 10 and 11.</b> Sorting the columns first lets the check run in one pass down the table.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·bio2.5.1</span><span class="ph understand">understand</span>Why must the traits of a tree on which each arises once and is never lost be nested or have nothing in common, and what does a pair showing all four combinations prove?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42bio26">
+  <h2 class="sthead"><span class="stno">42bio26</span>Boxes Instead of a Tree</h2>
+  <p data-pid="f50219">Jean measures four kinds of fern, A to D, and gets these distances. Every link of a tree splits its ends in two; from here on, such a split of the ends in two is a <i>split</i>. Jean’s distances hold two splits that clash.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the four-point check (42·bio.2)">
+d(A, B) + d(C, D) = 3 + 3 = 6 @@ 
+d(A, C) + d(B, D) = 5 + 5 = 10 @@ 
+d(A, D) + d(B, C) = 6 + 6 = 12 @@ 
+\htmlClass{new}{10 \ne 12:\ \text{no tree fits}} @@ the two largest must be equal
+  </pre>
+  <p data-pid="d5d85a">Draw each split as a band of parallel edges of equal length, the split’s weight, and let a path between two ends cross every band that separates them. AB | CD with weight 3 and AC | BD with weight 1, plus end links of 1, give a rectangle with an end at each corner, and every distance is read off it. Two splits clash exactly when all four of their parts meet, the same as a four-combination pair (42bio25); splits that never clash draw as a tree.</p>
+  <pre class="lines" data-k="ember" data-label="this page: distances read off the box">
+d(A, D) = 1 + 3 + 1 + 1 = 6 @@ crosses both bands
+d(A, C) = 1 + 3 + 1 = 5 @@ crosses AB | CD only
+\htmlClass{new}{d(A, B) = 1 + 1 + 1 = 3} @@ crosses AC | BD only
+  </pre>
+  <p data-pid="0584c5">Split-drawing technique: <b>when the data hold splits that clash, draw each split as a band of parallel edges whose length is its weight, so that the distance between two ends is the total of the bands that separate them; clashing splits make boxes, and the boxes show the conflict instead of hiding it in a forced tree.</b> Methods that pick the splits from a distance table keep only splits that can be drawn flat with the ends round a circle.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·bio2.6.1</span><span class="ph understand">understand</span>When do two splits clash, and how does drawing each split as a band of parallel edges show a conflict a tree would hide?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42bio27">
+  <h2 class="sthead"><span class="stno">42bio27</span>One Tree From Many</h2>
+  <p data-pid="5e031c">Terry has two published trees for five kinds of frog. One covers A, B, C, D and groups A with B and C with D. The other covers B, C, D, E and groups C with D, then C, D and E together. A is missing from the second, and E from the first.</p>
+  <p data-pid="21ea07">He writes each grouping as a column: 1 for kinds inside, 0 for kinds in that tree but outside, and ? for kinds the tree does not cover. Set-passing (42bio21) takes ? as the set of both 0 and 1, so a ? never forces a change.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>kind</th><th>AB</th><th>CD (first)</th><th>CD (second)</th><th>CDE</th></tr>
+    <tr><th>A</th><td>1</td><td>0</td><td>?</td><td>?</td></tr>
+    <tr><th>B</th><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><th>C</th><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+    <tr><th>D</th><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+    <tr><th>E</th><td>?</td><td>?</td><td>0</td><td>1</td></tr>
+  </table></div>
+  <p data-pid="04cf59">The tree with A and B together, and C and D inside C, D, E, costs one change per column, the least possible, so it agrees with both sources. Grouping-column technique: <b>to join trees that cover different kinds, write every grouping in every tree as a column of 1 inside, 0 outside and ? for kinds that tree lacks, stack the columns, and find the tree with the fewest changes; it is a tree for all the kinds that disagrees with the sources as little as it can.</b></p>
+  <p data-pid="a11e54">A pile of trees for the same kinds, built from resampled places (42·bio.3) or drawn by 42·bio3, is summed up another way. Count the share of the pile holding each grouping. Score each tree in the pile by the product of the shares of its groupings, and keep the tree that scores highest. Best-supported technique: <b>to sum up a pile of trees, find the share of the pile holding each grouping and keep the tree in the pile whose groupings’ shares have the largest product.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: a pile of a hundred rooted trees">
+\{A, B\}\ 0.85,\ \{C, D\}\ 0.55,\ \{A, B, C\}\ 0.45 @@ shares of groupings
+\text{tree with } AB,\ CD:\ 0.85 \times 0.55 \approx 0.47 @@ 
+\htmlClass{new}{\text{tree with } AB,\ ABC:\ 0.85 \times 0.45 \approx 0.38} @@ the first is kept
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·bio2.7.1</span><span class="ph understand">understand</span>How are trees that cover different kinds written as one table, and how is the best-supported tree picked from a pile of trees?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42bio28">
+  <h2 class="sthead"><span class="stno">42bio28</span>A Fossil Between Two Living Relatives</h2>
+  <p data-pid="b22e27">Evita has a fossil reptile whose place on the tree lies between crocodiles and birds: it split off after crocodiles and before birds. Bones survive; a muscular grinding stomach does not. Both crocodiles and birds have one. Was it there in the fossil?</p>
+  <p data-pid="90913c">Root the small tree on a kind outside both, such as lizards, and count as in 42bio21. If the fossil lacked it, the grinding stomach must have arisen twice, or arisen once and been lost in the fossil’s line: two changes. If the fossil had it, one change on the link below crocodiles and birds is enough.</p>
+  <p data-pid="d5c0f0">From here on, the two nearest living groups on either side of a fossil are its <i>bracket</i>. When both sides of the bracket have a soft part, the fossil most simply had it too; when only one side has it, the inference is weaker; when neither has it, claiming it for the fossil needs a change of its own, and so the strongest other evidence. A sign in the bones, such as a mark where a muscle attached, raises any level.</p>
+  <p data-pid="72df67">Bracket technique: <b>to infer a soft part of a fossil, find the nearest living groups on either side of it on the tree; if both have the part, the fewest changes say the fossil had it; grade the claim by how many of the bracket have it, both, one or neither, and raise it when the bones bear a sign of the part.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·bio2.8.1</span><span class="ph understand">understand</span>Why does a soft part shared by the living relatives on both sides of a fossil make it most likely the fossil had it too, and how is a weaker claim graded?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42bio29">
+  <h2 class="sthead"><span class="stno">42bio29</span>Dating a Gene by Its Furthest Relative</h2>
+  <p data-pid="cad47b">Joy studies a fly’s genes. Around the fly the tree of life has layers: the nearest kinds outside its own group, then wider groups, then all animals, then all living cells. She searches each gene against genomes from each layer and gives it to the deepest layer where it still finds a match. A tally of genes per layer says when the fly’s genes arose.</p>
+  <p data-pid="359152">A search finds a match only while enough places still agree. By 42·bio.5, if r is the rate of changes per place for each hundred million years, counted along both lines from the shared ancestor, the share of places never struck after t hundred million years is e^(−rt). Suppose a search needs a share of at least 0.3.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how far back a search can see">
+e^{-rt} \ge 0.3 \iff t \le \tfrac{\ln(1/0.3)}{r} \approx \tfrac{1.2}{r} @@ take ln (17)
+r = 0.1:\ t \le 12 @@ a slow gene: 1200 million years
+\htmlClass{new}{r = 1:\ t \le 1.2} @@ a fast gene: 120 million years
+  </pre>
+  <p data-pid="529754">Two genes both 900 million years old: the slow one is found at that layer, the fast one at no layer deeper than 120 million years, so it is dated young. From here on, such a wrong date is a <i>blind-spot date</i>. The check: make up genes of known age by the same changing rates, search for them the same way, and see how often each rate is dated young; or test whether genes dated young change faster than the rest.</p>
+  <p data-pid="7eec8f">Layer technique: <b>to date a gene, search for it in genomes at each deeper layer of the tree around its kind and give it to the deepest layer with a match; tally genes per layer; then check that fast-changing genes are not dated young only because a search cannot see far through many changes.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·bio2.9.1</span><span class="ph understand">understand</span>How is a gene dated by its furthest relative, and why can a fast-changing gene be dated younger than it is?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42bio210">
+  <h2 class="sthead"><span class="stno">42bio210</span>Moves to Watch Out For</h2>
+  <p data-pid="e22809">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{every place helps choose the tree}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a place helps only when two letters each sit in two kinds (42bio21)
+\text{fewest changes, so the root is found}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the count is the same wherever the tree is hung; root on an outside kind (42bio22)
+\text{no swap improves it, so it is the best}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it is a local best; start again, or use bolder moves (42bio23)
+\text{all four combinations: drop one column}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the pair is a finding: a repeat change, a loss or a swap of DNA (42bio25)
+\text{no match in deep layers, so a young gene}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; check first that its rate of change did not hide it (42bio29)
+\text{the fossil had it: one side of the bracket has it}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a weaker claim; grade it by the bracket (42bio28)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·bio2.10.1</span><span class="ph understand">understand</span>Which move above takes a tree that no small change improves for the best tree of all, and what would test it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·bio2.11.1</span><span class="tagq">do</span>Choose a small table of letters for a handful of kinds, cost every tree by passing sets, and check the best with the bound technique.</div>
+  <div class="chq"><span class="chid">42·bio2.11.2</span><span class="tagq">make</span>Make a table of present and absent traits that passes the nesting test, draw its tree, then add one column that fails and say what event it suggests.</div>
+  <div class="chq"><span class="chid">42·bio2.11.3</span><span class="tagq">converse</span>The fewest changes on a tree are found by passing sets. Decide whether a story of letters at the inside dots that uses that many changes must be the one passing sets builds, and give a reason.</div>
+  <div class="chq"><span class="chid">42·bio2.11.4</span><span class="tagq">edge</span>Say what the fewest-changes tree does when a few places changed again and again on two far-apart lines, and how a box drawing of the splits would show it.</div>
+  <div class="chq"><span class="chid">42·bio2.11.5</span><span class="tagq">open</span>Nobody knows a quick recipe that always finds the tree with the fewest changes for many kinds. Say what you would try first to show that none exists, or to find one for a special kind of table.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42comp.html">← 42·comp · how does a machine search for a plan?</a><a href="r42bio3.html">42·bio3 · when do trees lie? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="77cb4f">Keeping the tree with the fewest changes is <b>maximum parsimony</b>; set-passing is <b>Fitch’s algorithm</b> and the cost table <b>Sankoff’s algorithm</b>, a case of <b>dynamic programming</b>. A place that helps choose is <b>parsimony-informative</b>. Same-shape changes are <b>transitions</b>, cross-shape ones <b>transversions</b>. The outside kind is the <b>outgroup</b>, and rooting on it <b>outgroup rooting</b>. The swap is <b>nearest neighbor interchange</b> (NNI), prune and regraft is <b>subtree pruning and regrafting</b> (SPR), and cut in two and rejoin is <b>tree bisection and reconnection</b> (TBR); building a tree by adding ends one at a time is <b>stepwise addition</b>, and the bound technique is <b>branch and bound</b>. A tree in which each trait arises once and is never lost is a <b>perfect phylogeny</b>; the four-combination test is the <b>four-gamete test</b>, and a family of sets each pair nested or apart is <b>laminar</b>. A split is a <b>bipartition</b>; splits that do not clash are <b>compatible</b>; a drawing of splits as bands is a <b>split network</b>, built from distances by <b>neighbor-net</b>, whose splits are <b>circular</b>, or from sequences as a <b>median</b> or <b>quasi-median network</b>. Joining trees is building a <b>supertree</b>, by <b>matrix representation with parsimony</b> (MRP); the best-supported tree is the <b>maximum clade credibility tree</b>. The bracket is the <b>extant phylogenetic bracket</b>, and its grades are levels I, II and III, with a prime for a bony sign. Dating genes by layer is <b>genomic phylostratigraphy</b>; a gene with no match outside its own kind is an <b>orphan gene</b>, and the blind-spot date is <b>homology detection failure</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="6d0a88">Anthony Edwards and Luca Cavalli-Sforza proposed counting the least evolution in 1963, and Joseph Camin and Robert Sokal counted fewest changes in 1965; Willi Hennig’s grouping by shared new traits, with the outgroup, was published in 1950 and in English in 1966. Walter Fitch gave set-passing in 1971, and John Hartigan proved it right in 1973; David Sankoff gave the cost table in 1975. Michael Hendy and David Penny applied branch and bound to trees in 1982. Testing traits for a common tree goes back to Walter Le Quesne in 1969 and George Estabrook and colleagues in the 1970s, and Dan Gusfield gave a recipe in one pass in 1991; Richard Hudson and Norman Kaplan used the four-gamete test in 1985. Peter Buneman described compatible splits in 1971; Hans-Jürgen Bandelt and Andreas Dress introduced split decomposition in 1992, and David Bryant and Vincent Moulton gave neighbor-net in 2004. Bernard Baum and Mark Ragan proposed MRP in 1992. Lawrence Witmer set out the extant phylogenetic bracket in 1995. Tomislav Domazet-Lošo, Josip Brajković and Diethard Tautz named phylostratigraphy in 2007, and Bryan Moyers and Jianzhi Zhang raised the detection failure in 2015.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

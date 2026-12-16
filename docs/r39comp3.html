@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>39·comp3 · How Do Clever Layouts Save Time and Memory?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r39comp21.html">← 39·comp21 why does one gate design beat another?</a><a href="r39comp4.html">next: 39·comp4 how does a computer solve the flow equations? →</a></p>
+  <div class="tags"><span class="tag vcls">data structures</span><span class="tag comp">39·comp3 · computing</span></div>
+  <h1>How Do Clever Layouts Save Time and Memory?</h1>
+  <p data-pid="aa75fb">How do clever layouts save time and memory? Rung 39 counted a program’s turns (39k) and its memory (39k4), and 39comp found that a look into slow memory can cost a hundred looks into fast. Some jobs are big because the data is long, some because the memory is slow, some because a table is large. This page keeps one counter to find what makes up more than half a stream, keeps one running total to find its best run, and turns a guess that is right two times in three into one almost never wrong by taking the middle of repeats. Then it lays data out so that it fits a memory of any block size without knowing the size, fills a table of bits by looking up small blocks computed once, and finds the least entry in every row of a table whose minima march to the right in time proportional to its rows and columns. It uses 4c’s induction, 30h’s spread bound, 39comp’s cache lines, 39n’s search tree, 39o’s tables and 22l’s split counts.</p>
+  <p class="gesture" data-pid="8ef0a3">Ask what the job really needs to keep. A stream may need only a counter, a running total or a sample; a repeated guess needs only its middle; a tree needs only to keep each path in a few blocks. Then look for the order that is hidden in the job: pairs that cancel, a best run that restarts when it goes below zero, minima that never move left, small blocks that repeat. Each order is a saving.</p>
+</header>
+
+<section class="class step" data-step="39comp31">
+  <h2 class="sthead"><span class="stno">39comp31</span>One Counter Finds More Than Half</h2>
+  <p data-pid="3a65c8">Joy’s bird feeder camera logs the kind of each visitor, all day, one after another, and she wants to know whether one kind made more than half the visits. She has room for one name and one count. Keep a candidate and a count. When a visitor matches the candidate, add one; when the count is 0, take the visitor as the new candidate with count 1; otherwise take one off.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>visitor</th><th>robin</th><th>sparrow</th><th>robin</th><th>robin</th><th>blue tit</th><th>robin</th><th>sparrow</th><th>robin</th><th>robin</th></tr>
+    <tr><th>candidate</th><td>robin</td><td>robin</td><td>robin</td><td>robin</td><td>robin</td><td>robin</td><td>robin</td><td>robin</td><td>robin</td></tr>
+    <tr><th>count</th><td>1</td><td>0</td><td>1</td><td>2</td><td>1</td><td>2</td><td>1</td><td>2</td><td>3</td></tr>
+  </table></div>
+  <p data-pid="57f95f">Why it works: every take-one-off pairs a copy of the candidate with a visitor of a different kind, and both are dropped. Dropping a pair of two different kinds removes at most one copy of a kind that is more than half, so it stays more than half of what is left. What is left at the end is count copies of the candidate, so the candidate is that kind. If no kind is more than half, the candidate means nothing, so a second pass counts it.</p>
+  <p data-pid="736092">Fair samples come the same way. 6stat39 kept a fair sample of k from arrivals of unknown number, holding only the k kept ones: a stream seen once, in memory that does not grow with it. From here on, a <i>one-pass summary</i> is any such small store, read once from the front, that answers a question about the whole stream.</p>
+  <p data-pid="3d8ea0">Pair-cancel technique: <b>to find a value that makes up more than half of a stream in one pass with one candidate and one count, add one for a match, take a new candidate when the count is 0, and take one off otherwise; each take-off drops a pair of different values, which keeps a more-than-half value more than half, so it survives as the candidate; a second pass confirms it, since without such a value the candidate means nothing.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp3.1.1</span><span class="ph understand">understand</span>Why does dropping a pair of different values keep a more-than-half value more than half, and why is a second pass still needed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp32">
+  <h2 class="sthead"><span class="stno">39comp32</span>The Best Run in One Pass</h2>
+  <p data-pid="862e3b">Mike’s stall at the market takes in money some days and loses some on others. Over eight days the takings are 2, −3, 4, −1, 2, 1, −5, 4. Which run of days in a row had the largest total? Trying every start and every end takes a turn count growing as the square of the days (39q1).</p>
+  <p data-pid="5c55f9">Keep two numbers. From here on, the <i>best run ending here</i> is the largest total of a run that ends on today. Tomorrow’s is either tomorrow alone or today’s plus tomorrow, whichever is larger: a run carried on only while it helps. The best of these so far is the answer.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>day’s takings</th><th>2</th><th>−3</th><th>4</th><th>−1</th><th>2</th><th>1</th><th>−5</th><th>4</th></tr>
+    <tr><th>best run ending here</th><td>2</td><td>−1</td><td>4</td><td>3</td><td>5</td><td>6</td><td>1</td><td>5</td></tr>
+    <tr><th>best so far</th><td>2</td><td>2</td><td>4</td><td>4</td><td>5</td><td>6</td><td>6</td><td>6</td></tr>
+  </table></div>
+  <p data-pid="98c0fd">The best run is days three to six, total 6. Why right: by induction on the days (4c), the first number is the best total of a run ending today, since any such run is today alone or a run ending yesterday followed by today, and the best of the latter uses yesterday’s best. Every run ends on some day, so the best of all is the greatest of these.</p>
+<div class="eqline c6" data-tex="e_{k} = \max(x_k,\ e_{k-1} + x_k),\quad b_k = \max(b_{k-1}, e_k)"></div>
+  <p data-pid="04a333">Best-run technique: <b>the largest total of a run in a row is found in one pass by keeping the best total of a run ending at the present item, which is the larger of that item alone and the last such total plus that item, and the greatest of these seen so far; induction on the length shows both stay right.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp3.2.1</span><span class="ph understand">understand</span>Why is the best run ending at an item either that item alone or the best run ending just before it plus that item?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp33">
+  <h2 class="sthead"><span class="stno">39comp33</span>The Middle of Repeats</h2>
+  <p data-pid="538a28">Claire estimates how many different visitors a large website had, by a quick method that is within one tenth of the truth two times in three and wild the rest. She needs it right with a failure chance of one in a million. Averaging repeats does not help much: one wild estimate can drag an average anywhere.</p>
+  <p data-pid="4c998e">Instead she runs the method k times, each with fresh random choices, and reports the middle value of the k. The middle is bad only if at least half the repeats are bad, each with chance at most p = 1/3, independently. For j at least k/2 failures, p to the j times q to the k − j is at most pq to the power k/2, since p is less than q; and there are at most 2 to the k sets of repeats (4k15).</p>
+  <pre class="lines" data-k="ember" data-label="this page: how many repeats">
+P(\text{middle bad}) \le 2^k (pq)^{k/2} = (4pq)^{k/2} @@ 
+p = \tfrac13,\ q = \tfrac23:\ 4pq = \tfrac89 @@ 
+(8/9)^{k/2} \le 10^{-6} \iff k \ge \tfrac{2\ln 10^{6}}{\ln(9/8)} @@ logs (17c)
+\htmlClass{new}{k \ge 234.6:\ 235 \text{ repeats}} @@ one in a million
+  </pre>
+  <p data-pid="02fcd9">The failure falls by a fixed factor with each two repeats, so each further factor of ten costs only about 39 more. Where a single estimate has a spread, first average enough samples that 30h2’s averages-settle bound makes each group good two times in three, then take the middle of the group averages. From here on, that is the <i>middle of averages</i>.</p>
+<div class="eqline c6" data-tex="m \ge \tfrac{3\sigma^2}{\varepsilon^2} \Rightarrow P(|\bar X_m - \mu| \ge \varepsilon) \le \tfrac13"></div>
+  <p data-pid="d230fb">Middle-of-repeats technique: <b>an estimate right with chance more than one half becomes almost surely right by taking the middle of k independent repeats, since the middle is wrong only if half the repeats are, a chance at most (4pq) to the power k/2, which falls by a fixed factor with every pair of repeats; for an estimate with a spread, average groups large enough to be right two times in three by the spread bound, then take the middle of the averages.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp3.3.1</span><span class="ph understand">understand</span>Why is the middle of repeats wrong only when at least half the repeats are wrong, and why does the failure chance fall by a fixed factor with each further pair?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp34">
+  <h2 class="sthead"><span class="stno">39comp34</span>Halve Until It Fits</h2>
+  <p data-pid="8e241c">Terry turns a big photo on its side by writing each row of pixels as a column of the new one. 39comp3 found that walking a grid kept by rows down its columns lands each look on a new cache line, so every write misses. He could cut the photo into squares that fit the cache, but the right square size differs from his laptop to his phone, and for each level of memory.</p>
+  <p data-pid="ed1913">So he halves instead. Cut the grid into four quarters, turn each into its swapped place, and cut each quarter the same way, down to a single pixel. Somewhere in the halving, the pieces become small enough that one piece, read and written, fits in any given cache, whatever its size and its line length. From that size down, a piece costs about its own pixels over the line length in misses, and every pixel is in exactly one such piece.</p>
+  <pre class="lines" data-k="ember" data-label="this page: misses to turn an n by n grid, lines of B pixels">
+\text{row by row: about } n^2 \text{ misses} @@ every column write a new line
+\text{halving: about } \tfrac{2n^2}{B} \text{ misses} @@ every piece read and written
+\htmlClass{new}{B = 8:\ \text{about four times fewer}} @@ for any B, unknown
+  </pre>
+  <p data-pid="2e5194">From here on, a <i>size-blind layout</i> is one that does near the least memory traffic for every block size at once, without being told the size. Sorting gets the same treatment: merge sort (22l) whose merging is done by small mergers built recursively, of the same shape at every scale, moves data in near the least number of blocks for every cache. The count needs only that the cache holds at least a square of lines.</p>
+  <p data-pid="3cf4fe">Halving-layout technique: <b>split a job recursively into halves or quarters down to single items; for any cache, some level of the split gives pieces that fit, and from there each piece costs about its size over the line length in misses, so the whole job runs near the best possible traffic for every cache size and line length at once, though none of them is known.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp3.4.1</span><span class="ph understand">understand</span>Why does halving a job down to single items give near the least memory traffic for every cache, even though no cache size is known?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp35">
+  <h2 class="sthead"><span class="stno">39comp35</span>A Search Tree Laid Out by Halving Its Height</h2>
+  <p data-pid="51c9a5">Sarah keeps about a million keys, 2 to the 20, in a full search tree (39n3) of height 20. Stored level by level, a look from the root to a leaf touches a new line of memory at nearly every step once the tree is deep: with lines of 8 keys, about 17 lines.</p>
+  <p data-pid="cfd471">Lay it out by halving its height instead. Cut the tree at height 10: a top tree of about a thousand keys, and about a thousand bottom trees below it, each of height 10. Store the top tree first, then each bottom tree in turn, each one laid out by the same cut, down to single keys. For any line length, look at the level of the cut where the small trees first hold at most one line of keys: each such tree sits in at most two lines, and a path from root to leaf passes through about 20 over half the log of the line length of them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: lines touched on one path">
+\text{level by level: } \log_2 n - \log_2 B @@ 
+\text{halved height: at most } 4 \log_B n @@ two lines per small tree
+\text{tree built for } B:\ \log_B n @@ needs B known
+\htmlClass{new}{B = 2^{10}:\ 10 \text{ pages against at most } 4} @@ two small trees, two pages each
+  </pre>
+  <p data-pid="a07e6a">For short lines the gain is small, but for big blocks, such as a page of a disk, it is large, and one layout serves both at once. The tree made for one block size can be up to four times better, but only for that size.</p>
+  <p data-pid="9e1919">Halved-height technique: <b>lay out a search tree by cutting it at half its height, storing the top tree and then each bottom tree, each laid out the same way; for every block size the small trees at some level of the cut fit in at most two blocks, so a root-to-leaf path touches at most four times the log of the keys to the base of the block size, near what a tree built for that size alone would touch.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp3.5.1</span><span class="ph understand">understand</span>Why does a tree laid out by halving its height touch few blocks on a path for every block size, and what does a tree built for one block size do better?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp36">
+  <h2 class="sthead"><span class="stno">39comp36</span>Every Small Block Computed Once</h2>
+  <p data-pid="e9808d">Evita has a table of which of 4096 web pages links to which: a row of 4096 bits for each page, a 1 where it links. She wants every pair reachable in two clicks: page i reaches page l in two if i links to some j that links to l. So row i of the answer is the or of the rows j where row i has a 1, up to 4096 rows of 4096 bits for each i.</p>
+  <p data-pid="1e770b">Cut each row of the table into groups of 12 bits. Within one group, a row of the answer needs the or of some of the 12 matching rows: which ones is a pattern of 12 bits, one of 4096 patterns. Compute all 4096 ors for that group once, each from a smaller one by a single or, in an order that adds one row at a time. Then each answer row is 4096/12 looked-up rows, ored.</p>
+  <pre class="lines" data-k="ember" data-label="this page: bit operations, n = 4096, groups of k = 12">
+\text{plain: } n \cdot n \cdot n \approx 6.9 \times 10^{10} @@ every i, j, l
+\text{tables: } \tfrac{n}{k} \cdot 2^k \cdot n = \tfrac{n^3}{k} @@ 2ᵏ = n
+\text{look-ups: } n \cdot \tfrac{n}{k} \cdot n = \tfrac{n^3}{k} @@ 
+\htmlClass{new}{\text{total } \tfrac{2n^3}{\log_2 n}:\ \text{six times fewer}} @@ k = log₂ n
+  </pre>
+  <p data-pid="71abaf">The trick works because each group of k bits can only be one of 2 to the k patterns, so when 2 to the k is no larger than n, all of them can be met in advance for the price of meeting each once. The same trick speeds 39o2’s table for lining up two strings, cut into small square blocks whose every possible content is filled in once.</p>
+  <p data-pid="18e5ca">Small-block technique: <b>when a table-filling job breaks into blocks of k bits whose answer depends only on the block’s content, compute the answer for all 2 to the k possible blocks once and look each block up; with k near the log of the size, the tables cost no more than the work they save, and the work falls by a factor about the log of the size.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp3.6.1</span><span class="ph understand">understand</span>Why does computing every possible small block once save work, and why is the block size chosen near the log of the size?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp37">
+  <h2 class="sthead"><span class="stno">39comp37</span>Minima That March Rightward</h2>
+  <p data-pid="08b31b">Randy’s road has houses at 1, 3, 6, 8 and 10 km and shops at 0, 4, 7 and 9 km, with prices 3, 2, 4 and 1. A house pays the price plus 1 for each km of travel. Write the cost for every house and shop in a table, rows by house and columns by shop, both in order along the road.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>house</th><th>shop 1</th><th>shop 2</th><th>shop 3</th><th>shop 4</th><th>cheapest</th></tr>
+    <tr><th>1 km</th><td>4</td><td>5</td><td>10</td><td>9</td><td>shop 1</td></tr>
+    <tr><th>3 km</th><td>6</td><td>3</td><td>8</td><td>7</td><td>shop 2</td></tr>
+    <tr><th>6 km</th><td>9</td><td>4</td><td>5</td><td>4</td><td>shop 2</td></tr>
+    <tr><th>8 km</th><td>11</td><td>6</td><td>5</td><td>2</td><td>shop 4</td></tr>
+    <tr><th>10 km</th><td>13</td><td>8</td><td>7</td><td>2</td><td>shop 4</td></tr>
+  </table></div>
+  <p data-pid="d99fee">The leftmost cheapest column never moves left as the rows go down. From here on, a <i>marching table</i> is one in which, for any two rows and two columns, the top-left plus the bottom-right is at most the top-right plus the bottom-left. Randy’s is one: cost is a price plus a bend-up function of the gap between house and shop.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why minima march">
+A_{i j'} + A_{i' j} \le A_{i j} + A_{i' j'} @@ row i above i′, column j′ left of j
+j \text{ leftmost least in row } i:\ A_{i j'} > A_{i j} @@ 
+A_{i' j} \le A_{i' j'} - (A_{i j'} - A_{i j}) < A_{i' j'} @@ 
+\htmlClass{new}{\text{so row } i' \text{ has no least entry left of } j} @@ 
+  </pre>
+  <p data-pid="92f577">So find the least entry of the middle row by scanning it, then search the upper half only to its left and the lower half only to its right, and split again (39m). Each level of the split scans about the number of columns plus the rows, over log₂ of the rows levels.</p>
+  <p data-pid="d2b591">Marching-minima technique: <b>in a table where top-left plus bottom-right never exceeds top-right plus bottom-left for any two rows and columns, the leftmost least entry of each row lies no further left than that of the row above; so the middle row’s least entry splits the search into two smaller tables, and every row’s least entry is found in about the columns times the log of the rows, plus the rows.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp3.7.1</span><span class="ph understand">understand</span>Why can the leftmost least entry of a row in a marching table never lie left of the one in the row above?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp38">
+  <h2 class="sthead"><span class="stno">39comp38</span>Throw Out Columns, Halve the Rows</h2>
+  <p data-pid="754f29">Randy’s road grows to thousands of houses and thousands of shops. Even the split search scans each column many times. A sharper method looks at only a few entries per row and column.</p>
+  <p data-pid="6f27eb">First, throw out columns. Compare two columns in some row. If the left one is larger there, then by the march it is never least in that row or any below; if the right one is at least as large, it is never the leftmost least there or in any row above. Walk the columns with a stack, one comparison at a time, each comparison either throwing out a column or moving to the next row, until no more columns remain than rows. Then solve the table made of every second row the same way, and fill in each skipped row by scanning only between its neighbours’ answers.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the work, n rows, m columns">
+\text{throw-out pass: about } n + m @@ each comparison drops a column or a row step
+\text{fill-in: about } n + n @@ scans between neighbours add to the columns kept
+T(n) \le T(n/2) + c\,n,\ \text{after the first pass} @@ 
+\htmlClass{new}{T \le c(n + m) + 2cn} @@ a geometric sum (15i)
+  </pre>
+  <p data-pid="12e4a6">The whole search takes a fixed multiple of the rows plus the columns, the least possible, since each row must be looked at. Such tables come up wherever a cost adds in a bend-up way, as in tables like 39o’s for splitting a text into lines or a road into stretches, where each row of the table is then searched in time proportional to its length.</p>
+  <p data-pid="9643d0">Column-throw technique: <b>in a marching table, a comparison of two columns in one row rules one of them out for all rows below or all rows above; a stack pass cuts the columns to at most the rows, the alternate rows are solved recursively, and each skipped row is found between its neighbours’ answers, so all row minima come in time proportional to the rows plus the columns.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp3.8.1</span><span class="ph understand">understand</span>What does one comparison of two columns rule out in a marching table, and why does halving the rows give a total proportional to the rows plus the columns?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp39">
+  <h2 class="sthead"><span class="stno">39comp39</span>Moves to Watch Out For</h2>
+  <p data-pid="5de7d6">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the candidate is the commonest value}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only a value making up more than half must survive; confirm it in a second pass (39comp31)
+\text{restart the run at every loss}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; carry the run on while its total stays above the day alone (39comp32)
+\text{average the repeats, not their middle}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; one wild repeat moves an average anywhere; the middle needs half to fail (39comp33)
+\text{tune the piece size to this cache}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it then suits only that cache; halving suits every one at once (39comp34)
+\text{small blocks of any size}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; with more than about n patterns the tables cost more than they save (39comp36)
+\text{least entries anywhere, so scan every cell}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; in a marching table the minima never move left (39comp37)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp3.9.1</span><span class="ph understand">understand</span>Which move above averages repeated estimates, and why does taking their middle need so few repeats?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">39·comp3.10.1</span><span class="tagq">do</span>Choose a stream and run the pair-cancel counter on it, then change one item so the candidate is wrong, and show the second pass catches it.</div>
+  <div class="chq"><span class="chid">39·comp3.10.2</span><span class="tagq">make</span>Make a table of costs of a price plus a bend-up function of distance, and check the marching inequality for every pair of rows and columns.</div>
+  <div class="chq"><span class="chid">39·comp3.10.3</span><span class="tagq">converse</span>Every table whose minima march to the right is searched fast. Decide whether every table whose leftmost minima march to the right is a marching table in the sense of the inequality.</div>
+  <div class="chq"><span class="chid">39·comp3.10.4</span><span class="tagq">edge</span>Say what the middle of repeats does when each repeat is right with chance exactly one half, and why.</div>
+  <div class="chq"><span class="chid">39·comp3.10.5</span><span class="tagq">open</span>Size-blind layouts come close to the best traffic for every cache but often lose to layouts tuned by hand. Say what you would measure to find where the gap comes from.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r39comp21.html">← 39·comp21 · why does one gate design beat another?</a><a href="r39comp4.html">39·comp4 · how does a computer solve the flow equations? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="cbf637">The pair-cancel counter is the <b>Boyer and Moore majority vote algorithm</b>, the value more than half a <b>majority element</b>, and the one-pass summary a <b>streaming algorithm</b> or <b>sketch</b>; 6stat39’s fair sample is <b>reservoir sampling</b>. The best-run pass is <b>Kadane’s algorithm</b> for the <b>maximum subarray problem</b>. The middle of repeats is the <b>median trick</b>, and the middle of averages the <b>median of means</b>; the bound used is a <b>Chernoff bound</b> in its simplest form. A size-blind layout is a <b>cache-oblivious algorithm</b>, the counts of blocks moved the <b>external memory model</b> and its <b>ideal cache model</b>, and the need for a cache at least a square of lines the <b>tall cache assumption</b>; the recursive sort is <b>funnelsort</b>, the tree layout the <b>van Emde Boas layout</b>, and the tree built for one block size a <b>B-tree</b>. Computing every small block once is the <b>method of Four Russians</b>, here for <b>Boolean matrix multiplication</b>. A marching table is a <b>Monge array</b>, its inequality the <b>Monge property</b> or <b>quadrangle inequality</b>, minima that march make it <b>totally monotone</b>, and the column throw-out search is the <b>SMAWK algorithm</b>, its two passes <b>REDUCE</b> and <b>INTERPOLATE</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="a15ef8">Robert Boyer and J Strother Moore found the majority counter in 1980 and published it in 1981. Jay Kadane gave the best-run pass in 1977, as Jon Bentley reported in 1984. The median trick appears in work of Mark Jerrum, Leslie Valiant and Vijay Vazirani in 1986, and the median of means in that of Noga Alon, Yossi Matias and Mario Szegedy in 1996. Matteo Frigo, Charles Leiserson, Harald Prokop and Sridhar Ramachandran introduced cache-oblivious algorithms and funnelsort in 1999; Peter van Emde Boas’s name is on the layout from his trees of 1975. V. L. Arlazarov, E. A. Dinic, M. A. Kronrod and I. A. Faradzev published the Four Russians method in 1970. Gaspard Monge studied the inequality in 1781, and Alok Aggarwal, Maria Klawe, Shlomo Moran, Peter Shor and Robert Wilber gave SMAWK in 1987.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

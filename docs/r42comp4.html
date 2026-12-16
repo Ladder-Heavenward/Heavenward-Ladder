@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·comp4 · How Does a Robot Find a Way Around Obstacles?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42comp3.html">← 42·comp3 how does a search tree keep its balance?</a><a href="r42comp5.html">next: 42·comp5 how else can a network be routed or spanned? →</a></p>
+  <div class="tags"><span class="tag vcls">algorithms</span><span class="tag comp">42·comp4 · computing</span></div>
+  <h1>How Does a Robot Find a Way Around Obstacles?</h1>
+  <p data-pid="00527f">How does a robot find a way around obstacles? A floor cleaner must pass between a sofa and a table, an arm must reach past a shelf, a rover must cross ground it has only half seen, and a dozen warehouse carts must cross one floor without meeting. The first move is always the same: grow the obstacles by the robot’s shape, so that the robot shrinks to a point, and then the question is a search for a path among the free points. This page builds that search from 42m’s nearest first and 42·comp’s A*; repairs a plan when the map changes instead of starting again; plans many robots at once with time as a further axis; covers a whole floor in back-and-forth strips; and counts how few watchers can see every part of a room.</p>
+  <p class="gesture" data-pid="40ab00">Shrink the robot to a point by growing everything it could hit. Then turn the free space into a graph small enough to search: corners that see each other, random samples joined when the move between them is free, or grid cells with time added. When the map changes, mend only what the change touches; when there are many robots, reserve each one’s cells in time; when the job is to cover, not to reach, cut the floor into cells that strips can fill.</p>
+</header>
+
+<section class="class step" data-step="42comp41">
+  <h2 class="sthead"><span class="stno">42comp41</span>Shrink the Robot, Grow the Obstacles</h2>
+  <p data-pid="f88811">Joy’s floor cleaner is a disc of radius 0.2 m. It must not touch a box on the floor that is 1 m by 0.5 m. Track only the disc’s centre: the centre is safe exactly when it stays more than 0.2 m from the box. So draw the box grown by 0.2 m on every side, with rounded corners, and the cleaner becomes a point that must stay outside the grown box.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s box, grown">
+\text{box: } 1 \times 0.5 \text{ m} @@ 
+\text{grown by the disc: } 1.4 \times 0.9 \text{ m} @@ rounded at the corners
+\htmlClass{new}{\text{centre outside the grown box} \iff \text{no touch}} @@ the robot is a point
+  </pre>
+  <p data-pid="05b4f5">For a robot of any shape that slides without turning, pick one point of it as its handle. The grown obstacle is every place for the handle at which the robot would overlap the obstacle: the obstacle with the robot’s shape, turned half a turn about the handle, swept round its edge. If the robot can also turn, each angle gives its own grown floor, and the angle becomes a third axis. From here on, the <i>place space</i> is the set of all placements of the robot, and a placement is <i>free</i> when the robot there touches nothing.</p>
+  <p data-pid="8bea51">On a flat floor with grown obstacles drawn as polygons, a shortest path from start to goal bends only at obstacle corners. A bend anywhere else can be cut short, since one side of a small triangle is shorter than the other two. So join start, goal and every corner to each corner it can see along a straight free line, give each link its length, and run the nearest first (42m2).</p>
+<div class="eqline c6" data-tex="\text{dots: start, goal, corners};\ \text{links: clear sight lines}"></div>
+  <p data-pid="5c424a">Grow-the-obstacles technique: <b>grow every obstacle by the robot’s shape, turned half a turn about the robot’s handle, and the robot becomes a point that must stay outside the grown obstacles; if the robot can turn, its angle is a further axis of the place space; among polygon obstacles on a flat floor a shortest path bends only at corners, so the nearest first on the graph of corners that see each other finds it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp4.1.1</span><span class="ph understand">understand</span>Why does growing the obstacles by the robot’s shape let the robot be planned as a point, and why does a shortest path among polygons bend only at their corners?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp42">
+  <h2 class="sthead"><span class="stno">42comp42</span>Sampling a Space Too Big to Draw</h2>
+  <p data-pid="b01b20">Mike’s robot arm has six joints, so a placement is six angles and the place space has six axes. Nobody can draw it, and a grid of a hundred steps on each axis has a million million cells. But one question is cheap: is this one placement free? The arm’s parts are placed by the six angles and checked against the shelf.</p>
+  <p data-pid="8cd8be">So sample. Pick placements at random, keep the free ones, and join each to its near neighbours when the straight move between them is free, checked at small steps along it. Then search the graph of samples. The same samples serve every later start and goal. From here on, this graph is a <i>sampled roadmap</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: growing a tree toward Mike’s goal">
+\text{pick a random placement } q @@ 
+\text{find the tree’s placement } p \text{ nearest } q @@ 
+\text{step from } p \text{ a short way toward } q @@ 
+\text{if the step is free, add it to the tree} @@ 
+\htmlClass{new}{\text{stop when a step lands near the goal}} @@ one start, one goal
+  </pre>
+  <p data-pid="47ae01">The random tree reaches into empty regions fast, because the nearest placement to a random one is most often on the tree’s edge facing a large empty region. Neither method says “no way exists”, and neither path is shortest: if a way exists, the chance of having found it rises toward one as samples are added, and the path is then smoothed by cutting corners that are free.</p>
+  <p data-pid="f731ce">Sampling technique: <b>when the place space has too many axes to draw, test single placements for freedom, scatter random free samples, and join near ones whose straight move is free, giving a roadmap that serves many plans, or grow a tree from the start toward random placements one short step at a time; if a way exists, the chance of finding it rises toward one as samples grow, but the path is not shortest and a failure proves nothing.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp4.2.1</span><span class="ph understand">understand</span>What single question must be cheap for sampling to work, and why does a sampling planner that finds nothing prove nothing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp43">
+  <h2 class="sthead"><span class="stno">42comp43</span>Steering With Only Local Sight</h2>
+  <p data-pid="e32b9a">Randy’s lawn robot has no map at all. It knows where the goal lies and has a touch sensor. One plan pulls it toward the goal and pushes it away from anything near, as a ball rolls downhill on a slope made of a bowl at the goal and bumps at each obstacle. From here on, that made-up slope is the <i>steering slope</i>, and the robot moves in its steepest downhill direction.</p>
+  <p data-pid="8ca281">The steering slope is fast and smooth, but a hedge shaped like a cup facing the robot traps it: at the bottom of the cup the pull and the push cancel, and every step goes uphill. A pit in the slope that is not the goal stops the robot for good.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s robot following the wall">
+\text{draw the line from start to goal} @@ remembered, not seen
+\text{head along it until a touch} @@ 
+\text{follow the wall, keeping it on one side} @@ 
+\text{leave at the line, if nearer the goal than the touch} @@ 
+\htmlClass{new}{\text{back at the touch point: no way exists}} @@ the goal is walled off
+  </pre>
+  <p data-pid="31a478">Each leaving point is nearer the goal than the touch before it, so the robot never meets the same wall at the same point twice, and on a floor with finitely many obstacles it reaches the goal or proves it cannot.</p>
+  <p data-pid="1e1262">Local-steering technique: <b>a robot that sees only what is near can roll down a made-up slope that falls toward the goal and rises at each obstacle, which is smooth but can stop in a pit that is not the goal; or it can head along the start-to-goal line, follow any wall it touches, and leave at the line only nearer the goal than where it touched, which reaches the goal or shows that none can be reached.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp4.3.1</span><span class="ph understand">understand</span>Why can a robot that rolls down a made-up slope stop short of its goal, and why does leaving a wall only at a point nearer the goal guarantee an answer?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp44">
+  <h2 class="sthead"><span class="stno">42comp44</span>Mending a Plan When the Map Changes</h2>
+  <p data-pid="e3bbea">Evita’s rover plans across a grid of cells with A* (42·comp). After ten steps its camera finds a cell on its path blocked. Searching again from scratch throws away work on the thousands of cells whose distances have not changed. So the rover searches backward, from the goal, and keeps for every cell its distance to the goal, g, beside a one-step look ahead.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what each cell keeps">
+g(v) = \text{distance to the goal, as last worked out} @@ 
+\text{look}(v) = \min_{w} \big(\ell(v, w) + g(w)\big) @@ over the neighbours w
+\text{look}(v) \ne g(v):\ v \text{ is out of date} @@ put on the heap (42o2)
+\htmlClass{new}{\text{settle out-of-date cells, least first}} @@ as the nearest first
+  </pre>
+  <p data-pid="3aeb01">A blocked cell changes the lengths of its few links. Only the cells whose look ahead changes become out of date, and settling them passes the change on only to cells whose distance truly moves. Because distances run to the goal, the rover’s own moves change nothing; only new sightings do. Often the repair touches a few dozen cells, not thousands.</p>
+  <p data-pid="f3aca9">When time is short, run A* with the guess multiplied by a factor w above 1. The search heads harder for the goal and expands far fewer cells. If the guess never overstates, the path returned costs at most w times the shortest; then lower w and run again, keeping the work already done.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the inflated guess costs at most w times">
+\text{goal taken out at cost } C @@ 
+n \text{ on a shortest path waits: } g(n) + w\,h(n) \ge C @@ else n first
+g(n) + w\,h(n) \le w\big(g(n) + h(n)\big) \le w\,C^* @@ h never overstates
+\htmlClass{new}{C \le w\,C^*} @@ 
+  </pre>
+  <p data-pid="e7714a">Mending technique: <b>keep for each cell its distance to the goal and a one-step look ahead, and when a link changes settle only the cells where the two disagree, least first, so the repair spreads only as far as distances truly change; and when time is short, multiply a never-overstating guess by w above 1, which returns a path at most w times the shortest, then lower w and keep the work.</b> On an open grid many equal shortest paths can also be skipped by jumping along straight runs, stopping only at cells beside a corner.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp4.4.1</span><span class="ph understand">understand</span>Why does searching backward from the goal let a moving robot reuse its distances, and what does multiplying a safe guess by a factor above one trade away?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp45">
+  <h2 class="sthead"><span class="stno">42comp45</span>Many Robots on One Grid</h2>
+  <p data-pid="70cee7">Sarah’s warehouse has three carts on a grid of cells. At each tick a cart moves to a neighbouring cell or waits. Two carts clash if they are in one cell at one tick, or swap cells across one link in one tick. Planning each cart alone ignores the others; planning all together searches every combination, cells to the power of the number of carts.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one cart at a time, through time">
+\text{dot} = (\text{cell}, \text{tick}) @@ time as a third axis
+(v, t) \to (w, t + 1),\ w \text{ next to } v \text{ or } w = v @@ move or wait
+\text{cart 1 plans; its dots are reserved} @@ a table of cell and tick
+\htmlClass{new}{\text{cart 2 plans around the reservations}} @@ and its swaps too
+  </pre>
+  <p data-pid="3dee01">Planning in turn is fast, but the order matters: a cart planned first may park across the only way out for a later one, and the method then fails where a plan exists. From here on, splitting on the first clash means this: plan every cart alone, find the first clash, say carts a and b at cell v at tick t, and try two branches, one in which a may not be at v at t and one in which b may not. Replan only the cart that gained a rule, and grow the branch with the least total cost first.</p>
+  <pre class="lines" data-k="ember" data-label="this page: splitting on Sarah’s first clash">
+\text{carts 1 and 2 both at } v \text{ at tick } 4 @@ 
+\text{branch A: cart 1 not at } (v, 4) @@ cart 1 replanned
+\text{branch B: cart 2 not at } (v, 4) @@ cart 2 replanned
+\htmlClass{new}{\text{grow the cheaper branch; repeat at its first clash}} @@ 
+  </pre>
+  <p data-pid="fcdccf">Many-movers technique: <b>to plan several movers on one grid so that no two share a cell or swap across a link in one tick, search each in a graph of cells and ticks; planning one at a time around a table of reserved cells and ticks is fast but may fail when a plan exists, while splitting on the first clash into two branches, each forbidding one mover that cell at that tick, and growing the cheapest branch first, finds a plan of least total cost.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp4.5.1</span><span class="ph understand">understand</span>Why must time be an axis when several movers share a grid, and what does splitting on a clash find that planning one mover at a time can miss?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp46">
+  <h2 class="sthead"><span class="stno">42comp46</span>Covering Every Part of a Floor</h2>
+  <p data-pid="2c1987">Claire’s mowing robot must pass over every part of a lawn with a pond and a flowerbed in it, not reach one point. Sweep an upright line across the lawn from left to right. Where the line meets the near corner of an obstacle, its free part splits in two; where it leaves the far corner, two parts join again. Draw an upright boundary at each such corner.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cells of Claire’s lawn">
+\text{pond: one split, one join} @@ 
+\text{flowerbed: one split, one join} @@ 
+\text{cells} = 1 + 2 \times \text{splits} + \text{joins} = 7 @@ a split opens two cells, a join one
+\htmlClass{new}{\text{each cell: mowed in strips one mower wide}} @@ back and forth
+  </pre>
+  <p data-pid="a55f24">Inside a cell no obstacle interrupts an upright strip, so back-and-forth strips cover it with no gaps. The cells form a graph, joined where they share a boundary. A walk through that graph that visits every cell, such as one that goes deep first and backs up, orders the mowing; between cells the robot drives along a boundary.</p>
+  <p data-pid="8d8998">Strip-cover technique: <b>sweep a line across the floor and cut a boundary wherever its free part splits or joins at an obstacle corner; each cell between boundaries has no obstacle inside, so back-and-forth strips one tool wide cover it, and a walk through the graph of neighbouring cells that visits each cell orders the work.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp4.6.1</span><span class="ph understand">understand</span>Why is a boundary drawn only where the sweep line’s free part splits or joins, and why do back-and-forth strips cover each cell completely?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp47">
+  <h2 class="sthead"><span class="stno">42comp47</span>How Few Watchers See a Whole Room</h2>
+  <p data-pid="3103ce">Jean’s museum room is a polygon with n corners and straight walls, perhaps very jagged. A watcher at a point sees every point joined to it by a straight line inside the room. A comb-shaped room with k teeth, each tooth a deep narrow bay, has 3k corners and needs k watchers, one for each bay. And no room ever needs more than n/3, rounded down.</p>
+  <p data-pid="757f49">Cut the room into triangles by diagonals, straight lines inside it from corner to corner. A room with four or more corners has a diagonal, so cutting goes on to n − 2 triangles. Join two triangles when they share a diagonal: each diagonal splits the room in two, so this graph has no cycle and is a tree. A tree has an end (42b1), and that triangle has two sides on the walls: an ear.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three colours, by cutting off an ear">
+\text{cut off an ear: a room with } n - 1 \text{ corners} @@ 
+\text{colour its corners in three colours,} @@ by induction
+\text{every triangle with all three} @@ 
+\text{put the ear back: its tip takes the missing colour} @@ 
+\htmlClass{new}{\text{some colour on at most } \lfloor n/3 \rfloor \text{ corners}} @@ crowded box (42i1)
+  </pre>
+  <p data-pid="07b284">Every triangle has a corner of each colour, and a watcher at a corner sees its whole triangle. So watchers at the corners of the rarest colour see every triangle, which is every point of the room.</p>
+  <p data-pid="578167">Watchers technique: <b>a room with n straight-walled corners can always be seen whole by ⌊n/3⌋ watchers, and some rooms need that many; cut the room into triangles by diagonals, colour the corners in three colours so every triangle has all three, by cutting off an ear and colouring the rest, and stand watchers at the corners of the least-used colour.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp4.7.1</span><span class="ph understand">understand</span>Why does three-colouring the corners of a cut-up room show that a third of its corners, rounded down, always suffice as watchers?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp48">
+  <h2 class="sthead"><span class="stno">42comp48</span>Moves to Watch Out For</h2>
+  <p data-pid="9b1ea7">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{plan the robot’s centre against the bare obstacles}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the centre may pass while the body hits; grow the obstacles first (42comp41)
+\text{the sampler found nothing, so no way exists}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; sampling finds a way with chance rising to one, but failure proves nothing (42comp42)
+\text{downhill on the steering slope always arrives}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a cup-shaped obstacle makes a pit that is not the goal (42comp43)
+\text{the map changed, so search again from scratch}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; correct, but only cells whose distances move need settling (42comp44)
+\text{plan each cart alone, then hope}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; carts clash in a cell or a swap; plan in cells and ticks (42comp45)
+\text{one watcher for every three corners, so a third exactly}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a third rounded down always suffices, and fewer often do (42comp47)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp4.8.1</span><span class="ph understand">understand</span>Which move above treats a sampling planner’s failure to find a way as proof that none exists, and what does sampling actually promise?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·comp4.9.1</span><span class="tagq">do</span>Draw a few polygon obstacles on a floor, grow them by a square robot that does not turn, draw the graph of corners that see each other, and find the shortest path by the nearest first.</div>
+  <div class="chq"><span class="chid">42·comp4.9.2</span><span class="tagq">make</span>Make a small grid with two movers whose shortest paths clash, and find a plan of least total cost by splitting on the first clash.</div>
+  <div class="chq"><span class="chid">42·comp4.9.3</span><span class="tagq">converse</span>Watchers at the corners of one colour see every point of a cut-up room. Decide whether a set of watchers that sees every point must stand on corners, and give a reason.</div>
+  <div class="chq"><span class="chid">42·comp4.9.4</span><span class="tagq">edge</span>Say what the strip cover does when an obstacle’s near side is itself upright, so the sweep line meets a whole wall at once, and how the cells should be drawn.</div>
+  <div class="chq"><span class="chid">42·comp4.9.5</span><span class="tagq">open</span>Finding the fewest watchers for a given room is hard in general. Say what makes it harder than the bound for all rooms, and what you would try first on a room with few corners.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42comp3.html">← 42·comp3 · how does a search tree keep its balance?</a><a href="r42comp5.html">42·comp5 · how else can a network be routed or spanned? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="88dd42">The place space is the <b>configuration space</b> (C-space), its free part <b>C-free</b>, and the grown obstacle a <b>configuration-space obstacle</b>, made by the <b>Minkowski sum</b> of the obstacle with the reflected robot. The graph of corners that see each other is the <b>visibility graph</b>. The whole subject is <b>motion planning</b> or <b>path planning</b>. The sampled roadmap is a <b>probabilistic roadmap</b> (PRM), the random tree a <b>rapidly exploring random tree</b> (RRT), and the promise that the chance of success rises to one <b>probabilistic completeness</b>. The steering slope is an <b>artificial potential field</b>, its pit a <b>local minimum</b>, and wall following the <b>bug algorithms</b>, the line-leaving kind <b>Bug2</b>. Mending a plan is <b>incremental heuristic search</b>: the look ahead is the <b>rhs value</b>, an out-of-date cell <b>locally inconsistent</b>, and the methods <b>Lifelong Planning A*</b> (LPA*), <b>D*</b> and <b>D* Lite</b>; the multiplied guess is <b>weighted A*</b>, its run-and-improve form <b>anytime A*</b> (ARA*); skipping straight runs is <b>jump point search</b>, and a related saving of memory is <b>fringe search</b>. Many robots on a grid is <b>multi-agent pathfinding</b> (MAPF); planning in turn with a reservation table is <b>cooperative A*</b> or <b>prioritized planning</b>, and splitting on the first clash is <b>conflict-based search</b> (CBS); the two clashes are a <b>vertex conflict</b> and a <b>swapping</b> or <b>edge conflict</b>. Covering a floor is <b>coverage path planning</b>, the cells a <b>boustrophedon cell decomposition</b>, from the Greek for turning like an ox ploughing. The watchers are the <b>art gallery problem</b>, the bound of a third is due to Chvátal, the cutting a <b>polygon triangulation</b>, and the end triangle an <b>ear</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="251672">Nils Nilsson used the visibility graph for the robot Shakey in 1969. Tomás Lozano-Pérez and Michael Wesley set out planning in configuration space in 1979. Oussama Khatib proposed potential fields for robot arms in 1986, and Vladimir Lumelsky and Alexander Stepanov the bug algorithms in 1986 and 1987. Lydia Kavraki, Petr Švestka, Jean-Claude Latombe and Mark Overmars published the probabilistic roadmap in 1996, and Steven LaValle the rapidly exploring random tree in 1998. Anthony Stentz published D* in 1994, and Sven Koenig and Maxim Likhachev Lifelong Planning A* and D* Lite in 2001 and 2002. Daniel Harabor and Alban Grastien published jump point search in 2011. David Silver described cooperative A* in 2005, and Guni Sharon, Roni Stern, Ariel Felner and Nathan Sturtevant conflict-based search in 2012. Howie Choset and Philippe Pignon described the boustrophedon decomposition in 1997. Victor Klee asked the art gallery question in 1973, Václav Chvátal answered it in 1975, and Steve Fisk gave the three-colouring proof in 1978.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

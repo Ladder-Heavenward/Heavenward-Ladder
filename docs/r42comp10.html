@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·comp10 · How Does a Machine Plan a Way to a Goal?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42chem9.html">← 42·chem9 how do lone electrons build and break bonds?</a><a href="r42comp11.html">next: 42·comp11 how does a machine play a board game? →</a></p>
+  <div class="tags"><span class="tag vcls">machine learning and AI</span><span class="tag comp">42·comp10 · computing</span></div>
+  <h1>How Does a Machine Plan a Way to a Goal?</h1>
+  <p data-pid="f05576">How does a machine plan a way to a goal? 42·comp searched a graph whose dots were states and whose links were moves. That graph is rarely written down. A planner is told instead what each action needs and what it changes, and builds the graph as it goes, or searches over half-made plans, or hands the whole question to a satisfiability search (41k). This page describes actions by lists, keeps a plan’s order loose, shows why goals taken one at a time can fail, solves problems that split into parts, searches deeper with little room, from both ends or by random playouts, reasons about spans of time, organises solvers round a shared board and an agent round its commitments, maps one situation onto another, and settles a bargain by who has less to lose.</p>
+  <p class="gesture" data-pid="cf5ebb">Say what the world is made of: facts, actions with needs and effects, spans of time, relations, offers. Then choose what the search runs over: states, plans, clauses, parts, playouts, relations. Most of the art is in that choice, since the same problem is easy to search one way and hopeless another.</p>
+</header>
+
+<section class="class step" data-step="42comp101">
+  <h2 class="sthead"><span class="stno">42comp101</span>Actions With Needs and Effects</h2>
+  <p data-pid="f5acde">Jean’s robot arm stacks three blocks on a table. A state is a set of facts, such as “A is on the table” and “B is clear”, with nothing on it. Each action is written once, for any blocks, by what it needs and what it changes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one action, three lists">
+\text{stack}(x, y)\ \text{needs: } x \text{ clear},\ y \text{ clear},\ x \text{ on table} @@ all must hold
+\text{adds: } x \text{ on } y @@ 
+\text{deletes: } x \text{ on table},\ y \text{ clear} @@ 
+\htmlClass{new}{\text{new state} = (\text{state} \setminus \text{deletes}) \cup \text{adds}} @@ 2·’s sets
+  </pre>
+  <p data-pid="40bc9b">From here on, an action’s <i>needs</i> are the facts that must hold before it, its <i>adds</i> the facts it makes true and its <i>deletes</i> the facts it makes false. The needs are a set of facts in a state, not 40f1’s statement about a program, though they play the same part. Every fact not on the two change lists stays as it was. The planner never draws the graph of states. From the goal it picks a fact not yet true, finds an action that adds it, and makes that action’s needs into new goals, working back until they hold now.</p>
+  <p data-pid="6282c2">Action-list technique: <b>write a state as a set of facts and each action by what it needs, adds and deletes; an action applies when its needs are all in the state, and leaves the state less its deletes, with its adds joined; to plan, pick a goal fact not yet true, choose an action that adds it, and make that action’s needs new goals.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp10.1.1</span><span class="ph understand">understand</span>How is an action described by lists, what does it do to a state, and how does a planner work back from a goal?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp102">
+  <h2 class="sthead"><span class="stno">42comp102</span>A Plan With a Loose Order</h2>
+  <p data-pid="0303e7">Sarah’s getting-dressed plan has four steps: left sock, right sock, left shoe, right shoe. Each shoe needs its own sock first. Nothing else is fixed, and writing one order down would decide what does not need deciding.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four steps, two orders kept">
+\text{L sock} \prec \text{L shoe},\ \ \text{R sock} \prec \text{R shoe} @@ the only orders needed
+\tfrac{4!}{2!\,2!} = 6 \text{ full orders keep both} @@ 4·stat
+\htmlClass{new}{\text{one loose plan stands for six}} @@ search far fewer plans
+  </pre>
+  <p data-pid="bd5b43">From here on, a <i>loose plan</i> is a set of steps with only the orders they need, and a <i>support</i> is a note that one step makes a fact that a later step needs. The search runs over loose plans, not states: each move adds a step, an order or a support. If a third step could delete a supported fact between the two, an order is added to keep it out of the way. Two more ways stretch the same idea. Layers of facts and actions can be grown forward, with pairs that cannot hold together marked, until every goal fact appears in one layer with no marked pair, and only then is a plan sought backward through the layers. And a large task can be broken, by stored recipes, into smaller tasks until each is a single action.</p>
+  <p data-pid="6ee04f">Loose-plan technique: <b>search over plans, not states: a plan is a set of steps with only the orders its supports need, refined by adding a step for an unmet need, a support, or an order that keeps a step from deleting a supported fact; growing layers of facts and actions, or breaking tasks into smaller tasks by recipes, are other ways to the same plans.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp10.2.1</span><span class="ph understand">understand</span>What does searching over plans rather than states gain, and when must an order between two steps be added?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp103">
+  <h2 class="sthead"><span class="stno">42comp103</span>Goals One at a Time, and a Plan as Clauses</h2>
+  <p data-pid="a34736">Jean sets her robot a goal of two facts: A on B, and B on C. At the start C sits on A, and B is on the table. Any order of whole goals fails. Put A on B first, by clearing C off A, and B is now covered, so A must come off again. Put B on C first, and A is buried under C and B, so B must come off again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the plan both orders miss">
+\text{C to the table} @@ for A on B
+\text{B onto C} @@ for B on C
+\htmlClass{new}{\text{A onto B}} @@ for A on B again
+\text{the steps of one goal wrap round the other} @@ goals cannot be taken whole
+  </pre>
+  <p data-pid="03be58">So goals cannot always be taken one at a time. A loose plan (footing 2) finds this plan; so does asking for all of it at once. From here on, a <i>timed fact</i> is a yes-or-no letter for “this fact holds at step t”, and a <i>timed action</i> one for “this action runs at step t”. A plan of k steps is then a choice of true and false for every letter that meets a list of clauses (41k1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: clauses for one action at step t">
+\neg\,\text{stack}(B,C)_t \vee B\text{ clear}_t @@ its needs
+\neg\,\text{stack}(B,C)_t \vee \text{on}(B,C)_{t+1} @@ its adds
+\text{on}(B,C)_t \vee \neg\,\text{on}(B,C)_{t+1} \vee \text{stack}(B,C)_t @@ facts change only by an action
+\htmlClass{new}{k = 2:\ \text{none};\ \ k = 3:\ \text{the plan above}} @@ raise k until it is met
+  </pre>
+  <p data-pid="76350e">Plan-as-clauses technique: <b>to ask whether a plan of k steps exists, make a letter for every fact and every action at every step, write clauses for the start, the goal at step k, each action’s needs and effects, and that a fact changes only when an action changes it, and give them to a satisfiability search, raising k until the clauses can be met; this takes all goals at once, where goals taken one at a time can undo each other.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp10.3.1</span><span class="ph understand">understand</span>Why can taking goals one at a time fail, and how does writing a plan as clauses over timed facts avoid it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp104">
+  <h2 class="sthead"><span class="stno">42comp104</span>Parts That All Must Be Solved</h2>
+  <p data-pid="37a0a4">Mike must get to the station by eight. He can cycle or take the bus. Cycling needs the tyre pumped and the lamp mended; the bus needs a ticket and the bus to run. He knows the pump is broken, a ticket can be bought, and the bus runs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: labels passed up the tree">
+\text{cycle} = \text{pump} \wedge \text{lamp}:\ \text{pump failed} \Rightarrow \text{failed} @@ an and-dot
+\text{bus} = \text{ticket} \wedge \text{runs}:\ \text{both solved} \Rightarrow \text{solved} @@ an and-dot
+\text{station} = \text{cycle} \vee \text{bus} @@ an or-dot
+\htmlClass{new}{\text{one child solved} \Rightarrow \text{station solved}} @@ and the lamp need not be looked at
+  </pre>
+  <p data-pid="fc0c15">From here on, an <i>or-dot</i> is a problem solved when any one of its children is, and an <i>and-dot</i> a problem solved when all of its children are. A failed child fails an and-dot at once; an or-dot fails only when all its children fail. Labels pass up from the leaves, and the search stops looking under a dot as soon as its label is settled. The answer is not a path but a tree: one child at each or-dot, every child at each and-dot. A game against an opponent (42comp5) is such a tree, with my moves as or-dots and the opponent’s replies as and-dots.</p>
+  <p data-pid="f32219">And-or technique: <b>split a problem into a tree whose or-dots need one child solved and whose and-dots need all; label leaves solved or failed, pass labels up, an or-dot solved by any solved child and failed when all fail, an and-dot failed by any failed child and solved when all are solved; stop under a dot once its label is settled, and read the answer as a tree.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp10.4.1</span><span class="ph understand">understand</span>What do or-dots and and-dots each need, how do labels pass up, and what shape does the answer take?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp105">
+  <h2 class="sthead"><span class="stno">42comp105</span>Deeper With Little Room, and From Both Ends</h2>
+  <p data-pid="965b2c">Terry’s program solves the fifteen-tile puzzle. 42o4 found that searching it in layers runs out of room, not time. A depth-first search (7comp1) needs room only for one path, but may wander deep and miss a short plan. So he runs it to depth one, then two, then three, starting afresh each time.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the price of starting afresh">
+\text{room: about } b \cdot d @@ one path and its siblings
+\text{dots: } \textstyle\sum_{i=1}^{d} (d + 1 - i)\, b^i \approx b^d \big(\tfrac{b}{b-1}\big)^2 @@ shallow layers redone
+b = 2.7:\ \approx 2.5\, b^d @@ the last pass dominates
+\text{both ends: } 2\, b^{d/2} \text{ in place of } b^d @@ 
+\htmlClass{new}{d = 22:\ 2 \times 2.7^{11} \approx 1.1 \times 10^5} @@ against 3 × 10⁹ (42comp2)
+  </pre>
+  <p data-pid="c32e3b">The first plan found is a shortest one, as in layers. With a limit on g + h (42comp3) in place of depth, raised each pass to the least value that went past it, the same trick gives A*’s shortest plan in A*’s order with little room. Searching from the start and back from the goal at once, until the two meet, needs a single known goal and moves that can be run backward. Keeping only the best few dots of each layer, by a guess, uses fixed room but may throw away the way to the goal.</p>
+  <p data-pid="125e64">Deepening technique: <b>run depth-first search to a limit, then a higher limit, starting afresh each time; it needs room for one path, about b times d, finds a shortest plan, and costs only a fixed factor more than the last pass, about (b/(b − 1))²; a limit on g + h gives A*’s plan the same way, two searches from both ends meeting in the middle cut b^d to about 2b^{d/2}, and keeping the best few of each layer fixes the room at the risk of missing the goal.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp10.5.1</span><span class="ph understand">understand</span>Why does starting a deeper search afresh each time cost little, and what do searching from both ends and keeping only the best few each trade?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp106">
+  <h2 class="sthead"><span class="stno">42comp106</span>Playouts Rank the Moves</h2>
+  <p data-pid="fb881b">Randy’s program plays a board game with hundreds of moves at each turn and no good way to score a half-played board. 42comp5’s best-of-worst search cannot go deep enough. So from each position it plays many games to the end with random moves, and counts how often each first move wins.</p>
+  <pre class="lines" data-k="ember" data-label="this page: which child to try next">
+\text{try the child with the largest } \bar w_i + c\sqrt{\tfrac{\ln N}{n_i}} @@ share won plus a bonus for few tries
+\bar w_i = \tfrac{\text{wins}}{n_i},\ \ \text{error} \approx \tfrac{1}{2\sqrt{n_i}} @@ rung 30’s spread of a share
+n_i = 400:\ \pm 0.025 @@ one spread
+\htmlClass{new}{\text{at the end: play the child tried most}} @@ the most trusted
+  </pre>
+  <p data-pid="461bb4">Each round walks down the tree by that rule, adds one new dot, plays one random game from it, and adds the win or loss to every dot on the way back up. The bonus shrinks as a child is tried, so good moves are tried more and others are still tried now and then. The tree grows unevenly, deepest under the best moves, and the program needs no scoring guess at all; a learned guess of who is winning makes the playouts far better.</p>
+  <p data-pid="93bf78">Playout technique: <b>rank moves by the share of random games to the end that each wins; grow a tree by walking down to the child with the largest share plus a bonus for few tries, adding a dot, playing one random game and passing its result up; the shares’ errors shrink like one over the square root of the tries, and the move tried most is played.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp10.6.1</span><span class="ph understand">understand</span>How do random games played to the end rank moves, and why does the bonus for few tries matter?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp107">
+  <h2 class="sthead"><span class="stno">42comp107</span>Thirteen Ways Two Spans Can Sit</h2>
+  <p data-pid="99bc94">Claire’s calendar program is told: the talk is during the morning session, the morning session is before lunch, and the call overlaps lunch. It must say how the talk and the call stand to each other, without any clock times.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two spans, four ends">
+\text{before, meets, overlaps, starts, during, finishes} @@ six, each with a reverse
+\text{equals} @@ its own reverse
+6 \times 2 + 1 = 13 @@ every way the four ends can fall
+\text{talk during morning},\ \text{morning before lunch} @@ 
+\htmlClass{new}{\Rightarrow \text{talk before lunch}} @@ a table entry
+  </pre>
+  <p data-pid="d3276c">From here on, a <i>span relation</i> is one of the thirteen. A table gives, for each pair, the relations that can follow by chaining two (2i’s pairs, joined end to end): often a set, not one. Talk before lunch, and lunch overlapped by the call, leave the talk before, meeting, overlapping, starting or during the call. Each pair of spans keeps a set of possible relations; each pass replaces a set by its part that agrees with the chains through every third span, as 7comp2 crossed out values, until a pass changes nothing.</p>
+  <p data-pid="1b2272">Span technique: <b>between two spans of time, exactly one of thirteen relations holds; keep for each pair a set of those still possible, and tighten it by joining it with the table’s chain of the relations through a third span, repeating until nothing changes; an empty set shows the statements cannot all be true.</b> Passing every such check does not always prove they can.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp10.7.1</span><span class="ph understand">understand</span>How many ways can two spans of time stand to each other, and how does chaining through a third span tighten what is known?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp108">
+  <h2 class="sthead"><span class="stno">42comp108</span>A Shared Board</h2>
+  <p data-pid="a763b5">Evita’s program reads smudged handwritten addresses. A letter reader guesses letters, a word guesser proposes words from runs of letters, and a street checker looks names up in a list of streets. None can do the job alone, and none knows when the others will have something to say.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one cycle of the board">
+\text{board: “M?LL ST”, letters with doubts} @@ what is known so far
+\text{each specialist asks: can I add something?} @@ those that can are ready
+\text{control picks the readiest: the street checker} @@ one at a time
+\htmlClass{new}{\text{it writes “MILL ST”, and the letter reader rereads}} @@ the board changed, so others wake
+  </pre>
+  <p data-pid="08a5b8">From here on, a <i>board</i> is a shared store of partial results at several levels, here letters, words and streets, and a <i>specialist</i> a program that watches the board and writes to it. Specialists never call each other; each acts only on what the board shows. A control step chooses which ready specialist runs next, by a guess of how much its entry will help. Work goes up from letters and down from streets in any order.</p>
+  <p data-pid="04a254">Board technique: <b>organise a solver as specialists that each read a shared board of partial results and write new ones, and a control that, each cycle, lists the specialists able to act on what the board now shows and runs the most promising; trace a cycle as board, ready list, choice and new entry.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp10.8.1</span><span class="ph understand">understand</span>How do specialists that never call each other solve a problem together through a shared board, and what does the control do each cycle?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp109">
+  <h2 class="sthead"><span class="stno">42comp109</span>Beliefs, Wishes and Commitments</h2>
+  <p data-pid="2c32c7">Terry’s delivery robot believes its battery is low and a parcel waits at the door. It wishes to deliver every parcel and never to run flat. It cannot do both now, so it commits to charging first, and keeps to that plan when the parcel bell rings again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one cycle of the agent">
+\text{sense: update beliefs} @@ battery low, parcel waiting
+\text{options: wishes that beliefs allow} @@ deliver, charge
+\text{filter: keep what fits the plans held} @@ charge, already committed
+\htmlClass{new}{\text{act: one step of a committed plan}} @@ then sense again
+  </pre>
+  <p data-pid="206d6a">From here on, an agent’s <i>beliefs</i> are what it takes to be true, its <i>wishes</i> the states it would like, and its <i>commitments</i> the plans it has chosen and is carrying out. Commitments make it steady: it does not weigh every wish afresh each cycle, only when a belief changes enough to undo a commitment, such as learning that the charger is broken. Reweighing too often wastes time; too seldom, and it carries on with a plan that can no longer work.</p>
+  <p data-pid="7de0d7">Commitment technique: <b>run an agent as a cycle: update beliefs from what it senses, list the wishes those beliefs allow, filter them against the plans already committed to, and carry out one step of a committed plan; drop or change a commitment only when beliefs show it can no longer succeed or is no longer wanted.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp10.9.1</span><span class="ph understand">understand</span>What are the steps of an agent’s cycle, and why does it keep its commitments rather than choosing afresh each time?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp1010">
+  <h2 class="sthead"><span class="stno">42comp1010</span>Matching One Situation to Another</h2>
+  <p data-pid="3bb62a">Joy explains a new idea with an old one: an atom is like the sun and its planets. Written as relations, the sun pulls the planets, is heavier than they are, and they go round it because of both. The sun is also yellow and hot, and the nucleus is neither.</p>
+  <pre class="lines" data-k="ember" data-label="this page: relations matched, not looks">
+\text{pulls(sun, planet)} \leftrightarrow \text{pulls(nucleus, electron)} @@ matched
+\text{heavier(sun, planet)} \leftrightarrow \text{heavier(nucleus, electron)} @@ matched
+\text{yellow(sun)}:\ \text{no match} @@ a look, not a relation: dropped
+\htmlClass{new}{\text{goes round(electron, nucleus)}:\ \text{carried across}} @@ a prediction
+  </pre>
+  <p data-pid="6fe2b7">From here on, a <i>mapping</i> pairs things in one description with things in the other, one to one (42e1), so that matched relations join matched things. Among the mappings that do, prefer the one whose matched relations form the largest connected system, a relation about relations, such as “because”, tying the rest together. Single facts and looks count little. Relations in the source that join mapped things but have no match in the target are carried across as guesses to be tested.</p>
+  <p data-pid="024132">Structure-mapping technique: <b>write both situations as relations between things, pair things one to one so that matched relations join matched things, prefer the mapping with the largest connected system of matched relations over one that matches more looks, and carry the unmatched relations of the source across as predictions.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp10.10.1</span><span class="ph understand">understand</span>What makes one mapping between two situations better than another, and what is carried across?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp1011">
+  <h2 class="sthead"><span class="stno">42comp1011</span>Conceding by Who Has Less to Lose</h2>
+  <p data-pid="6b9034">Joy and Mike must share a fee of a hundred. With no deal, neither gets anything. Joy asks for eighty; Mike offers her thirty and keeps seventy. Who should give way?</p>
+  <pre class="lines" data-k="ember" data-label="this page: each side’s risk">
+r_J = \tfrac{80 - 30}{80} \approx 0.63 @@ what Joy loses by giving in, over her offer
+r_M = \tfrac{70 - 20}{70} \approx 0.71 @@ the same for Mike
+r_J < r_M \iff 80 \cdot 20 < 30 \cdot 70 @@ the product of the two worths
+\htmlClass{new}{\text{Joy concedes; repeated: } 50 \text{ and } 50} @@ 14econ44’s product
+  </pre>
+  <p data-pid="747691">From here on, a side’s <i>risk</i> is its own offer’s worth to it less the other’s offer’s worth to it, over its own offer’s worth: the largest chance of no deal it would bear rather than give in. The side with the smaller risk has less to lose by a breakdown and concedes, enough to make the other the one with less to lose. Smaller risk goes with the offer of smaller product of the two worths, so each concession raises the product, and the offers close on the split that makes it greatest.</p>
+  <p data-pid="8a4b3e">Concession technique: <b>at each round compare risks, each side’s own offer’s worth less the other’s, over its own offer’s worth; the side with the smaller risk concedes until the other’s is smaller; since that is the side whose offer has the smaller product of worths, the offers climb to the split of greatest product.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp10.11.1</span><span class="ph understand">understand</span>In conceding by risk, which side gives way, and why do the offers end at the split of greatest product?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp1012">
+  <h2 class="sthead"><span class="stno">42comp1012</span>Moves to Watch Out For</h2>
+  <p data-pid="103e08">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{facts not on the lists must be restated}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; every fact not added or deleted stays as it was (42comp101)
+\text{plan for one goal, then the next}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the steps of one goal may have to wrap round the other (42comp103)
+\text{an or-dot fails when one child fails}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; that is an and-dot; an or-dot fails only when all fail (42comp104)
+\text{redoing shallow layers costs } d \text{ times as much}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; only about (b/(b − 1))², since the last layer dominates (42comp105)
+\text{play the move with the best share of wins}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a move tried a few times can look best by luck; play the one tried most (42comp106)
+\text{the side with more to lose concedes}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the side with the smaller risk, less to lose, concedes (42comp1011)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp10.12.1</span><span class="ph understand">understand</span>Which move above stops a search after one failed part of a problem that needs any one part to succeed, and which kind of dot does fail that way?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·comp10.13.1</span><span class="tagq">do</span>Write the needs, adds and deletes for the action that undoes a given action, and check that applying the two in turn returns the start state.</div>
+  <div class="chq"><span class="chid">42·comp10.13.2</span><span class="tagq">make</span>Make up three spans of time with two relations given, find from the chaining table what the third relation can be, and check one case with times.</div>
+  <div class="chq"><span class="chid">42·comp10.13.3</span><span class="tagq">converse</span>Every plan a loose plan stands for reaches the goal. Decide whether every order of the steps that reaches the goal is one the loose plan stands for.</div>
+  <div class="chq"><span class="chid">42·comp10.13.4</span><span class="tagq">edge</span>Say what playout ranking does in a game where random moves almost never finish, and what you would change.</div>
+  <div class="chq"><span class="chid">42·comp10.13.5</span><span class="tagq">open</span>A mapping between situations prefers large connected systems of relations. Say how you would test whether people judge analogies that way, and what result would count against it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42chem9.html">← 42·chem9 · how do lone electrons build and break bonds?</a><a href="r42comp11.html">42·comp11 · how does a machine play a board game? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="ecaeec">Actions by lists are the <b>STRIPS</b> representation (Stanford Research Institute Problem Solver): <b>preconditions</b>, <b>add list</b> and <b>delete list</b>; facts left alone are the <b>STRIPS assumption</b>, an answer to the <b>frame problem</b>. Working back from differences is <b>means-ends analysis</b>. A loose plan is a <b>partial-order plan</b>, a support a <b>causal link</b>, a step that could delete it a <b>threat</b>, fixed by <b>promotion</b> or <b>demotion</b>. The layers are a <b>planning graph</b> (<b>Graphplan</b>), the marked pairs <b>mutex</b> relations; breaking tasks by recipes is <b>hierarchical task network</b> (HTN) planning with <b>methods</b>. The three-block failure is the <b>Sussman anomaly</b>; plans as clauses are <b>Satplan</b> (planning as satisfiability), the clauses that keep facts still <b>frame axioms</b>. The tree of parts is an <b>and-or tree</b>, searched by <b>AO*</b>. Deepening is <b>iterative deepening depth-first search</b>, with g + h <b>IDA*</b>; both ends <b>bidirectional search</b>; best few <b>beam search</b> with a <b>beam width</b>. Playouts are <b>Monte Carlo tree search</b>, the bonus rule <b>UCT</b> (upper confidence bounds applied to trees). Span relations are <b>Allen’s interval algebra</b>, the chaining table its <b>composition table</b>, the tightening <b>path consistency</b> in a <b>constraint network</b>. The board is a <b>blackboard system</b> with <b>knowledge sources</b> and a <b>control shell</b>. Beliefs, wishes and commitments are the <b>belief-desire-intention software model</b> (BDI). Matching situations is <b>structure-mapping theory</b>, the preference for connected systems <b>systematicity</b>, and the program the <b>structure-mapping engine</b> (SME). Conceding by risk is the <b>Zeuthen strategy</b>, inside the <b>monotonic concession protocol</b>, and the split it reaches the <b>Nash bargaining solution</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="cc47fe">Allen Newell, Cliff Shaw and Herbert Simon built means-ends analysis into their General Problem Solver in 1959. Richard Fikes and Nils Nilsson described STRIPS in 1971, for the robot Shakey. Earl Sacerdoti built a partial-order planner and task breaking in 1975, and Avrim Blum and Merrick Furst Graphplan in 1995. Gerald Sussman met the three-block failure in his work of the early 1970s. Henry Kautz and Bart Selman proposed planning as satisfiability in 1992. James Slagle searched and-or trees in a program that solved calculus problems in 1961. Richard Korf gave iterative deepening and IDA* in 1985, Ira Pohl studied bidirectional search in 1971, and beam search was used in speech recognition in the 1970s. Rémi Coulom named Monte Carlo tree search in 2006, the same year Levente Kocsis and Csaba Szepesvári gave UCT; a program using it beat a top player at Go in 2016. James Allen set out the thirteen relations in 1983. Allen Newell used the image of a blackboard in 1962, and the Hearsay-II speech system built one in the 1970s. Michael Bratman’s account of intentions of 1987 was turned into agents by Anand Rao and Michael Georgeff around 1991. Dedre Gentner proposed structure mapping in 1983, and with Brian Falkenhainer and Kenneth Forbus built its engine in 1986. Frederik Zeuthen described conceding by risk in 1930, and John Harsanyi showed in 1956 that it reaches Nash’s split.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

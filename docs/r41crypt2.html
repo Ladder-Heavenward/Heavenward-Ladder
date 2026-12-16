@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>41·crypt2 · Can a Strong Cipher Be Built From Weaker Parts?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r41comp8.html">← 41·comp8 what tricks can one pair of qubits play?</a><a href="r41crypt3.html">next: 41·crypt3 can light carry a key no one can copy? →</a></p>
+  <div class="tags"><span class="tag vcls">modern ciphers</span><span class="tag crypt">41·crypt2 · cryptography</span></div>
+  <h1>Can a Strong Cipher Be Built From Weaker Parts?</h1>
+  <p data-pid="913945">Can a strong cipher be built from weaker parts? A real cipher is assembled: a fingerprint here, a stream there, a fixed shuffle wired into a chip. 41crypt5 proved a scheme secure by turning any winner against it into a solver of something hard. This page does the same with the parts. It grows a keyed function from a stretcher that only doubles its seed, and proves it by swapping one piece at a time. It counts how many of 20·crypt2’s half-swap rounds turn a keyed function into a keyed shuffle, builds a keyed shuffle from one public shuffle and two added keys, and locks a whole disk sector as one block from a keyed fingerprint and a stream. Each time the proof says the same thing: break the whole, and you have broken a part.</p>
+  <p class="gesture" data-pid="472739">Build up, then prove down. Each assembly takes a part assumed good and makes a stronger thing; each proof takes any attacker on the stronger thing and turns it into an attacker on the part. Where the proof walks from the real thing to an ideal one, it walks one swap at a time, and each swap costs at most the part’s own advantage. Count the swaps, and the cost of the assembly is counted.</p>
+</header>
+
+<section class="class step" data-step="41crypt21">
+  <h2 class="sthead"><span class="stno">41crypt21</span>A Tree Grown From a Doubler</h2>
+  <p data-pid="098dcd">Jean runs a ticket office. Each ticket number needs its own secret code, a random-looking string that a clerk can work out from the number and one master key, and that no outsider can predict even after seeing many other tickets’ codes. Storing a code per ticket is out: there are too many numbers. She has only a stretcher, a fast map that turns a short random seed into a longer string that no quick tester can tell from coin tosses.</p>
+  <p data-pid="fef9bb">From here on, a <i>doubler</i> is a fast map G from strings of n bits to strings of 2n bits such that no quick attacker, in 41crypt2’s sense, can tell G of a random seed from 2n fair coins. Write its left half G₀(s) and its right half G₁(s). A <i>keyed function</i> is a family of maps F_k, one per key, that no quick attacker can tell from a truly random map, even when it may ask for F_k at inputs of its choosing.</p>
+  <p data-pid="9e686f">Jean grows a tree. The master key k sits at the root. Each node with string s has two children, G₀(s) on the left and G₁(s) on the right. A ticket number is read bit by bit as a path: 0 goes left, 1 goes right. The code is the string at the leaf.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the code for ticket 101">
+\text{root: } k @@ the master key
+\text{bit } 1:\ s_1 = G_1(k) @@ right half
+\text{bit } 0:\ s_2 = G_0(s_1) @@ left half
+\text{bit } 1:\ s_3 = G_1(s_2) @@ right half
+\htmlClass{new}{F_k(101) = G_1(G_0(G_1(k)))} @@ three runs of G, not eight
+  </pre>
+  <p data-pid="4cb160">Tree technique: <b>from a doubler G, define F_k(x₁x₂…x_m) by starting at k and, for each bit xᵢ in turn, keeping the left or right half of G of the current string; the result is a keyed function on inputs of m bits, worked out with m runs of G, and the tree of 2ᵐ leaves is never stored.</b> A clerk computes one path. The tree exists only as a rule, as 40i4’s trees are built by a rule and not by a list.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·crypt2.1.1</span><span class="ph understand">understand</span>How does a doubler grow a keyed function, and why is the whole tree never stored?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41crypt22">
+  <h2 class="sthead"><span class="stno">41crypt22</span>Swapping One Level at a Time</h2>
+  <p data-pid="4261a2">An outsider holds many tickets and their codes, and asks for more codes at numbers of his choosing. Jean must show he cannot tell her codes from those of a random map. She cannot test every attacker. She uses 41crypt5’s reduction: any attacker who tells the tree from a random map is turned into a tester who tells the doubler from coins.</p>
+  <p data-pid="be0d58">She walks from the real tree to a random map in steps. In world i, the strings at depth i are fair coins, chosen fresh for each node the attacker’s questions reach, and below depth i the tree is grown by G as before. World 0 is the real tree. World m is a random map, since every leaf is then fresh coins.</p>
+  <pre class="lines" data-k="ember" data-label="this page: from the real tree to chance">
+W_0 = \text{the tree},\ \ W_m = \text{random map} @@ m + 1 worlds
+W_i \to W_{i+1}:\ \text{one level of } G \text{ swapped for coins} @@ at most q nodes, one per question
+\text{tell } W_i \text{ from } W_{i+1} \Rightarrow \text{tell } q \text{ runs of } G \text{ from coins} @@ play the rest of the tree yourself
+q \text{ runs of } G \text{ vs coins: at most } q\varepsilon @@ swap one run at a time
+\htmlClass{new}{\text{advantage} \le m \cdot q \cdot \varepsilon} @@ add the steps
+  </pre>
+  <p data-pid="830dda">From here on, a <i>walk of worlds</i> is a row of worlds from the real thing to the ideal one in which neighbours differ in one use of the part. An attacker’s advantage between the ends is at most the sum of its advantages between neighbours, since each gap is a gap in chance and gaps add along a row, as distances do. Each neighbour gap is at most what the part allows, or the attacker would break the part.</p>
+  <p data-pid="db1b52">Swap-walk technique: <b>to prove an assembly as good as an ideal, line up a walk of worlds from the assembly to the ideal in which neighbours differ in one use of the part; an attacker’s advantage between the ends is at most the sum over neighbours, and each term is at most the part’s own advantage, so the loss is the part’s advantage times the number of swaps.</b> For the tree with inputs of m bits and q questions, the loss is at most m q times the doubler’s advantage. With a doubler good to 2⁻¹²⁰, a 64-bit ticket number and a billion questions, about 2³⁰, the tree is good to about 2⁻⁸⁴.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·crypt2.2.1</span><span class="ph understand">understand</span>In a walk of worlds, why is the advantage between the two ends bounded by the sum over neighbours, and what does each neighbour gap cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41crypt23">
+  <h2 class="sthead"><span class="stno">41crypt23</span>How Many Half-Swap Rounds Make a Shuffle</h2>
+  <p data-pid="aef637">Evita keeps customer numbers of 32 bits and must scramble each into another 32-bit number, one to one, so that the scrambled numbers fit the old forms. A keyed function is not enough: two numbers might land on the same output, and nothing would undo it. 20crypt22’s half-swap round undoes itself for any scramble f. So she uses keyed functions, one per round, as the scrambles.</p>
+  <p data-pid="e0d64c">From here on, a <i>keyed shuffle</i> is a family of shuffles of all blocks, one per key, that no quick attacker can tell from a shuffle drawn at random. Each round sends (L, R) to (R, L ⊕ f(R)), with halves of h bits. How many rounds, each with its own independent keyed function, make a keyed shuffle?</p>
+  <pre class="lines" data-k="ember" data-label="this page: two rounds, asked twice">
+(L, R) \to (R,\ L \oplus f_1(R)) @@ round one
+\to (L \oplus f_1(R),\ \ldots) @@ round two: the left half out
+\text{ask } (L, R) \text{ and } (L', R):\ \text{lefts out added} @@ same right half
+= L \oplus L' @@ f₁(R) cancels
+\htmlClass{new}{\text{a random shuffle: this with chance } 2^{-h}} @@ two questions tell them apart
+  </pre>
+  <p data-pid="e2804f">Two rounds leak because the right half goes into f₁ unchanged, so equal right halves give equal f₁(R), which cancels. With three rounds, the attacker’s questions feed f₂ at points that look random, and unless two of them collide, the outputs are fresh coins. Collisions among q questions have chance about q² over 2ʰ, as in 22crypt4’s count of matches. An attacker who may also ask for undoing breaks three rounds with three questions; four rounds stand against both.</p>
+  <p data-pid="13f3e4">Round-count technique: <b>half-swap rounds with independent keyed functions make a keyed shuffle with three rounds against an attacker who asks for scrambling, and with four against one who may also ask for undoing; two rounds are told apart by two questions with the same right half, and the loss with three or four is about q² over 2ʰ for q questions on halves of h bits.</b> For Evita’s halves of 16 bits, that is weak after a few hundred questions, so small blocks need more rounds than the proof’s minimum.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·crypt2.3.1</span><span class="ph understand">understand</span>Why do two half-swap rounds leak to an attacker who chooses inputs, and what does the proof for more rounds count?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41crypt24">
+  <h2 class="sthead"><span class="stno">41crypt24</span>One Fixed Shuffle, Two Added Keys</h2>
+  <p data-pid="c77079">Claire designs a chip with one shuffle P of 128-bit blocks wired in. P is public: anyone may run it forwards or backwards. She wants a keyed shuffle from it. 20crypt36 added keys before and after a pass and called it whitening; here the pass has no key at all.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why both keys are needed">
+E(x) = P(x) \oplus k_2:\ \ k_2 = c \oplus P(x) @@ one known pair
+E(x) = P(x \oplus k_1):\ \ k_1 = P^{-1}(c) \oplus x @@ one known pair
+\htmlClass{new}{E(x) = k_2 \oplus P(x \oplus k_1)} @@ neither can be peeled off
+  </pre>
+  <p data-pid="2895f9">With both keys, an attacker holds D known pairs of E and makes T runs of P. Treat P as a shuffle drawn at random. The attacker learns something only when one of its runs of P hits a point x ⊕ k₁ for some known x, and each run has about D chances in 2ⁿ to do so.</p>
+<div class="eqline c6" data-tex="\text{advantage} \lesssim \tfrac{D \cdot T}{2^{n}}"></div>
+  <p data-pid="e630bc">One-pass technique: <b>a fixed public shuffle P between two added keys, E(x) = k₂ ⊕ P(x ⊕ k₁), is a keyed shuffle as long as the known pairs D times the runs of P T stay far below 2ⁿ, for P treated as a random shuffle; dropping either key lets one known pair give the other.</b> The bound is met: with D and T both about the square root of 2ⁿ the key can be found. So 128-bit blocks give about 64 bits of strength, which is why real ciphers repeat the pattern over many rounds with different fixed steps.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·crypt2.4.1</span><span class="ph understand">understand</span>Why does a public shuffle with a key added on only one side give no secrecy, and what limits the shuffle with keys on both sides?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41crypt25">
+  <h2 class="sthead"><span class="stno">41crypt25</span>A Whole Disk Sector as One Block</h2>
+  <p data-pid="f0e5c7">Mike’s laptop locks its disk sector by sector, each sector four thousand bytes, and must fit the locked sector in the same place, with no room for a fresh random block (41crypt4 asked for one). With 20crypt25’s chaining, a change at the end of a sector changes only the end. He wants a change anywhere to change everything. He has two fast parts: a keyed fingerprint H_K (22crypt6) and a stream S that stretches a short seed into a long key stream (27crypt31).</p>
+  <p data-pid="e5fc3e">He cuts the sector into a short left part L, the size of a fingerprint, and a long right part R. Each line below is a half-swap round whose halves are unequal, so each undoes itself by adding the same thing again, and the whole is undone by running the lines in reverse.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two ways to lock a sector">
+\text{first: } L \gets L \oplus H_{K_1}(R) @@ the long part squeezed into the short
+R \gets R \oplus S(L) @@ the short part stretched over the long
+L \gets L \oplus H_{K_2}(R) @@ squeezed again
+\text{second: } R \gets R \oplus S(L \oplus K_1) @@ stream keyed
+L \gets L \oplus H(R) @@ fingerprint unkeyed
+\htmlClass{new}{R \gets R \oplus S(L \oplus K_2)} @@ stretched again
+  </pre>
+  <p data-pid="b36600">In the first way, a change anywhere in R changes H_{K₁}(R) and so all of L, and then the stream S(L) changes all of R. In the second, the keys enter the stream instead. The proofs reduce down to the parts: anyone who finds the keys from known sectors, or tells the locked sectors from a random shuffle, would break the fingerprint or the stream.</p>
+  <p data-pid="4e996c">Wide-block technique: <b>to lock a long message as one block, cut it into a short part and a long part and run three unequal half-swap rounds, a keyed fingerprint squeezing the long into the short and a stream stretching the short over the long, in either order of keyed parts; every bit of the result depends on every bit of the message, the rounds undo in reverse, and an attack on the whole gives an attack on the fingerprint or the stream.</b> As with equal halves, an attacker who may also ask for undoing calls for a fourth round.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·crypt2.5.1</span><span class="ph understand">understand</span>How do a keyed fingerprint and a stream together lock a long message as a single block, and why does a change anywhere spread everywhere?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41crypt26">
+  <h2 class="sthead"><span class="stno">41crypt26</span>Moves to Watch Out For</h2>
+  <p data-pid="6659cc">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{tree of } 2^m \text{ leaves, so } 2^m \text{ runs per code}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a code walks one path: m runs of the doubler (41crypt21)
+\text{each swap costs } \varepsilon, \text{ so the tree costs } \varepsilon\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; there are m levels and q nodes per level; the losses add (41crypt22)
+\text{two rounds of good keyed functions are safe}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; equal right halves make f₁ cancel; two questions tell them apart (41crypt23)
+\text{three rounds, so safe against undoing too}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; three rounds hold only for scrambling questions; undoing needs four (41crypt23)
+\text{one added key on a public shuffle is enough}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; one known pair peels it off; keys go on both sides (41crypt24)
+\text{a } 128\text{-bit block gives } 128 \text{ bits of strength}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; known pairs times runs of P need only reach 2ⁿ, so about half that (41crypt24)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·crypt2.6.1</span><span class="ph understand">understand</span>Which move above adds the cost of a walk of worlds wrongly, and how should the swaps be counted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">41·crypt2.7.1</span><span class="tagq">do</span>Grow the tree from a doubler of your own on two-bit seeds, given as a table, and list the keyed function’s outputs for every input of a few bits.</div>
+  <div class="chq"><span class="chid">41·crypt2.7.2</span><span class="tagq">make</span>Make the questions that tell three half-swap rounds from a random shuffle when the attacker may ask for undoing, and check them on a toy with small halves.</div>
+  <div class="chq"><span class="chid">41·crypt2.7.3</span><span class="tagq">converse</span>A good doubler gives a good keyed function by the tree. Decide whether a good keyed function gives a good doubler, and build it if it does.</div>
+  <div class="chq"><span class="chid">41·crypt2.7.4</span><span class="tagq">edge</span>Say what happens to the one-pass shuffle when the two added keys are equal, and when the attacker may run the fixed shuffle as often as it can run the keyed one.</div>
+  <div class="chq"><span class="chid">41·crypt2.7.5</span><span class="tagq">open</span>Every proof on this page assumes a part is good, and no part has been proved good. Say what a proof that some doubler is good would have to settle, and where on the ladder that question stands.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r41comp8.html">← 41·comp8 · what tricks can one pair of qubits play?</a><a href="r41crypt3.html">41·crypt3 · can light carry a key no one can copy? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="a06ad1">A doubler is a length-doubling <b>pseudorandom generator</b> (PRG); a keyed function is a <b>pseudorandom function family</b> (PRF), and the tree is the <b>Goldreich-Goldwasser-Micali (GGM) construction</b>. A walk of worlds is a <b>hybrid argument</b>, its worlds <b>hybrids</b>. A keyed shuffle is a <b>pseudorandom permutation</b> (PRP), and one safe also against undoing questions a <b>strong pseudorandom permutation</b>; the round count is the <b>Luby-Rackoff</b> result on <b>Feistel networks</b>. Scrambling small numbers into numbers of the same form is <b>format-preserving encryption</b>. The one-pass shuffle is the <b>Even-Mansour cipher</b>, its idealised P a <b>random permutation model</b>, and repeating it with fixed steps a <b>key-alternating cipher</b> or <b>iterated Even-Mansour</b>; the attack at the bound uses a <b>slide attack</b>. Locking a whole sector as one block is a <b>wide-block cipher</b> or <b>tweakable</b> disk encryption mode; the two ways are <b>BEAR</b> and <b>LION</b>, built as an <b>unbalanced Feistel network</b>, and the four-round form is <b>LIONESS</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="3884f2">Oded Goldreich, Shafi Goldwasser and Silvio Micali built the tree in “How to construct random functions”, 1984, published 1986. Michael Luby and Charles Rackoff proved the three- and four-round results in 1988. Shimon Even and Yishay Mansour proposed the one-pass shuffle in 1991; Joan Daemen gave a matching attack in 1991, and Alex Biryukov and David Wagner a slide attack in 2000. Ross Anderson and Eli Biham proposed BEAR and LION in 1996. Horst Feistel’s rounds are from the early 1970s (20·crypt2).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

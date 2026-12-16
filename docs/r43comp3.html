@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>43·comp3 · How Do Many Transmitters Share One Channel?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r43comp2.html">← 43·comp2 can chance make hard problems easier to reason about?</a><a href="r43crypt2.html">next: 43·crypt2 how does a computer do clock sums on huge numbers? →</a></p>
+  <div class="tags"><span class="tag vcls">networks and the internet</span><span class="tag comp">43·comp3 · computing</span></div>
+  <h1>How Do Many Transmitters Share One Channel?</h1>
+  <p data-pid="36203b">How do many transmitters share one channel? A telephone cable carries thousands of calls at once, a link between two offices carries everyone’s traffic, every navigation satellite sends on the same frequency, and a reader at a library desk hears a whole stack of tagged books. 39comp19 took turns on one wire, and 23elec26 let tags answer in random slots. This page gives each talker a fixed slot in a repeating frame and nests frames inside frames; sizes a shared link from the chance that too many talk at once; lets senders share one frequency by codes from a register on the clock of 2, pulled apart by 31elec3’s sliding sum; hops short pulses between slots by a shared list; and reads one tag out of many by asking for prefixes.</p>
+  <p class="gesture" data-pid="9e4612">Give every sender something the others lack, then count or correlate to pull them apart. A fixed slot in a frame needs only counting. A slot handed out on demand needs the chance of too many at once. A code needs the sliding sum to peak for its own sender and stay low for everyone else. A question about prefixes needs a tree whose every clash splits in two.</p>
+</header>
+
+<section class="class step" data-step="43comp31">
+  <h2 class="sthead"><span class="stno">43comp31</span>Twenty-Four Talkers in One Frame</h2>
+  <p data-pid="034670">Jean’s office has twenty-four telephone lines to the exchange, all carried on two pairs of wires. Each voice is sampled 8000 times a second and each sample is kept as 8 bits. The line sends a frame 8000 times a second: one sample from each of the twenty-four talkers in turn, and one extra bit that marks where the frame starts.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s line">
+8 \times 8000 = 64\,000 @@ bits a second for one talker
+24 \times 8 + 1 = 193 @@ bits in a frame
+\htmlClass{new}{193 \times 8000 = 1\,544\,000} @@ bits a second on the line
+  </pre>
+  <p data-pid="4ad356">A European line uses thirty-two slots of 8 bits instead, with no extra bit. Slot 0 marks the frame and slot 16 carries the dialling and hanging up, so thirty slots carry voices.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the European line">
+32 \times 8 \times 8000 = 2\,048\,000 @@ bits a second
+\tfrac{1}{193} \approx 0.5\% @@ not talk, Jean’s line
+\htmlClass{new}{\tfrac{2}{32} = 6.25\%} @@ not talk, the European line
+  </pre>
+  <p data-pid="27fa52">From here on, a <i>slot</i> is a fixed place in a frame that repeats at a fixed rate, and it belongs to one talker for as long as the call lasts. Fixed-slot technique: <b>to share one line among talkers of equal rate, send a frame at the talkers’ sampling rate holding one slot for each talker plus a few bits that mark the frame; the line’s rate is the frame’s bits times the frame rate, and each talker is found again by counting slots from the mark.</b> Nothing needs to be addressed or decided, because the place in the frame is the address.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·comp3.1.1</span><span class="ph understand">understand</span>How is the rate of a line built from fixed slots found, and how does a receiver find one talker again?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43comp32">
+  <h2 class="sthead"><span class="stno">43comp32</span>Frames Inside Frames</h2>
+  <p data-pid="918002">Between cities, lines like Jean’s are themselves packed into a bigger frame. That frame is a grid of bytes, 9 rows by 270 columns, sent 8000 times a second. Its first 9 columns are kept for the link’s own marks and checks, and the rest is cut into boxes. A box for one of Jean’s lines is 27 bytes a frame; a box for a European line is 36.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the big frame">
+9 \times 270 = 2430 \text{ bytes} @@ a frame
+2430 \times 8 \times 8000 = 155.52 \text{ million} @@ bits a second
+27 \times 8 \times 8000 = 1.728 \text{ million} @@ a box for 1.544 million
+36 \times 8 \times 8000 = 2.304 \text{ million} @@ a box for 2.048 million
+  </pre>
+  <p data-pid="e90b8a">Each box is a little bigger than its line, so that the line’s own clock may run a touch fast or slow and the box still holds it. The frame takes 84 boxes of the first kind or 63 of the second, and both fill the same room.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what fits">
+84 \times 27 = 2268 = 63 \times 36 @@ bytes of boxes
+\tfrac{2430 - 2268}{2430} = \tfrac{162}{2430} \approx 6.7\% @@ marks, checks and filling
+84 \times 24 = 2016 \text{ talkers} @@ or 63 × 30 = 1890
+\htmlClass{new}{\tfrac{2016 \times 64\,000}{155\,520\,000} \approx 83\%} @@ of the bits are voice
+  </pre>
+  <p data-pid="947c92">Data does not come in such boxes. A link for computers at a thousand million bits a second fits no single box size well: the boxes of about 150 million that the big frames offer come glued in fours or sixteens, so four are too few and sixteen waste more than half. Instead seven separate boxes are named as one group, each may travel by a different road, and the far end holds the early ones back until a number in each lines them up again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a fast data link">
+7 \times 149.76 = 1048.32 \text{ million} @@ seven boxes, grouped
+\tfrac{1000}{1048.32} \approx 95\% @@ used
+\htmlClass{new}{\tfrac{1000}{16 \times 149.76} \approx 42\%} @@ sixteen glued boxes
+  </pre>
+  <p data-pid="413d48">Nested-frame technique: <b>a fast frame carries slower lines in boxes a little larger than each line, so every line keeps its own clock; the share of the frame that carries traffic is the boxes’ bytes over the frame’s bytes, and a load that fits no box is carried by naming several separate boxes as one group, numbered so the far end can line them up.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·comp3.2.1</span><span class="ph understand">understand</span>Why is each box in a nested frame a little larger than the line it carries, and how does naming separate boxes as one group fit a load that no single box fits?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43comp33">
+  <h2 class="sthead"><span class="stno">43comp33</span>A Held Line Against a Shared Link</h2>
+  <p data-pid="70b517">Claire’s office has a link of one million bits a second. Each worker sends 100 000 bits a second while busy, but is busy only a tenth of the time, independently of the others. Holding a slot for each worker, as in footing 1, carries exactly ten workers, and nine tenths of every slot stand empty.</p>
+  <p data-pid="fa6abe">From here on, a <i>shared link</i> hands its capacity to whoever is sending now, packet by packet. It never wastes an idle worker’s share, but when more than ten send at once, some wait in a queue or are lost. So it is sized by the chance of more than ten at once. With N workers that count is binomial (4k, 30l1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: thirty-five workers">
+P(X \ge 11) = \textstyle\sum_{k=11}^{35} \binom{35}{k} 0.1^k\, 0.9^{35-k} @@ more than ten busy
+\binom{35}{11} 0.1^{11}\, 0.9^{24} \approx 3.3 \times 10^{-4} @@ the first term
+\text{each next term} \approx \tfrac{24}{12} \cdot \tfrac{0.1}{0.9} \approx 0.22 \text{ times} @@ the terms shrink fast
+\htmlClass{new}{P(X \ge 11) \approx 4.2 \times 10^{-4}} @@ 3.5 times as many workers
+  </pre>
+  <p data-pid="3c6f21">The bell of 30j3 is no help so far out. With average 3.5 and width about 1.77, it puts 10.5 nearly four widths up and gives about 4 × 10⁻⁵, ten times too small, because the count cannot go below 0 and so leans to the right. Sum the binomial terms instead. Allowing an overflow chance of one in a thousand, the same sum carries thirty-eight workers.</p>
+  <p data-pid="562dcf">Shared-link technique: <b>holding a slot for each talker carries capacity over peak rate talkers and wastes every idle slot; a shared link carries many more, sized so that the binomial chance of more talkers busy at once than the link can serve stays below a chosen overflow chance; the gain is largest when each talker is busy a small share of the time.</b> A held line suits steady talk like a voice; a shared link suits bursts.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·comp3.3.1</span><span class="ph understand">understand</span>How is a shared link sized from the chance that too many talkers are busy at once, and why does the bell answer badly there?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43comp34">
+  <h2 class="sthead"><span class="stno">43comp34</span>A Code That Matches Only Itself</h2>
+  <p data-pid="7d6ec2">Mike’s navigation receiver must find how long a satellite’s signal took to reach it. The satellite sends a code of chips, each +1 or −1, that repeats. 31elec3 slid one record along another and summed the products; 31elec4 read echoes with a chip code. The question here is how to make a code whose sliding sum peaks sharply at the right shift and nowhere else.</p>
+  <p data-pid="ad6604">Build it from 39h4’s row of catches. Three catches hold bits, and at each tick the new bit is the sum, on the clock of 2, of the bits one and three places back. Started from 1, 0, 0, the row runs through all seven patterns of three bits but 000, so the output repeats every seven ticks. Write each 0 as +1 and each 1 as −1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a register of three catches">
+s_{n+3} \equiv s_{n+1} + s_n \pmod 2 @@ the rule
+1, 0, 0, 1, 0, 1, 1, \ 1, 0, 0, \ldots @@ every seven ticks
+\text{sliding sum: } 7 \text{ at shift } 0 @@ chips agree everywhere
+\htmlClass{new}{-1 \text{ at every other shift}} @@ checked shift by shift
+  </pre>
+  <p data-pid="42b97c">Why −1 every time: the outputs of the rule form a space over the clock of 2 (43b5), and the shifts of the code with 0 are all of it, so the code plus a shifted copy is another shift. A shift has four 1s and three 0s, one for each start pattern beginning with 1 or 0. Two chips agree, product +1, where the sum is 0, and differ, product −1, where it is 1: so the sliding sum is 3 − 4.</p>
+  <p data-pid="cc55b2">Mike’s receiver slides its own copy along the signal and finds the peak at shift 2: the signal is two chips late. A real code has 1023 chips sent at 1.023 million a second, so one chip is a millionth of a second, about 293 m of travel for light, and comparing the sums either side of the peak puts it within a small share of a chip. Shift-code technique: <b>a register of n catches whose rule runs through all 2ⁿ − 1 patterns but zero gives a code of that length whose sliding sum against itself is 2ⁿ − 1 at shift 0 and −1 at every other shift; a receiver slides its copy along the signal, and the shift of the peak is the delay.</b> Which rules run through every pattern is a question about polynomials on the clock of 2, held in trust here.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·comp3.4.1</span><span class="ph understand">understand</span>Why does a full-length register code have the same small sliding sum at every shift but zero, and how does the peak give the delay?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43comp35">
+  <h2 class="sthead"><span class="stno">43comp35</span>Many Codes That Hardly Overlap</h2>
+  <p data-pid="3fe045">Thirty satellites send on one frequency at once, each with its own code. Mike’s receiver slides one satellite’s code along the sum of them all. The others then add noise, and they must add little. So the codes must not only match themselves at one shift; every pair must match poorly at every shift.</p>
+  <p data-pid="27617d">Take two full-length registers of three catches with different rules, and add their outputs on the clock of 2, the second shifted by 0 to 6 places. With the two parents that gives nine codes of seven chips. For a well-chosen pair of rules, any two of the nine, at any shift, have a sliding sum of −5, −1 or 3: never near 7.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two parents and a child">
+a:\ 1001011,\ \ b:\ 1001110 @@ rules s₁ + s₀ and s₂ + s₀
+a + b:\ 0000101 @@ added on the clock of 2
+a \text{ against } b:\ 3, -1, -1, -5, 3, 3, -1 @@ at shifts 0 to 6
+\htmlClass{new}{a + b \text{ against itself}:\ 7, -1, 3, -1, -1, 3, -1} @@ one peak, small elsewhere
+  </pre>
+  <p data-pid="4ac12a">Real navigation codes use registers of ten catches: 1025 codes of 1023 chips, any two of them crossing at −65, −1 or 63 against a peak of 1023. The other satellites each add at most about a sixteenth of a peak, and the receiver tries each code it seeks in turn.</p>
+  <p data-pid="406496">Code-family technique: <b>to let many senders share one frequency at once, give each a code from a family built by adding two full-length register codes on the clock of 2 at every shift; each code’s sliding sum peaks only against itself, and against any other code at any shift stays at a few fixed small values, so a receiver pulls out one sender by sliding that sender’s code along the sum of them all.</b> Which pairs of rules give the small values is held in trust.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·comp3.5.1</span><span class="ph understand">understand</span>What must a family of codes do so that many senders can share one frequency, and how does adding two register codes at every shift build one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43comp36">
+  <h2 class="sthead"><span class="stno">43comp36</span>Pulses in Slots From a Shared List</h2>
+  <p data-pid="a8102f">Randy’s radio sends each bit as very short pulses, one in each frame of 16 slots. Which slot it uses in each frame comes from a list both ends make from a shared seed, as 43comp1’s stream does. Three other radios do the same with lists of their own, made independently.</p>
+  <p data-pid="0b2a48">In fixed slots, two senders given the same slot clash in every frame. With lists, another sender lands in Randy’s slot in a given frame with chance one in 16, and Randy’s pulse is clear only when none of the three does (30l2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: one pulse">
+1 - \big(\tfrac{15}{16}\big)^3 \approx 0.176 @@ a clash in one frame
+  </pre>
+  <p data-pid="4ccfd6">So Randy repeats each bit over five frames and reads it by the majority of the five pulses. Count a clash as a pulse read wrong, the worst case. The bit is wrong only when three or more of the five clash, which is a binomial tail.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one bit over five frames">
+\binom53 q^3(1 - q)^2 \approx 0.0370 @@ q = 0.176
+\binom54 q^4(1 - q) + q^5 \approx 0.0041 @@ 
+\htmlClass{new}{P(\text{bit wrong}) \approx 0.041} @@ against 0.176 for one pulse
+  </pre>
+  <p data-pid="d0ca84">Hopping technique: <b>let each sender put one short pulse in each frame of N slots, in the slot its own list names; with K other senders whose lists are independent, a pulse clashes with chance 1 − (1 − 1/N)ᴷ, and repeating a bit over M frames and reading the majority makes it wrong only on a binomial tail of M, at the cost of M times the time for each bit.</b> Clashes are spread at random instead of repeating, which is what lets repetition buy them back.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·comp3.6.1</span><span class="ph understand">understand</span>Why does a slot chosen by a shared list in each frame make clashes rare and scattered, and what does repeating a bit over several frames buy?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43comp37">
+  <h2 class="sthead"><span class="stno">43comp37</span>Asking by Prefixes</h2>
+  <p data-pid="0648b5">Evita’s library reader faces four tags with names 0010, 0111, 1010 and 1100. It asks “every tag whose name starts with this, answer.” Asked for all, four answer and clash. So it asks for 0 and for 1; each clashes again, and it asks for 00, 01, 10 and 11, each answered by one tag alone.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s four tags">
+\text{all}: 4 \quad 0: 2 \quad 1: 2 @@ clashes
+00: 1 \quad 01: 1 \quad 10: 1 \quad 11: 1 @@ each read alone
+\htmlClass{new}{7 \text{ questions for } 4 \text{ tags}} @@ 
+  </pre>
+  <p data-pid="3eef3c">The questions form a tree of prefixes (42b, 39n3). Every clash asks two more questions, and the walk starts with one, so with c clashes it asks 2c + 1. The leaves are the tags read and the prefixes nobody answers. Names that share a long start cost more: add 1101 beside 1100 and the reader must walk down 11, 110, 1100 and 1101, with 111 unanswered, eleven questions in all.</p>
+  <pre class="lines" data-k="ember" data-label="this page: questions against slots">
+\text{questions} = 2c + 1 @@ c clashes
+\approx 2.88\,n @@ random names, by simulation
+\htmlClass{new}{\approx e\,n \approx 2.72\,n} @@ random slots at their best (23elec26)
+  </pre>
+  <p data-pid="a19946">Prefix technique: <b>to read one tag out of many, ask every tag whose name starts with a prefix to answer; on a clash add a 0 and a 1 to the prefix and ask both, on a single answer read it, and on silence move on; with c clashes the walk asks 2c + 1 questions, about 2.88 for each tag when names are random, more when names share long starts.</b> The tags need no chance and no memory between questions, and the walk always ends, where random slots must guess how many tags there are.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·comp3.7.1</span><span class="ph understand">understand</span>How does asking by prefixes read every tag, why does it ask one more than twice the number of clashes, and when does it cost more?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43comp38">
+  <h2 class="sthead"><span class="stno">43comp38</span>Moves to Watch Out For</h2>
+  <p data-pid="38d5ba">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\tfrac{1\,544\,000}{64\,000} = 24.125 \text{ talkers}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the extra 8000 bits a second are the frame mark, one bit a frame, not part of a talker (43comp31)
+\tfrac{155.52}{2.048} \approx 75 \text{ European lines}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; each line rides in a box a little larger than itself, and the frame keeps room for its own marks: 63 fit (43comp32)
+\text{busy a tenth of the time, so a hundred share it}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a shared link is sized by the chance of too many busy at once, not by the average (43comp33)
+\text{overflow chance from the bell}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; far out in a lopsided count the bell is ten times too small; sum the binomial terms (43comp33)
+\text{sliding sum } 0 \text{ at every wrong shift}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a full-length register code gives minus one, and other codes of a family give a few small values (43comp34)
+\text{asking by prefixes always beats random slots}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it asks about 2.88 per tag against about 2.72 at best, and more when names share long starts (43comp37)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·comp3.8.1</span><span class="ph understand">understand</span>Which move above sizes a shared link by an average, and what chance should size it instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">43·comp3.9.1</span><span class="tagq">do</span>Work out the rate of a line built from fixed slots of a chosen size and number, with a frame mark, and the share of it that is not talk.</div>
+  <div class="chq"><span class="chid">43·comp3.9.2</span><span class="tagq">make</span>Make a register of four catches whose rule runs through every pattern but zero, write its code, and check its sliding sum at every shift.</div>
+  <div class="chq"><span class="chid">43·comp3.9.3</span><span class="tagq">converse</span>A full-length register code has a sliding sum of minus one at every shift but zero. Must a code with that property come from a register? Find out by trying short codes by hand.</div>
+  <div class="chq"><span class="chid">43·comp3.9.4</span><span class="tagq">edge</span>Take the hopping technique to the edge where every slot of a frame is in use by some sender. What happens to the clash chance, and what does repeating a bit still buy?</div>
+  <div class="chq"><span class="chid">43·comp3.9.5</span><span class="tagq">open</span>For senders that each send at random times on one channel and learn only whether a slot was empty, held one answer or clashed, nobody knows the largest share of slots any rule can use. Find a rule, measure its share, and say what would show that no rule does better.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r43comp2.html">← 43·comp2 · can chance make hard problems easier to reason about?</a><a href="r43crypt2.html">43·crypt2 · how does a computer do clock sums on huge numbers? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="bc251d">Slots in a repeating frame are <b>time-division multiplexing</b>; one talker’s 64 000 bits a second is a <b>DS0</b>. Jean’s line is a <b>T1</b> (the <b>T-carrier</b>, its signal <b>DS1</b>), the European line an <b>E1</b> (the <b>E-carrier</b>). The big frame is <b>STM-1</b> of <b>SDH</b>, its North American cousin <b>SONET</b> (<b>STS-3c / OC-3</b>); the 9 columns are the <b>section overhead</b>, the boxes are <b>virtual containers</b> and <b>tributary units</b>, the 27-byte box being <b>VT1.5</b> or <b>TU-11</b> and the 36-byte box <b>TU-12</b>; the main box is <b>VC-4</b>. Glued boxes are <b>contiguous concatenation</b> (VC-4-4c, VC-4-16c), named groups <b>virtual concatenation</b> (VC-4-7v for <b>Gigabit Ethernet</b>), with the <b>link capacity adjustment scheme</b> to resize them. A held line is <b>circuit switching</b>; the shared link is <b>statistical time-division multiplexing</b> or <b>packet switching</b>, and the gain is <b>statistical multiplexing gain</b>. A full-length register is a <b>linear-feedback shift register</b> with a <b>primitive polynomial</b>, its code a <b>maximum-length sequence</b> or <b>m-sequence</b>; the sliding sum is <b>autocorrelation</b> or <b>cross-correlation</b>, and the receiver a <b>correlation receiver</b> or <b>matched filter</b>. The family is the <b>Gold codes</b>, from a <b>preferred pair</b>; the navigation codes are the <b>C/A codes</b> of <b>GPS</b>, and sharing by codes is <b>code-division multiple access</b> by <b>direct-sequence spread spectrum</b>. Hopping pulses are <b>time-hopping</b>, as in <b>impulse radio</b> and <b>ultra-wideband</b>. Reading one tag of many is <b>singulation</b>; asking by prefixes is the <b>query tree</b> protocol, a <b>tree-walking</b> or <b>binary tree splitting</b> method of <b>collision resolution</b>, and random slots are <b>framed slotted ALOHA</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="e10b8f">The Bell System put the T1 into service in 1962; Europe’s E1 followed under CEPT. SONET and SDH were agreed in 1988, and virtual concatenation was added to the SDH standard around 2000. Agner Krarup Erlang founded the counting of telephone traffic from 1909. Donald Davies proposed sharing a link packet by packet in 1965 and named the packet. Robert Gold published his codes in 1967, and Solomon Golomb set out the properties of shift-register codes in his book of 1967. Moe Win and Robert Scholtz described time-hopping impulse radio in the 1990s. John Capetanakis, and Boris Tsybakov with Victor Mikhailov, gave tree splitting for clashes in 1978 and 1979; Ching Law, Kayi Lee and Kai-Yeung Siu gave the query tree for tags in 2000.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>46·comp5 · How Does the Internet Share a Crowded Line?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r46comp4.html">← 46·comp4 how do machines agree without a boss?</a><a href="r46comp6.html">next: 46·comp6 how does a message find its way across a network? →</a></p>
+  <div class="tags"><span class="tag vcls">networks and the internet</span><span class="tag comp">46·comp5 · computing</span></div>
+  <h1>How Does the Internet Share a Crowded Line?</h1>
+  <p data-pid="02fb72">How does the internet share a crowded line? No one hands out shares. Millions of senders who never speak to each other push packets into the same routers, and 46a4 promises only that each router will try. Yet the line is kept full and nobody is starved, because each sender changes its rate by a simple law and each router meters, orders and drops packets by a simple rule. 46comp8 gave the first law: add one, halve on a loss. This page meters a sender with a bucket of tokens, bounds the delay through a chain of switches, takes turns fairly between flows, says what a fair share is and scores one, draws the add-and-halve law on a plane, drops early to keep senders out of step, sets windows by delay or by a cubic, evens out late packets with a buffer, and sizes a pool of open links. It reads them with 16logi21’s running counts, 30o4’s and 31logi’s lines at windows, 5stat2’s sorted lists and 14g2’s bends.</p>
+  <p class="gesture" data-pid="6eb1b0">Give every sender a law it can follow alone, and every router a rule it can apply packet by packet. Then check the result on a picture: running counts against time for delay, a plane of two rates for fairness, a sorted list of delays for the buffer.</p>
+</header>
+
+<section class="class step" data-step="46comp51">
+  <h2 class="sthead"><span class="stno">46comp51</span>A Bucket of Tokens</h2>
+  <p data-pid="3982be">Jean’s provider sells her a line that may average one million bits a second, but lets her send a short burst faster. Its router keeps a bucket for her. Tokens drip in at one million a second, and the bucket holds at most half a million; any more spill away. A packet of L bits may leave only if L tokens are in the bucket, and leaving takes them out.</p>
+  <p data-pid="abb77c">Over any stretch of time t, she can send no more than the bucket held at the start plus what dripped in. Her line itself runs at ten million bits a second. With a full bucket she sends at that speed until the bucket is empty, then at the drip rate.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s burst">
+\text{sent in any } t \le b + r\,t @@ what the bucket held, plus the drip
+10\,t = 0.5 + 1 \cdot t \ \text{(Mbit)} @@ full speed until the bucket runs out
+t = \tfrac{0.5}{9} \approx 0.056 \text{ s} @@ a burst of about 0.56 Mbit
+\htmlClass{new}{\text{then } 1 \text{ Mbit/s, steadily}} @@ the drip rate
+  </pre>
+  <p data-pid="3a7bed">A leaky bucket is the other way round. Packets pour into a bucket, a line of fixed size, and leak out at one steady rate; a packet that finds the bucket full is dropped. As a shaper it sends no burst at all. Read as a meter, its water level is the bucket’s size less the tokens, so it passes exactly what the token bucket passes. From here on, a sender that keeps within b + rt over every stretch is <i>held to (r, b)</i>.</p>
+  <p data-pid="9a804e">Token-bucket technique: <b>tokens drip into a bucket at a rate r and the bucket holds at most b; a packet leaves only by spending its size in tokens, so over every stretch of time t the sender sends at most b + rt, a burst of up to b at full speed and the rate r in the long run; a leaky bucket that drains a line at a steady rate smooths the burst away, and used as a meter it passes the same traffic.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·comp5.1.1</span><span class="ph understand">understand</span>Why can a sender metered by a token bucket never send more than the bucket’s size plus the rate times the time, and what does a leaky bucket do differently?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46comp52">
+  <h2 class="sthead"><span class="stno">46comp52</span>Bounds From Two Running Counts</h2>
+  <p data-pid="d7d214">Jean’s packets then cross a switch. 16logi21 drew the arrival count and the departure count of a queue against time: the upward gap is the queue and the sideways gap is the wait. Now neither count is known exactly. Only bounds are known, and the gaps between the bounds give bounds on the queue and the wait.</p>
+  <p data-pid="ecd0f5">From here on, an <i>arrival bound</i> is a curve that the arrivals over any stretch never exceed: for a sender held to (r, b), it is b + rt. A <i>service bound</i> is a curve that the switch always serves at least: this switch may hold a waiting packet up to T before it starts, then serves at least R bits a second. As long as r is at most R, the largest upward gap between the curves bounds the queue, and the largest sideways gap bounds the wait.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one switch">
+\text{arrivals} \le 0.5 + 1\,t @@ Mbit, held to (1, 0.5)
+\text{service} \ge 10\,(t - 0.002) @@ zero until T = 2 ms
+\text{queue} \le 0.5 + 1 \times 0.002 = 0.502 @@ upward gap, at t = T
+\htmlClass{new}{\text{wait} \le 0.002 + \tfrac{0.5}{10} = 52 \text{ ms}} @@ sideways gap: T + b/R
+  </pre>
+  <p data-pid="647832">Add a second switch, which may hold a packet up to 3 ms and then serves at 5 Mbit/s. Bounding each switch in turn charges the burst twice, and the first switch’s output burst is a little bigger than its input’s. Joined into one, two such switches act as one that holds up to the sum of their holds and serves at the slower rate, and the burst is charged once.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two switches in a row">
+52 + 3 + \tfrac{0.502}{5}\times 1000 \approx 155 \text{ ms} @@ one switch at a time
+T = 2 + 3 = 5 \text{ ms},\ R = 5 @@ the two joined
+\htmlClass{new}{5 + \tfrac{0.5}{5} \times 1000 = 105 \text{ ms}} @@ the burst paid once
+  </pre>
+  <p data-pid="562f95">Bound-gap technique: <b>if arrivals over every stretch are at most an arrival bound and the switch always serves at least a service bound, the largest upward gap between the bounds bounds the queue and the largest sideways gap bounds the wait; for a sender held to (r, b) through a switch that holds up to T and then serves at R, with r ≤ R, the queue is at most b + rT and the wait at most T + b/R, and a chain of such switches acts as one with the holds added and the slowest rate, so the burst is paid only once.</b> The general rule for joining bounds is a least over every split point of time, carried by the cellar’s accepted name.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·comp5.2.1</span><span class="ph understand">understand</span>How do an arrival bound and a service bound together bound the queue and the wait, and why does bounding a chain of switches as one give a smaller wait than adding switch by switch?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46comp53">
+  <h2 class="sthead"><span class="stno">46comp53</span>Taking Turns Bit by Bit</h2>
+  <p data-pid="c3305f">Two flows share Mike’s router: a file copy that sends packets of 1500 bytes and a call that sends packets of 500. If the router takes one packet from each in turn, the copy gets three bytes for every one the call gets. Turns by packet are not turns by bit.</p>
+  <p data-pid="db8195">The fair aim is to send one bit from each flow in turn. Bits cannot be sent one at a time, so the router works out when each packet would finish if they could, and sends whole packets in that order. Each flow keeps its own line. A packet’s <i>finish tag</i> is the previous tag of its flow plus its own length, starting from the router’s count of rounds when the packet arrives if its flow had nothing waiting.</p>
+  <pre class="lines" data-k="ember" data-label="this page: both lines full at the start">
+\text{packet turns: } \tfrac{1500}{1500 + 500} = \tfrac34 @@ the copy’s share
+F = F_{\text{prev}} + L @@ the finish tag
+\text{copy: } 1500,\ 3000,\ 4500 @@ 
+\text{call: } 500,\ 1000,\ 1500,\ \dots,\ 4500 @@ 
+\htmlClass{new}{\text{least tag first: equal bytes each}} @@ three of the call’s for one of the copy’s
+  </pre>
+  <p data-pid="8a977a">A flow given weight w has its lengths divided by w and gets w shares. A flow that sends nothing builds no credit: when it starts again its tags start from the current round, so it cannot save up silence and then flood.</p>
+  <p data-pid="aa04cd">Fair-queueing technique: <b>keep one line per flow, give each packet a finish tag equal to its flow’s previous tag, or the current round if the flow was idle, plus its length divided by the flow’s weight, and always send the packet with the least tag; then flows share the line in proportion to their weights by bits, not by packets, whatever their packet sizes, and an idle flow banks nothing.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·comp5.3.1</span><span class="ph understand">understand</span>Why does taking one packet from each flow in turn fail to share a line fairly, and how do finish tags fix it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46comp54">
+  <h2 class="sthead"><span class="stno">46comp54</span>The Fairest Split</h2>
+  <p data-pid="4245f1">Four flows cross Claire’s small network. Link X, of 12 Mbit/s, carries flows A, B and C. Link Y, of 6 Mbit/s, carries C and D. Flow A wants only 2. What share should each get?</p>
+  <p data-pid="ad7651">Raise every flow’s rate together. When a flow reaches its own want, or a link it uses becomes full, freeze it and every flow on that link. Go on raising the rest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: raising together">
+\text{all at } 2: \text{ A wants no more} @@ freeze A at 2
+\text{all at } 3: \text{ Y full, } 3 + 3 = 6 @@ freeze C and D at 3
+\text{B alone: } 2 + 3 + B = 12 @@ X full
+\htmlClass{new}{A, B, C, D = 2,\ 7,\ 3,\ 3} @@ 
+  </pre>
+  <p data-pid="1a0032">From here on, a split is <i>fairest-first</i> if no flow can be raised without lowering another flow whose rate is already no greater. Raising together gives exactly that split. Fair queueing at every router (footing 3), with each flow sending as much as it can, tends toward it.</p>
+  <p data-pid="db9c2f">One number scores how even any split is: the square of the total over n times the total of squares. It is 1 when all are equal and 1/n when one takes all. It scores evenness, not fairness: the fairest-first split above scores below 1 because the links are unequal, and no split that serves all four could score 1 without wasting link X.</p>
+  <pre class="lines" data-k="ember" data-label="this page: scoring the split">
+J = \dfrac{(\sum x_i)^2}{n \sum x_i^2} @@ the evenness score
+\dfrac{15^2}{4\,(4 + 49 + 9 + 9)} = \dfrac{225}{284} @@ 
+\htmlClass{new}{J \approx 0.79} @@ 
+  </pre>
+  <p data-pid="bc55ed">Fairest-first technique: <b>raise every flow’s rate together and freeze each when it reaches its want or a link it uses fills; the result is the split in which no flow can gain without taking from one no better off; the evenness of any split is scored by (Σx)² / (n Σx²), which runs from 1/n when one flow takes all to 1 when all are equal, and measures evenness, not fairness.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·comp5.4.1</span><span class="ph understand">understand</span>How does raising every flow together and freezing each at its limit give the fairest split, and why can that split score below the best on the evenness score?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46comp55">
+  <h2 class="sthead"><span class="stno">46comp55</span>Add and Halve, Drawn on a Plane</h2>
+  <p data-pid="0f3ae7">46comp8 showed in words that two senders who add one packet a round trip and halve on a loss drift to equal shares. Draw it. Put Sarah’s window on one axis and Randy’s on the other, in packets a round trip. The line where they sum to the link’s room, 20 here, is full use. The line where they are equal is fair. The best point is where the two lines cross.</p>
+  <p data-pid="1bf3d4">Adding one each moves the point up a line of slope 1, parallel to the fair line, so the gap between them does not change. Halving both moves the point straight toward the corner, along a line through 0, so the gap halves. Each round of add and halve brings the point nearer the fair line.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a start far from fair">
+(14, 2) \to (17, 5):\ 22 > 20 @@ loss; gap 12
+\div 2:\ (8.5,\ 2.5) \to (13.5,\ 7.5) @@ loss again; gap 6
+\div 2:\ (6.75,\ 3.75) @@ gap 3
+\htmlClass{new}{\text{the gap halves at every shared loss}} @@ 
+  </pre>
+  <p data-pid="7b300a">The other three laws fail. Subtracting on a loss keeps the gap, and multiplying on success keeps the ratio, so neither moves the point toward the fair line. Only adding up and multiplying down does.</p>
+  <p data-pid="b5cdc3">Alone on a line, one sender’s window climbs from half of W to W, one packet a round trip, then halves: a saw. Its average is three quarters of W. Counting packets per tooth gives how the rate depends on the loss share p.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one tooth of the saw">
+\tfrac{W}{2} \text{ round trips, average } \tfrac{3W}{4} @@ 
+\tfrac{W}{2} \cdot \tfrac{3W}{4} = \tfrac{3W^2}{8} \text{ packets} @@ one loss among them
+p = \tfrac{8}{3W^2},\ \ W = \sqrt{\tfrac{8}{3p}} @@ 
+\htmlClass{new}{\text{rate} \approx \tfrac{1.22}{\text{RTT}\sqrt{p}}} @@ packets a second
+  </pre>
+  <p data-pid="f9e8a9">Add-and-halve technique, drawn: <b>on a plane of two senders’ rates, adding the same amount moves parallel to the fair line and halving moves toward 0 and halves the gap, so add-and-halve alone among the four simple laws reaches equal shares; alone, a sender’s window is a saw between half of W and W with average three quarters of W, and its rate is about 1.22 over the round-trip time times the square root of the loss share.</b> The rate falls with the round-trip time, so on a shared line a nearer sender gets more.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·comp5.5.1</span><span class="ph understand">understand</span>On the plane of two senders’ rates, why does adding move parallel to the fair line and halving move toward it, and why do the other simple laws fail?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46comp56">
+  <h2 class="sthead"><span class="stno">46comp56</span>Dropping Early, at Random</h2>
+  <p data-pid="7e9484">Evita’s router has a line of room for 100 packets and drops whatever arrives when it is full. On a busy evening the line fills, and in one moment packets from dozens of senders are dropped together. All of them halve at once, the link half empties, all climb together, and the line fills again. From here on, senders that halve in step are <i>locked in step</i>. A link with senders locked in step runs well below full on average, while its line stays long at the peaks.</p>
+  <p data-pid="ff2753">The cure is to drop a few packets early, at random, before the line is full. The router keeps a slowly moving average of the line’s length, so a short burst does not count. Below a low mark it drops nothing; above a high mark it drops everything; between them it drops each arriving packet with a chance that rises in a straight line.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s marks">
+\bar q \leftarrow (1 - w)\,\bar q + w\,q @@ the moving average, w small
+\text{low } 20,\ \text{high } 60,\ \text{top chance } 0.1 @@ 
+\bar q = 40:\ 0.1 \times \tfrac{40 - 20}{60 - 20} = 0.05 @@ 
+\htmlClass{new}{\text{one packet in twenty dropped}} @@ senders hit one at a time
+  </pre>
+  <p data-pid="e3f0cc">Random drops fall on different senders at different moments, so they halve one at a time and the total stays near full. A sender with more packets in the line is hit more often, so heavy senders slow most. In place of a drop, the router may set a mark in the packet, and the receiver passes the mark back, which slows the sender with no packet lost.</p>
+  <p data-pid="25e7bf">Early-drop technique: <b>drop or mark arriving packets with a chance that rises from 0 at a low mark to a top chance at a high mark of a slowly moving average of the line’s length, and drop all above; random early drops reach senders one at a time, which keeps them from halving in step and the link from emptying, and they fall most on the heaviest senders.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·comp5.6.1</span><span class="ph understand">understand</span>Why does dropping only when the line is full lock senders in step, and how do early random drops break the lock?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46comp57">
+  <h2 class="sthead"><span class="stno">46comp57</span>Windows Set by Delay, or by a Cubic</h2>
+  <p data-pid="f48c30">Add-and-halve learns of a full line only by losing packets. Terry’s sender listens to delay instead. It keeps the least round-trip time it has seen, taken as the time with empty lines. Its window over that time is the rate it expects; its window over the time now is the rate it gets. The difference, times the least time, is the number of its packets sitting in lines.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s window of 30">
+\tfrac{30}{0.1} = 300,\ \ \tfrac{30}{0.12} = 250 @@ expected and got, packets a second
+(300 - 250) \times 0.1 = 5 @@ packets waiting in lines
+\htmlClass{new}{5 > 4: \text{ window down by one}} @@ keep between 2 and 4
+  </pre>
+  <p data-pid="7d33c7">A delay sender keeps lines short and loses almost nothing. But beside add-and-halve senders it loses out: they fill the lines, the delay sender reads the rising delay as a full line and backs off, and they take its share.</p>
+  <p data-pid="a7874a">Joy’s sender keeps losses as its signal but changes the climb. After a loss at window W, it cuts to 0.7 of W and then grows as a cubic of the time t since the loss, flat at W itself. 14g2’s bend turns at the flat point: the window rushes back toward W, creeps past it, then speeds up to probe for more room.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a cubic climb after a loss at 100">
+W(t) = 0.4\,(t - K)^3 + 100 @@ t in seconds
+K = \sqrt[3]{\tfrac{100 \times 0.3}{0.4}} = \sqrt[3]{75} \approx 4.2 \text{ s} @@ flat point
+W(0) = 0.4\,(-4.2)^3 + 100 \approx 70 @@ the cut to 0.7
+\htmlClass{new}{\text{growth set by the clock, not the round trip}} @@ 
+  </pre>
+  <p data-pid="a8f7ef">Because the climb depends on the time since the loss and not on the count of round trips, a far sender regains room as fast as a near one, which add-and-halve does not give (footing 5). And on a long fast line it gets back to full in seconds where adding one a round trip would take minutes.</p>
+  <p data-pid="da213a">Window-law technique: <b>a sender may set its window by delay, holding the packets it keeps waiting in lines, (window over least time less window over time now) times least time, between two small numbers, which keeps lines short but gives way to loss-led senders; or it may keep loss as its signal and regrow as a cubic of the time since the loss, flat at the window where the loss came, which refills long fast lines quickly and shares more evenly between near and far senders.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·comp5.7.1</span><span class="ph understand">understand</span>How does a sender read the packets it keeps waiting in lines from the round-trip time, and why does a cubic climb set by the clock share more evenly between near and far senders than adding once a round trip?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46comp58">
+  <h2 class="sthead"><span class="stno">46comp58</span>A Buffer That Evens the Gaps</h2>
+  <p data-pid="36ffeb">Randy calls Claire over the internet. His phone sends a packet of sound every 20 ms, evenly. They arrive unevenly: each meets different lines on the way. Played as they come, the sound would stutter. So her phone holds the first packet for a while, then plays each packet a fixed time after it was sent. A packet that arrives after its turn is thrown away.</p>
+  <p data-pid="8af656">Ten packets took these times, in ms: 42, 40, 47, 55, 41, 44, 63, 49, 45, 52. From here on, a call’s <i>delay spread</i> is how much its packets’ delays differ. Sorted as in 5stat2, the list shows the least delay, the middle and the tail.</p>
+  <pre class="lines" data-k="ember" data-label="this page: ten delays, sorted">
+40,\ 41,\ 42,\ 44,\ 45,\ 47,\ 49,\ 52,\ 55,\ 63 @@ ms
+\text{mean } 47.8,\ \text{spread } 7.2 @@ the sample spread, 30q2
+\text{hold to } 55:\ 9 \text{ of } 10 \text{ in time} @@ the 90th percentile
+\htmlClass{new}{\text{hold to } 63:\ \text{all, but } 8 \text{ ms later}} @@ every word heard later
+  </pre>
+  <p data-pid="923751">A longer hold loses fewer packets and makes the talk lag. The phone chooses the hold as the delay a stated share of packets beat, read as a percentile as in 15stat7 but from the sorted list of recent delays. It keeps a running spread too: after each packet, it moves its estimate one sixteenth of the way toward the latest change in delay between packets. It changes the hold only in a pause between words, so no sound is cut or stretched.</p>
+  <p data-pid="e3c458">Hold technique: <b>packets sent evenly arrive with a spread of delays; holding each until a fixed time after it was sent, chosen as the delay that a stated share of recent packets beat, plays them evenly and drops only the late share; a longer hold loses fewer and lags more, and the hold is changed only in pauses, from a sorted list of recent delays or a running estimate of their spread.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·comp5.8.1</span><span class="ph understand">understand</span>How is the time to hold the first packet chosen from the spread of delays, and what does holding longer buy and cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46comp59">
+  <h2 class="sthead"><span class="stno">46comp59</span>How Many Open Links to Keep</h2>
+  <p data-pid="05d9ee">Mike’s web server answers each request by asking a database. Opening a link to the database takes longer than the question itself, so the server keeps c links open in a pool. A request takes a free link, holds it while it asks, and gives it back. With none free, it waits in one shared line. This is 31logi2’s office of c counters with one line.</p>
+  <p data-pid="9df58e">Requests come at random, 150 a second, and each holds a link for 50 ms on average. The load is 7.5 links’ worth of work (30logi31), so at least 8 are needed just to keep up. Mike wants the average wait for a link under 5 ms. As in 31logi5, add links one at a time and count the shared line each time.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s pool">
+150 \times 0.05 = 7.5 @@ the load
+c = 9:\ \text{waits } 51\%,\ \text{average } 17 \text{ ms} @@ 
+c = 10:\ \text{waits } 31\%,\ \text{average } 6.1 \text{ ms} @@ short
+\htmlClass{new}{c = 11:\ \text{waits } 18\%,\ \text{average } 2.5 \text{ ms}} @@ met
+  </pre>
+  <p data-pid="1150b6">More links are not free. Each holds memory at the database, and a database works on only so many questions at once: past that, extra links only move the line from the pool into the database, where it is harder to see. So the pool is sized from below by the shared-line count and from above by what the database can do at once.</p>
+  <p data-pid="2311ae">Pool technique: <b>a pool of c open links is a shared line at c counters; work out the load, requests a second times seconds each holds a link, start just above it, and add links one at a time, counting the shared line each time, until the wait meets its target; stop below the number of questions the database can work on at once, since links past that only move the line.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·comp5.9.1</span><span class="ph understand">understand</span>How is the smallest pool of open links found that keeps the wait under a target, and why is a larger pool not always better?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46comp510">
+  <h2 class="sthead"><span class="stno">46comp510</span>Moves to Watch Out For</h2>
+  <p data-pid="43adc9">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{held to } (r, b), \text{ so never above } r\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a full bucket lets a burst of b out at full speed (46comp51)
+\text{add each switch’s wait bound}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal but loose: joined, the burst is paid once (46comp52)
+\text{one packet from each flow in turn}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; turns by packet favour big packets; send by finish tag (46comp53)
+\text{fairest split scores } 1\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the evenness score falls below 1 when links differ (46comp54)
+\text{subtract a little on a loss}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; subtracting keeps the gap; only halving shrinks it (46comp55)
+\text{drop only when the line is full}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; senders halve together, locked in step (46comp56)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·comp5.10.1</span><span class="ph understand">understand</span>Which move above keeps the gap between two senders unchanged at every loss, and what law shrinks it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">46·comp5.11.1</span><span class="tagq">do</span>Choose a token rate and bucket size for a sender and a hold and rate for a chain of switches, and find the bounds on the queue and the wait, switch by switch and joined.</div>
+  <div class="chq"><span class="chid">46·comp5.11.2</span><span class="tagq">make</span>Make up a small network of links and flows with wants, find the fairest-first split by raising together, and score its evenness.</div>
+  <div class="chq"><span class="chid">46·comp5.11.3</span><span class="tagq">converse</span>Add-and-halve senders reach equal shares. Decide whether senders that reach equal shares must be using add-and-halve, and give a reason.</div>
+  <div class="chq"><span class="chid">46·comp5.11.4</span><span class="tagq">edge</span>Say what fair queueing does when every flow sends packets of one size, and what the evenness score does when one flow has nearly all the line.</div>
+  <div class="chq"><span class="chid">46·comp5.11.5</span><span class="tagq">open</span>Delay-led senders give way to loss-led ones on a shared line. Say what a router or a sender could change so that both kinds share fairly, and how you would test it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r46comp4.html">← 46·comp4 · how do machines agree without a boss?</a><a href="r46comp6.html">46·comp6 · how does a message find its way across a network? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="b25af3">Metering by tokens is the <b>token bucket</b> algorithm, with <b>rate</b> and <b>bucket depth</b> or <b>burst size</b>; the steady drain is the <b>leaky bucket</b>, as a meter or as a queue; shaping traffic to a contract is <b>traffic shaping</b>, and dropping what breaks it <b>traffic policing</b>. Bounds from curves are <b>network calculus</b>: the arrival bound is an <b>arrival curve</b>, the service bound a <b>service curve</b>, the switch that holds T then serves at R a <b>rate-latency</b> server, and joining bounds is <b>min-plus convolution</b>; the burst paid once is <b>pay bursts only once</b>. Turns by bit are <b>fair queueing</b>, the tags <b>virtual finish times</b>, the ideal it imitates <b>generalized processor sharing</b>, with weights <b>weighted fair queueing</b>, and a cheap version <b>deficit round robin</b>. The fairest-first split is <b>max-min fairness</b>, found by <b>progressive filling</b> or the <b>water-filling</b> method; the evenness score is <b>Jain’s fairness index</b>. Add-and-halve is <b>additive increase, multiplicative decrease</b> (AIMD), the plane of two rates the <b>Chiu and Jain diagram</b>, the window the <b>congestion window</b>, and the rate law the <b>square-root formula</b> or <b>Mathis equation</b>. Senders locked in step are <b>global synchronization</b>, dropping when full is <b>tail drop</b>, the early random drop is <b>random early detection</b> (RED), and marking in place of dropping <b>explicit congestion notification</b> (ECN). The delay-led sender is <b>TCP Vegas</b>, the cubic climb <b>CUBIC</b>, the default in Linux since 2006, after <b>BIC</b>; the least round-trip time is the <b>base RTT</b>. The delay spread is <b>packet delay variation</b> or <b>jitter</b>, the hold the <b>play-out delay</b> in a <b>jitter buffer</b>, and the one-sixteenth running estimate is the interarrival jitter of RTP. The pool is a <b>connection pool</b>, and its count the <b>Erlang C</b> formula of an M/M/c queue.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="5cae28">Jonathan Turner described the leaky bucket in 1986. Alan Demers, Srinivasan Keshav and Scott Shenker gave fair queueing in 1989, after John Nagle’s round robin of 1985; Abhay Parekh and Robert Gallager analysed weighted fair queueing in 1992 and 1993. Rene Cruz began network calculus in 1991, and Jean-Yves Le Boudec and Patrick Thiran, and Cheng-Shang Chang, wrote it up in books around 2000. Dah-Ming Chiu and Raj Jain drew the two-rate plane in 1989, and Raj Jain, Dah-Ming Chiu and William Hawe gave the fairness index in 1984. Van Jacobson’s add-and-halve law came in 1988, and Matthew Mathis and colleagues gave the square-root rate in 1997. Sally Floyd and Van Jacobson proposed random early detection in 1993. Lawrence Brakmo and Larry Peterson gave TCP Vegas in 1994 and 1995, and Sangtae Ha, Injong Rhee and Lisong Xu described CUBIC in 2008.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

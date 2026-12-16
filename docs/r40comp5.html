@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>40·comp5 · How Does a Machine Do Arithmetic It Was Not Built For?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r40comp22.html">← 40·comp22 which rule wins on a document tree?</a><a href="r40comp6.html">next: 40·comp6 can pancakes be sorted with one spatula? →</a></p>
+  <div class="tags"><span class="tag vcls">algorithms</span><span class="tag comp">40·comp5 · computing</span></div>
+  <h1>How Does a Machine Do Arithmetic It Was Not Built For?</h1>
+  <p data-pid="b6bb86">How does a machine do arithmetic it was not built for? 40comp1 met a number too big for its box, and 8comp3 a kept number that is only near the true one. This page fakes what the hardware lacks. It holds a huge number as a list of words and does schoolbook arithmetic on them; multiplies two polynomials with one big multiplication; keeps numbers as their logarithms so that multiplying is adding; gets one over a square root from a shift and a subtraction on a kept number’s bits; carries a number as the share of 1s in a random stream of bits, so that one gate multiplies; and finds which inputs of a circuit can change its output by an exactly-one of two copies.</p>
+  <p class="gesture" data-pid="77ec8a">Every trick here changes what the bits stand for, so that the operation you need becomes one the machine already has. Digits become words, and the carry does the rest. A polynomial becomes one number. A product becomes a sum of logarithms. A share becomes a chance, and a chance of both becomes a product. Then count what the change costs: room, accuracy, or a table.</p>
+</header>
+
+<section class="class step" data-step="40comp51">
+  <h2 class="sthead"><span class="stno">40comp51</span>A Number as a List of Words</h2>
+  <p data-pid="c05ef4">Randy needs numbers hundreds of digits long, and his machine adds and multiplies only words of a fixed size. He writes each number in a large base, one word to each digit, as 4i wrote numerals in tens. To work by hand, take the base to be 100, so each word holds two decimal digits.</p>
+  <p data-pid="54bc28">From here on, a <i>limb</i> is one word of such a number, one digit in the large base. Adding goes limb by limb from the lowest, carrying 1 when a sum reaches the base, as 39i2’s carry chain does with bits. Multiplying is schoolbook: every limb of one times every limb of the other, each product added into its place with carries.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 1234 times 5678 in base 100">
+34 \times 78 = 2652 @@ place 0: write 52, carry 26
+12 \times 78 + 34 \times 56 + 26 = 2866 @@ place 1: write 66, carry 28
+12 \times 56 + 28 = 700 @@ place 2: write 00, carry 7
+\htmlClass{new}{7\ 00\ 66\ 52 = 7\,006\,652} @@ limbs, top first
+  </pre>
+  <p data-pid="03feee">Dividing by a one-limb number goes from the top limb down: divide, write the quotient limb, and carry the remainder times the base into the next limb. Dividing by a many-limb number guesses each quotient limb from the top two limbs and fixes the guess, which is never more than two too large.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 7 006 652 divided by 7">
+07 \to 1 \text{ rest } 0,\ \ 00 \to 0 \text{ rest } 0 @@ 
+66 \to 9 \text{ rest } 3,\ \ 352 \to 50 \text{ rest } 2 @@ rest times 100, plus the next limb
+\htmlClass{new}{01\ 00\ 09\ 50 \text{ rest } 2} @@ 1 000 950, and 2 over
+  </pre>
+  <p data-pid="52e05e">Limb technique: <b>hold a number of any size as a list of limbs, its digits in a base that fills one machine word; add and subtract limb by limb from the lowest with a carry, multiply by adding every limb product into its place with carries, which takes about n × m word products for n and m limbs (39q), and divide from the top limb down, carrying each remainder into the next limb.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp5.1.1</span><span class="ph understand">understand</span>How does holding a number as limbs let a machine of fixed word size add, multiply and divide numbers of any size, and what does schoolbook multiplying cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp52">
+  <h2 class="sthead"><span class="stno">40comp52</span>Two Polynomials as One Number</h2>
+  <p data-pid="1aea46">Jean must multiply 1 + 2x + 3x² by 4 + 5x many times over, and her machine has a very fast limb multiplier. She puts x = 100 into each: every coefficient lands in its own pair of digits, so each polynomial becomes one number.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a product read off the digits">
+1 + 2x + 3x^2 \to 3\ 02\ 01 = 30\,201 @@ x = 100
+4 + 5x \to 5\ 04 = 504 @@ 
+30\,201 \times 504 = 15\,221\,304 @@ one big product
+15\ 22\ 13\ 04 @@ pairs of digits
+\htmlClass{new}{4 + 13x + 22x^2 + 15x^3} @@ the coefficients, lowest first
+  </pre>
+  <p data-pid="e8dbec">Multiplying the numbers multiplies the polynomials and then puts in x = 100, because putting in a value keeps sums and products (13d). The digits can be read off only if no coefficient of the product reaches the base, so nothing carries from one place into the next.</p>
+<div class="eqline c6" data-tex="\text{coefficient} \le \min(n, m) \cdot A \cdot B &lt; \text{base}"></div>
+  <p data-pid="8b6f82">Here n and m count the terms of the two polynomials and A and B are their largest coefficients. Kronecker’s technique: <b>to multiply two polynomials with whole-number coefficients, put in for x a power of the base larger than any coefficient of the product can be, multiply the two numbers once, and read the coefficients of the product off the blocks of digits from the lowest up.</b> With negative coefficients a block may borrow from the next, so the reading must hand the borrow back.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp5.2.1</span><span class="ph understand">understand</span>Why can a product of two polynomials be read off the digits of one product of numbers, and how large must the base be?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp53">
+  <h2 class="sthead"><span class="stno">40comp53</span>Numbers Kept as Their Logarithms</h2>
+  <p data-pid="7b873e">Claire builds a small chip that mostly multiplies and divides, and multipliers cost room and power. She stores each positive number x as L = log₂ x, rounded to a fixed number of places in twos. Then multiplying is adding, by 17g’s log-of-a-product, dividing is taking away, and a square root is halving.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 8 and 2, kept as logs">
+L_8 = 3,\ \ L_2 = 1 @@ 
+8 \times 2:\ 3 + 1 = 4 \to 16 @@ an adder multiplies
+8 / 2:\ 3 - 1 = 2 \to 4 @@ 
+\htmlClass{new}{\sqrt{8}:\ 3/2 = 1.5 \to 2.83} @@ a shift halves
+  </pre>
+  <p data-pid="0e9929">Adding is the hard part. Pull out the larger: x + y = x(1 + y/x). So the log of the sum is the larger log plus a correction that depends only on the gap d between the logs, never larger than 0. The chip keeps the correction in a small table.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 8 plus 2">
+\log_2(x + y) = L_x + \log_2(1 + 2^{d}) @@ d = L_y − L_x ≤ 0
+d = 1 - 3 = -2 @@ 
+\log_2(1 + 2^{-2}) = \log_2 1.25 \approx 0.322 @@ from the table
+\htmlClass{new}{3.322 \to 10} @@ the sum
+  </pre>
+  <p data-pid="14e3aa">From here on, the <i>log store</i> keeps a sign bit, a flag for 0, and the rounded log. Log-store technique: <b>keep each number as its rounded base-two log with a sign and a flag for zero; multiply, divide and take roots by adding, taking away and halving the logs, and add by the larger log plus log₂(1 + 2ᵈ) read from a table, d being the gap between the logs.</b> Taking away uses log₂(1 − 2ᵈ), which falls steeply as d nears 0, so subtracting near-equal numbers needs a much finer table.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp5.3.1</span><span class="ph understand">understand</span>Why does keeping numbers as their logarithms make multiplying cheap and adding hard, and what does the table for adding hold?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp54">
+  <h2 class="sthead"><span class="stno">40comp54</span>One Over a Square Root From the Bits</h2>
+  <p data-pid="c215ea">Sarah’s drawing program must scale millions of arrows to length 1 each second, which needs 1/√x, and the chip’s divider and root were slow. A kept number in 32 bits is a sign bit, eight bits holding the power of two plus 127, and 23 bits holding the fraction f in (1 + f) × 2ᵉ, as in 8comp3.</p>
+  <p data-pid="8d8da1">Read those 32 bits as one whole number I. Then I is 2²³ times (e + 127 + f), and since log₂(1 + f) is close to f for f between 0 and 1, I is nearly a scaled and shifted log₂ x. To halve a log and change its sign, halve I by a shift of one place and take it from a fixed number.</p>
+  <pre class="lines" data-k="ember" data-label="this page: x = 4">
+I_4 = 129 \times 2^{23} = 1\,082\,130\,432 @@ e = 2, f = 0
+1\,597\,463\,007 - I_4/2 = 1\,056\,397\,791 @@ the fixed number, less half
+\text{read as a kept number}:\ 0.4831 @@ e = −2, f = 0.9324
+y(1.5 - 0.5\,x\,y^2) = 0.4992 @@ one tangent step
+\htmlClass{new}{\text{true } 0.5:\ \text{off by } 0.17\%} @@ 
+  </pre>
+  <p data-pid="8d1332">The polish is 13comp3’s tangent step on 1/y² − x = 0. It uses only multiplying, so it needs no divider, and as 13m3 found, it about doubles the correct places.</p>
+  <p data-pid="4d71b0">Bits-as-log technique: <b>the bits of a positive kept number, read as a whole number, are close to a scaled and shifted log₂ of the number; so a power of the number is guessed by scaling those bits and adding a fixed number, and for 1/√x that is a fixed number less half the bits, polished by one tangent step that uses only multiplying.</b> The first guess is off by at most about 3.4% and one step leaves about 0.17%; machines now have a fast instruction for the same job.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp5.4.1</span><span class="ph understand">understand</span>Why are the bits of a kept number, read as a whole number, nearly a logarithm, and how does that give a first guess at one over a square root?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp55">
+  <h2 class="sthead"><span class="stno">40comp55</span>A Number as a Stream of Random Bits</h2>
+  <p data-pid="6b644f">Evita’s chip must multiply many numbers between 0 and 1 using almost no gates. She carries each number p as a long stream of bits, each bit 1 with chance p, the bits drawn independently. From here on, a <i>chance stream</i> is such a stream, and its value is its share of 1s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two streams of eight bits">
+a:\ 1\,0\,1\,1\,0\,0\,1\,0 @@ value 0.5
+b:\ 1\,1\,1\,0\,1\,1\,1\,0 @@ value 0.75
+a \land b:\ 1\,0\,1\,0\,0\,0\,1\,0 @@ value 0.375
+\htmlClass{new}{0.5 \times 0.75 = 0.375} @@ a single gate multiplied
+  </pre>
+  <p data-pid="0720a9">A bit of the both-gate’s output is 1 exactly when both inputs are 1, and for independent streams that chance is the product (30f2). A chooser that passes one stream or the other, picked by a third stream of value one half, gives half of each by 30f3’s whole chance: an average.</p>
+<div class="eqline c6" data-tex="P(\text{out} = 1) = \tfrac12 p + \tfrac12 q"></div>
+  <p data-pid="7e9cd0">Chance-stream technique: <b>carry a number between 0 and 1 as the share of 1s in a stream of independent random bits; then a both-gate on two independent streams multiplies their values, and a chooser driven by a stream of value one half gives the average of two values; a stream of n bits is good to about 1/√n, and one wrong bit moves the value by only 1/n.</b> Streams must be independent: a both-gate on a stream and itself gives p, not p², so a fresh stream is needed for each input.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp5.5.1</span><span class="ph understand">understand</span>Why does a both-gate multiply two numbers carried as random streams, and what is lost in accuracy and gained against wrong bits?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp56">
+  <h2 class="sthead"><span class="stno">40comp56</span>Which Inputs Can Change the Output</h2>
+  <p data-pid="5caafe">Terry tests chips as they leave the line. One circuit gives f = (x ∧ y) ∨ z, and he fears the wire x is stuck at 0. To catch it he must set y and z so that the output follows x. Work out f with x as 0 and with x as 1, and take their exactly-one (39a3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the flip of x">
+f(0, y, z) = z,\ \ f(1, y, z) = y \lor z @@ 
+z \oplus (y \lor z) @@ exactly one of the two
+z = 1:\ 1 \oplus 1 = 0 @@ x cannot matter
+\htmlClass{new}{z = 0:\ y. \text{ So } y = 1,\ z = 0} @@ the test
+  </pre>
+  <p data-pid="d551e4">From here on, the <i>flip</i> of f in x is f with x as 0, exactly-one f with x as 1. It is 1 at exactly the settings of the other inputs where changing x changes the output. Terry sets x to 1 with y = 1 and z = 0: a good chip gives 1, a chip with x stuck at 0 gives 0.</p>
+  <p data-pid="9b6844">The flip has rules of its own. The flip of an exactly-one of two functions is the exactly-one of their flips; a function that does not use x has flip 0; and the flip of a product is not the product rule of 13d.</p>
+<div class="eqline c6" data-tex="\partial_x(gh) = g\,\partial_x h \oplus h\,\partial_x g \oplus \partial_x g\,\partial_x h"></div>
+  <p data-pid="5de3ce">Flip technique: <b>the flip of a switching function in an input is its value with that input 0, exactly-one its value with that input 1; it is 1 at exactly the settings of the other inputs where that input can change the output, so a test for the input stuck at one value sets it to the other and the rest to make the flip 1.</b> Where the flip is 0 for every setting, the input does nothing and the wire can be left out.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp5.6.1</span><span class="ph understand">understand</span>What does the flip of a switching function in one input show, and how does it give a test for that input stuck at a fixed value?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp57">
+  <h2 class="sthead"><span class="stno">40comp57</span>Moves to Watch Out For</h2>
+  <p data-pid="26edda">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{multiply limbs, drop the carries}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each limb product is added into its place with carries, as in a schoolbook product (40comp51)
+\text{put in } x = 10 \text{ for any polynomials}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works only while no product coefficient reaches the base; otherwise blocks carry into each other (40comp52)
+\log(x + y) = \log x + \log y\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; that is the log of a product; a sum needs the larger log plus a correction from a table (40comp53)
+\text{the shifted bits give } 1/\sqrt{x} \text{ exactly}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; they give a first guess off by a few percent; a tangent step must follow (40comp54)
+p \land p = p^2 \text{ on one stream}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a stream and itself are not independent; the both-gate gives p (40comp55)
+\text{the flip of a product is } g\,\partial h \oplus h\,\partial g\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a third term, the product of the flips, is needed (40comp56)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp5.7.1</span><span class="ph understand">understand</span>Which move above multiplies a stream by itself and expects a square, and why does a single gate fail there?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">40·comp5.8.1</span><span class="tagq">do</span>Take two long numbers of your own, write each as limbs in a base of your choice, and multiply them limb by limb with carries; then check your answer by another route.</div>
+  <div class="chq"><span class="chid">40·comp5.8.2</span><span class="tagq">make</span>Make a small table of the correction for adding in a log store at a few gaps of your choice, then add two numbers of your own through it and say how far the result is from the true sum.</div>
+  <div class="chq"><span class="chid">40·comp5.8.3</span><span class="tagq">converse</span>Reading digits off one product gives back the product of two polynomials. Turned about, can a product of two whole numbers be found by multiplying two polynomials? Say how, and what must be done with the carries at the end.</div>
+  <div class="chq"><span class="chid">40·comp5.8.4</span><span class="tagq">edge</span>Find what the bits-as-log guess gives for a number that is exactly a power of two, and for the smallest and largest kept numbers; then find what a chance stream does with the smallest and largest values it can carry.</div>
+  <div class="chq"><span class="chid">40·comp5.8.5</span><span class="tagq">open</span>How fast two numbers of n limbs can be multiplied is not known: methods taking about n log n word steps exist, and no one has shown that fewer steps cannot do. Say what a proof that n log n is the floor would have to rule out.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r40comp22.html">← 40·comp22 · which rule wins on a document tree?</a><a href="r40comp6.html">40·comp6 · can pancakes be sorted with one spatula? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="154106">Numbers held as lists of limbs are <b>arbitrary-precision</b> or <b>multiple-precision arithmetic</b> (bignums); the word is a <b>limb</b>, the schoolbook ways are the <b>long multiplication</b> and <b>long division</b> algorithms, and division with guessed quotient limbs is Knuth’s <b>Algorithm D</b>. Reading a polynomial product off one number is <b>Kronecker substitution</b>. The log store is the <b>logarithmic number system</b> (LNS); the corrections log₂(1 ± 2ᵈ) are the <b>Gaussian logarithms</b>, also called addition and subtraction logarithms. The bits-as-log trick is the <b>fast inverse square root</b>, its fixed number the <b>magic number</b> 0x5F3759DF, the tangent step <b>Newton’s method</b>, and the kept number an <b>IEEE 754 single-precision</b> float. Carrying numbers as random streams is <b>stochastic computing</b>, the streams <b>stochastic bitstreams</b> and the chooser a <b>multiplexer</b>. The flip is the <b>Boolean difference</b> or Boolean derivative of <b>Boolean differential calculus</b>, the stuck wire a <b>stuck-at fault</b>, and finding the inputs that expose it <b>automatic test pattern generation</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="f7f872">Donald Knuth set out multiple-precision arithmetic and Algorithm D in The Art of Computer Programming, volume 2, in 1969. Leopold Kronecker used the substitution in 1882 for factoring polynomials, and Arnold Schönhage used it for fast polynomial multiplication in 1982. Carl Friedrich Gauss and Zecchini Leonelli tabulated addition logarithms around 1800 to 1806. N. G. Kingsbury and P. J. W. Rayner proposed the logarithmic number system for digital filters in 1971, and Earl Swartzlander and Aristides Alexopoulos in 1975. The fast inverse square root is traced to Greg Walsh at Ardent Computer in the late 1980s, after work by Cleve Moler and an idea of William Kahan and K. C. Ng; it became widely known when the source code of a 1999 video game engine was released in 2005, and Chris Lomont analysed the magic number in 2003. Brian Gaines and Wolfgang Poppelbaum described stochastic computing in 1967. Sheldon Akers used the Boolean difference in 1959, and Frederick Sellers, Mu-Yue Hsiao and L. W. Bearnson applied it to test generation in 1968.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

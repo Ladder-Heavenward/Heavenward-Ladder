@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>46·crypt5 · How Does the Internet Catch a Forged Sender?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r46crypt4.html">← 46·crypt4 how do you hide who is talking to whom?</a><a href="r46concl.html">next: 46·∎ many machines, one answer →</a></p>
+  <div class="tags"><span class="tag vcls">protocols and authentication</span><span class="tag crypt">46·crypt5 · cryptography</span></div>
+  <h1>How Does the Internet Catch a Forged Sender?</h1>
+  <p data-pid="a13927">How does the Internet catch a forged sender? 46a5 warned that the number on a packet names a place and proves nothing: anyone can write any source number. Mail is worse, since the sender’s name is a line of text. 46·crypt caught a forged site with signed certificates, 22crypt44 with a public log that can only grow, and 22crypt45 with pinned keys. This page builds the rest of the defences. A table of rules at the edge drops packets whose source cannot be true. A server answers the first message of 46d2’s handshake while remembering nothing, and never sends a stranger much more than it was sent. Every field a blind forger must guess is counted, with 46d1’s chance that every try fails. And a mail domain publishes which machines may send for it and a key that signs its mail, so a receiver can check that the sender a reader sees is the sender that signed.</p>
+  <p class="gesture" data-pid="210c4e">Ask what the receiver can check, not what the message claims. A claim is worth only what it would cost a forger to fake: an answer only the true address could receive, a field a stranger would have to guess, a signature only the key holder could make. And before doing work or sending bytes for a stranger, ask what the stranger has proved; a design does little for anyone who has not yet shown that the number it gives is its own.</p>
+</header>
+
+<section class="class step" data-step="46crypt51">
+  <h2 class="sthead"><span class="stno">46crypt51</span>Rules Read From the Top</h2>
+  <p data-pid="838354">Mike runs the network of a small office whose numbers all begin 10.24 (46a3). Its edge router keeps a table of rules. Each packet is checked against the rules from the top, and the first rule that fits decides.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>rule</th><th>from</th><th>to</th><th>decision</th></tr>
+    <tr><th>1</th><td>outside, claiming 10.24</td><td>anything</td><td>drop</td></tr>
+    <tr><th>2</th><td>inside, not 10.24</td><td>outside</td><td>drop</td></tr>
+    <tr><th>3</th><td>anyone</td><td>the web server, port 443</td><td>let through</td></tr>
+    <tr><th>4</th><td>the office</td><td>the web server, port 22</td><td>let through</td></tr>
+    <tr><th>5</th><td>anyone</td><td>anything</td><td>drop</td></tr>
+  </table></div>
+  <p data-pid="91a6e6">Rules 1 and 2 catch forged sources at the one place where they can be told: a packet from outside cannot truly come from inside, and a packet leaving cannot truly come from anywhere but inside. If every edge did rule 2, nobody could send with a stranger’s number. Rule 5 drops whatever no rule above let through, so a door nobody opened on purpose stays shut, and a packet tried at a shut door gets no answer at all, which tells the sender no more than an empty address would.</p>
+  <pre class="lines" data-k="ember" data-label="this page: order matters">
+\text{rule 5 moved to the top} @@ nothing gets through
+\text{a drop for port 22 put below rule 4} @@ never reached for the office
+\htmlClass{new}{\text{narrow rules above wide ones}} @@ first fit, not best fit
+  </pre>
+  <p data-pid="a6d0cd">This is not 46a4’s longest prefix, where the most specific line wins wherever it stands. Here the first that fits wins, so a narrow rule placed below a wider one with the other decision is never used. From here on, a <i>rule table</i> is a list of rules read from the top, the first that fits deciding.</p>
+  <p data-pid="eb91c8">First-fit technique: <b>a rule table decides each packet by the first rule that fits it, so narrow rules go above wide ones, a rule covered by a wider one above it is never used, and the table ends with a rule that drops everything; at the edge, rules that drop packets whose source could not come from that side catch forged sources where they can be told.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·crypt5.1.1</span><span class="ph understand">understand</span>How does a rule table decide a packet, why must narrow rules sit above wide ones, and where can a forged source be caught?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46crypt52">
+  <h2 class="sthead"><span class="stno">46crypt52</span>A Server That Remembers Nothing</h2>
+  <p data-pid="6cb1c7">The first message of 46d2’s handshake carries a source number the server cannot check. A server that sets aside a slot for every first message, waiting for the third, can be filled up by first messages from forged numbers that will never answer. Say each slot is kept for 30 seconds and 100 000 forged first messages come each second.</p>
+  <pre class="lines" data-k="ember" data-label="this page: slots held at once">
+100\,000 \times 30 = 3\,000\,000 @@ slots held at any moment
+\htmlClass{new}{\text{a table of a few thousand is full in a moment}} @@ real callers turned away
+  </pre>
+  <p data-pid="9b8345">The fix is for the server to keep nothing, and write what it needs into its own starting number b, the one that 46d2 says comes back as b + 1 in the third message. Only a caller who really is at the source number receives b, so only a real caller can send it back.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a starting number that remembers">
+b = (t,\ s,\ \text{check}) @@ 5 bits, 3 bits, 24 bits
+t = \text{time in minutes, on a clock of } 32 @@ old ones expire
+s = \text{one of } 8 \text{ packet sizes} @@ the caller asked for
+\text{check} = \text{keyed fingerprint of numbers, ports, } t @@ 22crypt6, key kept by the server
+\htmlClass{new}{\text{third message: recompute the check from } b} @@ match: open the connection
+  </pre>
+  <p data-pid="c8338c">A forger who never saw b must guess 24 bits of check: 1 chance in 2²⁴, about 1 in 17 million, for each try. The price is that the server can only remember what fits in 32 bits: 8 sizes and none of the handshake’s other options. So servers switch to this only when the table is filling.</p>
+  <p data-pid="0aae1a">Remember-nothing technique: <b>a server that must not hold a slot for an unproven caller writes the little it needs, with a keyed fingerprint of the caller’s numbers and the time, into the value it sends the caller; only a caller really at that number can send it back, and the server checks it by recomputing the fingerprint, so a stranger costs it no memory, at the price of what does not fit in the field.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·crypt5.2.1</span><span class="ph understand">understand</span>How can a server answer the first message of a handshake without remembering it, and why can only a caller at the true number finish the handshake?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46crypt53">
+  <h2 class="sthead"><span class="stno">46crypt53</span>No Bigger Reply Than the Request</h2>
+  <p data-pid="21b717">A forger who cannot receive answers can still choose where they go. Joy’s office runs a service that answers a 60-byte question with a 3000-byte answer. Someone sends it questions with a forged source number, the number of a machine of Terry’s. Every answer lands on Terry’s machine, which never asked.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the size ratio">
+\tfrac{3000}{60} = 50 @@ bytes out per byte in
+1 \text{ megabit a second of questions} @@ 
+\htmlClass{new}{50 \text{ megabits a second at Terry}} @@ from someone else’s server
+  </pre>
+  <p data-pid="c1a684">From here on, the <i>size ratio</i> of a service is the bytes it sends in answer to a request divided by the bytes of the request. Any service that answers a number it has not checked, with a size ratio above 1, multiplies a forger’s traffic toward whoever owns that number.</p>
+  <p data-pid="40b300">A newer handshake writes the limit into the design. Until a caller has proved its number, by sending back something only that number could have received, the server sends at most three times the bytes it has been sent. And the caller’s first message must be padded to at least 1200 bytes, so even a large first answer fits under three times.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the newer rule">
+\text{first message} \ge 1200 \text{ bytes} @@ padded by the caller
+\text{reply before proof} \le 3 \times 1200 = 3600 @@ 
+\htmlClass{new}{\text{size ratio} \le 3,\ \text{until proved}} @@ then no limit
+  </pre>
+  <p data-pid="881e59">Size-ratio technique: <b>a service that answers an unchecked number with more bytes than it received multiplies a forger’s traffic by the size ratio, answer over request, toward whoever owns that number; so a design keeps that ratio near 1 until the caller proves its number, by capping the reply and making the caller pad its first message, and asks for the proof before any large answer.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·crypt5.3.1</span><span class="ph understand">understand</span>Why does a service that answers an unchecked number with a large reply help a forger, and how does a design keep the size ratio small?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46crypt54">
+  <h2 class="sthead"><span class="stno">46crypt54</span>Fields a Blind Forger Must Guess</h2>
+  <p data-pid="b1458b">Claire’s laptop asks a name server for the number of a site, and accepts the first answer that matches its question. A forger who cannot see the question races the true answer with forged ones. Every field of the question that the forger cannot predict, he must guess.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bits to match">
+\text{query number: } 16 \text{ bits} @@ chosen at random
+\text{fixed source port: } p = 2^{-16} @@ one forged answer
+\text{random source port, } 16 \text{ more bits: } p = 2^{-32} @@ 
+100 \text{ forged answers: } 1 - (1 - p)^{100} \approx 100p @@ every try fails (46d1)
+\htmlClass{new}{\approx 1.5 \times 10^{-3}\ \text{against}\ 2.3 \times 10^{-8}} @@ fixed port, random port
+  </pre>
+  <p data-pid="58beca">Sixteen bits more cut the forger’s chance some 65 000 times. A reply that asks for a name can add more, by writing the name’s letters in a random mix of capitals and small letters and accepting only an answer that copies the mix exactly.</p>
+  <p data-pid="603a65">The same count rules the connection of 46d. A message that ends the connection used to be accepted if its number fell anywhere in the window of numbers the receiver expected, so a forger needed only to land in the window. The newer rule accepts it only at exactly the next number, and answers anything else in the window with a question that only the true sender can answer.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a window of 65 536 on the clock of 2³²">
+\text{anywhere in the window: } \tfrac{2^{16}}{2^{32}} = 2^{-16} @@ 
+\htmlClass{new}{\text{exactly the next number: } 2^{-32}} @@ the window gives the forger nothing
+  </pre>
+  <p data-pid="127e70">And nothing should help the forger predict. A machine that stamps every packet it sends with one counter, stepping by one, tells anyone who reads two of its stamps how many packets it sent in between, to anyone. So stamps are drawn at random or kept separate for each destination.</p>
+  <p data-pid="9d6a41">Blind-guess technique: <b>a forger who cannot see the conversation must match every field the receiver checks and he cannot predict; with b such bits a forged packet hits with chance 2⁻ᵇ and n of them with 1 − (1 − 2⁻ᵇ)ⁿ, about n times 2⁻ᵇ, so a design draws every field it can at random, accepts only exact matches, and stamps nothing with a counter an outsider can read across conversations.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·crypt5.4.1</span><span class="ph understand">understand</span>How is a blind forger’s chance counted from the fields he must match, and what design choices make that chance small?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46crypt55">
+  <h2 class="sthead"><span class="stno">46crypt55</span>Published Senders and Signed Mail</h2>
+  <p data-pid="2fa58e">Jean runs mail for the garden club, garden.example. Anyone can send mail that says it is from the club. So the club publishes two things in its name records, where only the holder of the name can write (22crypt45): a list of the machines allowed to send its mail, and the checking key of a signing pair, filed under a short label.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the club publishes">
+\text{allowed senders: } 192.0.2.0/24,\ \text{then refuse all} @@ a list read like 46crypt51
+\text{key, label sel1: } v @@ checking key of the pair
+\htmlClass{new}{\text{the signing key } s \text{ stays on the club server}} @@ as in 43o4
+  </pre>
+  <p data-pid="b10cd2">A receiving server checks two things. First, whether the machine handing it the mail is on the list of the domain named on the envelope. Second, the signature: the club’s server fingerprints the body and chosen header lines, among them the From line people read, and signs with s; the receiver fetches v from the label the signature names and checks it, as 43comp5 signs a fingerprint.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one signed message">
+\text{signed: From, To, Subject, date, body fingerprint} @@ 
+\text{signature names: garden.example, label sel1} @@ 
+\htmlClass{new}{\text{a changed body or From line: the check fails}} @@ 
+  </pre>
+  <p data-pid="bcbe15">The two fail in different ways. When Evita’s old address forwards club mail to her new one, the forwarding machine is not on the club’s list, so the list check fails; but the signature still holds, because nothing signed was changed. A mailing list that adds a footer breaks the signature instead. A forwarder can rewrite the envelope sender to its own domain, with a keyed and dated tag so that bounces still find their way back, much as 22crypt52 keyed a count.</p>
+  <p data-pid="91ecd4">Published-sender technique: <b>a domain publishes, where only it can write, the machines allowed to send its mail and the checking key of a signing pair; a receiver checks the handing machine against the list, and checks a signature over the body and the header lines people read; the list breaks when mail is forwarded, the signature only when signed parts are changed.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·crypt5.5.1</span><span class="ph understand">understand</span>What does a mail domain publish, what does each of the two checks prove, and why does forwarding break one and not the other?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46crypt56">
+  <h2 class="sthead"><span class="stno">46crypt56</span>The Sender a Reader Sees Must Line Up</h2>
+  <p data-pid="738fbf">Both checks of footing 5 can pass for a forgery. Someone sends from his own domain, other.example, with its own list and its own signature, all honest, and writes “From: garden.example” on the line the reader sees. Every check passes, for the wrong domain.</p>
+  <p data-pid="88495e">So the club adds a third record: a statement that mail whose visible From domain is garden.example must pass at least one of the two checks for garden.example itself, and what to do with mail that does not. From here on, a check <i>lines up</i> when the domain it passed for is the domain on the From line.</p>
+  <pre class="lines" data-k="ember" data-label="this page: which checks line up">
+\text{From: garden.example} @@ what the reader sees
+\text{list check passes for mailer.example} @@ does not line up
+\text{signature checks for garden.example} @@ lines up
+\htmlClass{new}{\text{one lines up: accept}} @@ the club’s statement
+  </pre>
+  <p data-pid="21b025">The statement says whether failing mail is to be let through and reported, put aside, or refused, so a domain can start by only watching the reports and tighten later. When mail passes through forwarders that change it, each forwarder can sign a short record of the checks it saw on arrival, adding to a chain as in 46·crypt’s certificates, so the last receiver can trust a forwarder it knows. And a receiver can test a handing machine’s number by asking its name and then that name’s number: the round trip must come back to the same number.</p>
+  <p data-pid="b02189">Line-up technique: <b>a check proves something about the reader’s sender only if the domain it passed for is the domain on the visible From line; a domain publishes that its mail must pass a check that lines up, and what to do when none does, so an honest check for another domain no longer carries a forged From line.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·crypt5.6.1</span><span class="ph understand">understand</span>Why can both mail checks pass for a forged message, and what does requiring a check to line up with the visible sender add?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46crypt57">
+  <h2 class="sthead"><span class="stno">46crypt57</span>Moves to Watch Out For</h2>
+  <p data-pid="af0bc9">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{put the wide drop above the narrow allow}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the first rule that fits decides; the narrow rule below is never reached (46crypt51)
+\text{keep a slot for every first message}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; forged first messages fill the table; write the state into the starting number (46crypt52)
+\text{answer a small question with a large reply}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; before the caller proves its number, the size ratio multiplies a forger’s traffic (46crypt53)
+\text{accept any reset inside the window}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the window divides the forger’s work; accept only the exact next number (46crypt54)
+\text{the signature checks, so the From line is true}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it may check for another domain; it must line up with the From line (46crypt56)
+\text{check the list after forwarding}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the forwarder is not on the list; rely on the signature or the forwarder’s signed record (46crypt55)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·crypt5.7.1</span><span class="ph understand">understand</span>Which move above trusts a check without asking what it actually proved, and which footing says what the check must prove?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">46·crypt5.8.1</span><span class="tagq">do</span>Write a short rule table for a small network that lets in only the services it means to offer, catches forged sources in both directions, and ends with a drop.</div>
+  <div class="chq"><span class="chid">46·crypt5.8.2</span><span class="tagq">make</span>Design the fields of a starting number for a server that must remember a time, a packet size and some further options, and count how many bits of keyed check are left and the blind forger’s chance per try.</div>
+  <div class="chq"><span class="chid">46·crypt5.8.3</span><span class="tagq">converse</span>A check that lines up passes for the domain on the visible From line. Decide whether mail from the true domain always has a check that lines up, and name the paths on which it may not.</div>
+  <div class="chq"><span class="chid">46·crypt5.8.4</span><span class="tagq">edge</span>Say what a server that remembers nothing loses when a caller’s third message is lost, and how the caller notices.</div>
+  <div class="chq"><span class="chid">46·crypt5.8.5</span><span class="tagq">open</span>Nobody has found a way to make every edge of the network drop forged sources, since each edge pays the cost and others get the benefit. Propose a reason an edge would choose to do it, and say how you would check that it does.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r46crypt4.html">← 46·crypt4 · how do you hide who is talking to whom?</a><a href="r46concl.html">46·∎ · many machines, one answer →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="f192e7">A rule table is a <b>firewall</b> rule set or <b>access control list</b> (ACL), read <b>first match</b>; a rule never reached is <b>shadowed</b>, and ending with a drop is <b>default deny</b>. Writing a false source number is <b>IP address spoofing</b>, and dropping it at the edge is <b>ingress filtering</b> (best current practice 38) and <b>egress filtering</b>. Trying many doors to see which answer is a <b>port scan</b>, and dropping quietly rather than refusing is <b>stealth</b> or <b>drop</b> mode. Filling a server’s table with first messages is a <b>SYN flood</b>, the first message being the <b>SYN</b>; the starting number that remembers is a <b>SYN cookie</b>. Sending answers to a forged number is <b>reflection</b>, and the size ratio is the <b>amplification factor</b>; the newer handshake with the three-times rule is <b>QUIC</b>, and its limit the <b>anti-amplification limit</b>, proved by <b>address validation</b>. Forged answers to a name server are <b>DNS spoofing</b> or <b>cache poisoning</b>, and sending a reader to a forged site that way is <b>pharming</b>; the query number is the <b>transaction ID</b>, random ports <b>source port randomisation</b>, and the mixed capitals <b>0x20 encoding</b>. A forged message that ends a connection is a <b>TCP reset</b>, and the exact-number rule with its question is the <b>challenge ACK</b>. A counter read across conversations is a shared <b>IP ID</b>, used in an <b>idle scan</b>. The list of allowed senders is the <b>Sender Policy Framework</b> (SPF); the signature is <b>DomainKeys Identified Mail</b> (DKIM), its label a <b>selector</b>; the statement and the line-up rule are <b>DMARC</b>, the line-up <b>identifier alignment</b>, and the three choices <b>none</b>, <b>quarantine</b> and <b>reject</b>. The forwarders’ chain is <b>Authenticated Received Chain</b> (ARC), the envelope rewrite the <b>Sender Rewriting Scheme</b> (SRS), a keyed tag on one’s own envelope sender <b>Bounce Address Tag Validation</b> (BATV), and the round trip of name and number <b>forward-confirmed reverse DNS</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="8798ce">Daniel Bernstein and Eric Schenk devised SYN cookies in 1996. Ingress filtering was set out as best current practice 38 in 2000. Ways to make name servers resist forged answers, among them random ports, were gathered in 2009, and the exact-number rule for resets in 2010. The QUIC transport, with its three-times limit, was published in 2021. SPF grew out of proposals of 2003 and was published as a standard in 2014; DKIM was formed in 2004 by merging two earlier designs and published in 2007; DMARC was published in 2015 and ARC in 2019.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>45·math2 · How Many Tangents, Flexes and Crossings Does a Curve Have?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r45math.html">← 45·math how are polynomial systems sorted and solved?</a><a href="r45concl.html">next: 45·∎ shapes are read in their rings →</a></p>
+  <div class="tags"><span class="tag vcls">geometry</span><span class="tag math">45·math2 · mathematics</span></div>
+  <h1>How Many Tangents, Flexes and Crossings Does a Curve Have?</h1>
+  <p data-pid="91e96c">How many tangents, flexes and crossings does a curve have? Rung 45 counted the points two curves share (45j3), found where a curve crosses itself (45k1), and counted its handles (45k3). This page reads the branches of a curve at a crossing from a picture of dots; counts the tangents from a point and the flexes from the degree alone; finds the nine flexes of every smooth cubic as one fixed set; counts the lines that touch a quartic twice; reads the handles of a curve built on a square root and adds pairs of its points; and counts curves that meet given conditions by moving the conditions to a special place.</p>
+  <p class="gesture" data-pid="41d152">Turn a question about touching into a question about meeting, and let 45j3 count. Tangents from a point are the meetings with one curve of degree one less; flexes are the meetings with another, of degree three times two less. Every crossing and every sharp point takes a fixed amount from each count, and the degree does the rest.</p>
+</header>
+
+<section class="class step" data-step="45math21">
+  <h2 class="sthead"><span class="stno">45math21</span>Branches Read From a Dot Picture</h2>
+  <p data-pid="15161b">Mike follows the curve y² = x² + x³ of 45k1 into its crossing at the origin and wants to know which values of y go with a small x, without solving for y. For each term xⁱyʲ of f he puts a dot at (i, j), and takes the edges of the hull of the dots that face the corner (0, 0). Along an edge where j falls by k while i rises by r, he tries y = c x^(r/k): the edge’s terms then all have the same size, and keeping only them leaves a polynomial in c.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three curves at the origin">
+y^2 - x^2 - x^3:\ \text{edge } (0,2)\text{ to }(2,0) @@ y = cx, c² − 1 = 0
+c = \pm 1:\ \text{two branches} @@ the tangents y = ±x of 45k1
+y^2 - x^3:\ y = c\,x^{3/2},\ c^2 = 1 @@ one branch, sharp
+x^3 + y^3 - 3xy:\ \text{two edges} @@ the folium
+(0,3)\text{ to }(1,1):\ y = c\,x^{1/2},\ c^2 = 3 @@ x ≈ y²/3
+\htmlClass{new}{(1,1)\text{ to }(3,0):\ y \approx \tfrac{x^2}{3}} @@ a crossing along the axes
+  </pre>
+  <p data-pid="1b26b0">Dot-picture technique: <b>plot a dot at (i, j) for each term of f; each edge of the hull facing the corner, on which j falls by k while i rises by r, gives k answers y of size about x^(r/k) as x heads to 0, whose first coefficients are the roots of the polynomial left by the edge’s terms alone; every answer near 0 is found this way, and each is a sum of powers of x^(1/k).</b> Read with a small number t in place of x, the same picture gives the sizes of the roots of a polynomial whose coefficients are powers of t. The two answers ±x^(1/2) of one edge can be one branch: they swap as x goes once round 0, and the branch is the smooth curve x = y²/3.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">45·math2.1.1</span><span class="ph understand">understand</span>How does the hull of the dots of a polynomial give the sizes of its answers near zero, and how does an edge’s own polynomial give their first coefficients?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="45math22">
+  <h2 class="sthead"><span class="stno">45math22</span>Tangents and Flexes Counted From the Degree</h2>
+  <p data-pid="27dd75">Evita stands at a point p of the plane and looks at a smooth curve f = 0 of degree d, raised to F(x, y, z) as in 45i1. How many lines through her point touch it? The tangent at q (28f) is F_x(q)x + F_y(q)y + F_z(q)z = 0. It passes through p = [a : b : c] exactly when q lies on a second curve, aF_x + bF_y + cF_z = 0, of degree d − 1. So the touching points are the meetings of two curves, and 45j3 counts them.</p>
+  <p data-pid="bc1e48">A flex is a point where the tangent meets the curve three times or more. From here on, the <i>bend test</i> of F is the determinant (27) of its grid of second slopes, F_xx, F_xy and the rest: each entry has degree d − 2, so the bend test has degree 3(d − 2). The flexes of a smooth curve are its meetings with the bend test, held in trust.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>degree</th><th>tangents from a point</th><th>flexes</th><th>handles (45k3)</th></tr>
+    <tr><th>2</th><td>2 · 1 = 2</td><td>0</td><td>0</td></tr>
+    <tr><th>3</th><td>3 · 2 = 6</td><td>3 · 3 · 1 = 9</td><td>1</td></tr>
+    <tr><th>4</th><td>4 · 3 = 12</td><td>3 · 4 · 2 = 24</td><td>3</td></tr>
+  </table></div>
+  <p data-pid="edf1b9">Crossings and sharp points eat into each count. The curve of tangent points passes through every crossing and meets the curve there twice, and through a sharp point three times; the bend test meets a crossing six times and a sharp point eight. Those meetings are not tangents from Evita’s point, nor flexes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three cubics">
+\text{smooth: } 6 \text{ tangents},\ 9 \text{ flexes} @@ one handle
+\text{one crossing: } 6 - 2 = 4,\ \ 9 - 6 = 3 @@ no handle
+\htmlClass{new}{\text{one sharp point: } 6 - 3 = 3,\ \ 9 - 8 = 1} @@ y² = x³ has one flex, at infinity
+  </pre>
+  <p data-pid="7aae87">Degree-count technique: <b>a curve of degree d with c crossings and s sharp points and no worse points has d(d − 1) − 2c − 3s tangents from a point in general position, 3d(d − 2) − 6c − 8s flexes, and (d − 1)(d − 2)/2 − c − s handles; each count is of meetings with a curve made from slopes, by 45j3.</b> The first two come from the shared-points technique; the amounts taken at each crossing and sharp point, and the handle count of 45k3, are held in trust.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">45·math2.2.1</span><span class="ph understand">understand</span>Why do the touching points of the tangents from one point lie on a second curve of degree one less, and what do crossings and sharp points take from the count?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="45math23">
+  <h2 class="sthead"><span class="stno">45math23</span>Nine Flexes for Every Cubic</h2>
+  <p data-pid="af5e78">Terry draws the cubics x³ + y³ + z³ = 3λxyz for one value of λ after another. They look nothing alike, yet every one passes through the same nine points: the points where x³ + y³ + z³ = 0 and xyz = 0, 3 · 3 of them by 45j3. On z = 0 they are x³ = −y³, so [1 : −1 : 0], [1 : −ω : 0] and [1 : −ω² : 0], with ω a turning-number cube root of 1; and the same on x = 0 and y = 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bend test of the family">
+F = x^3 + y^3 + z^3 - 3\lambda xyz @@ 
+F_{xx} = 6x,\ \ F_{xy} = -3\lambda z,\ \ldots @@ second slopes
+\det = -54\big[\lambda^2(x^3 + y^3 + z^3) @@ 
+\qquad - (4 - \lambda^3)\,xyz\big] @@ expand the grid
+F = 0:\ \det = -216(\lambda^3 - 1)\,xyz @@ put 3λxyz for the cubes
+\htmlClass{new}{\lambda^3 \ne 1:\ \text{flexes where } xyz = 0} @@ the nine fixed points
+  </pre>
+  <p data-pid="4d51a1">So the nine points every member shares are the nine flexes of every member. When λ³ = 1 the cubic is singular: it splits into three lines, such as x + y + z, x + ωy + ω²z and x + ω²y + ωz for λ = 1, and with λ endless it is xyz = 0. Those four triangles give twelve lines, and each holds three of the flexes.</p>
+  <p data-pid="566ee4">Fixed-flex technique: <b>every smooth cubic can be written, after a change of coordinates, as x³ + y³ + z³ = 3λxyz with λ³ ≠ 1; its nine flexes are then the nine points common to all such cubics, the same set for every λ; they lie three at a time on twelve lines, the sides of the four triangles in the family, so every line through two flexes passes through a third.</b> The change of coordinates is held in trust. Of the nine, a cubic with real coefficients has exactly three real flexes, and they lie on one line: here x + y + z = 0.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">45·math2.3.1</span><span class="ph understand">understand</span>Why are the flexes of a cubic in this family the points that every member of the family shares, and how do the singular members carry the lines through them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="45math24">
+  <h2 class="sthead"><span class="stno">45math24</span>Lines That Touch a Quartic Twice</h2>
+  <p data-pid="07cf18">Claire draws the quartic 144(x⁴ + y⁴) − 225(x² + y²) + 350x²y² + 81 = 0. On the x-axis it gives 144x⁴ − 225x² + 81 = 0, so x² = 1 or x² = 9/16, and the curve crosses the axis at ±3/4 and ±1. Along y = x it has no point at all. It is four ovals, one on each half of each axis, each with a dent on its inner side.</p>
+  <p data-pid="f76693">From here on, a <i>double tangent</i> is a line that touches a curve at two points. Count them by turning lines into points: send the line ax + by + cz = 0 to the point [a : b : c]. The tangents of a curve then trace a new curve, its <i>tangent curve</i>, of degree the number of tangents from a point. A double tangent becomes a crossing of the tangent curve, and a flex becomes a sharp point. The tangent curve of the tangent curve is the curve again, held in trust.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the degree-count technique run backwards">
+d = d^*(d^* - 1) - 2b - 3f @@ applied to the tangent curve
+\text{quartic: } 4 = 12 \cdot 11 - 2b - 3 \cdot 24 @@ d* = 12, f = 24 (45math22)
+\htmlClass{new}{2b = 132 - 72 - 4 = 56,\ \ b = 28} @@ 
+\text{cubic: } 3 = 6 \cdot 5 - 2b - 27,\ \ b = 0 @@ a cubic has none
+  </pre>
+  <p data-pid="c409fd">Claire’s curve has all 28 real. Two ovals that lie apart have four common tangent lines, as two coins on a table do: two outside both and two crossing between. Six pairs of ovals give 24, and one line spans the dent of each oval: 24 + 4 = 28.</p>
+  <p data-pid="246418">Double-tangent technique: <b>a smooth quartic has exactly 28 double tangents over the turning numbers: apply the degree-count technique to the tangent curve, whose degree is the number of tangents from a point and whose crossings and sharp points are the double tangents and the flexes; a quartic of four ovals, each with one dent, has all 28 real.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">45·math2.4.1</span><span class="ph understand">understand</span>How does turning every line into a point let the tangent and flex counts give the number of lines that touch a curve twice?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="45math25">
+  <h2 class="sthead"><span class="stno">45math25</span>Curves Built on a Square Root</h2>
+  <p data-pid="6489cb">Randy studies y² = f(x), with f of degree n and no repeated root. Over each x there are two values of y, ±√f(x), except at the roots of f, where the two meet. So the curve is two copies of the x-values, the turning numbers with one point at infinity, which form a sphere (45k3), joined where y = 0. That is a covering with two sheets, and 34math24’s branch-count technique counts its handles.</p>
+  <pre class="lines" data-k="ember" data-label="this page: handles over the branch points">
+x = 1/t,\ \ y = s/t^{3} @@ for n = 5 or 6
+n = 5:\ s^2 = t\,(\ldots):\ \text{one point} @@ the sheets meet at infinity
+n = 6:\ s^2 = a_6 \text{ at } t = 0:\ \text{two} @@ they stay apart
+\text{branch points: } 6 \text{ either way} @@ five roots and infinity, or six
+\htmlClass{new}{2 - 2g = 2 \cdot 2 - 6,\ \ g = 2} @@ χ = 2 − 2g (34math24)
+  </pre>
+  <p data-pid="e38f55">Square-root technique: <b>y² = f(x), with f of degree n and no repeated root, has (n − 1)/2 handles for odd n, rounded down, with one point over infinity where the two sheets meet; for even n it has two points over infinity, apart; more generally yᵐ = f(x), with m and n sharing no factor, has (m − 1)(n − 1)/2 handles.</b> All follow from the branch count. On the clock of a prime p the root is replaced by 44math24’s shift: yᵖ − y = f(x), with n not a multiple of p, has (p − 1)(n − 1)/2 handles, held in trust, since there the branch count needs a correction.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">45·math2.5.1</span><span class="ph understand">understand</span>How does a covering with two sheets give the number of handles of a curve built on a square root, and what decides whether it has one point over infinity or two?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="45math26">
+  <h2 class="sthead"><span class="stno">45math26</span>Adding Pairs of Points</h2>
+  <p data-pid="36ed96">Randy wants to add points on y² = x⁵ − 3x³ + 3x² + 2x + 1, a curve with two handles, as 43l added the points of a cubic with one. Single points will not do; pairs will. He stores a pair as u, the quadratic whose roots are its two x-values, and v, the line y = v(x) through its two points. Through the four points of two pairs runs one cubic y = w(x), found by solving four straight equations for its four coefficients. On the curve, w² = f, and w² − f has degree 6, so the cubic meets the curve in two points more.</p>
+  <pre class="lines" data-k="ember" data-label="this page: y² = x⁵ − 3x³ + 3x² + 2x + 1">
+\{(-2, 1),\ (-1, 2)\} + \{(0, -1),\ (1, -2)\} @@ two pairs
+w = x^3 + x^2 - 3x - 1 @@ through all four
+w^2 - f = x(x - 1)(x + 1)^2(x + 2)(x - 2) @@ it touches at x = −1
+\text{left over: } (-1, 2),\ (2, 5) @@ w at −1 and 2
+\htmlClass{new}{\text{sum: } \{(-1, -2),\ (2, -5)\}} @@ reflected
+u = x^2 - x - 2,\ \ v = -x - 3 @@ the stored form
+  </pre>
+  <p data-pid="58ba70">Pair-sum technique: <b>on y² = f(x) with f of degree 5 and no repeated root, store each pair of points as (u, v), u the quadratic of its x-values and v the line through it; to add two pairs, take the cubic w through their four points, divide w² − f by the product of the four factors x − xᵢ to get the quadratic of the two points left over, and reflect those points; the result is stored again as (u, v), with v the remainder of −w on division by u.</b> As on the cubic of 43l, the six points on y = w(x) add to nothing, so the pair left over, reflected, is the sum. That this adding is a group is held in trust. The stored form works even when the points of a pair have coordinates outside the fractions, as long as u and v have fraction coefficients, which is why it serves on a clock too.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">45·math2.6.1</span><span class="ph understand">understand</span>How does the cubic through the points of two pairs give their sum, and why are pairs stored as a quadratic and a line rather than as points?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="45math27">
+  <h2 class="sthead"><span class="stno">45math27</span>Counting by Moving to a Special Place</h2>
+  <p data-pid="b925a9">Sarah strings four straight rods through a room, no two in one plane. How many straight wires can touch all four? She moves the rods: rods one and two until they cross at a point P, and so lie in a plane; rods three and four until they cross at Q, in a second plane. Now a wire touching all four either passes through both P and Q, or lies in both planes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four rods in a special place">
+\text{through } P \text{ and } Q:\ \text{one wire} @@ it meets each rod at P or Q
+\text{in both planes: one wire} @@ two planes meet in a line
+\htmlClass{new}{2 \text{ wires}} @@ and so 2 for rods in general place
+\text{real rods: } 2 \text{ or } 0 @@ over ℂ always 2
+  </pre>
+  <p data-pid="4980a9">Special-place technique: <b>to count the curves or lines that meet given conditions, move the given things to a special place where the answers can be listed, and count each with its multiplicity; over the turning numbers the count is the same in every general place, but first check that the special place, or the degrees, bring in no endless family of false answers.</b> That the count does not change as the conditions move is held in trust; it is 45j3’s count carried to other spaces.</p>
+  <p data-pid="75d5a9">The same move counts circles touching three circles. Shrink the three to small coins far apart. A circle touching all three is then close to the one circle through their centres, and touches each coin from outside or with the coin inside: 2 · 2 · 2 = 8. For conics touching five conics, the condition “touches a given conic” is one equation of degree 6 in the conic’s coefficients, and 45j3’s count, with degrees multiplying, offers 6⁵ = 7776. That is wrong: every doubled line counts as touching every conic, a whole family of false answers. Taken out, the count is 3264, held in trust.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">45·math2.7.1</span><span class="ph understand">understand</span>Why may the given conditions be moved to a special place to count the answers, and what false answers must be checked for first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="45math28">
+  <h2 class="sthead"><span class="stno">45math28</span>Moves to Watch Out For</h2>
+  <p data-pid="ab5192">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the folium has one branch at } 0\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; its hull has two edges, so two branches, along the two axes (45math21)
+\text{a cubic with a crossing has } 9 \text{ flexes}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the crossing takes six: three remain (45math22)
+\text{the flexes move as } \lambda \text{ moves}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; they are the nine points every member shares (45math23)
+\text{a quartic has } 12 \text{ double tangents}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; 12 is the number of tangents from a point; the double tangents are the tangent curve’s crossings, 28 (45math24)
+y^2 = \text{degree } 6 \text{ has } 3 \text{ handles}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; six branch points give 2 − 2g = 4 − 6, so two handles (45math25)
+\text{conics touching five: } 6^5\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; doubled lines touch everything; the right count is 3264 (45math27)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">45·math2.8.1</span><span class="ph understand">understand</span>Which move above counts a family of false answers, and how does the special place expose it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">45·math2.9.1</span><span class="tagq">do</span>Choose a curve with a crossing at the origin, draw its dot picture, and read its branches and their tangents.</div>
+  <div class="chq"><span class="chid">45·math2.9.2</span><span class="tagq">make</span>Make a quartic with crossings, and find from the degree-count technique its tangents from a point, its flexes and its handles.</div>
+  <div class="chq"><span class="chid">45·math2.9.3</span><span class="tagq">converse</span>The degree-count technique turns crossings and sharp points into fewer tangents and flexes. Turn it round: from the counts of tangents from a point and of flexes, can the degree and the numbers of crossings and sharp points be recovered?</div>
+  <div class="chq"><span class="chid">45·math2.9.4</span><span class="tagq">edge</span>Apply the degree-count technique to a line and to a conic, and say what the tangent curve of each is.</div>
+  <div class="chq"><span class="chid">45·math2.9.5</span><span class="tagq">open</span>How the ovals of a real curve of a given degree can sit inside one another is known for low degrees and not settled in general. List the ways the ovals of a real quartic can sit, and test whether each can be built.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r45math.html">← 45·math · how are polynomial systems sorted and solved?</a><a href="r45concl.html">45·∎ · shapes are read in their rings →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="9db9a0">The dot picture is the <b>Newton polygon</b>, and the sums of fractional powers are <b>Puiseux series</b>; the tangents from a point count the <b>class</b> of a curve, the bend test is the <b>Hessian</b> curve, a flex is an <b>inflection point</b>, the handles are the <b>genus</b>, a crossing is a <b>node</b> and a sharp point a <b>cusp</b>. The degree-count technique is the <b>Plücker formulas</b> with the <b>genus-degree formula</b>. The family x³ + y³ + z³ = 3λxyz is the <b>Hesse pencil</b> and its form the <b>Hesse normal form</b>; the nine flexes and twelve lines form the <b>Hesse configuration</b>. A double tangent is a <b>bitangent</b>, the tangent curve the <b>dual curve</b>, and Claire’s quartic the <b>Trott curve</b>. A curve y² = f(x) is <b>hyperelliptic</b>, with an <b>imaginary model</b> when one point lies over infinity and a <b>real model</b> when two do; yᵐ = f(x) is <b>superelliptic</b>, yᵖ − y = f(x) an <b>Artin-Schreier curve</b>; the stored pair (u, v) is the <b>Mumford representation</b>, adding pairs is <b>Cantor’s algorithm</b>, and the pairs form the <b>Jacobian</b>. Counting curves that meet conditions is <b>enumerative geometry</b>; moving to a special place rests on the <b>principle of conservation of number</b>, made sound by <b>intersection theory</b>; the four-rod count is a problem of <b>Schubert calculus</b>, the circles are the <b>problem of Apollonius</b>, and the conics <b>Steiner’s conic problem</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="70eb41">Isaac Newton described the polygon in letters of 1676, and Victor Puiseux proved the expansion in 1850. Julius Plücker found his formulas in the 1830s and counted the 28 double tangents of a quartic in 1839. Otto Hesse studied the nine flexes of a cubic in 1844. Michael Trott published a quartic with all 28 real in 1997. Niels Henrik Abel and Carl Gustav Jacob Jacobi studied the sums on curves y² = f(x) in the 1820s and 1830s; David Mumford gave the stored pair in 1984, and David Cantor the adding rule in 1987. Apollonius of Perga posed the circle problem about 200 BC. Jakob Steiner gave 7776 for the conics in 1848, and Michel Chasles corrected it to 3264 in 1864. Hermann Schubert built his counting calculus in 1879, and David Hilbert asked in 1900, as his fifteenth problem, for it to be made sound. David Hilbert also asked in 1900, as his sixteenth problem, how the ovals of a real curve can sit.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

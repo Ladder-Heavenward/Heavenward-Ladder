@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>44·crypt4 · Can a Row of Switches Make an Endless Key?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r44crypt3.html">← 44·crypt3 how is a modern block cipher built from a finite field?</a><a href="r44crypt5.html">next: 44·crypt5 can a lock be built without primes? →</a></p>
+  <div class="tags"><span class="tag vcls">modern ciphers</span><span class="tag crypt">44·crypt4 · cryptography</span></div>
+  <h1>Can a Row of Switches Make an Endless Key?</h1>
+  <p data-pid="6d3f31">Can a row of switches make an endless key? 43comp34 built a register of n catches whose feedback runs through all 2ⁿ − 1 patterns but zero, and 30crypt24 combined such registers. This page proves when the period is full, from the feedback polynomial and the field it builds (44g2, 44g4); shows that any short straight register is rebuilt from twice its length of output, and measures every stream by the shortest register that makes it; steps a register whose feedback holds a both, and finds its loops; and runs a register that adds with a carry, whose period is read from a fraction written in twos.</p>
+  <p class="gesture" data-pid="4f92f7">A straight register is a field in disguise: each step multiplies by x. That gives it its long period, and the same straightness lets a short stretch of its output give the whole register away. So a designer uses the straight part for the period and something that is not straight, a both or a carry, for the strength, and measures the result by every kind of shortest register that could make it.</p>
+</header>
+
+<section class="class step" data-step="44crypt41">
+  <h2 class="sthead"><span class="stno">44crypt41</span>The Period Is the Order of x</h2>
+  <p data-pid="0e518e">Joy wires three registers of 4 catches. Each new bit is the ⊕ of some old ones. From the start 1000 they give:</p>
+  <pre class="lines" data-k="ember" data-label="this page: three feedbacks, one start">
+s_{t+4} = s_{t+1} \oplus s_t:\ \ 100010011010111\ldots @@ period 15
+s_{t+4} = s_{t+3} \oplus \cdots \oplus s_t:\ \ 10001\ldots @@ all four taps; period 5
+\htmlClass{new}{s_{t+4} = s_{t+2} \oplus s_t:\ \ 100010\ldots} @@ period 6
+  </pre>
+  <p data-pid="727a3e">From here on, the <i>feedback polynomial</i> of the rule sₜ₊ₙ = c₀sₜ ⊕ ⋯ ⊕ cₙ₋₁sₜ₊ₙ₋₁ is f = xⁿ + cₙ₋₁xⁿ⁻¹ + ⋯ + c₀ over ℤ/2. Joy’s three are x⁴ + x + 1, x⁴ + x³ + x² + x + 1 and x⁴ + x² + 1. Hold instead a polynomial r of degree below n in the catches, and step it to x · r on the clock of f: shift, and if a bit falls off the top, ⊕ in f’s lower coefficients. The top catch, a reading L that keeps sums, gives the stream L(xᵗr), and it obeys f’s rule, because f · xᵗr is 0 on the clock of f.</p>
+  <p data-pid="dcf47e">Order-of-x technique: <b>a straight register with feedback polynomial f steps like multiplying by x on the clock of f; if f cannot be split, the clock is a field of 2ⁿ members (44g2), every start but zero has period the order of x there, which divides 2ⁿ − 1 (19d5), and the period is the full 2ⁿ − 1 exactly when x reaches every member but 0 (44g4).</b> The period is the least k with xᵏr = r, and in a field r cancels.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s three, read">
+x^4 + x + 1:\ x \text{ reaches all } 15 @@ full
+x^4 + x^3 + x^2 + x + 1 \mid x^5 - 1 @@ cannot be split; x has order 5
+\htmlClass{new}{x^4 + x^2 + 1 = (x^2 + x + 1)^2} @@ splits: no field, periods hang on the start
+  </pre>
+  <p data-pid="8568bc">Each full polynomial of degree n has n roots, all members that reach every other, so there are c(2ⁿ − 1)/n of them, with c the count of 43e4. For n = 4 that is 8/4 = 2: x⁴ + x + 1 and x⁴ + x³ + 1.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·crypt4.1.1</span><span class="ph understand">understand</span>Why does a straight register step like multiplying by x, and when is its period the full one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44crypt42">
+  <h2 class="sthead"><span class="stno">44crypt42</span>Twice the Length Gives the Register Away</h2>
+  <p data-pid="71cacf">Evita tests a stream from a register of 4 catches whose taps are hidden. She reads 8 bits: 1, 0, 0, 0, 1, 0, 0, 1. Each bit from the fifth on is a straight sum of the four before it, with the same unknown taps c₀ to c₃. That is 4 equations over ℤ/2 in 4 unknowns, solved as rung 27 solves any system (43b5).</p>
+  <pre class="lines" data-k="ember" data-label="this page: four bits, four equations">
+s_4 = c_0 s_0 + c_1 s_1 + c_2 s_2 + c_3 s_3:\ 1 = c_0 @@ s₀ … s₃ = 1000
+s_5:\ 0 = c_3,\ \ s_6:\ 0 = c_2 @@ windows 0001, 0010
+s_7:\ 1 = c_1 @@ window 0100
+\htmlClass{new}{s_{t+4} = s_{t+1} \oplus s_t} @@ every later bit follows
+  </pre>
+  <p data-pid="1a4787">Rebuild technique: <b>2n bits of output of a straight register of n catches give n equations over ℤ/2 whose answer is its taps, and with them every later bit; the taps are unique when the n windows of n bits are independent, which a full-period register always gives.</b> If n is hidden too, try n = 1, 2, 3 and so on; the work stays a small power of n.</p>
+  <p data-pid="04af9d">So a bare straight register is never a key stream, however long its period: a few dozen bits of known message added to it give it away. The period protects nothing. 30crypt24 broke combined registers one at a time; this rule says why each one must be hidden behind something that is not straight.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·crypt4.2.1</span><span class="ph understand">understand</span>Why does twice the register’s length of output give away a straight register, and what does that say about using one bare as a key stream?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44crypt43">
+  <h2 class="sthead"><span class="stno">44crypt43</span>The Shortest Register That Fits</h2>
+  <p data-pid="c12dc8">Evita wants a single number for how straight any stream is, whatever made it. From here on, the <i>straight span</i> of a stream is the number of catches in the shortest straight register that makes it. Her stream from the last footing has span 4.</p>
+  <p data-pid="fcaf85">She reads it one bit at a time, keeping the shortest register that makes what has come so far. While the next bit agrees with the register’s guess, nothing changes. When it disagrees, she adds to the register a shifted copy of the one she kept at the last disagreement, which corrects the guess without spoiling any bit before; the length becomes the larger of the old length L and k − L, with k the bits read so far.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the span, bit by bit">
+1000:\ \text{span } 1, 1, 1, 1 @@ one catch that feeds back 0
+10001:\ \text{span } 4 @@ k = 5, L = 1: 5 − 1
+\htmlClass{new}{1000100110101111:\ \text{span stays } 4} @@ every later guess agrees
+  </pre>
+  <p data-pid="1f5617">Shortest-register technique: <b>read a stream bit by bit, keeping the shortest straight register that makes it so far; when a bit disagrees, add a shifted copy of the register kept at the last disagreement, and take as the new length the larger of L and k − L; the final length is the stream’s straight span, found in a number of steps about the square of the stream’s length, and a stream of span L is rebuilt from 2L of its bits.</b></p>
+  <p data-pid="10ea48">A stream drawn at random has span close to half the bits read, at every length. So the designer’s test: the span must climb like half the length, at every length, and must end far beyond any stretch of stream an attacker will ever see.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·crypt4.3.1</span><span class="ph understand">understand</span>What is the straight span of a stream, how is it found bit by bit, and what must it look like for a key stream?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44crypt44">
+  <h2 class="sthead"><span class="stno">44crypt44</span>Feedback Through a Both</h2>
+  <p data-pid="68a312">Jean wires a register of 3 catches whose new bit is sₜ ⊕ (sₜ₊₁ both sₜ₊₂). She steps every start by hand and finds three loops: 000 alone, 001, 010, 100 in a loop of 3, and 011, 111, 110, 101 in a loop of 4. The both breaks the straightness, and the loops follow no polynomial.</p>
+  <p data-pid="c90fe9">Because the oldest bit sₜ enters the feedback alone by ⊕, the step can be undone: from the new state and the new bit, sₜ is found again. So every start lies on a loop, with no tail leading in, as every shuffle splits into loops (19crypt26). Changing the both-term changes the loops. With new bit sₜ ⊕ sₜ₊₂ ⊕ (sₜ₊₁ both sₜ₊₂) ⊕ 1, all 8 states lie on one loop, zero included, which no straight register can do, since a straight one never leaves zero.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the loop of all eight">
+000 \to 001 \to 010 \to 101 \to 011 @@ 
+\to 111 \to 110 \to 100 \to 000 @@ all 8 states
+\text{stream } 00010111 \ldots @@ the oldest catch
+\htmlClass{new}{\text{straight span } 7} @@ 3 catches need 7 straight ones
+  </pre>
+  <p data-pid="f92b43">Both technique: <b>a register whose feedback is the oldest bit ⊕ any rule of the others, boths included, can be undone, so its states fall into loops; boths raise the straight span far above the number of catches, so the rebuild of 44crypt42 no longer applies, but its loop lengths follow no simple rule.</b> So stream designs pair a register with boths with a straight one that feeds it: the straight part promises the period, the both part raises the span, and an output rule that mixes catches from both hides each.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·crypt4.4.1</span><span class="ph understand">understand</span>Why can a register whose feedback holds a both still be undone, and what does a designer pair it with, and why?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44crypt45">
+  <h2 class="sthead"><span class="stno">44crypt45</span>A Register That Carries</h2>
+  <p data-pid="a3c3a7">Sarah’s register adds whole numbers instead of bits. Each step it adds chosen catches and a memory, outputs the sum’s last bit in twos, and keeps the rest of the sum, halved, as the new memory. With 2 catches, both tapped, from the start 0, 1 with memory 0:</p>
+  <pre class="lines" data-k="ember" data-label="this page: a register with carry">
+1 + 0 + 0 = 1:\ \text{out } 1,\ \text{memory } 0 @@ 
+1 + 1 + 0 = 2:\ \text{out } 0,\ \text{memory } 1 @@ 
+0 + 1 + 1 = 2:\ \text{out } 0,\ \text{memory } 1 @@ 
+\htmlClass{new}{\text{stream } 0110\,0110\,0110 \ldots} @@ period 4
+  </pre>
+  <p data-pid="80ecb8">From here on, the register’s <i>carry number</i> is q = 2q₁ + 4q₂ + ⋯ + 2ⁿqₙ − 1, with qᵢ the taps; Sarah’s is 2 + 4 − 1 = 5. Read one period of the stream with its first bit as the ones place: 0110 gives 0 + 2 + 4 + 0 = 6, and 6/15 = 2/5. With taps making q = 11, a period of 10 gives 651/1023 = 7/11.</p>
+  <p data-pid="3affaf">Carry technique: <b>a register that adds with a carry, with carry number q, gives a stream whose period, read with its first bit as the ones place, is a whole number A with A/(2ᵀ − 1) = p/q; so, with p/q in lowest terms, its period T is the least with 2ᵀ ≡ 1 on the clock of q, as 43d4 found a decimal’s block, and it is the full q − 1 when q is prime and 2 reaches every unit (43e4).</b> The proof reads the stream as a whole number written in twos that runs on forever to the left, which the Ladder does not build; here the claim is checked on two registers.</p>
+  <p data-pid="4431b6">The weakness mirrors the straight case. A fraction with a small denominator is found from about twice its size in bits by a fraction-finding run much like 43q’s steps, so a short register with carry is rebuilt from a short stretch of stream. From here on, the <i>carry span</i> is the size of the smallest such register that makes the stream; a key stream must have large straight span and large carry span both.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·crypt4.5.1</span><span class="ph understand">understand</span>How does a register that adds with a carry turn its stream into a fraction, and what sets its period?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44crypt46">
+  <h2 class="sthead"><span class="stno">44crypt46</span>Moves to Watch Out For</h2>
+  <p data-pid="92c356">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a register of 4 catches always has period 15}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only when its feedback polynomial is full; others give shorter loops (44crypt41)
+\text{a long period makes a safe key stream}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; twice the register’s length of output gives it away (44crypt42)
+\text{the taps are secret, so the length is too}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the shortest register that fits is found bit by bit (44crypt43)
+\text{a both in the feedback, so the period is long}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; its loop lengths follow no simple rule; pair it with a straight register (44crypt44)
+\text{a high straight span is enough}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a register with carry may still make the stream in a few catches (44crypt45)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·crypt4.6.1</span><span class="ph understand">understand</span>Which move above trusts a long period as a measure of strength, and which footing shows why it is not?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">44·crypt4.7.1</span><span class="tagq">do</span>Choose a feedback polynomial of small degree, step its register from one start, and say from its factors whether the period you find is the full one.</div>
+  <div class="chq"><span class="chid">44·crypt4.7.2</span><span class="tagq">make</span>Make a register whose feedback holds a both, step every start by hand, and draw its loops.</div>
+  <div class="chq"><span class="chid">44·crypt4.7.3</span><span class="tagq">converse</span>Every full feedback polynomial cannot be split. Show that the converse fails, and say what extra condition makes an unsplittable polynomial full.</div>
+  <div class="chq"><span class="chid">44·crypt4.7.4</span><span class="tagq">edge</span>Find what the shortest-register run does on a stream that is all zeros but its last bit, and say why that stream’s span is so large.</div>
+  <div class="chq"><span class="chid">44·crypt4.7.5</span><span class="tagq">open</span>Nobody knows a fast rule for the loop lengths of a general register with boths in its feedback. Say what you would measure on many small registers to guess such a rule, and what would count as evidence for it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r44crypt3.html">← 44·crypt3 · how is a modern block cipher built from a finite field?</a><a href="r44crypt5.html">44·crypt5 · can a lock be built without primes? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="6ba2d8">A straight register is a <b>linear-feedback shift register</b> (LFSR); the stepping-by-x form is its <b>Galois</b> form and the plain one its <b>Fibonacci</b> form. The feedback polynomial is also the <b>connection</b> or <b>characteristic polynomial</b>, a full one is <b>primitive</b>, and a full-period stream is an <b>m-sequence</b>. Rebuilding from 2n bits is solving the <b>linear recurrence</b>; the bit-by-bit run is the <b>Berlekamp-Massey algorithm</b>, and the straight span is the <b>linear complexity</b>, its climb the <b>linear complexity profile</b>. A register with boths is a <b>nonlinear-feedback shift register</b> (NFSR); the oldest-bit rule makes it <b>nonsingular</b>, and a single loop through all states gives a <b>de Bruijn sequence</b>. Stream designs that pair an NFSR with an LFSR include <b>Grain</b>; <b>Trivium</b>, built from three registers with boths, and <b>MICKEY</b>, whose registers step irregularly, are others. A register with carry is a <b>feedback with carry shift register</b> (FCSR), its carry number the <b>connection integer</b>, the endless number in twos a <b>2-adic integer</b>, and the carry span the <b>2-adic span</b> or <b>2-adic complexity</b>; the full-period streams are <b>l-sequences</b>, and the F-FCSR ciphers use them.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="bb10c0">Solomon Golomb set out the theory of shift register sequences in his book of 1967. Elwyn Berlekamp gave his decoding algorithm in 1968 and James Massey read it as finding the shortest register in 1969. Rainer Rueppel studied linear complexity and its profile in 1986. Nicolaas de Bruijn counted the single-loop sequences in 1946. Andrew Klapper and Mark Goresky introduced registers with carry and the 2-adic span in the 1990s. Trivium, Grain and MICKEY were among the stream designs chosen by the European eSTREAM project in 2008.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

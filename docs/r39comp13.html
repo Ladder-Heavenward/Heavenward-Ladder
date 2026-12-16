@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>39·comp13 · How Do Gates Multiply and Divide?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r39comp12.html">← 39·comp12 how does a map find the nearest café?</a><a href="r39comp14.html">next: 39·comp14 how does a cache decide what to keep? →</a></p>
+  <div class="tags"><span class="tag vcls">computer hardware and chips</span><span class="tag comp">39·comp13 · computing</span></div>
+  <h1>How Do Gates Multiply and Divide?</h1>
+  <p data-pid="748c4a">How do gates multiply and divide? 39i built an adder and 39j3 multiplied by adding over and over, one turn at a time. A chip cannot wait that long. This page makes adders faster by adding twice or skipping, and smaller by adding one bit a tick; multiplies by shifted copies, with fewer copies and no carries until the end; divides by trial subtraction and by a reciprocal that doubles its correct places; turns a point to find a cosine and a sine with shifts alone; and turns twos into decimal digits, takes whole-number roots and finds a greatest common divisor, each with shifts, adds and tests.</p>
+  <p class="gesture" data-pid="e6dc94">Multiplying is shifting and adding; dividing is guessing a digit and correcting the guess. Every trick on this page either spends more gates to wait less, as 39i3’s carry tree did, or spends more ticks to need fewer gates.</p>
+</header>
+
+<section class="class step" data-step="39comp131">
+  <h2 class="sthead"><span class="stno">39comp131</span>Adding Twice, or Skipping a Block</h2>
+  <p data-pid="b7b30c">Mike’s chip adds 64-place numbers with gates of delay 15 ps. 39i2’s chain waits 2 · 64 · 15 = 1920 ps for its last carry. Cut the 64 places into 8 blocks of 8. Build each block twice, once as if its carry in were 0 and once as if it were 1; both copies work at once, before any carry arrives.</p>
+  <p data-pid="a67ae6">When the true carry reaches a block, a chooser, an either of two boths (39a), picks the right copy’s sum and carry out. The true carry now crosses each block in one chooser, two gate delays, instead of sixteen.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s adder">
+\text{blocks: } 2 \cdot 8 \cdot 15 = 240 \text{ ps} @@ both copies at once
+\text{choosers: } 2 \cdot 8 \cdot 15 = 240 \text{ ps} @@ one per block
+\htmlClass{new}{480 \text{ ps, against } 1920} @@ the carry tree (39i3): 180
+\text{skip: } 4 \cdot 8 \cdot 15 + 2 \cdot 8 \cdot 15 = 720 @@ ripple out, skip, ripple in
+  </pre>
+  <p data-pid="c54a8d">Select-and-skip technique: <b>cut an n-place adder into blocks of k places; adding each block twice, for carry in 0 and 1, and choosing by the true carry waits about 2kτ + 2(n/k)τ, which is least near k = √n; letting a carry jump each block whose every place passes waits about 4kτ + 2(n/k)τ, with one extra gate a block.</b> The jump uses 39i3’s pass: a block passes exactly when all its places pass, and a carry that rippled into a passing block would come out unchanged.</p>
+<div class="eqline c6" data-tex="\tfrac{d}{dk}\big(2k + \tfrac{2n}{k}\big)\tau = 0 \iff k = \sqrt n"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp13.1.1</span><span class="ph understand">understand</span>How do adding each block twice and letting a carry jump a block each shorten the wait of a chain of carries, and what does each cost in gates?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp132">
+  <h2 class="sthead"><span class="stno">39comp132</span>One Bit a Tick</h2>
+  <p data-pid="e09b30">Terry’s weather logger has room for very few gates. It adds two numbers that sit in rows of catches (39h4), shifting them out lowest bit first, one place each tick. One three-bit adder (39i1) adds the two bits and the carry; one edge catch (39h3) keeps the carry out until the next tick, when it comes back as the carry in.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 1011 + 0110, lowest bit first">
+1 + 0 + 0 = 1:\ \ s_0 = 1,\ c = 0 @@ tick 0
+1 + 1 + 0 = 2:\ \ s_1 = 0,\ c = 1 @@ tick 1
+0 + 1 + 1 = 2:\ \ s_2 = 0,\ c = 1 @@ tick 2
+1 + 0 + 1 = 2:\ \ s_3 = 0,\ c = 1 @@ tick 3
+\htmlClass{new}{s_4 = 1:\ \ 10001 = 17} @@ 11 + 6, as in 39i3
+  </pre>
+  <p data-pid="90c1ea">Serial-sum technique: <b>two n-bit numbers fed lowest bit first add in n ticks with one three-bit adder and one edge catch for the carry; the gates are the same for every n, and the time grows in proportion to n.</b> The tick need only be long enough for one place, so the carry still ripples, but through time instead of through gates.</p>
+  <p data-pid="1e6941">Many serial adders side by side, each on its own numbers, do as many sums a tick as one wide adder, in a fraction of the wiring. Early machines and many small chips worked this way.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp13.2.1</span><span class="ph understand">understand</span>What does adding one bit a tick save, what does it cost, and what must be kept from one tick to the next?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp133">
+  <h2 class="sthead"><span class="stno">39comp133</span>Multiplying by Shifted Copies</h2>
+  <p data-pid="f50ca9">Randy multiplies 13 by 11 in twos, as a chip does. Each bit of the multiplier picks either a copy of 1101, shifted to that bit’s place, or nothing. Picking is a both: copy bit times multiplier bit is 39a1’s product. This is 21comp34’s shift technique in base two, where each digit is used at most once.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 1101 × 1011">
+1101 \times 1 = 1101 @@ bit 0: 13
+1101 \times 1\text{, shifted once} = 11010 @@ bit 1: 26
+\text{bit } 2 \text{ is } 0:\ \text{nothing} @@ 
+1101 \times 1\text{, shifted three} = 1101000 @@ bit 3: 104
+\htmlClass{new}{13 + 26 + 104 = 143} @@ = 13 × 11
+  </pre>
+  <p data-pid="d21612">A long run of 1s costs an addition each. But a run is a difference: 01111100 is 10000000 less 00000100, so 124 = 128 − 4, one addition and one subtraction (39i4). Booth technique: <b>a multiplier’s bits y may be rewritten as digits dᵢ = yᵢ₋₁ − yᵢ, each −1, 0 or 1, with y₋₁ = 0; x times y is the sum of dᵢ · x · 2ⁱ, so a run of 1s costs one subtraction and one addition; taking the bits three at a time, overlapping by one, gives digits from −2 to 2 and half as many copies.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: why the digits give y back">
+\textstyle\sum (y_{i-1} - y_i)\, 2^i @@ 
+= 2 \textstyle\sum y_j 2^j - \sum y_i 2^i @@ shift the first sum
+\htmlClass{new}{= y} @@ 
+124:\ d_7 = 1,\ d_2 = -1 @@ the rest 0
+  </pre>
+  <p data-pid="6a93af">With three bits at a time, each copy is 0, x, 2x, −x or −2x, all a shift and perhaps a turning over, so a 64-place multiply needs 32 copies instead of 64.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp13.3.1</span><span class="ph understand">understand</span>How does a chip multiply by shifted copies, and how does rewriting the multiplier’s bits as signed digits cut the number of copies?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp134">
+  <h2 class="sthead"><span class="stno">39comp134</span>Three Rows Into Two</h2>
+  <p data-pid="2e3d72">Randy’s 64-place multiply still leaves 32 copies to add. Adding them one after another waits for 31 carry chains. The cure is to stop carrying until the end.</p>
+  <p data-pid="2df759">Put one three-bit adder in each place and feed it the bits of three numbers. Each gives a sum bit and a carry bit, and passes nothing to its neighbour. The sum bits make one number s, the carry bits another c, worth twice as much: 39i1’s technique, place by place.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 11 + 6 + 3">
+x = 1011,\ y = 0110,\ z = 0011 @@ 
+s = x \oplus y \oplus z = 1110 @@ 14
+c = \text{at least two} = 0011 @@ 3, worth twice
+\htmlClass{new}{s + 2c = 14 + 6 = 20} @@ = 11 + 6 + 3, one place’s delay
+  </pre>
+  <p data-pid="66bf91">Three-to-two technique: <b>a row of three-bit adders, one per place with no carry passed along, turns three numbers into two with the same sum, x + y + z = s + 2c, in the delay of one place; a tree of such rows brings m numbers down to two in about log m / log 1.5 levels, and one fast adder finishes.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: 64 numbers">
+64 \to 43 \to 29 \to 20 \to 14 \to 10 @@ each three become two
+10 \to 7 \to 5 \to 4 \to 3 \to 2 @@ 
+\htmlClass{new}{10 \text{ levels, then one carry tree}} @@ 39i3
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp13.4.1</span><span class="ph understand">understand</span>How do three numbers become two with the same sum without any carry passing between places, and why does that make adding many numbers fast?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp135">
+  <h2 class="sthead"><span class="stno">39comp135</span>Dividing by Trial Subtraction</h2>
+  <p data-pid="3d19ad">Jean’s chip divides 13 by 3, in twos 1101 by 11. As in 21comp34, it brings down one bit of 1101 at a time from the top, doubling the remainder and adding the bit, and tries to take away the divisor. In twos the divisor goes at most once, so each quotient bit is a yes or a no.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 1101 ÷ 11">
+R = 1:\ 1 - 3 < 0 @@ q bit 0, put the 3 back
+R = 3:\ 3 - 3 = 0 @@ q bit 1
+R = 0:\ 0 - 3 < 0 @@ q bit 0
+R = 1:\ 1 - 3 < 0 @@ q bit 0
+\htmlClass{new}{q = 0100 = 4,\ R = 1} @@ 13 = 4 · 3 + 1
+  </pre>
+  <p data-pid="23dc5e">Trial-subtract technique: <b>to divide, bring down one bit at a time into the remainder, doubling it, and take away the divisor; a result of 0 or more is kept with quotient bit 1, and a negative one is put back with quotient bit 0. Keeping a negative result and adding the divisor at the next step, instead of taking it away, lands on the same remainders without the putting back.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: why nothing need be put back">
+\text{put back: } 2(R - D + D) + b - D @@ the next trial
+\text{kept: } 2(R - D) + b + D @@ add instead
+\htmlClass{new}{\text{both} = 2R + b - D} @@ 
+  </pre>
+  <p data-pid="2427ce">Kept that way, every step adds or takes away, and the quotient digits are 1 and −1, turned into bits at the end. Fast dividers also allow a digit 0, so a digit can be chosen from the remainder’s top few bits alone, without waiting for its whole carry chain.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp13.5.1</span><span class="ph understand">understand</span>How does a chip divide by trial subtraction, and why can a negative trial be kept instead of put back?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp136">
+  <h2 class="sthead"><span class="stno">39comp136</span>A Reciprocal That Doubles Its Places</h2>
+  <p data-pid="01a2b6">Evita’s chip has a fast multiplier but must divide by d = 1.7. It finds 1/d and multiplies. Walk down the tangent line (13m1) of f(x) = 1/x − d: the step needs no division at all.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the step">
+x - \dfrac{1/x - d}{-1/x^2} = x(2 - dx) @@ tangent step (13m1)
+1 - d\,x(2 - dx) = (1 - dx)^2 @@ the miss is squared
+x_0 = 0.6:\ \ 1 - 1.02 = -0.02 @@ from a small table
+x_1 = 0.6 \times 0.98 = 0.588 @@ miss 0.0004
+\htmlClass{new}{\text{misses } 1.6 \times 10^{-7},\ 2.6 \times 10^{-14}} @@ places double (13m3)
+  </pre>
+  <p data-pid="0aae78">Reciprocal-step technique: <b>to find 1/d with only multiplications, step x to x(2 − dx); the miss 1 − dx is squared at each step, so the correct places double, and a small table for the start leaves only two or three steps.</b></p>
+  <p data-pid="2fa33d">A second way multiplies the top and bottom of n/d by the same factor, 2 − d, again and again. The bottom heads to 1, so the top heads to n/d. The two multiplications of a step do not wait on each other and can run side by side.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bottom heads to 1">
+d = 1 - e:\ \ d(1 + e) = 1 - e^2 @@ 
+\htmlClass{new}{1 - e^2 \to 1 - e^4 \to 1 - e^8} @@ the same doubling
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp13.6.1</span><span class="ph understand">understand</span>How does a chip find a reciprocal with only multiplications and subtractions, and why do its correct places double at each step?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp137">
+  <h2 class="sthead"><span class="stno">39comp137</span>Turning a Point by Shifts</h2>
+  <p data-pid="bc1b83">Sarah’s calculator finds cos 30° and sin 30° with no multiplier. By 21d’s sum formulas, turning (x, y) by an angle φ gives cos φ times (x − y tan φ, y + x tan φ). If tan φ is ½, ¼, ⅛ and so on, multiplying by tan φ is a shift.</p>
+  <pre class="lines" data-k="ember" data-label="this page: turns whose tangents halve">
+\tan\varphi_i = 2^{-i}:\ 45^\circ,\ 26.57^\circ,\ 14.04^\circ, \ldots @@ a small table
+30 - 45 + 26.57 - 14.04 + 7.13 \ldots @@ turn toward what is left
+K = \textstyle\prod \cos\varphi_i \approx 0.6073 @@ set aside: start at (K, 0)
+\text{12 turns: } (0.8659,\ 0.5002) @@ 
+\htmlClass{new}{\cos 30^\circ = 0.8660,\ \sin 30^\circ = 0.5} @@ 
+  </pre>
+  <p data-pid="29317f">Turn-by-shifts technique: <b>turn a point through a given angle as a run of turns by the fixed angles whose tangents are 1, ½, ¼, …, each one way or the other as the angle still left is above or below 0; each turn is two shifts and two additions, and the lengths the turns add make one fixed factor, taken out at the start.</b> Each turn gains about one bit.</p>
+<div class="eqline c6" data-tex="x_{i+1} = x_i \mp 2^{-i} y_i,\ \ y_{i+1} = y_i \pm 2^{-i} x_i"></div>
+  <p data-pid="4897dc">Run the other way, driving y to 0 from a given point, the same steps add up the angle of the point and its length. Run along a straight line instead of a circle, the same shifts and adds divide.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp13.7.1</span><span class="ph understand">understand</span>How does a run of turns by fixed angles find a cosine and a sine with shifts and additions alone, and why must a fixed factor be taken out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp138">
+  <h2 class="sthead"><span class="stno">39comp138</span>Twos Into Decimal by Adding Three</h2>
+  <p data-pid="2f6067">Joy’s kitchen scale weighs 243 g and holds it in twos, 11110011, but must light three decimal digits. Each digit lives in its own four bits. The chip shifts the bits of 11110011 in, top first, doubling the digits each time; a digit that doubles past 9 must carry one ten.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>shift in</th><th>add 3 first?</th><th>hundreds</th><th>tens</th><th>units</th></tr>
+    <tr><th>1, 1, 1</th><td>no</td><td>0</td><td>0</td><td>7</td></tr>
+    <tr><th>1</th><td>units 7 → 10</td><td>0</td><td>1</td><td>5</td></tr>
+    <tr><th>0</th><td>units 5 → 8</td><td>0</td><td>3</td><td>0</td></tr>
+    <tr><th>0</th><td>no</td><td>0</td><td>6</td><td>0</td></tr>
+    <tr><th>1</th><td>tens 6 → 9</td><td>1</td><td>2</td><td>1</td></tr>
+    <tr><th>1</th><td>no</td><td>2</td><td>4</td><td>3</td></tr>
+  </table></div>
+  <p data-pid="c9955d">Add-three technique: <b>to turn a number in twos into decimal digits, shift its bits in one at a time from the top into a row of four-bit digits; before each shift, add 3 to every digit holding 5 or more, so that doubling it carries exactly one ten into the next digit.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: why three">
+v \le 4:\ 2v \le 8 @@ no carry needed
+v \ge 5:\ 2(v + 3) = 16 + (2v - 10) @@ sixteen carries out
+\htmlClass{new}{\text{digit left: } 2v - 10} @@ one ten carried, as in base ten
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp13.8.1</span><span class="ph understand">understand</span>Why does adding three to every digit of five or more before each shift turn a number in twos into correct decimal digits?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp139">
+  <h2 class="sthead"><span class="stno">39comp139</span>A Whole-Number Root, Two Bits at a Time</h2>
+  <p data-pid="423954">Claire’s game finds how many squares apart two pieces are, the whole part of √200. 12f’s averaging step needs division. The chip instead brings the bits of 200, 11 00 10 00, down two at a time from the top, as long division brings down digits.</p>
+  <pre class="lines" data-k="ember" data-label="this page: √200">
+R = 3,\ \text{try } 1:\ R = 2,\ r = 1 @@ pair 11
+R = 8,\ \text{try } 5:\ R = 3,\ r = 11 @@ pair 00
+R = 14,\ \text{try } 13:\ R = 1,\ r = 111 @@ pair 10
+R = 4,\ \text{try } 29:\ \text{no},\ r = 1110 @@ pair 00
+\htmlClass{new}{r = 14,\ 14^2 + 4 = 200} @@ 
+  </pre>
+  <p data-pid="27d49c">Pair-root technique: <b>to take the whole-number root of n, bring its bits down two at a time from the top; with root so far r and remainder R, set R to 4R plus the pair and try to take away 4r + 1; if it goes, the next root bit is 1, and if not, 0; at the end r² + R = n with R at most 2r.</b> Doubling r makes its square four times as large, and (2r + 1)² is (2r)² + 4r + 1.</p>
+  <p data-pid="a200a0">Where a divider is at hand, 12f’s averaging step runs on whole numbers: x becomes the whole part of (x + the whole part of n/x)/2, and the first x that does not fall is the root. From 200: 100, 51, 27, 17, 14, then 14 again.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp13.9.1</span><span class="ph understand">understand</span>How does bringing bits down two at a time find a whole-number square root, and what is the trial subtracted at each step?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp1310">
+  <h2 class="sthead"><span class="stno">39comp1310</span>A Greatest Common Divisor by Halving</h2>
+  <p data-pid="358479">Evita’s screen shows a picture 1920 by 1080 and labels its shape in least terms, which needs the gcd. 4j’s method divides; a small chip can only shift, test the last bit and subtract.</p>
+  <p data-pid="6c8f88">Halving-gcd technique: <b>gcd(a, b) is twice gcd(a/2, b/2) when both are even, gcd(a/2, b) when only a is even, and gcd(|a − b|, the smaller) when both are odd; each step is a shift, a test of the last bit or a subtraction, and with every subtraction followed by a halving, about 2 log₂ ab steps suffice.</b> When both are odd, a − b has the same common divisors as a and b (4j), and a factor 2 can belong to only one of them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 1920 and 1080">
+\text{both even, three times: } 2^3 \cdot \gcd(240, 135) @@ 
+240 \to 15 @@ halve four times; 135 is odd
+\gcd(15, 135):\ 120 \to 15 @@ both odd: subtract, then halve
+\gcd(15, 15) = 15 @@ 
+\htmlClass{new}{8 \cdot 15 = 120:\ \ 16 : 9} @@ 1920/120 and 1080/120
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp13.10.1</span><span class="ph understand">understand</span>Which three rules find a greatest common divisor with halving, last-bit tests and subtraction alone, and why do they keep the divisor the same?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp1311">
+  <h2 class="sthead"><span class="stno">39comp1311</span>Moves to Watch Out For</h2>
+  <p data-pid="cd278a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{carry out} = x \lor y \text{ in each carry-save place}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each place gives “at least two of three”, worth twice, and passes nothing on (39comp134)
+\text{a run of } 1\text{s: one addition per } 1\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but a run is one subtraction and one addition (39comp133)
+\text{negative trial: stop and put it back}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but adding the divisor next step reaches the same remainder (39comp135)
+\text{double a digit of } 5 \text{ or more, then add } 3\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the 3 goes in before the shift (39comp138)
+\text{turns by halving angles: } 45^\circ, 22.5^\circ, \ldots\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the tangents halve, not the angles, so each turn is a shift (39comp137)
+\text{one bit a tick, so no carry to keep}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the carry waits in an edge catch for the next tick (39comp132)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp13.11.1</span><span class="ph understand">understand</span>Which move above halves the wrong thing, and why must the halved quantity be the one that makes each turn a shift?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">39·comp13.12.1</span><span class="tagq">do</span>Divide a number of your choice by a small divisor in twos, keeping each negative trial instead of putting it back, and turn the signed digits into the quotient at the end.</div>
+  <div class="chq"><span class="chid">39·comp13.12.2</span><span class="tagq">make</span>Make the three-bits-at-a-time digits for a multiplier of your own choosing, write the copies each digit picks, and check that they add to the right product.</div>
+  <div class="chq"><span class="chid">39·comp13.12.3</span><span class="tagq">converse</span>Adding three before each shift turns twos into decimal digits. Run the same idea backwards: say what must be taken away from each digit as the bits are shifted out to turn decimal digits back into twos, and why.</div>
+  <div class="chq"><span class="chid">39·comp13.12.4</span><span class="tagq">edge</span>Find what the turning steps do for an angle beyond the sum of all the fixed angles, and how a calculator must bring such an angle back into reach first.</div>
+  <div class="chq"><span class="chid">39·comp13.12.5</span><span class="tagq">open</span>How few gate levels can a multiplier of n places have when it may use only gates of two inputs, and how few gates in all? Say what is known to be possible, why no one has settled the least, and what a proof of a floor would have to show.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r39comp12.html">← 39·comp12 · how does a map find the nearest café?</a><a href="r39comp14.html">39·comp14 · how does a cache decide what to keep? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="550d7e">Adding each block twice is the <b>carry-select adder</b>; jumping a passing block, the <b>carry-skip</b> or <b>carry-bypass adder</b>; the chain of 39i2, the <b>ripple-carry adder</b>. Adding one bit a tick is <b>bit-serial arithmetic</b> with a <b>serial adder</b>. Multiplying by shifted copies is <b>shift-and-add</b> or binary long <b>multiplication</b>, each copy a <b>partial product</b>; signed digits are <b>Booth recoding</b> and three bits at a time <b>radix-4</b> or <b>modified Booth</b>. Three rows into two is <b>carry-save addition</b>, the place adder a <b>3:2 compressor</b> or full adder, and the tree a <b>Wallace tree</b> or <b>Dadda tree</b>. Trial subtraction is <b>restoring division</b>; keeping negatives, <b>non-restoring division</b>; digits chosen from a few top bits, <b>SRT division</b>. The reciprocal step is <b>Newton-Raphson division</b>, and the shared factor <b>Goldschmidt division</b>. Turning by shifts is <b>CORDIC</b>, K its <b>gain</b>, the two runs <b>rotation</b> and <b>vectoring mode</b>. Four bits a digit is <b>binary-coded decimal</b> (BCD), and adding three the <b>double dabble</b> or <b>shift-and-add-3</b> method. The root two bits at a time is the <b>digit-by-digit</b> method for the <b>integer square root</b>, and the halving gcd the <b>binary GCD algorithm</b> or <b>Stein’s algorithm</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="7da9d7">O. J. Bedrij described the carry-select adder in 1962, and carry-skip adders appear in the early 1960s. Andrew Donald Booth gave his recoding in 1951, and O. L. MacSorley the three-bit form in 1961. Chris Wallace published his tree in 1964 and Luigi Dadda his in 1965. Dura Sweeney, J. E. Robertson and K. D. Tocher found SRT division independently around 1957 to 1958. Robert Goldschmidt described his division in 1964. Jack Volder built CORDIC in 1956 to 1959, and John Walther gave its unified form in 1971; the HP-35 calculator of 1972 used it. Josef Stein published the binary gcd in 1967, though it was known in China in the first century. The digit-by-digit root was taught by hand for centuries before chips. Bit-serial adders ran in early machines such as EDSAC in 1949.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

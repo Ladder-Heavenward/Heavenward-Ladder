@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>39·comp18 · How Do Bits Travel Down a Wire Without Losing Their Place?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r39comp17.html">← 39·comp17 how does software keep track of every version?</a><a href="r39comp19.html">next: 39·comp19 how do many parts share one wire? →</a></p>
+  <div class="tags"><span class="tag vcls">networks and the internet</span><span class="tag comp">39·comp18 · computing</span></div>
+  <h1>How Do Bits Travel Down a Wire Without Losing Their Place?</h1>
+  <p data-pid="4d3751">How do bits travel down a wire without losing their place? Two machines joined by one pair of wires share no clock. The receiver must find where each bit begins, where each frame begins and ends, and whether a bit slipped on the way. This page shapes the wave so the receiver can keep time, spending 39c3’s changes a second on purpose; packs more bits into each pulse; swaps long silences for patterns that break the line’s own rule; marks frame edges with flags and with distance bytes; writes words and digits so that a slip shows; nests records as tag, length and value; and cuts a long message into numbered frames sent on a go-ahead.</p>
+  <p class="gesture" data-pid="3e9d53">Spend a little of the line on structure: a change the receiver can lock to, a pattern the data can never spell, a count that tells the reader how far to skip. Every trick here pays a known share of extra bits for one promise, and the promise is what the receiver relies on.</p>
+</header>
+
+<section class="class step" data-step="39comp181">
+  <h2 class="sthead"><span class="stno">39comp181</span>A Change in Every Bit</h2>
+  <p data-pid="000f3d">Terry sends bits from a weather vane to the house as two voltages, high for 1 and low for 0, one bit each millisecond. The house counts milliseconds on its own clock. When the vane sends a hundred 1s in a row, the wire sits high for a tenth of a second, and a house clock that runs one part in a hundred fast counts one 1 too many.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a long run of 1s">
+100 \times 1\ \text{ms} = 100\ \text{ms} @@ a run of a hundred 1s
+100 \times 1.01 = 101 @@ bits counted by a clock 1% fast
+\htmlClass{new}{\text{one bit too many}} @@ nothing on the wire corrects it
+  </pre>
+  <p data-pid="46a457">The cure is to give the receiver a change to lock to. From here on, a <i>half-cell code</i> sends each bit as two halves with a change in the middle: low then high for 1, high then low for 0. The receiver resets its count at every middle change, so no run of bits, however long, can drift it. The price is up to two changes a bit instead of one, so by 39c3 the wire must pass twice the frequency for the same bits a second.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s bits in halves">
+1\,1\,0\,1 \to \text{LH LH HL LH} @@ a change in every middle
+1000 \text{ bits/s} \to 2000 \text{ halves/s} @@ twice the changes
+\htmlClass{new}{\text{drift reset at every bit}} @@ 
+  </pre>
+  <p data-pid="d583cb">Half-cell technique: <b>a receiver with no clock wire keeps time from the changes on the line, so a line code must promise a change at least every few bits; the half-cell code promises one in every bit, at the cost of doubling the rate of changes the wire must carry.</b> A plain two-level code promises nothing. Between the two sit codes that limit the longest run without doubling the changes, which 39comp182 builds.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp18.1.1</span><span class="ph understand">understand</span>Why does a receiver with no clock wire need changes on the line, and what does a code with a change in every bit cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp182">
+  <h2 class="sthead"><span class="stno">39comp182</span>Blocks Chosen for Balance</h2>
+  <p data-pid="8e9a22">Joy’s camera sends pictures down a fibre to a recorder. At that speed doubling the changes is too dear, so each byte is sent as a word of ten bits chosen from a list. Ten bits make 1024 words and a byte needs only 256, so the list keeps only words with short runs and nearly as many 1s as 0s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: counting the good words">
+2^{10} = 1024 @@ all ten-bit words
+\tbinom{10}{5} = 252 < 256 @@ five 1s and five 0s (4k13)
+\tbinom{10}{4} = \tbinom{10}{6} = 210 @@ one step off balance either way
+\htmlClass{new}{10 \div 8 = 1.25} @@ a quarter more bits
+  </pre>
+  <p data-pid="44fd6b">Balanced words alone fall four short. So some bytes get two words, one with six 1s and one with four. From here on, the <i>running lean</i> is the count of 1s sent so far less the count of 0s. The sender picks the heavy word when the lean is low and the light one when it is high, so at the end of every word the lean takes one of only two values, and the wire carries no steady push one way. The list also leaves out every word that would let more than five bits alike run in a row, so a change comes at least every five bits.</p>
+  <p data-pid="5f9d87">A few spare words that no run of data words can spell mark where words begin. A receiver that has lost its place slides along the bits until it meets one, and from then on cuts the stream every ten bits.</p>
+  <p data-pid="194004">Balanced-block technique: <b>send each block of m bits as one of the longer n-bit words that have short runs and as many 1s as 0s, or nearly; where balanced words run short, give a block a heavy word and a light one and choose by the running lean, so the lean stays near zero and a change comes within every few bits; spare words no data can spell mark the word edges.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp18.2.1</span><span class="ph understand">understand</span>Why must a block code that keeps ones and zeros in balance sometimes give one block two words, and how does the sender choose between them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp183">
+  <h2 class="sthead"><span class="stno">39comp183</span>Four Levels, and Three</h2>
+  <p data-pid="9eef98">Claire’s house is joined to the exchange by an old copper pair that passes only low frequencies. By 39c3 the pair carries at most 2B free values a second, and with M levels to choose from, 2B log₂ M bits. So the line sends four levels, and two bits ride on each pulse.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>bits</th><th>level</th><th>bits</th><th>level</th></tr>
+    <tr><th>10</th><td>+3</td><th>01</th><td>−1</td></tr>
+    <tr><th>11</th><td>+1</td><th>00</th><td>−3</td></tr>
+  </table></div>
+  <p data-pid="752fe1">Read from the top level down, the labels run 10, 11, 01, 00: neighbours differ in one bit, 9comp41’s one-bit-at-a-time count. Noise that pushes a pulse one level over, read against the thresholds between levels as in 39b4, costs one bit, not two.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s line">
+\log_2 4 = 2 @@ bits a pulse
+80\,000 \times 2 = 160\,000 @@ pulses a second, bits a second
+\htmlClass{new}{\text{the same bits, half the changes}} @@ 
+  </pre>
+  <p data-pid="fda551">A three-level code saves in another way. Its levels run round in a cycle, 0, +, 0, −, and each 1 steps one place round the cycle while each 0 stays put. Even a run of 1s takes four bits to go round once, so the wire’s fastest swing is a quarter of the bit rate.</p>
+  <p data-pid="cc4a1a">Many-level technique: <b>with M levels a pulse carries log₂ M bits, so the same bits a second need fewer changes; label the levels so neighbours differ in one bit and the commonest misreading costs one bit; a cycle of levels stepped only by 1s brings the fastest swing down to a quarter of the bit rate.</b> More levels under the same top voltage sit closer together, so noise misreads them more often (39b4); 35comp5 counts that price for waves.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp18.3.1</span><span class="ph understand">understand</span>Why do more levels on each pulse let a narrow wire carry more bits, and what do they cost in misreadings?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp184">
+  <h2 class="sthead"><span class="stno">39comp184</span>A Run of Zeros Swapped for a Broken Rule</h2>
+  <p data-pid="985950">Randy’s office line sends each 1 as a pulse and each 0 as no pulse, and the pulses take turns, plus then minus, so their running sum stays at 0 or 1 and nothing steady builds up. A long run of 0s, though, is silence, and the receiver loses time.</p>
+  <p data-pid="8a472f">The fix breaks the line’s own rule on purpose. Every run of four 0s is swapped for a short pattern ending in a pulse of the same sign as the pulse before it, which taking turns never allows. From here on, that pulse is a <i>marked break</i>. A receiver that sees two pulses of one sign in a row knows the second is a marked break, and writes its four places back as 0s.</p>
+  <p data-pid="afc1de">Marked breaks must take turns too, or they would build a steady push. So when an odd number of pulses has gone by since the last break, the swap is three silences and the break; when an even number has, it is one ordinary pulse, two silences and the break, which matches that ordinary pulse’s sign.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s bits, runs of four 0s swapped">
+1\ \ 0000\ \ 1\ \ 0000\ \ 1 @@ the bits
++\ \ 000{+}\ \ -\ \ 000{-}\ \ + @@ each run ends in a break
+\text{sum: } 1, 1, 1, 1, 2, 1, 1, 1, 1, 0, 1 @@ stays near 0
+\htmlClass{new}{\text{breaks: } +, -} @@ the breaks take turns
+  </pre>
+  <p data-pid="d39734">Marked-break technique: <b>on a line whose pulses take turns in sign, swap every long run of 0s for a fixed pattern holding a pulse that breaks the taking-turns rule; the receiver spots the break and restores the 0s, and choosing the pattern by the count of pulses since the last break makes the breaks take turns as well, so the running sum stays near 0.</b> One older line swaps runs of eight 0s for a pattern with two breaks in it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp18.4.1</span><span class="ph understand">understand</span>How does a receiver tell a swapped run of zeros from real data, and why must the swaps be chosen so that the deliberate breaks take turns?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp185">
+  <h2 class="sthead"><span class="stno">39comp185</span>A Flag That Data Never Spells</h2>
+  <p data-pid="0d6dec">Jean’s weather station sends frames of any length, and the receiver must know where each starts and stops. Every frame begins and ends with the flag 0111 1110: six 1s between two 0s. Data could spell the flag by chance, so after any five 1s in a row of data the sender slips in a 0. The receiver drops every 0 that follows five 1s, and six 1s in a row can only be a flag.</p>
+  <pre class="lines" data-k="ember" data-label="this page: stuffing Jean’s data">
+\text{data: } 0\,11111\,11111\,0 @@ ten 1s in a row
+\text{sent: } 0\,11111\,\htmlClass{new}{0}\,11111\,\htmlClass{new}{0}\,0 @@ a 0 after each five 1s
+\htmlClass{new}{\text{never six 1s inside}} @@ the flag shows only at the edges
+  </pre>
+  <p data-pid="73c525">20auto1’s spacer bits do a near job for the clock; here the slipped 0 guards the flag, and it breaks long runs of 1s for the receiver’s timing as well. The cost depends on the data: nothing when 1s never run to five, and one bit for every five at worst, when the data is all 1s.</p>
+  <p data-pid="0f16f8">Flag-stuffing technique: <b>mark frame edges with a flag whose run is one longer than the data may hold, and after every run in the data one short of that, slip in the opposite bit; the receiver removes each slipped bit, so the flag can appear only at an edge, at a cost of at most one bit per run of the stuffed length.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp18.5.1</span><span class="ph understand">understand</span>Why can a stuffed flag never appear inside a frame, and how does the receiver know which bits to drop?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp186">
+  <h2 class="sthead"><span class="stno">39comp186</span>Zero Bytes Replaced by Distances</h2>
+  <p data-pid="8e7038">Sarah’s sensor sends whole bytes down a serial wire, and she wants the byte 0 to mean only “the frame ends here”. Instead of stuffing, each 0 in the data is replaced by a count of how many places on the next 0 lies, and one more count at the front says where the first 0 was.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s four bytes">
+\text{data: } 17\ \ 34\ \ 0\ \ 51 @@ 
+\text{sent: } \htmlClass{new}{3}\ \ 17\ \ 34\ \ \htmlClass{new}{2}\ \ 51\ \ 0 @@ each count points on
+3 \to 17,\ 34,\ \text{then a } 0 @@ copy two, put back the zero
+2 \to 51,\ \text{then the end} @@ the last 0 marks the frame’s end
+  </pre>
+  <p data-pid="07f042">From here on, a <i>distance byte</i> says how many places on the next 0 lies; the reader copies the bytes between and writes a 0 where the distance byte stood. A byte holds at most 255, so a stretch of 254 bytes with no 0 gets the distance 255, which means “no 0 here, carry on”.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the worst case">
+1000 \text{ bytes, no zeros} @@ 
+1000 \div 254 = 3 \text{ r } 238 \to 4 @@ distance bytes, rounded up
+\htmlClass{new}{1000 + 4 + 1 = 1005} @@ with the end mark
+  </pre>
+  <p data-pid="0ab9dc">Distance-byte technique: <b>to free one byte value for marking frame ends, replace each place that value appears in the data by the distance to the next, with one distance at the front; the receiver follows the distances and puts the value back; the cost is one byte, plus one for each further run of 254 bytes without the value, however the data falls.</b> Bit stuffing’s cost depends on the data; this one is fixed within one byte in 254, which is what a buffer of fixed size needs.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp18.6.1</span><span class="ph understand">understand</span>How does replacing one byte value by distances free that value to mark frame ends, and why is the cost bounded whatever the data?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp187">
+  <h2 class="sthead"><span class="stno">39comp187</span>Words With a Fixed Count of Ones</h2>
+  <p data-pid="6e2613">Mike’s light gate sends bits as flashes along a fibre. A fading lamp or a speck of dust can lose a flash but never make one, so every error turns a 1 into a 0. From here on, an error that moves bits one way only is a <i>one-way error</i>.</p>
+  <p data-pid="3a1a09">4comp63’s two-of-five code already shows one misread bar. Against one-way errors a fixed count of 1s does more: any number of lost flashes in one word lowers its count, so every such error shows. When the words must carry free data, not a short list, add a check field instead: the number of 0s in the data, written in twos.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a byte and its count of 0s">
+\text{data: } 1011\,0100 @@ four 0s
+\text{sent: } 1011\,0100\ \ \htmlClass{new}{0100} @@ the count, in four bits
+\text{two flashes lost: } 1001\,0000 @@ six 0s now
+\htmlClass{new}{\text{field reads at most } 4 \ne 6} @@ the error shows
+  </pre>
+  <p data-pid="abe17e">Lost flashes in the data can only raise its count of 0s, and lost flashes in the field can only lower the number it holds, so no one-way error can bring the two back into agreement. Zero-count technique: <b>a word with a fixed number of 1s, or data followed by the count of its 0s in twos, shows every one-way error, however many bits it moves; the count for k data bits needs log₂(k + 1) bits, rounded up.</b> Flips both ways can cancel in a count; 9comp4 builds codes for those.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp18.7.1</span><span class="ph understand">understand</span>Why does a count of zeros catch any number of errors that move bits only one way, and why would it fail if bits could move both ways?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp188">
+  <h2 class="sthead"><span class="stno">39comp188</span>A Decimal Digit in Four Bits</h2>
+  <p data-pid="6e1517">Evita’s till shows decimal digits, so it keeps each digit in its own four bits rather than the whole amount in twos: 47 is 0100 0111. Four bits make 16 patterns and only ten are used. Which ten is a choice, and a good choice makes some jobs free.</p>
+  <p data-pid="4cefa7">From here on, a <i>shifted digit</i> is a digit d kept as the four bits of d + 3. Turning over every bit of a four-bit pattern x gives 15 − x, as in 39i4, and turning over d + 3 gives 12 − d, which is the shifted form of 9 − d. So the nines’ complement, the step a till uses to subtract, is a bit flip.</p>
+  <pre class="lines" data-k="ember" data-label="this page: shifted digits">
+2 \to 0101,\ \ 7 \to 1010 @@ each kept as d + 3
+15 - (d + 3) = (9 - d) + 3 @@ every bit turned over
+(a + 3) + (b + 3) = (a + b) + 6 @@ adding two shifted digits
+\htmlClass{new}{\text{carry out} \iff a + b \geq 10} @@ since a + b + 6 ≥ 16
+  </pre>
+  <p data-pid="fda0a3">An older machine kept each digit in seven lamps: one of two, worth 0 or 5, and one of five, worth 0 to 4. Every digit lights exactly two, so a lamp that fails on or off shows, the two-of-five idea again.</p>
+  <p data-pid="47e0dc">Digit-code technique: <b>keep each decimal digit in its own group of bits, and choose which patterns stand for the digits to buy jobs: kept as itself plus three, a digit turned over bit by bit gives nine less the digit, and a carry falls out exactly at ten; kept as one mark among two and one among five, every digit has two marks and a single fault shows.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp18.8.1</span><span class="ph understand">understand</span>What does keeping each decimal digit as itself plus three buy, and why does that make the nines’ complement a bit flip?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp189">
+  <h2 class="sthead"><span class="stno">39comp189</span>Tag, Length, Value</h2>
+  <p data-pid="3549df">Jean’s library card holds a record: her member number and her name. The reader may be older than the card and meet fields it has never seen, and it must skip them. So every field is written in three parts: a tag saying what it is, a length saying how many bytes follow, and the value.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s record, in bytes">
+2\ \ 2\ \ 1\ \ 44 @@ whole number, 2 bytes, 300
+12\ \ 4\ \ 74\ \ 101\ \ 97\ \ 110 @@ text, 4 bytes, J e a n
+\htmlClass{new}{48\ \ 10\ \ \ldots} @@ a record, 10 bytes inside
+  </pre>
+  <p data-pid="64820a">The record is itself a field whose value is two fields, so records nest as deep as needed. A reader that meets a tag it does not know reads the length and jumps that many bytes. A length below 128 takes one byte. A longer one is written in base 256 (4i8), behind a byte of 128 plus the number of length bytes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a long length">
+300 = 1 \times 256 + 44 @@ base 256
+\htmlClass{new}{300 \to 130\ \ 1\ \ 44} @@ 128 + 2: two length bytes follow
+  </pre>
+  <p data-pid="dbb243">Tag-length-value technique: <b>write every field as a tag, a length and a value, and a record as a field whose value is its fields; a reader can then skip any field it does not know by its length, and records nest to any depth; lengths under 128 take one byte, longer ones a count byte above 128 and the length in base 256.</b> Tag numbers past 30 run on in base 128 digits, the top bit of each byte saying “more follows”. A strict form allows only the shortest spelling, so one record has one set of bytes, which a signature needs.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp18.9.1</span><span class="ph understand">understand</span>How does a reader skip a field it does not understand, and why must a long length say how many bytes the length itself takes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp1810">
+  <h2 class="sthead"><span class="stno">39comp1810</span>A Long Message in Small Frames</h2>
+  <p data-pid="33ea2a">Terry’s workshop tool reads a record of 100 bytes from a car’s engine computer. The car’s bus carries at most 8 bytes in a frame (20auto1), so the record travels in pieces.</p>
+  <p data-pid="2a90d2">The first frame gives the whole length in its first two bytes and carries 6 bytes of data. The receiver answers with a go-ahead frame: how many frames to send before waiting again, and the least gap to leave between them. Then come consecutive frames, each with one byte holding a running number, 1 to 15 and round again to 0, and 7 bytes of data. A lost or doubled frame breaks the run of numbers and shows. The length field has 12 bits, so a message tops out at 4095 bytes; one of 7 bytes or fewer goes in a single frame.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a hundred bytes">
+100 - 6 = 94 @@ left after the first frame
+94 \div 7 = 13 \text{ r } 3 \to 14 @@ consecutive frames
+1 + 14 = 15 @@ frames from the sender
+\text{blocks of 4: } 4, 4, 4, 2 @@ a go-ahead before each
+\htmlClass{new}{4 \text{ go-aheads},\ 3 + 3 + 3 + 1 = 10 \text{ gaps}} @@ gaps only inside a block
+  </pre>
+  <p data-pid="38f496">With a least gap of 5 ms, the gaps alone take 50 ms, and to that add the frames’ own time on the wire and four waits for a go-ahead. The receiver sets the block and the gap because it knows how fast it can empty its buffer; a block size of 0 means “send the rest without stopping”.</p>
+  <p data-pid="6f6a49">Go-ahead technique: <b>send a long message as a first frame carrying the total length, then numbered frames in blocks, each block started by the receiver’s go-ahead naming the block size and least gap; over frames of 8 bytes, n bytes take 1 + (n − 6) ÷ 7 frames, rounded up, and the time is the frames, the gaps inside blocks and one wait for each go-ahead.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp18.10.1</span><span class="ph understand">understand</span>Why does the receiver, not the sender, set the block size and the gap between frames, and how is the count of frames found for a message of any length?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp1811">
+  <h2 class="sthead"><span class="stno">39comp1811</span>Moves to Watch Out For</h2>
+  <p data-pid="3ccfab">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{half-cell code: same bits, same wire}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it needs up to twice the changes a second, so twice the frequency (39comp181)
+\text{four levels: twice the bits, free}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the levels sit closer, so noise misreads them more often (39comp183)
+\text{two pulses of one sign} \Rightarrow \text{fault}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; on a swapped line it is a marked break standing for 0s (39comp184)
+\text{stuffing costs a fifth, always}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the cost depends on the data; a fifth is the worst, and distance bytes fix it near one in 254 (39comp186)
+\text{a count of 1s catches any flips}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only one-way ones; a flip each way leaves the count alone (39comp187)
+\text{length } 300 \to \text{one byte}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a byte holds at most 255; past 127 a count byte and base 256 digits are needed (39comp189)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp18.11.1</span><span class="ph understand">understand</span>Which move above trusts a count of ones against flips in both directions, and what kind of error does such a count really catch?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">39·comp18.12.1</span><span class="tagq">do</span>Write a short run of bits in the half-cell code and in the marked-break code, and mark every place where the receiver can reset its clock in each.</div>
+  <div class="chq"><span class="chid">39·comp18.12.2</span><span class="tagq">make</span>Make a frame format of your own with a flag and stuffing, and work out its worst cost for a frame of any length.</div>
+  <div class="chq"><span class="chid">39·comp18.12.3</span><span class="tagq">converse</span>A stuffed frame never holds the flag. Is every stream that avoids the flag the stuffed form of some data? Say which streams a receiver should reject, and why.</div>
+  <div class="chq"><span class="chid">39·comp18.12.4</span><span class="tagq">edge</span>Find the data that makes a distance-byte frame longest and the data that makes it shortest, and say how long each is for a message of any length.</div>
+  <div class="chq"><span class="chid">39·comp18.12.5</span><span class="tagq">open</span>For most word lengths nobody knows the largest set of words with a fixed count of ones in which every two differ in at least a set number of places. Choose a small case, find as many words as you can, and say what would show that no more fit.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r39comp17.html">← 39·comp17 · how does software keep track of every version?</a><a href="r39comp19.html">39·comp19 · how do many parts share one wire? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="3d2fe8">A rule for turning bits into a wave is a <b>line code</b>; the plain two-level code is <b>non-return-to-zero</b> (NRZ), and the half-cell code is <b>Manchester code</b>, also <b>phase encoding</b>. Recovering time from the changes is <b>clock recovery</b>, and a cap on the longest run is a <b>run-length limit</b>. The balanced-block code is <b>8b/10b</b>; the running lean is the <b>running disparity</b>, a heavy and a light word for one block make a <b>paired disparity code</b>, and the spare words are <b>commas</b>. Kin codes are <b>4B3T</b>, four bits in three three-level pulses, and <b>transition-minimized differential signaling</b> (TMDS), which sends a word or its turnover to cut changes and keep balance. The four-level code is <b>2B1Q</b> and the three-level cycle <b>MLT-3</b>. Pulses taking turns are <b>alternate mark inversion</b> (AMI), or <b>bipolar</b> coding, and a marked break is a <b>bipolar violation</b>; swapping four 0s is <b>HDB3</b>, eight 0s <b>B8ZS</b>, with <b>B3ZS</b> and <b>B6ZS</b> its cousins, and the <b>hybrid ternary code</b> another way to keep the sum near zero. The flag and slipped bits are <b>bit stuffing</b> with the <b>HDLC flag</b>; distance bytes are <b>consistent overhead byte stuffing</b> (COBS). One-way errors are <b>unidirectional</b> or <b>asymmetric errors</b>; a fixed count of 1s is a <b>constant-weight code</b> or <b>m-of-n code</b>, and the count of 0s is a <b>Berger code</b>. A digit in four bits is <b>binary-coded decimal</b> (BCD); the shifted digit is <b>excess-3</b>, also the <b>Stibitz code</b>; the seven lamps are <b>bi-quinary</b> coding. Tag, length and value is <b>TLV</b> or <b>type-length-value</b>; the byte rules are the <b>Basic Encoding Rules</b> of <b>X.690</b>, the strict form the <b>Distinguished Encoding Rules</b> (DER), and the form with long keys used for video data is <b>KLV</b>. Frames on a go-ahead are <b>ISO 15765-2</b>, or <b>ISO-TP</b>: a <b>single frame</b>, a <b>first frame</b>, <b>consecutive frames</b> and a <b>flow control</b> frame carrying the <b>block size</b> and the least gap, <b>STmin</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="e0d2a9">G. E. Thomas is credited with the half-cell code, used on the Manchester Mark 1 computer’s drum in 1949. IBM’s SDLC of the 1970s brought the stuffed flag, and HDLC made it a standard. Al Widmer and Peter Franaszek of IBM published 8b/10b in 1983. AMI and later B8ZS ran on the T1 lines of the United States, and HDB3 on the European E1 lines. 2B1Q was set for the digital telephone line in the late 1980s, and MLT-3 for 100-megabit Ethernet over copper in 1995. Stuart Cheshire and Mary Baker published COBS in 1997. J. M. Berger gave his count code in 1961. George Stibitz used the shifted digit in his relay calculators of the late 1930s, and the IBM 650 of 1953 kept its digits in bi-quinary. The tag, length and value rules came with ASN.1 in the 1980s, and ISO 15765-2 was first published in 2004.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

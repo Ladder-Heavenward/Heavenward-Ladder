@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>49·comp11 · How Do You Test What a Sentence’s Tree Looks Like?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r49comp10.html">← 49·comp10 what do slips, games and accents reveal about sounds?</a><a href="r49comp12.html">next: 49·comp12 how can meaning be tested word by word? →</a></p>
+  <div class="tags"><span class="tag vcls">theory of computing</span><span class="tag comp">49·comp11 · computing</span></div>
+  <h1>How Do You Test What a Sentence’s Tree Looks Like?</h1>
+  <p data-pid="ae330c">How do you test what a sentence’s tree looks like? 49e found groups by the swap test and drew them as a tree. A tree cannot be seen, so every other way of poking a sentence is a further test of it. Draw it on a base line and see what hangs from what. Leave words out and see which runs can be left. Move a question word to the front and see where it may come from. Ask which words a “himself” may point at. Each answer follows the tree’s shape and not the order of the words. Then two tools for building: languages that chain verbs with a mark for “same doer” or “new doer”, and words written as bundles of features that merge, so that “dogs barks” fails with no extra rule. This page uses 49e’s groups and trees, 49a’s waits, 49f’s gaps, 49h4’s pointing words and 41logic6’s matching.</p>
+  <p class="gesture" data-pid="8d8c63">A claim about a tree is a claim about what may be done to the sentence. Leave out a run, move a word, point a “himself”: the sentence stays whole only when the run is a group, or the gap is in reach, or the pointer sits below its target. So test the tree by trying the move. Every refusal is as much evidence as every success.</p>
+</header>
+
+<section class="class step" data-step="49comp111">
+  <h2 class="sthead"><span class="stno">49comp111</span>A Sentence on a Base Line</h2>
+  <p data-pid="b69329">Claire’s teacher has her draw “Joy’s old dog chased the grey cat by the gate” on a line. Doer, verb and thing done to go on a flat base line, split by upright strokes: dog, chased, cat. Every other word hangs on a slanted line below the word it changes. “Joy’s” and “old” hang below “dog”; “the” and “grey” below “cat”. “By” hangs on a slant, with “gate” on a flat line from it, and “the” below “gate”.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>word</th><th>where it goes</th></tr>
+    <tr><th>dog, chased, cat</th><td>the base line: doer | verb | thing done to</td></tr>
+    <tr><th>Joy’s, old</th><td>slants below dog</td></tr>
+    <tr><th>the, grey</th><td>slants below cat</td></tr>
+    <tr><th>by the gate</th><td>a slant for by, a flat line for gate, below cat or below chased</td></tr>
+  </table></div>
+  <p data-pid="0a8fc0">Where “by the gate” hangs is the choice of 49e2’s two trees: below “cat” the cat is by the gate, below “chased” the chasing was. The drawing must pick one, so a sentence with two trees has two drawings. With a verb like “is”, the word after it describes the doer, and it goes on the base line after a stroke that leans back: Finn | is \ wet.</p>
+  <p data-pid="a4ce0c">Base-line technique: <b>put the doer, the verb and the thing done to on a base line, and hang every other word on a slant below the word it changes, a little linking word on a slant with its noun on a flat line from it; the drawing shows what changes what, so each word’s group can be read off as the word and all that hangs below it, but it drops the order of the words.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp11.1.1</span><span class="ph understand">understand</span>What goes on the base line, where does every other word go, and what does the drawing show and lose?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49comp112">
+  <h2 class="sthead"><span class="stno">49comp112</span>What May Be Left Out</h2>
+  <p data-pid="1cc7fb">Sarah says: “Someone fed Finn, but I do not know who.” Mike says: “Jean will wash the car, and Terry will too.” Neither finished a sentence, and both were understood. “Who” stands for “who fed Finn”; “will too” stands for “will wash the car too”. A listener recovers the missing words from the clause before.</p>
+  <p data-pid="469814">From here on, a run is <i>left out</i> when it is unsaid and recovered whole from a nearby clause. What may be left out is a test of the tree. After “will”, “wash the car” may go but “wash” alone may not: “Terry will the car too” is not whole. So “wash the car” is a group (49e1), the verb with the thing done to, as 49f4 found. Shared pieces at the end work the same way: “Joy painted, and Sarah framed, the picture of the harbour” shares the group “the picture of the harbour”.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what is left out, and recovered">
+\text{who } [\text{fed Finn}] @@ a whole clause after who
+\text{will } [\text{wash the car}] \text{ too} @@ verb and thing done to
+\text{the dog } [\text{that is}] \text{ by the gate} @@ that is may go
+\htmlClass{new}{\text{the horse } [\text{that was}] \text{ raced past the barn fell}} @@ a wait not seen
+  </pre>
+  <p data-pid="2435ad">Two little words, “that is” or “that was”, may also go after a noun. “The horse raced past the barn fell” is whole, read as “the horse that was raced past the barn fell”. A listener first takes “raced” as the main verb, closes 49a’s waits, and is left holding “fell”. The left-out words hid the wait that made the sentence whole.</p>
+  <p data-pid="f78275">Leaving-out technique: <b>a run may be left out only when it can be recovered whole from a nearby clause, and what is left out is a group of the tree; so try leaving out a run, and if the sentence stays whole and means the same, the run is a group, and if it does not, that is evidence the run is no group.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp11.2.1</span><span class="ph understand">understand</span>What must be true of a run for it to be left out and recovered, and how does that test the tree?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49comp113">
+  <h2 class="sthead"><span class="stno">49comp113</span>Where a Question Word Comes From</h2>
+  <p data-pid="dca0b2">Mike bought the bike. Ask about the bike and the question word stands at the front, with a gap where the answer would go: “What did Mike buy?” The gap can be deep: “What did Jean say that Mike bought?”, and deeper still, one “that” clause inside another, as in 49e3.</p>
+  <p data-pid="918977">Some gaps are out of reach. From “Jean met the man who bought the bike” no question asks for the bike: “What did Jean meet the man who bought?” is not whole. From “Mike bought the bike and the bell”, “What did Mike buy the bike and?” is not whole. The meaning of each is plain, so the refusal comes from the tree.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one gap, in reach or not">
+\text{what did Mike buy } \_ @@ in reach
+\text{what did Jean say [that Mike bought } \_] @@ through a that clause
+\text{what did Jean meet [the man [who bought } \_]] @@ not whole
+\htmlClass{new}{\text{what did Mike buy [the bike and } \_]} @@ not whole
+  </pre>
+  <p data-pid="d27dd1">From here on, a <i>closed group</i> is a group from which no question word may take a gap. Two kinds are closed in English: a clause that hangs on a noun, as “who bought the bike” hangs on “the man”, and one half of an “and”. Each is named by a shape in the tree, not by a run of words.</p>
+  <p data-pid="f970f3">Question-word technique: <b>a question word at the front is linked to exactly one gap where its answer would stand; the link may pass down through any number of “that” clauses, but not into a closed group, such as a clause hanging on a noun or one half of an “and”; so a gap that is out of reach shows a closed group in the tree.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp11.3.1</span><span class="ph understand">understand</span>Where is the gap that a question word at the front is linked to, and what kinds of group may the link not enter?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49comp114">
+  <h2 class="sthead"><span class="stno">49comp114</span>Who a Self Word Can Point At</h2>
+  <p data-pid="2c4a49">“Mike’s brother praised himself.” Who was praised? Only the brother, never Mike, though both are named before “himself”. “Terry said that Mike praised himself”: only Mike, never Terry. “Mike praised him”: anyone but Mike. These are 49h4’s pointing words, and the tree decides where they may point.</p>
+  <p data-pid="ab3e0a">From here on, a group A <i>overlooks</i> a group B when the smallest group bigger than A that holds A also holds B, and A does not hold B. In [[Mike’s brother] [praised himself]], the smallest group above “Mike’s brother” is the whole sentence, which holds “himself”; the smallest group above “Mike’s” is “Mike’s brother”, which does not. A <i>clause</i> is a sentence, whole or inside another (49e4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: three rules, three sentences">
+\text{self word: pointed at by an overlooker} @@ in its own clause
+\text{him, her: not by an overlooker} @@ in its own clause
+\text{a name: by no overlooker at all} @@ 
+\htmlClass{new}{\text{he said that Mike won: he is not Mike}} @@ he overlooks Mike
+  </pre>
+  <p data-pid="40a270">The rules are about overlooking and not about order. “Mike’s” comes before “himself” and is still ruled out, because it does not overlook it. So the readings a self word allows are read off the tree alone, and a sentence whose readings break the rules has a different tree from the one supposed.</p>
+  <p data-pid="1a0f86">Self-word technique: <b>a self word must point at a group that overlooks it within its own clause; a plain pointing word such as him must not point at such a group; and a name must not be pointed at by any group that overlooks it; so the possible readings of every pointing word follow from the shape of the tree alone.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp11.4.1</span><span class="ph understand">understand</span>What does it mean for one group to overlook another, and which groups may a self word, a plain pointing word and a name be linked to?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49comp115">
+  <h2 class="sthead"><span class="stno">49comp115</span>Who Did What Along a Chain</h2>
+  <p data-pid="0d7e3c">Many languages tell a story as one long chain of verbs with no word for he or she. Instead each verb but the last carries a mark: “same” when the next verb has the same doer, “new” when it does not. Glossed in English, a chain runs: Joy come-same sit-new Finn bark-same run off.</p>
+  <pre class="lines" data-k="ember" data-label="this page: tracking the doer">
+\text{come: Joy} @@ named
+\text{sit: Joy} @@ same: copied
+\text{bark: Finn} @@ new: named
+\htmlClass{new}{\text{run off: Finn}} @@ same: copied
+  </pre>
+  <p data-pid="e0fad5">Number the verbs and write dᵢ for the doer of verb i. “Same” on verb i says dᵢ₊₁ = dᵢ; “new” says dᵢ₊₁ ≠ dᵢ. With only two people in the story, “new” fixes the doer; with three, it leaves two choices, and a name or the story must settle it. Other languages chain verbs in one clause with one doer and no linking word, “Mike take knife cut bread”, and English chains a verb in “-ing” to the doer of the main verb: “opening the door, Joy saw Finn”. Break that and the sentence says something else: “walking home, the rain began” has the rain walking.</p>
+  <p data-pid="5728ec">Chain technique: <b>along a chain of verbs, keep a list of doers: a “same” mark copies the doer to the next verb, a “new” mark changes it, and a verb with no mark of its own, as in a one-clause chain or an “-ing” form, takes the doer of the verb it hangs on; “new” fixes the doer only when two people are in play.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp11.5.1</span><span class="ph understand">understand</span>How is the doer of each verb tracked along a chain of verbs marked same or new, and when does a new mark fail to fix the doer?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49comp116">
+  <h2 class="sthead"><span class="stno">49comp116</span>Words as Bundles That Merge</h2>
+  <p data-pid="7617b8">Randy writes rules for English. “The dog barks” and “the dogs bark” are whole; “the dogs barks” is not. “The sheep barks” and “the sheep bark” are both whole. He could write a rule for each pair of noun and verb. Instead he writes each word as a bundle of features, each with one value, and lets the bundles merge.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four merges">
+\text{dog}: [\text{number: one}] \sqcup \text{barks wants } [\text{number: one}] @@ agree
+\text{dogs}: [\text{number: many}] \sqcup [\text{number: one}] @@ clash: fails
+\text{sheep}: [\ ] \sqcup [\text{number: one}] = [\text{number: one}] @@ filled in
+\htmlClass{new}{\text{sheep}: [\ ] \sqcup [\text{number: many}] = [\text{number: many}]} @@ both whole
+  </pre>
+  <p data-pid="41d2ae">From here on, a <i>bundle</i> is a set of features with one value each, a value may itself be a bundle, and the <i>merge</i> of two bundles holds every feature of both, failing if one feature has two different values. That is 41logic6’s match with features for marks and a missing value for a placeholder. A verb’s bundle says what its doer’s bundle must merge with, so 49f2’s verb mark that matches a noun needs no rule of its own. A group takes the bundle of its main word: “the old dog” is [kind: noun, number: one].</p>
+  <p data-pid="e2085c">Merge technique: <b>write each word as a bundle of features, let each word state in its bundle what its neighbours must merge with, and build a group by merging, failing on any feature given two values; a group carries its main word’s bundle, so agreement and the filling in of unmarked words come from the merges and need no extra rules.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp11.6.1</span><span class="ph understand">understand</span>What is a merge of two bundles, when does it fail, and why does agreement between a verb and its doer need no rule of its own?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49comp117">
+  <h2 class="sthead"><span class="stno">49comp117</span>Moves to Watch Out For</h2>
+  <p data-pid="764b06">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{draw a two-tree sentence once}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each tree has its own drawing (49comp111)
+\text{leave out a verb and keep its thing done to}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; what is left out must be a whole group (49comp112)
+\text{a gap may sit anywhere after the verb}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; not inside a closed group (49comp113)
+\text{a self word may point at any earlier name}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; only at a group that overlooks it in its clause (49comp114)
+\text{new means the other one, always}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only when two people are in play (49comp115)
+\text{one rule for each noun and verb pair}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; merging bundles does it with none (49comp116)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp11.7.1</span><span class="ph understand">understand</span>Which move above lets a pointing word reach any earlier name, and what relation in the tree limits it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">49·comp11.8.1</span><span class="tagq">do</span>Draw a sentence of your own with two trees on a base line both ways, and say which drawing goes with which meaning.</div>
+  <div class="chq"><span class="chid">49·comp11.8.2</span><span class="tagq">make</span>Make a short story told as one chain of verbs marked same and new, with enough people in it that a new mark leaves a choice, and find the place where a name is needed.</div>
+  <div class="chq"><span class="chid">49·comp11.8.3</span><span class="tagq">converse</span>What may be left out is a group. Say whether every group may be left out, and find a group that may not.</div>
+  <div class="chq"><span class="chid">49·comp11.8.4</span><span class="tagq">edge</span>Find a sentence in which a self word seems to point at a group that does not overlook it, and say what tree would save the rule, or why the rule fails there.</div>
+  <div class="chq"><span class="chid">49·comp11.8.5</span><span class="tagq">open</span>Nobody agrees why some groups are closed to question words. Suggest a reason based on what a listener must hold open, and say what test would tell it from a rule about tree shapes.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r49comp10.html">← 49·comp10 · what do slips, games and accents reveal about sounds?</a><a href="r49comp12.html">49·comp12 · how can meaning be tested word by word? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="86632b">The base-line drawing is a <b>Reed-Kellogg sentence diagram</b>; doer, verb and thing done to are <b>subject</b>, <b>verb</b> and <b>direct object</b>, the word after “is” a <b>subject complement</b>. Leaving out is <b>ellipsis</b>; “who” standing for a clause is <b>sluicing</b>, “will too” <b>verb phrase ellipsis</b>, a shared end <b>right node raising</b>, dropping “that is” <b>whiz-deletion</b> and the result a <b>reduced relative clause</b>; the horse sentence is a <b>garden-path sentence</b>. A question word at the front is <b>wh-movement</b>, its gap a <b>trace</b>, and a closed group an <b>island</b>: the clause on a noun is the <b>complex noun phrase island</b>, the half of an “and” the <b>coordinate structure constraint</b>. Overlooking is <b>c-command</b>, a self word a <b>reflexive</b> or <b>anaphor</b>, him a <b>pronoun</b>, and the three rules are <b>binding</b> principles A, B and C. Marking same or new doer is <b>switch-reference</b>, a one-clause chain a <b>serial verb construction</b>, a verb form that hangs on another a <b>converb</b>, and the rain walking home a <b>dangling modifier</b>. Bundles are <b>feature structures</b>, merging is <b>unification</b>, and the main word of a group its <b>head</b>; grammars built this way are <b>unification grammars</b>, among them <b>generalised phrase structure grammar</b>, <b>head-driven phrase structure grammar</b> and <b>lexical functional grammar</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="25f71a">Alonzo Reed and Brainerd Kellogg published their diagrams in 1877. John Robert Ross named islands in 1967 and sluicing in 1969; Paul Postal named right node raising in 1974, and Thomas Bever gave the horse sentence in 1970. Tanya Reinhart defined c-command in 1976, and Noam Chomsky set out the binding principles in 1981. William Jacobsen named switch-reference in 1967, from Washo; Gustaf Ramstedt used the word converb in 1903. Martin Kay gave a unification grammar in 1979; Joan Bresnan and Ronald Kaplan gave lexical functional grammar in 1982; Gerald Gazdar, Ewan Klein, Geoffrey Pullum and Ivan Sag gave generalised phrase structure grammar in 1985; and Carl Pollard and Ivan Sag gave head-driven phrase structure grammar in 1987 and 1994.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

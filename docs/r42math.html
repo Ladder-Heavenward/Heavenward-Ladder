@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·math · Can You Win a Game Played on Dots and Lines?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42logi9.html">← 42·logi9 how good is a quick tour?</a><a href="r42math10.html">next: 42·math10 how is a graph drawn, built and covered? →</a></p>
+  <div class="tags"><span class="tag vcls">games and strategy</span><span class="tag math">42·math · mathematics</span></div>
+  <h1>Can You Win a Game Played on Dots and Lines?</h1>
+  <p data-pid="d3abed">Can you win a game played on dots and lines? Some pencil games end within a number of moves you can count before the first move; one always lasts the same number of moves, so the winner is fixed before play begins; one can never be drawn; one is won by the player who keeps two trees in hand; and in a chase, the chaser wins by making some quantity shrink, or the runner by keeping it from ever reaching zero. This page reads each with this rung’s counts: the flat count of 42d1, the trees of 42b, the six guests of 42j1, and a sum that settles beside a sum that wanders (22f).</p>
+  <p class="gesture" data-pid="8242d3">Look for a count the moves cannot escape: a stock each move spends, a total each move keeps, a colouring that must hold a triangle, a danger that a good reply never lets rise. If the count runs out, the game ends; if it is fixed, the length is fixed; if it can never reach its fatal value, the player who guards it wins.</p>
+</header>
+
+<section class="class step" data-step="42math1">
+  <h2 class="sthead"><span class="stno">42math1</span>Lives Run Out</h2>
+  <p data-pid="db93ca">Joy and Evita play Sprouts. They start with three dots on paper. A move draws a curve from a dot to a dot, or from a dot back to itself, crossing no curve and passing through no dot, and then puts a new dot somewhere on the new curve. No dot may have more than three curve ends at it. The player who cannot move loses.</p>
+  <p data-pid="3e4734">From here on, a dot’s <i>lives</i> are three less the curve ends at it. A fresh dot has three lives; a dot made on a curve already has two ends at it, so it has one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the lives in a game from n dots">
+\text{at the start: } 3n \text{ lives} @@ 
+\text{a move spends } 2,\ \text{its new dot brings } 1 @@ one life lost each move
+\text{the last new dot keeps its one life} @@ no move came after it
+\htmlClass{new}{\text{moves} \le 3n - 1} @@ three dots: at most 8
+  </pre>
+  <p data-pid="222216">So every game of Sprouts ends, and soon. The count does not say who wins: games from the same start run to different lengths, and the winner depends on the play. Who wins from small starts has been found by searching every line of play by machine; no rule is known for every start.</p>
+  <p data-pid="17c416">Lives technique: <b>if every move spends a fixed amount of a finite stock and the last move must leave some behind, the number of moves is at most the starting stock less what remains; a game of Sprouts from n dots ends within 3n − 1 moves.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math.1.1</span><span class="ph understand">understand</span>Why must a game in which every move spends a fixed amount of a finite stock end, and why can its length not reach the stock at the start?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math2">
+  <h2 class="sthead"><span class="stno">42math2</span>Faces Fix the Length</h2>
+  <p data-pid="ba41f0">Evita then teaches Joy Brussels sprouts. Each starting spot is a cross with four free arms. A move joins two free arms by a curve, crossing nothing, and draws a short bar across the curve: a new cross whose other two arms are free. The player who cannot move loses.</p>
+  <p data-pid="97fec0">A move uses two free arms and its bar adds two, so the free arms stay at 4n all game. At the end each face of the drawing holds exactly one free arm: two in one face could still be joined, and a face with none cannot occur. That last fact, and that the final drawing is in one piece, are held in trust here; a careful look at the arms round each face gives both. The flat count (42d1) then fixes the length.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a finished game, n crosses, m moves">
+V = n + m @@ one new cross per move
+E = 2m @@ each curve is cut in two by its bar
+F = 4n @@ one free arm in each face
+(n + m) - 2m + 4n = 2 @@ the flat count (42d1)
+\htmlClass{new}{m = 5n - 2} @@ every game, however played
+  </pre>
+  <p data-pid="f36240">With an odd number of crosses 5n − 2 is odd, so the first player makes the last move and wins; with an even number the second player wins. Nothing either player does can change it. The game looks like Sprouts and has no strategy at all.</p>
+  <p data-pid="f11ff5">Fixed-length technique: <b>when every move keeps a count unchanged and the end is pinned by how that count sits in the faces, the flat count V − E + F = 2 fixes the number of moves; Brussels sprouts from n crosses always lasts 5n − 2 moves, so the first player wins exactly when n is odd.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math.2.1</span><span class="ph understand">understand</span>How does the flat count fix the length of a game whose moves keep a count unchanged, and why does a fixed length settle the winner before the first move?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math3">
+  <h2 class="sthead"><span class="stno">42math3</span>A Game That Cannot Be Drawn</h2>
+  <p data-pid="571085">Sarah and Claire play Sim. Six dots are drawn, with all fifteen links between them faint. Sarah inks a faint link red, then Claire inks one blue, and so on. The first player to complete a triangle all in her own colour loses.</p>
+  <p data-pid="34b295">When all fifteen links are inked, the links of K₆ are coloured red and blue, and the six-guests technique (42j1) says some triangle has one colour. So someone has lost by then: Sim is never drawn. On five dots it can be: 42j1’s ring of five in one colour and star of five in the other has no one-colour triangle.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why Sim on six dots has a loser">
+15 \text{ links, all inked by the end} @@ 
+\text{a red and blue colouring of } K_6 @@ 
+\htmlClass{new}{\text{a one-colour triangle}} @@ six guests (42j1)
+  </pre>
+  <p data-pid="8f9a2d">Who loses with best play is another question. The first player inks eight links and the second seven, and a set of links with no triangle on six dots can hold nine (42j3), so the counts alone force no one. The answer, that the second player can always win, was found by searching the game by machine, using the turns and flips of the six dots (42l) to treat alike positions that differ only by relabelling.</p>
+  <p data-pid="dffba1">Party-game technique: <b>a game that colours the links of a complete graph, one link a turn, and loses on a one-colour group can never be drawn once the dots are at least the party number for that group; which player wins is a further question that the party number does not answer.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math.3.1</span><span class="ph understand">understand</span>Why can a game that colours the links of a complete graph and loses on a one-colour group never be drawn, and what does that fact leave unanswered?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math4">
+  <h2 class="sthead"><span class="stno">42math4</span>Two Trees in Hand</h2>
+  <p data-pid="8cd950">Terry and Mike play on a graph drawn in pencil. Mike, called Cut, moves first and rubs out one link a turn. Terry, called Short, inks one link a turn, and an inked link can no longer be rubbed out. Short wins if the inked links come to join every dot; Cut wins if the graph falls into two pieces.</p>
+  <p data-pid="3e7add">Short’s plan needs two spanning trees (42b3) with no link in common. Keep two spanning trees, T₁ and T₂, whose only shared links are inked. When Cut rubs out an uninked link e of T₁, the tree T₁ less e falls into two pieces. T₂ joins every dot, so some link f of T₂ crosses between the pieces. Short inks f, and T₁ less e plus f is again a spanning tree, sharing the inked f with T₂.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Short’s reply to one rubbing out">
+e \in T_1 \text{ rubbed out} @@ e is not inked, so not in T₂
+T_1 - e:\ \text{two pieces} @@ a tree less a link (42b2)
+f \in T_2 \text{ crosses between them} @@ T₂ is in one piece
+\htmlClass{new}{T_1 - e + f \text{ is a spanning tree}} @@ one piece, n − 1 links (42b2)
+  </pre>
+  <p data-pid="bb7bea">If Cut rubs out a link in neither tree, Short inks any link of a tree. Each round adds an inked link to the trees and none is ever lost, so in the end a whole tree is inked. On K₄, with six links, the paths 1, 2, 3, 4 and 3, 1, 4, 2 are two spanning trees with no link in common, so Short wins there. The other half, that without two such trees Cut wins, needs a count of how many trees a graph can hold apart, and is held in trust.</p>
+  <p data-pid="efd856">Two-trees technique: <b>in the game where one player inks links and the other rubs them out, the inker, moving second, can always join every dot when the graph holds two spanning trees with no link in common: after each rubbing out, ink a link of the other tree that rejoins the two pieces.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math.4.1</span><span class="ph understand">understand</span>How do two spanning trees with no shared link let the inking player answer every rubbing out, and why does the plan never run short of a reply?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math5">
+  <h2 class="sthead"><span class="stno">42math5</span>Danger That Never Rises</h2>
+  <p data-pid="7e4105">Jean and Randy play on a five by five board. Jean, the maker, wants a whole row, column or long diagonal of five; Randy, the blocker, only wants to stop her. Jean moves first, and each claims one square a turn.</p>
+  <p data-pid="8fa002">From here on, the <i>danger</i> of a line the blocker has not touched is one half to the power of the squares the maker still lacks in it; a line the blocker has touched has danger 0. The total danger starts at the sum, over the lines, of one half to the power of their length.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the blocker’s count">
+12 \text{ lines of } 5:\ 12 \cdot 2^{-5} = \tfrac{3}{8} @@ below one half
+\text{maker’s first square: total} < 1 @@ each danger at most doubles
+\text{blocker takes the square of most danger} @@ removes that much
+\text{maker’s next square adds at most as much} @@ its lines are a subset of the danger left
+\htmlClass{new}{\text{total stays below } 1} @@ a full line would be 1
+  </pre>
+  <p data-pid="bad866">The danger through a square is the sum of the dangers of the lines through it. The maker’s square doubles each of its lines’ dangers, adding the danger through it; the blocker’s square wipes out the danger through it. Since the blocker picked the largest, the maker’s next square cannot add more than the blocker just removed. A filled line would carry danger 1 alone, so the maker never fills one.</p>
+  <p data-pid="1910a2">Danger-sum technique: <b>in a game where one player claims cells to fill a winning set and the other claims cells to block, the blocker wins, even moving second, when the sum over the winning sets of one half to the power of their size is below one half: claiming the cell of most danger never lets the total rise, and a filled set alone would carry danger one.</b> The count does not run the other way: a danger sum above one half does not hand the maker a win.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math.5.1</span><span class="ph understand">understand</span>What is the danger of a winning set, and why does claiming the cell of most danger keep the maker from ever filling one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math6">
+  <h2 class="sthead"><span class="stno">42math6</span>One Chaser on a Tree</h2>
+  <p data-pid="172e53">Joy chases Terry round a park whose paths form a tree. They take turns; each may walk one path to the next junction, or stay put. Joy wins when she stands where Terry stands. She walks toward him along the one path between them (42b2).</p>
+  <p data-pid="acc860">From here on, the runner’s <i>branch</i> is the piece of the tree, with the chaser’s junction taken away, that holds the runner. Terry cannot leave his branch without passing Joy.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the branch shrinks">
+\text{chaser at } c,\ \text{steps to } c_1 \text{ toward the runner} @@ 
+\text{new branch} \subseteq \text{old branch} - c_1 @@ the runner is cut off from the rest
+\text{at least one dot fewer each round} @@ 
+\htmlClass{new}{\text{empty within } n \text{ rounds: caught}} @@ a falling measure (4l)
+  </pre>
+  <p data-pid="204bf1">On a ring of four or more junctions one chaser fails: the runner stays opposite. The graphs one chaser wins are exactly those that can be taken apart one dot at a time, each time removing a dot whose neighbours are all neighbours of one other dot; a tree’s end is such a dot. This is stated, and its proof held in trust. On a flat graph three chasers always suffice.</p>
+  <p data-pid="a4047e">Shrinking-branch technique: <b>to show a chaser wins, give a plan under which some whole-number count falls every round; on a tree, stepping toward the runner along the one path shrinks the runner’s branch, so one chaser always catches.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math.6.1</span><span class="ph understand">understand</span>What count falls every round when one chaser walks toward the runner on a tree, and why does that count fail on a ring?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math7">
+  <h2 class="sthead"><span class="stno">42math7</span>The Gap That Never Closes</h2>
+  <p data-pid="e3061d">Gomez the dog chases Murphy the cat inside a round fenced yard; both run at the same top speed, and both can turn at will. Gomez’s plan: always stay on the line from the centre through Murphy, and move out toward him. The gap shrinks, and it looks as if it must close. It need not.</p>
+  <p data-pid="0168a0">Murphy runs in stages. In stage i he runs for a time 1/i straight across the line from Gomez to him, on the side that does not take him farther from the centre. A point a time t along that run is at least √(d² + t²) from where Gomez stood, d being their gap, and Gomez covers only t. So Gomez cannot catch him within a stage.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Murphy’s distance r from the centre">
+r_{i}^2 \le r_{i-1}^2 + \tfrac{1}{i^2} @@ the run is square to the old line, not outward
+r^2 \le r_0^2 + \textstyle\sum 1/i^2 @@ that sum settles (22f)
+\text{time} = \textstyle\sum 1/i @@ that sum wanders (22f)
+\htmlClass{new}{\text{inside the yard, for all time}} @@ start near the centre, or scale the stages
+  </pre>
+  <p data-pid="7d0734">An endless chessboard version also once stood open: a flier jumps up to k king moves a turn, while a blocker seals one square a turn. A flier of one king move can be trapped; a flier of two moves or more escapes forever. Both halves are now proved (cellar).</p>
+  <p data-pid="fa4a71">Never-closing technique: <b>to show a runner escapes forever, give a plan of stages the chaser cannot close within, with lengths whose sum wanders and whose squares settle: the squares keep the runner in bounds and the sum keeps it running for all time.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math.7.1</span><span class="ph understand">understand</span>Why does a runner whose stages have lengths whose sum wanders and whose squares settle stay both safe and in bounds?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math8">
+  <h2 class="sthead"><span class="stno">42math8</span>Moves to Watch Out For</h2>
+  <p data-pid="834c1f">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{Sprouts from } n \text{ dots lasts } 3n - 1\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; at most; the length depends on the play (42math1)
+\text{play well and Brussels sprouts runs longer}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; every game lasts 5n − 2 moves, whatever is played (42math2)
+\text{Sim on six dots can end level}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; six guests forces a one-colour triangle once every link is inked (42math3)
+\text{Short inks any link of the cut tree}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; it must be a link of the other tree that rejoins the two pieces (42math4)
+\text{danger above } \tfrac12, \text{ so the maker wins}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the count gives the blocker a win below one half and says nothing above (42math5)
+\text{one chaser catches on every graph}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; on a ring of four the runner stays opposite (42math6)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math.8.1</span><span class="ph understand">understand</span>Which move above reads a bound on the length of a game as the length itself, and what does decide the length?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·math.9.1</span><span class="tagq">do</span>Play the game of crosses and arms from a small start of your own to the end, count the moves, the crosses, the curves and the faces, and check the flat count on the finished drawing.</div>
+  <div class="chq"><span class="chid">42·math.9.2</span><span class="tagq">make</span>Make a graph that holds two spanning trees with no link in common, and play the inking game on it against yourself, answering each rubbing out by the two-trees plan.</div>
+  <div class="chq"><span class="chid">42·math.9.3</span><span class="tagq">converse</span>The chaser on a tree wins by a count that falls every round. Decide whether every graph won by one chaser has a plan whose count falls every round, and give a reason.</div>
+  <div class="chq"><span class="chid">42·math.9.4</span><span class="tagq">edge</span>Say what the danger-sum count gives for a game whose winning sets all have one cell, and for a game with no winning sets, and check each against play.</div>
+  <div class="chq"><span class="chid">42·math.9.5</span><span class="tagq">open</span>No one knows how many chasers are always enough on a graph of n dots. Say what kind of graph would need many chasers, and what you would try first to build one.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42logi9.html">← 42·logi9 · how good is a quick tour?</a><a href="r42math10.html">42·math10 · how is a graph drawn, built and covered? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="53e905">The games are <b>Sprouts</b> and <b>Brussels sprouts</b>; a dot’s lives are its free valence. Sim is the <b>Ramsey game</b> on K₆. Short and Cut play the <b>Shannon switching game</b>, of which the board game <b>Bridg-it</b> is a case; the spanning version won by two link-disjoint spanning trees is due to Lehman. Maker and blocker play a <b>maker-breaker game</b>, and the danger count is the <b>Erdős-Selfridge criterion</b>, a first use of the <b>method of conditional expectations</b>. The chase on a graph is <b>pursuit-evasion</b> on graphs; graphs won by one chaser are the <b>dismantlable graphs</b>, the fewest chasers needed is the graph’s <b>pursuit number</b>, and the guess that about √n always suffice is <b>Meyniel’s guess</b>. The chase in the yard is the <b>lion and man</b> problem, and the endless board the <b>angel problem</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="1d1a6c">John Conway and Michael Paterson invented Sprouts in 1967, and Martin Gardner made it known that year. Gustavus Simmons proposed Sim in 1969; a machine search by Ernest Mead, Alexander Rosa and Charlotte Huang showed in 1974 that the second player wins. Claude Shannon built a machine for his switching game in the early 1950s, and Alfred Lehman solved it in 1964; David Gale’s Bridg-it appeared in 1960. Paul Erdős and John Selfridge gave the danger count in 1973. Richard Nowakowski and Peter Winkler, and independently Alain Quilliot, characterised the graphs one chaser wins in 1983 and 1978; Martin Aigner and Michael Fromme showed in 1984 that three chasers suffice on a flat graph. Richard Rado posed the lion and man in the 1920s, and Abram Besicovitch gave the man’s escape in 1952. Conway posed the angel problem in 1982; Elwyn Berlekamp showed the one-move flier is trapped, and in 2006 András Máthé, Oddvar Kloster and Brian Bowditch independently, and Peter Gács for larger moves, showed that a stronger flier escapes.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

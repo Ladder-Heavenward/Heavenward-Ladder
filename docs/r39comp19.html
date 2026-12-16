@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>39·comp19 · How Do Many Parts Share One Wire?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r39comp18.html">← 39·comp18 how do bits travel down a wire without losing their place?</a><a href="r39comp20.html">next: 39·comp20 how do you test a chip you cannot see inside? →</a></p>
+  <div class="tags"><span class="tag vcls">networks and the internet</span><span class="tag comp">39·comp19 · computing</span></div>
+  <h1>How Do Many Parts Share One Wire?</h1>
+  <p data-pid="d1bcf5">How do many parts share one wire? A computer’s memory and keyboard reader, a greenhouse’s sensors, a car’s controllers, even a remote and a television, all speak on one line, a wire or a beam of light, with no clock running beside it. This page sends a byte with no clock wire, reads a remote’s flashes, lets many outputs share a wire by letting go of it, settles who speaks when, lights many lamps and reads many keys from a few pins, and asks a car for a reading. It builds on 39h’s catches, 39e1’s pair inverter, 39p’s tables and 20auto2’s contest on a car’s bus.</p>
+  <p class="gesture" data-pid="75cd67">One line, many speakers: agree on when a message starts, on who may drive the line, and on what the bytes mean. A start edge, a third state, a turn, a token or a lowest name each turns a crowd into a queue, and each queue has a worst wait that can be added up.</p>
+</header>
+
+<section class="class step" data-step="39comp191">
+  <h2 class="sthead"><span class="stno">39comp191</span>A Byte With No Clock Wire</h2>
+  <p data-pid="5772b3">Sarah’s weather station sends readings to her laptop on one wire at 9600 bits a second. The wire rests at 1. A byte starts with a 0, the start bit, then come its eight bits, lowest first, then a 1, the stop bit, so the next byte always begins with a fall from 1 to 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one byte, ten bits">
+1 + 8 + 1 = 10 @@ start, data, stop
+9600 \div 10 = 960 @@ bytes a second
+\htmlClass{new}{1 \div 9600 \approx 104\ \mu\text{s}} @@ one bit
+  </pre>
+  <p data-pid="4d746c">The laptop runs a clock 16 times the bit rate. It waits for the fall, counts 8 ticks to the middle of the start bit, checks the line is still 0, then samples every 16 ticks, in the middle of each bit, where the reading is furthest from either edge. From here on, that is <i>mid-bit sampling</i>.</p>
+  <p data-pid="f2e18b">The two clocks never agree exactly. The last sample, in the stop bit, falls nine and a half bits after the fall; it must land within half a bit of its true place, and the fall itself is only known to a sixteenth of a bit.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how far the clocks may differ">
+0.5 - \tfrac{1}{16} = 0.4375 \text{ bit} @@ room left at the last sample
+\htmlClass{new}{0.4375 \div 9.5 \approx 4.6\%} @@ the most the clocks may differ
+  </pre>
+  <p data-pid="10fdd7">Start-stop technique: <b>with no clock wire, frame each byte with a start bit that always begins with a change and a stop bit that returns the line to rest; the receiver restarts its count at each start edge and samples at mid-bit, so its clock need only agree with the sender’s to within half a bit over one frame, less the doubt in finding the edge.</b> A longer frame tightens the limit, which is why every byte restarts the count; designers usually allow each end about half the share.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp19.1.1</span><span class="ph understand">understand</span>Why does a receiver sample each bit in the middle, and what sets how far its clock may differ from the sender’s?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp192">
+  <h2 class="sthead"><span class="stno">39comp192</span>Reading a Remote’s Flashes</h2>
+  <p data-pid="ed00c5">Claire’s television remote flashes infrared light. Each flash is not a steady glow but a burst blinking 38 000 times a second, and the receiver, tuned to that blink, ignores sunlight and lamps. From here on, a <i>mark</i> is a burst and a <i>space</i> a gap; the receiver strips the blink and passes on only marks and spaces.</p>
+  <p data-pid="8356dd">One common family of remotes sends a leader, a mark of 9 ms and a space of 4.5 ms, then 32 bits. Every bit is a mark of 0.5625 ms; a short space after it, also 0.5625 ms, means 0, and a space three times as long means 1. The bits are an address byte, its turnover, a command byte and its turnover, each lowest bit first.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a command and its check">
+\text{command: } 0001\,0110 @@ 22
+\text{check: } 1110\,1001 @@ every bit turned over
+0001\,0110 + 1110\,1001 = 1111\,1111 @@ the pair adds to 255
+\htmlClass{new}{\text{one misread bit spoils the pair}} @@ 
+  </pre>
+  <p data-pid="05a6d1">Since each byte comes with its turnover, every message holds sixteen 1s and sixteen 0s, so every message lasts the same time, whatever it says.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the length of a message">
+16 \times (0.5625 + 1.6875) = 36\ \text{ms} @@ the 1s
+16 \times (0.5625 + 0.5625) = 18\ \text{ms} @@ the 0s
+\htmlClass{new}{13.5 + 36 + 18 = 67.5\ \text{ms}} @@ with the leader
+  </pre>
+  <p data-pid="f629e6">Mark-space technique: <b>to read a remote, strip the carrier down to marks and spaces; read each bit from the length of the space after its mark, or, in codes of the half-cell kind (39comp181), from the direction of the change in the middle of each bit; then check each byte against the turnover sent after it.</b> Another family uses the half-cell code at 36 000 blinks a second and fourteen bits a message. A universal remote is a store of such timings and codes for many makers’ sets.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp19.2.1</span><span class="ph understand">understand</span>How does a receiver turn a remote’s flashes into bits, and what does sending each byte with its turnover check?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp193">
+  <h2 class="sthead"><span class="stno">39comp193</span>Letting Go of the Wire</h2>
+  <p data-pid="8df463">Joy’s small computer has one set of eight data wires, and the memory, the keyboard reader and the screen chip all sit on them. If two parts drive one wire at once, one to 1 and one to 0, the pair inverters of 39e1 make a path straight from the supply to ground through two closed switches: the wire sits at neither level, and the switches heat.</p>
+  <p data-pid="5849e1">So each output gets a third state. From here on, an output that is <i>let go</i> has both its switches open: it drives neither 1 nor 0, and the wire takes whatever another output gives it. An enable input decides: enabled, the output is 1 or 0 as usual; not enabled, it lets go.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>enable</th><th>input</th><th>output</th></tr>
+    <tr><th>1</th><td>0</td><td>0</td></tr>
+    <tr><th>1</th><td>1</td><td>1</td></tr>
+    <tr><th>0</th><td>0 or 1</td><td>let go</td></tr>
+  </table></div>
+  <p data-pid="8fe5ba">The enables come from a decoder: for k address bits, 2ᵏ outputs, each the both of one full row of the address (39p1). Two different rows differ in some bit, so their boths are never 1 together, and at most one part drives the wire.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why only one drives">
+e_r = \text{both of row } r @@ 39p1
+r \ne s \Rightarrow \text{they differ at some bit} @@ 
+\htmlClass{new}{e_r \cdot e_s = 0} @@ never both enabled (39a1)
+  </pre>
+  <p data-pid="006ac2">Let-go technique: <b>outputs that share a wire each get a third state that drives neither level, and their enables come from one decoder, whose outputs are boths of different full rows, so at most one output drives the wire at any time.</b> While the address changes, a short pause between one part letting go and the next driving keeps them from overlapping. When none drives, a weak even ring (39h1) that any output overrules holds the last level, so inputs never sit halfway; where parts run on different supply voltages, a level shifter sits between them.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp19.3.1</span><span class="ph understand">understand</span>Why must outputs that share a wire be able to let go, and why does a decoder make sure that at most one drives at a time?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp194">
+  <h2 class="sthead"><span class="stno">39comp194</span>Taking Turns on a Shared Wire</h2>
+  <p data-pid="93be0e">Mike’s greenhouse has one controller and twenty sensors on one pair of wires. The controller asks each sensor in turn by its address, and only the sensor asked may answer. From here on, that is <i>asking in turn</i>: no clash is possible, but a sensor with news waits until its turn comes round.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s round of questions">
+20 \times 25\ \text{ms} = 500\ \text{ms} @@ a question and answer each
+\htmlClass{new}{\text{worst wait} \approx 500\ \text{ms}} @@ news that just missed its turn
+  </pre>
+  <p data-pid="55d733">A second way needs no single asker. A <i>token</i>, a short message meaning “your turn”, goes round the stations on a fixed list; the holder may send for up to an agreed time, then passes it on. The worst wait is one round of every other station holding it in full, plus the passes.</p>
+  <p data-pid="608def">The third way needs neither. On 20auto2’s bus a strong bit beats a weak one, so the lowest name wins bit by bit and its message runs on unharmed. Its worst wait is the longest lower message already under way, plus every higher message that falls due meanwhile; since those can repeat while it waits, the sum is worked again with the new wait until it stops growing.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a contest bus, worst wait in ms">
+w = 1.1 + 0.3 + 0.3 = 1.7 @@ one long lower, two higher
+\text{no higher repeats within } 1.7 @@ every 10 ms at the quickest
+\htmlClass{new}{w = 1.7\ \text{ms}} @@ the sum has settled
+  </pre>
+  <p data-pid="dfa195">Turn-taking technique: <b>keep a shared wire to one speaker at a time by asking in turn, by passing a token, or by contest on a wire where a strong bit beats a weak one; asking and a token give a worst wait of one full round, and the contest gives each message a worst wait of the longest lower message under way plus every higher message that falls due meanwhile, summed until it settles.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp19.4.1</span><span class="ph understand">understand</span>Compare asking in turn, passing a token and a contest by names: who can clash, and what sets the worst wait in each?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp195">
+  <h2 class="sthead"><span class="stno">39comp195</span>Many Lamps, Few Pins</h2>
+  <p data-pid="462e7b">Evita’s clock shows four digits, each of seven bars. A pin for every bar would take 28. Instead the four digits share seven bar wires, and each digit has one common wire; the chip lights one digit at a time, round and round, faster than the eye can follow. Four bits of a digit become seven bar levels through a table of 16 rows, each bar a column of its own, wired as in 39p.</p>
+  <pre class="lines" data-k="ember" data-label="this page: pins for the clock">
+4 \times 7 = 28 @@ a pin for every bar
+7 + 4 = 11 @@ bars shared, a common wire each
+\htmlClass{new}{\text{each digit lit } \tfrac14 \text{ of the time}} @@ so driven harder while lit
+  </pre>
+  <p data-pid="a8c4b4">A keypad is read the same way backwards: drive one row low at a time and read which column falls, so 4 rows and 4 columns serve 16 keys from 8 pins. With three keys down at three corners of a rectangle, the fourth corner seems down too; a one-way valve (39d1) on each key stops that.</p>
+  <p data-pid="e24be9">With the let-go state of 39comp193, fewer pins still will do. Between any two pins put two lamps, one each way. Drive one pin high and one low and let every other go: only the lamp between those two, pointing that way, lights. The lamps must need more than half the drive voltage, so a path through two of them in a row stays dark.</p>
+  <pre class="lines" data-k="ember" data-label="this page: lamps from pins">
+n(n - 1) @@ ordered pairs of pins
+3 \to 6,\ \ 4 \to 12 @@ pins to lamps
+\htmlClass{new}{10 \text{ pins} \to 90 \text{ lamps}} @@ one lamp lit at a time
+  </pre>
+  <p data-pid="407d3b">Share-the-pins technique: <b>light many lamps or read many keys from few pins by visiting them in turn, fast: rows and columns give r × c places from r + c pins, and with a let-go state on every pin each ordered pair of n pins drives a lamp of its own, n(n − 1) in all; each place is on for only its share of the round.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp19.5.1</span><span class="ph understand">understand</span>How do rows and columns, and a third state on every pin, let a few pins serve many lamps or keys, and what does each lamp give up?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp196">
+  <h2 class="sthead"><span class="stno">39comp196</span>Asking a Car for a Reading</h2>
+  <p data-pid="4fd78e">Terry plugs a reader into his car’s diagnostic socket. On the car’s bus the reader sends two bytes: a mode, 1 for “current reading”, and a parameter number, 12 for engine speed. The engine computer answers with the mode plus 64, the parameter number, and two bytes A and B.</p>
+  <pre class="lines" data-k="ember" data-label="this page: engine speed">
+\text{ask: } 1\ \ 12 @@ mode, parameter
+\text{answer: } 65\ \ 12\ \ 26\ \ 248 @@ 1 + 64, then A and B
+(256 \times 26 + 248) \div 4 = 1726 @@ base 256 (4i8), in quarters
+\htmlClass{new}{1726 \text{ turns a minute}} @@ 
+  </pre>
+  <p data-pid="189a22">Each parameter has its own rule. Road speed is A in kilometres an hour; coolant temperature is A less 40, in degrees, so one byte reaches from −40 to 215. Parameter 0 answers with four bytes whose 32 bits say, top bit first, which of parameters 1 to 32 the car offers.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the car offers">
+A = 190 = 1011\,1110 @@ parameters 1 to 8
+1, 3, 4, 5, 6, 7 \text{ yes};\ \ 2, 8 \text{ no} @@ one bit each
+\htmlClass{new}{\text{bit } 32 = 1 \Rightarrow \text{ask } 32} @@ it lists 33 to 64
+  </pre>
+  <p data-pid="28a9f9">Reading-request technique: <b>ask a controller with a mode and a parameter number; the answer repeats them, the mode raised by 64, and carries bytes that the parameter’s own rule turns into a reading, often a base 256 number scaled and shifted; a mask of bits says which parameters exist, and its last bit says whether the next mask does.</b> Newer services ask in the same way with longer numbers and longer answers, carried in pieces as in 39comp1810.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp19.6.1</span><span class="ph understand">understand</span>How does a reader turn the bytes of a car’s answer into a reading, and how does it learn which readings the car offers?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp197">
+  <h2 class="sthead"><span class="stno">39comp197</span>Moves to Watch Out For</h2>
+  <p data-pid="3d7a30">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{sample at the edge of each bit}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the edge is where clock error bites first; sample mid-bit (39comp191)
+\text{byte and check agree, so all is right}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the turnover catches any single misread bit, not every pattern of them (39comp192)
+\text{two outputs on one wire, both enabled}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; opposite levels join supply to ground; enables come from one decoder (39comp193)
+\text{lowest name never waits}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a message already under way runs to its end first (39comp194)
+n \text{ pins} \to n^2 \text{ lamps}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a pin drives no lamp to itself: ordered pairs give n(n − 1) (39comp195)
+\text{speed} = (A + B) \div 4\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; A is the high byte: 256 times A, plus B, then the scale (39comp196)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp19.7.1</span><span class="ph understand">understand</span>Which move above reads a two-byte answer in the wrong arrangement, and how should the two bytes be combined before scaling?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">39·comp19.8.1</span><span class="tagq">do</span>Work out the most a receiver’s clock may differ from the sender’s for a frame with an added parity bit and a longer stop, sampling at a fixed multiple of the bit rate.</div>
+  <div class="chq"><span class="chid">39·comp19.8.2</span><span class="tagq">make</span>Design a remote code of your own with an address, a command and a check, and work out how long its longest and shortest messages last.</div>
+  <div class="chq"><span class="chid">39·comp19.8.3</span><span class="tagq">converse</span>Enables drawn from one decoder are never on together. Is a decoder needed for that, or would any enables that are never on together do? Say what else could break the rule while the enables change.</div>
+  <div class="chq"><span class="chid">39·comp19.8.4</span><span class="tagq">edge</span>Find how the share-the-pins scheme fails when the lamps need less than half the drive voltage, and say which unlit lamps would glow.</div>
+  <div class="chq"><span class="chid">39·comp19.8.5</span><span class="tagq">open</span>Choose a shared wire you know of, argue which of asking in turn, a token or a contest suits it best, and say what you would have to measure to be sure.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r39comp18.html">← 39·comp18 · how do bits travel down a wire without losing their place?</a><a href="r39comp20.html">39·comp20 · how do you test a chip you cannot see inside? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="0769d1">Start-stop sending is <b>asynchronous serial communication</b>, done by a <b>UART</b>; the bits a second are the <b>baud rate</b>, strictly the changes of symbol a second; sampling at sixteen times the bit rate is <b>oversampling</b>. Marks and spaces on a carrier are <b>pulse-distance coding</b>; the remote with a leader and turned-over bytes uses the <b>NEC infrared protocol</b>, and the half-cell remote code is Philips’ <b>RC-5</b>; a remote for many makers is a <b>universal remote</b>. Letting go is the <b>high-impedance</b> state of <b>three-state logic</b> (also tri-state); two outputs driving at once is <b>bus contention</b>; the weak ring is a <b>bus holder</b> or <b>bus keeper</b>; the decoder is an <b>address decoder</b>; and a part between voltages is a <b>level shifter</b>. Recoding the bits on a bus to save power is <b>bus encoding</b>. Asking in turn is <b>polling</b>, as in <b>Modbus</b>; the token is <b>token passing</b>, as in <b>Profibus</b>; the contest is <b>bitwise arbitration</b> on the <b>CAN bus</b>, and adding up the worst wait is <b>response-time analysis</b>. Lighting digits in turn is a <b>multiplexed display</b> of <b>seven-segment displays</b>; the rows and columns of keys are a <b>keyboard matrix</b>, and the false fourth key is <b>ghosting</b>; two lamps each way between every pair of pins is <b>Charlieplexing</b>. Modes and parameter numbers are <b>OBD-II PIDs</b>: mode 1 is <b>service 01</b>, engine speed <b>PID 0C</b>, and parameter 0 the <b>supported PIDs</b> mask. Newer services are <b>Unified Diagnostic Services</b> (UDS) and the older <b>Keyword Protocol 2000</b>; <b>CAN FD</b> carries up to 64 bytes a frame.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="29cc18">Start-stop sending came with the teleprinters of the early 1900s. Gordon Bell designed an early UART at DEC in the 1960s. Modicon published Modbus in 1979; Profibus was set out in Germany in 1989; Bosch brought out the CAN bus in 1986. National Semiconductor sold three-state outputs under the name TRI-STATE in the 1970s. Charlieplexing is named for Charlie Allen of Maxim, who promoted it in 1995. NEC and Philips each set their remote codes in the 1980s. In the United States every new car has carried the diagnostic socket since 1996, and has had to answer over the CAN bus since the 2008 models.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

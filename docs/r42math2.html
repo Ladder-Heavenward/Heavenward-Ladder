@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·math2 · How Are Special Graphs Built and Recognised?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42math15.html">← 42·math15 how do graph tricks put things in order and tell them apart?</a><a href="r42math3.html">next: 42·math3 how big can a family be without a forbidden pattern? →</a></p>
+  <div class="tags"><span class="tag vcls">graphs and networks</span><span class="tag math">42·math2 · mathematics</span></div>
+  <h1>How Are Special Graphs Built and Recognised?</h1>
+  <p data-pid="c2604a">How are special graphs built and recognised? Rung 42 took graphs one at a time: a tree (42b), a tour (42c), a flat drawing (42d), a matching (42e). Some graphs are made from others by a fixed move, and some are so even that a handful of counts pins them down. This page keeps a kit of moves that make new graphs from old ones: links turned into dots, the complement, side by side, and four ways to multiply two graphs. Then it finds the symmetries of a graph, as rung 19 found those of a polygon. Last, it counts. A tree drawn outward from one dot bounds how many dots a network can have, walks of length two in 27d’s products settle who is everyone’s friend, 27f’s stretches decide which even graphs can exist, and a product of a graph with itself, with unit vectors from 27k, tells how fast a channel can send with no error at all.</p>
+  <p class="gesture" data-pid="fa9ce8">Ask two questions of a special graph. How was it made: from which smaller graphs, by which move? And what does every dot, or every pair of dots, see the same? The first gives its counts from the counts of its parts. The second turns into a few equations for the links grid, and the equations either give the graph’s stretches or show that no such graph exists.</p>
+</header>
+
+<section class="class step" data-step="42math21">
+  <h2 class="sthead"><span class="stno">42math21</span>Links Become Dots</h2>
+  <p data-pid="67844e">Jean plans the resurfacing of a town’s roads. Two roads that meet at a junction may not be closed on the same day, or traffic at that junction has nowhere to go. She draws each road as a dot and joins two dots when the roads share a junction. Now the days are colours, and the question is 42d’s: colour the dots so that joined dots differ.</p>
+  <p data-pid="2ebd62">From here on, the <i>link graph</i> L(G) of a graph G has one dot for each link of G, two of them joined when the links share a dot of G. A road with junctions u and w meets every other road at u or at w.</p>
+  <pre class="lines" data-k="ember" data-label="this page: counts of the link graph">
+\{u, w\} \text{ meets } d(u) - 1 + d(w) - 1 \text{ others} @@ at u, then at w
+\text{links of } L(G) = \textstyle\sum_v \binom{d(v)}{2} @@ each pair of roads at a junction (4k)
+\text{a star of three links and a triangle: } L = K_3 @@ both give three links pairwise meeting
+  </pre>
+  <p data-pid="45130f">Three more moves complete the kit. The <i>complement</i> of G has the same dots, joined exactly where G is not: it has the pairs of 42a4 that G left out. Merging the two ends of one link into a single dot, which keeps every other link, shrinks G; Jean does this when a short road is rebuilt as one roundabout. And joining every two dots at distance at most two gives the <i>reach-two graph</i>, the junctions close enough that work at one slows the other.</p>
+  <p data-pid="be748a">Link-graph technique: <b>the link graph turns a question about the links of G into one about the dots of L(G): a colouring of links becomes a colouring of dots, a matching of G (42e1) becomes a set of dots of L(G) with no two joined, and a tour of the links of G (42c2) becomes a round of the dots of L(G).</b> The complement does the same for missing links: 42j1’s six guests say that every graph on six dots, or its complement, holds a triangle.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math2.1.1</span><span class="ph understand">understand</span>What are the dots and the links of the link graph, how many links meet a given link, and what does a matching of a graph become in its link graph?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math22">
+  <h2 class="sthead"><span class="stno">42math22</span>Built by Side by Side and Flip</h2>
+  <p data-pid="da9b7b">A school timetables its classes. Two classes that share no lesson sit side by side, joined to nobody across. Two classes put together for a joint lesson have every pupil of one meet every pupil of the other. Start from single pupils and repeat these two moves, and the “meets” graph of the whole school is built.</p>
+  <p data-pid="5efc1c">Putting together is side by side, then the complement: flip both graphs, put them side by side, flip the result, and every dot of one is joined to every dot of the other. So two moves are enough. From here on, a <i>side-and-flip graph</i> is one built from single dots by putting graphs side by side and taking complements.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why a path of three links never appears">
+P_4 = a \sim b \sim c \sim d @@ four dots, three links, no others
+\text{complement of } P_4:\ b \sim d \sim a \sim c @@ again a path of three links
+P_4 \text{ is in one piece} @@ so inside a side-by-side it lies in one side
+\htmlClass{new}{\text{no move makes a } P_4 \text{ that was not there}} \quad \blacksquare @@ induction on the moves (4c)
+  </pre>
+  <p data-pid="a5797b">Side-and-flip technique: <b>a graph is a side-and-flip graph exactly when no four of its dots carry, among themselves, exactly the links of a path of three links.</b> The lines prove one way. The other way goes by induction on the dots: in a graph with no such four dots and at least two dots, either the graph or its complement is in more than one piece, so it splits by one of the two moves into smaller graphs of the same kind.</p>
+  <p data-pid="20c8fa">Recognising one is then fast: test whether G or its complement falls apart, and recurse on the pieces. Many questions that are hard in general, the largest set of dots with no two joined, the fewest colours, become sums and largests over the build.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math2.2.1</span><span class="ph understand">understand</span>Which two moves build a side-and-flip graph, and why does neither move create four dots whose links are exactly a path of three links?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math23">
+  <h2 class="sthead"><span class="stno">42math23</span>Four Ways to Multiply Two Graphs</h2>
+  <p data-pid="9a710e">Mike looks at a chessboard. A rook moves along its row or its column; a king moves one square in any direction, diagonals included. Each square is a pair (row, column), and each piece’s moves are a rule for when two pairs are joined. Both rules start from the same two graphs: the rows in a line, and the columns in a line.</p>
+  <p data-pid="c5919c">For graphs G and G′, every product below has the pairs (u, u′) as dots. The rules say when (u, u′) and (w, w′) are joined.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>product</th><th>joined when</th><th>links at (u, u′)</th></tr>
+    <tr><th>side-step</th><td>equal in one place, joined in the other</td><td>d(u) + d′(u′)</td></tr>
+    <tr><th>both-step</th><td>joined in both places</td><td>d(u) d′(u′)</td></tr>
+    <tr><th>king-step</th><td>equal or joined in each place, not both equal</td><td>(d(u) + 1)(d′(u′) + 1) − 1</td></tr>
+    <tr><th>first-place</th><td>u ∼ w, or u = w and u′ ∼ w′</td><td>d(u) |V′| + d′(u′)</td></tr>
+  </table></div>
+  <p data-pid="30cd38">The rook graph is the side-step product of two complete graphs K₈ (any square of a row reaches any other), with 7 + 7 = 14 links at each square. The king graph is the king-step product of two paths of eight. Distances follow the rule: a side-step changes one place by one link, so distances add; a king-step can change both places at once, so the larger distance is the distance.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the side-step product needs no more colours">
+c: V \to \{0, \dots, k - 1\},\ c\prime: V\prime \to \{0, \dots, k - 1\} @@ colourings of G and G′, k the larger count
+(u, u\prime) \mapsto c(u) + c\prime(u\prime) \bmod k @@ the colour of a pair (5k’s remainders)
+\text{a side-step keeps one place, changes the other’s colour} @@ so the sum changes, and mod k too
+\htmlClass{new}{\text{colours of } G \,\square\, G\prime = \text{the larger of the two}} \quad \blacksquare @@ each factor sits inside the product
+  </pre>
+  <p data-pid="57bae3">Product technique: <b>a product of graphs is fixed by its rule for joining pairs, and its counts come from the factors’: links at a pair add under the side-step and multiply under the both-step; distances add under the side-step and take the larger under the king-step; and the side-step product needs exactly as many colours as the more demanding factor.</b> Other rules exist: hang a copy of one graph from each dot of another, or replace each dot of a graph with d links at every dot by a small graph on d dots. These keep the counts of their parts in the same way.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math2.3.1</span><span class="ph understand">understand</span>What are the dots of a product of two graphs, and how do the links at a dot and the distances come from the factors under the side-step and the king-step rules?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math24">
+  <h2 class="sthead"><span class="stno">42math24</span>The Symmetries of a Graph</h2>
+  <p data-pid="6a4d63">Terry builds a climbing frame shaped as a cube: eight corners and twelve bars. A symmetry of its graph is a shuffle of the corners that carries bars to bars. Corner 1 can go to any of the eight corners. Its three neighbours must go to the three neighbours of the new corner, in any order. Then every other corner is forced, since each is fixed by which of those it is joined to.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the frame’s symmetries">
+8 \times 3! = 48 @@ place then count (19, 42l1)
+\text{each corner is kept by } 48 / 8 = 6 @@ reach times keepers (42l1)
+  </pre>
+  <p data-pid="da1455">From here on, a <i>symmetry</i> of a graph is a shuffle of its dots (19a) that carries links to links and non-links to non-links; the symmetries form a group. A graph is <i>even at every dot</i> when the group sends any dot to any dot, <i>even at every link</i> when it sends any link to any link, and <i>even at every distance</i> when it sends any pair at distance k to any other pair at distance k. The cube is all three. A prism, two triangles joined corner to corner, is even at every dot, but a triangle’s link lies in a triangle and a joining link does not, so it is not even at every link.</p>
+  <p data-pid="b453f5">Every finite group is the symmetry group of some graph. Take the group of quarter turns of a pinwheel. Draw one dot for each of its four members, and an arrow from g to g·r, where r is a quarter turn. The arrows form a ring with a direction. A shuffle that keeps the arrows is fixed by where it sends the identity, as each member is a power of r: if φ(e) = h then φ(g) = hg. So the arrow-keeping shuffles are exactly the left multiplications, a copy of the group. Then make the arrows plain: replace each arrow by a short path and hang a tail of one length near its tail and of another near its head, a different pair of lengths for each builder. The plain graph still remembers each arrow’s builder and direction, and its symmetries are those of the arrows.</p>
+<div class="eqline c6" data-tex="\text{group } \to \text{arrows } g \to gs \to \text{tails of two lengths}"></div>
+  <p data-pid="b78f5a">Symmetry technique: <b>to find the symmetries of a graph, send one dot to each dot it could go to and count the ways to place its neighbours, checking that the rest is forced; and every finite group arises as the symmetries of a graph, built from its arrows g to gs with each arrow replaced by a path marked by tails.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math2.4.1</span><span class="ph understand">understand</span>What is a symmetry of a graph, what is the difference between being even at every dot and even at every link, and how is a graph built whose symmetries are a given group?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math25">
+  <h2 class="sthead"><span class="stno">42math25</span>How Many Dots a Short Network Can Have</h2>
+  <p data-pid="acb92e">Randy wires a set of computers. Each has three sockets, so three cables, and any message must reach any computer in at most two hops. How many computers can he connect? From one computer, at most three are one hop away. Each of those has two more cables, so at most six are two hops away.</p>
+  <pre class="lines" data-k="ember" data-label="this page: counting a tree outward">
+1 + 3 + 3 \cdot 2 = 10 @@ degree three, diameter two
+1 + d + d(d - 1) + \cdots + d(d - 1)^{k - 1} @@ degree d, every dot within k links
+= 1 + d\,\tfrac{(d - 1)^k - 1}{d - 2} @@ finite-ratio-sum (15i1), d ≥ 3
+  </pre>
+  <p data-pid="27728a">Ten is met. Take the ten pairs from five things {a, b, c, d, e}, and join two pairs when they share no thing. Each pair is joined to the three pairs of the other three things. Two pairs that share a thing, {a, b} and {a, c}, are both joined to {d, e}: so every two dots are within two links. This is the <i>five-pair graph</i>.</p>
+  <p data-pid="e2b863">The same count runs the other way. If no cycle is shorter than 2k + 1, the tree drawn outward from one dot to depth k has no two of its branches meeting, so the graph has at least the bound’s number of dots. The five-pair graph has no cycle shorter than five, so it is also the smallest graph with three links at each dot and no cycle shorter than five.</p>
+  <p data-pid="e379be">Outward-tree technique: <b>a graph with at most d links at each dot and every two dots within k links has at most 1 + d + d(d − 1) + ⋯ + d(d − 1)^(k − 1) dots; a graph with exactly d links at each dot and no cycle shorter than 2k + 1 has at least that many; a graph that meets the bound has both properties at once.</b> For most d and k, how close a network can come to the bound is not known.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math2.5.1</span><span class="ph understand">understand</span>How does a tree drawn outward from one dot bound the number of dots of a network with few links at each dot and short distances, and what does the same count say about graphs with no short cycle?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math26">
+  <h2 class="sthead"><span class="stno">42math26</span>Everyone’s Friend</h2>
+  <p data-pid="d1c50e">Evita notices at a summer camp that every two campers have exactly one friend in common. A camp leader who is friends with everyone, and campers paired off as friends, does it: two paired campers share the leader, and two others share the leader too. Such a graph is triangles all sharing one dot.</p>
+  <p data-pid="116b36">From here on, the <i>links grid</i> A of a graph with dots 1 to n has 1 in place i, j when i ∼ j and 0 otherwise. By 27d2, place i, j of A² adds aᵢₖaₖⱼ over k: one for each k joined to both. Walk-count technique: <b>place i, j of Aᵏ is the number of walks of length k from i to j.</b></p>
+  <p data-pid="c12579">Is the camp forced to have a leader? Suppose no dot is joined to all. Two dots u and w not joined have equally many links: send each neighbour x of u to the one friend it shares with w; two neighbours sent to one y would give u and y two shared friends. A short case check on joined pairs then gives the same count k at every dot.</p>
+  <pre class="lines" data-k="ember" data-label="this page: no leader leads to a contradiction">
+A^2 = (k - 1) I + J @@ J all ones: k walks home, one to every other dot
+n - 1 = k(k - 1) @@ walks of length two from one dot reach each other dot once
+\text{stretches of } A:\ k,\ \text{and } \lambda^2 = k - 1 @@ J loses every vector whose entries add to 0
+k + (r - s)\sqrt{k - 1} = 0 @@ the middle sum of A is 0 (27n1)
+(s - r)^2 (k - 1) = k^2 @@ so k − 1 divides k², and k² − 1
+\htmlClass{new}{k - 1 \text{ divides } 1:\ k = 2,\ \text{a triangle}} \quad \blacksquare @@ and a triangle has a leader
+  </pre>
+  <p data-pid="fe3762">Shared-friend technique: <b>if every two dots of a finite graph have exactly one shared neighbour, one dot is joined to all the others, and the graph is triangles sharing that dot.</b> The count of walks of length two gives A², and the stretches of A must then add to 0, which only a triangle allows.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math2.6.1</span><span class="ph understand">understand</span>What does the walk-count technique say, and in the shared-friend technique how do the walks of length two and the middle sum of the links grid rule out a graph with no dot joined to all?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math27">
+  <h2 class="sthead"><span class="stno">42math27</span>Four Counts Fix the Stretches</h2>
+  <p data-pid="af6ca1">Sarah’s nine lockers stand in three rows of three. Call two lockers joined when they share a row or a column: this is the side-step product of two triangles. Each locker has four links. Two joined lockers share one neighbour, the third in their line. Two lockers not joined share two neighbours, the corners of their rectangle.</p>
+  <p data-pid="80e3f5">From here on, a graph is <i>even in pairs</i>, with counts (n, k, a, c), when it has n dots, k links at each, every two joined dots share a neighbours and every two dots not joined share c. Sarah’s lockers are (9, 4, 1, 2). The five-pair graph of 42math25 is (10, 3, 0, 1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the stretches from the counts">
+A^2 = kI + aA + c(J - I - A) @@ walks of length two, by the walk-count technique
+\text{on } (1, \dots, 1):\ \text{stretch } k @@ k links at every dot
+\text{others: } \lambda^2 - (a - c)\lambda - (k - c) = 0 @@ J loses them (31d: right angles)
+f + g = n - 1,\ \ k + f\lambda_1 + g\lambda_2 = 0 @@ how often each; middle sum 0
+(9, 4, 1, 2):\ \lambda = 1, -2;\ f = g = 4 @@ the lockers
+(10, 3, 0, 1):\ \lambda = 1, -2;\ f = 5,\ g = 4 @@ the five-pair graph
+  </pre>
+  <p data-pid="9282e4">How often each stretch appears must be a whole number. That rules out most counts. Take a graph that meets the outward-tree bound with k = 2: counts (k² + 1, k, 0, 1). Then λ² + λ − (k − 1) = 0. If s = √(4k − 3) is not whole, f = g, and the middle sum forces k = 2, the pentagon. If s is whole, the middle sum works out to s⁴ − 2s² − 15 = 16(f − g)s, so s divides 15.</p>
+  <pre class="lines" data-k="ember" data-label="this page: which degrees survive">
+s \in \{1, 3, 5, 15\} @@ divisors of 15
+k = \tfrac{s^2 + 3}{4} \in \{1, 3, 7, 57\} @@ k = 1 is two dots, not a network
+\htmlClass{new}{k \in \{2, 3, 7, 57\}} \quad \blacksquare @@ with k = 2 from the first case
+  </pre>
+  <p data-pid="5369c7">Stretch-count technique: <b>a graph even in pairs with counts (n, k, a, c) has the stretch k once and two others, the roots of λ² − (a − c)λ − (k − c) = 0, as often as f and g with f + g = n − 1 and k + fλ₁ + gλ₂ = 0; counts that give f or g not a whole number belong to no graph.</b> Degree 3 is the five-pair graph and degree 7 has one graph of fifty dots; whether degree 57 has one is unknown. A graph whose stretches are all whole numbers, or where every pair at each distance sees the same counts, is a close cousin.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math2.7.1</span><span class="ph understand">understand</span>How do the four counts of a graph even in pairs give its stretches and how often each appears, and how does that rule out counts that belong to no graph?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math28">
+  <h2 class="sthead"><span class="stno">42math28</span>Sending With No Error at All</h2>
+  <p data-pid="911496">Joy signals across a valley with five lamp colours in a ring, and her watcher sometimes mistakes a colour for its neighbour in the ring, but never for one further away. For no error at all, she may use only colours no two of which can be mistaken: at most two per signal, such as the first and the third.</p>
+  <p data-pid="64d590">From here on, the <i>confusion graph</i> joins two symbols that can be mistaken for each other. Two signals in a row are pairs, and two pairs can be mistaken when each place is equal or mistakable: the king-step product of 42math23. With two signals Joy finds five pairs, no two mistakable, where two signals’ worth of single choices give only four.</p>
+  <pre class="lines" data-k="ember" data-label="this page: five safe pairs from the pentagon">
+(i, 2i \bmod 5),\ i = 0, \dots, 4 @@ 0,0  1,2  2,4  3,1  4,3
+\text{two of them: first places differ by } t,\ \text{second by } 2t @@ t not 0, mod 5
+\text{if } t = \pm 1 \text{ then } 2t = \pm 2 @@ so the second places are not mistakable
+\htmlClass{new}{5 \text{ per two signals}:\ \sqrt5 \text{ per signal}} @@ more than two
+  </pre>
+  <p data-pid="ceb7e3">From here on, the <i>safe rate</i> of a confusion graph is the number that the n-th root of the largest safe set of n signals approaches as n grows. To bound it, give each symbol a vector of length 1, with symbols that cannot be mistaken at right angles, and a handle vector c of length 1. Pairs of signals get the product lists u ⊗ v of all the products uᵢvⱼ, for which (u ⊗ v) · (x ⊗ y) = (u · x)(v · y): the right angles survive. In a safe set the vectors stand at right angles, so their components along c, squared, add to at most 1 (27k2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: an umbrella for the pentagon">
+u_i = (s\cos\tfrac{2\pi i}{5},\ s\sin\tfrac{2\pi i}{5},\ h),\ c = (0, 0, 1) @@ five ribs round a handle
+s^2 \cos\tfrac{4\pi}{5} + h^2 = 0,\ \ s^2 + h^2 = 1 @@ ribs two apart at right angles
+h^2 = (c \cdot u_i)^2 = 1/\sqrt5 @@ cos(π/5) = (1 + √5)/4 (21)
+|S| \cdot (1/\sqrt5)^n \le 1 @@ n signals: each component squared is the n-th power
+\htmlClass{new}{\text{safe rate of the pentagon} = \sqrt5} \quad \blacksquare @@ the floor above meets the ceiling
+  </pre>
+  <p data-pid="8225e5">Umbrella technique: <b>if each symbol gets a unit vector, symbols that cannot be mistaken at right angles, and every rib makes (c · u)² at least 1/t with a unit handle c, then no safe set of n signals has more than tⁿ members, so the safe rate is at most t; a safe set found in the king-step products gives a floor.</b> For the pentagon the two meet at √5. For the ring of seven colours they do not, and its safe rate is unknown.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math2.8.1</span><span class="ph understand">understand</span>What is the confusion graph, why does sending signals in a row use the king-step product, and how does an umbrella of unit vectors put a ceiling on the safe rate?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math29">
+  <h2 class="sthead"><span class="stno">42math29</span>Moves to Watch Out For</h2>
+  <p data-pid="90e9ba">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{different link graphs, so different graphs}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a star of three links and a triangle both have a triangle as link graph (42math21)
+\text{a side-and-flip graph may hold } P_4\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; neither move creates a path of three links among four dots (42math22)
+\text{side-step distance: the larger of the two}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; side-steps change one place at a time, so distances add; the larger is the king-step (42math23)
+\text{even at every dot, so even at every link}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the prism is even at every dot, but only some links lie in triangles (42math24)
+(26, 5, 0, 1) \text{ meets the outward-tree bound}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the stretch count needs √17 whole or degree 2 (42math27)
+\text{two safe symbols, so } 2^n \text{ safe for } n\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; two signals of the pentagon give five safe pairs, not four (42math28)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math2.9.1</span><span class="ph understand">understand</span>Which move above takes the distance in a side-step product to be the larger of the two distances, and what does each product’s rule give instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·math2.10.1</span><span class="tagq">do</span>Find the link graph of a ring of four dots with one cross link, colour its dots with as few colours as you can, and read off a colouring of the links of the ring.</div>
+  <div class="chq"><span class="chid">42·math2.10.2</span><span class="tagq">make</span>Build a graph whose symmetries are exactly the turns of a triangle and no mirror, by a ring of arrows with tails hung on each, and check that no mirror survives.</div>
+  <div class="chq"><span class="chid">42·math2.10.3</span><span class="tagq">converse</span>A graph meeting the outward-tree bound with every two dots within two links is even in pairs with no shared neighbour for joined dots and one for dots not joined. Turn it round: must every graph even in pairs with those two shared counts meet the bound?</div>
+  <div class="chq"><span class="chid">42·math2.10.4</span><span class="tagq">edge</span>Say what the shared-friend technique gives when the graph may have endlessly many dots, and which line of its proof uses that the graph is finite.</div>
+  <div class="chq"><span class="chid">42·math2.10.5</span><span class="tagq">open</span>The stretch count leaves one degree for which no graph meeting the outward-tree bound with distances at most two is known and none is ruled out. Say what the stretch count does settle about such a graph, and what a search for one would have to check.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42math15.html">← 42·math15 · how do graph tricks put things in order and tell them apart?</a><a href="r42math3.html">42·math3 · how big can a family be without a forbidden pattern? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="080165">The link graph is the <b>line graph</b>; the complement keeps its name; merging the ends of a link is <b>edge contraction</b>, and the reach-two graph is the <b>square</b> of the graph, a case of the <b>graph power</b>. A side-and-flip graph is a <b>cograph</b> (complement-reducible graph), and four dots carrying exactly a path of three links are an <b>induced P₄</b>. The side-step, both-step, king-step and first-place products are the <b>Cartesian</b>, <b>tensor</b> (or categorical, or Kronecker), <b>strong</b> and <b>lexicographic</b> products; hanging a copy from each dot is the <b>rooted product</b>, replacing each dot by a small graph the <b>replacement product</b>, and its refinement the <b>zig-zag product</b>; the <b>modular product</b> is another rule used to find shared parts of two graphs. The rook and king graphs keep their names. A symmetry is a <b>graph automorphism</b>; even at every dot, link and distance are <b>vertex-transitive</b>, <b>edge-transitive</b> and <b>distance-transitive</b>; the arrow graph of a group is its <b>Cayley graph</b>, and the result that every finite group is a symmetry group is <b>Frucht’s result</b>. The outward-tree bound is the <b>Moore bound</b>, a graph meeting it a <b>Moore graph</b>, the least length of a cycle the <b>girth</b>, a smallest graph of given degree and girth a <b>cage</b>, and the search for the largest network of given degree and diameter the <b>degree-diameter problem</b>. The five-pair graph is the <b>Petersen graph</b> and the degree-7 graph the <b>Hoffman-Singleton graph</b>. The shared-friend result is the <b>friendship result</b>, its graph the <b>friendship graph</b> or <b>windmill graph</b>; the links grid is the <b>adjacency matrix</b>. A graph even in pairs is a <b>strongly regular graph</b> srg(n, k, λ, μ), and f, g are the <b>multiplicities</b> of its <b>eigenvalues</b>; the case f = g is a <b>conference graph</b>, the cousins are <b>integral</b> and <b>distance-regular</b> graphs. The safe rate is the <b>Shannon capacity</b> of the graph, a safe set an <b>independent set</b>, the product list the <b>tensor product</b> of vectors, the unit vectors an <b>orthonormal representation</b>, and the best umbrella’s t the <b>Lovász number</b> θ.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="2f5df9">Hassler Whitney showed in 1932 that the line graph fixes a graph in one piece except for the star and the triangle. Dietmar Seinsche described the graphs with no induced P₄ in 1974, and Derek Corneil, Helmut Lerchs and Lorna Stewart Burlingham named cographs in 1981. Gert Sabidussi and Vadim Vizing studied the Cartesian product around 1960. Arthur Cayley drew the arrow graph of a group in 1878, and Robert Frucht proved in 1939 that every finite group is the symmetry group of a graph. Julius Petersen published his graph in 1898. Alan Hoffman and Robert Singleton found the Moore bound’s limits in 1960, naming it after Edward F. Moore. Paul Erdős, Alfréd Rényi and Vera Sós proved the friendship result in 1966. Raj Chandra Bose defined strongly regular graphs in 1963. Claude Shannon defined the zero-error capacity in 1956 and found the pentagon’s floor of √5, and László Lovász proved the ceiling in 1979. Omer Reingold, Salil Vadhan and Avi Wigderson introduced the zig-zag product in 2000.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

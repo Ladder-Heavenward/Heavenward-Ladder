@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>44·math3 · How Many Points Does a Curve Have?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r44math2.html">← 44·math2 how do you compute inside a ring?</a><a href="r44concl.html">next: 44·∎ the techniques of plus and times stand on their own →</a></p>
+  <div class="tags"><span class="tag vcls">number theory</span><span class="tag math">44·math3 · mathematics</span></div>
+  <h1>How Many Points Does a Curve Have?</h1>
+  <p data-pid="315603">How many points does a curve have? 43l added fraction points on a cubic by chords, and 43m counted its points on a prime clock. This page asks for every whole point of a square equal to a cube plus a constant, finds by a test on the coordinates which fraction points come back to the far point when added to themselves, uses the short list of groups those points can form to stop a search early, packs the counts of a curve’s points over ever larger finite fields into one fraction, and shows that the count of zeros of polynomials of small degree on a prime clock is a multiple of the prime.</p>
+  <p class="gesture" data-pid="edd04e">Count in the right place. Whole points are found by factoring in a ring where factoring is unique, or ruled out by one clock; points that come back are pinned to a finite list by their coordinates; and counts on clocks are read on the clock itself, where a power of the prime less one is 1 at every member but 0. A bound or a list proved once, even one held in trust, turns an endless search into a finite one.</p>
+</header>
+
+<section class="class step" data-step="44math31">
+  <h2 class="sthead"><span class="stno">44math31</span>Between a Square and a Cube</h2>
+  <p data-pid="88f540">Randy notices that 26 sits between the square 25 and the cube 27. Is it the only whole number one more than a square and one less than a cube? That asks for the whole points of y² + 2 = x³, a curve y² = x³ + k with k = −2, the curve of 43l2.</p>
+  <p data-pid="1dacb4">Put a root of −2 into the whole numbers, as 44e put in a root of −5. In ℤ[√−2] the size of a + b√−2 is a² + 2b², and the sizes multiply. Here division with remainder works: round the fraction w/d to the nearest a + b√−2, and the remainder’s size is at most (¼ + 2 · ¼) = ¾ of d’s. So every ideal has one maker, and factoring is unique (44d2). The undoable members are 1 and −1, both cubes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: y² + 2 = x³ in ℤ[√−2]">
+(y + \sqrt{-2})(y - \sqrt{-2}) = x^3 @@ the two share no prime factor
+y + \sqrt{-2} = (a + b\sqrt{-2})^3 @@ one factoring: each is a cube
+= (a^3 - 6ab^2) + (3a^2b - 2b^3)\sqrt{-2} @@ multiply out
+b\,(3a^2 - 2b^2) = 1 @@ the √−2 parts
+\htmlClass{new}{b = 1,\ a = \pm1:\ \ y = \pm5,\ x = 3} @@ 26 is the only one
+  </pre>
+  <p data-pid="e7a732">Why the two share nothing: a shared prime divides their difference 2√−2 = −(√−2)³, so it is √−2; then 2 divides y², so y is even and y² + 2 is 2 on the clock of 4; but then x is even and x³ is 0 on the clock of 8. A clock can also show that some k have no whole point at all. For y² = x³ + 7:</p>
+  <pre class="lines" data-k="ember" data-label="this page: y² = x³ + 7 has no whole point">
+x \text{ even}:\ \ y^2 \equiv 7 \pmod 8 @@ squares on 8 are 0, 1, 4
+y^2 + 1 = (x + 2)(x^2 - 2x + 4) @@ add 1 to each side
+x \text{ odd}:\ (x - 1)^2 + 3 \equiv 3 \pmod 4 @@ so a prime q ≡ 3 (mod 4) divides it
+\htmlClass{new}{y^2 \equiv -1 \pmod q:\ \text{impossible}} @@ −1 is a square only for q ≡ 1 (43j1)
+  </pre>
+  <p data-pid="b3dbfc">Square-and-cube technique: <b>to find the whole points of y² = x³ + k, factor in the whole numbers with a root of k put in, where factoring is unique, and match cubes; or show there are none by a clock on which no square can equal the cube plus k, or by a factor that is forced to hold a prime on whose clock the needed square does not exist.</b> Each k gives only finitely many whole points; that is held in trust, and its proof is not on the Ladder.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·math3.1.1</span><span class="ph understand">understand</span>How does factoring in a ring with a root put in find the whole points of a curve where a square equals a cube plus a constant, and how can a clock show there are none?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44math32">
+  <h2 class="sthead"><span class="stno">44math32</span>Points That Come Back</h2>
+  <p data-pid="89f5f1">Jean adds the point (2, 3) of y² = x³ + 1 to itself with 43l’s chord technique. After six steps she is at the far point O. On y² = x³ − 2 the point (3, 5) doubles to (129/100, −383/1000) (43l2), and the bottoms keep growing. Does it ever come back?</p>
+  <pre class="lines" data-k="ember" data-label="this page: P = (2, 3) on y² = x³ + 1">
+\lambda = \tfrac{3 \cdot 4}{2 \cdot 3} = 2:\ \ 2P = (0, 1) @@ the tangent (43l1)
+\lambda = \tfrac{3 - 1}{2 - 0} = 1:\ \ 3P = (-1, 0) @@ the chord through P and 2P
+y = 0:\ \ 3P + 3P = O @@ a vertical tangent meets O
+\htmlClass{new}{6P = O} @@ P comes back after six
+  </pre>
+  <p data-pid="309676">From here on, a point <i>comes back</i> when some multiple of it is O; the least such multiple is its order (19d). Come-back test technique: <b>on y² = x³ + ax + b with whole a and b and D = 4a³ + 27b² not 0, a point other than O that comes back has whole coordinates, and either y = 0 or y² divides D.</b> So a point with a fraction coordinate never comes back, nor does a whole point whose y² fails to divide D; and the points that can come back are among a finite list, found by trying y = 0 and each square dividing D. The proof is held in trust: it follows how powers of a prime divide the bottoms of multiples, and is not on the Ladder.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the list for y² = x³ + 1">
+D = 4 \cdot 0 + 27 \cdot 1 = 27 @@ 
+y = 0:\ \ (-1, 0) @@ x³ = −1
+y^2 = 1:\ (0, \pm1);\ \ y^2 = 9:\ (2, \pm3) @@ 27 is no square
+\htmlClass{new}{\text{with } O:\ \text{six points, all come back}} @@ the multiples of (2, 3)
+  </pre>
+  <p data-pid="bcd092">On y² = x³ − 2, D = 27 · 4 = 108, and 25 does not divide 108, so (3, 5) never comes back: its multiples are endlessly many different fraction points. The test only rules out. A whole point that passes it must still be added to itself until it reaches O or fails the test.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·math3.2.1</span><span class="ph understand">understand</span>What does the come-back test say about the coordinates of a point that returns to the far point, and how does it turn the search for such points into a finite list?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44math33">
+  <h2 class="sthead"><span class="stno">44math33</span>The Short List of Groups</h2>
+  <p data-pid="581f85">Evita wants to be sure she has every point that comes back on a curve, without trying every candidate. The points that come back, with O, form a part-group of the point group (43l2), and the groups that can occur are few.</p>
+  <p data-pid="18950d">Fifteen-groups technique: <b>on a cubic y² = x³ + ax + b with fraction coefficients, the points that come back, with O, form one of exactly fifteen groups: the clock of n for n from 1 to 10 or n = 12, or the clocks of 2 and 2n read together, for n from 1 to 4.</b> It is held in trust: its proof is far from the Ladder. It is a checklist. No point comes back after exactly 11 steps, nor after more than 12, so a point whose first twelve multiples all miss O never comes back, and at most 16 points come back on any such curve.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the list">
+\mathbb Z/n,\ \ n = 1, 2, \ldots, 10,\ 12 @@ eleven groups
+\mathbb Z/2 \times \mathbb Z/2n,\ \ n = 1, 2, 3, 4 @@ four more
+\text{orders: } 1 \text{ to } 10,\ \text{and } 12 @@ never 11, never above 12
+\htmlClass{new}{\text{at most } 16 \text{ points come back}} @@ ℤ/2 × ℤ/8
+  </pre>
+  <p data-pid="218073">Counts on clocks stop a search sooner. For a prime p that divides neither 2 nor D, the points that come back stay different when read on the clock of p, so they form a part-group of the points there, and their number divides that count (19d). This survival is held in trust too.</p>
+  <pre class="lines" data-k="ember" data-label="this page: y² = x³ + 1 again">
+N_5 = 6,\ \ N_7 = 12 @@ counted by squares (43m1)
+\text{come-back count divides } \gcd(6, 12) = 6 @@ neither 5 nor 7 divides 2 · 27
+\htmlClass{new}{\text{six found: the group is } \mathbb Z/6} @@ the search stops
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·math3.3.1</span><span class="ph understand">understand</span>How do a short list of possible groups and the point counts on prime clocks let a search for points that come back stop early?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44math34">
+  <h2 class="sthead"><span class="stno">44math34</span>Counting Over Larger and Larger Fields</h2>
+  <p data-pid="451309">Mike counts the points of y² = x³ + 1, far point included: 6 on the clock of 5, and 36 on the field of 25 members built in 44g. Over the field of 125 there would be more. Is there a pattern linking all the counts? Start with the plain line and its far point: over a field of q members it has q + 1 points.</p>
+  <p data-pid="d9854b">From here on, Nₙ is a curve’s count of points, far points included, over the field of pⁿ members, and its <i>point store</i> is the Z(t) with ln Z(t) = N₁t + N₂t²/2 + N₃t³/3 + ⋯: the counts, each divided by n, kept in a storing function (23j).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the line">
+N_n = p^n + 1 @@ each member, and the far point
+\ln Z = \textstyle\sum \tfrac{t^n}{n} + \sum \tfrac{(pt)^n}{n} @@ 
+= -\ln(1 - t) - \ln(1 - pt) @@ the series of ln(1 + x) (23c), at −t
+\htmlClass{new}{Z(t) = \dfrac{1}{(1 - t)(1 - pt)}} @@ endless counts, one fraction
+  </pre>
+  <p data-pid="edcfce">Point-store technique: <b>for a cubic y² = f(x) with no repeated zero on the clock of p, the point store is (1 − at + pt²)/((1 − t)(1 − pt)) with a = p + 1 − N₁; so, writing 1 − at + pt² = (1 − αt)(1 − βt), every count is Nₙ = pⁿ + 1 − αⁿ − βⁿ, and the one count N₁ fixes all the others.</b> 43m2’s near-count bound says more: α and β both have size exactly √p. The form of the store and the bound are held in trust; their proofs are not on the Ladder.</p>
+  <pre class="lines" data-k="ember" data-label="this page: y² = x³ + 1 on the clock of 5">
+N_1 = 6,\ \ a = 5 + 1 - 6 = 0 @@ counted by squares (43m1)
+\alpha + \beta = 0,\ \ \alpha\beta = 5 @@ 1 + 5t² = (1 − αt)(1 − βt)
+\alpha^2 + \beta^2 = 0 - 10 = -10 @@ (α + β)² − 2αβ
+\htmlClass{new}{N_2 = 25 + 1 + 10 = 36} @@ Mike’s count over the field of 25
+|\alpha| = |\beta| = \sqrt5 @@ the bound, met exactly
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·math3.4.1</span><span class="ph understand">understand</span>How are the point counts of a curve over ever larger finite fields packed into one storing function, and why does one count fix all the others for a cubic with no repeated zero?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44math35">
+  <h2 class="sthead"><span class="stno">44math35</span>Counts the Prime Divides</h2>
+  <p data-pid="83ae71">Joy’s lock has three dials, each set to 0, 1 or 2, and opens when the sum of the squares of the settings is a multiple of 3. All three at 0 opens it; so does any setting with no dial at 0, since 1 + 1 + 1 = 3. That is 1 + 8 = 9 settings, a multiple of 3. With five positions to a dial and the clock of 5, the count is 25.</p>
+  <p data-pid="e677ab">The count can be read on the clock itself. By the little technique (43d1), f^(p−1) is 1 wherever f is not 0, so 1 − f^(p−1) is 1 exactly at the zeros, and the number N of zeros is the sum of 1 − f^(p−1) over all settings, read on the clock of p. Now sum one term over a whole letter.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the count is a multiple of p">
+\textstyle\sum_x x^e \equiv 0\ \ (0 \le e < p - 1) @@ a full hand g (43e4): Σ gᵏᵉ = 0
+\textstyle\sum_x x^{p-1} \equiv p - 1 \equiv -1 @@ the little technique (43d1)
+\deg f^{p-1} = d(p - 1) < n(p - 1) @@ degree d less than the letters n
+\text{each term: some letter to a power} < p - 1 @@ the powers add to less
+\htmlClass{new}{N \equiv 0 \pmod p} @@ that letter’s sum is 0
+  </pre>
+  <p data-pid="cd302b">Count-divides technique: <b>if polynomials on the clock of p in n letters have degrees adding to less than n, the number of their common zeros is a multiple of p; so if they have one common zero, as all letters 0 is when no polynomial has a constant term, they have another.</b> For several polynomials sum the product of the 1 − f_i^(p−1). The sum over a letter of x⁰ is p · 1 = 0, which is why a term free of a letter also sums to 0.</p>
+  <p data-pid="a1a807">So every form of degree 2 in three letters, such as x² + y² + z², has a zero other than all 0s on every prime clock: Joy’s lock always opens in a setting with some dial off 0. In two letters it can fail: x² + y² on the clock of 3 is 0 only at (0, 0), since −1 is no square there; the degrees add to 2, not less than 2.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·math3.5.1</span><span class="ph understand">understand</span>Why is the count of zeros of polynomials of small total degree on a prime clock a multiple of the prime, and what does that say when one zero is already known?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44math36">
+  <h2 class="sthead"><span class="stno">44math36</span>Moves to Watch Out For</h2>
+  <p data-pid="0cd951">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{tried } x \text{ up to a thousand: } (3, \pm5) \text{ are all}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a search finds points and never shows none are left; factoring in ℤ[√−2] does (44math31)
+\text{no point on the clock of } 4,\ \text{so none anywhere}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; one clock rules a curve out only if no square there equals the cube plus k; y² = x³ + 7 needed 8 and a prime factor (44math31)
+y^2 \mid D,\ \text{so the point comes back}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the test only rules out; each candidate must still be added to itself (44math32)
+\text{a fraction point may come back}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; points that come back have whole coordinates (44math32)
+\text{a point of order } 11\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; no group on the list has a member of order 11 (44math33)
+N_2 = p^2 + 1 - a^2\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; α² + β² = a² − 2p, so N₂ = p² + 1 − a² + 2p (44math34)
+\text{degrees add to } n,\ \text{so } p \text{ divides the count}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; they must add to less than n: x² + y² on the clock of 3 has one zero (44math35)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·math3.6.1</span><span class="ph understand">understand</span>Which move above treats a search that finds no more answers as a proof that none are left, and what kind of argument closes the gap?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">44·math3.7.1</span><span class="tagq">do</span>Choose a constant and find every whole point of the curve where a square equals a cube plus that constant, by a clock or by factoring, and say which method closed the search.</div>
+  <div class="chq"><span class="chid">44·math3.7.2</span><span class="tagq">make</span>Make a cubic of the kind on this page whose points that come back form a pair of clocks read together, and check every such point against the come-back test.</div>
+  <div class="chq"><span class="chid">44·math3.7.3</span><span class="tagq">converse</span>The count-divides technique says that small degrees force the count of zeros to be a multiple of the prime. Turn it round: if the count of zeros is a multiple of the prime, must the degrees be small? Find an example either way.</div>
+  <div class="chq"><span class="chid">44·math3.7.4</span><span class="tagq">edge</span>Count the points of a cubic with a repeated zero on a prime clock over the clock and over a larger field, and say which part of the point-store technique breaks and what the counts do instead.</div>
+  <div class="chq"><span class="chid">44·math3.7.5</span><span class="tagq">open</span>Nobody has proved, for every cubic, that its counts of points on many prime clocks tell how many fraction points it needs as makers. Gather counts for a curve with a point that never comes back and for one with none, and compare.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r44math2.html">← 44·math2 · how do you compute inside a ring?</a><a href="r44concl.html">44·∎ · the techniques of plus and times stand on their own →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="a7f34b">A curve y² = x³ + k is a <b>Mordell curve</b>, and the question of a square and a cube is <b>Bachet’s equation</b>; 26 is <b>Fermat’s</b> number between a square and a cube. ℤ[√−2] is a <b>Euclidean domain</b>, its size the <b>norm</b>. A point that comes back is a <b>torsion point</b>, and the points that come back form the <b>torsion subgroup</b>; the come-back test is the <b>Nagell-Lutz</b> result, and D is the <b>discriminant</b> up to the factor −16. The fifteen groups are <b>Mazur’s torsion</b> result; reading points on a clock is <b>reduction modulo p</b>, and a prime that divides neither 2 nor D gives <b>good reduction</b>. The point store is the <b>local zeta function</b> (the <b>Hasse-Weil zeta function</b> at p); that it is a fraction of polynomials is its <b>rationality</b>, and α, β are the <b>Frobenius eigenvalues</b>; their size √p is the <b>Hasse bound</b>, the <b>Riemann hypothesis for curves over finite fields</b>. The count-divides technique is the <b>Chevalley-Warning</b> result, and its last clause <b>Chevalley’s</b>; a form of degree 2 is a <b>quadratic form</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="fcc38f">Claude Gaspard Bachet de Méziriac studied y² = x³ + k in 1621. Pierre de Fermat stated that 26 is the only number between a square and a cube and set it as a challenge in 1657; Leonhard Euler argued it with √−2 about 1770, assuming unique factoring. Louis Mordell studied these curves from 1914 and showed each has finitely many whole points. Trygve Nagell proved the come-back test in 1935 and Élisabeth Lutz in 1937. Beppo Levi guessed the list of groups in 1908, and Barry Mazur proved it in 1977. Emil Artin brought in the point store in 1924; Helmut Hasse proved the bound for cubics in 1933, and André Weil for every curve in 1948. Claude Chevalley and Ewald Warning proved the count-divides results in 1935, answering a question of Emil Artin.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

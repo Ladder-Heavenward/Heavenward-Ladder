@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·logi3 · Which Few Nodes Can Reach a Whole Network?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42logi10.html">← 42·logi10 how do you bring a project in sooner?</a><a href="r42logi4.html">next: 42·logi4 how can one cut in a network make a choice? →</a></p>
+  <div class="tags"><span class="tag vcls">supply chains</span><span class="tag logi">42·logi3 · logistics</span></div>
+  <h1>Which Few Nodes Can Reach a Whole Network?</h1>
+  <p data-pid="57ff3d">Which few nodes can reach a whole network? 21logi1 put one depot at the centre of the smallest circle round some shops on an open plain, and 18logi42 chose sites from a table of which villages each reaches. On a network of roads the distances are 42m1’s counts of links, or 42m2’s lengths, and the questions sharpen. This page finds the best-placed dot of a graph by its farthest trip, and of a tree by peeling its ends; places several depots by always adding the town farthest from those chosen, with a proof that the result is within twice the best; and chooses a smallest set of dots with every other dot next to one, bounds it from both sides, solves it exactly on a tree from the ends up, and names its kinds.</p>
+  <p class="gesture" data-pid="d14cc5">Every question here asks for few chosen dots and short reach. Two moves recur. Work from the edge inward: ends of a tree, the farthest town, the deepest dot not yet reached, because the edge is where a plan fails first. And check a quick plan with a floor: a count no plan can beat, from 42i1’s crowded boxes or from how many dots one chosen dot can reach.</p>
+</header>
+
+<section class="class step" data-step="42logi31">
+  <h2 class="sthead"><span class="stno">42logi31</span>The Best-Placed Dot</h2>
+  <p data-pid="c37ff6">Sarah runs a van between ten farm shops, A to J, joined by country roads that form a tree: A to B, B to C, B to J, C to D, C to F, F to G, D to E, D to H, H to I. Each road takes about the same time. She wants to base the van at the shop from which the longest trip uses the fewest roads.</p>
+  <p data-pid="6f18c6">From here on, a dot’s <i>farthest trip</i> is its greatest distance to any other dot, the <i>reach</i> of the graph is the least farthest trip, and its <i>centre</i> is the set of dots whose farthest trip equals the reach. On any graph, one layer-by-layer walk (42m1) from each dot finds every farthest trip.</p>
+  <pre class="lines" data-k="ember" data-label="this page: farthest trips on Sarah’s roads">
+A, G, I, J:\ 5;\ \ B, E, F, H:\ 4 @@ the ends and their neighbours
+C, D:\ 3 @@ the least
+\htmlClass{new}{\text{reach } 3,\ \text{centre } \{C, D\}} @@ two linked shops
+  </pre>
+  <p data-pid="05fcf0">On a tree there is a faster way. Take away every end at once (42b1). Every remaining dot’s farthest trip falls by exactly 1, because the dot farthest from any dot that is not an end is always an end, and its neighbour is one road nearer. So the centre does not change. Peel again, until one dot or two linked dots are left.</p>
+  <pre class="lines" data-k="ember" data-label="this page: peeling Sarah’s tree">
+\text{peel } A, E, G, I, J @@ the five ends
+\text{peel } B, F, H @@ the new ends
+\htmlClass{new}{\text{left: } C, D} @@ the centre, after two rounds
+  </pre>
+  <p data-pid="a18573">Centre technique: <b>a dot’s farthest trip is its greatest distance to any other dot, and the centre is the set of dots whose farthest trip is least; on any graph a layer-by-layer walk from each dot finds it, and on a tree peeling all the ends at once, again and again, leaves the centre, which is one dot or two linked dots, the middle of a longest path.</b> Sarah’s longest paths, such as G to I, have five roads; their middle is the road from C to D, and either end of it serves.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi3.1.1</span><span class="ph understand">understand</span>Why does peeling every end of a tree at once leave its centre unchanged, and why is the centre one dot or two linked dots?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42logi32">
+  <h2 class="sthead"><span class="stno">42logi32</span>Several Depots, Farthest First</h2>
+  <p data-pid="084f74">Joy will put three cold stores among seven towns along a valley road, at kilometre marks A 0, B 3, C 4, D 9, E 15, F 16, G 22, and wants the longest trip from a town to its nearest store as short as possible. Trying every three of seven is 35 cases here; on a map of thousands it is far too many, and no fast method is known for the exact best (41h).</p>
+  <p data-pid="567407">From here on, the <i>farthest-first</i> rule chooses the first store anywhere, then again and again adds the town whose distance to its nearest chosen store is greatest. Joy starts at A.</p>
+  <pre class="lines" data-k="ember" data-label="this page: farthest first along the valley">
+A;\ \text{farthest: } G \text{ at } 22 @@ second store
+\text{nearest store: } B\ 3,\ C\ 4,\ D\ 9,\ E\ 7,\ F\ 6 @@ D is farthest
+\text{stores } A, D, G:\ E \text{ is } 6 \text{ from } D @@ the longest trip
+\htmlClass{new}{\text{farthest first: } 6;\ \text{best: } C, E, G \text{ gives } 5} @@ within twice the best
+  </pre>
+  <p data-pid="001c71">Why within twice. After the stores are chosen, let d be the longest trip, to some town p. Each chosen town, when it was chosen, was farthest from those before it, and the farthest distance only falls as stores are added, so the chosen towns and p are all at least d apart. That is one more town than there are stores in any plan, so in the best plan two of them share a nearest store, by the crowded-box technique (42i1). Each is within the best plan’s longest trip r of that store, so they are within 2r of each other, since a route through the store is a walk (42a2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the proof in rows">
+k + 1 \text{ towns, each pair at least } d \text{ apart} @@ the chosen ones and p
+\text{two share a store of the best plan} @@ crowded boxes (42i1)
+d \le \text{distance between them} \le r + r @@ through the shared store
+\htmlClass{new}{d \le 2r} @@ whatever the first store
+  </pre>
+  <p data-pid="847640">Farthest-first technique: <b>to place k depots so the longest trip to a nearest depot is short, choose any town first and then, again and again, the town farthest from those chosen; the longest trip is at most twice the best possible, because the k chosen towns and the farthest one left are all that far apart and two of them must share a depot in any plan.</b> No fast method is known to promise better than twice for every map; doing so would answer 41h’s question of whether every quickly checked question is quickly answered.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi3.2.1</span><span class="ph understand">understand</span>Why is the farthest-first choice of several depots never worse than twice the best, and what earlier technique forces two towns to share a depot?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42logi33">
+  <h2 class="sthead"><span class="stno">42logi33</span>Every Dot Next to a Chosen One</h2>
+  <p data-pid="f6a333">Evita supplies eight market towns, A to H. Two towns are linked when a lorry can run between them within the morning; a depot in a town serves that town and every town linked to it. The links: A with B, C and G; B with A, D, G and H; C with A, D and F; D with B and C; E with H; F with C; G with A, B and H; H with B, E and G.</p>
+  <p data-pid="ffef06">From here on, a set of dots <i>reaches</i> a graph when every dot is in the set or linked to a dot in it. This is 18logi42’s covering, with each dot’s reach its own links. The quick way takes the dot that reaches the most dots not yet reached, again and again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: quick, then best">
+B \text{ reaches } A, B, D, G, H @@ five: the most
+\text{then } C \text{ for } C, F;\ \text{then } E @@ three depots
+C \text{ reaches } A, C, D, F;\ H \text{ reaches } B, E, G, H @@ two depots reach all eight
+\htmlClass{new}{\text{no dot reaches more than } 5:\ \text{at least } \lceil 8/5 \rceil = 2} @@ so two is best
+  </pre>
+  <p data-pid="622d16">The floor in the last row works for every graph: a dot with d links reaches d + 1 dots, so a graph of n dots with no dot of more than Δ links needs at least n over Δ + 1 chosen dots. A ceiling works too, for every graph with no lone dot: in each piece take a spanning tree (42b3), split its dots into two sides (42a3), and each side reaches the graph, since every dot has a tree neighbour on the other side. One side has at most half the dots.</p>
+  <pre class="lines" data-k="ember" data-label="this page: floor and ceiling">
+\tfrac{n}{\Delta + 1} \le \text{fewest} \le \tfrac{n}{2} @@ no lone dot
+\text{quick way} \le (1 + \ln(\Delta + 1)) \times \text{fewest} @@ stated here
+  </pre>
+  <p data-pid="4ffdd3">Reach technique: <b>a set reaches a graph when every dot is in it or linked to it; the fewest dots that reach a graph of n dots with at most Δ links at a dot is at least n/(Δ + 1), and, with no lone dot, at most n/2, since either side of a spanning tree reaches it; taking the dot that reaches the most new dots is quick and stays within about 1 + ln(Δ + 1) times the fewest, but can overshoot.</b> Finding the fewest exactly, on graphs in general, is among 41h’s questions with no known fast method.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi3.3.1</span><span class="ph understand">understand</span>What floor and what ceiling bound the fewest dots that reach a graph, and why does each side of a spanning tree reach it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42logi34">
+  <h2 class="sthead"><span class="stno">42logi34</span>A Tree, From the Ends Up</h2>
+  <p data-pid="4caae8">Sarah’s farm shops of 42logi31 form a tree, and on a tree the fewest dots that reach it can be found exactly and fast. She hangs the tree from C. Then I is three roads down, A, E, G, H and J two, and B, D and F one.</p>
+  <p data-pid="080581">Ends-up technique: <b>on a tree hung from a root, take the deepest dot not yet reached and choose its parent, or the dot itself if it is the root; mark the parent and its neighbours reached, and repeat; the dots chosen are as few as any set that reaches the tree.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s tree">
+I \text{ deepest} \to \text{choose } H @@ reaches D, H, I
+A \to \text{choose } B @@ reaches A, B, C, J
+E \to D;\ \ G \to F @@ all ten reached
+\htmlClass{new}{\{B, D, F, H\}:\ 4} @@ each end needs its own neighbour
+  </pre>
+  <p data-pid="8f2bca">Why it is never worse. Say the choices so far lie in some fewest set S, and v is the deepest dot not yet reached, with parent p. S holds v or a neighbour of v. Every dot deeper than v is already reached by the choices so far. So if S holds v, or a child of v, swap it for p: v and p are reached by p, and what that dot reached below v is reached already. S stays as small, holds every choice, and reaches the tree. By induction (4c), the whole run is as few as any.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the swap, in rows">
+G \subseteq S,\ v \text{ deepest unreached},\ p \text{ its parent} @@ the choices so far lie in S
+S \ni x,\ x \in \{v,\ p\} \cup \text{children of } v @@ something reaches v
+\text{below } v:\ \text{all reached by } G @@ v is deepest
+\htmlClass{new}{S - x + p \text{ reaches the tree}} @@ and is no larger
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi3.4.1</span><span class="ph understand">understand</span>On a tree, why is choosing the parent of the deepest dot not yet reached never worse than any other choice?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42logi35">
+  <h2 class="sthead"><span class="stno">42logi35</span>Other Kinds of Reach</h2>
+  <p data-pid="c77f6b">Sarah’s plan {B, D, F, H} reaches every shop, but D and H are linked, and some of her jobs ask more or less than plain reach. A radio relay at each chosen shop must pass messages to the next, so the chosen shops must be linked among themselves. A larger shop could hold stock for two, and serve a neighbour that holds none.</p>
+  <pre class="lines" data-k="ember" data-label="this page: kinds of reach on Sarah’s tree">
+\text{no two chosen linked}:\ \text{a largest such set reaches} @@ else a dot could be added
+\text{chosen ones linked}:\ \{B, C, D, F, H\} @@ every dot but the ends
+\text{every dot, chosen too, has a chosen neighbour} @@ reach of the open kind
+\htmlClass{new}{\text{two sides: two separate sets, each reaching}} @@ as in 42logi33
+  </pre>
+  <p data-pid="f7511c">From here on, the <i>kinds of reach</i> are: plain reach; reach with no two chosen dots linked; linked reach, where the chosen dots form one piece; open reach, where every dot, chosen or not, has a chosen neighbour, and paired reach, where the chosen dots also pair off along links; link reach, choosing links so that every link shares an end with a chosen one; and two-tier reach, where each dot gets 0, 1 or 2, every 0 has a neighbour with 2, and the total is kept small.</p>
+  <p data-pid="1c7da5">Kinds-of-reach technique: <b>reach with no two chosen linked, linked reach, open reach and paired reach each add a demand to plain reach, and so need at least as many chosen dots; two-tier reach lies between the plain count and twice it; linked reach of a graph is its dot count less the most ends any spanning tree can have, since the non-ends of a spanning tree are linked and reach everything; and the most separate sets that each reach a graph is at most one more than its fewest links at a dot, and at least 2 when no dot is lone.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: two counts on the tree">
+10 - 5 = 5 @@ linked reach: a tree is its own spanning tree
+\text{separate reaching sets} \le 1 + 1 = 2 @@ an end has one link
+  </pre>
+  <p data-pid="7cb97a">Separate reaching sets matter when each set can run only part of the time: two relay sets on alternate days each keep the whole network in touch.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi3.5.1</span><span class="ph understand">understand</span>Why does each added demand on a reaching set need at least as many chosen dots, and how does linked reach come from a spanning tree?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42logi36">
+  <h2 class="sthead"><span class="stno">42logi36</span>Moves to Watch Out For</h2>
+  <p data-pid="a125bf">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{centre} = \text{the dot with the most links}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the centre is about the farthest trip, not the number of links (42logi31)
+\text{peel one end at a time}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; peel every end at once, or the centre drifts toward the side peeled less (42logi31)
+\text{farthest first, so the best}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it promises only within twice the best (42logi32)
+\text{greedy reach is the fewest}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it can overshoot; check against the floor n/(Δ + 1) (42logi33)
+\text{on a tree, choose the deepest dot itself}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; choose its parent, which reaches more and nothing less (42logi34)
+\text{linked reach} \le \text{plain reach}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; an added demand never needs fewer dots (42logi35)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi3.6.1</span><span class="ph understand">understand</span>Which move above trusts a quick choice of reaching dots without a floor to check it, and what floor would catch it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·logi3.7.1</span><span class="tagq">do</span>Draw a tree of your own with an even longest path and one with an odd longest path, peel both, and say how the centre differs.</div>
+  <div class="chq"><span class="chid">42·logi3.7.2</span><span class="tagq">make</span>Make a graph on which taking the dot that reaches the most new dots uses more than the fewest, and give the fewest with a floor that proves it.</div>
+  <div class="chq"><span class="chid">42·logi3.7.3</span><span class="tagq">converse</span>Every set that reaches a graph and has no two chosen dots linked is a set with no two linked that cannot be enlarged. Decide whether the converse holds, and prove your answer.</div>
+  <div class="chq"><span class="chid">42·logi3.7.4</span><span class="tagq">edge</span>Find a graph on which farthest-first, from an unlucky first choice, comes as close to twice the best as you can make it.</div>
+  <div class="chq"><span class="chid">42·logi3.7.5</span><span class="tagq">open</span>Whether any fast method finds the fewest reaching dots on every graph is unknown. Say what a fast method on graphs built from trees would need, and where it would break.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42logi10.html">← 42·logi10 · how do you bring a project in sooner?</a><a href="r42logi4.html">42·logi4 · how can one cut in a network make a choice? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="e6607c">A dot’s farthest trip is its <b>eccentricity</b>, the reach of a graph its <b>radius</b>, the greatest farthest trip its <b>diameter</b>, and the centre the <b>graph center</b>; peeling ends is the <b>leaf-stripping</b> way to the <b>center of a tree</b>. Placing several depots to make the longest trip short is the <b>vertex k-center problem</b>, farthest first the <b>farthest-first traversal</b> or <b>Gonzalez’s algorithm</b>, a <b>2-approximation</b>, and the shared-store step uses the <b>triangle inequality</b>. A reaching set is a <b>dominating set</b>, the fewest its <b>domination number</b> γ, the quick way the <b>greedy algorithm</b>, its ln bound that of <b>greedy set cover</b>, and n/2 <b>Ore’s bound</b>. The kinds are <b>independent</b>, <b>connected</b>, <b>total</b>, <b>paired</b>, <b>edge</b> and <b>Roman</b> domination; a set with no two linked that cannot be enlarged is a <b>maximal independent set</b>; the most separate reaching sets is the <b>domatic number</b>. The most ends of a spanning tree is the <b>max-leaf number</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="9f4f56">Camille Jordan proved in 1869 that the centre of a tree is one dot or two linked dots. Claude Berge studied reaching sets in 1958, and Øystein Ore named them dominating sets and proved the half bound in 1962. David Johnson, László Lovász and Vašek Chvátal gave the greedy bound for covering in 1974, 1975 and 1979. Ernest Cockayne, Seymour Goodman and Stephen Hedetniemi gave the fast method on trees in 1975, and Cockayne and Hedetniemi introduced the domatic number in 1977. Teofilo Gonzalez published farthest first with its bound of twice in 1985, the year Dorit Hochbaum and David Shmoys gave another; Wen-Lian Hsu and George Nemhauser showed in 1979 that better than twice is as hard as the hardest quickly checked questions. Two-tier reach was named Roman domination by Cockayne and others in 2004.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

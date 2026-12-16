@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>40·comp8 · How Is Data Packed for the Wire and the Disk?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r40comp7.html">← 40·comp7 how does data sit in memory?</a><a href="r40comp9.html">next: 40·comp9 how does a compiler read a program? →</a></p>
+  <div class="tags"><span class="tag vcls">data and databases</span><span class="tag comp">40·comp8 · computing</span></div>
+  <h1>How Is Data Packed for the Wire and the Disk?</h1>
+  <p data-pid="f7b67a">How is data packed for the wire and the disk? A number, a name and a record nested inside another sit in memory at addresses that mean nothing to another machine. To send or save them they are laid out as one agreed run of bytes, and the reader rebuilds them. This page packs numbers by 4i6’s split by a base, in an agreed order of bytes; flattens records with each text’s length first; writes whole numbers seven bits at a time so small ones stay short; makes data that says its own kind and length, read back with 39n1’s pile; lays many files in one; and checks a line of a program file by a sum on a clock of 256. It spends 4i6, 4j7’s remainders, 39i4’s twos complement and 40i’s data defined by repeating.</p>
+  <p class="gesture" data-pid="cb9e27">Agree the order before the first byte is sent. Put each length before what it measures, each kind before what it holds, and a keep-going mark on every byte that is not the last. Then reading back is a loop that follows the shape, a pile for what is still open, and one sum to check the whole.</p>
+</header>
+
+<section class="class step" data-step="40comp81">
+  <h2 class="sthead"><span class="stno">40comp81</span>Which Byte Goes First</h2>
+  <p data-pid="fe4103">Sarah’s weather station sends a count of 70 000 to her laptop as four bytes. Split by 256 (4i6), the count is 0, 1, 17 and 112, from the top place down. The station may send the top byte first or the bottom byte first; from here on these are <i>high byte first</i> and <i>low byte first</i>. If the laptop reads in the other order, it rebuilds a different number.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one count, two orders">
+70\,000 = 1 \times 256^2 + 17 \times 256 + 112 @@ split by 256, top byte 0
+\text{high byte first}:\ 0,\ 1,\ 17,\ 112 @@ 
+\text{low byte first}:\ 112,\ 17,\ 1,\ 0 @@ 
+\htmlClass{new}{\text{read high first}:\ 1\,880\,162\,560} @@ the right bytes, the wrong number
+  </pre>
+  <p data-pid="6249f0">Nothing in the bytes says which order was meant, so the order is part of the agreement, the same for every machine that reads them. Networks mostly agree on high byte first; many chips keep numbers low byte first in their own memory and turn them round at the wire.</p>
+  <p data-pid="a85b53">Bytes are usually written in sixteens, two digits a byte, with A to F standing for ten to fifteen: the same split by a base, by 16. So 17 is 11 and 112 is 70, and the count high byte first reads 00 01 11 70.</p>
+  <p data-pid="dbc648">Byte-order technique: <b>a number wider than a byte is split by 256 into bytes, and sender and reader must agree whether the top byte or the bottom byte goes first, since the bytes themselves cannot say; read in the wrong order, the same bytes name a different number.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp8.1.1</span><span class="ph understand">understand</span>Why must the order of a number’s bytes be agreed, and what does reading them in the other order give?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp82">
+  <h2 class="sthead"><span class="stno">40comp82</span>Flattening a Record</h2>
+  <p data-pid="1cc0a2">Mike’s program sends a record of a dog, a name and an age, to another machine. In memory the name is a row of letter codes somewhere, and the record holds its address; the address means nothing on the other machine. So the record is flattened: its fields in an agreed order, the name as its length followed by its letter codes, the age as a 2-byte number high byte first.</p>
+  <pre class="lines" data-k="ember" data-label="this page: seven bytes, read back by hand">
+4 \mid 70,\ 105,\ 110,\ 110 \mid 0,\ 7 @@ length, letters, a 2-byte number
+70, 105, 110:\ \text{F, i, n} @@ the agreed table of letter codes
+0 \times 256 + 7 = 7 @@ high byte first
+\htmlClass{new}{\text{name Finn, age } 7} @@ the record rebuilt
+  </pre>
+  <p data-pid="a04a4e">A record inside a record is flattened the same way, by a function with one line for each kind of part that calls itself on the parts (40i2), and read back by a function of the same shape. The length goes first so the reader knows where the text ends without looking for a mark that might also be a letter.</p>
+  <p data-pid="c45228">A call to a function on another machine is built on this. The program calls a local stand-in with the same name; the stand-in flattens the arguments, sends them, waits, and rebuilds the answer; on the far side another stand-in rebuilds the arguments, makes the real call, and flattens the answer back.</p>
+  <p data-pid="1befc0">Flattening technique: <b>to send or save a structure, write its parts in an agreed order as one run of bytes, numbers in an agreed byte order, each text or list with its length first, and each address replaced by the flattened thing it points to; read it back by a function of the same shape, so a call to a far machine is a local stand-in that flattens the arguments and rebuilds the answer.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp8.2.1</span><span class="ph understand">understand</span>Why is an address flattened into what it points to, and why does a length go before the text it measures?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp83">
+  <h2 class="sthead"><span class="stno">40comp83</span>Small Numbers in Few Bytes</h2>
+  <p data-pid="8fb73d">Evita’s log holds millions of counts, nearly all small. Four bytes for each wastes most of them. Instead each count is split by 128 (4i6) into groups of seven bits, lowest group first, one group to a byte; a byte that is not the last has 128 added, so its top bit says another byte follows.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 300 in two bytes">
+300 = 2 \times 128 + 44 @@ split by 128
+44 + 128 = 172,\ \text{then } 2 @@ low group first; 128 added means more follows
+172 \ge 128:\ 44,\ \text{go on};\ \ 2 < 128:\ \text{stop} @@ reading back
+\htmlClass{new}{44 + 2 \times 128 = 300} @@ two bytes, not four
+  </pre>
+  <p data-pid="169bce">Negative numbers spoil it: in twos complement (39i4) minus one has every bit set, the longest form there is. So they are folded first, non-negatives to the even numbers and negatives to the odd, and small either way stays small. Each field is sent with a tag, its number times 8 plus a kind, so a reader can skip any field it does not know: the kind says how long the field is.</p>
+  <pre class="lines" data-k="ember" data-label="this page: folding and tags">
+x \ge 0:\ 2x;\ \ x < 0:\ -2x - 1 @@ the fold
+0, -1, 1, -2, 2 \to 0, 1, 2, 3, 4 @@ small stays small
+\htmlClass{new}{\text{tag} = 8 \times \text{field} + \text{kind}} @@ kind 0 a number like this, 2 a length first
+  </pre>
+  <p data-pid="7ba5bc">Seven-bit technique: <b>write a whole number as its groups of seven bits, lowest first, one to a byte, with the top bit of each byte set when another follows, so a number below 128 takes one byte and each further 128 times larger takes one more; fold signed numbers so that x ≥ 0 becomes 2x and x &lt; 0 becomes −2x − 1, and put before each field a tag of its number and kind so that unknown fields can be skipped.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp8.3.1</span><span class="ph understand">understand</span>Why does the seven-bits-at-a-time form keep small numbers short, and why are negative numbers folded before they are written?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp84">
+  <h2 class="sthead"><span class="stno">40comp84</span>Data That Says What It Is</h2>
+  <p data-pid="7d89e4">Joy saves a record so that a reader with no agreed order can still read it. Each value says its own kind and length: a number is i, its digits, then e; a text is its length, a colon, then its letters; a list is l, its values, then e; a record is d, its pairs of name and value, then e. The record of a dog reads d3:agei7e4:name4:Finne.</p>
+  <p data-pid="f6fa91">The reader keeps a pile (39n1) of the lists and records still open. An l or d puts a new one on the pile; a number or text is added to the one on top; an e takes the top off and adds it, whole, to the one below. When the pile is empty the value is read.</p>
+  <pre class="lines" data-k="ember" data-label="this page: reading the dog back">
+\text{d}:\ \text{open a record} @@ pile: one record
+\text{3:age, i7e}:\ \text{age} = 7 @@ length then letters; i to e a number
+\text{4:name, 4:Finn}:\ \text{name} = \text{Finn} @@ 
+\htmlClass{new}{\text{e}:\ \text{close it; the pile is empty}} @@ one record, read
+  </pre>
+  <p data-pid="7a1f03">Brackets in text do the same job, (dog (age 7) (name Finn)), and so do bytes that give a kind and a length before each value. Writing the names of a record in a fixed order, age before name, makes equal records give equal bytes, so they can be compared or checked byte by byte.</p>
+  <p data-pid="a66c9d">Self-describing technique: <b>write each value with its kind first and either its length or an end mark, nesting lists and records inside one another; read it back with a pile of the containers still open, adding each finished value to the one on top and closing the top at each end mark; with the names of every record in a fixed order, equal values give equal bytes.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp8.4.1</span><span class="ph understand">understand</span>How does a pile of open containers read back nested data that says its own kind, and why fix the order of a record’s names?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp85">
+  <h2 class="sthead"><span class="stno">40comp85</span>Many Files in One</h2>
+  <p data-pid="81ac96">Jean packs two files, of 1000 and 3000 bytes, into one. The plainest layout puts a header of 512 bytes before each file, giving its name and length, rounds each file up to a multiple of 512, and ends with two empty blocks.</p>
+  <pre class="lines" data-k="ember" data-label="this page: where everything starts">
+\text{header } 0;\ \text{data } 512 \text{ to } 1512 \to 1536 @@ rounded up to a multiple of 512
+\text{header } 1536;\ \text{data } 2048 \text{ to } 5048 \to 5120 @@ 
+\htmlClass{new}{\text{two empty blocks}:\ \text{end at } 6144} @@ 
+  </pre>
+  <p data-pid="2e7fe3">To find the second file a reader hops: read the first header, skip its length rounded up, read the next. A second layout keeps a header before each file and also a directory at the very end, listing every name with the offset of its header, and ends with a short record saying where the directory starts. A third packs all the files as one squeezed stream, which squeezes better because like files help each other.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>layout</th><th>add a file</th><th>find one file</th><th>read as it arrives</th></tr>
+    <tr><th>headers only</th><td>cheap: write over the end</td><td>hop header to header</td><td>yes</td></tr>
+    <tr><th>directory at the end</th><td>rewrite the directory</td><td>read the end, jump</td><td>not until the end</td></tr>
+    <tr><th>one squeezed stream</th><td>squeeze it all again</td><td>unpack all before it</td><td>yes</td></tr>
+  </table></div>
+  <p data-pid="13cdf5">Container technique: <b>many files are laid in one either with a header before each, so the whole can be written and read in one pass and added to at the end but must be hopped through to find a file, or with a directory of offsets at the end, so one file is found by two reads but adding means rewriting the directory, or as one squeezed stream, which saves space but must be unpacked from the start; choose by whether the work adds, finds or streams.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp8.5.1</span><span class="ph understand">understand</span>Which layout of many files in one lets a file be found quickly, which lets files be added cheaply, and why can one layout not do both?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp86">
+  <h2 class="sthead"><span class="stno">40comp86</span>A Line That Checks Itself</h2>
+  <p data-pid="d8af87">Randy loads a program into a small chip from a text file of lines like the one below. After the colon, each pair of digits in sixteens is a byte: how many data bytes, a 2-byte address, a kind (00 for data, 01 for the end), the data, and a check byte. The check byte is chosen so that all the bytes of the line add to a multiple of 256: on a clock of 256 they sum to 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: checking a line">
+\text{:03 0030 00 02337A 1E} @@ count, address, kind, data, check
+3 + 0 + 48 + 0 + 2 + 51 + 122 = 226 @@ the bytes before the check, in tens
+226 + 30 = 256 @@ the check, 1E, is 30
+\htmlClass{new}{256 \bmod 256 = 0:\ \text{the line is whole}} @@ three bytes, 02, 33, 7A, go to address 48
+  </pre>
+  <p data-pid="d58714">To make the check byte, add the others, take the remainder by 256 (4j7), and take it from 256, writing 0 if the remainder was 0. One wrong byte changes the sum by between 1 and 255, never a multiple of 256, so it is always caught. Two wrong bytes that cancel, or two bytes swapped, pass.</p>
+<div class="eqline c6" data-tex="\text{check} = \big(256 - (\text{sum} \bmod 256)\big) \bmod 256"></div>
+  <p data-pid="246595">Other formats keep the same idea with a different aim: one makes the sum and its check byte come to 255 on the clock instead of 0.</p>
+  <p data-pid="f7599d">Line-check technique: <b>a line of a program file gives a count, an address, a kind, the data and a check byte, all bytes written in sixteens; the check byte is 256 less the remainder of the others’ sum by 256, so a whole line sums to 0 on a clock of 256; any one wrong byte is caught, but errors that cancel and swapped bytes are not.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp8.6.1</span><span class="ph understand">understand</span>How is the check byte of such a line made, and which kinds of damage does it catch and which does it miss?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp87">
+  <h2 class="sthead"><span class="stno">40comp87</span>Moves to Watch Out For</h2>
+  <p data-pid="db96ef">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{read the bytes as they came}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the bytes cannot say which end is first; the order must be agreed (40comp81)
+\text{send the address of the name}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; an address means nothing on the far machine; flatten what it points to (40comp82)
+\text{seven-bit form: high group first}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the lowest group comes first, and the top bit says more follows (40comp83)
+-1 \text{ in seven-bit form: one byte}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; in twos complement every bit is set; fold it to 1 first (40comp83)
+\text{last file of the stream: read the end}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a headers-only layout has no directory; hop header to header (40comp85)
+\text{check byte} = \text{sum of the bytes}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it is 256 less the sum’s remainder, so the whole line sums to 0 (40comp86)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp8.7.1</span><span class="ph understand">understand</span>Which move above writes the groups of a number in the wrong order, and how does a reader know when a number has ended?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">40·comp8.8.1</span><span class="tagq">do</span>Choose a record with a text, a number and a record inside it, flatten it high byte first with lengths before texts, and decode the bytes back by hand.</div>
+  <div class="chq"><span class="chid">40·comp8.8.2</span><span class="tagq">make</span>Make a self-describing encoding of a list of lists, and read it back with a pile, showing the pile after every mark.</div>
+  <div class="chq"><span class="chid">40·comp8.8.3</span><span class="tagq">converse</span>A whole line sums to zero on the clock of a byte. Decide whether every line that sums to zero must be whole, and give a kind of damage that passes.</div>
+  <div class="chq"><span class="chid">40·comp8.8.4</span><span class="tagq">edge</span>Say how many bytes the seven-bit form takes for zero, for the largest number one byte holds and for the next number up, and what a reader should do when the bytes end while a keep-going bit is set.</div>
+  <div class="chq"><span class="chid">40·comp8.8.5</span><span class="tagq">open</span>Say whether one layout of many files can be cheap to add to, quick to find a file in and readable as it arrives, all at once, and what you would try first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r40comp7.html">← 40·comp7 · how does data sit in memory?</a><a href="r40comp9.html">40·comp9 · how does a compiler read a program? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="f519cd">The order of bytes is <b>endianness</b>: high byte first is <b>big-endian</b>, low byte first <b>little-endian</b>, and the agreed order on networks <b>network byte order</b>. Writing in sixteens is <b>hexadecimal</b>. Flattening is <b>serialization</b> or <b>marshalling</b>, a length before a text a <b>length prefix</b>, and kind, length and value together <b>type-length-value</b>; a call to a far machine is a <b>remote procedure call</b> and the stand-ins are <b>stubs</b>. The seven-bit form is a <b>variable-length quantity</b>, <b>varint</b> or <b>LEB128</b>, the fold <b>zigzag encoding</b>, and the tagged fields the wire format of <b>Protocol Buffers</b>; <b>Apache Avro</b> and <b>External Data Representation</b> (XDR) are other agreed formats. Data that says its own kind is <b>self-describing</b>: the i, l and d form is <b>Bencode</b>, the bracket form an <b>S-expression</b>, with <b>canonical S-expressions</b> its length-prefixed form, and <b>MessagePack</b>, <b>CBOR</b>, <b>BSON</b> and the <b>property list</b> are byte forms; many such values sent one after another make <b>JSON streaming</b>. Files in one are an <b>archive</b>: headers only is <b>tar</b>, and also <b>cpio</b> and <b>ar</b>; a directory at the end is <b>ZIP</b>’s <b>central directory</b>, found from its <b>end of central directory record</b>; one squeezed stream is a <b>solid archive</b>; a copy of a whole disk is a <b>disk image</b>. The self-checking line is an <b>Intel HEX</b> record with a <b>checksum</b>; the <b>Motorola S-record</b> aims at 255, and <b>Tektronix hex format</b> sums digits.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="410b9e">Danny Cohen named big-endian and little-endian in 1980, borrowing the words from Jonathan Swift’s Gulliver’s Travels. Andrew Birrell and Bruce Nelson described how to build remote procedure calls with stubs in 1984. Sun published External Data Representation in 1987. Google made Protocol Buffers public in 2008, and Apache Avro followed in 2009. John McCarthy introduced S-expressions with the Lisp language around 1960, and Ronald Rivest set out canonical S-expressions in 1997. Bram Cohen made Bencode for BitTorrent in 2001; MessagePack appeared in 2008 and CBOR was published in 2013. tar came with Version 7 Unix in 1979, and Phil Katz published the ZIP format in 1989. Intel’s hex format dates from the 1970s, and Motorola’s S-records were made for its 6800 chips in the same decade.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

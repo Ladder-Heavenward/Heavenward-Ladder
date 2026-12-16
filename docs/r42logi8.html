@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·logi8 · What Can Shortest Paths and Flows Do on a Network?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42logi7.html">← 42·logi7 what other tricks work on a set of linear limits?</a><a href="r42logi9.html">next: 42·logi9 how good is a quick tour? →</a></p>
+  <div class="tags"><span class="tag vcls">routing and transport</span><span class="tag logi">42·logi8 · logistics</span></div>
+  <h1>What Can Shortest Paths and Flows Do on a Network?</h1>
+  <p data-pid="ccc548">What can shortest paths and flows do on a network? 42m and 42n found shortest routes, 42f the largest flow, and 42logi shipped containers at least cost and priced them at each port. Put together, the same tools do much more. This page multiplies grids of lengths so that their powers are shortest routes, draws a map of equal travel time, scores the streets of a town by how few turns reach the rest, finds the route whose weakest link is strongest and the second and third shortest routes, ships goods through middle points at least cost, repairs a flow one link at a time until prices prove it cheapest, shares links among several goods, and places lorries at the doors of a cross-dock.</p>
+  <p class="gesture" data-pid="f415cf">Every question here is a shortest route, a flow or an assignment in disguise. Change the sums: least in place of adding and adding in place of multiplying, or the weakest link in place of the total. Change the graph: one dot for each sight line, or one step back for each link that already carries flow. Then the techniques of 42f, 42m, 42n and 6logi7 apply as they stand, and prices on the dots prove the answer.</p>
+</header>
+
+<section class="class step" data-step="42logi81">
+  <h2 class="sthead"><span class="stno">42logi81</span>Grids Where Least Replaces Adding</h2>
+  <p data-pid="9436f4">Sarah’s couriers run one-way between four towns A, B, C and D, with these times in hours: A to B 2, A to C 5, B to C 1, B to D 4, C to D 1. Write them in a grid, row for the start and column for the end, with 0 down the middle and ∞ where no link runs.</p>
+  <p data-pid="efc023">Now multiply the grid by itself as in 27d, but with least in place of adding and adding in place of multiplying. Entry (i, j) of the product is the least, over every middle town k, of i to k plus k to j: the shortest route from i to j with at most two links.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the courier grid, squared and cubed">
+(L \otimes L)_{AD} = \min(\infty,\ 2 + 4,\ 5 + 1,\ \infty) = 6 @@ through B, or through C
+(L \otimes L)_{A\,\cdot} = (0,\ 2,\ 3,\ 6) @@ A to C falls to 3 by B
+(L \otimes L \otimes L)_{AD} = \min(\infty,\ 2 + 4,\ 3 + 1,\ 6 + 0) = 4 @@ at most three links
+\htmlClass{new}{A \to B \to C \to D:\ 4 \text{ hours}} @@ no route is shorter
+  </pre>
+  <p data-pid="205a5a">The product keeps its rules because adding spreads over least as multiplying spreads over adding: a + min(b, c) = min(a + b, a + c). So the order of products does not matter, and the grid can be squared again and again.</p>
+  <p data-pid="99f254">Least-plus technique: <b>in the product where least replaces adding and adding replaces multiplying, entry (i, j) of the k-th power of a length grid with 0 down its middle is the shortest route from i to j with at most k links; with no cycle of negative total, the power n − 1 gives every distance, and squaring again and again reaches it in about log₂ n products.</b> 42n’s rounds technique is one product at a time by the grid. With largest in place of least, the same product runs a timetable: each event’s earliest time is the latest, over the events it waits for, of their time plus the wait, which is 42logi5’s forward pass.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi8.1.1</span><span class="ph understand">understand</span>What does the product with least in place of adding compute, why may its products be taken in any order, and what does the same product with largest in place of least compute?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42logi82">
+  <h2 class="sthead"><span class="stno">42logi82</span>A Map of Equal Travel Time</h2>
+  <p data-pid="7d6a5b">Claire’s bakery delivers by bicycle and promises any address within 10 minutes. Which streets are inside? A nearest-first run (42m2) from the bakery gives every junction its riding time. Junction u is reached in 7 minutes, junction w in 12, and the street from u to w takes 9.</p>
+  <pre class="lines" data-k="ember" data-label="this page: where the 10-minute line crosses a street">
+\text{a place } s \text{ minutes from } u:\ \min(7 + s,\ 12 + 9 - s) @@ from either end
+7 + s \le 10 \Rightarrow s \le 3 @@ from u
+12 + 9 - s \le 10 \Rightarrow s \ge 11 @@ more than the street’s length: none from w
+\htmlClass{new}{\text{the line crosses a third of the way along}} @@ 3 of 9 minutes
+  </pre>
+  <p data-pid="ab6aea">Mark where the line crosses every street that has one end inside and the other outside, and join the marks: that is the 10-minute line. Do the same at 20 and 30 minutes, and the bands show at a glance how far the bakery reaches. With several bakeries, 42logi1’s shared start gives the time to the nearest in one run.</p>
+  <p data-pid="9a1b51">Equal-time technique: <b>to draw the line of equal travel time T from a point on a network, run nearest-first from it; a junction is inside when its time is at most T, and on a link of time ℓ from u to w the place s along it is reached at the lesser of d(u) + s and d(w) + ℓ − s, so the line crosses where that equals T; join the crossings.</b> The bands are not circles: a fast road stretches them along itself, and a river with one bridge pinches them.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi8.2.1</span><span class="ph understand">understand</span>How is a line of equal travel time drawn from shortest times on a network, and why are its bands not circles round the starting point?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42logi83">
+  <h2 class="sthead"><span class="stno">42logi83</span>Streets Scored by Turns</h2>
+  <p data-pid="7acc27">Mike wants to know which street of an old town will draw the most walkers. Draw the fewest straight lines of sight that cover every street. Here the main street M crosses three side streets A, B and C, and a lane D leaves A.</p>
+  <p data-pid="2b6c40">From here on, a <i>sight-line graph</i> has a dot for each line of sight and a link between two lines that cross. The number of links between two lines is the number of turns a walker makes going from one to the other. A line’s <i>mean turns</i> is the average of its turns to every other line, found by 42m1’s layer-by-layer walk.</p>
+  <pre class="lines" data-k="ember" data-label="this page: mean turns of each line">
+M:\ A, B, C \text{ at } 1,\ D \text{ at } 2:\ \tfrac54 = 1.25 @@ layer by layer
+A:\ \tfrac{1 + 1 + 2 + 2}{4} = 1.5 @@ M and D, then B and C
+B, C:\ \tfrac{1 + 2 + 2 + 3}{4} = 2 @@ 
+\htmlClass{new}{D:\ \tfrac{1 + 2 + 3 + 3}{4} = 2.25} @@ the lane is the least reached
+  </pre>
+  <p data-pid="3e0ce1">Turns technique: <b>turn a street plan into its sight-line graph, walk out from each line layer by layer, and score the line by its mean turns to all the others; the lower the score, the more of the town’s walks pass along it.</b> Counts of walkers on many towns’ streets have been found to rise as the score falls, which is why shops cluster on the low-scoring lines. The score counts turns, not metres: a long straight street can beat a short crooked one.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi8.3.1</span><span class="ph understand">understand</span>How is a street plan turned into a graph of sight lines, how is each line’s mean number of turns found, and what does a low score predict?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42logi84">
+  <h2 class="sthead"><span class="stno">42logi84</span>The Route Whose Weakest Link Is Strongest</h2>
+  <p data-pid="1f823a">Terry must move a heavy load from P to T, and every road has a weight limit in tonnes: P to Q 30, P to R 20, Q to R 25, Q to S 10, R to S 18, R to T 12, S to T 22. A route carries the load only if its weakest road does. Which route carries the most?</p>
+  <pre class="lines" data-k="ember" data-label="this page: the widest-first tree">
+\text{take } PQ\ 30,\ QR\ 25,\ ST\ 22 @@ widest first, closing no cycle
+PR\ 20:\ \text{closes } P, Q, R;\ \text{skip} @@ 
+RS\ 18:\ \text{joins the two pieces; take} @@ the tree is done
+\htmlClass{new}{P \to Q \to R \to S \to T:\ \min(30, 25, 18, 22) = 18} @@ the route along the tree
+  </pre>
+  <p data-pid="d9a05d">The direct-looking routes do worse: P, R, T carries 12 and P, Q, S, T carries 10. The tree is 42m3’s cheapest tree with the order of the roads turned round, and it holds the answer for every pair of places at once.</p>
+  <p data-pid="266acc">Widest-tree technique: <b>the tree built by taking the widest link that closes no cycle holds a widest route between every two dots: the route along the tree.</b> Let that route’s weakest link have width w. Taking it out of the tree splits the dots into two sides, with the two ends on different sides. A link across that split wider than w would have been looked at earlier and skipped, so its ends were already joined by tree links taken earlier; but the only tree link across the split is the weakest one, taken later. So no link across the split is wider than w, every route between the ends must cross it, and none is wider. 6econ44’s strongest chains of wins are widest routes, and this tree finds them all.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi8.4.1</span><span class="ph understand">understand</span>Why does the tree built by taking the widest link first hold a widest route between every two dots, and how does the split made by removing its weakest link prove it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42logi85">
+  <h2 class="sthead"><span class="stno">42logi85</span>The Second and Third Shortest Routes</h2>
+  <p data-pid="28e102">Jean plans a delivery route and wants a second and a third route ready in case a road is closed. The one-way roads, in minutes: s to a 2, s to b 4, a to b 1, a to t 5, b to t 2. The shortest route is s, a, b, t, at 5.</p>
+  <p data-pid="50a903">The next route, if it repeats no dot, leaves the listed routes at some dot of one of them and never comes back to the part before it. So try every dot of the listed route as the place to leave: keep the route up to that dot, forbid the link it took next, forbid the dots before it, and find the shortest rest from there.</p>
+  <pre class="lines" data-k="ember" data-label="this page: leaving the best route">
+\text{leave at } s,\ \text{no } s \to a:\ s, b, t = 6 @@ shortest rest from s
+\text{leave at } a,\ \text{no } a \to b,\ \text{no } s:\ s, a, t = 7 @@ 
+\text{leave at } b,\ \text{no } b \to t,\ \text{no } s, a:\ \text{none} @@ 
+\htmlClass{new}{\text{second: } s, b, t = 6;\ \ \text{third: } s, a, t = 7} @@ the shortest candidate each time
+  </pre>
+  <p data-pid="a7d875">Detour technique: <b>to list routes without repeated dots from shortest up, take the shortest; then, for each dot of the route just listed, keep the route up to that dot, forbid every link out of it that a listed route with the same start takes next, forbid the earlier dots, and add the shortest rest as a candidate; the shortest candidate not yet listed is the next route.</b> Each listing costs about one shortest-route run for each dot of the route, so a few spare routes are cheap even on a large map.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi8.5.1</span><span class="ph understand">understand</span>Why does the next shortest route leave the routes already listed at one of their dots, and what is forbidden when the rest is found from that dot?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42logi86">
+  <h2 class="sthead"><span class="stno">42logi86</span>Several Goods Sharing the Links</h2>
+  <p data-pid="d2fc13">Evita’s network joins two hubs a and b to three towns x, y and z, with one link from each hub to each town, each able to take one load an hour in total. One load an hour must pass between x and y, between y and z, between z and x, and between a and b. Several goods now share each link’s room.</p>
+  <p data-pid="f1d7cc">Each good still has a flow balanced at every dot but its own two ends, and the goods’ flows on a link must add to at most its room. That is one program of 42g. A cut must have room for every want that crosses it, and here every cut does. Yet no plan exists.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a count by lengths">
+\text{town to town: at least } 2 \text{ links} @@ no two towns are linked
+\text{hub to hub: at least } 2 \text{ links} @@ no two hubs are linked
+4 \text{ wants} \times 2 = 8 \text{ link-loads needed} @@ each load uses every link on its route
+\htmlClass{new}{6 \text{ links} \times 1 = 6 \lt 8} @@ no plan, though every cut passes
+  </pre>
+  <p data-pid="d58575">Shared-room technique: <b>several goods sharing links make one program; a plan exists only if, for every choice of lengths at least 0 on the links, the room times the length added over the links is at least each want times its shortest distance, added over the goods.</b> By the equal-prices technique (42g4) the converse holds too: if every choice of lengths passes, a plan exists. The cut count of 42f3 is the case of length 1 across one cut and 0 elsewhere, and with one good it is enough; with several it is not, and the best plan may need loads split into parts, which 42f3’s whole-flow technique never needed.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi8.6.1</span><span class="ph understand">understand</span>Why does several goods sharing links break the rule that the largest flow equals the smallest cut, and what count with lengths on the links takes its place?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42logi87">
+  <h2 class="sthead"><span class="stno">42logi87</span>Shipping Through Middle Points at Least Cost</h2>
+  <p data-pid="df7e89">Mike must send 5 loads from his factory s to his shop t, through warehouses p and q. Each link has a room and a cost per load: s to p room 4, cost 1; s to q room 4, cost 3; p to q room 2, cost 1; p to t room 3, cost 4; q to t room 5, cost 1.</p>
+  <p data-pid="675a70">Push along a cheapest route with room, as 42f2 pushes along any route. A step back against a link that carries flow undoes shipping on it, so it counts at minus that link’s cost. With such steps the lengths can be negative, so the cheapest route is found by 42n2’s rounds, or by prices that make every length at least 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: cheapest routes with room">
+s \to p \to q \to t:\ 1 + 1 + 1 = 3,\ \text{room } 2 @@ cheapest; push 2, cost 6
+s \to p \to t:\ 5;\quad s \to q \to t:\ 4,\ \text{room } 3 @@ p to q is full now
+\text{push } 3 \text{ on } s \to q \to t:\ \text{cost } 12 @@ 5 loads sent
+\htmlClass{new}{\text{total } 6 + 12 = 18} @@ the next footing proves it cheapest
+  </pre>
+  <p data-pid="34b29d">Cheapest-room technique: <b>to send an amount at least cost through a network with middle points, push along a cheapest route with room, counting a step back against a link at minus its cost, until the amount is sent; and a flow of a given value is cheapest exactly when no cycle of steps with room has a negative total, so any flow can be made cheapest by pushing round such cycles until none is left.</b> A cycle of negative total gives a cheaper flow of the same value at once; 42n2’s extra round finds one if there is one. 42logi3’s shipping plan is the case with no middle points.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi8.7.1</span><span class="ph understand">understand</span>Why does a step back against a link count at minus its cost, and why is a flow not cheapest while some cycle of steps with room has a negative total?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42logi88">
+  <h2 class="sthead"><span class="stno">42logi88</span>Repairing One Link at a Time</h2>
+  <p data-pid="32228e">As 42logi4 priced containers at each port, give every dot of Mike’s network a price. From here on, a link’s <i>price gap</i> is its cost less the rise in price along it, and a link is <i>in kilter</i> when its flow is 0 where the gap is above 0, full where the gap is below 0, and anything allowed where it is 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: prices that prove 18 cheapest">
+\text{prices } s\ 0,\ p\ 1,\ q\ 3,\ t\ 4 @@ set by the links neither empty nor full
+s \to p:\ 1 - 1 = 0;\ \ s \to q:\ 3 - 3 = 0 @@ part full: gap 0
+p \to q:\ 1 - 2 = -1,\ \text{full};\ \ q \to t:\ 0 @@ in kilter
+p \to t:\ 4 - 3 = 1,\ \text{empty} @@ in kilter
+\text{cost} = \textstyle\sum \text{gap} \cdot \text{flow} + 5\,(4 - 0) @@ every flow of value 5
+\htmlClass{new}{\text{each gap times flow is least, so } 18 \text{ is least}} @@ kilter on every link
+  </pre>
+  <p data-pid="e8f8e2">Kilter technique: <b>a flow of a given value is cheapest if some prices put every link in kilter.</b> The cost of any flow is the sum of gap times flow over the links, plus the value times the price rise from s to t, and in kilter each gap times flow is as small as the link’s room allows.</p>
+  <p data-pid="858045">The out-of-kilter recipe starts from any balanced flow and any prices and repairs one link at a time. For a link out of kilter, it looks for a cycle through it, of steps with room that keep every other link in kilter, and pushes round it toward kilter. If no such cycle exists, it raises the prices of the dots that can be reached, by the least amount that brings a new link to gap 0, and looks again. No repair puts a link out of kilter, so with whole numbers the recipe ends with every link in kilter.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi8.8.1</span><span class="ph understand">understand</span>What does it mean for a link to be in kilter with prices on the dots, why do prices that put every link in kilter prove a flow cheapest, and how does the repair recipe treat a link out of kilter?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42logi89">
+  <h2 class="sthead"><span class="stno">42logi89</span>Doors at a Cross-Dock</h2>
+  <p data-pid="fb584f">Evita runs a cross-dock: goods come off inbound lorries at strip doors 1, 2, 3 on one side and go straight across to outbound lorries at stack doors 1, 2, 3 on the other, with nothing stored. The walk from strip door a to stack door b is 1 + |a − b|, in tens of metres. The outbound lorries O1, O2, O3 stand at stack doors 1, 2, 3.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>pallets</th><th>to O1</th><th>to O2</th><th>to O3</th><th>door 1</th><th>door 2</th><th>door 3</th></tr>
+    <tr><th>I1</th><td>6</td><td>0</td><td>2</td><td>12</td><td>16</td><td>20</td></tr>
+    <tr><th>I2</th><td>1</td><td>1</td><td>6</td><td>21</td><td>15</td><td>11</td></tr>
+    <tr><th>I3</th><td>0</td><td>5</td><td>1</td><td>13</td><td>7</td><td>11</td></tr>
+  </table></div>
+  <p data-pid="62866b">The last three columns are the cost of placing each inbound lorry at each strip door: its pallets to every outbound lorry times the walk from that door, added. Take each row’s least, as 6logi7’s cheapest-fair technique does: the rows become 0, 4, 8 and 10, 4, 0 and 6, 0, 4, and the zeros already hold a fair assignment.</p>
+  <pre class="lines" data-k="ember" data-label="this page: placing the inbound lorries">
+I1 \to 1:\ 12,\ \ I2 \to 3:\ 11,\ \ I3 \to 2:\ 7 @@ one zero in each row and column
+\htmlClass{new}{30 \text{ pallet-tens of metres}} @@ the least, by 6logi7
+  </pre>
+  <p data-pid="5d9ad6">Door technique: <b>with the lorries of one side fixed at their doors, the cost of putting each lorry of the other side at each door is its pallets to every fixed lorry times the walk from that door, added; that grid’s cheapest fair assignment places the side at least cost. Fixing each side in turn never raises the walk and stops at a plan that neither side can better alone.</b> That plan need not be the best for both sides at once, which is a question with no fast method known.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi8.9.1</span><span class="ph understand">understand</span>How is the cost grid for placing one side’s lorries at the doors built when the other side is fixed, and why can placing each side in turn stop short of the best plan for both?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42logi810">
+  <h2 class="sthead"><span class="stno">42logi810</span>Moves to Watch Out For</h2>
+  <p data-pid="b07c26">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{in the least-plus product, multiply the lengths}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; adding replaces multiplying, and least replaces adding (42logi81)
+\text{one end of a street inside the band, so all of it is}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the line crosses the street where the time from either end reaches the limit (42logi82)
+\text{the widest route is the shortest route}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; its weakest link decides it; the widest-first tree holds it (42logi84)
+\text{every cut has room, so the goods can share the links}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with several goods the cut count is not enough; count with lengths (42logi86)
+\text{find the cheapest route with room by nearest first}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; steps back count at minus a cost; use rounds, or prices that make lengths at least 0 (42logi87)
+\text{place the inbound side, then the outbound: best}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; each side in turn stops where neither can better alone, not always at the best (42logi89)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi8.10.1</span><span class="ph understand">understand</span>Which move above trusts the cut count when several goods share the links, and what count with lengths on the links must hold instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·logi8.11.1</span><span class="tagq">do</span>Write the length grid of a small one-way network of your own, square it in the least-plus product, and check one entry by listing every route of at most two links.</div>
+  <div class="chq"><span class="chid">42·logi8.11.2</span><span class="tagq">make</span>Make a network in which the widest route between two dots is not the shortest, build its widest-first tree, and show the widest route along it.</div>
+  <div class="chq"><span class="chid">42·logi8.11.3</span><span class="tagq">converse</span>A flow with prices that put every link in kilter is cheapest. Decide whether every cheapest flow has such prices, and say which technique of rung forty-two would supply them.</div>
+  <div class="chq"><span class="chid">42·logi8.11.4</span><span class="tagq">edge</span>In the sight-line score, let the town be a single straight street. Say what the score is, and what happens to it when a lane is added at one end.</div>
+  <div class="chq"><span class="chid">42·logi8.11.5</span><span class="tagq">open</span>Placing every lorry of both sides of a cross-dock at once is a question for which no fast method is known. Say why placing one side at a time can stop short, and what a fast exact method for it would say about the open question of whether every question whose answers are quickly checked is quickly solved.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42logi7.html">← 42·logi7 · what other tricks work on a set of linear limits?</a><a href="r42logi9.html">42·logi9 · how good is a quick tour? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="15a5c7">The product with least in place of adding is the <b>min-plus</b> or <b>distance product</b>, and numbers under it form the <b>tropical semiring</b>; with largest in place of least it is <b>max-plus algebra</b>, used for <b>timetables</b> and <b>discrete event systems</b>; squaring again and again is <b>repeated squaring</b>. A map of equal travel time is an <b>isochrone map</b>, its lines <b>isochrones</b>. Scoring streets by turns is <b>space syntax</b>: the lines of sight make an <b>axial map</b>, mean turns is <b>mean depth</b>, its scaled reverse is <b>integration</b>, and the walkers it predicts are <b>natural movement</b>. The route whose weakest link is strongest is the <b>widest path</b>, <b>bottleneck path</b> or <b>maximum capacity path</b>, and the widest-first tree is a <b>maximum spanning tree</b>. Listing routes from shortest up is the <b>k shortest paths</b> problem, and the detour technique is <b>Yen’s algorithm</b>. Several goods sharing links is <b>multi-commodity flow</b>; the cut count is the <b>cut condition</b>, and the count by lengths the <b>metric inequalities</b>, whose converse is named after its Japanese authors. Shipping through middle points at least cost is <b>minimum-cost flow</b> or the <b>transshipment problem</b>; pushing along cheapest routes is the <b>successive shortest path</b> method, pushing round negative cycles <b>cycle cancelling</b>, and the prices that make lengths at least 0 are <b>potentials</b>. A price gap is a <b>reduced cost</b>, and repairing links one at a time is the <b>out-of-kilter algorithm</b>. Moving goods from inbound to outbound lorries without storing them is <b>cross-docking</b>; placing the lorries is <b>dock door assignment</b>, a case of the <b>quadratic assignment problem</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="18c30d">Alfonso Shimbel used a product of this kind for shortest routes in 1954, and Raymond Cuninghame-Green built the algebra with largest and plus for industrial timetables from 1960. The word tropical honours Imre Simon, who worked in Brazil. Francis Galton drew a world map of equal travel time from London in 1881. Bill Hillier and Julienne Hanson set out space syntax in 1984. Maurice Pollack posed the widest route in 1960, and Jin Yen gave the detour method in 1971. Lester Ford and Delbert Fulkerson studied several goods sharing links in 1958; Yoshiro Onaga and Osamu Kakusho, and Masao Iri, gave the count by lengths in 1971. William Jewell and, in 1960, Robert Busacker and Paul Gowen pushed along cheapest routes; Morton Klein cancelled negative cycles in 1967. George Minty in 1960 and Fulkerson in 1961 gave the out-of-kilter method. Tjalling Koopmans and Martin Beckmann posed the quadratic assignment problem in 1957.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

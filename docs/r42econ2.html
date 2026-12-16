@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·econ2 · What Is the Best Plan When Every Resource Has a Price?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42comp9.html">← 42·comp9 how does a database join two tables fast?</a><a href="r42econ3.html">next: 42·econ3 who gets which school, seat or room? →</a></p>
+  <div class="tags"><span class="tag vcls">firms and production</span><span class="tag econ">42·econ2 · economics</span></div>
+  <h1>What Is the Best Plan When Every Resource Has a Price?</h1>
+  <p data-pid="3850b0">What is the best plan when every resource has a price? 42g wrote a plan as a linear program and found that its twin, a list of covering prices, meets it at the same number (42g4). This page puts that twin to work on firms. It scores a branch against the best mix of its peers and says whom to copy, splits a branch’s gain over two years into catching up and the edge moving out, and fits an edge through noisy figures. It chooses the power plants that meet a year’s demand at least cost and reads the price of power at each hour off the twin, shares a joint cost so that no group would rather go it alone, pays the owners of pooled resources by the prices of what they bring, and finds the cheapest holding that pays at least a claim in every outcome, which brackets the claim’s price where copying cannot pin it.</p>
+  <p class="gesture" data-pid="c03923">Write the plan as a program, then write its twin. The twin’s numbers are prices: what one more unit of each resource, each hour’s demand or each outcome is worth. Where the plan is best, every activity in use exactly pays its way at those prices, and no group, branch or holding can beat them; that is why the same prices score, share and bracket.</p>
+</header>
+
+<section class="class step" data-step="42econ21">
+  <h2 class="sthead"><span class="stno">42econ21</span>A Branch Measured Against a Mix of Its Peers</h2>
+  <p data-pid="9ed74c">Jean runs three bank branches, each with one office of staff. A brings in 6 new loans and 2 new accounts a week, B brings 2 loans and 6 accounts, and C brings 3 of each. 18logi34 scores each branch by the weights most flattering to it, under the rule that no branch scores above 1, and those weights put C at 0.75. Now ask the twin question: how little staff would a mix of the other branches need to match C?</p>
+  <pre class="lines" data-k="ember" data-label="this page: C against a mix of A and B">
+\tfrac38 A + \tfrac38 B = (3, 3) @@ loans and accounts, as C
+\text{staff used} = \tfrac38 + \tfrac38 = \tfrac34 @@ C uses 1
+\text{flattering weights } (\tfrac18, \tfrac18):\ C = \tfrac68 @@ 18logi34
+\htmlClass{new}{\text{both give } \tfrac34} @@ equal prices (42g4)
+  </pre>
+  <p data-pid="371aa9">From here on, a branch’s <i>peer mix</i> is a list of amounts λ, one for each branch, at least 0, whose added results reach the branch’s results while its added inputs are as small a share θ of the branch’s inputs as possible. The flattering weights are covering prices for that program, so by 42g4 the least θ equals the flattering score; the branches with λ above 0 are the ones to copy, the ends of 18logi35’s edge piece.</p>
+<div class="eqline c6" data-tex="\min \theta:\ \textstyle\sum_j \lambda_j y_j \ge y_o,\ \ \sum_j \lambda_j x_j \le \theta x_o"></div>
+  <p data-pid="de8a5b">A branch D with 6 loans and 1 account scores 1, since no mix uses less staff for 6 loans; yet A matches its loans and beats its accounts on the same staff. The extra account is a <i>slack</i>: a shortfall that a score of 1 does not show. And adding the limit that the λ add to 1 compares each branch only with mixes of its own size, for firms that grow less than in proportion.</p>
+  <p data-pid="614833">Peer-mix technique: <b>a unit’s efficiency score is the least share θ of its inputs that some mix of all the units, in amounts at least 0, needs to match or beat every one of its results; by equal prices this is the flattering-weights score, the units in the best mix are the ones to copy, a score of 1 can still hide slacks, and requiring the amounts to add to 1 compares units only with mixes of their own size.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·econ2.1.1</span><span class="ph understand">understand</span>Why does the least share of inputs that a mix of peers needs equal the score under the most flattering weights, and what can a score of one still hide?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42econ22">
+  <h2 class="sthead"><span class="stno">42econ22</span>Catching Up, and the Edge Moving Out</h2>
+  <p data-pid="761169">Jean’s branch A turned 1 office into 2 sales last year, when the best branch made 4; this year A made 3, and the best made 5. A grew by half. How much of that is A catching up with the best, and how much is the best getting better?</p>
+  <p data-pid="24f288">From here on, a unit’s <i>score against a year’s edge</i>, D₁ for last year and D₂ for this, is its peer-mix score with the peers of year s. For this year’s figures against last year’s edge it can pass 1. With one input and one output, each score is the unit’s ratio over the best ratio.</p>
+  <pre class="lines" data-k="ember" data-label="this page: branch A, four scores">
+D_1(A_1) = \tfrac24,\ \ D_2(A_2) = \tfrac35 @@ each year against its own edge
+D_1(A_2) = \tfrac34,\ \ D_2(A_1) = \tfrac25 @@ each year against the other’s
+\text{catching up} = \tfrac{D_2(A_2)}{D_1(A_1)} = \tfrac{0.6}{0.5} = 1.2 @@ 
+\text{edge moving} = \sqrt{\tfrac{D_1(A_2)}{D_2(A_2)} \cdot \tfrac{D_1(A_1)}{D_2(A_1)}} = 1.25 @@ both years’ views
+\htmlClass{new}{1.2 \times 1.25 = 1.5} @@ A’s growth
+  </pre>
+  <p data-pid="81e7c3">The edge moved out by a quarter as seen from either year, and A’s own score rose by a fifth. With many inputs and outputs, each of the four scores is a peer-mix program of footing 1, and the two views of the edge’s move differ; the square root of their product treats the two years alike.</p>
+  <p data-pid="96fddd">Two-year technique: <b>a unit’s productivity change between two years is the square root of the product of its score change measured against each year’s edge; it splits exactly into catching up, the ratio of its scores against each year’s own edge, times the edge’s move, the square root of the product of the ratios of the two years’ scores at each year’s figures.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·econ2.2.1</span><span class="ph understand">understand</span>How does a unit’s productivity change split into catching up and the edge moving, and why is the move of the edge taken from both years’ views?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42econ23">
+  <h2 class="sthead"><span class="stno">42econ23</span>An Edge Fitted Through Noise</h2>
+  <p data-pid="dc6d33">Mike has the output and staff of forty bakeries. A peer mix would treat a bakery that had one lucky week as the edge for all the rest. He fits instead a straight line to ln output against ln staff by least squares (31m2). The line runs through the middle, not along the top.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two ways to raise the line to an edge">
+\ln y_i = a + b \ln x_i + e_i @@ least squares (31m2)
+a \to a + \max_i e_i @@ raise it to the best bakery
+\text{score}_i = e^{\,e_i - \max e} @@ at most 1
+\htmlClass{new}{e_i = v_i - u_i,\ \ u_i \ge 0} @@ luck both ways, shortfall one way
+  </pre>
+  <p data-pid="def1c7">Raising the line still lets one lucky bakery set the edge. The fitted edge splits each leftover into luck v, bell-shaped about 0, and shortfall u, never below 0. Shortfall drags the leftovers’ low tail out, so their average cube is below 0; the sizes of the two parts are then chosen by 30r1’s most likely fit, and each bakery’s shortfall is guessed from its leftover.</p>
+  <p data-pid="104bfd">Fitted-edge technique: <b>fit ln output to ln inputs by least squares, raise the line by the largest leftover to make an edge, or better, write each leftover as luck that can go either way less a shortfall that cannot be below 0, and fit both by the most likely settings; a leftover pattern leaning low is the sign that shortfall is there.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·econ2.3.1</span><span class="ph understand">understand</span>Why does a fitted edge split each leftover into luck and shortfall, and what in the leftovers shows that shortfall is present?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42econ24">
+  <h2 class="sthead"><span class="stno">42econ24</span>The Cheapest Set of Power Plants</h2>
+  <p data-pid="ca6260">Randy plans a town’s power. Demand is 60 MW every hour of the 8760 in a year, and 100 MW in the 2760 busiest. A steady plant costs 336 000 a year for each MW it can give and 20 for each MWh it makes; a quick plant costs 55 200 a MW and 100 a MWh. He writes the plan as a program: choose how many MW of each to build and how much each makes in each block of hours, to meet demand at least cost.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cheapest plants">
+\text{steady: } 336\,000 + 20h,\ \ \text{quick: } 55\,200 + 100h @@ a MW run h hours
+\text{equal at } h = 3510 @@ steady pays past it
+60 \text{ MW all year: steady};\ \ 40 \text{ MW for } 2760 \text{ h: quick} @@ 
+\htmlClass{new}{30\,672\,000 + 13\,248\,000 = 43\,920\,000} @@ the year’s cost
+  </pre>
+  <p data-pid="e49cb2">The twin gives a price per MWh in each block. The quick plant’s room is used only in the busy hours, so there its price is its running cost plus its yearly cost spread over those hours; the steady plant must earn its yearly cost from the gap between price and its running cost over the whole year.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the price of power">
+2760(\pi_B - 100) = 55\,200 @@ quick pays its way
+\pi_B = 120 @@ busy hours
+6000(\pi_A - 20) + 2760 \cdot 100 = 336\,000 @@ steady pays its way
+\pi_A = 30 @@ other hours
+\htmlClass{new}{60 \cdot 6000 \cdot 30 + 100 \cdot 2760 \cdot 120 = 43\,920\,000} @@ equal prices (42g4)
+  </pre>
+  <p data-pid="8f19d7">Least-cost-system technique: <b>choose each plant’s size and its output in each block of hours as a linear program that meets demand in every block at least total cost; the twin’s prices are the cost of one more MWh in each block, every plant built earns back its yearly cost from the gap between those prices and its running cost, and the demand paid at those prices equals the least cost.</b> National models add more blocks, stores, fuels and years, but keep this shape.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·econ2.4.1</span><span class="ph understand">understand</span>What do the twin prices of a least-cost plan for power mean, and why does every plant that is built exactly pay its way at them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42econ25">
+  <h2 class="sthead"><span class="stno">42econ25</span>Sharing a Joint Cost So No Group Walks Out</h2>
+  <p data-pid="79eaef">Three villages, A, B and C, want water from one reservoir. Pipe costs are below; together they build the cheapest spanning tree (42m3), cost 10. 6econ27 called a split safe from walk-outs when no group pays more than it would spend alone. From here on, the <i>stay-together splits</i> are those, adding to the whole cost.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the pipe costs">
+R\text{ to }A = 5,\ R\text{ to }B = 6,\ R\text{ to }C = 7 @@ from the reservoir
+AB = 2,\ BC = 3,\ AC = 6 @@ between villages
+\text{tree: } RA,\ AB,\ BC = 10 @@ cheapest (42m3)
+\htmlClass{new}{A\ 5,\ B\ 2,\ C\ 3} @@ each pays the link toward R
+  </pre>
+  <p data-pid="37f794">Each village pays the last link on its path to the reservoir. That split is always stay-together. A group’s own cheapest tree, with every other village’s last link added, joins every village to R by as many links as villages, so it is a spanning tree and costs at least 10; so the group alone pays at least 10 less what the others pay, which is its own share. Here B and C alone would pay 9 against 5, A and C 11 against 8.</p>
+  <p data-pid="1b9198">Not every shared cost has such a split. Three firms share a van: alone each costs 10, any two cost 12, all three 20. Every pair would refuse to pay more than 12, and adding the three pairs counts each firm twice, so the three together could be asked for at most 18. From here on, <i>balanced weights</i> give each group a weight at least 0 so that every member’s groups’ weights add to 1; here, a half on each pair.</p>
+  <pre class="lines" data-k="ember" data-label="this page: no stay-together split">
+x_1 + x_2 \le 12,\ x_1 + x_3 \le 12,\ x_2 + x_3 \le 12 @@ no pair walks out
+2(x_1 + x_2 + x_3) \le 36 @@ add the three
+\htmlClass{new}{x_1 + x_2 + x_3 \le 18 < 20} @@ balanced weights ½, ½, ½
+  </pre>
+  <p data-pid="6c0d97">Stay-together technique: <b>a joint cost has a split that no group would walk out of exactly when, for every list of balanced weights, the weighted costs of the groups add to at least the whole cost; this is equal prices (42g4) for the program that asks the most the groups’ limits allow, and for a shared tree, charging each member the last link on its path to the source always gives such a split.</b> Arrival-order shares (6econ27) can fall outside it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·econ2.5.1</span><span class="ph understand">understand</span>When does a joint cost have a split that no group would walk out of, and what do balanced weights test?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42econ26">
+  <h2 class="sthead"><span class="stno">42econ26</span>Paying Owners by the Prices of What They Bring</h2>
+  <p data-pid="b7356f">Joy owns 4 units of timber, Randy 6 hours of workshop time, and Sarah 2 of timber and 6 hours. A chair takes 1 timber and 1 hour and earns 3; a table takes 1 timber and 3 hours and earns 5. Pooled, they earn most with 3 chairs and 3 tables, 24. How should the 24 be shared?</p>
+  <pre class="lines" data-k="ember" data-label="this page: the pooled plan and its twin">
+c + t \le 6,\ \ c + 3t \le 12 @@ timber, hours
+c = t = 3:\ 3 \cdot 3 + 5 \cdot 3 = 24 @@ the best corner
+y_T + y_L = 3,\ \ y_T + 3y_L = 5 @@ both goods pay their way
+\htmlClass{new}{y_T = 2,\ y_L = 1} @@ the prices
+  </pre>
+  <p data-pid="895689">Pay each owner the prices times what they bring: Joy 8, Randy 6, Sarah 10, adding to 24. No group can beat its pay alone: the same prices cover any group’s program, since covering does not depend on the amounts held, so by 42g2 a group earns at most the prices times its own holdings. Joy and Sarah alone earn 18, exactly their 8 plus 10.</p>
+  <pre class="lines" data-k="ember" data-label="this page: every group checked">
+\text{Joy } 0 \le 8,\ \text{Randy } 0 \le 6,\ \text{Sarah } 10 \le 10 @@ 
+\text{Joy, Randy } 14 \le 14,\ \ \text{Randy, Sarah } 10 \le 16 @@ 
+\htmlClass{new}{\text{Joy, Sarah } 18 \le 18} @@ price bound (42g2)
+  </pre>
+  <p data-pid="c7d464">Owner-price technique: <b>when owners pool resources for a linear plan, paying each the twin’s prices times their holdings gives a split no group would walk out of, since those prices cover every group’s program and bound what it can earn, and they add to the pooled best by equal prices.</b> The same reading works for sharing the cost of opening depots to serve towns, but only when the program that allows fractions of depots has a whole-number best plan.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·econ2.6.1</span><span class="ph understand">understand</span>Why does paying each owner the twin prices times their holdings leave no group wanting to walk out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42econ27">
+  <h2 class="sthead"><span class="stno">42econ27</span>The Cheapest Cover of a Claim</h2>
+  <p data-pid="0c2430">A share costs 100 today and next year will be worth 120, 100 or 80. The bank pays nothing. Evita is offered a right to buy the share next year at 100. With two outcomes, 8econ45 copied any payoff and found its one fair price; with three, two holdings cannot match three payoffs. So she asks for the cheapest holding of a shares and b in the bank that pays at least the claim in every outcome.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cheapest cover">
+120a + b \ge 20,\ 100a + b \ge 0,\ 80a + b \ge 0 @@ the claim pays 20, 0, 0
+a = \tfrac12,\ b = -40:\ \text{cost } 10 @@ pays 20, 10, 0
+q = (\tfrac12, 0, \tfrac12):\ 20 \cdot \tfrac12 = 10 @@ outcome prices (8econ44)
+\htmlClass{new}{\text{no sure win: price between } 0 \text{ and } 10} @@ the cover from below costs 0
+  </pre>
+  <p data-pid="84fb61">The twin of the cheapest cover is the largest price the claim can have under outcome prices that price the share and the bank rightly (8econ44); by 42g4 the two meet. The least that a holding paying at most the claim costs gives the bottom of the band, and any price inside it leaves no sure win.</p>
+  <p data-pid="ef0dd3">The same band prices a firm’s parts. Let the firm be worth 100 today and 120, 100 or 80 next year, and owe its lenders 90. The shares pay what is left over (30econ8) and the loans the rest, and the two add to the firm in every outcome, so their bands mirror each other.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the firm’s two parts">
+q = (s,\ 1 - 2s,\ s),\ \ 0 \le s \le \tfrac12 @@ outcome prices that price the firm
+\text{shares } 30s + 10(1 - 2s) = 10 + 10s @@ from 10 to 15
+\text{loans } 90 - 10s @@ from 85 to 90
+\htmlClass{new}{\text{shares} + \text{loans} = 100} @@ for every s
+  </pre>
+  <p data-pid="b96cfd">Cheapest-cover technique: <b>the cheapest holding that pays at least a claim in every outcome is a linear program; its twin is the largest price of the claim under outcome prices that price every traded thing rightly, the two are equal, and with the least cost of a holding paying at most the claim they bound the prices that leave no sure win.</b> Over many dates the cover is rolled back fork by fork, as in 8econ46, and is changed at each date using only its own value.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·econ2.7.1</span><span class="ph understand">understand</span>Why is the cheapest holding that always covers a claim equal to its largest price under fair outcome prices, and what does the band between the two covers mean?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42econ28">
+  <h2 class="sthead"><span class="stno">42econ28</span>Moves to Watch Out For</h2>
+  <p data-pid="d22bce">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{score } 1, \text{ so nothing to improve}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a score of 1 can hide a slack that a peer beats outright (42econ21)
+\text{growth} = \text{catching up}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; growth is catching up times the edge moving out (42econ22)
+\text{raise the fitted line to the best unit and stop}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; one lucky unit then sets the edge; split luck from shortfall (42econ23)
+\text{build only the plant cheapest to run}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; plants used for few hours are cheaper when their yearly cost is low (42econ24)
+\text{arrival-order shares are always stay-together}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; they can fall outside; and some costs have no such split at all (42econ25)
+\text{one cheapest cover, so one fair price}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the covers from above and below make a band (42econ27)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·econ2.8.1</span><span class="ph understand">understand</span>Which move above forgets that a cover from above and a cover from below can differ, and what lies between them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·econ2.9.1</span><span class="tagq">do</span>Score a unit against a mix of its peers with two inputs and one output, and name the peers it should copy.</div>
+  <div class="chq"><span class="chid">42·econ2.9.2</span><span class="tagq">make</span>Make a shared cost among three groups that has exactly one split that no group would walk out of, and show why it is the only one.</div>
+  <div class="chq"><span class="chid">42·econ2.9.3</span><span class="tagq">converse</span>Paying owners the twin prices gives a split no group walks out of. Is every such split given by some twin prices? Test it on a small pooled plan.</div>
+  <div class="chq"><span class="chid">42·econ2.9.4</span><span class="tagq">edge</span>Add a third plant with a yearly cost between the other two to a least-cost power plan, and find for which yearly costs it is built at all.</div>
+  <div class="chq"><span class="chid">42·econ2.9.5</span><span class="tagq">open</span>With many dates and outcomes the band of prices that leave no sure win can be wide. Say what extra rule a market would need to pick one price inside it, and whether any such rule is forced by the absence of sure wins alone.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42comp9.html">← 42·comp9 · how does a database join two tables fast?</a><a href="r42econ3.html">42·econ3 · who gets which school, seat or room? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="14f451">Scoring against a mix of peers is <b>data envelopment analysis</b> in its <b>envelopment form</b>; the flattering weights are its <b>multiplier form</b>, the peers the <b>reference set</b>, a hidden shortfall a <b>slack</b>, and the amounts adding to 1 the <b>variable returns to scale</b> or <b>BCC</b> model. A score against a year’s edge is a <b>distance function</b>; the two-year growth is the <b>Malmquist productivity index</b>, its parts <b>efficiency change</b> and <b>technical change</b>. Raising a fitted line is <b>corrected ordinary least squares</b>, and the edge with luck and shortfall is <b>stochastic frontier analysis</b>. The plan for power is a <b>least-cost</b> or <b>capacity expansion</b> model, as in <b>MARKAL</b> and <b>TIMES</b>; the two cost lines are <b>screening curves</b>, the blocks of hours a <b>load duration curve</b>, and the twin prices <b>shadow prices</b> or <b>marginal costs</b>. Stay-together splits form the <b>core</b> of a <b>cost game</b>; balanced weights give the <b>Bondareva-Shapley</b> condition; the tree game is the <b>minimum-cost spanning tree game</b> and the last-link rule <b>Bird’s rule</b>. Pooled owners play a <b>linear production game</b>, paid by <b>Owen’s</b> rule; the depots make a <b>facility location game</b>. The cheapest cover is the <b>superhedging price</b>, the cover from below the <b>subhedging price</b>, and the band the <b>no-arbitrage bounds</b> of an <b>incomplete market</b>; a holding changed using only its own value is <b>self-financing</b>, and pricing a firm’s parts as claims is <b>contingent claims analysis</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="82f53c">Michael Farrell measured efficiency against an edge in 1957; Abraham Charnes, William Cooper and Edwardo Rhodes gave data envelopment analysis in 1978, and Rajiv Banker, Charnes and Cooper the returns-to-scale form in 1984. Sten Malmquist used distance functions in 1953; Douglas Caves, Laurits Christensen and Erwin Diewert built the index in 1982, and Rolf Färe, Shawna Grosskopf and colleagues split it in the early 1990s. Dennis Aigner, Knox Lovell and Peter Schmidt, and separately Wim Meeusen and Julien van den Broeck, gave the stochastic frontier in 1977. MARKAL was built in the late 1970s for the International Energy Agency. Olga Bondareva (1963) and Lloyd Shapley (1967) found the balanced-weights condition; Claus Bird gave the tree rule in 1976, and Guillermo Owen the linear production game in 1975. Superhedging was set out for incomplete markets in the 1990s, with Nicole El Karoui and Marie-Claire Quenez among the first; Robert Merton priced a firm’s parts as options in 1974.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

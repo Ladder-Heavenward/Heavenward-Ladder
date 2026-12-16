@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>43·crypt3 · Why Must Number-Clock Keys Be Made With Care?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r43crypt2.html">← 43·crypt2 how does a computer do clock sums on huge numbers?</a><a href="r43crypt4.html">next: 43·crypt4 what other locks can be built on a clock? →</a></p>
+  <div class="tags"><span class="tag vcls">codebreaking</span><span class="tag crypt">43·crypt3 · cryptography</span></div>
+  <h1>Why Must Number-Clock Keys Be Made With Care?</h1>
+  <p data-pid="04a448">Why must number-clock keys be made with care? 43o’s lock is as strong as factoring only when it is built as its rules say, and 43o5 already caught two careless builds: a small message under the power 3, and primes too close together. Every other rule for making such keys has a reason in the number theory of rung 43. This page gives the reasons: a gcd across many printed clocks, Bézout’s sum on one shared clock, Chinese remainders and a cube root across three clocks, a staircase of 43q for a home key that is too small, a power of a base to a product of small prime powers, and logs of small primes found first on a number clock. Each ends with the rule it justifies.</p>
+  <p class="gesture" data-pid="029ca3">Ask what the numbers in a key have in common with numbers someone else can see. Two clocks may share a prime; two locking powers may share a clock; three locked hours may share a message; a printed power over its clock may sit close to a small fraction; a prime’s neighbour may split into small pieces; a number clock’s hours may split into small primes. Each shared thing is found by a technique of rung 43, and each rule for making keys removes one.</p>
+</header>
+
+<section class="class step" data-step="43crypt31">
+  <h2 class="sthead"><span class="stno">43crypt31</span>A Prime Shared Between Two Locks</h2>
+  <p data-pid="db0b4d">Many small devices print locks the moment they are first switched on, when their source of chance has had little time to gather any. Two of them may then pick the same first prime. Their clocks look unrelated, and factoring either is hopeless, but one gcd (4j12) splits both at once.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two printed clocks">
+n_1 = 3233,\ \ n_2 = 4087 @@ both printed
+\gcd(3233, 4087) = 61 @@ the gcd algorithm, a few rounds
+\htmlClass{new}{3233 = 61 \times 53,\ \ 4087 = 61 \times 67} @@ both locks fall
+  </pre>
+  <p data-pid="bba0c7">Taking the gcd of every pair of a million clocks is half a million million gcds. Instead, multiply all the clocks together in a tree of products, pairs, then pairs of pairs; then walk back down, keeping the product on the clock of each node’s square. At each leaf, the product of all the other clocks on the clock of n is the leaf’s value over n, and its gcd with n shows any shared prime.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four clocks in a tree">
+3233 \cdot 5183,\ \ 4087 \cdot 6557 @@ the pairs
+P \bmod 3233^2 = 6\,113\,603 @@ walked down the tree
+6\,113\,603 / 3233 = 1891 @@ the others’ product, on the clock of 3233
+\htmlClass{new}{\gcd(3233, 1891) = 61} @@ and 1 for 5183 and 6557
+  </pre>
+  <p data-pid="e3276a">Shared-prime technique: <b>if two clocks share a prime, their gcd is that prime and both split; to test many clocks at once, build the tree of products, walk down it keeping the product on the clock of each node’s square, and take each clock’s gcd with the product of all the others, which costs a few long products for each level of the tree.</b> The rule it justifies: <b>every key gets primes of its own, drawn from a source with plenty of chance in it, never shortly after switching on before the source has gathered any.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·crypt3.1.1</span><span class="ph understand">understand</span>How does one gcd split two clocks that share a prime, and how does a tree of products test every clock against all the others?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43crypt32">
+  <h2 class="sthead"><span class="stno">43crypt32</span>Two Locking Powers on One Clock</h2>
+  <p data-pid="016819">Jean’s company gives every worker the same clock, 3233, and a different locking power, to save making new primes. A notice m = 65 is locked for two workers, under 17 and under 7. Anyone who sees both locked hours, and both printed keys, needs no home key at all.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one message, two powers">
+c_1 = 65^{17} \equiv 2790,\ \ c_2 = 65^7 \equiv 1317 @@ 43o2’s lock, and one more
+5 \times 17 - 12 \times 7 = 1 @@ gcd as a sum (43b1)
+c_1^5 \, c_2^{-12} \equiv m^{85 - 84} = m @@ powers add their counts
+2393 \times 2418^{12} \equiv 2393 \times 558 @@ c₂⁻¹ ≡ 2418 (43b2)
+\htmlClass{new}{\equiv 65} @@ the notice
+  </pre>
+  <p data-pid="f67d1a">The undo of c₂ exists unless c₂ shares a prime with the clock, and then that gcd splits the clock anyway. Worse, any worker’s own home key gives a multiple of the count of units, and from that the clock can be split, so every worker can read every other’s mail.</p>
+  <p data-pid="ff428b">Two-power technique: <b>if one message is locked on one clock under two locking powers e₁ and e₂ that share nothing, then with a·e₁ + b·e₂ = 1 from the gcd algorithm, c₁ᵃ c₂ᵇ ≡ m, found by anyone who sees both locked hours.</b> The rule it justifies: <b>one clock for one key holder; a clock is never shared, even with different powers.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·crypt3.2.1</span><span class="ph understand">understand</span>How do two locking powers that share nothing, on one clock, give the message back without either home key?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43crypt33">
+  <h2 class="sthead"><span class="stno">43crypt33</span>Three Clocks and One Cube</h2>
+  <p data-pid="29fb31">Terry sends one notice, m = 42, to three friends, each with locking power 3 and a clock of their own: 55, 391 and 1189. Each locked hour on its own is safe, because 42³ went round each clock. But the three clocks share nothing, so by the remainder technique (43c1) the three hours are one hour on the clock of their product.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three locked hours">
+42^3 \equiv 3,\ 189,\ 370 @@ on the clocks of 55, 391, 1189
+x \equiv 74\,088 \pmod{25\,569\,445} @@ joined by 43c2
+42^3 = 74\,088 \lt 25\,569\,445 @@ the cube never went round
+\htmlClass{new}{\sqrt[3]{74\,088} = 42} @@ an ordinary cube root
+  </pre>
+  <p data-pid="a0aab9">The message is below each clock, so its cube is below the product of three clocks: on the big clock the lock never went round, and 43o5’s ordinary cube root unlocks it. The same holds for any locking power e and e friends. Small changes do not help: a message locked with a known stamp, such as the friend’s number added on, still gives equations that can be solved together.</p>
+  <p data-pid="1668d7">Three-clock technique: <b>if one message is locked under power e on e or more clocks that share nothing, the locked hours join by the remainder technique into one hour on the clock of their product, which is the plain eth power of the message, and an ordinary root gives it back.</b> The rule it justifies: <b>before locking, pad every message with fresh chance, a new string of random bits each time, so that no two locked hours are powers of the same number.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·crypt3.3.1</span><span class="ph understand">understand</span>Why do locked hours of one message under a small power, on as many clocks as the power that share nothing, give the message back?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43crypt34">
+  <h2 class="sthead"><span class="stno">43crypt34</span>A Home Key Too Small to Hide</h2>
+  <p data-pid="53b830">Randy’s card unlocks slowly, so its maker picked a small home key first, d = 5, and worked out the printed power from it: clock n = 90 581, power e = 17 993. Unlocking now takes three products. But ed = 1 + kc with k below d, and c is close to n, so the printed fraction e/n sits very close to k/d.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the staircase of e over n">
+\tfrac{17\,993}{90\,581} = [0; 5, 29, 4, 1, 3, 2, 4, 3] @@ the gcd algorithm (43q1)
+\text{convergents: } \tfrac01,\ \tfrac15,\ \tfrac{29}{146},\ \ldots @@ try each as k over d
+k = 1,\ d = 5:\ \ c = 17\,993 \times 5 - 1 = 89\,964 @@ 
+x^2 - (90\,581 - 89\,964 + 1)\,x + 90\,581 = 0 @@ count gives factors (43o3)
+\htmlClass{new}{x = 309 \pm \sqrt{4900} = 379,\ 239} @@ the clock splits
+  </pre>
+  <p data-pid="7a6103">Why the fraction must be a convergent: write s for p + q, so c = n − s + 1. With the primes of like size s is below 3√n, and k is below d.</p>
+  <pre class="lines" data-k="ember" data-label="why k over d is a convergent">
+\big|\tfrac en - \tfrac kd\big| = \tfrac{|1 - k(s - 1)|}{dn} \lt \tfrac{3k\sqrt n}{dn} \lt \tfrac{3}{\sqrt n} @@ ed = 1 + kc
+d \lt \tfrac13 n^{1/4} \Rightarrow \tfrac{3}{\sqrt n} \lt \tfrac{1}{2d^2} @@ 
+\htmlClass{new}{\tfrac kd \text{ is a convergent of } \tfrac en} @@ 43q3, held in trust there
+  </pre>
+  <p data-pid="4c62f5">Small-key technique: <b>if the home key d is below a third of the fourth root of the clock, then k/d, with ed = 1 + kc, is a convergent of the printed fraction e/n; each convergent in turn gives a trial count c = (ed − 1)/k, and the right one splits the clock by the count-gives-factors technique.</b> The rule it justifies: <b>never choose the home key small; choose the printed power, and let the home key be its undo, which is then about as large as the clock. To unlock faster, split the clock instead (43n4).</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·crypt3.4.1</span><span class="ph understand">understand</span>Why does a small home key put a convergent of the printed fraction at k over d, and what rule does that give for choosing keys?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43crypt35">
+  <h2 class="sthead"><span class="stno">43crypt35</span>A Prime Whose Neighbour Splits Small</h2>
+  <p data-pid="0331a6">Claire’s quick key maker took the first primes it found above a round number, with no care for their neighbours. One of her clocks is 1403. Raise 2 to a product of small prime powers, 2² · 3 · 5 = 60, on the clock of 1403, and take a gcd.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the clock of 1403">
+2^4 = 16,\ \ 16^3 \equiv 1290,\ \ 1290^5 \equiv 1343 @@ 2 to the power 60, in steps
+\gcd(1343 - 1, 1403) = 61 @@ the gcd algorithm
+61 - 1 = 60 = 2^2 \cdot 3 \cdot 5 @@ every factor small
+\htmlClass{new}{1403 = 61 \times 23} @@ 22 = 2 × 11 is not, so 23 stays hidden
+  </pre>
+  <p data-pid="11395a">By the little technique (43d1), 2⁶⁰ ≡ 1 on the clock of 61 because 60 is a multiple of 61 − 1; so 61 divides 2⁶⁰ − 1. On the clock of 23 the power is not 1, since 11 does not divide 60. From here on, a number is <i>small-split</i> when all its prime factors are below a chosen bound.</p>
+  <p data-pid="7acb74">The method has a family. A version built on p + 1 catches a prime whose other neighbour is small-split. A version on 43m’s cubic over a clock replaces p − 1 by the number of points of a curve chosen at random, which lies between p + 1 − 2√p and p + 1 + 2√p (43m2); each new curve is a fresh chance that the count is small-split, so no choice of prime stops it, and its work grows with the size of the smallest prime.</p>
+  <p data-pid="7c1751">Small-neighbour technique: <b>raise a base to the product of all prime powers below a bound on the clock of n, subtract 1 and take the gcd with n; a prime p of n is found when p − 1 is small-split to that bound, because the exponent is then a multiple of p − 1.</b> The rule it justifies: <b>choose both primes at random among numbers of the full size, where a neighbour that is small-split is far too rare to matter; and make both primes equally large, since the curve version finds the smallest prime first.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·crypt3.5.1</span><span class="ph understand">understand</span>Why does raising a base to a product of small prime powers find a prime whose neighbour has only small factors, and what rule for choosing primes follows?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43crypt36">
+  <h2 class="sthead"><span class="stno">43crypt36</span>Logs of Small Primes First</h2>
+  <p data-pid="6a00ec">Evita’s club agrees secrets in public by 43r2’s shared-secret technique on the clock of 101, with g = 2. 43r3’s steps and strides find a clock log in about the root of p products, and 43r4 splits the work over the prime factors of p − 1. On a number clock there is another road: the hours are whole numbers, and whole numbers split into primes.</p>
+  <p data-pid="499d24">From here on, the <i>small primes</i> are 2, 3 and 5. First find their logs: look for powers of g whose hour splits into small primes alone, and read off equations for the logs on the clock of 100 (43r1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: logs of the small primes, base 2">
+2^{25} \equiv 10 = 2 \cdot 5:\ \ \log 5 = 24 @@ log 2 = 1
+2^7 \equiv 27 = 3^3:\ \ 3 \log 3 \equiv 7 \pmod{100} @@ 
+\log 3 \equiv 7 \times 67 \equiv 69 @@ 3 × 67 ≡ 1 on the clock of 100
+\htmlClass{new}{2^{38} \equiv 9:\ \ 2 \times 69 \equiv 38} @@ a check
+  </pre>
+  <p data-pid="7a6723">Then any target: multiply it by powers of g until its hour splits into small primes, and add logs. The equation 2 log 3 ≡ 38 alone would have left two answers, since 2 has no undo on the clock of 100; that is why more equations are gathered than unknowns, or the work is split onto the clocks of 4 and 25 (43c).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the log of 37">
+37 \cdot 2^6 \equiv 45 = 3^2 \cdot 5 @@ 
+\log 37 + 6 \equiv 2 \times 69 + 24 = 162 @@ 
+\htmlClass{new}{\log 37 \equiv 56,\ \ 2^{56} \equiv 37} @@ checked
+  </pre>
+  <p data-pid="efff19">Small-primes technique: <b>on the clock of a prime p, find the logs of a list of small primes from powers of g whose hours split into them alone, by solving the equations on the clock of p − 1; then find the log of any hour by multiplying it by powers of g until it splits into small primes, and adding their logs.</b> As the clock grows, the work grows far more slowly than the root of p. The rule it justifies: <b>on a number clock, choose p very large and p − 1 with a large prime factor; or use a group where no splitting into small pieces is known, such as 43m3’s curve of prime size, which is why a curve clock of about a twelfth the digits gives the same strength.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·crypt3.6.1</span><span class="ph understand">understand</span>How do logs of small primes, found first, give the log of any hour on a number clock, and why does that make curve groups of prime size attractive?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43crypt37">
+  <h2 class="sthead"><span class="stno">43crypt37</span>Moves to Watch Out For</h2>
+  <p data-pid="449ee4">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{different clocks, so the locks share nothing}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; two clocks may share a prime, and one gcd splits both (43crypt31)
+\text{one clock, different powers: safe}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with a·e₁ + b·e₂ = 1 the two locked hours give the message (43crypt32)
+\text{power } 3 \text{ is safe if the message goes round each clock}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; three clocks join into one on which the cube never went round; pad with fresh chance (43crypt33)
+\text{a small home key only speeds unlocking}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; below a third of the clock’s fourth root it is a convergent’s bottom (43crypt34)
+\text{any prime of the right size will do}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; not one whose neighbour is small-split; choose primes at random of full size (43crypt35)
+\text{logs are as hard on every group of one size}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; on a number clock the hours split into small primes, and logs of those give the rest (43crypt36)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·crypt3.7.1</span><span class="ph understand">understand</span>Which move above treats two locks as unrelated because their clocks differ, and which single computation shows they may not be?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">43·crypt3.8.1</span><span class="tagq">do</span>Take a handful of printed clocks, find each one’s gcd with the product of the others, and say which locks fall.</div>
+  <div class="chq"><span class="chid">43·crypt3.8.2</span><span class="tagq">make</span>Make a lock with a home key small enough, and recover the home key from the staircase of the printed power over the clock.</div>
+  <div class="chq"><span class="chid">43·crypt3.8.3</span><span class="tagq">converse</span>A small home key is always a convergent’s bottom. Is every convergent’s bottom that passes the trial a home key? Say what the count-gives-factors check adds.</div>
+  <div class="chq"><span class="chid">43·crypt3.8.4</span><span class="tagq">edge</span>Raising a base to a product of small prime powers may find both primes of a clock at once. What does the gcd show then, and how is the run changed to part them?</div>
+  <div class="chq"><span class="chid">43·crypt3.8.5</span><span class="tagq">open</span>On a curve group of prime size, nobody knows a way to find clock logs much faster than by steps and strides. Say what a method would need that small primes supply on a number clock.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r43crypt2.html">← 43·crypt2 · how does a computer do clock sums on huge numbers?</a><a href="r43crypt4.html">43·crypt4 · what other locks can be built on a clock? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="d07f61">Clocks sharing a prime are the <b>shared factor</b> or <b>common factor</b> weakness, and the tree of products and the walk down it are <b>product trees</b> and <b>remainder trees</b>, giving <b>batch GCD</b>. Two powers on one clock is the <b>common modulus attack</b>. Three clocks and one cube is <b>Håstad’s broadcast attack</b>, its stamped version a case of <b>Coppersmith’s method</b>; padding with fresh chance is <b>OAEP</b>. The small home key is <b>Wiener’s attack</b>, later pushed further by <b>Boneh and Durfee</b> with <b>lattices</b>. Raising to a product of small prime powers is <b>Pollard’s p − 1 algorithm</b>, a small-split number is a <b>smooth number</b>, its cousins are <b>Williams’s p + 1</b> and <b>Lenstra’s elliptic-curve factorisation</b> (ECM); primes chosen against them were called <b>strong primes</b>. Logs of small primes first is the <b>index calculus</b>, the small primes are the <b>factor base</b>, and its fast descendant is the <b>number field sieve</b> for discrete logs.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="13ebd8">Gustavus Simmons described the shared-clock weakness in 1983. Johan Håstad gave the three-clock result in 1985, and Don Coppersmith his method in 1996. Michael Wiener published the small-home-key result in 1990, and Dan Boneh and Glenn Durfee extended it in 1999. John Pollard published the p − 1 method in 1974, Hugh Williams the p + 1 method in 1982, and Hendrik Lenstra the curve method in 1985. Ronald Rivest and Robert Silverman argued in 1999 that random large primes need no special shape. Maurice Kraitchik used logs of small primes in the 1920s, and Leonard Adleman made it an algorithm in 1979. Daniel Bernstein set out product and remainder trees around 2004; in 2012 two teams, Nadia Heninger, Zakir Durumeric, Eric Wustrow and J. Alex Halderman, and Arjen Lenstra with colleagues, found that a few printed keys in every thousand they gathered shared a prime with another.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

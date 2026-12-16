@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>39·comp10 · How Many Steps Must a Sort Take?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r39chem2.html">← 39·chem2 how do you measure what is inside a thin layer?</a><a href="r39comp11.html">next: 39·comp11 how does remembering answers solve big problems? →</a></p>
+  <div class="tags"><span class="tag vcls">algorithms</span><span class="tag comp">39·comp10 · computing</span></div>
+  <h1>How Many Steps Must a Sort Take?</h1>
+  <p data-pid="b1959c">How many steps must a sort take? 22l4 proved that a sort that learns only by comparing needs about n log₂ n comparisons on some list, and 39l found the ways round that floor by not comparing. This page carries the floor to a plain yes-or-no question, whether a list holds a repeat, and uses it as a yardstick; counts a method by the size of its answer as well as its input; bounds a quick answer by charging each unit of the best answer to it; and prices sorts in other settings: by a costly key, by replaying a knockout, by a fixed wiring that works in rounds, by beads and spaghetti, and on a drive too big for memory.</p>
+  <p class="gesture" data-pid="1f7a45">Ask what is being counted, and charge every step to it. A comparison, a key worked out, a round of boxes, a bead, a pass over a drive: each setting has its own costly unit, and a sort is priced by counting those units, then checked against a floor that counts what any method could learn.</p>
+</header>
+
+<section class="class step" data-step="39comp101">
+  <h2 class="sthead"><span class="stno">39comp101</span>A Repeat Found by Sorting</h2>
+  <p data-pid="90ba15">Claire’s club keeps 5000 member numbers typed in by hand, and she wants to know whether any number was typed twice. Comparing every pair is one way. Sorting first puts any repeat next to its twin, and one scan of neighbours finds it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s list">
+\tfrac{5000 \cdot 4999}{2} \approx 1.25 \times 10^7 @@ every pair
+\text{merge sort: } \le n\log_2 n \approx 61\,500 @@ 17comp4
+\text{scan: } n - 1 = 4999 @@ each neighbour pair once
+\htmlClass{new}{\text{about } 66\,000 \text{ in all}} @@ nearly two hundred times fewer
+  </pre>
+  <p data-pid="cc5b30">From here on, the <i>repeat question</i> asks whether a list holds two equal items. Could a cleverer comparing method answer it faster than sorting? 22l4’s floor counted the orders a sort must tell apart; the repeat question has only two answers, so the count must be made another way. Here each comparison has three answers: less, equal or more.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why sorting cannot be beaten by much">
+\text{all different; the method says no repeat} @@ suppose it
+\text{it compared each pair of sorted neighbours} @@ else set the larger equal to the smaller: no other comparison changes, but the answer must
+\text{so its answers fix the whole order} @@ the neighbours, compared in turn
+n! \text{ orders need } n! \text{ different runs} @@ two orders cannot share every answer
+3^m \ge n! \Rightarrow m \ge \log_3 n! @@ three answers a comparison
+\htmlClass{new}{\log_3 n! = \tfrac{\log_2 n!}{\log_2 3} \approx 0.63\log_2 n!} @@ still the family n log n (22l4)
+  </pre>
+  <p data-pid="31f66d">Repeat-floor technique: <b>a method that learns only by comparing items, each answer less, equal or more, needs at least log₃ n! comparisons on some list of n items to settle whether two are equal, because on a list of different items it must compare every pair of sorted neighbours; so sorting and scanning is best up to a fixed factor.</b></p>
+  <p data-pid="30616b">Because the repeat question is so plain, it serves as a yardstick. A comparing method that found the closest two of n numbers would answer the repeat question too, since a repeat is a gap of zero, so the closest pair needs n log n as well. Any question whose answer settles the repeat question inherits its floor. A table of slots (39n4) escapes the floor by not comparing, as counting sort did (39l3).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp10.1.1</span><span class="ph understand">understand</span>Why must a comparing method that reports no repeat have compared every pair of neighbours in sorted order, and how does that give a floor for the repeat question?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp102">
+  <h2 class="sthead"><span class="stno">39comp102</span>Counting the Answer as Well as the Input</h2>
+  <p data-pid="c15fd7">Mike’s drone photographs an orchard of 10 000 trees, and he wants the fence round them: 21comp21’s band. The orchard is nearly a rectangle, so its band has only 8 corners. 21comp21 listed two ways to find it: sort the points and walk, or wrap, finding each next corner by testing every point.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s orchard">
+\text{sort and walk: } n\log_2 n + 2n @@ sort (17comp4), then walk
+n = 10^4:\ \approx 1.53 \times 10^5 @@ log₂ 10⁴ ≈ 13.3
+\text{wrap: } n \cdot h @@ every point tested for each corner
+h = 8:\ \htmlClass{new}{8 \times 10^4} @@ wrapping wins
+h = 1000:\ 10^7 @@ wrapping loses
+  </pre>
+  <p data-pid="f46102">From here on, a count is <i>answer-aware</i> when it is written in the size of the answer as well as the size of the input; here h, the number of corners, is the answer’s size. The two counts do not rank one way: wrapping wins roughly when h is less than log₂ n. A count in n alone hides this, since h can be anything from 3 to n. Answer-aware technique: <b>count a method’s steps as a function of the size of its answer as well as of its input; two methods whose counts depend on different sizes are ranked by comparing the counts, and the ranking can turn as the answer grows.</b></p>
+  <p data-pid="8ef891">A method that does not know h ahead can still get the better of both. A known method splits the points into small groups, finds each group’s band by sorting and walking, then wraps round the groups, finding each next corner by halving searches (39l1) on the groups’ bands, and restarts with larger groups whenever too many corners turn up. Its count, about n log₂ h whatever h turns out to be, is held in trust here; the cellar names it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp10.2.1</span><span class="ph understand">understand</span>Why can two methods for the same job change places as the answer grows, and when does finding each part of the answer by testing every input win?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp103">
+  <h2 class="sthead"><span class="stno">39comp103</span>Charging Each Unit to Something Counted</h2>
+  <p data-pid="f1fd42">Evita books the village hall. Requests come as spans of time, and she takes the shortest first if it fits, then the next shortest, and so on. 39o3 showed that shortest first is not always best: one short meeting can block two. How badly can it fall short?</p>
+  <p data-pid="a44505">Charge each meeting of a best schedule to a meeting Evita took. A best meeting she also took is charged to itself, and no other best meeting can clash with it. Any other best meeting was refused because it clashed with a meeting taken earlier, so no longer than it: charge it to that one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: counting the charges">
+b \to g:\ b \text{ clashes with } g,\ |b| \ge |g| @@ refused for g, taken first
+\Rightarrow b \text{ covers the start or end of } g @@ too long to sit inside g
+\text{best meetings never overlap} @@ one hall
+\htmlClass{new}{\text{at most } 2 \text{ charges on each } g} @@ one on each end
+\text{best} \le 2 \times \text{shortest first} @@ add up the charges
+  </pre>
+  <p data-pid="02011d">Charging technique: <b>to show a quick answer is near the best, give a rule that charges each unit of one answer to a unit of the other, and bound how many charges any unit can receive; if none receives more than c, the first count is at most c times the second.</b> The 2 cannot be lowered: with meetings from 9 to 11 and from 11 to 13, and a short one from 10:30 to 11:30, shortest first takes only the short one and the best takes two.</p>
+  <p data-pid="982bcf">The same move counted a sort. 17comp3 charged every comparison of insertion sort, except the last of each walk, to the inversion its swap removed; each inversion receives one charge, so the comparisons are at most the inversions plus n − 1. The skill is always in the rule: it must find a unit to charge every time, and it must spread the charges thinly.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp10.3.1</span><span class="ph understand">understand</span>How does charging each unit of one answer to a unit of another bound how far a quick answer can fall short, and what must be shown about the charges?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp104">
+  <h2 class="sthead"><span class="stno">39comp104</span>Sorting by a Costly Key Once</h2>
+  <p data-pid="9e04f9">Sarah sorts 1000 photos by brightness. The brightness of one photo is found by adding up the values of all its dots, millions of them. A sort that works out the key inside each comparison works out two keys every time it compares.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s photos">
+\text{comparisons} \approx n\log_2 n \approx 10^4 @@ n = 1000 (22l4)
+\text{key inside each: } 2 \times 10^4 \text{ key sums} @@ two a comparison
+\text{key once each: } 10^3 \text{ key sums} @@ 
+\htmlClass{new}{\text{twenty times fewer key sums}} @@ 
+  </pre>
+  <p data-pid="bb9196">From here on, to <i>tag</i> a list is to replace each item by the pair (its key, the item). Tag the list, sort the pairs by their first parts, which are cheap numbers to compare, and strip the tags off again. Tag-sort-strip technique: <b>to sort by a key that is costly to work out, work out each item’s key once, sort the pairs (key, item) by key, and strip the keys: n key workings in place of about 2n log₂ n.</b></p>
+  <p data-pid="5fbc53">Two refinements. Put each item’s place in the list into its tag, (key, place, item): ties in the key are then settled by place, so items with equal keys keep their order and the items themselves are never compared. And the tags take memory, n keys held at once, which 39k4 counts. When the key is cheap, a number already stored, tagging only adds work.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp10.4.1</span><span class="ph understand">understand</span>When does working out each key once before sorting pay, and what does adding each item’s place to its tag guarantee?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp105">
+  <h2 class="sthead"><span class="stno">39comp105</span>Replaying One Path of a Knockout</h2>
+  <p data-pid="9dcbf9">Randy runs a chess club of 8 players and wants to rank everyone, not just find the best. 6math9 found the second best among those the winner beat. A knockout can keep going: after the final, take the winner out, leave her place empty, and replay only the games on her path, from her first round to the final. A player facing an empty place goes through without a game.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s ranking">
+\text{first knockout: } n - 1 = 7 @@ every game once
+\text{each next place: } \le \lceil\log_2 n\rceil = 3 @@ one replay a round
+\text{all eight: } \le 7 + 7 \times 3 = 28 @@ 
+\le (n - 1) + (n - 1)\lceil\log_2 n\rceil @@ in general
+\htmlClass{new}{\text{the family } n\log n} @@ on 22l4’s floor
+  </pre>
+  <p data-pid="154daf">Replay technique: <b>once a knockout has found the best of n, each next best is found by emptying the winner’s place and replaying only the games on its path, at most ⌈log₂ n⌉ of them; so ranking all n takes about n log₂ n comparisons.</b></p>
+  <p data-pid="cccf30">The tree of games is 39n2’s heap laid out differently: the players sit at the leaves and each inner place holds the winner below it, so replaying one path is a heap’s taking of the largest. Its strength is that a leaf can be refilled with a new player as one leaves, which footing 8 uses to make long sorted runs.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp10.5.1</span><span class="ph understand">understand</span>Once a knockout has found the best, why does replaying one path find the next best, and how many games can each replay take?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp106">
+  <h2 class="sthead"><span class="stno">39comp106</span>A Fixed Wiring of Compare-Swaps</h2>
+  <p data-pid="a12fff">Terry’s chip must sort 8 readings at every tick of its clock, the same way every time, with no program to choose what to compare next. 6math10 gave Jean a fixed list of compare-swaps for 4 parcels and counted outcome patterns to bound its length. Two questions are new: how to check that a wiring sorts every input, and how long it takes when boxes on separate wires work at once.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why 0s and 1s are enough">
+\text{the wiring fails on some input} @@ suppose it
+\text{out: } a_i \gt a_j \text{ with } i \lt j @@ two outputs out of order
+f(x) = 1 \text{ if } x \ge a_i, \text{ else } 0 @@ a threshold
+f(\min(x, y)) = \min(f(x), f(y)) @@ f keeps order; so with max
+\text{in } f(\text{input}) \Rightarrow \text{out } f(\text{old out}) @@ every box passes through f
+\htmlClass{new}{\text{a } 1 \text{ before a } 0:\ \text{it fails on 0s and 1s}} @@ 
+  </pre>
+  <p data-pid="5adf03">From here on, a <i>round</i> is a set of boxes on separate wires that all work at once; a wiring’s <i>work</i> is its number of boxes and its <i>span</i> its number of rounds. To merge two sorted halves by fixed wiring, merge their odd places and their even places separately, then compare-swap neighbours once more; checking 0s and 1s proves it. Built up from pairs, the rounds add.</p>
+  <pre class="lines" data-k="ember" data-label="this page: rounds for 2ᵏ wires">
+\text{merging blocks of } 2^j:\ j \text{ rounds} @@ one more round each doubling
+1 + 2 + \cdots + k = \tfrac{k(k + 1)}{2} @@ doubled sum (4k8)
+8 \text{ wires: } 6 \text{ rounds, } 19 \text{ boxes} @@ 6math10’s count: at least 16 boxes
+\htmlClass{new}{\text{time} \ge \max\big(\tfrac{\text{work}}{p},\ \text{span}\big)} @@ p workers
+  </pre>
+  <p data-pid="4096f4">Fixed-wiring technique: <b>a fixed wiring of compare-swaps sorts every input if it sorts every input of 0s and 1s, so 2ⁿ checks replace n! of them; with enough workers it takes as many steps as it has rounds, and with p workers at least the larger of its boxes over p and its rounds.</b> For 8 wires that is 256 checks in place of 40 320. Like 17comp5’s cap, the span is the part that more workers cannot shorten.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp10.6.1</span><span class="ph understand">understand</span>Why is it enough to check a fixed wiring of compare-swaps on inputs of zeros and ones, and what sets how long it takes when many boxes can work at once?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp107">
+  <h2 class="sthead"><span class="stno">39comp107</span>Beads and Spaghetti: Where the Cost Hides</h2>
+  <p data-pid="998a23">Sarah sorts 3, 1, 4 and 2 on an abacus laid on its side: each number is a row of beads pushed to the left, 3 beads, then 1, then 4, then 2. She stands the frame upright. The beads drop down their rods until they rest, and the rows now read 4, 3, 2, 1 from the bottom up. Jean sorts by spaghetti: she cuts one rod to each number’s length, stands the bundle on a table, taps it level, and lowers a flat hand until it touches the tallest; she takes it out and lowers again.</p>
+  <p data-pid="d40919">Neither makes a comparison of two items, and both seem to finish in a handful of acts. The floor of 22l4 is not broken: like counting sort (39l3), each act reads an answer with many outcomes, and the hand feels every rod at once, as each box of a round in footing 6 works at once. The cost has moved, not gone.</p>
+  <pre class="lines" data-k="ember" data-label="this page: pricing the acts">
+\text{beads placed: } 3 + 1 + 4 + 2 = 10 @@ the sum of the numbers, S
+\text{on a machine: about } S \text{ steps} @@ each bead moved once
+\text{spaghetti: } n \text{ cuts, } n \text{ lowerings} @@ 
+\text{each lowering: largest of up to } n @@ n − 1 comparisons (17comp2)
+\htmlClass{new}{\text{about } \tfrac{n^2}{2} \text{ on one machine}} @@ or n feelers working at once
+  </pre>
+  <p data-pid="08b4af">Hidden-cost technique: <b>a sort by a physical process escapes the comparison floor only by doing many comparisons at once or by reading an answer with many outcomes in one act; to price it fairly, count what is set up, beads, rods and cuts, and what each act would cost as steps on a machine.</b> The beads cost the sum of the numbers, which can be far more than n. The rods must be cut true to one part in n of the longest, and a taller frame takes longer to fall.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp10.7.1</span><span class="ph understand">understand</span>How does a sort by a physical process appear to beat the comparison floor, and where must its hidden costs be counted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp108">
+  <h2 class="sthead"><span class="stno">39comp108</span>Sorting a File Too Big for Memory</h2>
+  <p data-pid="939954">Jean’s weather station has logged 64 GB of readings onto a drive, and her machine has 1 GB of main memory. By 39comp1, a drive’s wait is about a thousand times main memory’s, so what counts is how many times the whole file is read and written. From here on, a <i>pass</i> is one reading and writing of the whole file, and a <i>run</i> is a stretch of it already sorted.</p>
+  <p data-pid="587c78">First pass: read 1 GB, sort it in memory, write it back as a run; 64 runs in all. Then merge. Merging two runs at a time halves their number each pass. Merging k at once keeps a heap of the k front items (39n2): take the smallest, write it, and put in the next item from its run, at about log₂ k comparisons an item.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s log">
+r = \tfrac{64}{1} = 64 \text{ runs} @@ one pass to make them
+\text{two at a time: } \log_2 64 = 6 \text{ passes} @@ 
+\text{all } 64 \text{ at once: } 1 \text{ pass} @@ a heap of 64 fronts
+\text{comparisons an item: } 6 \text{ either way} @@ log₂ 64
+\htmlClass{new}{\text{passes} = 1 + \lceil\log_k r\rceil} @@ r runs, k at a time
+  </pre>
+  <p data-pid="e2deac">Wide-merge technique: <b>to sort a file larger than memory, sort memory-sized runs, then merge k runs at a time with a heap of their fronts; the comparisons stay about n log₂ n, but the passes over the drive fall to one plus the log to base k of the number of runs, so k is made as large as memory allows.</b> Memory must hold a block from each of the k runs, and smaller blocks mean more waits for the drive, so k cannot grow without end.</p>
+  <p data-pid="47accf">Runs can be longer than memory. Keep footing 5’s knockout of the items in memory, write out the smallest, and refill its leaf from the file; a new item no smaller than the last one written can still join the same run. On shuffled data the runs come out about twice memory. On machines with only a few tapes, runs were dealt out in unequal counts taken from 4k20’s list, each term the sum of the two before, so that every merge emptied exactly one tape.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp10.8.1</span><span class="ph understand">understand</span>Why are passes over the drive, not comparisons, what counts when a file is larger than memory, and how does merging many runs at once cut them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp109">
+  <h2 class="sthead"><span class="stno">39comp109</span>Moves to Watch Out For</h2>
+  <p data-pid="24b38d">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a table of slots finds repeats, so the floor is wrong}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the floor is for methods that learn only by comparing (39comp101)
+\text{wrapping is never faster than sorting}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; wrapping costs n times the corners; with few corners it wins (39comp102)
+\text{shortest first can be arbitrarily bad}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each meeting it takes receives at most two charges: never under half the best (39comp103)
+\text{work out the key inside each comparison}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it sorts, but works out about 2n log₂ n keys in place of n (39comp104)
+\text{check a wiring on every order of its inputs}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but inputs of 0s and 1s are enough (39comp106)
+\text{merge two runs at a time to save memory}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but takes log₂ r passes over the drive where a wide merge takes one (39comp108)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp10.9.1</span><span class="ph understand">understand</span>Which move above counts comparisons where the costly unit is something else, and what should be counted instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">39·comp10.10.1</span><span class="tagq">do</span>Use the zero-one technique to check a fixed wiring for three wires, and find the fewest boxes and the fewest rounds that sort three.</div>
+  <div class="chq"><span class="chid">39·comp10.10.2</span><span class="tagq">make</span>Make a charging argument for a quick method of your own, for example covering points on a line with as few pieces of a fixed length as possible by placing each piece to start at the leftmost point not yet covered, and say how many charges a unit can receive.</div>
+  <div class="chq"><span class="chid">39·comp10.10.3</span><span class="tagq">converse</span>Every question whose answer settles the repeat question inherits its floor. Decide whether the converse holds: if the repeat question could be answered quickly by comparing, would sorting be quick too?</div>
+  <div class="chq"><span class="chid">39·comp10.10.4</span><span class="tagq">edge</span>Say what the wide-merge count of passes gives when the file is only a little larger than memory, and when it is smaller, and whether the formula needs a case of its own.</div>
+  <div class="chq"><span class="chid">39·comp10.10.5</span><span class="tagq">open</span>The fewest boxes a fixed wiring needs to sort is known only for small numbers of wires. Say how you would search for a smaller wiring for a given number, and how much the zero-one technique shrinks each check in the search.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r39chem2.html">← 39·chem2 · how do you measure what is inside a thin layer?</a><a href="r39comp11.html">39·comp11 · how does remembering answers solve big problems? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="c765b1">The repeat question is the <b>element distinctness problem</b>, its floor a <b>decision tree</b> lower bound, and passing a floor from one question to another a <b>reduction</b>; the closest two numbers are the <b>closest pair problem</b>. An answer-aware count is <b>output-sensitive</b>; wrapping is the <b>gift wrapping algorithm</b> or <b>Jarvis march</b>, sorting and walking the <b>Graham scan</b> or <b>monotone chain</b>, and the mixed method <b>Chan’s algorithm</b>, with the <b>Kirkpatrick-Seidel algorithm</b> an earlier one of the same count. Charging is a <b>charging argument</b>, and c the <b>approximation ratio</b>; the hall is <b>interval scheduling</b>. Tagging is <b>decorate-sort-undecorate</b>, also the <b>Schwartzian transform</b>, and a sort keeping equal keys in order is <b>stable</b>. Replaying a knockout is <b>tournament sort</b>, its tree a <b>winner tree</b>. A fixed wiring is a <b>sorting network</b> of <b>comparators</b>; checking 0s and 1s is the <b>zero-one principle</b>; the merge of odd and even places is <b>Batcher’s odd-even mergesort</b>, and its cousin the <b>bitonic sorter</b>; work and span are the <b>work-span model</b>, and the time bound with p workers <b>Brent’s law</b>. Beads are <b>bead sort</b> or <b>gravity sort</b>, and the bundle <b>spaghetti sort</b>, an <b>analog</b> sort. Sorting a file larger than memory is <b>external sorting</b>, with <b>run formation</b>, a <b>k-way merge</b>, runs lengthened by <b>replacement selection</b>, and the tape dealing the <b>polyphase merge sort</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="3b0970">David Dobkin and Richard Lipton proved a floor for the repeat question in 1979, and Michael Ben-Or extended it to a wider kind of question in 1983. Ronald Graham gave his scan in 1972 and R. A. Jarvis the wrap in 1973; David Kirkpatrick and Raimund Seidel gave an n log h method in 1986 and Timothy Chan his simpler one in 1996. Randal Schwartz used the tag-sort-strip idiom in Perl in 1994, and Tom Christiansen named it after him. Kenneth Batcher published odd-even merging and the bitonic sorter in 1968; Donald Knuth credits the zero-one principle to W. G. Bouricius, in work of 1954. Miklós Ajtai, János Komlós and Endre Szemerédi showed in 1983 that a wiring of about log n rounds exists. Richard Brent gave the time bound with p workers in 1974. A. K. Dewdney described spaghetti sort in 1984, and Joshua Arulanandham, Cristian Calude and Michael Dinneen bead sort in 2002. R. L. Gilstad described the polyphase merge in 1960.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

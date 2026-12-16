@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·math8 · How Does Chance Prove Something Exists?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42math7.html">← 42·math7 how do you solve a game?</a><a href="r42math9.html">next: 42·math9 how few colours will do? →</a></p>
+  <div class="tags"><span class="tag vcls">combinatorics and counting</span><span class="tag math">42·math8 · mathematics</span></div>
+  <h1>How Does Chance Prove Something Exists?</h1>
+  <p data-pid="271b33">How does chance prove something exists? 42j4 coloured the links of a crowd at random, found the average number of one-colour groups below one, and so knew that some colouring has none, though nobody can write it down. This page takes that move further. It deletes dots at random to show that a crowded drawing must cross itself many times; it bounds the spread of a random count to show the count is almost never zero; it shows that events which only grow when more coins come up heads pull together; it avoids a great many rare bad events at once when each touches only a few others; and it counts objects by the surprise of picking one of them at random.</p>
+  <p class="gesture" data-pid="5f6587">Make the object at random, then compute something exact about the pile of all of them: an average, a spread, a chance of nothing going wrong. If the computed number forces a member of the pile with the property, that member exists. The proof is exact even though the making was random.</p>
+</header>
+
+<section class="class step" data-step="42math81">
+  <h2 class="sthead"><span class="stno">42math81</span>Delete at Random, Then Count</h2>
+  <p data-pid="5ce493">Randy draws a wall map of 20 depots, with a straight van line between every two of them. However he places the depots, lines cross. From here on, the <i>crossing count</i> of a graph is the fewest crossings any drawing of it on a flat sheet can have, where a crossing is a point at which two links meet away from their dots. A quick bound comes from 42d2: take away one link at each crossing, and what is left is flat.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the quick bound">
+\text{left after removal: flat, so} @@ 
+m - \text{crossings} \le 3n - 6 @@ the flat-ceiling technique (42d2)
+\text{crossing count} \ge m - 3n @@ n dots, m links
+\htmlClass{new}{n = 20,\ m = 190:\ \ge 130} @@ every pair joined: 20 · 19 / 2 links
+  </pre>
+  <p data-pid="a68dec">The quick bound counts each crossing as if it cost only one link. Deleting dots at random does better. Take a drawing with the fewest crossings: in it no two links that share a dot cross, since swapping their two pieces beyond such a crossing would remove it, so each crossing has four different dots. Keep each dot with chance p, all independently, with the links whose two ends are kept. A link survives with chance p², a crossing with chance p⁴, and the quick bound holds for every outcome, so it holds for the averages too (30g1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: averages of what survives">
+\text{E dots} = pn,\ \ \text{E links} = p^2 m @@ the average-adds technique (30g1)
+\text{E crossings} = p^4 \cdot \text{cr} @@ cr: the crossing count
+p^4\,\text{cr} \ge p^2 m - 3pn @@ the quick bound, averaged
+p = \tfrac{4n}{m}:\ \text{cr} \ge \tfrac{m^3}{16n^2} - \tfrac{3m^3}{64n^2} @@ divide by p⁴; needs m ≥ 4n
+\htmlClass{new}{\text{cr} \ge \tfrac{m^3}{64 n^2}} @@ for Randy’s map: 190³ / 25 600, at least 268
+  </pre>
+  <p data-pid="e6c399">Crossing-count technique: <b>a graph with n dots and m links, m at least 4n, cannot be drawn on a flat sheet with fewer than m³/64n² crossings; delete dots at random, apply the flat-ceiling bound to what is left, and average.</b> The bound grows as the cube of the links, where the quick bound grows only as the links; for a crowded graph the gap is large.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math8.1.1</span><span class="ph understand">understand</span>How does deleting dots at random, and averaging, turn a weak bound on crossings into a strong one, and why must the drawing used be one with the fewest crossings?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math82">
+  <h2 class="sthead"><span class="stno">42math82</span>Near Its Average, So Not Zero</h2>
+  <p data-pid="b64136">Sarah’s club has 100 members, and each pair are friends with chance 0.1, every pair independent. A triangle is three members who are all friends with each other. Is there one? 42j4’s average below one shows absence; here the average is large, and that alone proves nothing, since a few outcomes with very many triangles can lift it (42j5).</p>
+  <p data-pid="812883">What closes the gap is the spread. If a count X has average μ and its spread is small next to μ², then X is near μ most of the time, and μ is far from 0. The spread-bound of 30h1 with kσ = μ says exactly that, and 30stat63’s floor gives the same from the other side.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the spread of the triangle count">
+\mu = \tbinom{100}{3}(0.1)^3 = 161.7 @@ one indicator for each group of three
+\text{no shared link: independent, no co-spread} @@ 30g3
+\text{one shared link: } 3 \cdot 97 \text{ partners each} @@ co-spread at most p⁵
+\text{Var}\,X \le \mu + \mu \cdot 291 \cdot (0.1)^2 \approx 632 @@ p⁵ = p³ · p²
+\htmlClass{new}{P(X = 0) \le 632 / 161.7^2 \approx 0.024} @@ a triangle with chance at least 0.97
+  </pre>
+  <p data-pid="774fb6">Near-average technique: <b>a count X that is never below 0 is 0 with chance at most Var X/(E X)²; so if the spread is small beside the square of the average, the count is above 0 with chance near 1.</b> For a sum of indicators the spread is the sum of their spreads plus the co-spreads of the pairs that are not independent, so only the overlapping pairs need counting.</p>
+<div class="eqline c6" data-tex="P(X = 0) \le P(|X - \mu| \ge \mu) \le \tfrac{\text{Var}\,X}{\mu^2}"></div>
+  <p data-pid="dfb798">Run the same lines with n members and chance p. The average is about (np)³/6 and the ratio is about 6/(np)³ + 18/(n²p). So when np grows without end a triangle is almost sure, and when np shrinks to 0 the average below one makes one almost surely absent. From here on, a chance such as 1/n at which a pattern switches from rare to almost sure is a <i>switch-on chance</i>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math8.2.1</span><span class="ph understand">understand</span>Why does a large average not prove a count is above zero, and how does a small spread beside the square of the average prove it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math83">
+  <h2 class="sthead"><span class="stno">42math83</span>Rising Events Pull Together</h2>
+  <p data-pid="c468e0">Mike’s garden path is a square of four slabs, two by two. After rain each slab is dry with chance one half, independently. Murphy crosses from left to right only on dry slabs, so he needs a dry row; Gomez crosses from top to bottom, so he needs a dry column. Does knowing that Murphy can cross make it likelier that Gomez can?</p>
+  <pre class="lines" data-k="ember" data-label="this page: sixteen equally likely outcomes">
+P(\text{a dry row}) = 1 - (\tfrac34)^2 = \tfrac{7}{16} @@ neither row dry (30l2)
+P(\text{a dry column}) = \tfrac{7}{16} @@ the same, turned
+P(\text{both}) = \tfrac{5}{16} @@ three or four dry slabs, and only those
+\htmlClass{new}{\tfrac{5}{16} > \tfrac{49}{256} = \tfrac{7}{16} \cdot \tfrac{7}{16}} @@ they pull together
+  </pre>
+  <p data-pid="0d3204">From here on, an event decided by independent coins is <i>rising</i> when turning any coin from tails to heads never makes it fail: a dry row stays a dry row if one more slab dries. Rising-together technique: <b>if two events are both rising in the same independent coins, the chance of both is at least the product of their chances; the same holds if both are falling, and a rising event and a falling one pull apart.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: why, by induction on the coins (4c)">
+\text{one coin: } \text{E}fg - \text{E}f\,\text{E}g @@ f, g: 1 when the event holds
+= p(1 - p)(f_1 - f_0)(g_1 - g_0) \ge 0 @@ both differences at least 0
+\text{given the last coin: } \text{E}[fg] \ge \text{E}[f]\,\text{E}[g] @@ rising in the rest, by induction
+\text{E}[f \mid c],\ \text{E}[g \mid c] \text{ rise with } c @@ more heads never hurts
+\htmlClass{new}{\text{E}fg \ge \text{E}f\,\text{E}g} @@ the one-coin case, on the last coin
+  </pre>
+  <p data-pid="ea8c04">Falling events, such as “no triangle” in a random graph, pull together too. So the chance that a whole list of falling events all happen is at least the product of their chances, even though they are not independent. In the friendship graph that gives a floor under the chance of no triangle at all: the product over all groups of three of the chance that the group is not a triangle.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math8.3.1</span><span class="ph understand">understand</span>What makes an event rising, and why do two rising events in the same independent coins happen together at least as often as if they were independent?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math84">
+  <h2 class="sthead"><span class="stno">42math84</span>Many Rare Bad Events, All Missed</h2>
+  <p data-pid="744676">Claire’s school has many committees of 10 pupils each, and a pupil may sit on several. She wants to hand each pupil a red or a blue badge so that no committee is all one colour. Hand them out by fair coins: a committee goes wrong with chance 2 · 2⁻¹⁰ = 1/512. If there are fewer than 512 committees, the average number gone wrong is below one, and 42j4 finishes it. With thousands of committees the average is large, yet each committee shares pupils with only a few others.</p>
+  <p data-pid="dec812">From here on, a bad event is <i>cut off</i> from a set of other events when its chance stays the same, given any combination of which of them happened. A committee’s event is cut off from all the committees it shares no pupil with, since their coins are different coins.</p>
+  <pre class="lines" data-k="ember" data-label="this page: each chance at most p; each event cut off from all but d others; 4pd ≤ 1">
+\text{claim: } P(A_i \mid \text{none in } S) \le 2p @@ every set S without i; induction on its size
+S_1 = S \cap \text{the } d \text{ others},\ \ S_2 = \text{the rest} @@ S₁ empty: the chance is P(Aᵢ) ≤ p
+\text{top} \le P(A_i \mid \text{none in } S_2) = P(A_i) \le p @@ Aᵢ cut off from S₂
+\text{bottom} \ge 1 - d \cdot 2p \ge \tfrac12 @@ the claim for S₂, a smaller set
+P(A_i \mid \text{none in } S) \le \tfrac{p}{1/2} = 2p @@ given chance (30f2)
+\htmlClass{new}{P(\text{none}) \ge (1 - 2p)^N > 0} @@ multiply the given chances, one event at a time
+  </pre>
+  <p data-pid="86f29b">Few-neighbours technique: <b>if each of many bad events has chance at most p, and each is cut off from all but at most d of the others, and 4pd is at most 1, then with chance above 0 none of them happens, however many there are.</b> For Claire, 4 · d/512 ≤ 1 holds when each committee shares pupils with at most 128 others; then a good handing out of badges exists, whatever the number of committees. The chance it gives is tiny, but a later method finds such a choice fast: pick any committee that has gone wrong, toss its pupils’ coins again, and repeat.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math8.4.1</span><span class="ph understand">understand</span>When each rare bad event is cut off from all but a few others, why can all of them be avoided at once, even when the average number of bad events is large?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math85">
+  <h2 class="sthead"><span class="stno">42math85</span>Counting by Surprise</h2>
+  <p data-pid="3adb0c">Terry’s network has 1000 friendships. How many triangles can it hold at most? Pick one triangle at random, with its three members in a random order: the ordered triple is equally likely to be any of 6t, where t is the number of triangles. Its average surprise is log₂ 6t bits (30comp1). Each two of the three members are a friendship read in one of two directions, at most 2000 possibilities.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three members X, Y, Z">
+H(X,Y,Z) = H(X) + H(Y|X) + H(Z|X,Y) @@ a chance is a product of given chances (30f2)
+H(Y,Z) \ge H(Y|X) + H(Z|X,Y) @@ more given never adds surprise (30comp3)
+H(X,Z) \ge H(X) + H(Z|X,Y) @@ the same
+2H(X,Y,Z) \le H(X,Y) + H(Y,Z) + H(X,Z) @@ add, with H(X, Y) = H(X) + H(Y|X)
+2\log_2 6t \le 3\log_2 2000 @@ each pair at most 2000 values
+\htmlClass{new}{t \le 2000^{3/2}/6 \approx 14\,907} @@ 45 members all friends: 990 links, 14 190 triangles
+  </pre>
+  <p data-pid="ca3146">Split-surprise technique: <b>if a list of groups of the coordinates covers every coordinate at least k times, the surprise of a random object is at most 1/k times the sum of the surprises of its parts on the groups; so the number of objects is at most the product of the numbers of their parts, taken to the power 1/k.</b> Here the three pairs cover each member twice, and a graph with m links has at most (2m) to the power 3/2, over 6, triangles.</p>
+<div class="eqline c6" data-tex="\text{triangles} \le \tfrac{(2m)^{3/2}}{6}"></div>
+  <p data-pid="88aa37">The same lines bound a pile of unit cubes by its three shadows, 28math48’s three-shadows bound, by counting cubes instead of measuring volume: the cubes squared are at most the product of the three shadow counts. A count becomes a surprise, the surprise splits over its parts, and each part is easy to count.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math8.5.1</span><span class="ph understand">understand</span>How does the surprise of a randomly chosen object bound the number of objects, and why do the groups of coordinates need to cover each coordinate the same number of times?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math86">
+  <h2 class="sthead"><span class="stno">42math86</span>Moves to Watch Out For</h2>
+  <p data-pid="9fb34f">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{average large, so it surely exists}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a few outcomes with very many can lift the average; the spread must be small too (42math82)
+\text{cr} \ge \tfrac{m^3}{64n^2} \text{ for every graph}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the choice p = 4n/m needs p at most 1, so m at least 4n (42math81)
+P(A \cap B) = P(A)P(B) \text{ for rising events}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; at least the product; equal only by luck or independence (42math83)
+\text{each bad event rare, so none happens}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; many rare events can still be sure to hit one; each must be cut off from all but a few (42math84)
+\text{a chance above 0, so a random try works}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the chance may be tiny; a search such as re-tossing the coins of a bad event is needed (42math84)
+H(X,Y,Z) \le H(X,Y) + H(Y,Z)\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; Z must be covered as often as the others; the bound uses each coordinate the same number of times (42math85)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math8.6.1</span><span class="ph understand">understand</span>Which move above trusts a large average on its own, and what has to be computed as well before the object is sure to exist?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·math8.7.1</span><span class="tagq">do</span>Use the near-average technique to show that a random graph whose link chance is large beside one over the number of dots almost surely holds a path of two links, and find the link chance below which it almost surely holds none.</div>
+  <div class="chq"><span class="chid">42·math8.7.2</span><span class="tagq">make</span>Make a set of bad events, each cut off from all but a few of the others, for colouring the links of a crowd so that no group of a given size is all one colour, and say what the few-neighbours technique gives beside the average-below-one technique.</div>
+  <div class="chq"><span class="chid">42·math8.7.3</span><span class="tagq">converse</span>The rising-together technique says rising events pull together. Find two events in independent coins that pull together though neither is rising nor falling.</div>
+  <div class="chq"><span class="chid">42·math8.7.4</span><span class="tagq">edge</span>Find a graph with links far fewer than four times its dots for which the crossing-count bound fails, and explain where the proof breaks.</div>
+  <div class="chq"><span class="chid">42·math8.7.5</span><span class="tagq">open</span>For a crowd in which every two dots are joined, the fewest crossings is known only for small sizes. Draw one with as few crossings as you can, and say what you would have to show to be sure no drawing has fewer.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42math7.html">← 42·math7 · how do you solve a game?</a><a href="r42math9.html">42·math9 · how few colours will do? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="0cac3c">Making an object at random to prove it exists is the <b>probabilistic method</b>. The crossing count is the <b>crossing number</b> cr(G), and the crossing-count technique is the <b>crossing number inequality</b>, proved by the <b>deletion method</b>. The near-average technique is the <b>second moment method</b>, the switch-on chance a <b>threshold function</b> for the <b>Erdős-Rényi random graph</b> G(n, p), and 30stat63’s floor the <b>Paley-Zygmund inequality</b>. A rising event is an <b>increasing</b> or <b>monotone</b> event, and the rising-together technique is the <b>Harris inequality</b>, in general the <b>FKG inequality</b>; Mike’s slabs are a small case of <b>percolation</b>. The few-neighbours technique is the <b>Lovász local</b> result, here in its symmetric form with 4pd ≤ 1; the sharper form asks e p(d + 1) ≤ 1, and re-tossing a bad event is the <b>Moser-Tardos algorithm</b>. Claire’s badges are <b>2-colouring a hypergraph</b>, also called <b>Property B</b>. Surprise is <b>entropy</b>, the split-surprise technique is <b>Shearer’s inequality</b>, and the shadow count is the <b>Loomis-Whitney inequality</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="d90c84">Paul Erdős set out the random method in 1947. The crossing number inequality was found by Miklós Ajtai, Václav Chvátal, Monroe Newborn and Endre Szemerédi in 1982 and by Tom Leighton in 1983; the short proof by random deletion is usually credited to a conversation among researchers and printed by Martin Aigner and Günter Ziegler. Erdős and Alfréd Rényi founded random graphs in 1959 and 1960. Theodore Harris proved his inequality in 1960 while studying percolation, and Cees Fortuin, Pieter Kasteleyn and Jean Ginibre gave the general form in 1971. László Lovász and Erdős published the local result in 1975, and Robin Moser and Gábor Tardos the re-tossing method in 2010. James Shearer’s inequality appeared in a 1986 paper by Fan Chung, Ronald Graham, Peter Frankl and Shearer; Lynn Loomis and Hassler Whitney published theirs in 1949.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

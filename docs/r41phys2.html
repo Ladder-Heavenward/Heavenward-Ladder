@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>41·phys2 · How Does a Quantum State Leak Into Its Surroundings?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r41logic2.html">← 41·logic2 how do you prove a process must stop?</a><a href="r41phys3.html">next: 41·phys3 how far apart are two quantum states? →</a></p>
+  <div class="tags"><span class="tag vcls">quantum</span><span class="tag phys">41·phys2 · physics</span></div>
+  <h1>How Does a Quantum State Leak Into Its Surroundings?</h1>
+  <p data-pid="fddb39">How does a quantum state leak into its surroundings? 41phys5 found that a superconducting qubit keeps its state for about a tenth of a millisecond, and that some five thousand gates fit before the state is lost. Lost to what, and how? A product-keeper (31d4) loses nothing, so the loss must come from something the qubit is joined to and nobody watches. This page writes a noisy step as a short list of grids applied to the density grid of 41phys4, and draws what it does as a shrinking and sliding of a ball; shows that every such step is a plain turn of the qubit together with its surroundings, followed by forgetting the surroundings; writes the loss moment by moment as a law for the density grid; reads the error per gate of a real machine from random strings of gates; and turns to a particle whose two mixtures have two lifetimes, and which tells matter from antimatter.</p>
+  <p class="gesture" data-pid="2a3f82">A noisy step is a turn on a larger system that is then half forgotten. On one qubit it shrinks the ball of states and slides it toward the lower state. Loss and blur in time add two kinds of term to the turning law; random gates turn any noise into an even shrink, read off a falling curve; and two lifetimes on a two-state system make the mixing that kaons show.</p>
+</header>
+
+<section class="class step" data-step="41phys21">
+  <h2 class="sthead"><span class="stno">41phys21</span>Noise Shrinks and Slides a Ball</h2>
+  <p data-pid="d4f73d">Terry prepares a superconducting qubit in its upper state and waits. Each time he looks, the qubit is in the lower state with a higher chance: its energy leaks into the circuit around it. A qubit prepared in an even blend of the two states loses something else as well: the steady step between its two parts, which 41phys5’s gates need.</p>
+  <p data-pid="1ecb74">From here on, the three <i>flip grids</i> are X with rows (0, 1), (1, 0); Y with rows (0, −i), (i, 0); and Z with rows (1, 0), (0, −1). Every density grid of one qubit is ½(I + xX + yY + zZ), with the arrow (x, y, z) of size at most 1. For a photon the arrow is 31phys28’s three readings over the whole: its size is the share shaking one way. Size 1 is a single state, and the middle of the ball is the even mix ½I.</p>
+  <p data-pid="616d88">Noisy-step technique: <b>every physically allowed step on a density grid is ρ ↦ K₁ρK₁* + ⋯ + KₙρKₙ*, with K₁*K₁ + ⋯ + Kₙ*Kₙ = I; it keeps the middle sum and keeps ρ never-negative, even when ρ is half of a larger state.</b> The middle sum is kept by 27n’s swap-sum: s(KρK*) = s(K*Kρ), and the Ks add to I. On the ball, an even shrink pulls every arrow toward the middle; a leak to the lower state shrinks the arrow across and slides it up toward the lower state, where z = 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s leak, share γ">
+K_0 = \begin{pmatrix}1&0\\0&\sqrt{1-\gamma}\end{pmatrix} @@ keeps the lower state
+K_1 = \begin{pmatrix}0&\sqrt\gamma\\0&0\end{pmatrix} @@ lowers, with share γ; K₀*K₀ + K₁*K₁ = I
+x, y \mapsto \sqrt{1-\gamma}\,x,\ \sqrt{1-\gamma}\,y @@ multiply out, read the arrow
+z \mapsto \gamma + (1-\gamma)z @@ 
+\gamma = 0.3:\ (0, 0, -1) \mapsto (0, 0, -0.4) @@ the upper state slides up
+\htmlClass{new}{(1, 0, 0) \mapsto (0.84, 0, 0.3)} @@ the blend shrinks and slides
+\rho \mapsto (1 - p)\rho + p\,\tfrac12 I @@ the even shrink: arrow times 1 − p
+  </pre>
+  <p data-pid="7242f6">Whether a list of Ks is allowed can be read from one grid. Feed the step one qubit of 41phys2’s pair Φ and leave the other alone; the four by four grid that comes out is never-negative exactly when the step is allowed, and the Ks can be read from its stretch vectors. Laying a grid on its side keeps every single density grid never-negative, yet fails this test: on half of Φ it gives ½ times the swap of the two qubits, which has a stretch −½. The next page, 41·phys3, makes that failure a test for entanglement.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·phys2.1.1</span><span class="ph understand">understand</span>What conditions make a list of grids an allowed noisy step, and what does each kind of noise do to the ball of one-qubit states?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41phys22">
+  <h2 class="sthead"><span class="stno">41phys22</span>A Noisy Step Is a Turn, Half Forgotten</h2>
+  <p data-pid="5d0148">Where does Terry’s qubit’s energy go? Into the circuit: a wire, a cavity, a stray piece of metal, each with a state of its own. Model the surroundings as a second qubit in its lower state. The leak is a turn of the two together: the upper state of the qubit turns, by a share, into the upper state of the surroundings.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the leak as a turn">
+U|0\rangle|0\rangle = |0\rangle|0\rangle @@ nothing to give
+U|1\rangle|0\rangle = \sqrt{1-\gamma}\,|1\rangle|0\rangle + \sqrt\gamma\,|0\rangle|1\rangle @@ the energy passes on
+K_j = \langle j|_{\text{sur}}\, U\, |0\rangle_{\text{sur}} @@ read one piece per surroundings state
+\htmlClass{new}{K_0, K_1 \text{ as in } \text{41phys21}} @@ the same leak
+  </pre>
+  <p data-pid="6f1dca">Forgetting the surroundings is 41phys4’s half-pair step: the grid of the part alone is what every measurement on the part sees. Read the turn with the surroundings forgotten and the two Ks come out, one for each state the surroundings may be in.</p>
+  <p data-pid="2ad0df">Turn-and-forget technique: <b>every allowed noisy step is a product-keeper on the system together with surroundings started in one fixed state, followed by forgetting the surroundings; the pieces are Kⱼ = ⟨j| U |0⟩ on the surroundings.</b> Given the Ks, set Vψ = K₁ψ ⊗ e₁ + ⋯ + Kₙψ ⊗ eₙ: then V*V = ΣKⱼ*Kⱼ = I, so V keeps every product, and it can be finished to a product-keeper U on the larger space as 31c1 finishes a right-angled list.</p>
+  <p data-pid="28fa3b">Measurements widen the same way. A filter at 0°, one at 60° and one at 120°, each kept with weight two thirds, give three pieces Eₖ = ⅔ dₖdₖ* that add to I, since the cos² and sin² of the three angles add to three halves each and their products cancel. No right-angled pair has three outcomes, yet this measurement is a plain right-angled reading in three dimensions: the rows √⅔ dₖ* make a grid V with V*V = I, and outcome k has chance |⟨eₖ, Vψ⟩|² = ⟨ψ, Eₖψ⟩.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·phys2.2.1</span><span class="ph understand">understand</span>How is every noisy step made from a product-keeper and a forgetting, and how is a measurement with more outcomes than dimensions made from a plain one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41phys23">
+  <h2 class="sthead"><span class="stno">41phys23</span>Loss and Blur, Moment by Moment</h2>
+  <p data-pid="b44278">Terry measures two times on his qubit. The upper state falls to the lower one with a time T₁ of about 100 μs. A blend’s steady step between its parts is lost with a time T₂, never longer than 2T₁, and in practice shorter, since stray fields jostle the step even when no energy leaves.</p>
+  <p data-pid="0eac15">Left alone, ψ′ = −(i/ħ)Hψ, by 35phys2’s statement for the wave, and so ρ = ψψ* obeys ρ′ = −(i/ħ)(Hρ − ρH), a commutator (29l). For a short time dt, an allowed step has one piece near I and others of size √dt. Writing those pieces and keeping the first order in dt gives one law.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one short step">
+K_0 = I - (\tfrac{i}{\hbar}H + \tfrac12 \textstyle\sum L_k^* L_k)\,dt @@ near I
+K_k = \sqrt{dt}\,L_k @@ the small pieces
+\textstyle\sum K^*K = I + (\text{terms in } dt^2) @@ allowed, to first order
+\rho' = -\tfrac{i}{\hbar}[H, \rho] @@ the turning, as before
+\htmlClass{new}{\ + \textstyle\sum_k \big(L_k \rho L_k^*} @@ one term per way of leaking
+\htmlClass{new}{\quad - \tfrac12 L_k^*L_k\rho - \tfrac12 \rho L_k^*L_k\big)} @@ keeps the middle sum
+  </pre>
+  <p data-pid="53ce7e">Loss-law technique: <b>a density grid that leaks into surroundings with no memory changes as ρ′ = −(i/ħ)[H, ρ] plus, for each way of leaking L, the term LρL* − ½(L*Lρ + ρL*L).</b> With L = √Γ times the grid that lowers |1⟩ to |0⟩, the upper share falls as e^(−Γt) and the blend’s step as e^(−Γt/2), so T₁ = 1/Γ and T₂ = 2T₁. A blur L = √(κ/2) Z adds e^(−κt) to the step alone, and 1/T₂ = 1/(2T₁) + κ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s qubit after 50 μs">
+\rho_{11}(t) = \rho_{11}(0)\,e^{-t/T_1} @@ the upper share
+e^{-50/100} \approx 0.61 @@ T₁ = 100 μs
+\htmlClass{new}{\rho_{01}: e^{-50/200} \approx 0.78} @@ with no blur, T₂ = 200 μs
+\gamma = 1 - e^{-t/T_1} @@ over time t, the leak of 41phys21
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·phys2.3.1</span><span class="ph understand">understand</span>What two kinds of term does the loss law add to the turning law, and why can the blend’s step never outlast twice the upper state’s lifetime?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41phys24">
+  <h2 class="sthead"><span class="stno">41phys24</span>Error per Gate From Random Strings</h2>
+  <p data-pid="46f50e">Claire wants one number for how good a qubit’s gates are, not spoiled by how well she prepares and reads the qubit. She runs strings of m random gates, each from the 24 turnings of the ball that carry the six points on the axes among themselves, the turnings of a cube, then one gate that undoes the whole string. A perfect machine always returns to the start. She counts how often hers does, for strings of growing length.</p>
+  <p data-pid="0ebf60">Averaged over the random gates, any noise of one gate becomes an even shrink: the cube’s turnings carry each direction to the others with equal weight, so no direction is favoured; this step is held in trust here. Each gate then shrinks the arrow by a factor p, a string of m gates by pᵐ, and the chance of returning is ½(1 + pᵐ). Errors in preparing and reading change the ½s, not p.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s curve">
+F(m) = A\,p^m + B @@ the shape to fit
+m = 0, 100, 500:\ F = 0.98,\ 0.82,\ 0.56 @@ counted returns
+\ln(F - B) = \ln A + m \ln p @@ with B = 0.5, a straight line in m
+\text{slope} \approx -0.004 \Rightarrow p \approx 0.996 @@ the best line (31b4)
+\htmlClass{new}{r = \tfrac12(1 - p) \approx 0.002} @@ error per gate
+  </pre>
+  <p data-pid="c1193c">Random-string technique: <b>for strings of m random gates from a set that spreads every direction evenly, closed by the undoing gate, the chance of returning to the start is A pᵐ + B, with A and B carrying the errors of preparing and reading; the error per gate is r = (1 − p)(d − 1)/d, where d is the number of dimensions.</b> For one qubit d = 2 and r = (1 − p)/2.</p>
+  <p data-pid="8e85de">Fit A, B and p together, or take B from the long strings and fit the line. One gate’s own error is found by putting it after each random gate and comparing the two p’s. The number says how much noise there is on average, not what kind: 41phys21’s grids say that, and cost many more runs to find.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·phys2.4.1</span><span class="ph understand">understand</span>Why does the return chance of random strings of gates fall as a power of the length, and why is the rate of fall not spoiled by errors in preparing and reading?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41phys25">
+  <h2 class="sthead"><span class="stno">41phys25</span>A Particle With Two Lifetimes</h2>
+  <p data-pid="030351">At a proton machine, collisions make neutral kaons: the kaon K⁰ and its antiparticle K̄⁰, told apart by what they make when they strike matter. A beam of K⁰ thins fast at first, as half of it falls apart into two pions with a lifetime of about 0.09 ns; the rest lives about 570 times longer, about 51 ns, and falls apart mostly into three pions.</p>
+  <p data-pid="4ba2ab">The two lifetimes belong to two mixtures, as 27phys43’s kinds of particle were mixtures of two mass states. From here on, the <i>short</i> and <i>long</i> kaons are the states K_S ≈ (K⁰ + K̄⁰)/√2 and K_L ≈ (K⁰ − K̄⁰)/√2. Each keeps its own form, with a turning at its own mass and a size that falls at its own rate; the size squared falls as e^(−Γt), as in 17j.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a K⁰ after a time t">
+K^0 = \tfrac{1}{\sqrt2}(K_S + K_L) @@ the start
+K_S \to K_S\,e^{-im_St - \Gamma_St/2} @@ growth and turn (26b2), with ħ = c = 1
+P(\bar K^0) = \tfrac14\big(e^{-\Gamma_St} + e^{-\Gamma_Lt} @@ 
+\qquad - 2e^{-(\Gamma_S + \Gamma_L)t/2}\cos \Delta m\,t\big) @@ the cross term beats at Δm
+\htmlClass{new}{t = 4\tau_S:\ P(\bar K^0) \approx 0.27,\ P(K^0) \approx 0.23} @@ Δm τ_S ≈ 0.47
+  </pre>
+  <p data-pid="bca578">Two-lifetime technique: <b>a two-state system whose two mixtures fall apart at rates Γ_S and Γ_L and differ in mass by Δm, started in one state, is found in the other with chance ¼(e^(−Γ_S t) + e^(−Γ_L t) − 2e^(−(Γ_S + Γ_L)t/2) cos Δm t).</b> Started as K⁰, the beam soon holds antikaons. Send a beam of long kaons alone through a slab of matter, which lets K⁰ through with pass number a and K̄⁰ with a different ā, since antikaons are stopped more: out comes ½(a + ā)K_L + ½(a − ā)K_S. Short kaons are made again, from a beam that had none.</p>
+  <p data-pid="5558eb">The ≈ is the last step. The long kaon has a little more K⁰ in it than K̄⁰: K_L ∝ (1 + ε)K⁰ − (1 − ε)K̄⁰, with ε of size about 2.2 × 10⁻³. So it falls apart into two pions, about twice in a thousand, and into a positron, a pion and a neutrino more often than into the electron and the opposite ones, by a share 2 Re ε ≈ 3.2 × 10⁻³; 3.3 × 10⁻³ is measured. That share tells matter from antimatter by an experiment, not by a choice of name. A universe that began even must have had such an imbalance at work to leave about six hundred millionths of a part more matter, per lump of light, than antimatter; the kaons’ imbalance alone is far too small for that.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·phys2.5.1</span><span class="ph understand">understand</span>How do two mixtures with different lifetimes make a particle turn into its antiparticle in flight, and what does the small share of excess matter in the long-lived mixture show?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41phys26">
+  <h2 class="sthead"><span class="stno">41phys26</span>Moves to Watch Out For</h2>
+  <p data-pid="059270">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{noise is a random turn, so the state stays one state}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; an unknown turn is a mix, and the arrow shrinks into the ball (41phys21)
+\text{the leak needs grids that lose the middle sum}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the pieces add to I, so the middle sum is kept; the loss goes to the surroundings (41phys22)
+T_2 = 3T_1\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; loss alone gives T₂ = 2T₁, and blur only shortens it (41phys23)
+p \text{ from one string length}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; A and B are unknown, so one length cannot separate them from p; fit several (41phys24)
+K_L \text{ is exactly } (K^0 - \bar K^0)/\sqrt2\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it holds a little more K⁰, by ε; that is how it falls into two pions (41phys25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·phys2.6.1</span><span class="ph understand">understand</span>Which move above treats a random turn as harmless, and what does averaging over the unknown turn do to the arrow?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">41·phys2.7.1</span><span class="tagq">do</span>Write the pieces of a noisy step that flips a qubit with some chance and leaves it alone otherwise, and find what it does to the arrow of the ball.</div>
+  <div class="chq"><span class="chid">41·phys2.7.2</span><span class="tagq">make</span>Make a turn of a qubit and a surroundings qubit that blurs the step between the two parts and loses no energy, and read its pieces.</div>
+  <div class="chq"><span class="chid">41·phys2.7.3</span><span class="tagq">converse</span>Every allowed step is a turn on a larger system, half forgotten. Is every turn on a larger system, half forgotten, an allowed step on the part? Decide, and say what must be true of the start state of the surroundings.</div>
+  <div class="chq"><span class="chid">41·phys2.7.4</span><span class="tagq">edge</span>Find the two-lifetime chance when the two mixtures live equally long, and say what is left of the turning into the antiparticle.</div>
+  <div class="chq"><span class="chid">41·phys2.7.5</span><span class="tagq">open</span>How the universe came to hold more matter than antimatter is not known. Say which kinds of imbalance a full account must have, and why the kaons’ alone falls short.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r41logic2.html">← 41·logic2 · how do you prove a process must stop?</a><a href="r41phys3.html">41·phys3 · how far apart are two quantum states? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="89fbe6">A noisy step is a <b>quantum channel</b>, a <b>completely positive trace-preserving map</b>, and its pieces are <b>Kraus operators</b>; the flip grids are the <b>Pauli matrices</b>, and the ball is the <b>Bloch ball</b>, its surface the <b>Bloch sphere</b>, which for light is the <b>Poincaré sphere</b>. The even shrink is the <b>depolarizing channel</b>, the leak the <b>amplitude damping channel</b>, and the four by four grid the <b>Choi matrix</b>, with the test <b>Choi’s criterion</b>. The turn-and-forget technique is the <b>Stinespring dilation</b>, forgetting is the <b>partial trace</b>, and the three-outcome measurement is a <b>positive operator-valued measure</b> (POVM), here the <b>trine</b>; widening it is <b>Naimark’s dilation</b>. The loss law is the <b>Lindblad master equation</b> (or GKSL equation), its Ls <b>jump operators</b>, the blur <b>dephasing</b>, and T₁ and T₂ the <b>relaxation</b> and <b>coherence times</b>. Claire’s method is <b>randomized benchmarking</b>, the cube’s turnings are the <b>Clifford group</b> on one qubit, averaging over them is <b>twirling</b>, and r is the <b>average gate infidelity</b>. The short and long kaons are <b>K-short</b> and <b>K-long</b>, the turning between them <b>neutral kaon mixing</b> or <b>oscillation</b>, the slab’s effect <b>regeneration</b>, and ε the measure of <b>CP violation</b>; the excess of matter is the <b>baryon asymmetry</b>, and the preference of weak decays for one hand is <b>parity violation</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="faa28a">Wolfgang Pauli wrote his grids in 1927, and Felix Bloch drew the arrow in 1946; Henri Poincaré drew the sphere for light in 1892. W. Forrest Stinespring proved the dilation in 1955; Mark Naimark gave his in the early 1940s; Karl Kraus wrote the pieces in 1971 and 1983; Man-Duen Choi gave his test in 1975. Göran Lindblad, and Vittorio Gorini, Andrzej Kossakowski and George Sudarshan, published the loss law in 1976. Joseph Emerson, Robert Alicki and Karol Życzkowski proposed benchmarking by random strings in 2005; Emanuel Knill and colleagues used it in 2008, and Easwar Magesan, Jay Gambetta and Joseph Emerson gave the fit A pᵐ + B in 2011. Murray Gell-Mann and Abraham Pais predicted two neutral kaons in 1955; Pais and Oreste Piccioni predicted regeneration the same year; Kenneth Lande, Leon Lederman and colleagues found the long kaon in 1956. Tsung-Dao Lee and Chen-Ning Yang proposed in 1956 that weak decays prefer one hand, and Chien-Shiung Wu found it in 1957. James Christenson, James Cronin, Val Fitch and René Turlay found the long kaon falling into two pions in 1964; Cronin and Fitch shared the Nobel Prize in 1980. Andrei Sakharov set out what an excess of matter needs in 1967.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

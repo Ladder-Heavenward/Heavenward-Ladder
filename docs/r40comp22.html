@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>40·comp22 · Which Rule Wins on a Document Tree?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r40comp21.html">← 40·comp21 when do rewrite rules reach the same answer?</a><a href="r40comp5.html">next: 40·comp5 how does a machine do arithmetic it was not built for? →</a></p>
+  <div class="tags"><span class="tag vcls">data and databases</span><span class="tag comp">40·comp22 · computing</span></div>
+  <h1>Which Rule Wins on a Document Tree?</h1>
+  <p data-pid="3b4d9b">Which rule wins on a document tree? A marked-up document, a web page or a book kept as data, is a tree: each mark opens a node, closes it, and holds what lies between. 40i4 built trees by repeating; this page works on them. It picks out parts of a tree by a path, rebuilds a tree by rules that fire at the nodes they fit, checks a tree’s shape against a grammar of children, settles which of several style rules sets a node’s colour by comparing triples of counts, and marks two structures that cross in a format that only nests.</p>
+  <p class="gesture" data-pid="fac140">Every job here is a walk over the tree with a pattern in hand. A path is a pattern for where a node sits; a grammar is a pattern for what a node may hold; a style rule is a pattern with a weight. When two patterns fit one node, a fixed comparison chooses, so the answer never depends on luck. And where the text has two shapes that cross, no single tree holds both: something must give.</p>
+</header>
+
+<section class="class step" data-step="40comp221">
+  <h2 class="sthead"><span class="stno">40comp221</span>A Path Picks Out Nodes</h2>
+  <p data-pid="4a9756">Jean keeps her recipes as marked text. A book mark holds recipe marks; each recipe holds a title, a list of ingredients and some steps; a step may carry a label saying how many minutes it takes. Each mark is a node, and what it holds are its children, in order: a node over a list of trees, as in 40i1 and 40i4.</p>
+  <pre class="lines" data-k="ember" data-label="this page: paths into the recipe book">
+\text{/book/recipe/title} @@ every recipe’s title
+\text{//step} @@ every step, at any depth
+\text{/book/recipe[2]/step} @@ the steps of the second recipe
+\htmlClass{new}{\text{//step[@minutes]}} @@ only the steps that carry a time
+  </pre>
+  <p data-pid="07123f">From here on, a <i>path</i> is a row of pieces read left to right. Each piece takes a set of nodes to a new set: “/name” takes each node to its children with that name, “//name” to all nodes below it with that name, and a condition in square brackets keeps only the nodes that pass it. The first piece starts from the root.</p>
+  <p data-pid="529dd9">Path technique: <b>a path is read piece by piece, each piece turning the current set of nodes into the set of their children, or of everything below them, that have a given name and pass a given condition; the nodes left after the last piece are the ones the path picks out.</b> A link from one document into another names the document and a path within it, so the same pieces point across files.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp22.1.1</span><span class="ph understand">understand</span>How does a path turn the root of a tree into the set of nodes it picks out, and what does each kind of piece do to the current set?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp222">
+  <h2 class="sthead"><span class="stno">40comp222</span>Rules That Fire at the Nodes They Fit</h2>
+  <p data-pid="b82c7f">Jean wants her recipe book as a web page: each recipe a heading and a numbered list of steps. She writes rules, each one “at a node like this, write that, and go on to the children”. The machine starts at the root and fires, at each node, the rule that fits it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three rules">
+\text{recipe} \Rightarrow \text{a section; go on} @@ 
+\text{title} \Rightarrow \text{a heading; go on} @@ 
+\text{step} \Rightarrow \text{a list item; go on} @@ 
+\htmlClass{new}{\text{text} \Rightarrow \text{copy it}} @@ the default for words
+  </pre>
+  <p data-pid="80513a">From here on, a <i>fire rule</i> is a pattern for a node, which is the last pieces of a path, with what to write when it fits. A node that no rule fits gets the default: go on to its children, and copy any text. The walk follows the tree’s shape, as 40i2’s functions follow a list’s, so it stops, and what it writes is again a tree.</p>
+  <p data-pid="768761">When two rules fit one node, the one with the narrower pattern fires: “recipe/step” before “step”, and a pattern with a condition before one without. Fire-rule technique: <b>rebuild a tree by rules of the form “at a node fitting this pattern, write that, then go on to the children”, starting at the root and firing at each node the rule that fits it, the narrower pattern winning when two fit, and going on to the children by default where none fits.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp22.2.1</span><span class="ph understand">understand</span>How does a set of rules, each firing at the nodes its pattern fits, turn one tree into another, and what decides which rule fires when two fit?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp223">
+  <h2 class="sthead"><span class="stno">40comp223</span>A Grammar for What a Node May Hold</h2>
+  <p data-pid="162913">Terry runs a library catalogue kept as marked text. Every book entry must hold a title, then one or more authors, then perhaps a year, in that order, and nothing else. He writes, for each kind of mark, a pattern for the names of its children, 12comp’s pattern of pieces, counts and optional parts.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a grammar of children">
+\text{catalogue}:\ \text{book}^{*} @@ any number of books
+\text{book}:\ \text{title},\ \text{author}^{+},\ \text{year}^{?} @@ one or more, at most one
+\text{title, author, year}:\ \text{text} @@ words only
+\htmlClass{new}{\text{title, year, author: refused}} @@ out of order
+  </pre>
+  <p data-pid="db6121">From here on, a <i>shape grammar</i> gives, for each name of mark, a pattern that the list of its children’s names must fit. A document fits when every node’s children fit the pattern for that node’s name. A memoryless machine (12comp5) checks one node’s children in one pass, so the whole check is one walk of the tree.</p>
+  <p data-pid="9568f9">Some rules are not about shape: a year must be after the author’s first book, or a reference must name an entry that exists. These are written apart, as a path that picks out nodes and a condition each must pass, with a message for each that fails.</p>
+  <p data-pid="64188f">Shape-grammar technique: <b>state which trees are allowed by giving, for each name of mark, a pattern over the names of its children; decide whether a document conforms by checking, at every node, that its children’s names fit its pattern, and check whatever is not shape by paths and conditions written apart.</b> The pattern cannot count without bound, so it cannot ask that a node hold as many of one child as of another.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp22.3.1</span><span class="ph understand">understand</span>How does a grammar over a node’s children decide whether a whole tree conforms, and what kind of rule does it leave to separate checks?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp224">
+  <h2 class="sthead"><span class="stno">40comp224</span>Which Style Rule Wins</h2>
+  <p data-pid="57cb71">Evita’s web page has style rules: all paragraphs black, anything marked as a note blue, and the one element named main-warning red. One paragraph is all three. A web page’s style is settled by weighing each rule’s pattern, which is a selector, by three counts.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three counts for each selector">
+\text{p}:\ (0, 0, 1) @@ one element name
+\text{.note p}:\ (0, 1, 1) @@ one class, one name
+\text{\#main-warning}:\ (1, 0, 0) @@ one id
+(1, 0, 0) > (0, 1, 1) > (0, 0, 1) @@ first count first
+\htmlClass{new}{\text{red wins}} @@ 
+  </pre>
+  <p data-pid="54c5b7">From here on, a rule’s <i>weight</i> is the triple (ids, classes, element names) counted in its selector. Triples are compared like words in a dictionary: the first counts decide, and only a tie looks at the second, then the third. So one class outweighs any number of element names; the counts are not added up as digits.</p>
+  <p data-pid="cddaeb">If two rules for the same property have the same weight, the later one in the page wins. And if no rule sets a property such as colour, the element takes its parent’s value, so a node’s style can come from far above it in the tree.</p>
+  <p data-pid="cc011d">Weight technique: <b>for each element and property, gather the rules whose selectors fit the element, score each by the triple of counts of ids, classes and element names in its selector, take the rule with the greatest triple compared left to right, break a tie by the later rule, and if no rule fits, take the parent’s value where the property is one passed down.</b> Rules marked as important, and rules from the reader rather than the page, sit in layers above the weights.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp22.4.1</span><span class="ph understand">understand</span>How do triples of counts decide which style rule sets a property, and why can a single class beat any number of element names?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp225">
+  <h2 class="sthead"><span class="stno">40comp225</span>Two Shapes That Cross</h2>
+  <p data-pid="f96719">Mike marks a poem with two structures: verse lines and sentences. A sentence starts halfway through one line and ends halfway through the next. Marks must nest, like 12comp’s balanced brackets, so “line, sentence, end line, end sentence” is not a tree.</p>
+<div class="eqline c6" data-tex="[\ \text{line}\ (\ \text{sentence}\ ]\ \text{line}\ )"></div>
+  <p data-pid="f02470">Two stretches of text either sit apart, or one holds the other, or they cross. A tree can say the first two and never the third. There are three ways round it. From here on, a <i>post</i> is an empty mark that stands at one point of the text and holds nothing.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three ways to mark the crossing">
+\text{posts: lines are trees, sentences are posts} @@ a sentence is not a node
+\text{pieces: a sentence cut in two, with a join label} @@ one sentence, two nodes
+\text{apart: marks kept in a separate list} @@ text positions, not a tree
+\htmlClass{new}{\text{each one gives up something}} @@ 
+  </pre>
+  <p data-pid="3557cc">Crossing technique: <b>to mark two structures that cross in a format that only nests, keep one as the tree and mark the other by posts at its starts and ends, or cut its stretches into pieces at each crossing and label the pieces that belong together, or keep its marks apart from the text as pairs of positions; posts are invisible to paths and grammars, pieces must be joined again before they are counted, and marks kept apart break when the text is edited.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp22.5.1</span><span class="ph understand">understand</span>Why can no tree mark two structures whose stretches cross, and what does each way round it give up?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp226">
+  <h2 class="sthead"><span class="stno">40comp226</span>Moves to Watch Out For</h2>
+  <p data-pid="7d6ecd">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{//step} = \text{/book/step}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; “//” reaches every depth, “/” only the children (40comp221)
+\text{two rules fit, so the first one written fires}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the narrower pattern fires (40comp222)
+\text{the grammar checks that years are in order}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a grammar sees only the shape; other rules are checked apart by paths and conditions (40comp223)
+(0, 0, 12) > (0, 1, 0)\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; triples are compared from the first count; one class outweighs any number of names (40comp224)
+\text{nest the sentence inside the line}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; crossing stretches fit no tree; use posts, pieces or marks kept apart (40comp225)
+\text{a node with no rule writes nothing}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the default goes on to the children and copies the text (40comp222)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp22.6.1</span><span class="ph understand">understand</span>Which move above adds up the counts of a style rule’s weight, and how are the counts compared instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">40·comp22.7.1</span><span class="tagq">do</span>Take a document of your own, write it as marked text, and write paths that pick out each kind of part; then check each path by hand against the tree.</div>
+  <div class="chq"><span class="chid">40·comp22.7.2</span><span class="tagq">make</span>Make a shape grammar for a small kind of document, write one document that fits and one that fails, and say at which node and why the second one fails.</div>
+  <div class="chq"><span class="chid">40·comp22.7.3</span><span class="tagq">converse</span>A grammar of children decides which trees are allowed. Given a list of trees that are allowed and a list that are not, say when some grammar of children allows exactly the first list, and give a pair of lists for which none does.</div>
+  <div class="chq"><span class="chid">40·comp22.7.4</span><span class="tagq">edge</span>Find what the style weights decide when two rules have the same triple and appear in different files of the same page, and what a node takes for a property no rule sets and no parent passes down.</div>
+  <div class="chq"><span class="chid">40·comp22.7.5</span><span class="tagq">open</span>No single model of marked text keeps two or more crossing structures as easy to pick out, check and rebuild as one tree is. Say what such a model would have to offer that a tree offers, and which of the three ways round crossing comes closest.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r40comp21.html">← 40·comp21 · when do rewrite rules reach the same answer?</a><a href="r40comp5.html">40·comp5 · how does a machine do arithmetic it was not built for? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="b57200">Marked text with nested marks is <b>XML</b> (or <b>HTML</b> for web pages), its marks <b>tags</b>, its nodes <b>elements</b> and its labels <b>attributes</b>; the tree is the <b>document object model</b> (DOM) or document tree. A path is an <b>XPath</b> expression, its pieces <b>location steps</b> along <b>axes</b> (child, descendant), and its conditions <b>predicates</b>; a link into another document by path is an <b>XLink</b> or <b>XPointer</b>. Fire rules are <b>template rules</b> in <b>XSLT</b>, an <b>XML transformation language</b>; going on to the children is <b>apply-templates</b>, the default is the <b>built-in template rules</b>, and the narrower pattern wins by <b>template priority</b>. A shape grammar is a <b>schema</b>: a <b>document type definition</b> (DTD), <b>XML Schema</b> or <b>RELAX NG</b>, each pattern a <b>content model</b>, checking it is <b>XML validation</b>, and a document that fits is <b>valid</b>; rules written apart as paths and conditions are <b>Schematron</b>. Style rules are <b>CSS</b> (Cascading Style Sheets); the weight is <b>specificity</b>, settling among rules by weight, order and layer is the <b>cascade</b>, passing down from the parent is <b>inheritance</b>, and the layer above is <b>!important</b> and the <b>origin</b> of a rule. Crossing structures are <b>overlapping markup</b>; posts are <b>milestone</b> elements, pieces are <b>fragmentation</b> with <b>joins</b>, and marks kept apart are <b>standoff markup</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="6d11f2">Charles Goldfarb, Edward Mosher and Raymond Lorie built the marked-text language GML at IBM from 1969, which became SGML, standardized in 1986. XML 1.0 became a W3C recommendation in 1998; XPath 1.0 and XSLT 1.0, edited by James Clark, in 1999; XLink in 2001. XML Schema became a recommendation in 2001; RELAX NG came from James Clark and Murata Makoto in 2001; Rick Jelliffe made Schematron in 1999. Håkon Wium Lie proposed cascading style sheets in 1994, and CSS level 1, with Bert Bos, became a recommendation in 1996. The Text Encoding Initiative, begun in 1987, set out milestones, fragmentation and standoff for overlapping structures; Michael Sperberg-McQueen and Claus Huitfeldt proposed a graph model in 2000.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

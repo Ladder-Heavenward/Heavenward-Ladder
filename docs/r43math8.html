@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>43·math8 · How Do You Schedule Everyone to Meet Once?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r43math7.html">← 43·math7 how do you prove a huge number is prime?</a><a href="r43math9.html">next: 43·math9 how do the digits and fractions of a typical number behave? →</a></p>
+  <div class="tags"><span class="tag vcls">combinatorics and counting</span><span class="tag math">43·math8 · mathematics</span></div>
+  <h1>How Do You Schedule Everyone to Meet Once?</h1>
+  <p data-pid="e57833">How do you schedule everyone to meet once? Eight players come to a club with seven tables for seven rounds. Every two must meet exactly once, and every player should sit at every table once, so that nobody keeps the best seat. 4math66’s circle meets every pair, but it leaves the fixed player at one table all evening. This page builds the evening on the clock of 43a, turns the same kind of design round to find the fewest tickets that are sure to catch two of three numbers drawn, uses a determinant and 43j’s sums of two squares to rule out whole families of designs before any search, and chooses code words so that a reader who joins a stream late can find where each word starts.</p>
+  <p class="gesture" data-pid="c88236">Write each demand as a count, and check that the counts agree before building anything. A build on a clock, one pattern slid round hour by hour, often meets the counts exactly. When the counts agree and no build turns up, a finer count may still say no: here a determinant that must be a whole number squared, and a crowded box that leaves too little room.</p>
+</header>
+
+<section class="class step" data-step="43math81">
+  <h2 class="sthead"><span class="stno">43math81</span>Every Pair Once, Every Table Once</h2>
+  <p data-pid="dc71e7">Randy runs the club evening: 8 players, 7 tables, 7 rounds. In each round every player plays one game, so 4 games are played and 3 tables stand empty. Over the 7 rounds every two players must meet exactly once, and each player must play exactly once at each table.</p>
+  <p data-pid="b6df48">From here on, a <i>venue square</i> of side n is an n by n grid, a row for each round and a column for each table, with n + 1 players; each cell is empty or holds one pair; each player is in every row once and in every column once; and every pair is in exactly one cell. The n + 1 players make (n + 1)n/2 pairs, and each row seats them in (n + 1)/2 pairs, so n must be odd. Randy builds side 7 on the clock of 7 (43a). Players 0 to 6 are hours, and player 7 stays put. In round i, player 7 plays i at table i, and the pairs {i + 1, i − 1}, {i + 2, i − 2}, {i + 3, i − 3} sit at tables i + 2, i + 4 and i + 1.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th></th><th>table 0</th><th>table 1</th><th>table 2</th><th>table 3</th><th>table 4</th><th>table 5</th><th>table 6</th></tr>
+    <tr><th>round 0</th><td>7, 0</td><td>3, 4</td><td>1, 6</td><td></td><td>2, 5</td><td></td><td></td></tr>
+    <tr><th>round 1</th><td></td><td>7, 1</td><td>4, 5</td><td>2, 0</td><td></td><td>3, 6</td><td></td></tr>
+    <tr><th>round 2</th><td></td><td></td><td>7, 2</td><td>5, 6</td><td>3, 1</td><td></td><td>4, 0</td></tr>
+    <tr><th>round 3</th><td>5, 1</td><td></td><td></td><td>7, 3</td><td>6, 0</td><td>4, 2</td><td></td></tr>
+    <tr><th>round 4</th><td></td><td>6, 2</td><td></td><td></td><td>7, 4</td><td>0, 1</td><td>5, 3</td></tr>
+    <tr><th>round 5</th><td>6, 4</td><td></td><td>0, 3</td><td></td><td></td><td>7, 5</td><td>1, 2</td></tr>
+    <tr><th>round 6</th><td>2, 3</td><td>0, 5</td><td></td><td>1, 4</td><td></td><td></td><td>7, 6</td></tr>
+  </table></div>
+  <p data-pid="890ade">Each round holds i and the three pairs round it: every player once. The pairs have differences 2, 4 and 6 on the clock, that is ±2, ±3 and ±1, so every pair of hours meets in exactly one round. The pair {i + x, i − x} placed at table i + s puts the hours t − s + x and t − s − x at table t; moved back by their shifts 2, 4 and 1, the three pairs {1, 6}, {2, 5}, {3, 4} become {6, 4}, {5, 1}, {2, 3}, which cover the hours 1 to 6 once, so every table also holds every player once.</p>
+  <p data-pid="a78692">Venue-square technique: <b>a venue square needs an odd side n; to build one on the clock of n, take the pairs {x, −x}, whose differences cover every hour but 0 once up to sign, give each pair a table shift so that the pairs, each moved back by its own shift, again cover every hour but 0 once, put the extra player with hour i at table i, and slide the whole pattern one hour each round.</b> Then rows, columns and pairs each come out exactly once. Sides 3 and 5 cannot be done, and every other odd side can, held in trust. A lighter demand, 2n players at n tables over 2n − 1 rounds with each player at each table at most twice, can be met for every n except 2.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math8.1.1</span><span class="ph understand">understand</span>Why must a venue square have an odd side, and what two covering conditions must the pairs and their shifts meet for a build on a clock to work?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math82">
+  <h2 class="sthead"><span class="stno">43math82</span>Tickets That Cannot Miss</h2>
+  <p data-pid="051ae3">Jean’s club runs a draw: 3 numbers out of 14 are drawn, and a ticket of 3 numbers wins a prize if it holds at least 2 of them. How few tickets make sure of a prize? She splits the numbers into 1 to 7 and 8 to 14, and in each half uses the seven panels of 43math5: the lines of a plane of seven points, three to a line, in which every two points lie on exactly one line.</p>
+  <pre class="lines" data-k="ember" data-label="this page: fourteen tickets">
+\{1, 2, 4\},\ \{2, 3, 5\},\ \{3, 4, 6\},\ \{4, 5, 7\} @@ slide 1, 2, 4 on by one
+\{5, 6, 1\},\ \{6, 7, 2\},\ \{7, 1, 3\} @@ past 7, read on the clock
+\text{the same on } 8, \ldots, 14 @@ seven more
+3 \text{ drawn, 2 halves: two in one half} @@ crowded box (42i1)
+\htmlClass{new}{\text{those two share a line: a prize}} @@ every two points, one line
+  </pre>
+  <p data-pid="d8020b">From here on, a <i>pair cover</i> of v things by blocks of k is a family of k-sets in which every two things lie together in at least one block. A thing must meet v − 1 others, and each block gives it k − 1, so each thing is in at least ⌈(v − 1)/(k − 1)⌉ blocks, and the blocks, k things each, number at least ⌈(v/k)⌈(v − 1)/(k − 1)⌉⌉. For 7 things in blocks of 3 that is 7, and the plane meets it. Jean’s 14 are the fewest too. The pairs held by some ticket make a graph on 14 dots. A draw misses every ticket exactly when its three numbers form a triangle among the pairs no ticket holds; so those pairs hold no triangle.</p>
+  <pre class="lines" data-k="ember" data-label="this page: no fewer than fourteen">
+\tbinom{14}{2} = 91 \text{ pairs} @@ 
+\text{pairs no ticket holds} \le 14^2/4 = 49 @@ no triangle (42j3)
+\text{pairs held} \ge 91 - 49 = 42 @@ 
+\htmlClass{new}{\text{tickets} \ge 42/3 = 14} @@ three pairs to a ticket
+  </pre>
+  <p data-pid="1ce0a4">Sure-ticket technique: <b>to make sure every chosen group meets some block, count what each block can cover against what must be covered: each thing needs ⌈(v − 1)/(k − 1)⌉ blocks to meet every other, so a pair cover needs at least ⌈(v/k)⌈(v − 1)/(k − 1)⌉⌉ blocks; when two of three drawn is enough, the pairs no block holds must hold no triangle, which 42j3 bounds; and a plane of points and lines, every two points on one line, meets such counts exactly.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math8.2.1</span><span class="ph understand">understand</span>When two of three drawn things are enough for a prize, why must the pairs that no block holds contain no triangle, and how does that give a least number of blocks?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math83">
+  <h2 class="sthead"><span class="stno">43math83</span>A Count That Rules a Design Out</h2>
+  <p data-pid="6c8fe4">Claire plans a cheese tasting with 22 tasters and 22 sessions, 7 tasters to a session, so that every two tasters sit together in exactly 2 sessions. The first count passes. A taster in r sessions meets 6 others in each, and must meet each of the 21 others twice: 6r = 42, so r = 7, as many sessions as a session has tasters. Yet no such plan exists, and a determinant shows it without a search.</p>
+  <p data-pid="4e36c1">From here on, a <i>square design</i> has v things and v blocks, k things to a block, and every two things together in exactly λ blocks. 31·stat6’s sets of three and 43math5’s panels are the one with v = 7, k = 3, λ = 1. Counting as Claire did gives each thing k blocks and k(k − 1) = λ(v − 1). Its grid N has a row for each thing and a column for each block, with 1 where the thing is in the block and 0 elsewhere; then NNᵀ has k down the middle and λ everywhere else.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the determinant of a square design">
+NN^{\mathsf T} = (k - \lambda)I + \lambda J @@ J: every entry 1
+J:\ \text{stretch } v \text{ once, } 0 \text{ the rest} @@ all ones; sums 0 (27f)
+\det NN^{\mathsf T} = (k - \lambda + \lambda v)(k - \lambda)^{v - 1} @@ product of stretches (27f3)
+k - \lambda + \lambda v = k^2 @@ k(k − 1) = λ(v − 1)
+(\det N)^2 = k^2 (k - \lambda)^{v - 1} @@ det-product (27e3)
+\htmlClass{new}{v \text{ even} \Rightarrow k - \lambda \text{ a square}} @@ an odd power of a non-square
+  </pre>
+  <p data-pid="d748ee">Claire’s plan has v = 22, even, and k − λ = 5, no square: no plan. For odd v a finer test is held in trust: z² = (k − λ)x² + (−1)^((v − 1)/2) λy² must have an answer in whole numbers not all 0. Its sharpest use is on a <i>finite plane</i> of order n: n² + n + 1 points, n + 1 on each line, every two points on one line and every two lines meeting once, a square design with λ = 1. There it reads: if n leaves 1 or 2 on division by 4, n must be a sum of two squares (43j3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: planes ruled out">
+n = 6 = 2 \cdot 3 @@ 3 once: not two squares
+n = 14,\ 21,\ 22:\ \text{none} @@ 7, 3 · 7, 11 once
+n = 10 = 1 + 9 @@ the test allows it
+\htmlClass{new}{\text{order } 10:\ \text{none, by machine}} @@ passing builds nothing
+  </pre>
+  <p data-pid="ff7d03">Square-design technique: <b>a design with v things, v blocks of k and every two things in λ blocks has (det N)² = k²(k − λ)^(v − 1), so for even v, k − λ must be a square; for odd v a sum of squares condition, held in trust, rules out more, and for a finite plane of order n leaving 1 or 2 on division by 4 it says n must be a sum of two squares.</b> The test can only say no. Planes of every prime order are built from 43b4’s prime clocks, and nobody knows a plane whose order is not a prime power.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math8.3.1</span><span class="ph understand">understand</span>Why does a square design with an even number of things force k − λ to be a square, and what can the test never show?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math84">
+  <h2 class="sthead"><span class="stno">43math84</span>Words That Mark Their Own Start</h2>
+  <p data-pid="bef1a2">Terry sends words of 3 letters from the alphabet {0, 1} in a stream with no gaps, and a reader may join late. With the code {001, 011}, every stretch of 3 letters that is a code word is one of the words sent, never a piece of two neighbours, so the reader finds the start by looking.</p>
+  <pre class="lines" data-k="ember" data-label="this page: every join of two words">
+001\,001:\ \ 010,\ 100 @@ neither is a word
+001\,011:\ \ 010,\ 101 @@ 
+011\,001:\ \ 110,\ 100 @@ 
+\htmlClass{new}{011\,011:\ \ 110,\ 101} @@ no word across a join
+  </pre>
+  <p data-pid="85da1b">From here on, a code of words of length k is <i>self-marking</i> when no code word appears across the join of any two code words, a word and itself included. Two limits follow. No word may repeat a shorter block, as 000 or 0101 does: written twice, it shows itself one block along. And no two words may be turns of each other: if w = uv and vu are both words, then ww = uvuv shows vu across the join. So a self-marking code takes at most one word from each necklace of 42l3, and only from necklaces with k different turns.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the count for a prime length">
+n^k - n \text{ words not all one letter} @@ n letters, length k
+k \text{ prime: each has } k \text{ different turns} @@ a repeat block divides k
+\text{such necklaces: } (n^k - n)/k @@ a whole number (43d1)
+n = 2,\ k = 3:\ (8 - 2)/3 = 2 @@ Terry’s code meets it
+\htmlClass{new}{n = 4,\ k = 3:\ (64 - 4)/3 = 20} @@ 
+  </pre>
+  <p data-pid="efb3db">Self-marking technique: <b>a self-marking code of length k takes at most one word from each necklace, and none from a necklace whose word repeats a shorter block; for a prime length k over n letters that allows at most (n^k − n)/k words.</b> For every odd length the bound can be met, held in trust; for some even lengths it cannot. Four letters and length 3 give 20, the number of building blocks of proteins, and that match was once offered as the way cells read their genes; they turned out to read from a marked start instead.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math8.4.1</span><span class="ph understand">understand</span>Why can a self-marking code hold at most one word from each necklace, and none from a necklace that repeats a shorter block?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math85">
+  <h2 class="sthead"><span class="stno">43math85</span>Moves to Watch Out For</h2>
+  <p data-pid="26a225">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a venue square of even side}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each round seats every player in pairs, so the players are even and the side odd (43math81)
+\text{one plane of seven covers all fourteen}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; two of the drawn may lie in the other half; each half needs its own plane (43math82)
+\text{six blocks of three cover seven}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each thing needs three blocks, so seven things need at least seven (43math82)
+\text{the counts agree, so the design exists}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the square test only says no; order 10 passes and has no plane (43math83)
+v \text{ odd: no square needed, anything goes}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; for odd v the sum of squares test still rules designs out (43math83)
+\{001,\ 010\} \text{ is self-marking}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; one is a turn of the other: 001001 shows 010 across the join (43math84)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math8.5.1</span><span class="ph understand">understand</span>Which move above reads agreeing counts as a proof that a design exists, and what does that reading leave out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">43·math8.6.1</span><span class="tagq">do</span>Build a venue square of side nine on its clock: choose a table shift for each pair, check that the shifted pairs cover every hour but the hour of the extra player, and check every row, column and pair.</div>
+  <div class="chq"><span class="chid">43·math8.6.2</span><span class="tagq">make</span>Make a self-marking code over three letters with words of length three that meets the necklace bound, and show that no word appears across any join.</div>
+  <div class="chq"><span class="chid">43·math8.6.3</span><span class="tagq">converse</span>Every finite plane is a square design in which two things share one block. Prove the converse: in a square design with every two things in exactly one block and blocks of more than two, every two blocks meet in exactly one thing.</div>
+  <div class="chq"><span class="chid">43·math8.6.4</span><span class="tagq">edge</span>Show by hand that no venue square of side three exists, and say which demand fails first.</div>
+  <div class="chq"><span class="chid">43·math8.6.5</span><span class="tagq">open</span>Nobody knows whether a finite plane exists whose order is not a power of a prime. Find the smallest such order that neither the square test nor a finished machine search rules out, and say what a search would have to check.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r43math7.html">← 43·math7 · how do you prove a huge number is prime?</a><a href="r43math9.html">43·math9 · how do the digits and fractions of a typical number behave? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="1a2f2f">A venue square is a <b>Room square</b>; the pairs {x, −x} are the <b>patterned starter</b>, the table shifts an <b>adder</b>, and the lighter demand a <b>balanced tournament design</b>. A pair cover is a <b>covering design</b>, its least size the <b>covering number</b> C(v, k, t), and the count bound the <b>Schönheim bound</b>. Jean’s draw is the <b>Transylvania lottery</b>, a <b>lottery design</b>; the plane of seven is the <b>Fano plane</b>; the crowded box is the <b>pigeonhole principle</b>, and 42j3’s bound is <b>Mantel’s</b>. A square design is a <b>symmetric balanced incomplete block design</b> with parameters (v, k, λ), its grid the <b>incidence matrix</b>, and a finite plane a <b>finite projective plane</b>; the square-design technique is the <b>Bruck-Ryser-Chowla</b> result, its even case due to Schützenberger. A self-marking code is a <b>comma-free code</b>; necklaces with all their turns different are <b>aperiodic</b> or <b>primitive necklaces</b>, whose least turns are <b>Lyndon words</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="2c1733">Thomas Room asked for his squares in 1955 and showed that side 3 and side 5 fail; Ronald Mullin and Walter Wallis proved in 1975 that every other odd side works. Balanced tournament designs were settled by Paul Schellenberg, G. H. J. van Rees and Scott Vanstone in 1977. Gino Fano described his plane in 1892, J. Schönheim gave his bound in 1964, and Willem Mantel his triangle bound in 1907. Richard Bruck and Herbert Ryser ruled out planes in 1949, Sarvadaman Chowla and Ryser extended the test to all square designs in 1950, and Marcel-Paul Schützenberger gave the even case in 1949. Clement Lam, Larry Thiel and Stanley Swiercz finished the machine search showing no plane of order 10 in 1989. Francis Crick, John Griffith and Leslie Orgel proposed a comma-free genetic code in 1957; Solomon Golomb, Basil Gordon and Lloyd Welch gave the necklace bound in 1958, and Willard Eastman showed in 1965 that it is met for every odd length.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

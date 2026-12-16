@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>40·comp16 · How Do Programs Share One Machine Without Clashing?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r40comp15.html">← 40·comp15 how do you keep a large program easy to change?</a><a href="r40comp17.html">next: 40·comp17 who gets the processor next? →</a></p>
+  <div class="tags"><span class="tag vcls">operating systems</span><span class="tag comp">40·comp16 · computing</span></div>
+  <h1>How Do Programs Share One Machine Without Clashing?</h1>
+  <p data-pid="d6a9f0">How do programs share one machine without clashing? 40comp2 gave each program slices of one chip, saved its place at every switch, and ruled out a ring of waiting by taking resources in one rising order. This page follows a process from its making to its end, splits a command line and wires programs together, passes data between them, and then faces the hard part: two programs that change one value. It finds the race by listing interleavings, builds a lock from plain loads and stores and proves it by an invariant as 40g proved loops, counts free things with gates, grants only requests that still let everyone finish, breaks rings of waiting by age, lends a level to a low task that holds up a high one, lets readers go with no lock, and runs a block on trust and redoes it if it was disturbed.</p>
+  <p class="gesture" data-pid="93d4c2">List every way the steps of two programs can interleave, and ask of each whether the result is one that some one-after-the-other order would give. Where it is not, make the steps that must stay together into one step, or keep the others out while they run, and prove the keeping by a statement true in every interleaving.</p>
+</header>
+
+<section class="class step" data-step="40comp161">
+  <h2 class="sthead"><span class="stno">40comp161</span>A Process Is Copied, Then Replaced</h2>
+  <p data-pid="ff3180">Randy types a command into the terminal of his laptop. The shell, itself a process, does not run the command in place of itself. It makes a copy of itself, the child; the child replaces its own program by the command; and the shell waits for the child to end and reads the number it ends with.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one command, traced">
+\text{shell: copy} \to \text{shell, child} @@ two processes, one program
+\text{child: replace by the command} @@ same process, new program
+\text{shell: wait} @@ not ready until the child ends
+\text{child ends with } 0 @@ its end number: all went well
+\htmlClass{new}{\text{shell reads it; the line goes}} @@ the table is clear
+  </pre>
+  <p data-pid="4cac8c">From here on, a process is in one of four states: <i>ready</i> (waiting for a slice), <i>running</i>, <i>waiting</i> (for a disk, a key or a child) and <i>ended</i>. A process that has ended but whose end number nobody has read keeps its line in the process table: it is a <i>leftover</i>. A process whose parent ends first is handed to the system’s first process, which reads its end number when the time comes.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>from</th><th>event</th><th>to</th></tr>
+    <tr><th>ready</th><td>given a slice</td><td>running</td></tr>
+    <tr><th>running</th><td>slice used up</td><td>ready</td></tr>
+    <tr><th>running</th><td>asks for a disk, or waits on a child</td><td>waiting</td></tr>
+    <tr><th>waiting</th><td>what it waited for comes</td><td>ready</td></tr>
+    <tr><th>running</th><td>ends</td><td>ended, a leftover until read</td></tr>
+  </table></div>
+  <p data-pid="5ac8c9">Copy-then-replace technique: <b>a new process is made by copying a running one and then replacing the copy’s program; the parent waits and reads the child’s end number, and until it does the ended child keeps its line in the table.</b> Making it two steps lets the child set itself up, for instance choose where its output goes, before the new program starts.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp16.1.1</span><span class="ph understand">understand</span>Why is a new program started by a copy followed by a replace, and why does an ended process keep its line in the table until its end number is read?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp162">
+  <h2 class="sthead"><span class="stno">40comp162</span>Splitting a Command Line</h2>
+  <p data-pid="02b90a">Randy’s command asks for the files in his photos folder, in long form, newest first. The shell splits the line at spaces into words; quotes keep a word with spaces whole. The first word names the program. Words that start with a hyphen are options, and the rest are operands, the things to act on.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one line, split">
+\texttt{ls -l -t photos} @@ the line
+\text{program: } \texttt{ls} @@ the first word
+\text{options: } \texttt{-l},\ \texttt{-t} @@ start with a hyphen
+\text{operand: } \texttt{photos} @@ the rest
+\texttt{-lt} \text{ means } \texttt{-l -t} @@ short options may be joined
+  </pre>
+  <p data-pid="0a7fce">Some words are not programs at all. Changing folder must change the shell’s own state, and a child cannot change its parent’s state, since 40comp161’s copy has its own. So the shell does it itself: from here on, such a word is a <i>shell’s own command</i>.</p>
+  <p data-pid="29316c">A shell is a loop: read a line, split it and run it, show the result, read again. Signs in the line rewire a program’s input and output before it starts: one sends its output into a file, another takes its input from a file, and a bar joins one program’s output to the next one’s input.</p>
+  <pre class="lines" data-k="ember" data-label="this page: rewiring">
+\texttt{ls} > \texttt{list.txt} @@ output into a file
+\texttt{ls} \mid \texttt{sort} @@ output into the input of the next
+  </pre>
+  <p data-pid="278fe5">Command-line technique: <b>split the line into words, the first naming the program, those starting with a hyphen as options and the rest as operands; set up each program’s input and output from the rewiring signs inside the child, between the copy and the replace; and run the shell’s own commands in the shell itself.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp16.2.1</span><span class="ph understand">understand</span>How does a shell tell options from operands, and why must some commands run in the shell itself and not in a child?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp163">
+  <h2 class="sthead"><span class="stno">40comp163</span>Pipes, Queues and Shared Pages</h2>
+  <p data-pid="eaebd6">In Randy’s line of two programs the first writes bytes into a pipe and the second reads them out, in order. The pipe is a line of fixed size (39n1) held by the system. If it is full the writer waits; if it is empty the reader waits; when the writer ends, the reader is told there is no more.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a pipe">
+\text{full} \Rightarrow \text{writer waits} @@ no bytes lost
+\text{empty} \Rightarrow \text{reader waits} @@ no asking again and again
+\text{writer} \to \text{system} \to \text{reader} @@ two copies a byte
+\htmlClass{new}{\text{shared page: no copy}} @@ both read one memory
+  </pre>
+  <p data-pid="d86c76">A pipe given a name in the file system lets two programs that were not started together find it. A message queue carries whole messages in place of bytes, and a message that fails to be handled several times is set aside on a second queue for a person to look at, so one bad message cannot block the line.</p>
+  <p data-pid="ee4728">Copies cost time. Two programs can instead ask the system to put one page of memory into both their address tables (40comp25). A write by one is then seen by the other with no copy at all, but nothing stops both writing at once: the trouble of the next footing.</p>
+  <p data-pid="712020">Passing technique: <b>a pipe passes bytes one way and in order, making the writer wait when it is full and the reader when it is empty, at two copies a byte; a queue passes whole messages and sets aside those that keep failing; a shared page passes data with no copy but leaves all the guarding to the programs.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp16.3.1</span><span class="ph understand">understand</span>How does a pipe keep a fast writer from losing bytes, and what does a shared page save and what does it give up?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp164">
+  <h2 class="sthead"><span class="stno">40comp164</span>Two Programs, One Number</h2>
+  <p data-pid="bd2716">Two programs on Sarah’s web server both count visits in one shared cell. Each visit takes three machine steps: load the count into a register, add 1, store it back. If one program’s three steps all run before the other’s, the count rises by 2. But a slice can end between any two steps (40comp21).</p>
+  <pre class="lines" data-k="ember" data-label="this page: one bad interleaving">
+A\ \text{loads } 7 @@ A’s register: 7
+B\ \text{loads } 7 @@ B’s register: 7
+A\ \text{adds, stores } 8 @@ the cell: 8
+\htmlClass{new}{B\ \text{adds, stores } 8} @@ one visit lost
+  </pre>
+  <p data-pid="4287dc">The two runs of three steps can interleave in as many ways as there are choices of which 3 of the 6 places are A’s. B’s load must come after A’s store, or A’s after B’s, so only the two orders with one program wholly first give the right count. From here on, a <i>race</i> is a result that depends on how steps interleave.</p>
+<div class="eqline c6" data-tex="\tbinom{6}{3} = 20\ \text{ways, right in } 2"></div>
+  <p data-pid="6b8956">Race technique: <b>when two programs share a cell, list how their steps can interleave; if some interleaving gives a result that no one-after-the-other order gives, the code has a race, and the steps that must stay together must become one step no other program can come between, as 9comp24 made “take and add one”, or be kept apart by a lock.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp16.4.1</span><span class="ph understand">understand</span>What is a race, and how does listing the interleavings find one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp165">
+  <h2 class="sthead"><span class="stno">40comp165</span>A Lock From Two Flags and a Turn</h2>
+  <p data-pid="e48245">Suppose Sarah’s machine had no single step that loads and stores together, only plain loads and stores. Can two programs still take turns at the count? Each has a flag saying “I want in”, and one shared cell, the turn, says who gives way.</p>
+  <pre class="lines" data-k="ember" data-label="this page: A’s way in and out">
+\text{flag}_A \leftarrow \text{up} @@ A wants in
+\text{turn} \leftarrow B @@ A offers to give way
+\text{wait while flag}_B \text{ up} \land \text{turn} = B @@ B wants in and has the turn
+\text{count} \leftarrow \text{count} + 1 @@ the guarded part
+\text{flag}_A \leftarrow \text{down} @@ A leaves
+  </pre>
+  <p data-pid="43f7df">B runs the same lines with A and B swapped. From here on, the <i>guarded part</i> is code that must never run in two programs at once. The proof is a statement true in every interleaving, as 40g1’s invariant was true at every turn of a loop. Suppose both are inside. Each raised its flag before it wrote the turn. Say A wrote the turn last. When A then tested, B’s flag was up, since B raised it before its own write, and the turn was B, since nobody wrote it after A. So A could not have passed its wait, and at most one is ever inside.</p>
+  <p data-pid="301ab0">Two-flags technique: <b>with only loads and stores, two programs keep each other out of a guarded part if each raises its flag, gives the turn to the other, and waits while the other’s flag is up and the turn is the other’s; whoever wrote the turn last waits, so at most one is inside, and neither waits for ever when the other is not trying.</b> Real chips may reorder loads and stores, so in practice a fence instruction, or a single step that loads and stores at once, is added.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp16.5.1</span><span class="ph understand">understand</span>How do two flags and a shared turn keep two programs out of a guarded part together, and why does the proof look at who wrote the turn last?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp166">
+  <h2 class="sthead"><span class="stno">40comp166</span>Counting Gates</h2>
+  <p data-pid="c203ae">On Sarah’s server one program takes in requests and puts them into a buffer of ten slots, and another takes them out and answers them. The taker-in must wait when the buffer is full and the answerer when it is empty, and they must never change the buffer at the same moment.</p>
+  <p data-pid="29b287">From here on, a <i>counting gate</i> is a shared whole number with two steps, each done as one: <i>pass</i>, which waits until the number is above 0 and then lowers it by 1, and <i>release</i>, which raises it by 1 and lets one waiter go on.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three gates for a buffer">
+\text{empty} = 10,\ \text{full} = 0,\ \text{lock} = 1 @@ at the start
+\text{put: pass empty, pass lock} @@ room, then the buffer
+\quad \text{add; release lock, release full} @@ one more to take
+\text{take: pass full, pass lock} @@ something there
+\quad \text{remove; release lock, release empty} @@ one more slot
+  </pre>
+  <p data-pid="569a16">Order matters. A put that took the lock first and then waited for room would hold the lock the taker needs to make room: a ring of waiting (40comp24). Counting-gate technique: <b>a counting gate whose number counts some free thing makes a program wait exactly when none is free; a gate of one is a lock; pass the gates that count things before the lock, never while holding it.</b></p>
+  <p data-pid="852f4e">Many readers of a shared table may read at once, but a writer must be alone: a count of readers kept under a lock lets the first reader in shut writers out and the last reader out let them back. An object whose every routine takes its own lock on the way in, and whose waits let the lock go, builds this care into the language.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp16.6.1</span><span class="ph understand">understand</span>What does a counting gate do, and why must a program pass the gates that count things before the lock and not after?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp167">
+  <h2 class="sthead"><span class="stno">40comp167</span>Grant Only What Still Lets Everyone Finish</h2>
+  <p data-pid="fed4d5">Joy’s build machine lends ten work slots to three jobs. Each job said at the start the most it will ever hold at once. Now two slots are free.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>job</th><th>holds</th><th>most</th><th>may still ask</th></tr>
+    <tr><th>A</th><td>4</td><td>8</td><td>4</td></tr>
+    <tr><th>B</th><td>2</td><td>4</td><td>2</td></tr>
+    <tr><th>C</th><td>2</td><td>7</td><td>5</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: two requests">
+\text{free } 2:\ B,\ A,\ C \text{ can finish} @@ safe now
+\text{give C one: free } 1 @@ no job’s rest fits
+\text{so C waits} @@ though a slot is free
+\text{give B one: free } 1,\ B \text{ needs } 1 @@ then B, A, C finish
+  </pre>
+  <p data-pid="1e4c72">From here on, a state is <i>safe</i> if some order lets every job in turn get all it may still ask, finish, and hand back what it holds. Safe-grant technique: <b>grant a request only if the state after it is safe; find the order greedily, finishing any job whose rest fits in what is free and adding back what it held, and if every job finishes the state is safe.</b></p>
+  <p data-pid="61b495">Greedy is enough, because finishing a job only adds to what is free, so a job that could finish earlier can still finish later. The price is that each job must say its most at the start, and the check runs at every request; so the rule suits a few large resources, and the locks of a busy program use 40comp24’s rising order instead.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp16.7.1</span><span class="ph understand">understand</span>What makes a state safe, and why may a request be refused even when enough is free to grant it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp168">
+  <h2 class="sthead"><span class="stno">40comp168</span>The Older Waits, or the Older Takes</h2>
+  <p data-pid="4079b4">Jobs on Claire’s shared stock records lock records as they go, and cannot always take them in a rising order, because which record comes next depends on what the last one said. So each job is stamped with its start time when it begins, and keeps that stamp if it is restarted.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>rule</th><th>an older job wants what a younger holds</th><th>a younger wants what an older holds</th></tr>
+    <tr><th>the older waits</th><td>the older waits</td><td>the younger gives up and restarts</td></tr>
+    <tr><th>the older takes</th><td>the younger gives up and restarts</td><td>the younger waits</td></tr>
+  </table></div>
+  <p data-pid="578d3e">Under the first rule every wait arrow points from an older job to a younger; under the second, from younger to older. Either way the stamps move one way along every arrow, so a path of arrows can never come back to where it started, as 40comp24’s numbers could not rise all the way round.</p>
+<div class="eqline c6" data-tex="\text{every wait arrow: stamps one way}"></div>
+  <p data-pid="5c0591">Stamp technique: <b>stamp each job with its first start time and keep it through restarts; allow waiting in one direction of age only, and restart the job that would wait the other way; no ring of waiting can form, and since a restarted job keeps its stamp it grows older until it gets through.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp16.8.1</span><span class="ph understand">understand</span>Why can no ring of waiting form when waits go one way in age, and why must a restarted job keep its first stamp?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp169">
+  <h2 class="sthead"><span class="stno">40comp169</span>A Low Task Holding Up a High One</h2>
+  <p data-pid="ae8a12">Mike’s weather station has three tasks: a high one that moves data on the shared bus, a middle one that talks over the radio, and a low one that gathers readings. Low and high share a lock on the bus. Low takes the lock; high wakes, wants it, and waits; then middle wakes and, being above low, runs as long as it likes. Low gets no slice to finish and let go.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the order turned over">
+\text{low holds the lock} @@ in its guarded part
+\text{high waits for the lock} @@ on low
+\text{middle runs; low gets no slice} @@ middle is above low
+\htmlClass{new}{\text{high waits on middle}} @@ a task it outranks
+  </pre>
+  <p data-pid="fc5e48">From here on, the order is <i>turned over</i> when a high task is kept waiting by a lower one it shares nothing with. Lending technique: <b>while a task holds a lock that a higher task waits for, raise it to that task’s level; it then runs ahead of the middle tasks, finishes its guarded part, lets go, and drops back.</b></p>
+  <p data-pid="b77afe">With lending, high waits at most for low’s guarded part, once, and no middle task can stretch that. A stricter form raises any holder of a lock at once to the highest level of any task that ever uses that lock.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp16.9.1</span><span class="ph understand">understand</span>How can a middle task keep a high one waiting, and how does lending a level to the holder of a lock bound the wait?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp1610">
+  <h2 class="sthead"><span class="stno">40comp1610</span>Readers With No Lock</h2>
+  <p data-pid="e40bc8">Evita’s network router reads its table of routes millions of times a second and changes it a few times an hour. A lock on every read would slow every packet for the sake of rare changes.</p>
+  <p data-pid="148c1b">So the writer never edits the table in place. It makes a copy, changes the copy, and then with one store moves a pointer to the copy. A reader that started earlier goes on reading the old table, whole and unchanged; a later one reads the new. The old table is freed only after every reader that could have seen it has finished; or each reader posts the pointer it is using on a public list, and the writer frees only what no list names.</p>
+  <pre class="lines" data-k="ember" data-label="this page: copy and swap">
+\text{copy, change the copy} @@ readers still see the old
+\text{one store: pointer} \to \text{new} @@ one step, never half
+\text{wait till old readers finish} @@ a period of grace
+\htmlClass{new}{\text{free the old}} @@ no reader is left in it
+  </pre>
+  <p data-pid="f0f925">A second way suits a small record. The writer raises a version number to odd, writes, then raises it to even. A reader notes the number, reads, and notes it again; if it was odd, or changed, the reader reads again.</p>
+<div class="eqline c6" data-tex="\text{even and unchanged} \Rightarrow \text{no write came between}"></div>
+  <p data-pid="542619">Copy-and-swap technique: <b>let readers take no lock: a writer builds a new copy and publishes it by one pointer store, freeing the old only when every reader that might hold it has moved on; or a writer brackets its writes with an odd version number, and readers retry whenever the number was odd or moved.</b> Readers then never wait, and writers pay.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp16.10.1</span><span class="ph understand">understand</span>How can readers read shared data without any lock, and when may a writer free the old copy?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp1611">
+  <h2 class="sthead"><span class="stno">40comp1611</span>Try It, and Redo It If Touched</h2>
+  <p data-pid="1b3605">Claire’s stock system moves items from one shelf’s count to another’s: two cells change together or not at all. With locks, each move must lock both in a fixed order. Instead, a program can run the move on trust: note each cell it reads and each it means to write in a private log, and change nothing shared yet.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one move on trust">
+\text{read set: } \{a, b\} @@ cells looked at
+\text{write set: } \{a, b\} @@ new values kept aside
+\text{at the end: was } a \text{ or } b \text{ written?} @@ checked in one step
+\text{no: write all at once} @@ yes: throw away, redo
+  </pre>
+  <p data-pid="e36296">At the end, if no other program has written any cell of its read set since it read it, its writes all go in as one step. If one has, its log is thrown away and it runs again. Two programs that touch different cells never hold each other up.</p>
+  <p data-pid="70c32f">Try-and-redo technique: <b>run a block on a private log of the cells it reads and writes; at the end, if no cell it read has changed, publish all its writes as one step, and if one has, discard the log and run the block again.</b> The block must do nothing that cannot be undone, such as printing, before it ends; and if two blocks keep touching the same cells, one may redo for ever unless the older is let through, as 40comp168’s stamps let it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp16.11.1</span><span class="ph understand">understand</span>When does a block run on trust publish its writes, and why must it do nothing that cannot be undone before then?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp1612">
+  <h2 class="sthead"><span class="stno">40comp1612</span>Moves to Watch Out For</h2>
+  <p data-pid="cee75a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{let a child change the shell’s folder}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the child has its own copy of the state; the shell changes its own (40comp162)
+\text{count} \leftarrow \text{count} + 1 \text{ is one step}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it is a load, an add and a store, and a slice can end between them (40comp164)
+\text{take the lock, then wait for room}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; holding the lock while waiting blocks the taker; count first, then lock (40comp166)
+\text{a slot is free, so grant it}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; grant only if the state after is safe (40comp167)
+\text{give a restarted job a new stamp}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; it would stay young and might restart for ever; keep the first stamp (40comp168)
+\text{free the old copy at once}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; readers that started earlier may still be in it; wait for them (40comp1610)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp16.12.1</span><span class="ph understand">understand</span>Which move above holds a lock while waiting for a counted thing, and what does the right order prevent?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">40·comp16.13.1</span><span class="tagq">do</span>Trace by hand a shell running a line of two programs joined by a pipe: every copy, replace and wait, where the pipe is made, and what the process table holds after each step.</div>
+  <div class="chq"><span class="chid">40·comp16.13.2</span><span class="tagq">make</span>Make a state of several jobs and slots, each job with a most it may hold, that is safe, and a request that would make it unsafe although enough is free to grant it.</div>
+  <div class="chq"><span class="chid">40·comp16.13.3</span><span class="tagq">converse</span>An unsafe state can still end with every job finished, if jobs ask for less than their most. Decide whether every unsafe state must end in a ring of waiting, and say why.</div>
+  <div class="chq"><span class="chid">40·comp16.13.4</span><span class="tagq">edge</span>Say what the two-flags lock does when only one program ever tries to enter, and when both raise their flags at the same moment.</div>
+  <div class="chq"><span class="chid">40·comp16.13.5</span><span class="tagq">open</span>Choosing between locks, copy and swap, and try and redo depends on how often data is read and written and by how many programs. Say what you would measure to choose, and why no single rule settles it for every program.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r40comp15.html">← 40·comp15 · how do you keep a large program easy to change?</a><a href="r40comp17.html">40·comp17 · who gets the processor next? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="3cbc9c">Copying then replacing is <b>fork</b> and <b>exec</b>, the end number the <b>exit status</b>, read by <b>wait</b>. The four states are usually called <b>ready</b>, <b>running</b>, <b>blocked</b> and <b>terminated</b>; a leftover is a <b>zombie process</b>, and a child whose parent ended first an <b>orphan process</b>, adopted by <b>init</b>, process 1. Splitting a line is <b>command-line argument parsing</b>, done in C by <b>getopt</b>; a shell’s own command is a <b>shell builtin</b>; the rewiring is <b>redirection</b> and a line of programs a <b>pipeline</b>; the shell’s loop is a <b>read-eval-print loop</b>. A pipe is an <b>anonymous pipe</b>, one with a name a <b>named pipe</b> or <b>FIFO</b>; messages set aside go to a <b>dead letter queue</b>; a shared page is <b>shared memory</b> or a <b>memory-mapped file</b>, and passing data without copies <b>zero-copy</b>. A race is a <b>race condition</b>, the guarded part a <b>critical section</b>, keeping others out <b>mutual exclusion</b>, a step no other can come between an <b>atomic operation</b>. The two-flags lock is <b>Peterson’s algorithm</b>; <b>Dekker’s algorithm</b> was the first correct one for two, and <b>Lamport’s bakery algorithm</b> serves many by numbered tickets. A counting gate is a <b>semaphore</b>, with pass and release first written P and V; a gate of one is a <b>mutex</b>; the object with its own lock is a <b>monitor</b>. The buffer problem is the <b>producer-consumer</b> or <b>bounded-buffer problem</b>, and the shared table the <b>readers-writers problem</b>. Granting only safe requests is <b>deadlock avoidance</b> by the <b>banker’s algorithm</b>, with <b>safe</b> and <b>unsafe states</b>. The older waits is <b>wait-die</b> and the older takes is <b>wound-wait</b>, two <b>deadlock prevention</b> schemes by <b>timestamps</b>; the rising order is <b>lock ordering</b>. The turned-over order is <b>priority inversion</b>, lending is <b>priority inheritance</b>, and the stricter form the <b>priority ceiling protocol</b>. Copy and swap is <b>read-copy-update</b> (RCU), its wait a <b>grace period</b>; posted pointers are <b>hazard pointers</b>; the version number is a <b>seqlock</b>. Try and redo is <b>transactional memory</b>, in software or hardware, with a <b>read set</b>, a <b>write set</b>, and a <b>commit</b> or <b>abort</b>; it is <b>optimistic concurrency control</b> applied to memory.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="581214">Melvin Conway described a fork in 1962, and fork with exec took their lasting form in Unix at Bell Labs, written up by Dennis Ritchie and Ken Thompson in 1974. Doug McIlroy urged pipes, and Thompson added them to Unix in 1973. Edsger Dijkstra posed mutual exclusion in 1965, crediting the first two-program solution to Theodorus Dekker, and described semaphores and the banker’s algorithm in the same years. Leslie Lamport gave the bakery algorithm in 1974, and Gary Peterson his two-flags lock in 1981. Per Brinch Hansen and Tony Hoare described monitors in 1973 and 1974, and Pierre-Jacques Courtois, Frans Heymans and David Parnas the readers-writers problem in 1971. Daniel Rosenkrantz, Richard Stearns and Philip Lewis gave wait-die and wound-wait in 1978. Butler Lampson and David Redell described priority inversion in 1980, and Lui Sha, Ragunathan Rajkumar and John Lehoczky the inheritance and ceiling protocols in 1990; in 1997 the Mars Pathfinder lander kept resetting from a priority inversion until inheritance was switched on from Earth. Paul McKenney and John Slingwine described read-copy-update in 1998, and it entered Linux in 2002; Maged Michael published hazard pointers in 2004. Maurice Herlihy and Eliot Moss proposed transactional memory in 1993, and Nir Shavit and Dan Touitou a software form in 1995.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

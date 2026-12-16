@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>41·logic · How Does a Machine Hunt for a Proof?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r41crypt3.html">← 41·crypt3 can light carry a key no one can copy?</a><a href="r41logic2.html">next: 41·logic2 how do you prove a process must stop? →</a></p>
+  <div class="tags"><span class="tag vcls">proof and deduction</span><span class="tag logic">41·logic · logic</span></div>
+  <h1>How Does a Machine Hunt for a Proof?</h1>
+  <p data-pid="62ef7a">How does a machine hunt for a proof? 2logic24 cancelled a letter against its denial, and 2logic25 set what was forced and guessed when nothing was. 38now21 searched every proof and 38now22 let a guide order the search. This page gives a machine the working parts of that hunt. It turns any circuit into short clauses with one new letter per gate, decides if-then rules in one pass, keeps as many clauses as it can when not all can be kept, lets the letter search ask a specialist about numbers, and finds a statement in the middle of a proof that speaks only of what two parts share. Then it matches patterns with placeholders, cancels them, puts equals for equals down an order, and works out a program’s types with no types written.</p>
+  <p class="gesture" data-pid="dfd8cb">Write everything as clauses, then cancel and match. A letter search does the logic; a match finds the one substitution that makes two patterns the same, or shows there is none; a specialist answers for numbers or equal terms. Each part is decided and stops, except the hunt with every and some, which stops when there is a proof and may run on when there is none, as rung 41 said it must.</p>
+</header>
+
+<section class="class step" data-step="41logic1">
+  <h2 class="sthead"><span class="stno">41logic1</span>One New Letter per Gate</h2>
+  <p data-pid="cf599d">Terry has a chip design and wants to know whether its alarm wire can ever be on. The circuit has inputs a, b, c, a gate g₁ = a ∧ b, a gate g₂ = ¬c, and the alarm o = g₁ ∨ g₂. 2logic25’s search wants clauses. Multiplying the circuit out into clauses can blow up: an or of n ands of two letters each becomes 2ⁿ clauses, one for each way of picking a letter from every and.</p>
+  <p data-pid="f44c58">Instead, name every gate’s output with a new letter and write what the gate forces, both ways round. An and gate needs three clauses, a not gate two, an or gate three. Add one clause that says the alarm is on.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s circuit as clauses">
+g_1 \Leftrightarrow a \land b:\ (\neg g_1 \lor a)(\neg g_1 \lor b)(g_1 \lor \neg a \lor \neg b) @@ 
+g_2 \Leftrightarrow \neg c:\ (g_2 \lor c)(\neg g_2 \lor \neg c) @@ 
+o \Leftrightarrow g_1 \lor g_2:\ (\neg o \lor g_1 \lor g_2)(o \lor \neg g_1)(o \lor \neg g_2) @@ 
+\htmlClass{new}{(o)} @@ the alarm on: nine clauses in all
+  </pre>
+  <p data-pid="5cf245">A row of the inputs fixes every gate, so it fixes one value of each new letter that makes the gate clauses true. So the clauses have a true row exactly when some input row turns the alarm on, and that input row is read off the inputs’ letters. The clauses do not say the same as the circuit: they have more letters. They have a true row exactly when it can be on, which is all the search needs.</p>
+  <p data-pid="e194e3">Gate-letter technique: <b>to turn a circuit into clauses, give each gate’s output a new letter, write the few clauses that say the letter equals the gate of its inputs, and add a clause that the output is true; the clauses have a true row exactly when some input row makes the output true, with at most three letters per clause for gates of two inputs and a count of clauses at most three per gate plus one.</b> 41k1’s split cut long clauses with new letters; this does the same for whole circuits, in time proportional to their size.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·logic.1.1</span><span class="ph understand">understand</span>Why does naming each gate’s output with a new letter avoid the blow-up of multiplying out, and in what sense do the new clauses match the circuit?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41logic2">
+  <h2 class="sthead"><span class="stno">41logic2</span>If-Then Rules Decided in One Pass</h2>
+  <p data-pid="be55b5">Jean’s computer installs programs from rules. The editor and the printer are wanted, and the old kernel is installed. The editor needs fonts. The editor and the printer together need a driver. The driver needs the new kernel. The new and old kernels cannot both be there. Can every rule be met?</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s rules, as clauses">
+e,\quad p,\quad k @@ facts
+e \Rightarrow f,\quad e \land p \Rightarrow d,\quad d \Rightarrow n @@ rules: one then each
+\neg n \lor \neg k @@ a ban: no plain letter
+\text{forced: } e, p, k \to f \to d \to n @@ 7logic21’s forward chaining
+\htmlClass{new}{n, k \text{ both forced: the ban fails}} @@ no row meets every rule
+  </pre>
+  <p data-pid="0a37fb">From here on, a <i>rule clause</i> is a clause with at most one letter that is not denied: a fact has one plain letter, a rule has one plain letter and some denied ones (its ifs), and a ban has none. Start with every letter false. Set true each letter that a fact or a rule whose ifs are all true forces, and repeat. Every true row must hold every forced letter, by induction on the forcing steps. So if a ban has all its letters forced, no row works.</p>
+  <p data-pid="c7b4a7">Otherwise, the row with exactly the forced letters true works: every rule with all its ifs true has its then forced, every other rule has a false if, and every ban has a letter not forced, so false. Jean drops the old kernel, and the forced row installs the editor, printer, fonts, driver and new kernel, nothing else.</p>
+  <p data-pid="fa037d">Rule-clause technique: <b>a set of clauses each with at most one plain letter is decided by setting all letters false, forcing true the then of every fact or rule whose ifs are all true until nothing changes, and checking the bans; if a ban has every letter forced, there is no true row, and otherwise the forced letters alone give the true row with fewest letters true.</b> Keep for each rule a count of its ifs not yet true; each letter is set once and lowers the counts of the rules that list it, so the work is proportional to the length of the clauses. General clauses, by contrast, hold every question of 41h3.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·logic.2.1</span><span class="ph understand">understand</span>Why must every true row of a set of if-then rules hold every forced letter, and why does the row of forced letters alone work when no ban fails?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41logic3">
+  <h2 class="sthead"><span class="stno">41logic3</span>As Many Clauses as Can Be Kept</h2>
+  <p data-pid="4e9ced">Joy’s club has forty wishes for the term’s timetable, each an or of three choices: “chess on Monday, or no quiz on Friday, or the hall booked late”. Not all can be met. She wants a timetable that meets as many as possible. Finding the very best is as hard as finding a true row (41h3), since the best meets all exactly when all can be met.</p>
+  <p data-pid="6d9404">Toss a coin for each choice. A wish of three different choices fails only if all three go wrong, with chance one eighth, so on average seven eighths of the wishes are met (30g1). An average is never above the best, so some timetable meets at least thirty-five of forty.</p>
+  <p data-pid="050d65">The coins can be removed. Fix the choices one at a time. Before each, work out the average count met for each of its two values, with the later choices still tossed; the average before the choice is the mean of those two, so one of them is at least as large. Keep that one. The average never falls, and at the end nothing is tossed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one wish, one choice fixed">
+(x \lor y \lor \neg z):\ \text{met with chance } \tfrac78 @@ all tossed
+x \text{ true: met for certain},\ 1 @@ 
+x \text{ false: met with chance } \tfrac34 @@ two left to toss
+\htmlClass{new}{\tfrac12(1 + \tfrac34) = \tfrac78} @@ the mean of the two
+\text{sum over all wishes; keep the larger value of } x @@ repeat for each choice
+  </pre>
+  <p data-pid="504b4f">Most-kept technique: <b>for clauses of three different letters, a row chosen by coins meets seven eighths of them on average, so some row meets at least that many; fixing the letters one at a time, each to the value with the larger average count over the rest, finds such a row without coins.</b> It is 41now26’s settling for near. For clauses of three, doing better than seven eighths by any fixed margin is as hard as finding a true row.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·logic.3.1</span><span class="ph understand">understand</span>Why does a row chosen by coins guarantee that some row meets seven eighths of the clauses of three, and how are the coins removed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41logic4">
+  <h2 class="sthead"><span class="stno">41logic4</span>A Letter Search That Asks a Specialist</h2>
+  <p data-pid="62e883">Evita’s program checker must decide whether some run reaches a bad line. The run’s tests become a statement whose letters are claims about numbers: p for x &lt; y, q for y &lt; z, r for z &lt; x, s for y &lt; x. The statement is p ∧ r ∧ (q ∨ s). The letter search alone would say p, q, r true is a row. But x &lt; y, y &lt; z and z &lt; x cannot all hold.</p>
+  <p data-pid="ae79cc">So the search hands each row it finds to a specialist for order. The specialist draws an arrow from u to v for each u &lt; v. A loop of arrows is a clash, since it would make a number less than itself. With no loop, numbers can be given in arrow order. When it finds a clash, it hands back the clashing claims as a new clause, 2logic26’s core, and the search goes on.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s run">
+\text{row } p, q, r:\ x \lt y \lt z \lt x @@ a loop
+\text{add } (\neg p \lor \neg q \lor \neg r) @@ the clash, as a clause
+p, r \text{ forced} \Rightarrow \neg q \Rightarrow s @@ forcing (2logic25)
+\text{row } p, s, r:\ x \lt y \lt x @@ a loop again
+\htmlClass{new}{\text{add } (\neg p \lor \neg s):\ \text{no row is left}} @@ the bad line is never reached
+  </pre>
+  <p data-pid="31b80b">Specialist technique: <b>to decide a statement whose letters are claims about numbers or terms, run the letter search on the letters; hand each row to a specialist that decides whether its claims can hold together, and when they cannot, add the clashing claims as a new clause and go on; the statement holds in some world exactly when a row passes.</b> For equal terms the specialist is 40comp214’s class merging; for sums and inequalities of numbers there are others. The whole is decided only when the specialist is: with whole numbers and multiplication, 41e4 says none can be.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·logic.4.1</span><span class="ph understand">understand</span>How does the letter search use a specialist, and what does the specialist hand back when a row’s claims clash?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41logic5">
+  <h2 class="sthead"><span class="stno">41logic5</span>A Statement in the Middle</h2>
+  <p data-pid="a00ec7">Sarah’s team checks a pump in two halves. The controller’s rules A use letters a and b inside the controller and s, the signal on the wire. The safety claim C uses s and c, a letter inside the pump. A ⇒ C holds. She wants one statement I about the wire alone, with A ⇒ I and I ⇒ C, so that each half can be checked against I without the other.</p>
+  <pre class="lines" data-k="ember" data-label="this page: A, C, and the middle">
+A = (a \lor b)(\neg a \lor s)(\neg b \lor s) @@ letters a, b, s
+C = s \lor c @@ letters s, c
+A[a{=}T] \lor A[a{=}F] = s \lor (b \land s) = s @@ the or over a
+\htmlClass{new}{I = s} @@ the or over b changes nothing
+  </pre>
+  <p data-pid="048a4b">From here on, a <i>middle statement</i> for A ⇒ C uses only letters that A and C share, follows from A, and gives C. To build one, take the or of A over both values of each letter only A uses. A gives it, since A’s own row is one of the cases. And it gives C: a row of the shared letters that makes it true has some values of A’s letters making A true, and C, which does not mention those letters, is then true at that row for every value of its own.</p>
+  <p data-pid="d01d6b">Middle-statement technique: <b>when A ⇒ C holds, the or of A over both values of every letter that only A uses is a middle statement: it uses only shared letters, A ⇒ I and I ⇒ C.</b> Each letter taken out this way may double the size; a middle statement can also be read off a cancellation proof that A and ¬C clash, in time proportional to the proof. With every and some, one still exists, and it is read off a proof without cuts (38q2).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·logic.5.1</span><span class="ph understand">understand</span>Why does the or of the premise over the letters only it uses give a statement that both follows from it and gives the conclusion?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41logic6">
+  <h2 class="sthead"><span class="stno">41logic6</span>Matching Two Patterns</h2>
+  <p data-pid="387eef">Claire’s pet records answer questions by matching patterns. A pattern is a term (38a1) with placeholders: likes(x, owner(y)) says “x likes the owner of y”. A question likes(owner(Finn), z) asks for any z that Finn’s owner likes. She needs the substitution, a term put in each gap marked by a placeholder as in 40f2, that makes the two the same.</p>
+  <pre class="lines" data-k="ember" data-label="this page: matching two patterns">
+\text{likes}(x, \text{owner}(y)) = \text{likes}(\text{owner}(\text{Finn}), z) @@ the task
+x = \text{owner}(\text{Finn}),\ \ \text{owner}(y) = z @@ same mark: match the parts
+x \mapsto \text{owner}(\text{Finn}),\ \ z \mapsto \text{owner}(y) @@ a placeholder takes the other side
+\htmlClass{new}{\text{both: likes}(\text{owner}(\text{Finn}), \text{owner}(y))} @@ matched, y left free
+  </pre>
+  <p data-pid="e853c2">Adding y ↦ Gomez also matches them, but it is this match followed by one more step. From here on, a <i>most general match</i> is a match that every other match extends. Two things stop a match: two different marks meeting, as owner against walker, and a placeholder meeting a term that contains it, x against owner(x), which no finite term solves.</p>
+  <p data-pid="31f390">Match technique: <b>to match two terms, keep a list of equations; split an equation of the same mark into equations of its parts, fail on two different marks, drop an equation of a placeholder with itself, fail when a placeholder meets a term that contains it, and otherwise put the term in place of the placeholder everywhere and record it; when the list is empty, the record is a most general match.</b> Each step either removes a placeholder for good or shrinks the terms, so it stops.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·logic.6.1</span><span class="ph understand">understand</span>What makes a match most general, and which two situations show that no match exists?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41logic7">
+  <h2 class="sthead"><span class="stno">41logic7</span>Cancelling Patterns</h2>
+  <p data-pid="8497ff">Mike’s cat facts: every cat that sees a mouse chases it; Serena is a cat; Serena sees a mouse. Does Serena chase something? Write the givens and the denied goal as clauses. A some becomes a fresh name, as 2logic23 and 38a6 did; placeholders stand for every.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cat facts, cancelled">
+1.\ \neg\text{cat}(x) \lor \neg\text{sees}(x, y) \lor \text{chases}(x, y) @@ every cat that sees
+2.\ \text{cat}(\text{Serena}),\quad 3.\ \text{sees}(\text{Serena}, m) @@ m a fresh name
+4.\ \neg\text{chases}(\text{Serena}, w) @@ the denied goal
+1, 2:\ x \mapsto \text{Serena} @@ ¬sees(Serena, y) ∨ chases(Serena, y)
+\text{with } 3:\ y \mapsto m @@ chases(Serena, m)
+\htmlClass{new}{\text{with } 4:\ w \mapsto m:\ \text{empty}} @@ the goal follows
+  </pre>
+  <p data-pid="cf0b1f">Each step is 2logic24’s cancel, with one change: the letter and its denial need only match, and the most general match is applied to the rest. Placeholders of the two clauses are renamed apart first, since each clause speaks of every thing on its own. One more step merges two letters of one clause when they match.</p>
+  <p data-pid="7afffb">Pattern-cancel technique: <b>write the givens and the denied goal as clauses with somes replaced by fresh names and function marks; rename placeholders apart, cancel a letter against a denied letter that it matches, applying the most general match to what is left, and merge matching letters in one clause; if the givens and the denial have no world, the empty clause is reached in finitely many steps.</b> If they have a world, the search may run for ever: 41e5 says no method decides which statements are true in every world.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·logic.7.1</span><span class="ph understand">understand</span>How does cancelling patterns differ from cancelling plain letters, and what does the search do when the goal does not follow?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41logic8">
+  <h2 class="sthead"><span class="stno">41logic8</span>Equals for Equals, Down an Order</h2>
+  <p data-pid="e04be4">Jean owns Gomez. Every dog is walked by its owner. Does Jean walk Gomez? The givens hold an equation: owner(Gomez) = Jean. Plain cancelling knows nothing of equals. Writing out what equals means as clauses, that each thing equals itself, that equals swap and chain, and that equals put into a mark give equals, lets cancelling work, but those clauses match nearly everything and the search drowns.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean and Gomez">
+\text{owner}(\text{Gomez}) = \text{Jean} @@ given
+\text{walks}(\text{owner}(x), x) @@ every dog walked by its owner
+\text{match owner}(x) \text{ to owner}(\text{Gomez}):\ x \mapsto \text{Gomez} @@ 
+\text{walks}(\text{Jean}, \text{Gomez}) @@ equals put for equals
+\htmlClass{new}{\text{with } \neg\text{walks}(\text{Jean}, \text{Gomez}):\ \text{empty}} @@ it follows
+  </pre>
+  <p data-pid="bac938">So a prover uses a rule of its own: when a clause holds an equation s = t, and another holds a term that matches s, put t in its place under the match. Run freely, that rule rewrites both ways and loops. So fix an order on terms in which every falling run stops, as 40comp213 did, and put the larger side only into the place of the smaller: owner(Gomez) has more marks than Jean, so it is replaced, never the reverse. Two equations whose large sides overlap give 40comp212’s forks, now found by matching.</p>
+  <p data-pid="58061d">Equal-swap technique: <b>to reason with equations, put the smaller side of an equation in place of any term that matches the larger side, under the most general match, with the larger side fixed by an order on terms in which every falling run stops, and rewrite only into the largest letters of a clause; with cancelling, this reaches the empty clause from every set of clauses with equations that has no world.</b> Run on equations alone, it is 40comp213’s mending loop with forks found by matching.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·logic.8.1</span><span class="ph understand">understand</span>Why does putting equals for equals only down an order keep the search from drowning, and what does the order have to satisfy?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41logic9">
+  <h2 class="sthead"><span class="stno">41logic9</span>Types Found by Matching</h2>
+  <p data-pid="8816a6">Mike writes a function with no types: twice takes f and x and gives f(f(x)). His editor shows it a type at once. 40h checked types that were written; here they are found. Give every name and piece its own type placeholder, write an equation for every feeding, and match.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the type of twice">
+x : \alpha,\quad f : \beta @@ fresh placeholders
+f(x):\ \beta = \alpha \to \gamma,\ \ f(x) : \gamma @@ f is fed an α
+f(f(x)):\ \alpha \to \gamma = \gamma \to \delta @@ f is fed a γ
+\alpha = \gamma,\ \ \gamma = \delta @@ match the parts
+\htmlClass{new}{\text{twice} : (\alpha \to \alpha) \to \alpha \to \alpha} @@ most general
+  </pre>
+  <p data-pid="c1d914">Every type twice can have is this one with some type put in for α: numbers to numbers, lists to lists. A function that feeds x to itself, x(x), asks α = α → β, a placeholder against a term that contains it, so the match fails and the program is refused. A named function’s leftover placeholders may be renamed fresh at each use, so one name works at two types in one program: the function that gives back its input is used on a number and on a truth value.</p>
+  <p data-pid="8087d1">Type-match technique: <b>to find a program’s types with none written, give each name and piece a fresh type placeholder, write for each feeding of f to e that f’s type is e’s type to the result’s type, and solve all the equations by the most general match; the result is the most general type, of which every type the program can have is a substitution, and a failed match means no type exists.</b> Types read as 40h4’s ifs, and 41b4’s feeding terms are the programs.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·logic.9.1</span><span class="ph understand">understand</span>How are a program’s types found when none are written, and what does a failed match say about the program?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41logic10">
+  <h2 class="sthead"><span class="stno">41logic10</span>Moves to Watch Out For</h2>
+  <p data-pid="9c8321">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the gate clauses say the same as the circuit}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; they have a true row exactly when the circuit’s output can be true; they have more letters (41logic1)
+\text{start the rule letters true, to be safe}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; start false and force; only forced letters must be true (41logic2)
+\text{seven eighths met, so that is the best}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it is a floor; the best may meet all (41logic3)
+\text{the letter search found a row, so it holds}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the specialist must accept the row’s claims first (41logic4)
+x \text{ matches owner}(x) \text{ by } x \mapsto \text{owner}(x)\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a placeholder inside its own term has no finite match (41logic6)
+\text{the search ran long, so the goal does not follow}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with every and some, a search may run for ever when there is no proof, and stop late when there is (41logic7)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·logic.10.1</span><span class="ph understand">understand</span>Which move above takes a search that has not stopped as a refusal, and what does the search promise instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">41·logic.11.1</span><span class="tagq">do</span>Turn a small circuit with an exclusive-or gate into clauses with one new letter per gate, and check that the clauses have a true row exactly when the output can be true.</div>
+  <div class="chq"><span class="chid">41·logic.11.2</span><span class="tagq">make</span>Make a set of rule clauses for a small installer with a ban that fails, then drop one fact and read off the row with fewest letters true.</div>
+  <div class="chq"><span class="chid">41·logic.11.3</span><span class="tagq">converse</span>A most general match, when one exists, is unique up to renaming placeholders. Decide whether two matches that each extend the other must be the same up to renaming, and give a reason.</div>
+  <div class="chq"><span class="chid">41·logic.11.4</span><span class="tagq">edge</span>Find what the most-kept technique guarantees for clauses of one letter and of two letters, and say why a clause that repeats a letter breaks the count.</div>
+  <div class="chq"><span class="chid">41·logic.11.5</span><span class="tagq">open</span>Some sets of clauses with no true row need very long cancellation proofs. Whether some kind of proof is always short for every such set is open. Say what a yes would mean for the open question of whether checking an answer is easier than finding one.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r41crypt3.html">← 41·crypt3 · can light carry a key no one can copy?</a><a href="r41logic2.html">41·logic2 · how do you prove a process must stop? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="30471e">One new letter per gate is the <b>Tseytin transformation</b>; clauses with a true row exactly when the original has one are <b>equisatisfiable</b>. A rule clause is a <b>Horn clause</b>, a ban a <b>goal clause</b>, and deciding them is <b>Horn-satisfiability</b>, by <b>unit propagation</b> in linear time; the forced row is the <b>least model</b>. Meeting as many clauses as possible is <b>MAX-SAT</b>, and for three letters <b>MAX-3SAT</b>; removing the coins is the <b>method of conditional expectations</b>. The letter search with a specialist is <b>satisfiability modulo theories</b> (SMT), the specialist a <b>theory solver</b>, and the scheme <b>DPLL(T)</b>; the clashing claims added as a clause form a <b>theory conflict clause</b>. A middle statement is a <b>Craig interpolant</b>. A match is a <b>unifier</b>, the most general one the <b>most general unifier</b>, and the test for a placeholder inside its own term the <b>occurs check</b>. Cancelling patterns is first-order <b>resolution</b>, merging matching letters <b>factoring</b>, and fresh names and marks for some <b>Skolemization</b>. Putting equals for equals is <b>paramodulation</b>, and its ordered form the <b>superposition calculus</b>, with a <b>reduction ordering</b>. Types found by matching are <b>Hindley-Milner type inference</b>, by <b>algorithm W</b>; the most general type is the <b>principal type</b>, and renaming at each use is <b>let-polymorphism</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="86818d">Grigori Tseytin gave the gate letters in a talk of 1966, printed 1968. Alfred Horn studied the clauses named for him in 1951; William Dowling and Jean Gallier gave the linear-time test in 1984. David Johnson gave the seven-eighths method in 1974, and Johan Håstad showed in 2001 that it cannot be beaten by a fixed margin unless every NP question is fast. William Craig proved middle statements exist in 1957; Kenneth McMillan used them to check hardware in 2003. Greg Nelson and Derek Oppen combined specialists in 1979; Robert Nieuwenhuis, Albert Oliveras and Cesare Tinelli set out DPLL(T) in 2006. Jacques Herbrand sketched matching in 1930; John Alan Robinson gave the most general match and resolution in 1965. George Robinson and Larry Wos gave paramodulation in 1969; Leo Bachmair and Harald Ganzinger the ordered form in 1990. Roger Hindley found most general types in 1969, Robin Milner the method for programs in 1978, and Luis Damas with Milner proved it in 1982.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

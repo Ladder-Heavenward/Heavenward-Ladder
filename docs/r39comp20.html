@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>39·comp20 · How Do You Test a Chip You Cannot See Inside?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r39comp19.html">← 39·comp19 how do many parts share one wire?</a><a href="r39comp21.html">next: 39·comp21 why does one gate design beat another? →</a></p>
+  <div class="tags"><span class="tag vcls">computer hardware and chips</span><span class="tag comp">39·comp20 · computing</span></div>
+  <h1>How Do You Test a Chip You Cannot See Inside?</h1>
+  <p data-pid="d9b837">How do you test a chip you cannot see inside? A chip holds millions of switches behind a few hundred pins, and a board holds chips whose joints hide beneath them. This page lists the ways a broken chip is likely to be wrong and finds an input that shows each, counts the share of those a test set catches, chains the chip’s catches into long rows so inner state can be set and read, rings every pin with test cells, reaches bare boards by touch and by X-ray, checks a drawing against its rules and its timing at the slowest and fastest corners, catches shorts by the current a resting chip draws, and maps where a chip passes and fails. It builds on 39p’s tables, 39h’s catches and registers, 39e1’s pair inverter and 39i2’s sums of delays.</p>
+  <p class="gesture" data-pid="f8038c">You cannot look, so you assume: a short list of ways the chip could be wrong, and for each, an input whose answer would differ. Every test sets something you cannot reach and reads something you cannot see; the craft is building a path for both, and counting how much of the list the paths cover.</p>
+</header>
+
+<section class="class step" data-step="39comp201">
+  <h2 class="sthead"><span class="stno">39comp201</span>One Wire Stuck</h2>
+  <p data-pid="e7a5f0">Randy’s chip computes y = (a and b) or c from three pins (39a1, 39a2). He cannot probe inside. Most broken chips act as if one wire inside were tied to 0 or to 1, so he tests against that list. From here on, a <i>stuck wire</i> is a wire that reads 0, or reads 1, whatever drives it.</p>
+  <p data-pid="fa04d8">To show “a stuck at 0”, an input must first set a to 1, so the fault makes a difference, then carry the difference to the output: b must be 1 so the both passes a on, and c must be 0 so the either passes the both on.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a test for a stuck at 0">
+a = 1 @@ set the wire against its fault
+b = 1 @@ the both passes a
+c = 0 @@ the either passes the both
+\text{good: } (1 \cdot 1) \lor 0 = 1 @@ 
+\htmlClass{new}{\text{stuck: } (0 \cdot 1) \lor 0 = 0} @@ the outputs differ
+  </pre>
+  <p data-pid="944903">Set-and-carry technique: <b>to test for a wire stuck at a value, choose inputs that drive the wire to the other value and set every gate between it and an output to pass it on, each both’s other inputs at 1 and each either’s at 0; then the good circuit and the stuck one give different outputs.</b> Sometimes no input does both. Then the stuck wire changes nothing the pins can see: that part of the circuit is not needed.</p>
+  <p data-pid="b378ae">Not every fault is a stuck wire. A switch inside a gate that never closes can leave the gate’s output let go (39comp193), holding its last level. One input then shows nothing; the test needs a pair, the first setting the output one way and the second meant to flip it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp20.1.1</span><span class="ph understand">understand</span>How is an input found that shows a wire stuck at a value, and what does it mean when no input can?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp202">
+  <h2 class="sthead"><span class="stno">39comp202</span>The Share a Test Set Catches</h2>
+  <p data-pid="8a1450">Randy’s circuit has five wires: a, b, c, the both’s output d, and y. Each can stick at 0 or at 1, so his list holds ten faults. He runs tests one at a time and ticks off the faults each one shows.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>a b c</th><th>good y</th><th>new faults shown</th><th>share so far</th></tr>
+    <tr><th>1 1 0</th><td>1</td><td>a0, b0, d0, y0</td><td>4 of 10</td></tr>
+    <tr><th>0 1 0</th><td>0</td><td>a1, c1, d1, y1</td><td>8 of 10</td></tr>
+    <tr><th>1 0 0</th><td>0</td><td>b1</td><td>9 of 10</td></tr>
+    <tr><th>0 0 1</th><td>1</td><td>c0</td><td>10 of 10</td></tr>
+  </table></div>
+  <p data-pid="d46696">From here on, the <i>catch share</i> of a test set is the number of listed faults it shows over the number listed. Some faults always show together: a both’s input stuck at 0 and its output stuck at 0 look alike from outside, so one test serves both, and the list can be shortened before testing begins.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a both of two inputs">
+11 \to a0,\ b0,\ y0 @@ 
+01 \to a1,\ y1 @@ 
+\htmlClass{new}{10 \to b1} @@ all six caught by three tests
+  </pre>
+  <p data-pid="fdc977">Catch-share technique: <b>list every wire stuck at 0 and at 1, merge faults no input can tell apart, then add tests that each show faults not yet shown, and report the share shown; a both of n inputs needs n + 1 tests, all 1s and each single 0, to catch all its stuck wires.</b> A real chip lists many millions of faults; programs choose the tests, and makers ask for a share close to the whole.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp20.2.1</span><span class="ph understand">understand</span>What is the share of faults a test set catches, and why can two different faults be counted as one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp203">
+  <h2 class="sthead"><span class="stno">39comp203</span>Catches Chained for Testing</h2>
+  <p data-pid="7b9833">Jean’s chip has a hundred edge-catches (39h3) deep inside, holding its state between steps. A fault behind them may show only from the right state, and steering the chip into that state from the pins could take thousands of steps.</p>
+  <p data-pid="d89315">So each catch gets a switch on its input. In test mode the switch joins every catch to the next in one long row, 39h4’s register wired head to tail. From here on, that row is a <i>test chain</i>. Shift any state in, run one ordinary step, then shift the result out while the next state shifts in. Every catch becomes a pin that can be set and read, and the gates between catches are tested as in 39comp201, as if the chip had no memory at all.</p>
+  <pre class="lines" data-k="ember" data-label="this page: time for 500 tests">
+500 \times (100 + 1) = 50\,500 @@ one chain of 100
+500 \times (10 + 1) = 5500 @@ ten chains of 10, side by side
+\htmlClass{new}{\text{nine times faster, ten times the pins}} @@ 
+  </pre>
+  <p data-pid="feb9be">Pins are dear. Most bits of any one test do not matter, so a small spreading network of ⊕ gates (1c11) can feed many short chains from a few pins, and a folding network of ⊕ gates squeezes their many outputs back to a few.</p>
+  <p data-pid="696a44">Test-chain technique: <b>in test mode join every catch into shift registers, so any inner state can be set and read through a few pins; each test costs one shift for every catch in the longest chain plus one step, and splitting into short chains, fed and folded by ⊕ networks, divides the time without multiplying the pins.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp20.3.1</span><span class="ph understand">understand</span>How does joining a chip’s catches into a chain turn testing a circuit with memory into testing one without, and what sets the time each test takes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp204">
+  <h2 class="sthead"><span class="stno">39comp204</span>A Ring of Cells Round Every Pin</h2>
+  <p data-pid="1d117b">Claire’s board has two chips joined by forty tracks that run under the chips’ bodies, where no probe can reach. Each chip carries a cell at every pin, and the cells of both chips are chained into one shift register that runs round the edge of each chip and from chip to chip. Four wires reach it from the board’s edge: data in, data out, a clock and a mode.</p>
+  <p data-pid="61dce1">Shift a pattern into the first chip’s output cells, let them drive the tracks, have the second chip’s input cells catch what arrives, and shift that out. A track broken open delivers nothing it was given; two tracks shorted together deliver the same thing.</p>
+  <p data-pid="91b7fa">One pattern per track would be slow. From here on, a track’s <i>code</i> is the column of bits it carries over several patterns. Give every track a different code, none all 0s and none all 1s, and a track that reads back its own code is whole and joined to nothing else.</p>
+  <pre class="lines" data-k="ember" data-label="this page: forty tracks">
+40 + 2 = 42 \le 2^6 = 64 @@ codes, less all 0s and all 1s
+\htmlClass{new}{6 \text{ patterns, not } 40} @@ 
+01 \land 11 = 01 @@ two shorted tracks both read the both
+\htmlClass{new}{11 \text{ reads } 01:\ \text{caught}} @@ one of the pair reads wrong
+  </pre>
+  <p data-pid="f16337">Boundary-ring technique: <b>chain a cell at every pin of every chip into one shift register reached by four wires; drive codes from output cells and catch them at input cells; with a different code for each of n tracks, none all 0s or all 1s, log₂(n + 2) patterns, rounded up, show every open track and every short between two, since two different codes cannot both survive being joined.</b> An open track reads a constant, which no code is. Which two tracks are shorted is not always clear from the codes alone.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp20.4.1</span><span class="ph understand">understand</span>How does a chain of cells at the pins test tracks no probe can reach, and why must no track’s code be all zeros or all ones?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp205">
+  <h2 class="sthead"><span class="stno">39comp205</span>Pins, Beads and Pictures Through the Board</h2>
+  <p data-pid="9fc96a">Mike’s board has chips without test cells, so it is tested by touch. It is pressed onto a fixture of spring pins, one on every test pad, and a tester drives and reads each net directly, checking each part’s value and each net against the others for shorts.</p>
+  <pre class="lines" data-k="ember" data-label="this page: shorts among 200 nets">
+200 \times 199 \div 2 = 19\,900 @@ pairs, one at a time
+2^7 = 128 < 200 \le 256 = 2^8 @@ 
+\htmlClass{new}{8 \text{ rounds}} @@ drive the nets whose bit is 1, read the rest
+  </pre>
+  <p data-pid="fed7ad">Number the nets in twos. In each round, drive every net whose number has a 1 in one place, and read every other net: a short shows as a read net pulled up. Two different numbers differ in some place, so every pair is driven apart in some round, as with 39comp204’s codes.</p>
+  <p data-pid="b81a7d">Pads take room. A bead is a small bump of solder raised on a track itself, a spot for a spring pin that takes almost no room. Where the joints themselves are hidden, as under a chip whose pins are balls of solder beneath its body, a machine takes X-ray pictures: solder stops X-rays far more than board does, so a joint short of solder, a gap or a bridge between balls shows in the picture. The joints are the ones made in 13elec5’s oven.</p>
+  <p data-pid="4e8bc8">Touch-and-look technique: <b>where test cells are missing, reach every net with spring pins on pads or on beads raised on the tracks, and test for shorts by driving one group of nets and reading the rest, the groups split by each place of the nets’ numbers in twos so every pair is apart in some round; where joints are hidden, look at them by X-ray, since solder blocks far more than board.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp20.5.1</span><span class="ph understand">understand</span>When a board has no test cells, how are its nets reached, and how few rounds of driving one group and reading another catch every short between two nets?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp206">
+  <h2 class="sthead"><span class="stno">39comp206</span>Rules for Drawing the Layers</h2>
+  <p data-pid="bd37fe">Evita draws a chip’s wiring as rectangles on layers. The maker gives rules in a unit λ: on the first metal layer, say, every strip at least 3λ wide and any two strips at least 3λ apart. A narrower strip may print broken (32comp5); closer strips may print joined.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two strips checked">
+\text{widths } 4\lambda,\ 3\lambda \geq 3\lambda @@ width rule met
+\text{gap } 2\lambda < 3\lambda @@ gap rule broken
+\htmlClass{new}{\text{grown by } 1.5\lambda:\ \text{overlap}} @@ a short gap shows as overlap
+  </pre>
+  <p data-pid="21b557">From here on, a <i>rule check</i> is a program that tests every shape against every rule. A gap rule is tested by growing every shape by half the least gap and looking for overlaps between shapes that are not joined; a width rule by shrinking by half the least width and seeing what vanishes. Each rule is an inequality, run over billions of shapes.</p>
+  <p data-pid="7deb1d">A rule of another kind guards the gates while the chip is being made. Etching a long metal track with charged gas piles charge on it, and if the track ends on a thin gate the charge can break through. So the rule caps the track’s area over the gate’s area; a long track is broken by a hop up to a higher layer, or given a small valve (39d1) to drain the charge.</p>
+  <p data-pid="4d721f">Rule-check technique: <b>before a drawing is made into masks, test every shape against least widths, least gaps and the like, by shrinking and growing shapes and looking for what vanishes or overlaps, and cap the area of any track that ends on a gate against that gate’s area; each rule is an inequality and every shape must meet them all.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp20.6.1</span><span class="ph understand">understand</span>How does growing and shrinking shapes check the gap and width rules, and why does a long track ending on a gate need a rule of its own?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp207">
+  <h2 class="sthead"><span class="stno">39comp207</span>The Slowest Chip and the Fastest</h2>
+  <p data-pid="64540f">Joy’s chip must take 500 million steps a second, so each path from one catch to the next has 2 ns. Chips from one line differ: some come out with slow switches, some fast, and a chip may run hot or on a low supply. From here on, a <i>corner</i> is a chosen extreme of all these at once: slow switches, low supply and high heat, or fast switches, high supply and cold.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the longest path, slow corner">
+0.3 + 6 \times 0.2 + 0.25 = 1.75\ \text{ns} @@ catch, six gates, wire
+1.75 + 0.1 = 1.85 \leq 2 @@ plus the next catch’s settling
+\htmlClass{new}{\text{margin } 0.15\ \text{ns}} @@ passes, just
+  </pre>
+  <p data-pid="e6fe70">The slow corner checks that the longest path is not too long. The fast corner checks the opposite: a path that is too quick lets the new value race through and reach the next catch while it is still taking the old one. So the shortest path, at the fast corner, must be longer than that catch’s hold time.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the shortest path, fast corner">
+0.1 + 0.05 = 0.15\ \text{ns} \geq 0.05 @@ catch and a short wire, against hold
+\htmlClass{new}{\text{passes}} @@ 
+  </pre>
+  <p data-pid="8d3193">Corner technique: <b>add the delays along every path, as 39i2 adds them along a carry chain; check the longest path at the slow corner against the clock period less the settling time, and the shortest path at the fast corner against the hold time; when every delay moves one way from corner to corner, a chip that passes at both passes everywhere between.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp20.7.1</span><span class="ph understand">understand</span>Why is the longest path checked at the slow corner and the shortest at the fast corner, and what does each check guard against?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp208">
+  <h2 class="sthead"><span class="stno">39comp208</span>A Resting Chip Draws Almost Nothing</h2>
+  <p data-pid="35f11d">Sarah’s chip is built of pair inverters (39e1) and gates like them, and in every one, at rest, one side’s switches are open, so no path runs from the supply to ground. A whole resting chip draws only the leak of its open switches (39comp23).</p>
+  <p data-pid="e0e58d">A short between two tracks that should hold different levels opens a path, and the resting current jumps. So after each test pattern the tester lets the chip settle and measures its supply current. From here on, that is a <i>resting-current test</i>. It catches shorts that change no output at all.</p>
+  <pre class="lines" data-k="ember" data-label="this page: resting currents, pattern by pattern">
+2,\ 2,\ 3,\ 2,\ 2\ \mu\text{A} @@ a good chip
+2,\ 2,\ 310,\ 2,\ 2\ \mu\text{A} @@ the third sets the shorted pair apart
+\htmlClass{new}{\text{limit, say, } 20\ \mu\text{A}} @@ well above the leak
+  </pre>
+  <p data-pid="f76739">The test weakens as switches shrink: the leak of many millions of open switches grows until a short no longer stands out (39comp23). A drawing rule guards against a fault of another kind. The layers of the chip form, by accident, a pair of the junction switches of 39elec1 that can feed each other and, once started, hold the supply shorted to ground. Taps to the supply and to ground placed close together, and rings between the two kinds of switch, keep that pair from ever getting enough current to start.</p>
+  <p data-pid="2ae907">Resting-current technique: <b>in a chip built of pair switches no resting path joins supply and ground, so after each pattern measure the settled supply current, and take any pattern whose current stands well above the leak as the mark of a short; the test works while the leak of the whole chip stays well below the current a short draws.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp20.8.1</span><span class="ph understand">understand</span>Why does a resting chip built of pair switches draw almost no current, and when does measuring that current stop showing faults?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp209">
+  <h2 class="sthead"><span class="stno">39comp209</span>Pass and Fail on a Grid</h2>
+  <p data-pid="7fec86">Terry runs the same test on one chip at five supply voltages and six clock rates, and marks each run pass, P, or fail, a dot.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>volts</th><th>1.0 GHz</th><th>1.2</th><th>1.4</th><th>1.6</th><th>1.8</th><th>2.0</th></tr>
+    <tr><th>1.2</th><td>P</td><td>P</td><td>P</td><td>P</td><td>P</td><td>·</td></tr>
+    <tr><th>1.1</th><td>P</td><td>P</td><td>P</td><td>P</td><td>·</td><td>·</td></tr>
+    <tr><th>1.0</th><td>P</td><td>P</td><td>P</td><td>·</td><td>·</td><td>·</td></tr>
+    <tr><th>0.9</th><td>P</td><td>P</td><td>·</td><td>·</td><td>·</td><td>·</td></tr>
+    <tr><th>0.8</th><td>P</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td></tr>
+  </table></div>
+  <p data-pid="d43272">From here on, a <i>pass map</i> is such a grid: each point one run at one setting of two conditions, marked pass or fail. The passing region’s edge slants, because a higher supply charges the wires faster and lets the clock rise. Terry’s chip is sold to run at 1.0 volt and 1.2 GHz. The margin is how far either setting can move before the chip fails.</p>
+  <pre class="lines" data-k="ember" data-label="this page: margins at the selling point">
+(1.0 - 0.9) \div 1.0 = 10\% @@ the supply may fall
+(1.4 - 1.2) \div 1.2 \approx 17\% @@ the clock may rise
+\htmlClass{new}{\text{the next step fails in each}} @@ 
+  </pre>
+  <p data-pid="1497c3">Pass-map technique: <b>sweep two operating conditions over a grid, run the test at each point and mark pass or fail; the passing region and its edge show where the chip works, and the margin at the selling point is the distance to the nearest fail along each axis, as a share of the setting.</b> A hole of fails inside the passing region, or passes beyond fails, marks a fault that comes and goes, worth chasing before the edge is trusted; and since chips from one line differ (39comp207), the map is repeated over many chips.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp20.9.1</span><span class="ph understand">understand</span>What does a grid of passes and fails over two conditions show, and how is the margin at the operating point read from it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp2010">
+  <h2 class="sthead"><span class="stno">39comp2010</span>Moves to Watch Out For</h2>
+  <p data-pid="2965f3">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the tests pass, so the chip is good}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; tests show only the faults they set and carry; count the share caught (39comp202)
+\text{set } a = 1 \text{ and read } y\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the difference must also be carried: every gate between must pass it on (39comp201)
+\text{first track’s code } 00\ldots0\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; an open track reads a constant; no code may be all 0s or all 1s (39comp204)
+\text{timing checked at the usual corner only}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; long paths fail slow and short paths fail fast; check both corners (39comp207)
+\text{outputs right, so the current is fine}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a short may raise the resting current with every output right; that is what the test is for (39comp208)
+\text{one chip’s pass map sets the rating}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; chips from one line differ; the map must be repeated over many (39comp209)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp20.10.1</span><span class="ph understand">understand</span>Which move above trusts timing checked at a single setting, and which two settings does a careful check use?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">39·comp20.11.1</span><span class="tagq">do</span>Find a set of tests that catches every stuck wire in a circuit of one both feeding one either, and give its catch share after each test.</div>
+  <div class="chq"><span class="chid">39·comp20.11.2</span><span class="tagq">make</span>Make codes for a set of board tracks that catch every open track and every short between two, with as few patterns as you can, and show that they work.</div>
+  <div class="chq"><span class="chid">39·comp20.11.3</span><span class="tagq">converse</span>A circuit with a part it does not need has a stuck wire no test can show. Is the converse true: if every stuck wire can be shown, is every part needed? Argue it or find a circuit that breaks it.</div>
+  <div class="chq"><span class="chid">39·comp20.11.4</span><span class="tagq">edge</span>Say what happens to the resting-current test as the leak of each open switch grows, and find the point where a short no longer stands out from the leak.</div>
+  <div class="chq"><span class="chid">39·comp20.11.5</span><span class="tagq">open</span>Nobody knows a method that finds a test for any stuck wire quickly in every circuit, and many expect none exists. Choose a circuit, find tests by hand, and say what made the hard ones hard.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r39comp19.html">← 39·comp19 · how do many parts share one wire?</a><a href="r39comp21.html">39·comp21 · why does one gate design beat another? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="9b4481">A stuck wire is a <b>stuck-at fault</b>, and testing against one at a time is the <b>single stuck-at fault model</b>; setting and carrying is <b>path sensitization</b>, or fault <b>activation</b> and <b>propagation</b>, done by programs for <b>automatic test pattern generation</b> (ATPG) such as the <b>D-algorithm</b> and <b>PODEM</b>. A fault no input can show is <b>untestable</b> or <b>redundant</b>. A switch that never closes is a <b>transistor stuck-open fault</b>, needing a <b>two-pattern test</b>. The catch share is <b>fault coverage</b>; merging faults that look alike is <b>fault collapsing</b> by <b>fault equivalence</b>. Test chains are <b>scan chains</b>, part of <b>design for testing</b> (DFT), with IBM’s form called <b>level-sensitive scan design</b>; the spreading and folding networks are a <b>decompressor</b> and a <b>compactor</b>, and together <b>test compression</b>. The ring of cells is <b>boundary scan</b>, often called <b>JTAG</b> and set out as <b>IEEE 1149.1</b>, with the four wires <b>TDI</b>, <b>TDO</b>, <b>TCK</b> and <b>TMS</b>; each chip’s cells are described in the <b>Boundary scan description language</b> (BSDL); and codes for the tracks form a <b>counting sequence</b>. The spring-pin fixture is a <b>bed of nails</b>, also a <b>rigid needle adapter</b>, used for <b>in-circuit testing</b>; beads are <b>bead probe technology</b>; X-ray pictures are <b>automated X-ray inspection</b> (AXI); chips with balls of solder beneath them are <b>ball grid arrays</b>. Rules in λ are <b>scalable design rules</b>, and the rule check is <b>design rule checking</b> (DRC); charge on a long track is the <b>antenna effect</b>, cured by a <b>jumper</b> or an <b>antenna diode</b>. Corners are <b>process corners</b>, often spoken of as process, voltage and temperature (<b>PVT</b>), and the checks of longest and shortest paths are <b>setup</b> and <b>hold</b> checks of <b>static timing analysis</b>. The resting-current test is <b>IDDQ testing</b>, from the quiescent supply current; the pair that holds the supply shorted is <b>latch-up</b>, kept off by <b>well taps</b> and <b>guard rings</b>. The pass map is a <b>shmoo plot</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="a31a69">R. D. Eldred described tests built from a circuit’s logic, against wires stuck at a value, in 1959. J. Paul Roth gave the D-algorithm in 1966 and Prabhakar Goel PODEM in 1981. Edward Eichelberger and Thomas Williams of IBM described level-sensitive scan design in 1977. The Joint Test Action Group formed in the mid-1980s, and boundary scan became IEEE 1149.1 in 1990. Carver Mead and Lynn Conway set out rules in λ in 1980. Resting-current testing grew through the 1980s. The shmoo plot takes its name from the shmoo, a creature in Al Capp’s comic strip of 1948.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

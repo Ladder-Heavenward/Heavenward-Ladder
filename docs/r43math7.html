@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>43·math7 · How Do You Prove a Huge Number Is Prime?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r43math6.html">← 43·math6 how do you find every whole solution?</a><a href="r43math8.html">next: 43·math8 how do you schedule everyone to meet once? →</a></p>
+  <div class="tags"><span class="tag vcls">number theory</span><span class="tag math">43·math7 · mathematics</span></div>
+  <h1>How Do You Prove a Huge Number Is Prime?</h1>
+  <p data-pid="3dcc31">How do you prove a huge number is prime? 43p’s strong test says “prime” with a stated exception rate, and its test of 2002 is certain but slow in practice. This page gives proofs that are short and checked by anyone: an hour of full order on the clock of n, with the primes of n − 1 proved in turn; one power for numbers one more than a power of two; and a run of squarings for numbers one less. Before that it lists and counts primes faster than 4math113’s crossing out: a wheel and a sieve in blocks, two sieves of other shapes, and a count of the primes up to x from the primes up to √x alone. Last, it finds a prime of three hundred digits for 43o’s lock, at random, and says how many tries to expect.</p>
+  <p class="gesture" data-pid="17b8c7">A composite is caught by a witness; a prime is proved by an hour whose order is as large as a clock of that size allows, since only a prime clock has n − 1 units. Every proof on this page comes down to that: find the order, or enough of it, and the root bound of 43p1 does the rest.</p>
+</header>
+
+<section class="class step" data-step="43math71">
+  <h2 class="sthead"><span class="stno">43math71</span>A Wheel of Thirty and a Sieve in Blocks</h2>
+  <p data-pid="dfc9d3">Evita prints a table of the primes from 1000 to 1100. 4math113’s crossing out needs only the primes up to √1100, below 34: 2 to 31. Its wheel of 6 kept two hours in six. A wheel of 30 keeps the hours of the clock of 30 that share nothing with 30: 8 of every 30 numbers, φ(30) by 43d2.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the wheel, then the block">
+1, 7, 11, 13, 17, 19, 23, 29 \pmod{30} @@ 8 of 30: a wheel of 30
+\tfrac{8}{30} \approx 27\%,\ \ \tfrac{48}{210} \approx 23\% @@ the wheels of 30 and of 210
+7:\ 1001, 1008, \ldots;\ \ 31:\ 1023, 1054, 1085 @@ start at the first multiple in the block
+\htmlClass{new}{16 \text{ primes from } 1009 \text{ to } 1097} @@ checked
+  </pre>
+  <p data-pid="8b5cba">Each prime p up to the root starts at its first multiple in the block, p times ⌈A/p⌉ for a block that starts at A, and steps by p. Nothing below A is ever written down. A table of primes near a billion needs the block and the primes up to about 31 623, not a list of a billion marks.</p>
+  <p data-pid="6b4783">Wheel-and-block technique: <b>to list the primes from A to B, keep only the numbers that share nothing with a wheel W, a product of the first few primes, which leaves φ(W) in every W; then, for each prime p up to √B, cross out its multiples from p⌈A/p⌉ onward; what is left is prime, and the work needs room only for the block and for the primes up to √B.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math7.1.1</span><span class="ph understand">understand</span>Why does a sieve of a block far from zero need only the primes up to the root of its top, and what share of the numbers does a wheel keep?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math72">
+  <h2 class="sthead"><span class="stno">43math72</span>Two Sieves of Other Shapes</h2>
+  <p data-pid="35a262">Mike writes 1 to 24 and crosses out every i + j + 2ij with 1 ≤ i ≤ j. He doubles each number left and adds 1. He gets 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47: the odd primes below 50, with no prime tested.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the doubles are prime">
+2(i + j + 2ij) + 1 = (2i + 1)(2j + 1) @@ multiply out
+\text{odd } m \text{ not prime} \Rightarrow m = (2i + 1)(2j + 1) @@ its two odd factors, each 3 or more
+\htmlClass{new}{k \text{ left} \iff 2k + 1 \text{ is an odd prime}} @@ 
+  </pre>
+  <p data-pid="58cf18">Odd-double technique: <b>among 1 to N, cross out every i + j + 2ij with 1 ≤ i ≤ j; then k is left exactly when 2k + 1 is prime, so the numbers left, doubled with 1 added, are the odd primes up to 2N + 1.</b> A second sieve sorts by the clock of 12 and counts answers of quadratic forms in place of crossing out multiples.</p>
+  <p data-pid="1879fa">For n in hour 1 or 5 of the clock of 12, count the answers of 4x² + y² = n in whole x, y ≥ 1; for hour 7, of 3x² + y² = n; for hour 11, of 3x² − y² = n with x > y. Flip a mark on n for each answer, then clear the multiples of each square of a marked number. 13 = 4 + 9 has one answer; 65 = 4 · 16 + 1 = 4 · 4 + 49 has two, so it stays clear; 49 has none.</p>
+  <p data-pid="6b6f00">Form-count technique, held in trust: <b>a number in hour 1, 5, 7 or 11 of the clock of 12 with no square factor is prime exactly when its form has an odd number of answers; so the marks left, with 2 and 3, are the primes.</b> Part of one case is on the Ladder: a prime one more than a multiple of 4 is a sum of two squares (43j), one odd and one even, which gives an answer of 4x² + y²; that there is only one is held in trust too.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math7.2.1</span><span class="ph understand">understand</span>Why does crossing out the numbers of a fixed product form leave exactly the halves of the odd primes, less a half, and what does a small clock sort in the second sieve?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math73">
+  <h2 class="sthead"><span class="stno">43math73</span>Counting Primes Without Listing Them</h2>
+  <p data-pid="815f92">Jean wants π(100), the number of primes up to 100 (43g3), knowing only the primes up to 10. The numbers up to 100 with none of 2, 3, 5, 7 as a factor are 1 and the primes from 11 to 97. The over-and-under technique (42i2) counts them, since ⌊100/d⌋ numbers up to 100 are multiples of d.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s count">
+100 - (50 + 33 + 20 + 14) @@ one prime
++ (16 + 10 + 7 + 6 + 4 + 2) @@ two primes
+- (3 + 2 + 1 + 0) + 0 = 22 @@ three, then four
+\htmlClass{new}{\pi(100) = 22 - 1 + 4 = 25} @@ take 1 out, put 2, 3, 5, 7 back
+  </pre>
+  <p data-pid="2140a7">Prime-count technique: <b>π(x) = π(√x) − 1 + the sum of μ(d)⌊x/d⌋ over the divisors d of the product of the primes up to √x, where μ is 23math6’s divisor sign.</b> From here on, the <i>survivor count</i> φ(x, a) is the number of numbers up to x with none of the first a primes as a factor. The sum has 2 to the π(√x) terms, so it is cut down by a rule: φ(x, a) = φ(x, a − 1) − φ(⌊x/pₐ⌋, a − 1).</p>
+  <p data-pid="325907">Stop sooner. Cross out the multiples of the primes up to the cube root of x only. Then each survivor above 1 is a prime or a product of two primes above the cube root, since three would pass x. Count the products and take them away: for x = 1000, φ(1000, 4) = 228, with a = π(10) = 4.</p>
+  <pre class="lines" data-k="ember" data-label="this page: π(1000) from the primes up to 31">
+P_2 = \textstyle\sum_{10 \lt p \le 31} \big(\pi(\tfrac{1000}{p}) - \pi(p) + 1\big) @@ products pq with p ≤ q
+= 20 + 16 + 10 + 8 + 6 + 2 + 1 = 63 @@ p = 11, 13, …, 31
+\htmlClass{new}{\pi(1000) = 228 + 4 - 1 - 63 = 168} @@ survivors, the four primes, less 1 and the products
+  </pre>
+  <p data-pid="a89bb4">Split-count technique: <b>with a = π of the cube root of x, π(x) = φ(x, a) + a − 1 − P₂, where P₂ counts the products of two primes, both above the cube root, up to x; it needs π only up to x divided by the cube root, and φ by the cutting rule.</b> With refinements the work grows like about x to the two thirds, against x for any sieve.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math7.3.1</span><span class="ph understand">understand</span>How does adding and taking away the multiples of the small primes count the primes up to a bound, and why may the crossing out stop at the cube root once the products of two primes are taken away?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math74">
+  <h2 class="sthead"><span class="stno">43math74</span>A Certificate Anyone Can Check</h2>
+  <p data-pid="8af8cc">Randy wants to prove to Sarah that 97 is prime without her trying divisors. He hands her one hour: 5 on the clock of 97. If some hour has order n − 1 (43e1), all n − 1 nonzero hours are its powers, so all are units, and n is prime (43b1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s certificate for 97">
+96 = 2^5 \cdot 3 @@ the primes of n − 1
+5^{96} \equiv 1,\ \ 5^{48} \equiv -1,\ \ 5^{32} \equiv 35 @@ square-and-multiply (43n)
+\text{order of } 5 \text{ divides } 96, \text{ not } 48, \text{ not } 32 @@ 43d3; 19d5
+\htmlClass{new}{\text{order } 96:\ 97 \text{ is prime}} @@ 3 itself: 2 has order 2 on the clock of 3
+  </pre>
+  <p data-pid="5537b0">Full-order technique: <b>n is prime exactly when some a has aⁿ⁻¹ ≡ 1 and a^((n − 1)/q) ≢ 1 (mod n) for every prime q dividing n − 1.</b> From here on, a <i>certificate</i> for n lists such an a, the primes of n − 1, and a certificate for each of those primes in turn. Checking it uses only powers on clocks, and its length grows like a power of the number of digits of n.</p>
+  <p data-pid="4b3d10">Only part of n − 1 need be split. Sarah proves 1009 prime from 1008 = 48 · 21 with 48 = 2⁴ · 3 above √1009. Any prime r dividing n has the order of a on the clock of r a multiple of 48, so r > 48 > √1009: n has no prime factor up to its root, and is prime by the root bound (43p1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: 1009, with the 7 never used">
+11^{1008} \equiv 1 \pmod{1009} @@ 
+11^{504} \equiv -1,\ \ \gcd(-2, 1009) = 1 @@ q = 2
+11^{336} \equiv 374,\ \ \gcd(373, 1009) = 1 @@ q = 3
+\htmlClass{new}{48 \gt \sqrt{1009} \approx 31.8:\ 1009 \text{ is prime}} @@ 
+  </pre>
+  <p data-pid="375c66">Part-split technique: <b>if F divides n − 1 and F > √n, and some a has aⁿ⁻¹ ≡ 1 (mod n) and a^((n − 1)/q) − 1 sharing nothing with n for every prime q dividing F, then n is prime.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math7.4.1</span><span class="ph understand">understand</span>Why does an hour whose order is one less than the clock’s size prove the size prime, and why is it enough to know the primes of a part of that number above its root?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math75">
+  <h2 class="sthead"><span class="stno">43math75</span>One Power for One More Than a Power of Two</h2>
+  <p data-pid="6a7206">Sarah tests 257 = 2⁸ + 1 with one power: 3¹²⁸ on the clock of 257. It is −1. From here on, a <i>doubled-power number</i> is 2 to the power 2ᵏ, plus 1; 43d names them, and 2³² + 1 = 641 · 6 700 417 is not prime.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the base 3, and why one power is enough">
+F = 2^{2^k} + 1 \equiv 1 \pmod 4,\ \ \equiv 2 \pmod 3 @@ k ≥ 1
+(3 \,/\, F) = (F \,/\, 3) = (2 \,/\, 3) = -1 @@ square-swap (43f4), if F is prime
+F \text{ prime} \Rightarrow 3^{(F - 1)/2} \equiv -1 @@ square test (43f2)
+\htmlClass{new}{3^{(F - 1)/2} \equiv -1 \Rightarrow \text{order of } 3 = F - 1} @@ F − 1 has only the prime 2: full order (43math74)
+  </pre>
+  <p data-pid="cc5efe">Doubled-power technique: <b>for k ≥ 1, F = 2^(2ᵏ) + 1 is prime exactly when 3^((F − 1)/2) ≡ −1 (mod F).</b> The test is one power on the clock of F, found with about 2ᵏ squarings (43n).</p>
+  <p data-pid="a92c84">A wider family: N = h · 2ᵐ + 1 with h odd and below 2ᵐ. Then F = 2ᵐ is above √N, so the part-split technique needs only q = 2: one a with a^((N − 1)/2) ≡ −1 proves N prime. 97 = 3 · 2⁵ + 1 and 5⁴⁸ ≡ −1, the line of 43math74. When N is prime, the non-squares (43f1), half the units, all serve as a.</p>
+  <p data-pid="a8d74e">Half-power technique: <b>if N = h · 2ᵐ + 1 with h odd and h < 2ᵐ, and some a has a^((N − 1)/2) ≡ −1 (mod N), then N is prime; and if N is prime, every non-square a does it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math7.5.1</span><span class="ph understand">understand</span>Why does one power of a fixed base settle whether a number one more than a doubled power of two is prime, and which numbers one more than a multiple of a power of two can be proved prime the same way?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math76">
+  <h2 class="sthead"><span class="stno">43math76</span>Squaring Down a Number One Less Than a Power of Two</h2>
+  <p data-pid="c1db4f">Claire tests 127 = 2⁷ − 1. She starts at 4, squares and takes away 2 on the clock of 127, five times, and reaches 0, so 127 is prime. For 2047 = 2¹¹ − 1 the value s₉ is 1736, not 0, and 2047 = 23 · 89.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s run for 127">
+4,\ 14,\ 194 \equiv 67,\ 67^2 - 2 \equiv 42 @@ s₀ to s₃
+42^2 - 2 = 1762 \equiv 111 @@ s₄
+\htmlClass{new}{111^2 - 2 = 12\,319 = 97 \cdot 127 \equiv 0} @@ s₅: prime
+  </pre>
+  <p data-pid="961f2e">Squaring-down technique: <b>for an odd prime p, M = 2ᵖ − 1 is prime exactly when s_(p − 2) ≡ 0 (mod M), where s₀ = 4 and each next s is the last one squared, less 2.</b> Why the 0 proves it: let ω = 2 + √3 and ω̄ = 2 − √3, numbers of 43q5’s kind with ωω̄ = 1, so sᵢ = ω^(2ⁱ) + ω̄^(2ⁱ).</p>
+  <pre class="lines" data-k="ember" data-label="this page: if a prime q ≤ √M divided M">
+s_{p-2} \equiv 0 \Rightarrow \omega^{2^{p-1}} \equiv -1 \pmod q @@ multiply by ω^(2^(p − 2))
+\text{order of } \omega = 2^p @@ its square is the first 1
+a + b\sqrt3 \text{ on the clock of } q:\ \text{at most } q^2 - 1 \text{ units} @@ the order is at most the group’s size (19d4)
+\htmlClass{new}{2^p \le q^2 - 1 \lt M \lt 2^p} @@ impossible: M is prime (43p1)
+  </pre>
+  <p data-pid="533d93">The other half, that a prime M always reaches 0, is held in trust here. The test costs p − 2 squarings of numbers of p digits in twos, and that is why the largest prime known, found in 2024, is of this form, with over 41 million digits.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math7.6.1</span><span class="ph understand">understand</span>Why does reaching zero after a run of squarings prove a number one less than a power of two prime, and where in the proof does the size of a group bound an order?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math77">
+  <h2 class="sthead"><span class="stno">43math77</span>A Key Prime Found at Random</h2>
+  <p data-pid="99f7a5">Joy needs two primes of 1024 digits in twos, about 309 decimal digits, for 43o’s lock. She draws random odd numbers of that size, crosses out those with a small prime factor, and runs 43p3’s strong test on the rest. Near N, about one number in ln N is prime (43h2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: how many tries Joy expects">
+\ln 2^{1024} \approx 710 @@ one number in 710 is prime
+\text{odd only: one in } 355 @@ 
+355 \cdot \textstyle\prod_{3 \le p \lt 1000} (1 - \tfrac1p) \approx 355 \cdot 0.162 @@ survivors of the small primes
+\htmlClass{new}{\approx 58 \text{ strong tests, one on average a prime}} @@ most composites fail the first base
+  </pre>
+  <p data-pid="f5680b">The draw must be secret and fresh: two locks that share a prime are both opened by one gcd (43crypt31). Some uses ask more of the prime. If p − 1 is built from small primes, 43crypt35 splits the lock, so p − 1 should hold a large prime. From here on, a <i>half-prime prime</i> is a prime p with (p − 1)/2 also prime; then the units of p have a part-group of prime size (p − 1)/2, as 43r’s shared secret wants.</p>
+  <pre class="lines" data-k="ember" data-label="this page: half-prime primes">
+5, 7, 11, 23, 47, 59, 83, 107 @@ halves less a half: 2, 3, 5, 11, 23, 29, 41, 53
+\text{cross out } p \text{ if } p \text{ or } \tfrac{p - 1}{2} \text{ has a small factor} @@ one sieve for both
+\htmlClass{new}{\text{about } \ln N \text{ times as many tries}} @@ both must be prime; held in trust, as 43now2’s twins
+  </pre>
+  <p data-pid="8b641b">Key-prime technique: <b>to find a prime near N, draw secret random odd numbers of that size, cross out those with a prime factor below a small bound, and run the strong test on the rest; about ln N / 2 odd draws hold one prime, and the sieve cuts the strong tests by the share of numbers with no small factor; a half-prime prime costs about ln N times as many.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math7.7.1</span><span class="ph understand">understand</span>How many random tries should a search for a prime of a given size expect, and why does asking for a prime whose half, less a half, is prime cost more?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math78">
+  <h2 class="sthead"><span class="stno">43math78</span>Moves to Watch Out For</h2>
+  <p data-pid="f5837c">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a block from } A \text{ to } B \text{ needs primes up to } B\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal, but primes up to √B are enough (43math71)
+\textstyle\sum \mu(d)\lfloor x/d \rfloor = \pi(x)\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it counts 1 and the primes above √x: take 1 off and add π(√x) (43math73)
+a^{n-1} \equiv 1 \Rightarrow n \text{ prime}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the order must be n − 1: check a^((n − 1)/q) for every prime q of n − 1 (43math74)
+\text{any base, one power, for } 2^{2^k} + 1\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the base must be a non-square, as 3 is by the square-swap technique (43math75)
+p \text{ composite} \Rightarrow 2^p - 1 \text{ prime}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the run of squarings needs p prime; 2¹¹ − 1 = 23 · 89 shows p prime is not enough either (43math76)
+\text{draw a random prime once, for every lock}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; each lock needs a fresh, secret draw; a shared prime opens both (43math77)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math7.8.1</span><span class="ph understand">understand</span>Which move above takes a single power coming back to one as proof of primality, and what further check does a certificate add?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">43·math7.9.1</span><span class="tagq">do</span>Write a full certificate for a prime of a few digits of your choice, with a certificate for every prime of one less than it, and check each line by square-and-multiply.</div>
+  <div class="chq"><span class="chid">43·math7.9.2</span><span class="tagq">make</span>Make a wheel from the first few primes, say what share of numbers it keeps, and use it with a sieve in blocks to list the primes in a block of your choice.</div>
+  <div class="chq"><span class="chid">43·math7.9.3</span><span class="tagq">converse</span>The full-order technique proves a number prime from an hour of full order. Turn it round: show that every prime has such an hour, and say how many tries at random should find one.</div>
+  <div class="chq"><span class="chid">43·math7.9.4</span><span class="tagq">edge</span>The doubled-power technique uses one fixed base. Find which other small bases would serve, and say why a base that is a square on the clock can never prove anything.</div>
+  <div class="chq"><span class="chid">43·math7.9.5</span><span class="tagq">open</span>Nobody knows whether endlessly many numbers one less than a power of two are prime, nor whether any doubled-power number past the first few is prime. Say what the prime count suggests for each family, and why a suggestion of that kind is not a proof.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r43math6.html">← 43·math6 · how do you find every whole solution?</a><a href="r43math8.html">43·math8 · how do you schedule everyone to meet once? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="c0539a">The wheel is <b>wheel factorization</b>, the block sieve the <b>segmented sieve</b>, and crossing out multiples the <b>sieve of Eratosthenes</b>. The odd-double technique is the <b>sieve of Sundaram</b>, and the form-count technique the <b>sieve of Atkin</b>, after Atkin and Bernstein. The prime-count technique is <b>Legendre’s formula</b> for π(x), φ(x, a) is the <b>partial sieve function</b>, and the split-count technique the <b>Meissel-Lehmer algorithm</b>, sped up by Lagarias, Miller and Odlyzko. The full-order technique is <b>Lucas’s primality test</b>, and a certificate a <b>Pratt certificate</b>, which places PRIMES in the class NP; the part-split technique is the <b>Pocklington test</b>, also <b>Pocklington-Lehmer</b>. Doubled-power numbers are <b>Fermat numbers</b>, and the doubled-power technique is <b>Pépin’s test</b>; the wider family are <b>Proth numbers</b> and the half-power technique <b>Proth’s test</b>. Numbers one less than a power of two are <b>Mersenne numbers</b>, and the squaring-down technique is the <b>Lucas-Lehmer test</b>. A half-prime prime is a <b>safe prime</b>, its half less a half a <b>Sophie Germain prime</b>; a prime with large prime factors in p − 1 and p + 1 is a <b>strong prime</b>. Finding key primes is <b>generation of primes</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="a4a17e">Eratosthenes crossed out multiples in the third century BC. Adrien-Marie Legendre counted π(x) by over and under in 1808; Ernst Meissel computed π(10⁸) by his method in 1870, and D. H. Lehmer improved it in 1959. S. P. Sundaram published his sieve in 1934, and A. O. L. Atkin and Daniel Bernstein theirs in 2004. Édouard Lucas proved 2¹²⁷ − 1 prime in 1876 and gave the full-order test; Derrick Lehmer completed the squaring-down test in 1930. Henry Pocklington gave the part-split test in 1914, and Vaughan Pratt certificates in 1975. Théophile Pépin gave his test in 1877, and François Proth his in 1878. Pierre de Fermat guessed in 1640 that all doubled-power numbers are prime; Leonhard Euler found 641 in 2³² + 1 in 1732. The lock of 43o was published in 1977. In 2024 the Great Internet Mersenne Prime Search found 2¹³⁶ ²⁷⁹ ⁸⁴¹ − 1 prime, with over 41 million digits.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

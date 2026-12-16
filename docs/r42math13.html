@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·math13 · When Does Taking the Best Next Step Win?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42math12.html">← 42·math12 what can you count in a web of links?</a><a href="r42math14.html">next: 42·math14 which puzzles become easy as dots and lines? →</a></p>
+  <div class="tags"><span class="tag vcls">combinatorics and counting</span><span class="tag math">42·math13 · mathematics</span></div>
+  <h1>When Does Taking the Best Next Step Win?</h1>
+  <p data-pid="2e6f99">When does taking the best next step win? 42m3 took the cheapest link that closes no loop, again and again, and got a cheapest spanning tree; the same greed on a pairing of workers to jobs can miss the best pairing. This page names the one rule that makes greed safe, an exchange rule shared by loop-free sets of links and by 27b’s free lists of vectors, and proves that greed is right for every set of values exactly when that rule holds. It then finds the largest set allowed by two such rule books at once, which takes in 42e’s matchings, splits the links of a graph into separate spanning trees, and shows that where the rule fails but returns diminish, greed still gets within about 63% of the best.</p>
+  <p class="gesture" data-pid="6fa3f1">Ask of a family of allowed sets: if one allowed set is bigger than another, can the smaller always borrow a member of the bigger and stay allowed? If yes, greed is safe. If two rule books must both be obeyed, grow the set along shortest paths of swaps. If neither holds but each new pick adds less to a bigger set, greed closes a fixed share of the gap with every pick.</p>
+</header>
+
+<section class="class step" data-step="42math131">
+  <h2 class="sthead"><span class="stno">42math131</span>The Exchange Rule</h2>
+  <p data-pid="588469">Terry plans water pipes between four farms a, b, c and d. The pipes he may lay are ab, bc, cd, da and ac, and a set of pipes is allowed when it closes no loop. Any part of an allowed set is allowed too. Take A = {ab} and B = {bc, cd}: A has fewer pipes, and A with bc added is still loop-free.</p>
+  <p data-pid="788369">That is no accident. A loop-free set of k links on n dots splits the dots into n − k pieces (42b1). B, with more links, has fewer pieces, so some link of B joins two different pieces of A, and adding it closes no loop. 27b2’s exchange technique gives the same for free lists of vectors.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s pipes">
+A = \{ab\}:\ \text{pieces } \{a, b\}, \{c\}, \{d\} @@ 4 − 1 = 3
+B = \{bc, cd\}:\ \text{pieces } \{a\}, \{b, c, d\} @@ 4 − 2 = 2
+\htmlClass{new}{bc \text{ joins two pieces of } A} @@ A + bc is loop-free
+  </pre>
+  <p data-pid="842ea5">From here on, an <i>exchange system</i> is a finite set with a family of allowed parts such that the empty part is allowed, every part of an allowed part is allowed, and the exchange rule holds. Exchange technique: <b>if A and B are allowed and A has fewer members than B, some member of B outside A can be added to A and keep it allowed.</b> Loop-free sets of links pass, and so do free lists of vectors.</p>
+  <p data-pid="5db525">Matchings do not. On the path a, b, c, d, the matching {bc} is smaller than {ab, cd}, yet neither ab nor cd can join it, since each shares a dot with bc. So the sets of links that are matchings, though closed under taking parts, are not an exchange system.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math13.1.1</span><span class="ph understand">understand</span>What does the exchange rule ask of a family of allowed sets, and why do loop-free sets of links pass it while matchings fail?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math132">
+  <h2 class="sthead"><span class="stno">42math132</span>Greed Is Right Exactly When Exchange Holds</h2>
+  <p data-pid="05044e">Terry’s pipes carry values: ac 6, ab 5, bc 4, cd 3, da 2. He takes the most valuable pipe that keeps his set loop-free, again and again: ac, then ab, skips bc, which closes a, b, c, then takes cd. His total is 14, and no spanning tree beats it, as 42m3’s cheapest-across technique, turned round, promises.</p>
+  <pre class="lines" data-k="ember" data-label="this page: greed on two families">
+\text{pipes: } ac\ 6,\ ab\ 5,\ cd\ 3 = 14 @@ best
+\text{path } a, b, c, d:\ ab\ 2,\ bc\ 3,\ cd\ 2 @@ values on a matching
+\text{greed: } bc = 3,\ \text{then stuck} @@ 
+\htmlClass{new}{\text{best: } ab + cd = 4} @@ greed loses
+  </pre>
+  <p data-pid="63c242">Greed-exchange technique: <b>on a family of allowed sets closed under taking parts, taking the most valuable member that keeps the set allowed, until none does, gives the most valuable allowed set for every choice of values at least 0 exactly when the exchange rule holds.</b></p>
+  <p data-pid="5ed0c7">If exchange holds: list greed’s picks g₁, g₂, … and any allowed set’s members b₁, b₂, …, each from most valuable down. Suppose bᵢ is worth more than gᵢ, at the first such i. The set {g₁, …, gᵢ₋₁} is smaller than {b₁, …, bᵢ}, so exchange adds some bⱼ worth at least bᵢ; greed met bⱼ before gᵢ, when its set was part of {g₁, …, gᵢ₋₁}, and would have taken it. So each gᵢ is worth at least bᵢ. Nor can B have more members than greed’s set, or exchange would let greed go on. So greed’s total is at least B’s.</p>
+  <p data-pid="f371ef">If exchange fails for some A smaller than B: give each member of A the value 1 plus a little, each member of B outside A the value 1, and all else 0. Greed takes all of A first and then can add nothing from B, so it ends below B’s total, which is at least one more than A’s size. The matching on the path is this case.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math13.2.1</span><span class="ph understand">understand</span>Why does the exchange rule make greed give the most valuable allowed set, and how do values chosen for a failing pair show greed going wrong?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math133">
+  <h2 class="sthead"><span class="stno">42math133</span>Two Rule Books at Once</h2>
+  <p data-pid="561a10">Claire must give three helpers, Terry, Mike and Jean, one job each from painting, digging and cooking. Terry can paint or dig, Mike can only paint, and Jean can dig or cook. A set of helper-job links is a matching (42e1) when it obeys two rule books: no helper twice, and no job twice. Each book alone is an exchange system; together they are not, as footing 1 showed.</p>
+  <p data-pid="310896">Greed takes Terry to paint and Jean to dig, and Mike is stuck. Draw a swap graph on the links. An arrow runs from a link outside the set to a link inside when swapping them keeps the job book; from a link inside to one outside when swapping them keeps the helper book. Starts are outside links the helper book would accept as they are; ends are outside links the job book would accept as they are.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one growing path">
+\text{start: Mike paint} @@ Mike is free
+\to \text{Terry paint} \to \text{Terry dig} @@ paint freed, then Terry
+\to \text{Jean dig} \to \text{Jean cook} @@ dig freed, then Jean
+\text{end: cooking is free} @@ 
+\htmlClass{new}{\text{Mike paint, Terry dig, Jean cook}} @@ swap along the path: one more
+  </pre>
+  <p data-pid="2b23c5">Two-books technique: <b>to find the largest set allowed by two exchange systems on the same members, start from the empty set and swap along a shortest path from a start to an end of the swap graph, which adds one member; when no such path exists the set is largest, and its size then equals the least, over every split of the members into S and the rest, of the largest allowed part of S in the first book plus the largest allowed part of the rest in the second.</b></p>
+  <p data-pid="aba88c">For helpers and jobs the path is 42e3’s growing path, and the least over splits is 42e4’s fewest dots in a cover. The path must be a shortest one: a longer path can swap in two links that one book would refuse together. The proof that the stopped set is largest is longer and not on this page; the same two books handle any pair of exchange systems, not only matchings.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math13.3.1</span><span class="ph understand">understand</span>How does a shortest path of swaps grow a set allowed by two rule books at once, and how does it reduce to the growing path of a matching?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math134">
+  <h2 class="sthead"><span class="stno">42math134</span>Splitting the Links Into Spanning Trees</h2>
+  <p data-pid="8bfe5f">Randy links four towns with a road between every pair, six roads in all. He wants to split them into two networks, each reaching every town with no loop, so that each town stays linked to the others if one whole network is shut. The path 1, 2, 3, 4 and the remaining roads 13, 14 and 24 do it.</p>
+  <p data-pid="27a463">Split it as a two-books question: give each road two copies, one red and one blue. Book one allows a set when its red copies are loop-free and its blue copies are loop-free; book two allows at most one copy of each road. A set allowed by both, as large as the roads, is a split. Book one is an exchange system, since each colour’s part is.</p>
+  <pre class="lines" data-k="ember" data-label="this page: when the roads can be split">
+k \text{ trees on } n \text{ towns need } k(n - 1) \text{ roads} @@ 
+4 \text{ towns, all pairs}:\ 6 = 2 \cdot 3 @@ just enough
+\text{a cycle of four and one chord}:\ 5 < 6 @@ too few
+\htmlClass{new}{\ge k(p - 1) \text{ roads across } p \text{ groups}} @@ for every split of the towns
+  </pre>
+  <p data-pid="114bbd">Tree-split technique: <b>the links of a graph hold k spanning trees with no link shared exactly when, for every split of the dots into p groups, at least k(p − 1) links run between groups; and the links split into k loop-free sets exactly when every set of m dots has at most k(m − 1) links among them.</b> Each count is clearly needed: every tree must cross each split at least p − 1 times to join the groups, and a loop-free set on m dots has at most m − 1 links. That the counts are enough comes from the two-books technique.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math13.4.1</span><span class="ph understand">understand</span>When can the links of a graph be split into several spanning trees that share no link, and why is the count across every split of the dots needed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math135">
+  <h2 class="sthead"><span class="stno">42math135</span>Diminishing Returns and the 63% Floor</h2>
+  <p data-pid="0d87d0">Sarah may place two rain gauges, and each spot she could use covers some of six fields. Spot A covers fields 1, 2, 3, 4; spot B covers 1, 2, 5; spot C covers 3, 4, 6. Greed takes A, which covers most, then B or C, which each add one more: 5 fields. B and C together cover all 6.</p>
+  <p data-pid="86cdaf">The allowed sets, any two spots, do obey the exchange rule; it is the score that is not a sum of values, since a field covered twice counts once, and so greed misses. But it does not miss by much. A spot adds fewer new fields to a bigger set of spots, since more of its fields are covered already. From here on, a score of sets has <i>diminishing returns</i> when adding a member to a set adds no more than adding it to any part of that set, and never lowers the score.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why greed closes a share of the gap">
+\text{best } k \text{ spots add} \ge \text{best} - f(S) @@ together, to the set S so far
+\text{one of them adds} \ge \tfrac1k(\text{best} - f(S)) @@ singly they add at least as much
+\text{gap after a pick} \le (1 - \tfrac1k)\,\text{gap} @@ greed adds at least that
+\text{gap after } k \text{ picks} \le (1 - \tfrac1k)^k\,\text{best} @@ 
+\htmlClass{new}{\le e^{-1}\,\text{best} \approx 0.37\,\text{best}} @@ (1 − 1/k)ᵏ rises to 1/e (22j)
+  </pre>
+  <p data-pid="365eda">Sarah’s case: k = 2 and greed got 5 of 6, above the floor of 1 − ¼ = ¾. Diminishing-returns technique: <b>if a score never falls and each member adds less to a bigger set, picking k members greedily, each time the one that raises the score most, gets at least 1 − (1 − 1/k)ᵏ of the best score with k members, and so more than 1 − 1/e, about 63%, for every k.</b></p>
+  <p data-pid="2fafb2">The proof is the four rows above, with 22j’s many-small-chances technique at the end, since (1 − 1/k)ᵏ climbs toward 1/e and stays below it. For covering fields no fast method can promise more than 1 − 1/e of the best unless every quickly checked question is quickly answered (41h).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math13.5.1</span><span class="ph understand">understand</span>Why does greed close a fixed share of the gap with each pick when returns diminish, and what share of the best does that guarantee?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math136">
+  <h2 class="sthead"><span class="stno">42math136</span>Moves to Watch Out For</h2>
+  <p data-pid="2316f8">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{closed under parts, so greed is right}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; greed also needs the exchange rule; matchings are closed under parts and fail (42math132)
+\text{two exchange systems, so their common sets are one}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; matchings are common to two and fail the exchange rule (42math131)
+\text{any path of swaps will grow the set}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; it must be a shortest path, or a book may refuse the result (42math133)
+\text{enough links in all, so the trees split}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the count must hold across every split of the dots (42math134)
+\text{greed got } 63\% \text{ here, so it does everywhere}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the floor needs a score that never falls and diminishing returns (42math135)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math13.6.1</span><span class="ph understand">understand</span>Which move above trusts greed because the allowed sets are closed under taking parts, and what rule is missing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·math13.7.1</span><span class="tagq">do</span>Run greed on a small graph with values on its links, keeping the chosen links loop-free, and check by listing every spanning tree that greed’s total is the best.</div>
+  <div class="chq"><span class="chid">42·math13.7.2</span><span class="tagq">make</span>Make a family of allowed sets, closed under taking parts, that fails the exchange rule, and choose values on which greed loses.</div>
+  <div class="chq"><span class="chid">42·math13.7.3</span><span class="tagq">converse</span>Greed is right for every choice of values when the exchange rule holds. Decide whether greed can be right for one particular choice of values in a family that fails the rule, and give an example or a reason.</div>
+  <div class="chq"><span class="chid">42·math13.7.4</span><span class="tagq">edge</span>Say what the diminishing-returns floor promises when only one member may be picked, and why greed is then exactly best.</div>
+  <div class="chq"><span class="chid">42·math13.7.5</span><span class="tagq">open</span>For three rule books at once no fast method is known to find the largest common set. Say why the swap graph of two books does not carry over, and what a third book adds.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42math12.html">← 42·math12 · what can you count in a web of links?</a><a href="r42math14.html">42·math14 · which puzzles become easy as dots and lines? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="b10de4">An exchange system is a <b>matroid</b>, its allowed sets <b>independent sets</b>, and the exchange rule the <b>augmentation property</b>; loop-free sets of links make the <b>graphic matroid</b>, free lists of vectors the <b>linear matroid</b>, and the books “no helper twice” and “no job twice” are <b>partition matroids</b>. The greed-exchange technique is the <b>Rado-Edmonds</b> characterisation of the <b>greedy algorithm</b>. The two-books technique is <b>matroid intersection</b>, its swap graph the <b>exchange graph</b>, and its least over splits <b>Edmonds’ matroid intersection</b> min-max formula; splitting into allowed sets is <b>matroid partitioning</b>, the tree-split counts the <b>Nash-Williams and Tutte</b> tree packing result and <b>Nash-Williams’ arboricity</b> formula. A score with diminishing returns is a <b>monotone submodular function</b>, and the floor is the <b>(1 − 1/e) approximation</b> for the <b>maximum coverage problem</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="da35be">Hassler Whitney defined matroids in 1935. Richard Rado in 1957, David Gale in 1968 and Jack Edmonds in 1971 showed that greed works exactly on them; Otakar Borůvka had used greed for the cheapest tree in 1926. Edmonds gave matroid intersection in 1970. Crispin Nash-Williams and William Tutte found the tree-packing counts independently in 1961, and Nash-Williams the forest count in 1964. George Nemhauser, Laurence Wolsey and Marshall Fisher proved the 1 − 1/e floor in 1978, and Uriel Feige showed in 1998 that for covering no fast method does better unless P = NP.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·chem3 · Can a Molecule Be Treated as Dots and Lines?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42chem11.html">← 42·chem11 what does a metal catalyst do that heat cannot?</a><a href="r42chem4.html">next: 42·chem4 how does a carbonyl grow a new carbon bond? →</a></p>
+  <div class="tags"><span class="tag vcls">organic chemistry</span><span class="tag chem">42·chem3 · chemistry</span></div>
+  <h1>Can a Molecule Be Treated as Dots and Lines?</h1>
+  <p data-pid="af83ef">Can a molecule be treated as dots and lines? 42·chem drew a molecule as a graph and counted the kinds. Here the graph does five more jobs. Walked from atom to atom, it becomes one line of letters that a notebook or a computer can store, and a rule that reads only the graph picks one walk as the agreed name. Broken into a list of small pieces, it lets two flavour molecules be scored for how alike they are. Folded onto one cell of a crystal, with every link marked by the cell it reaches, a finite graph holds a whole framework, and its rings tell frameworks apart. Counted as ties against freedoms, it says when a glass turns stiff and why a ceramic can shrink as it warms. And drawn as the forms an enzyme passes through, its trees give the enzyme’s steady rate without solving a single equation by hand.</p>
+  <p class="gesture" data-pid="5ed644">Keep only who is joined to whom, then count. A walk that uses a spanning tree writes the graph as a string; a list of pieces scores likeness; a shift on each link folds a crystal onto one cell; ties against freedoms decide stiffness; trees pointing into a dot give its share.</p>
+</header>
+
+<section class="class step" data-step="42chem31">
+  <h2 class="sthead"><span class="stno">42chem31</span>A Molecule Written as One Line</h2>
+  <p data-pid="5119dc">Mike keeps a notebook of flavour molecules and wants to type each one on a single line, with no drawing. He writes the heavy atoms in the order he meets them, walking along the bonds, and leaves the hydrogens out: each carbon is filled up to four links, each oxygen to two (42chem1).</p>
+  <p data-pid="c20b2f">From here on, a <i>walk string</i> is such a line. A side branch goes in brackets, right after the atom it hangs from. A double bond is written “=”. When the walk comes back to an atom it has already written, along a link it has not used, both ends of that link get the same digit.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s notebook">
+\text{CCO} @@ ethanol: carbon, carbon, oxygen
+\text{CC(=O)O} @@ vinegar’s acid: a branch in brackets
+\text{CCOC(C)=O} @@ ethyl acetate, a fruity solvent
+\htmlClass{new}{\text{C1=CC=CC=C1}} @@ benzene: the two 1s close the ring
+  </pre>
+  <p data-pid="9374be">Walk-string technique: <b>walk the molecule’s graph from any atom, each time to a neighbour not yet written and back when stuck; write each atom as it is reached, a bracket round each side branch, a sign for each double bond, and one matching digit at both ends of each link the walk never stepped along; the hydrogens are left to fill the gaps.</b></p>
+  <p data-pid="3003f9">The links the walk steps along reach every atom without a cycle, so they are a spanning tree (42b3). A tree on V atoms has V − 1 links (42b2), so the links left over, each marked by one pair of digits, number E − V + 1: one pair for each ring. The string is read back by the same walk, so nothing is lost.</p>
+<div class="eqline c6" data-tex="\text{digit pairs} = E - (V - 1) = \text{rings}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·chem3.1.1</span><span class="ph understand">understand</span>How does a walk over a molecule’s graph become one line of letters, and why does every pair of matching digits stand for one ring?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42chem32">
+  <h2 class="sthead"><span class="stno">42chem32</span>One Agreed String</h2>
+  <p data-pid="7a0419">Mike’s walk for ethyl acetate started at one end. Started at the other end, or at the middle, it gives other strings for the same graph. Two notebooks that file one molecule under two strings will never find it twice.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one molecule, several walks">
+\text{CCOC(C)=O} @@ from the ethyl end
+\text{CC(=O)OCC} @@ from the acetyl end
+\text{O=C(C)OCC} @@ from the double-bonded oxygen
+\htmlClass{new}{\text{one graph, many strings}} @@ pick one by a rule
+  </pre>
+  <p data-pid="ac7249">Number the heavy atoms a to f along CC(=O)OCC: a and b are the acetyl carbons, c the double-bonded oxygen, d the other oxygen, e and f the ethyl carbons. Start each atom with its count of heavy neighbours, then replace each count by the sum of its neighbours’ counts, and repeat while the number of different values still rises.</p>
+  <pre class="lines" data-k="ember" data-label="this page: ranking the atoms">
+a\,1,\ b\,3,\ c\,1,\ d\,2,\ e\,2,\ f\,1 @@ neighbour counts: three values
+a\,3,\ b\,4,\ c\,3,\ d\,5,\ e\,3,\ f\,2 @@ neighbours’ counts added: four
+a\,4,\ b\,11,\ c\,4,\ d\,7,\ e\,7,\ f\,3 @@ again: still four, so stop
+\text{start at } f,\ \text{the least} @@ then e, d, b
+\htmlClass{new}{\text{at } b:\ a \text{ before } c \Rightarrow \text{CCOC(C)=O}} @@ a tie, carbon before oxygen
+  </pre>
+  <p data-pid="cbd105">Agreed-string technique: <b>rank the atoms by a rule that reads only the graph, refining each atom’s count by its neighbours’ until the number of different ranks stops rising, breaking ties by element and then by trying each choice and keeping the string that comes first in dictionary order; walk from the lowest rank, taking lower ranks first; every drawing of one molecule then gives one string, so two molecules are the same exactly when their agreed strings match.</b> It is 19chem2’s rule that a name is one chosen member of its class.</p>
+  <p data-pid="e14358">A second agreed name is built in layers: the formula first, then the links between atoms numbered by rank, then where the hydrogens sit. A long name can be squeezed to a short fixed-length code for searching, at the small risk that two names share a code.</p>
+  <pre class="lines" data-k="ember" data-label="this page: ethanol in layers">
+\text{C2H6O} @@ formula
+\text{c1-2-3} @@ links: atom 1 to 2 to 3
+\text{h3H,2H2,1H3} @@ one hydrogen on 3, two on 2, three on 1
+\htmlClass{new}{\text{InChI=1S/C2H6O/c1-2-3/h3H,2H2,1H3}} @@ the layers joined
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·chem3.2.1</span><span class="ph understand">understand</span>Why does one molecule have many walk strings, and how does a rule that reads only the graph pick one of them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42chem33">
+  <h2 class="sthead"><span class="stno">42chem33</span>Alike by Shared Pieces</h2>
+  <p data-pid="14e97f">Joy blends flavours and wants to know which molecules on her shelf are near vanillin, the molecule that tastes of vanilla. She lists the pieces each one holds: a ring of six, an aldehyde group CHO on the ring, an OH on the ring, an oxygen joining the ring to a carbon, a CH₃ group, a CH₂ group.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s shelf">
+\text{vanillin: ring, CHO, OH, ring-O-C, CH}_3 @@ five pieces
+\text{ethyl vanillin: those five and CH}_2 @@ six pieces
+\text{shared } 5,\ \text{together } 6:\ \tfrac56 \approx 0.83 @@ shared over together
+\htmlClass{new}{\text{benzaldehyde: ring, CHO}:\ \tfrac25 = 0.4} @@ against vanillin
+  </pre>
+  <p data-pid="66a23c">From here on, a molecule’s <i>piece list</i> is the set of pieces from a fixed menu that its graph holds. The pieces two molecules share are the common members of their lists (2g8); the pieces either holds are the merge (2g5). Likeness technique: <b>score two molecules by the number of pieces they share over the number either holds; the score is 1 exactly when the lists agree and 0 when they share nothing.</b> It is a ratio of two counts (5j1), so it does not grow just because both molecules are large.</p>
+<div class="eqline c6" data-tex="\text{score} = \dfrac{|A \cap B|}{|A \cup B|}"></div>
+  <p data-pid="235904">Real menus are not chosen by hand. A program lists every path of up to a few links, or every atom with its neighbours out to a few steps, and folds each piece into one place of a fixed row of bits. Folding can put two pieces in one place, which nudges scores up a little. One less the score behaves as a distance: it is 0 only for equal lists, and going through a third molecule is never shorter.</p>
+  <p data-pid="e2a247">A list forgets how its pieces are joined. Swap the OH and the O-CH₃ on vanillin’s ring and the list is the same, so the score is 1, yet the graph differs and the agreed string (42chem32) tells them apart. A high score says “look here first”, not “the same”.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·chem3.3.1</span><span class="ph understand">understand</span>How is the likeness of two molecules scored from their piece lists, and what does a perfect score fail to show?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42chem34">
+  <h2 class="sthead"><span class="stno">42chem34</span>A Crystal Folded Onto One Cell</h2>
+  <p data-pid="d050c0">A sheet of graphite, the grey of a pencil line, is carbon atoms each joined to three others in a honeycomb of six-sided rings, repeating without end. Cut the sheet into equal tiles, each a slanted four-sided cell. Every cell holds two carbons, call them A and B, and looks exactly like every other.</p>
+  <p data-pid="1fc35e">From here on, a <i>cell graph</i> has one dot for each atom of one cell, and a link for each bond, marked with its <i>shift</i>: how many cells along each edge of the cell the bond’s far end lies. Read a link the other way and its shift changes sign.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the graphite sheet">
+\text{dots: } A,\ B @@ two carbons per cell
+A \to B:\ (0, 0),\ (1, 0),\ (0, 1) @@ three links, three shifts
+\text{each dot: three links} @@ as in the sheet
+\htmlClass{new}{\text{two dots, three marked links: the whole sheet}} @@ copied to every cell
+  </pre>
+  <p data-pid="d42fe1">Cell-graph technique: <b>a crystal framework is given exactly by a finite graph of the atoms in one cell whose links carry shifts; the framework comes back by placing a copy of every dot in every cell and joining u in cell c to v in cell c plus the shift.</b> Diamond, the other carbon crystal, has the same two dots and four links, shifts (0, 0, 0), (1, 0, 0), (0, 1, 0) and (0, 0, 1) in a cell with three edges.</p>
+  <pre class="lines" data-k="ember" data-label="this page: diamond">
+A \to B:\ \mathbf 0,\ \mathbf e_1,\ \mathbf e_2,\ \mathbf e_3 @@ four links: four neighbours
+\text{shifts reach three directions} @@ a solid, not a sheet
+\htmlClass{new}{\text{the cell graph: two dots, four links}} @@ graphite’s has three
+  </pre>
+  <p data-pid="8e9346">The cell graph alone forgets the shifts: graphite’s and diamond’s are both two dots joined several times. The shifts carry the crystal. Another choice of cell gives another cell graph for the same framework, so what tells frameworks apart must be read from the shifts in a way the choice of cell does not change.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·chem3.4.1</span><span class="ph understand">understand</span>How does a finite graph with marked links describe a framework that repeats without end, and what is lost if the marks are dropped?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42chem35">
+  <h2 class="sthead"><span class="stno">42chem35</span>Rings and the Pattern at Each Corner</h2>
+  <p data-pid="7f34d6">Walk round the graphite cell graph and come back to A. Add the shifts of the links walked, each with its sign. If they add to zero the walk came back to the same carbon of the sheet: it went round a ring. If not, it reached a copy of A in another cell.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the graphite ring">
+(0,0) - (1,0) + (0,1) @@ A to B, back to A, to B
+\quad - (0,0) + (1,0) - (0,1) = (0, 0) @@ six links, home
+a - b + c - d = 0 \Rightarrow a + c = b + d @@ a ring of four
+\htmlClass{new}{\{a, c\} = \{b, d\}:\ \text{a step straight back}} @@ no sum of two shifts repeats
+  </pre>
+  <p data-pid="548183">Ring technique: <b>a closed walk in the cell graph, with no step straight back, is a ring of the crystal exactly when its shifts, signed by direction, add to zero; the shortest such walks give the crystal’s smallest rings.</b> In graphite the three shifts have no two sums alike, so a walk of four that closes must step straight back: the smallest ring has six links.</p>
+  <p data-pid="9a5460">From here on, the <i>corner pattern</i> of an atom lists, for each pair of its links, the size of the smallest ring through both, with how many such rings as a small number below. Graphite’s three pairs each lie on one ring of six. Diamond’s six pairs each lie on two. A third carbon net, three links at each atom, each pair on five rings of ten, is found among the silicon atoms of strontium silicide; its rings twist one way, so it has a mirror twin.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three corner patterns">
+6 \cdot 6 \cdot 6 @@ graphite sheet
+6_2 \cdot 6_2 \cdot 6_2 \cdot 6_2 \cdot 6_2 \cdot 6_2 @@ diamond
+\htmlClass{new}{10_5 \cdot 10_5 \cdot 10_5} @@ the twisting net
+  </pre>
+  <p data-pid="f1f672">Corner technique: <b>read the corner pattern of every atom from the cell graph; it does not depend on the choice of cell, so two frameworks with different patterns are different frameworks.</b> The converse fails: rare pairs of frameworks share a pattern. Turned round, listing small cell graphs with their shifts, one after another, yields candidate frameworks that nobody has made, and chemists search those lists for new porous crystals of silicon and oxygen.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·chem3.5.1</span><span class="ph understand">understand</span>When is a closed walk in a cell graph a ring of the crystal, and why can the corner pattern tell two frameworks apart when the cell graph cannot?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42chem36">
+  <h2 class="sthead"><span class="stno">42chem36</span>Ties Against Freedoms in a Glass</h2>
+  <p data-pid="3c024e">Claire melts selenium with a little germanium to make a glass that lets infrared light through, for lenses. Selenium makes two links, germanium four. With little germanium the glass is soft and floppy; with more it turns stiff, and its properties change sharply near one mixture.</p>
+  <p data-pid="4885ac">Each atom can move three ways in space. 42math12’s frame of strips counted freedoms against fixed lengths (42math125). In a glass the angles between an atom’s links are held stiff too. An atom with r links, r at least two, points them in r directions; each direction takes two numbers, and turning the whole star takes three, so its angles fix 2r − 3 things. Each link’s length is shared by its two atoms.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one atom’s count">
+\text{lengths: } \tfrac r2 \text{ per atom} @@ each link shared by two
+\text{angles: } 2r - 3 \text{ per atom} @@ r directions, less a turn
+3 - \tfrac r2 - (2r - 3) = 6 - \tfrac{5r}{2} @@ freedoms left
+\htmlClass{new}{6 - \tfrac52 \bar r = 0 \iff \bar r = 2.4} @@ averaged over the atoms
+  </pre>
+  <p data-pid="c9efd6">Stiffness-count technique: <b>in a network whose atoms hold their link lengths and angles, the freedoms left per atom are 6 − 5r̄/2, where r̄ is the average number of links per atom; below r̄ = 2.4 the network has motions to spare and is floppy, above it every motion is tied and it is stiff.</b> The ties are added, so only the average of r matters.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s glasses">
+\bar r = 4x + 2(1 - x) = 2 + 2x @@ x: the germanium share
+2 + 2x = 2.4 \iff x = 0.2 @@ one atom in five
+\htmlClass{new}{\text{As}_2\text{Se}_3:\ \tfrac{2 \cdot 3 + 3 \cdot 2}{5} = 2.4} @@ arsenic makes three links
+  </pre>
+  <p data-pid="5a4abb">Measured glasses of germanium and selenium change their stiffness and how they flow near one germanium atom in five, as the count says. The count is a mean: real glasses show a narrow band of mixtures round 2.4, not a single point, where the network is stiff yet free of strain. An atom with one link fixes no angle and is left out of the count.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·chem3.6.1</span><span class="ph understand">understand</span>How do lengths and angles counted against freedoms give the average number of links at which a glass turns stiff?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42chem37">
+  <h2 class="sthead"><span class="stno">42chem37</span>Stiff Units That Rock Together</h2>
+  <p data-pid="a3623c">Zirconium tungstate is a ceramic that shrinks as it warms, over a wide range of temperatures. It is built of small stiff units, metal atoms each in a cage of oxygens, joined where two units share a corner oxygen. Quartz is built the same way, of four-cornered units of silicon and oxygen, every corner shared by two units.</p>
+  <p data-pid="e1c162">From here on, a <i>stiff unit</i> is a group of atoms that keeps its shape. It moves as one solid body: three slides and three turns. Two units sharing a corner must keep their copies of that corner together, three ties.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four-cornered units">
+\text{freedoms: } 3 + 3 = 6 @@ three slides, three turns
+\text{ties: } \tfrac{4 \cdot 3}{2} = 6 @@ four corners, each shared by two
+\htmlClass{new}{6 - 6 = 0} @@ balanced
+  </pre>
+  <p data-pid="f5e3e1">Unit-count technique: <b>count each stiff unit’s six freedoms against three ties for each shared corner, halved since two units share it; when ties and freedoms balance or nearly so, the symmetry of the framework lets some motions through in which every unit turns and none bends.</b> A count of zero spare means no room to give away, not no motion: in a symmetric framework some ties repeat others, and each repeat frees a motion.</p>
+  <pre class="lines" data-k="ember" data-label="this page: six-cornered units">
+\text{ties: } \tfrac{6 \cdot 3}{2} = 9 > 6 @@ over-tied by the count
+\htmlClass{new}{\text{yet the units can still tilt together}} @@ symmetry repeats ties
+  </pre>
+  <p data-pid="d48e7d">In such a motion the units rock as warmth shakes them and pull their shared corners in, so the framework’s cell shrinks while no bond grows shorter. That is the shrinking ceramic. The same rocking, frozen in one tilt as quartz cools, marks the change between its two forms.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·chem3.7.1</span><span class="ph understand">understand</span>How are a stiff unit’s freedoms counted against the ties at its shared corners, and why can a framework move even when the counts balance?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42chem38">
+  <h2 class="sthead"><span class="stno">42chem38</span>An Enzyme’s Rate From Its Trees</h2>
+  <p data-pid="1c16d6">Syrup makers turn glucose into fructose, which tastes sweeter, with an enzyme fixed in a column. The enzyme E holds glucose S as ES, turns it into held fructose EP, and lets it go; every step also runs back. Sarah wants the rate with every form held steady (24then3), as 24·chem did for two forms (24chem3).</p>
+  <p data-pid="e595c1">Draw the forms as dots and each step as an arrow marked with its weight, the rate constant times any sugar it takes in: E to ES is k₁s, ES to E is k₋₁, and so on round the triangle. From here on, as in 42math43, a <i>tree into</i> a form picks one arrow out of every other form so that following the picks always reaches it. A tree’s weight is the product of its arrows’ weights.</p>
+  <pre class="lines" data-k="ember" data-label="this page: trees into each form">
+E:\ k_{-1}k_3 + k_2k_3 + k_{-1}k_{-2} @@ three trees
+ES:\ k_1s\,k_{-2} + k_1s\,k_3 + k_{-2}k_{-3}p @@ 
+EP:\ k_1s\,k_2 + k_2k_{-3}p + k_{-1}k_{-3}p @@ 
+v = k_3[EP] - k_{-3}p\,[E] @@ fructose let go, less caught
+\htmlClass{new}{v = e_0\,\dfrac{k_1k_2k_3\,s - k_{-1}k_{-2}k_{-3}\,p}{D}} @@ D: all nine trees
+  </pre>
+  <p data-pid="e8895e">Tree-rate technique: <b>with every form of the enzyme held steady, each form’s share of the enzyme is the total weight of the trees into it, over the total for all forms.</b> Holding steady says each form is made as fast as it is used, one linear equation per form; 42math4’s struck grid, with weights in place of ones, solves them, and its terms are the trees (42math41, 42math43).</p>
+  <p data-pid="28f4e9">Round a single loop the terms that run both ways cancel, and the rate is the product of the forward weights less the product of the backward ones, over D. It is zero when p over s is k₁k₂k₃ over k₋₁k₋₂k₋₃: the column can bring the syrup only to that balance, about half fructose, however long it runs. With two forms the trees are single arrows, and 24chem3’s bottom line, k₋₁ + k₂ + k₁s + k₋₂p, comes back. With four forms in a square and one diagonal step there are eight trees into each form, the count 42math41 found for Joy’s paths.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·chem3.8.1</span><span class="ph understand">understand</span>How do the trees pointing into each form of an enzyme give that form’s share, and why must the rate vanish at balance?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42chem39">
+  <h2 class="sthead"><span class="stno">42chem39</span>Moves to Watch Out For</h2>
+  <p data-pid="fa0450">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{two strings differ, so two molecules}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; one graph has a walk string for every start; compare agreed strings (42chem32)
+\text{score } 1,\ \text{so the same molecule}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a piece list forgets how its pieces are joined (42chem33)
+\text{a closed walk in the cell graph is a ring}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only when its signed shifts add to zero (42chem35)
+\text{each link fixes one length per atom}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a link is shared by its two atoms: r/2 each (42chem36)
+\text{ties equal freedoms, so nothing moves}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; symmetry repeats ties, and each repeat frees a motion (42chem37)
+\text{a form’s share: the trees out of it}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the trees point into the form (42chem38)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·chem3.9.1</span><span class="ph understand">understand</span>Which move above takes a closed walk in a cell graph for a ring of the crystal, and what check on the shifts catches it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·chem3.10.1</span><span class="tagq">do</span>Write two walk strings for a small ester of your choice, then rank its atoms by neighbours’ counts and write its agreed string.</div>
+  <div class="chq"><span class="chid">42·chem3.10.2</span><span class="tagq">make</span>Make a cell graph with one dot whose links make a flat sheet of squares, and give its corner pattern.</div>
+  <div class="chq"><span class="chid">42·chem3.10.3</span><span class="tagq">converse</span>A ring of the crystal gives a closed walk in the cell graph whose shifts add to zero. Is every such closed walk a ring, and what must be ruled out?</div>
+  <div class="chq"><span class="chid">42·chem3.10.4</span><span class="tagq">edge</span>Count ties against freedoms for a glass in which some atoms carry a single link, and say how the stiffening point moves.</div>
+  <div class="chq"><span class="chid">42·chem3.10.5</span><span class="tagq">open</span>Nobody knows a method that decides, for every pair of graphs and within a fixed power of their size, whether they are one graph drawn twice. Say why an agreed string would decide it, and where ranking atoms by their neighbours’ counts can fail to break a tie.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42chem11.html">← 42·chem11 · what does a metal catalyst do that heat cannot?</a><a href="r42chem4.html">42·chem4 · how does a carbonyl grow a new carbon bond? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="fa8a63">A walk string is a <b>SMILES</b> string, the Simplified Molecular Input Line Entry System; the lowercase letters seen in many strings mark ring atoms of benzene-like rings, written <b>aromatic</b>. The agreed string is <b>canonical SMILES</b>, the ranking by neighbours’ counts is the <b>Morgan algorithm</b> of <b>canonical numbering</b>, and the layered name is the <b>InChI</b>, the International Chemical Identifier, squeezed to the <b>InChIKey</b> by a <b>hash</b>. An earlier line code was <b>Wiswesser line notation</b>. A piece list is a <b>molecular fingerprint</b>; paths give <b>path fingerprints</b>, neighbourhoods give <b>circular</b> or <b>extended connectivity fingerprints</b>, and folding causes <b>bit collisions</b>. The likeness score is the <b>Tanimoto coefficient</b>, the same as the <b>Jaccard index</b>, and one less it the <b>Jaccard distance</b>; the habit of looking near a known molecule is the <b>similar property principle</b> of <b>chemical similarity</b>. A cell graph is the <b>quotient graph</b> of a <b>periodic graph</b>, with <b>voltages</b> or <b>labelled edges</b>; the framework is its <b>net</b>, graphite’s sheet the <b>hcb</b> net and diamond’s the <b>dia</b> net. The corner pattern is the <b>vertex symbol</b>. The twisting net is the <b>Laves graph</b>, the <b>srs</b> net or <b>K4 crystal</b>; the sheet of triangles and hexagons is the <b>trihexagonal tiling</b>, the <b>kagome</b> pattern. Listing cell graphs to find new frameworks is part of <b>crystal structure prediction</b>, and the porous crystals are <b>zeolites</b>. Ties against freedoms is <b>constraint counting</b> in <b>rigidity theory</b>, after <b>Maxwell counting</b>; r̄ is the <b>mean coordination number</b>, the stiffening is the <b>rigidity transition</b> or <b>rigidity percolation</b>, and the narrow band is the <b>intermediate phase</b>. The rocking motions are <b>rigid unit modes</b>, the shrinking is <b>negative thermal expansion</b>, and quartz’s change is the <b>alpha to beta transition</b>. The tree-rate technique is the <b>King and Altman method</b>, a case of the <b>Markov chain tree</b> result and of <b>Kirchhoff’s</b> tree counting; the sweetening enzyme is <b>glucose isomerase</b>, and its product <b>high fructose syrup</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="637d0d">William Wiswesser published his line notation in 1949. Harry Morgan gave his ranking for the Chemical Abstracts Service in 1965. David Weininger described SMILES in 1988, and its agreed form with Arthur and Helen Weininger in 1989. IUPAC and NIST released InChI in 2005. Paul Jaccard used the shared-over-together score for plant lists in 1901; T. T. Tanimoto wrote it for sets of features in 1958. Mark Johnson and Gerald Maggiora set out the similar property principle in 1990. Fritz Laves studied the twisting net in 1932, and Itiro Syôzi named the kagome pattern in 1951. A. F. Wells described crystals as nets in the 1950s to 1970s; Chung, Hahn and Klee gave the vector method of cell graphs in 1984, and Michael O’Keeffe and colleagues set the three-letter names and vertex symbols. James Clerk Maxwell counted ties against freedoms for frames in 1864. James Phillips counted them for glasses in 1979, and Michael Thorpe found the threshold 2.4 as a stiffening in 1983. Martin Dove, Volker Heine and colleagues developed rigid unit modes in the 1990s, and Arthur Sleight’s group reported the shrinking ceramic in 1996. Gustav Kirchhoff counted trees by a determinant in 1847. Edward King and Carl Altman gave the tree method for enzymes in 1956, and Terrell Hill set it out as diagrams in 1966. Glucose isomerase came into syrup making in the 1960s and 1970s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

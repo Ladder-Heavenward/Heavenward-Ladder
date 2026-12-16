@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>40·comp21 · When Do Rewrite Rules Reach the Same Answer?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r40comp20.html">← 40·comp20 how do you keep untrusted input from taking over a system?</a><a href="r40comp22.html">next: 40·comp22 which rule wins on a document tree? →</a></p>
+  <div class="tags"><span class="tag vcls">theory of computing</span><span class="tag comp">40·comp21 · computing</span></div>
+  <h1>When Do Rewrite Rules Reach the Same Answer?</h1>
+  <p data-pid="a0773a">When do rewrite rules reach the same answer? 1f8 simplified a statement by a chain of rewrites chosen by hand, and 37j2 found that two rewrites run in two orders can give two results. This page lets a machine do the choosing. It runs rules one way until none applies, checks every place where two rules overlap so that the order cannot matter, and turns an overlap that fails into a new rule. Then it decides whether some equalities force another by merging classes of equal terms, and keeps a whole class of equal forms at once so as to pick the cheapest.</p>
+  <p class="gesture" data-pid="51ec5c">Point every rule downhill, toward something smaller, and the rewriting must stop. Then the only danger is a fork: two rules that both fit the same piece. Check each fork once, mend the ones that do not close, and the answer no longer depends on the order. Where no rule can point downhill, stop rewriting and keep classes instead.</p>
+</header>
+
+<section class="class step" data-step="40comp211">
+  <h2 class="sthead"><span class="stno">40comp211</span>Rules Run One Way, to a Form That Stops</h2>
+  <p data-pid="ae4464">Joy’s spreadsheet tidies every formula with three rules: adding 0 does nothing, multiplying by 1 does nothing, and multiplying by 0 gives 0. Each rule is a pair of terms (38a1), read left to right, and x stands for any term at all. A rule may be used on any piece of a formula that fits its left side.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one formula, tidied">
+x + 0 \to x,\ \ x \cdot 1 \to x,\ \ x \cdot 0 \to 0 @@ the rules
+(a \cdot 1) + (b \cdot 0) @@ 7 marks
+a + (b \cdot 0) @@ second rule, 5 marks
+a + 0 @@ third rule, 3 marks
+\htmlClass{new}{a} @@ first rule, 1 mark: no rule fits
+  </pre>
+  <p data-pid="c83158">From here on, a <i>rule</i> is a pair of terms written l → r, and a <i>finished form</i> is a term that no rule fits anywhere. Every rule here makes the term shorter, so the count of marks is a falling measure, and by 4l2 and 40e2 every run of rewrites stops at a finished form.</p>
+  <p data-pid="aa3096">Joy wants more than a tidy formula. The rules come from equalities, so two formulas are equal by them when a chain of rewrites, used either way round, joins them. If each formula has only one finished form, she can rewrite both and compare: same finished form, equal; different, not equal.</p>
+  <p data-pid="a6d7a7">Finished-form technique: <b>a set of rules, each pointing from a term to one that is smaller by some whole-number measure, rewrites any term to a finished form in finitely many steps; if each term has only one finished form, two terms are equal by the rules exactly when their finished forms are the same mark for mark.</b> Whether the finished form is the only one is the question of the next footing.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp21.1.1</span><span class="ph understand">understand</span>Why must rewriting stop when every rule makes a term smaller by a whole-number measure, and what more is needed before finished forms can decide equality?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp212">
+  <h2 class="sthead"><span class="stno">40comp212</span>Where Two Rules Overlap</h2>
+  <p data-pid="df90ba">Mike logs the presses of a light switch as a word: a for “on” and b for “off”. Only the last press counts, so he writes two rules: “on, then off” is “off”, and “off, then on” is “on”. Both shorten the word, so rewriting stops.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one word, two orders">
+ab \to b,\ \ ba \to a @@ the rules
+(ab)a \to ba \to a @@ the first rule first
+a(ba) \to aa @@ the second rule first
+\htmlClass{new}{a \ne aa} @@ two finished forms
+  </pre>
+  <p data-pid="76889a">The trouble sits where the left sides of two rules share letters: in aba, the ab and the ba overlap on the middle a. From here on, a <i>fork</i> is a smallest piece that two rules both fit, overlapping, with the two results it gives. A rule fitting one piece and a rule fitting a piece apart from it always rejoin, by using each in turn; only forks can split.</p>
+  <p data-pid="ddb67e">So there are finitely many places to look: for each pair of rules, each way their left sides can overlap. Rewrite both results of each fork to a finished form. If every fork rejoins, and the rules stop, then every term has one finished form, by induction on the falling measure (40e3): any two first steps from a term either sit apart or form a fork, both rejoin below, and below the measure is smaller.</p>
+  <p data-pid="512243">Fork technique: <b>when rules make every term smaller by a whole-number measure, list every fork, the smallest pieces where two left sides overlap; if both results of every fork rewrite to the same finished form, then every term has exactly one finished form, whatever order the rules are used in; one fork that fails to rejoin shows two finished forms for the same term.</b> Without the falling measure, forks that rejoin are not enough: rules can loop round a fork and never meet.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp21.2.1</span><span class="ph understand">understand</span>Why are the places where two rules overlap the only places where rewriting can split, and why does checking them need the rewriting to stop?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp213">
+  <h2 class="sthead"><span class="stno">40comp213</span>A Failed Fork Becomes a New Rule</h2>
+  <p data-pid="540506">Mike’s fork gave a and aa from the same word, and both are equal by his rules, since both came from aba. So “on, on” equals “on”. He fixes an order for words, shorter first and then by the alphabet, and turns the equality into a rule pointing down that order: aa → a.</p>
+  <pre class="lines" data-k="ember" data-label="this page: mending the rules">
+aba:\ a \text{ and } aa @@ add aa → a
+bab:\ (ba)b \to ab \to b,\ \ b(ab) \to bb @@ a new failed fork
+\text{add } bb \to b @@ shorter is lower
+\htmlClass{new}{ab \to b,\ ba \to a,\ aa \to a,\ bb \to b} @@ every fork rejoins
+  </pre>
+  <p data-pid="3a9595">Each new rule makes new forks with the old ones, so the mending is a loop: list the forks, rewrite both results, and turn every pair that fails to meet into a rule pointing down the order. Mike’s loop ends with four rules whose every fork rejoins, and every word’s finished form is its last letter, which is what he meant.</p>
+  <p data-pid="85685e">The loop can end three ways. It can finish, as here. It can run for ever, adding rules without end. Or it can meet an equality that no order can point, such as x + y = y + x, whose two sides are the same size and mirror each other: then it must give up.</p>
+  <p data-pid="b3e83a">Mending technique: <b>to decide equality from a set of equalities, fix an order on terms in which every falling run stops, point each equality down the order as a rule, and repeat: rewrite both results of every fork to finished forms, and add each pair that differs as a new rule pointing down; if the loop finishes, finished forms decide equality, but it may run for ever or meet an equality whose sides the order cannot compare.</b> Used on the equalities of a group, the loop finishes for many and gives a way to decide when two words in its letters are the same member.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp21.3.1</span><span class="ph understand">understand</span>What does the mending loop do with a fork that fails to rejoin, and in which ways can the loop fail to finish?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp214">
+  <h2 class="sthead"><span class="stno">40comp214</span>Merging Classes of Equal Terms</h2>
+  <p data-pid="4149bb">Sarah’s program checker knows that applying a step f three times to a state a gives a back, and so does applying it five times. She asks whether f(a) = a. No order can point “f three times is nothing” usefully both ways, so she keeps classes of equal terms instead, an equivalence in 5b6’s sense.</p>
+  <p data-pid="04b5bd">From here on, a <i>class head</i> is the member each class is filed under. Every term keeps a pointer to another member of its class, and following pointers ends at the head. Two terms are in one class when they reach the same head; to merge two classes, point one head at the other.</p>
+  <pre class="lines" data-k="ember" data-label="this page: five terms, merged">
+f^3a = a @@ given: merge
+f^4a = f(f^3a),\ f^5a = f(f^4a) @@ so f⁴a joins fa, f⁵a joins f²a
+f^5a = a @@ given: f²a joins a
+f^3a = f(f^2a) @@ so f³a joins fa, and f³a is with a
+\htmlClass{new}{f(a) = a} @@ every term is in one class
+  </pre>
+  <p data-pid="1bb33a">The second line is the step that plain classes would miss: if two terms are equal, a function mark applied to them gives equal results. So after every merge, look at the terms that apply a mark to a member of a merged class, and merge any two of them whose arguments now share heads.</p>
+  <p data-pid="db06e8">Class-merging technique: <b>to decide whether a set of equalities between terms forces another, put every piece of every term in its own class, merge the two sides of each given equality, and after each merge merge any two terms with the same function mark whose arguments now lie in the same classes; when nothing more merges, the equalities force s = t exactly when s and t share a class head.</b> It never loops, since each merge makes the count of classes smaller.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp21.4.1</span><span class="ph understand">understand</span>Why must classes of equal terms be merged again after each merge, and why does the merging always finish?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp215">
+  <h2 class="sthead"><span class="stno">40comp215</span>Many Equal Forms Kept at Once</h2>
+  <p data-pid="dd1de2">Claire’s compiler meets (a · 2) / 2. It knows rules that keep the value: x · 2 may be a shift of x by one place, (x · y) / z may be x · (y / z), y / y is 1, and x · 1 is x. Used one at a time and in place, the order matters, as in 37j2.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two orders">
+(a \cdot 2)/2 \to (a \ll 1)/2 @@ shift first: stuck
+(a \cdot 2)/2 \to a \cdot (2/2) \to a \cdot 1 @@ regroup first
+\htmlClass{new}{a \cdot 1 \to a} @@ the cheapest form
+  </pre>
+  <p data-pid="94ef9e">Claire keeps every form at once. From here on, a <i>shared table</i> holds classes of equal terms, as in 40comp214, but each member is a function mark whose arguments are classes, not terms. A rule that fits adds its result to the class it fits and never deletes; a new member that matches a member elsewhere merges the two classes, and merging goes on as in 40comp214.</p>
+  <p data-pid="2e8ac0">Run every rule until nothing new appears, or a limit on size is reached. The shared table now holds very many forms in little room, since forms share their classes of arguments. Give each mark a cost and pick from each class its cheapest member, building up from the leaves.</p>
+  <p data-pid="a55cce">Shared-table technique: <b>hold equal forms as classes whose members are marks applied to classes, use every rule by adding its result to the class it fits and merging, never deleting, and when no rule adds anything new, read off the cheapest form of the whole by choosing, class by class from the leaves up, the cheapest member; the result does not depend on the order the rules were used in.</b> It costs room, and some rules, such as x = x · 1, can grow the table without end, so a limit is set.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp21.5.1</span><span class="ph understand">understand</span>Why does adding a rule’s result to a class without deleting remove the question of which rule to use first, and what does that cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40comp216">
+  <h2 class="sthead"><span class="stno">40comp216</span>Moves to Watch Out For</h2>
+  <p data-pid="796318">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{every rule shortens, so the form is unique}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; stopping is not enough; a fork that fails to rejoin gives two finished forms (40comp212)
+\text{check every term, not every fork}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it would work for one term, but forks are finitely many and cover them all (40comp212)
+\text{point } x + y = y + x \text{ as a rule}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; neither side is lower, so the rewriting would loop; the mending loop must give up (40comp213)
+a = b \text{ merged, } f(a), f(b) \text{ left apart}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; after each merge, terms with the same mark and merged arguments must merge too (40comp214)
+\text{use the shift rule, then forget the product}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; used in place, one rule can block a better route; keep every form and choose last (40comp215)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·comp21.6.1</span><span class="ph understand">understand</span>Which move above trusts that rewriting stops and forgets to check the places where two rules overlap, and what does the check find?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">40·comp21.7.1</span><span class="tagq">do</span>Write a few rules of your own that shorten words in two letters, list every fork between them, and rewrite both results of each to see whether every word has one finished form.</div>
+  <div class="chq"><span class="chid">40·comp21.7.2</span><span class="tagq">make</span>Make a set of class heads and pointers for a handful of terms built from one function mark, give two equalities, and merge by hand until nothing more merges; then ask which other equalities follow.</div>
+  <div class="chq"><span class="chid">40·comp21.7.3</span><span class="tagq">converse</span>If every term has exactly one finished form, must every rule make terms smaller by some measure? Find rules that give each term one finished form yet allow a run of rewrites that never stops, or say why there are none.</div>
+  <div class="chq"><span class="chid">40·comp21.7.4</span><span class="tagq">edge</span>Find what the mending loop does with a single equality whose two sides are the same size and are each other’s mirror, and what a shared table does with the same equality used as a rule both ways.</div>
+  <div class="chq"><span class="chid">40·comp21.7.5</span><span class="tagq">open</span>No one knows a method that always picks the cheapest form from any shared table quickly, and no one has shown that none exists. Say why choosing class by class from the leaves up can miss the cheapest form when members share classes, and what a quick method would have to avoid.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r40comp20.html">← 40·comp20 · how do you keep untrusted input from taking over a system?</a><a href="r40comp22.html">40·comp22 · which rule wins on a document tree? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="f7cc58">Rules are <b>rewrite rules</b> and the subject is <b>term rewriting</b>, or <b>string rewriting</b> for words; a finished form is a <b>normal form</b>. Rules that always stop are <b>terminating</b> (or strongly normalizing), and a set in which every term has one normal form is <b>confluent</b>; a fork is a <b>critical pair</b>, and rejoining after one step each is <b>local confluence</b>. The order shorter first, then by the alphabet, is the <b>shortlex order</b>, a <b>reduction order</b>. The mending loop is <b>Knuth-Bendix completion</b>; a finished run gives a <b>convergent</b> (complete) rewriting system, and deciding when two words name the same member is the <b>word problem</b>. Merging classes of equal terms is <b>congruence closure</b>; the class heads and pointers are the <b>union-find</b> or <b>disjoint-set</b> structure. The shared table is an <b>e-graph</b>, its classes <b>e-classes</b> and its members <b>e-nodes</b>; running every rule into it is <b>equality saturation</b>, and picking the cheapest form is <b>extraction</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="f481a2">Axel Thue studied rewriting of words in 1914. Max Newman showed in 1942 that, for rules that always stop, local confluence gives confluence. Donald Knuth and Peter Bendix published the completion loop in 1970. Bernard Galler and Michael Fischer described the union-find structure in 1964. Congruence closure was given by Greg Nelson and Derek Oppen in 1980, and by Peter Downey, Ravi Sethi and Robert Tarjan in the same year. Nelson’s 1980 thesis kept equal terms in a shared graph; equality saturation was named by Ross Tate and others in 2009, and the egg library of Max Willsey and others (2021) made e-graphs widely used.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

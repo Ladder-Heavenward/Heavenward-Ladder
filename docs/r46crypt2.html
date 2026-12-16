@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>46·crypt2 · How Does a Shared Ledger Stay Cheap and Honest?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r46comp8.html">← 46·comp8 how do many workers share one loop?</a><a href="r46crypt3.html">next: 46·crypt3 how is a safe handshake designed? →</a></p>
+  <div class="tags"><span class="tag vcls">protocols and authentication</span><span class="tag crypt">46·crypt2 · cryptography</span></div>
+  <h1>How Does a Shared Ledger Stay Cheap and Honest?</h1>
+  <p data-pid="85d379">How does a shared ledger stay cheap and honest? 46i built a chain that anyone may write to by winning a lottery of work, and 46econ paid people to keep it honest. Every block is copied by every machine, so room on the chain is scarce and every entry is public. This page works out how many payments the chain can carry and what its work costs in energy, then shows how a designer gets round each limit: two people pay each other many times off the chain and settle once, a tiny payment is made as a lottery ticket, a payment is named so that its name cannot bend, an outside fact is brought in by the median of reporters with something to lose, and a reader sees what a public ledger gives away about who paid whom.</p>
+  <p class="gesture" data-pid="aa7195">For each design ask three things: what goes on the chain, what stays off it, and who could gain by cheating at the join. A good design puts as little on the chain as it can, and arranges that whoever cheats at the join loses more than the cheat could win.</p>
+</header>
+
+<section class="class step" data-step="46crypt21">
+  <h2 class="sthead"><span class="stno">46crypt21</span>How Much a Chain Can Carry</h2>
+  <p data-pid="5b61bb">Suppose a chain’s blocks may hold at most a million bytes, a block is found about once every ten minutes, and a plain payment takes about 250 bytes. Every payment must fit in some block, so the blocks set a ceiling on payments per second, however many people want to pay.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the ceiling">
+10^6 / 250 = 4000 @@ payments a block
+4000 / 600 \approx 6.7 @@ payments a second
+\htmlClass{new}{\text{rate} = \tfrac{\text{block size}}{\text{payment size} \times \text{interval}}} @@ the ceiling
+  </pre>
+  <p data-pid="1b4621">Faster machines do not raise it. 46i1’s target is reset from time to time so that blocks keep coming at the same pace whatever work is done, so more work buys no more blocks. Larger blocks would raise the ceiling, at the price of more for every machine to copy and check.</p>
+  <p data-pid="128c5f">The work has a cost in energy. Suppose the whole network makes 10²⁰ tries a second and each try uses 2 × 10⁻¹¹ joules. A joule each second is a watt.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the power, and its share per payment">
+10^{20} \times 2 \times 10^{-11} = 2 \times 10^9\ \text{W} @@ tries a second times joules a try
+2 \times 10^9 \times 600 = 1.2 \times 10^{12}\ \text{J} @@ each block
+\htmlClass{new}{1.2 \times 10^{12} / 4000 = 3 \times 10^8\ \text{J}} @@ each payment, about 83 kWh
+  </pre>
+  <p data-pid="a367ea">Ceiling technique: <b>a chain carries at most its block size divided by the payment size and the block interval, in payments a second, whatever work is done; its work draws power equal to tries a second times energy a try, and the energy charged to each payment is that power times the interval over the payments a block holds.</b> The work is not set by the payments: miners do as much as the reward pays for (46econ1), so the energy a payment costs falls only if more payments share each block.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·crypt2.1.1</span><span class="ph understand">understand</span>What sets the most payments a second a chain can carry, and why do faster machines not raise it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46crypt22">
+  <h2 class="sthead"><span class="stno">46crypt22</span>Many Payments, Settled Once</h2>
+  <p data-pid="032edf">On such a chain a payment spends coins locked to a checking key, is signed with the matching signing key (43o4), and locks the coins it pays to new checking keys. A lock may also ask for two signatures, or for a wait before it opens.</p>
+  <p data-pid="de368b">Randy buys a coffee at Claire’s café every morning. A chain payment for each would be slow and dear. So Randy makes one chain payment that locks ten coins to a lock needing both their signatures. Before he posts it, both sign a split that gives all ten back to Randy, to post if Claire vanishes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy and Claire’s channel">
+\text{post: ten coins locked to } R \text{ and } C @@ one chain payment
+\text{split } 1:\ R\ 9.8,\ C\ 0.2 @@ signed by both, kept, not posted
+\text{split } 2:\ R\ 9.6,\ C\ 0.4 @@ the next coffee
+\text{each new split: hand over the old split’s secret} @@ the old split is now a trap
+\htmlClass{new}{\text{close: post the last split}} @@ two chain payments for a year of coffee
+  </pre>
+  <p data-pid="60e140">Only the latest split may be posted. Each signed split pays the one who posts it only after a wait, and when the two move to a new split each hands the other a secret that, during that wait, lets the other take all ten coins from the old split. So posting an old split loses everything. The other side, or a helper paid to watch, needs only to look at the chain once in each wait.</p>
+  <p data-pid="1e89c1">Channel technique: <b>two parties lock coins on the chain to a lock both must sign, then pay each other by signing new splits of the locked coins off the chain, and post only the last; every split pays its poster after a wait, and each new split hands over a secret that lets the other take everything if an old split is posted, so only the latest is ever worth posting.</b></p>
+  <p data-pid="72dfb1">Channels can be joined. Randy can pay Terry through Claire with payments locked to a fingerprint F(r): Claire pays Terry when Terry shows r, and showing it lets Claire claim the same from Randy. The chain’s ceiling then limits how often channels open and close, not how often anyone pays.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·crypt2.2.1</span><span class="ph understand">understand</span>Why is only the latest split worth posting, and why does the other side need to look at the chain only once in each wait?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46crypt23">
+  <h2 class="sthead"><span class="stno">46crypt23</span>A Payment’s Name Must Not Bend</h2>
+  <p data-pid="06a137">Randy’s refund split, signed before the channel opened, points to the payment that locks the ten coins by that payment’s name, and the name is a fingerprint of all its bytes. If those bytes could change after Randy signed, while still passing every check, the name would change, and the refund would point to nothing.</p>
+  <p data-pid="2617f1">They can, if a signature has more than one written form. Take 43o’s lock, n = 3233 and e = 17. 43comp5’s signature on 2 is 1027. A check that raises the written number to e on the clock of n passes for 1027 and equally for 1027 + n.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two forms of one signature">
+1027^{17} \equiv 2 \pmod{3233} @@ the signature checks
+1027 + 3233 = 4260 @@ a second written form
+4260 \equiv 1027,\ \ 4260^{17} \equiv 2 @@ it checks too
+\htmlClass{new}{\text{same signer, new bytes, new name}} @@ the name has bent
+  </pre>
+  <p data-pid="1edea4">Anyone who passes the payment on can swap the form without any key, so the payment that lands in a block may carry a name its payer never saw. Two design rules close this. Accept only one written form of each signature: the number below n, or for signatures on curves the smaller of a number and its negative on the clock. And name each payment by a fingerprint of the parts the signatures sign, with the signatures kept apart from the name.</p>
+  <p data-pid="ede3c5">Fixed-name technique: <b>a payment named by a fingerprint of all its bytes has a name that can bend whenever any byte can change without spoiling a signature; so accept only one written form of each signature, and name payments by a fingerprint of what is signed, kept apart from the signatures, before anything signed in advance points to a payment by name.</b> A chain that moved its signatures out of the named part also counted their bytes at a quarter, which let each block hold more payments.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·crypt2.3.1</span><span class="ph understand">understand</span>Why can a payment’s name change while every signature still checks, and what two design rules fix it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46crypt24">
+  <h2 class="sthead"><span class="stno">46crypt24</span>A Lottery Ticket in Place of a Cent</h2>
+  <p data-pid="3ec62d">Jean reads articles on a site that charges a cent each. A chain payment for a cent would cost far more than a cent. So for each article Jean signs a ticket that wins a dollar, a hundred cents, with chance one in a hundred.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s tickets, in cents">
+\text{average} = 100 \times \tfrac{1}{100} = 1 @@ one cent, as charged (30g)
+\text{spread} = 100^2 \times \tfrac{1}{100} \times \tfrac{99}{100} = 99 @@ width about 10
+n = 10\,000:\ \text{average } 10\,000,\ \text{width } 10\sqrt{n} = 1000 @@ spreads add (30g)
+\htmlClass{new}{\$100 \pm \$10,\ \text{about } 100 \text{ payments posted}} @@ not ten thousand
+  </pre>
+  <p data-pid="2ad4f6">Neither side may choose who wins. The site first seals a fresh random value, as 43crypt51 sealed a bit, and sends the seal. Jean’s ticket includes the seal and is signed by her. The site then opens the seal, and the ticket wins if a fingerprint of the ticket and the opened value falls in the lowest hundredth of its range. Jean signed before the value was shown; the site sealed before the ticket was made; anyone can check.</p>
+  <p data-pid="3d56b1">Ticket technique: <b>replace a payment too small for the chain by a signed ticket for a prize v that wins with chance p, where pv is the price; the average paid is right, the spread of the total after n tickets grows only as √n while the total grows as n, and only about pn payments reach the chain; who wins is fixed by a fingerprint of the ticket and a value the seller sealed in advance, so neither side controls it.</b></p>
+  <p data-pid="097b6e">Winning tickets are paid from a deposit Jean locks on the chain first, so a winner is sure to be paid. A small site that sells few articles feels the spread: it may wait long for its first win, and lottery tickets suit sellers with many sales.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·crypt2.4.1</span><span class="ph understand">understand</span>Why is a lottery ticket a fair payment on average, why does the seller’s total become steady as tickets add up, and how is the winner fixed so that neither side controls it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46crypt25">
+  <h2 class="sthead"><span class="stno">46crypt25</span>An Outside Fact on the Ledger</h2>
+  <p data-pid="7da37b">Mike signs a crop-cover agreement written on the ledger: it pays him if the month’s rainfall at his farm is under a set amount. The ledger cannot see rain. Seven reporters each lock a stake of a hundred coins and post a reading, and the agreement uses the median, the middle of the sorted readings.</p>
+  <pre class="lines" data-k="ember" data-label="this page: rainfall in millimetres">
+31, 32, 32, 33, 34, 34, 35 @@ seven honest readings
+\text{median } 33;\ \text{mean } 33 @@ 
+\text{one reporter posts } 0:\ \text{median } 32 @@ moves to a neighbour
+\text{mean } 198/7 \approx 28.3 @@ one liar drags the mean
+\htmlClass{new}{4 \text{ of } 7 \text{ needed to set it: } 400 \text{ coins at stake}} @@ more than half
+  </pre>
+  <p data-pid="7fd188">While fewer than half the reporters lie, the median stays between the lowest and highest honest readings, however wild the lies. To put it anywhere they like, liars must be more than half. That is 12econ25’s trimmed fixing taken to its end: drop all but the middle.</p>
+  <p data-pid="e32b86">Stakes put a price on lying. Readings far from the median lose their stake, and readings near it share a small fee. For four reporters to set the value, they risk four hundred coins, so the design must keep the stakes of a majority above anything that moving the value could win.</p>
+  <p data-pid="acc2b0">Median technique: <b>bring an outside fact onto a ledger as the median of the readings of several independent reporters who each lock a stake that is lost for a reading far from the median; fewer than half can only move it within the honest readings, setting it needs more than half, and the stakes of a majority must exceed whatever the fact controls.</b> If the reporters all copy one source, the median is only as good as that source.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·crypt2.5.1</span><span class="ph understand">understand</span>Why does the median of staked readings resist a few false reporters, how many must collude to set it, and what must the stakes be worth?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46crypt26">
+  <h2 class="sthead"><span class="stno">46crypt26</span>What a Public Ledger Shows</h2>
+  <p data-pid="07986c">Jean’s chess club keeps its funds on a public chain, and its members ask what anyone can learn from the ledger. Every payment shows the earlier outputs it spends, each unlocked by a signature for its address, and the new outputs it makes. Names are not on the chain, but two habits of ordinary wallets link addresses together.</p>
+  <p data-pid="ba4246">First, a wallet paying more than one output’s worth signs several inputs in one payment, and it can sign them only because it holds all their keys. So addresses spent together in one payment almost always have one owner. Second, a payment usually has two outputs, the amount paid and the change back to the payer, and the change usually goes to a brand-new address with an uneven amount.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four payments, addresses a to h">
+\text{pay } 1:\ a, b \to c\ (5),\ d\ (1.37) @@ a, b together; d new, uneven
+\text{pay } 2:\ d, e \to f\ (2) @@ d, e together
+\text{pay } 3:\ g \to h\ (4) @@ no link
+\text{pieces: } \{a, b, d, e\},\ \{c\},\ \{f\},\ \{g\},\ \{h\} @@ joined as in 42m4
+\htmlClass{new}{\text{one owner paid } c \text{ and then } f} @@ a link in the graph of pieces
+  </pre>
+  <p data-pid="32a918">From here on, a <i>cluster</i> is a piece of the graph whose dots are addresses and whose links join addresses spent together or an input to its likely change. Clusters are found with 42m4’s pieces, and the payments between clusters form a graph of who paid whom. One address that is known to be someone’s names the whole cluster.</p>
+  <p data-pid="53a7d1">Cluster technique: <b>join addresses spent together in one payment, and join a payment’s input to the output that looks like change; the pieces of that graph are clusters of one owner each, and payments between them show who paid whom; both rules are guesses, which fail when several owners build one payment together or when change cannot be told from payment.</b> So a fresh address for every payment, as 22crypt53 gave every payment a fresh key, does not by itself keep a ledger private; designs that do so mix many owners into one payment or hide the amounts.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·crypt2.6.1</span><span class="ph understand">understand</span>Which two habits of ordinary payments let a reader join addresses into one owner, and why does a fresh address for every payment not stop it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46crypt27">
+  <h2 class="sthead"><span class="stno">46crypt27</span>Moves to Watch Out For</h2>
+  <p data-pid="2e3f71">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{faster machines carry more payments}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the target keeps the block pace fixed; only block and payment sizes set the ceiling (46crypt21)
+\text{post any signed split when closing}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; an old split lets the other take everything during the wait; post only the last (46crypt22)
+\text{name a payment by all its bytes}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a signature with two forms bends the name; name what is signed, and accept one form (46crypt23)
+\text{let the seller draw the winning ticket}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; neither side may choose; fingerprint the ticket with a value sealed in advance (46crypt24)
+\text{average the reporters’ readings}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; one liar drags a mean anywhere; take the median, with stakes (46crypt25)
+\text{a fresh address each time, so nothing links}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; inputs spent together and change still join addresses into clusters (46crypt26)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·crypt2.7.1</span><span class="ph understand">understand</span>Which move above trusts a payment’s name while its bytes can still change, and what should the name be made from?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">46·crypt2.8.1</span><span class="tagq">do</span>Choose a block size, a payment size and a block interval of your own, find the ceiling in payments a second, and find how much larger blocks must be to carry ten times as many.</div>
+  <div class="chq"><span class="chid">46·crypt2.8.2</span><span class="tagq">make</span>Make a channel between two people with several payments each way, write every split, and say what each side holds and what it could lose by posting an old one.</div>
+  <div class="chq"><span class="chid">46·crypt2.8.3</span><span class="tagq">converse</span>A median of staked readings resists liars who are fewer than half. Decide whether a median that has not moved shows that no reporter lied, and give a reason.</div>
+  <div class="chq"><span class="chid">46·crypt2.8.4</span><span class="tagq">edge</span>Say what happens to the lottery-ticket design when the chance of winning is made very small and the prize very large, for the buyer, the seller and the chain.</div>
+  <div class="chq"><span class="chid">46·crypt2.8.5</span><span class="tagq">open</span>A public ledger that keeps payments checkable by everyone and still hides who paid whom is hard to design. Say what such a ledger would have to let everyone check, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r46comp8.html">← 46·comp8 · how do many workers share one loop?</a><a href="r46crypt3.html">46·crypt3 · how is a safe handshake designed? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="34784d">The ceiling is part of the <b>scalability</b> problem of a public chain, measured in <b>transactions per second</b>; the tries a second are the <b>hash rate</b>, and the energy is studied as <b>Bitcoin’s energy consumption</b>. A payment is a <b>transaction</b>, its outputs <b>UTXOs</b> (unspent transaction outputs), and a lock needing two signatures a <b>2-of-2 multisignature</b>; a wait before a lock opens is a <b>timelock</b>. A channel is a <b>payment channel</b> or <b>state channel</b>; the first post is the <b>funding transaction</b>, the signed splits <b>commitment transactions</b>, handing over the old secret <b>revocation</b>, taking everything from an old split the <b>penalty</b> or <b>justice transaction</b>, a paid helper a <b>watchtower</b>, payments locked to a fingerprint <b>hash time-locked contracts</b> (HTLCs), and joined channels a <b>layer-two</b> network such as the <b>Lightning Network</b>. A name that bends is <b>transaction malleability</b>; the one accepted form is the <b>low-s</b> rule and <b>strict DER</b> encoding, and naming the signed part with the signatures kept apart is <b>Segregated Witness</b> (SegWit), whose quarter count is <b>block weight</b>; signatures on curves are <b>ECDSA</b>. A lottery ticket in place of a cent is a <b>probabilistic micropayment</b>, and <b>Peppercoin</b> was one such scheme. An outside fact on a ledger comes from a <b>blockchain oracle</b>, the agreement on the ledger is a <b>smart contract</b>, and losing a stake is <b>slashing</b>. Joining addresses is <b>cryptocurrency tracing</b> or <b>blockchain analysis</b>: inputs spent together is the <b>common-input-ownership heuristic</b>, guessing change the <b>change-address heuristic</b>, and mixing several owners into one payment <b>CoinJoin</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="a6823d">Satoshi Nakamoto’s paper of 2008 set the ten-minute block and already noted that inputs spent together reveal one owner. A limit of one million bytes a block was added in 2010. Segregated Witness was proposed in 2015 and came into use in August 2017. Joseph Poon and Thaddeus Dryja described the Lightning Network in 2015 and 2016. David Wheeler wrote of payments by bets in 1996, Ronald Rivest proposed lottery tickets as micropayments in 1997, and Silvio Micali and Rivest gave the Peppercoin scheme in 2002. Fergal Reid and Martin Harrigan clustered addresses by spent-together inputs in 2011, and Sarah Meiklejohn and colleagues added change guessing in 2013. Gregory Maxwell proposed CoinJoin in 2013.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

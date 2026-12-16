@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·comp14 · How Does a Robot Find a Way Round Obstacles?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42comp13.html">← 42·comp13 how does a machine search through too many possibilities?</a><a href="r42comp2.html">next: 42·comp2 how few states can a word machine have? →</a></p>
+  <div class="tags"><span class="tag vcls">algorithms</span><span class="tag comp">42·comp14 · computing</span></div>
+  <h1>How Does a Robot Find a Way Round Obstacles?</h1>
+  <p data-pid="ff9680">How does a robot find a way round obstacles? A wire on a circuit board, a floor cleaner in a kitchen, an arm reaching between machines and two carts crossing an aisle all need a route that touches nothing. This page numbers a grid in waves to lay the shortest wire, shrinks a robot to a single point by growing the obstacles, slides it downhill on a field, scatters random points into a roadmap, grows a tree toward random points, and then steers among moving things: outside a cone of velocities that clash, and inside a window of moves that can still stop in time. It spends 42m1’s layers, 42m2’s nearest first, 42comp’s guided search, 27math31’s point sums, 28g1’s uphill vector, 21nav61’s seen track, 21nav88’s look-ahead steering and 21eng2’s room to stop.</p>
+  <p class="gesture" data-pid="efacf0">Turn the robot into a point and the world into a graph. If the space is small, number it in waves; if it is large, sample it and join the samples; if it moves, look only a moment ahead. Every quick rule has a trap: a field has false dips, random samples miss narrow passages, and a body that is far away can still be on a course to clash.</p>
+</header>
+
+<section class="class step" data-step="42comp141">
+  <h2 class="sthead"><span class="stno">42comp141</span>Numbering Waves Round the Blocks</h2>
+  <p data-pid="825c2a">Claire lays copper tracks on a circuit board drawn as a grid. Some cells are taken by parts. A track must run from a pin at S to a pin at T along free cells, moving up, down, left or right. She writes 0 in S, then 1 in every free neighbour of S, then 2 in every free unnumbered neighbour of a 1, and so on, wave by wave, until T gets a number.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one track">
+S:\ 0 @@ the source
+\text{free, unnumbered neighbour of a } k:\ k + 1 @@ one wave
+T \text{ first numbered at } 9 @@ the shortest length
+\htmlClass{new}{\text{back from } T \text{, always to a } k - 1} @@ the track, 9 steps
+  </pre>
+  <p data-pid="3990a3">Each wave is a layer of 42m1, on the graph whose dots are free cells and whose links join side neighbours; the graph is made as it is walked (42o4). So the number in each cell is its distance from S in steps, and walking back from T to any neighbour numbered one less traces a shortest track. Each cell is numbered once and looked at from at most four sides.</p>
+  <p data-pid="02092c">Walking back needs less than the numbers. A neighbour of a cell numbered k holds k − 1, k or k + 1, and those three have different remainders by 3 (4j7). So each cell need only hold its number’s remainder by 3, or a mark for blocked or empty: two bits a cell.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two bits a cell">
+\text{neighbours of } k:\ k - 1,\ k,\ k + 1 @@ one step changes the distance by at most one
+\text{their remainders by } 3 \text{ all differ} @@ 4j7
+\htmlClass{new}{\text{back: the neighbour one remainder below}} @@ 
+  </pre>
+  <p data-pid="812096">Wave-numbering technique: <b>on a grid with blocked cells, number the source 0 and each free unnumbered neighbour of a cell numbered k with k + 1, wave by wave, until the target is numbered; then step back from the target always to a neighbour numbered one less; the cells stepped on make a shortest route round the blocks, found in work about the number of free cells, and only each number’s remainder by three need be kept.</b> A laid track blocks its cells for the next one, so the order in which tracks are laid matters; a track that walls off a later one is torn up and laid again.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp14.1.1</span><span class="ph understand">understand</span>How does numbering cells in waves find a shortest route round blocked cells, and why is a small remainder enough to walk back?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp142">
+  <h2 class="sthead"><span class="stno">42comp142</span>The Robot Shrunk to a Point</h2>
+  <p data-pid="a5f022">Terry’s floor cleaner is a disc of radius r that slides about a kitchen. Where may its centre go? It touches a table leg exactly when its centre comes within r of the leg, that is, when the centre lies in the point sum of the leg and a disc of radius r (27math31). Grow every obstacle by r, and the cleaner is a point among the grown obstacles.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a disc made a point">
+\text{robot: a disc of radius } r @@ 
+\text{grown block} = \text{block} + \text{disc} @@ point sum (27math31)
+\text{centre outside every grown block} @@ touches nothing
+\htmlClass{new}{\text{plan for a point among grown blocks}} @@ 
+  </pre>
+  <p data-pid="113090">A robot that is not round grows each block differently as it turns, so its angle becomes a third number beside its place: one layer of grown blocks for each angle. An arm with two joints is placed by its two angles, each running round a circle; its space is a square whose opposite edges are joined. From here on, the <i>placing space</i> of a robot is the set of lists of numbers that fix where every part of it is, and its <i>free part</i> is the placings where it touches nothing.</p>
+<div class="eqline c6" data-tex="\text{arm: } (\theta_1, \theta_2),\ \ \theta \text{ and } \theta + 360^\circ \text{ the same}"></div>
+  <p data-pid="c93e50">Shrink-to-a-point technique: <b>fix the robot’s every placing by a few numbers, its place and the angles of its turns and joints; the placings where it touches an obstacle form a grown obstacle in the space of those numbers, the point sum of the obstacle with the robot turned over when the robot only slides; planning for the robot is then planning for a single point through the free part of that space.</b> Every route finder that follows works in the placing space.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp14.2.1</span><span class="ph understand">understand</span>Why does planning for a robot of some size become planning for a single point, and what space does that point move in when the robot can turn?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp143">
+  <h2 class="sthead"><span class="stno">42comp143</span>Pulled to the Goal, Pushed From the Walls</h2>
+  <p data-pid="0e5d47">Mike’s lawn robot is given a field over the lawn: a bowl whose bottom is the goal, plus a steep bump round each bed and tree that is zero far away. At each moment it steps against the field’s uphill vector (28g1). It needs no map of routes, only the slope where it stands.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the field">
+U = \tfrac12 k\,|x - g|^2 + \textstyle\sum_i P_i @@ pull, plus a push for each block
+P_i = c\big(\tfrac1{d_i} - \tfrac1{d_0}\big)^2 \text{ if } d_i < d_0 @@ d_i the clearance; 0 beyond d_0
+\text{step: } x \to x - \varepsilon \nabla U @@ downhill (28g1)
+\htmlClass{new}{\nabla U = 0 \text{ away from } g:\ \text{stuck}} @@ a false bottom
+  </pre>
+  <p data-pid="db089f">A hedge shaped like a cup, open away from the goal, traps it: inside the cup the pull toward the goal and the push from the hedge balance, the slope is zero, and the robot stops short. 14a2’s flat top has a twin, a flat bottom, and a field can have many.</p>
+  <p data-pid="36c703">The wave numbers of footing 1 make a field with no false bottom: every numbered cell but the goal has a neighbour one less, so downhill always reaches the goal. The price is numbering the whole grid first. A plain field is cheap and local; when the robot is caught, it takes random steps to leave the dip and tries again.</p>
+  <p data-pid="70ff1f">Downhill technique: <b>make a field that is lowest at the goal and rises steeply near every obstacle, and step against its uphill vector; the robot moves toward the goal and away from walls with very little computing, but it can settle in a dip that is not the goal, so the field must be built with no false dip, as wave distances are, or the robot must be shaken out of each dip it finds.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp14.3.1</span><span class="ph understand">understand</span>Why does stepping downhill on a field steer a robot toward a goal, and where can it be caught?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp144">
+  <h2 class="sthead"><span class="stno">42comp144</span>A Roadmap of Random Placings</h2>
+  <p data-pid="750f99">Evita’s factory arm has six joints, so its placing space has six numbers. A grid of a hundred steps on each angle would have a million million cells, and blind search swells as 42comp2 warned. So she scatters random placings, keeps those where the arm touches nothing, and joins each kept placing to its near neighbours whenever the straight move between them, checked in small steps, touches nothing.</p>
+  <pre class="lines" data-k="ember" data-label="this page: building the map">
+100^6 = 10^{12} \text{ grid cells} @@ too many to number
+\text{sample } N \text{ placings; keep the free ones} @@ 
+\text{link near pairs whose straight move is free} @@ checked in small steps
+\htmlClass{new}{\text{task: link start and goal in; nearest first}} @@ 42m2, or A* (42comp3)
+  </pre>
+  <p data-pid="628773">The map is built once and answers many tasks. Its weak point is a narrow passage, such as a slot the arm must reach through. If the passage fills a share p of the placing space, each random placing misses it with chance 1 − p, and N independent placings all miss it with chance (1 − p)ᴺ (30f2). That falls toward zero as N grows, but slowly when p is tiny.</p>
+<div class="eqline c6" data-tex="\text{all miss} = (1 - p)^N"></div>
+  <p data-pid="7e626a">Random-roadmap technique: <b>scatter random placings over the placing space, keep those that touch nothing, link each to its near neighbours when the straight move between them touches nothing, and answer each task by linking its start and goal into this graph and finding a shortest path in it; the map serves many tasks, and the chance of missing a route that has room round it falls toward zero as placings are added, though a narrow passage needs very many.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp14.4.1</span><span class="ph understand">understand</span>How is a roadmap of random placings built and used, and why does a narrow passage make it slow to find a route?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp145">
+  <h2 class="sthead"><span class="stno">42comp145</span>A Tree Grown Toward Random Points</h2>
+  <p data-pid="ba06d9">Randy’s model car must back out of a tight parking space. A car cannot slide sideways, so a straight move between two placings is usually not one it can drive, and the roadmap’s links fail. So he grows a tree from the start instead: pick a random point, find the tree’s nearest node, drive from that node toward the point for a short time with a steering the car allows, and if that drive touches nothing, hang its end on the tree.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one round of growth">
+\text{pick a random point } q @@ 
+n = \text{the tree’s node nearest } q @@ 
+\text{drive from } n \text{ toward } q \text{ a short time} @@ a steering the car allows
+\text{free? add the end, linked to } n @@ 
+\htmlClass{new}{\text{near the goal: read the path back}} @@ root to goal
+  </pre>
+  <p data-pid="9d90e5">A node with a large empty region round it is the nearest node to every random point in that region, so it is chosen often. The tree is drawn into the room it has not yet explored, and spreads across the free part fast. Two trees, one from the start and one from the goal, that each try to reach the other, meet sooner.</p>
+  <p data-pid="5c2085">The path read back zigzags. Cut it short wherever a straight drive between two of its points touches nothing, then follow it by 21nav88’s look-ahead steering: aim at the point of the path a fixed distance ahead, and choose again at every moment.</p>
+  <p data-pid="3e3e34">Grown-tree technique: <b>from the start, grow a tree by picking a random point, finding the tree’s nearest node, and adding the end of a short allowed drive from that node toward the point when the drive touches nothing; nodes with much empty room round them are nearest to many random points, so the tree is drawn into unexplored room, and when it reaches the goal the path is read back, shortened where a straight cut is free, and followed by look-ahead steering.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp14.5.1</span><span class="ph understand">understand</span>How does a tree grown toward random points explore a robot’s free space, and why does it reach into empty room first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp146">
+  <h2 class="sthead"><span class="stno">42comp146</span>The Cone of Velocities That Clash</h2>
+  <p data-pid="e18914">Jean’s two warehouse carts cross an aisle. Cart A, of radius a, sees cart B, of radius b, at a known place moving at a known velocity. Seen from B, as on 21nav61’s screen, A moves at its own velocity less B’s. Grow B by a, as in footing 2, and A is a point: they clash, if neither turns, exactly when that relative velocity points A’s centre into the grown disc.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the clash cone">
+\text{grown disc: centre } p_B,\ \text{radius } a + b @@ footing 2
+\text{clash} \iff p_A + t(v_A - v_B) \text{ meets it} @@ the seen track (21nav61)
+v_A - v_B \text{ in the cone of tangents from } p_A @@ a cone
+\htmlClass{new}{\text{clashing } v_A:\ v_B + \text{the cone}} @@ the cone moved by v_B
+  </pre>
+  <p data-pid="e01471">From here on, the <i>clash cone</i> of B for A is the set of A’s own velocities that lead to a clash while both hold course. It is the cone of tangents from A’s centre to the grown disc, moved by B’s velocity. A takes the velocity nearest the one it wants that lies outside every clash cone. Cutting off the tip that would clash only after a long time leaves room to move in crowds.</p>
+  <p data-pid="ef07fd">If both carts dodge fully, each may swing out, see the way clear, swing back, and dodge again. So when both follow the rule, each takes half the change that would clear the cone, and between them the change is made once.</p>
+  <p data-pid="e8867a">Clash-cone technique: <b>grow the other body by one’s own size and draw the cone of tangents to it from one’s own centre; a velocity of one’s own leads to a clash, while both hold course, exactly when it less the other’s velocity lies in that cone, so the clashing velocities are the cone moved by the other’s velocity; choose the velocity nearest the one wanted that lies outside every such cone, and when both sides steer this way, each takes half the change.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp14.6.1</span><span class="ph understand">understand</span>Which velocities lead to a clash with a moving body, and how does the cone of them change when that body moves?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp147">
+  <h2 class="sthead"><span class="stno">42comp147</span>Only Moves That Can Still Stop</h2>
+  <p data-pid="2a1ed9">Joy’s delivery robot drives along a hall with a speed v and a turn rate ω. In the next tenth of a second its motors can change each only by a bounded amount, as 21eng1’s car could change its move only within a bound. So it considers only the pairs (v, ω) it can reach by then. Each pair, held, drives an arc of a circle of radius v/ω (21nav88).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the window">
+v_{\text{now}} \pm a\,\Delta t,\ \ \omega_{\text{now}} \pm \alpha\,\Delta t @@ reachable in the next tick (21eng1)
+\text{each pair: an arc of radius } \tfrac{v}{\omega} @@ 
+\text{keep if } \tfrac{v^2}{2a} \le \text{the clear length of its arc} @@ room to stop (21eng2)
+\text{score} = w_1\,\text{heading} + w_2\,\text{clearance} + w_3\,v @@ a weighted score
+\htmlClass{new}{\text{take the best pair; choose again next tick}} @@ 
+  </pre>
+  <p data-pid="c4b1c6">Dropping every pair that could not stop before the nearest obstacle on its arc keeps 21eng2’s promise: the robot is never caught too fast for the room ahead. The weights trade aiming at the goal, keeping clear and going fast; with too little weight on heading it wanders, with too little on clearance it brushes walls.</p>
+  <p data-pid="aa8a4a">A second rule of the same kind reads the obstacle sensors into a count for each direction round the robot, smooths the counts, and picks among the directions where the count is low the gap nearest the goal’s direction. Both rules look only a moment ahead, so they are paired with a route finder from the footings above that sets the goal they head for.</p>
+  <p data-pid="c69897">Reach-window technique: <b>list the pairs of speed and turn rate the robot can reach in the next instant, drop each pair whose arc meets an obstacle before the robot could stop, score the rest on heading to the goal, clearance and speed, and drive the best pair until the next instant, when the window is listed again.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp14.7.1</span><span class="ph understand">understand</span>Which pairs of speed and turn rate may a robot choose in the next instant, and why must the stopping check come before the score?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp148">
+  <h2 class="sthead"><span class="stno">42comp148</span>Moves to Watch Out For</h2>
+  <p data-pid="1ee59a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{plan for the centre among the blocks as drawn}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the blocks must first be grown by the robot’s size (42comp142)
+\text{the slope is zero, so the goal is reached}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a dip that is not the goal has zero slope too (42comp143)
+\text{no random placing found a route, so none exists}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a narrow passage is easily missed; more placings lower the chance (42comp144)
+\text{steer away from where the other body is}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a clash depends on velocity less the other’s velocity, not on place (42comp146)
+\text{score every pair, then check the stopping room}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; drop the pairs that cannot stop first, then score the rest (42comp147)
+\text{walk back to any numbered neighbour}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only a neighbour numbered one less keeps the route shortest (42comp141)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp14.8.1</span><span class="ph understand">understand</span>Which move above judges a clash by where the other body is and not by how it moves, and what should be drawn instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·comp14.9.1</span><span class="tagq">do</span>Draw a grid with blocked cells of your own, number it in waves from a source, and walk a shortest route back from a target.</div>
+  <div class="chq"><span class="chid">42·comp14.9.2</span><span class="tagq">make</span>Make a field with a false dip for a robot among obstacles you draw, and then change the field so that the dip is gone.</div>
+  <div class="chq"><span class="chid">42·comp14.9.3</span><span class="tagq">converse</span>Every route found on a random roadmap is a true route. Decide whether a route that exists must be found once enough placings are scattered, and what must be true of the room round it.</div>
+  <div class="chq"><span class="chid">42·comp14.9.4</span><span class="tagq">edge</span>Say what the clash cone becomes when the other body stands still, and when the two bodies move with the same velocity.</div>
+  <div class="chq"><span class="chid">42·comp14.9.5</span><span class="tagq">open</span>No rule fixed in advance says how many random placings a roadmap needs in a space with narrow passages. Propose a way of placing samples that finds narrow passages sooner, and say how you would test it fairly.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42comp13.html">← 42·comp13 · how does a machine search through too many possibilities?</a><a href="r42comp2.html">42·comp2 · how few states can a word machine have? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="67a308">Wave numbering is the <b>Lee algorithm</b> or <b>maze runner</b>, a <b>breadth-first search</b> used for <b>maze routing</b> in the <b>place and route</b> stage of chip and board design; tearing up a track is <b>rip-up and reroute</b>. The placing space is the <b>configuration space</b> or <b>C-space</b>, its free part <b>C-free</b>, and the grown obstacles <b>C-obstacles</b>, made by a <b>Minkowski sum</b>. The field is an <b>artificial potential field</b>, its false bottoms <b>local minima</b>, and a field with none a <b>navigation function</b>. The random roadmap is the <b>probabilistic roadmap</b> (PRM), and the grown tree the <b>rapidly exploring random tree</b> (RRT); two trees that reach for each other make <b>RRT-Connect</b>, and the pull into empty room is the <b>Voronoi bias</b>. Look-ahead steering is <b>pure pursuit</b>. The field of all these is <b>motion planning</b>. The clash cone is the <b>velocity obstacle</b>, its tangents the <b>collision cone</b>, and taking half the change the <b>reciprocal velocity obstacle</b>. The window is the <b>dynamic window approach</b>, and the count by direction the <b>vector field histogram</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="486fc0">Edward Moore described searching a maze in waves in 1959, and C. Y. Lee applied it to wiring in 1961. Tomás Lozano-Pérez set out configuration space for robots in 1979 and 1983. Oussama Khatib introduced potential fields for robots in 1985 and 1986. Lydia Kavraki, Petr Švestka, Jean-Claude Latombe and Mark Overmars published the probabilistic roadmap in 1996. Steven LaValle introduced the rapidly exploring random tree in 1998, and James Kuffner and LaValle the two-tree form in 2000. R. Craig Coulter described pure pursuit in 1992. Paolo Fiorini and Zvi Shiller published the velocity obstacle in 1998, and Jur van den Berg, Ming Lin and Dinesh Manocha its reciprocal form in 2008. Dieter Fox, Wolfram Burgard and Sebastian Thrun published the dynamic window approach in 1997, and Johann Borenstein and Yoram Koren the vector field histogram in 1991.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>39·comp8 · How Do You Add up Any Stretch of a List Fast?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r39comp7.html">← 39·comp7 how can a few scrambled bits remember a crowd?</a><a href="r39comp9.html">next: 39·comp9 which job comes next? →</a></p>
+  <div class="tags"><span class="tag vcls">data structures</span><span class="tag comp">39·comp8 · computing</span></div>
+  <h1>How Do You Add up Any Stretch of a List Fast?</h1>
+  <p data-pid="9f0c1a">How do you add up any stretch of a list fast? A shop keeps its takings for every day of the year, and the questions keep coming: what did it take from one date to another, which run of days was best, which hour was the quietest in a week. Adding the days one by one costs as many turns as the stretch is long (39k1), and asked thousands of times a day that is most of the work. This page pays once, early, to keep more than the list. A running total answers any stretch with one subtraction. One sweep with a kept promise answers a whole-list question in n turns. Blocks of root size, then blocks of doubling width, answer stretch totals in about √n and then about log₂ n turns while the list keeps changing. Overlapping blocks give the least of any stretch in one step, a walk round a tree turns tree questions into stretch questions, and a search tree with sorted lists hung on it says which stored stretches meet a window. It reads each with 39n’s heap and search tree, 39q’s halving loops, 39k’s families and rung 4’s binary numerals.</p>
+  <p class="gesture" data-pid="d5240c">Ask which few stored totals cover the stretch you were asked about. If every stretch is covered by about log₂ n of them, and every entry sits in about log₂ n of them, then each question and each change costs a log. In a single sweep, ask instead what one or two numbers, kept up to date, already hold the answer, and say the promise they keep.</p>
+</header>
+
+<section class="class step" data-step="39comp81">
+  <h2 class="sthead"><span class="stno">39comp81</span>A Running Total Answers Any Stretch</h2>
+  <p data-pid="52f560">Joy’s café writes down its takings each day. Beside each day she keeps a second number: the total of every day so far. Asked what the café took from day 2 to day 4, she does not add three days. She takes the total to day 4 and removes the total to day 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: five days of takings">
+\text{takings: } 30,\ 20,\ 50,\ 10,\ 40 @@ one a day
+R:\ 0,\ 30,\ 50,\ 100,\ 110,\ 150 @@ R(0) = 0, then the totals so far
+\text{days 2 to 4} = R(4) - R(1) @@ all of 1 to 4, less all of 1 to 1
+\htmlClass{new}{= 110 - 30 = 80} @@ and 20 + 50 + 10 = 80
+  </pre>
+  <p data-pid="627226">From here on, a <i>running total</i> R(i) is the total of the first i entries, with R(0) = 0. Building the R row is one sweep of n additions. After that every stretch costs two reads and a subtraction, whether it is three days long or three hundred. A count works the same way: write 1 for a day that meets a test and 0 for one that does not (39a), and the running total counts the days that meet it.</p>
+  <p data-pid="8434d1">The price shows when a day’s figure is corrected. Every running total after that day changes, so one correction can cost n turns. Footings 4 and 5 trade a little of the fast question for a fast change.</p>
+  <p data-pid="4511c9">Running-total technique: <b>keep R(i), the total of the first i entries, with R(0) = 0; the total of entries i to j is R(j) − R(i − 1), two reads whatever the length of the stretch, but changing one entry changes every later R.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp8.1.1</span><span class="ph understand">understand</span>Why does a row of running totals answer the total of any stretch with one subtraction, and what does it cost when one entry changes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp82">
+  <h2 class="sthead"><span class="stno">39comp82</span>Two Places That Only Move Forward</h2>
+  <p data-pid="bf5b2d">Evita’s garden barrel gives a few buckets of water a day, and she logs how many she used each day. She wants the longest run of days on which, in all, she used at most 5 buckets. There are n(n + 1)/2 stretches to try (39q1). She tries far fewer.</p>
+  <p data-pid="d074f9">She keeps a left place and a right place and the total between them. Each turn the right place moves one day on and adds that day. While the total is over 5, the left place moves on and takes its day off. Neither place ever moves back.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>right at day</th><th>added</th><th>left moves to</th><th>stretch</th><th>total</th><th>longest</th></tr>
+    <tr><th>1</th><td>3</td><td>1</td><td>1 to 1</td><td>3</td><td>1</td></tr>
+    <tr><th>2</th><td>1</td><td>1</td><td>1 to 2</td><td>4</td><td>2</td></tr>
+    <tr><th>3</th><td>2</td><td>2</td><td>2 to 3</td><td>3</td><td>2</td></tr>
+    <tr><th>4</th><td>4</td><td>4</td><td>4 to 4</td><td>4</td><td>2</td></tr>
+    <tr><th>5</th><td>1</td><td>4</td><td>4 to 5</td><td>5</td><td>2</td></tr>
+    <tr><th>6</th><td>1</td><td>5</td><td>5 to 6</td><td>2</td><td>2</td></tr>
+    <tr><th>7</th><td>2</td><td>5</td><td>5 to 7</td><td>4</td><td>3</td></tr>
+  </table></div>
+  <p data-pid="89e616">The promise kept at every row: the stretch between the places is the longest that ends at the right place and stays within the cap. It holds because the days are never negative: if a stretch is over the cap, every longer stretch ending at the same day is over too, so the days the left place leaves behind are never needed again. Each place moves at most n times, so the sweep costs about 2n moves. The same two places, started at the two ends of a sorted list and moved toward each other, find two entries with a given sum in one sweep.</p>
+  <p data-pid="0ba12c">Two-place technique: <b>when widening a stretch can never lower its total, keep a left and a right place that only move forward, with the promise that the stretch between them is the longest ending at the right place that meets the cap; each place moves at most n times, so one sweep of about 2n moves replaces a search of n(n + 1)/2 stretches.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp8.2.1</span><span class="ph understand">understand</span>Why can the left place forget every entry it passes, and why must no entry be negative for that to hold?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp83">
+  <h2 class="sthead"><span class="stno">39comp83</span>One Running Number Carries the Answer</h2>
+  <p data-pid="38d9ec">Randy’s market stall makes a gain or a loss each day: 2, −3, 4, −1, 2, −5, 3. He wants the run of days with the best total. He sweeps once and keeps one number: the best total of a run that ends today.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the best run ending today">
+E_{\text{today}} = \max(x,\ E_{\text{yesterday}} + x) @@ start fresh, or carry on
+E:\ 2,\ -1,\ 4,\ 3,\ 5,\ 0,\ 3 @@ day by day
+\htmlClass{new}{\text{best} = 5:\ 4 - 1 + 2} @@ days 3 to 5
+  </pre>
+  <p data-pid="218dc8">A run that ends today is today alone, or today added to a run that ends yesterday, and the best of the second kind uses yesterday’s best. So the one number E needs only its old value and today’s entry. The best E seen in the sweep is the best run.</p>
+  <p data-pid="488a79">Randy also wants to know whether one flavour topped the sales on more than half the days. He keeps one flavour and a count. A day that matches adds 1; a day that differs takes 1 off; when the count is 0, the next day’s flavour is taken up with count 1. Each take-off pairs one day of the kept flavour with one day of another. A flavour on more than half the days cannot be paired away, so it is the one kept at the end. A second sweep counts it, since the kept flavour may top no half at all.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a vote counted by pairing off">
+\text{A A B C A B A} @@ seven days
+\text{count: } 1,\,2,\,1,\,0,\,1,\,0,\,1 @@ A, then C’s 0, then A, 0, A
+\htmlClass{new}{\text{kept: A; second sweep: } 4 > \tfrac72} @@ A topped more than half
+  </pre>
+  <p data-pid="50c6ad">Running-number technique: <b>to answer a whole-list question in one sweep, keep one or two numbers whose new values follow from their old values and the next entry alone, with a stated promise about what they hold; the best run is the larger of the entry and the entry added to the best run ending one place before, and a kept item with a count, raised on a match and lowered on a mismatch, ends on any item that fills more than half the list.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp8.3.1</span><span class="ph understand">understand</span>What promise does the best run ending at each place keep, and why must the kept item of the pairing count be checked by a second sweep?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp84">
+  <h2 class="sthead"><span class="stno">39comp84</span>Blocks of Root Size</h2>
+  <p data-pid="d3ac28">Sarah’s warehouse has 10 000 bins, and stock moves in and out all day. Asked how many items lie in a stretch of bins, she cannot use running totals: every move would change thousands of them. She cuts the bins into 100 blocks of 100 and keeps each block’s total.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one question, one change">
+\text{question: two part blocks, entry by entry} @@ at most 2 × 100 reads
+\text{plus whole blocks between} @@ at most 100 block totals
+\text{change: one entry, one block total} @@ 2 writes
+\htmlClass{new}{\text{about } 3\sqrt n = 300 \text{ reads, not } 10\,000} @@ n = 10 000
+  </pre>
+  <p data-pid="3960c3">Blocks of about √n balance the two parts: fewer blocks make the part blocks long, more make the whole blocks many. The same blocks serve questions a total cannot answer, such as how many different values a stretch holds, if each block keeps what that question needs.</p>
+  <p data-pid="905868">When every question is known before any is answered, there is a second use. Sort the questions by the block their left end falls in, and within a block by their right end. Then answer them in that order with footing 2’s two places, adding an entry as a place moves over it and taking it off as a place leaves it. The right place sweeps at most n per block of left ends, √n sweeps in all, and the left place moves at most √n per question.</p>
+  <pre class="lines" data-k="ember" data-label="this page: questions in a good order">
+\text{right place: } \sqrt n \times n @@ one sweep per block
+\text{left place: } q \times \sqrt n @@ within one block per question
+\htmlClass{new}{\text{about } (n + q)\sqrt n \text{ moves}} @@ against q × n one by one
+  </pre>
+  <p data-pid="5b8713">Root-block technique: <b>cut a list of n entries into blocks of about √n and keep what each block needs; a stretch is then a few whole blocks read from their stores and at most two part blocks read entry by entry, about 3√n reads, and a change touches one block; and when all q questions are known first, sorting them by the block of the left end and then by the right end lets two moving places answer all of them in about (n + q)√n moves.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp8.4.1</span><span class="ph understand">understand</span>Why are blocks of about the square root of the length the best size, and how does sorting questions that are all known first cut the moves of two places?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp85">
+  <h2 class="sthead"><span class="stno">39comp85</span>Totals Over Blocks of Doubling Width</h2>
+  <p data-pid="ee38c8">Sarah wants better than √n. She numbers her bins from 1 and keeps, in cell i, the total of a block of bins that ends at bin i. Its width is the lowest 1 in i’s binary numeral (rung 4): cell 12, which is 1100, holds bins 9 to 12; cell 10, which is 1010, holds bins 9 and 10; cell 11 holds bin 11 alone; cell 8, which is 1000, holds bins 1 to 8.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the first 11 bins, and a change at bin 5">
+11 = 1011 \to 1010 \to 1000 \to 0 @@ clear the lowest 1, again and again
+\text{first 11} = c_{11} + c_{10} + c_{8} @@ bin 11, bins 9 to 10, bins 1 to 8
+5 = 0101 \to 0110 \to 1000 \to 10000 @@ add the lowest 1, again and again
+\htmlClass{new}{\text{change at 5: update } c_5,\ c_6,\ c_8,\ c_{16}} @@ every block holding bin 5
+  </pre>
+  <p data-pid="ede4a6">Clearing the lowest 1 drops one 1 from the numeral, and adding it moves the lowest 1 up a place, so each walk takes at most ⌊log₂ n⌋ + 1 steps, as 39q2’s halving loop. The total of bins i to j is the total of the first j less that of the first i − 1, footing 1’s subtraction with stores that can change. For 10 000 bins that is at most 14 cells a walk.</p>
+  <p data-pid="bae4cc">A second layout lays the blocks out as 39n2 laid a heap: cell 1 holds the whole list, and the cells below cell i, 2i and 2i + 1, hold its two halves. Any stretch is covered by at most two blocks on each level, so a question reads about 2 log₂ n cells, and a change updates the one block on each level that holds the entry. Because the blocks are halves, each may keep a least or a largest as easily as a total.</p>
+  <p data-pid="8e14e0">Doubling-block technique: <b>store in cell i the total of the block of entries ending at i whose width is the lowest 1 in i’s binary numeral; the total of the first i entries is the sum of the cells reached from i by clearing the lowest 1 again and again, and a change to entry i is added to the cells reached by adding the lowest 1 again and again, so a question and a change each touch at most ⌊log₂ n⌋ + 1 cells.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp8.5.1</span><span class="ph understand">understand</span>Why does clearing or adding the lowest one in a binary numeral reach only about log-of-the-length cells, and why do those cells cover exactly the right entries?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp86">
+  <h2 class="sthead"><span class="stno">39comp86</span>The Least of Any Stretch</h2>
+  <p data-pid="8d5b08">Mike has a year of hourly river levels at a gauge, a record that will not change. He is asked, again and again, for the lowest level between two hours. A least cannot be found by subtracting, so running totals are no use. He stores, for every hour and every power of two, the lowest level in the block of that width starting at that hour.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the store, then one question">
+L_k(i) = \min\big(L_{k-1}(i),\ L_{k-1}(i + 2^{k-1})\big) @@ a block of 2ᵏ is two of 2ᵏ⁻¹
+\text{about } n \log_2 n \text{ values} @@ one per hour per width
+\text{hours } i \text{ to } j:\ k = \lfloor \log_2 (j - i + 1) \rfloor @@ widest power that fits
+\htmlClass{new}{\min\big(L_k(i),\ L_k(j - 2^k + 1)\big)} @@ two blocks that may overlap
+  </pre>
+  <p data-pid="180aa8">The two blocks of width 2ᵏ, one starting at hour i and one ending at hour j, together cover the stretch, and they may overlap in the middle. A total would count the overlap twice. A least does not care: an hour seen twice is still the same hour. So each question is two reads, after a store built once.</p>
+  <p data-pid="7ba989">Overlap-least technique: <b>store the least of every block whose width is a power of two, about n log₂ n values, each built from two half-width blocks; the least of any stretch is then the lesser of two stored blocks of width 2ᵏ, one starting at its first entry and one ending at its last, with k the largest whole number whose power of two fits, because overlap does not change a least though it would change a total.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp8.6.1</span><span class="ph understand">understand</span>Why may the two blocks that answer a least overlap, when two blocks that answer a total may not?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp87">
+  <h2 class="sthead"><span class="stno">39comp87</span>Turning a Tree Into a List</h2>
+  <p data-pid="b2aa55">Jean maps a river. Every spring’s water runs down to the sea, and streams join on the way, so the map is a tree whose root is the mouth. She is asked, for two springs, where their waters first meet. From here on, the <i>depth</i> of a place is the number of joins between it and the mouth.</p>
+  <p data-pid="d4d936">She walks round the whole tree, starting at the mouth, going up each stream and coming back down, and writes each place every time she passes it, with its depth. Between the first passes of two springs, her walk must come down to where their streams join and go no lower. So the meeting place is the shallowest place written between them: footing 6’s least of a stretch.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a walk round a small river">
+\text{written: M, J, A, J, B, J, M, C, M} @@ mouth M, join J, springs A, B, C
+\text{depths: } 0,\,1,\,2,\,1,\,2,\,1,\,0,\,1,\,0 @@ 
+\text{A to B: } \min(2, 1, 2) \text{ at J} @@ A and B meet at J
+\htmlClass{new}{\text{A to C: } \min(\ldots, 0, \ldots) \text{ at M}} @@ A and C meet only at the mouth
+  </pre>
+  <p data-pid="b46e5d">A second store answers “where is the place k joins further down?”. For each place keep the place 1, 2, 4, 8, … joins down. Any k is a sum of powers of two (rung 4), so k joins take as many jumps as k’s numeral has 1s, at most about log₂ n. To find a meeting this way, lift the deeper spring to the other’s depth, then jump both by the largest power that keeps them apart, smaller each time. A third idea cuts the tree into long paths so that any route crosses only about log₂ n of them, and keeps footing 5’s cells along each path; its working is left to a later rung.</p>
+  <p data-pid="eb4531">Tree-to-list technique: <b>a walk round a tree that writes every place at every pass, with its depth, turns a question about two places into a question about the stretch between their first passes, and the place where their routes to the root first meet is the shallowest written there; and storing for each place the places 2ᵏ steps toward the root lets any number of steps be taken in as many jumps as its binary numeral has 1s.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp8.7.1</span><span class="ph understand">understand</span>Why must the walk round a tree pass through the meeting place of two places, and no place below it, between their first passes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp88">
+  <h2 class="sthead"><span class="stno">39comp88</span>Which Stored Stretches Meet a Window</h2>
+  <p data-pid="22bd3a">Claire keeps the bookings of a hall, each a stretch of hours. Asked which bookings meet the window from one hour to another, she wants them all, and no time spent on the rest. She picks a middle hour. Bookings that contain it are kept at the top, in two sorted lists: by start and by end. Bookings wholly before it go down the left; bookings wholly after it go down the right; and each side is built the same way.</p>
+  <p data-pid="344a19">For one asked hour before the middle, she reads the top’s list sorted by start from the earliest and stops at the first booking that starts after the asked hour: every one before that stop contains the hour, since all of them contain the middle. Then she goes down the left side and does the same. The tree is about log₂ n deep, and each list read costs the bookings written out and one more.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cost of one question">
+\text{places visited} \approx \log_2 n @@ one per level
+\text{each: answers found } + 1 @@ stop at the first that fails
+\htmlClass{new}{\text{about } \log_2 n + k} @@ k the number of answers
+  </pre>
+  <p data-pid="62eb8a">A window from a to b is met by the bookings that contain a, which the walk above finds, and by those that start inside the window, which a search tree on start hours lists in about log₂ n + k. Points with two coordinates are handled the same way: a search tree on the first, with a list sorted by the second hung on each place, answers a box in about (log₂ n)² + k. A tree that is a heap on one coordinate and a search tree on the other answers a window open on one side in about log₂ n + k.</p>
+  <p data-pid="2dd001">Hung-list technique: <b>build a search tree on one coordinate and hang on each place a list sorted by another; a question visits about log₂ n places and at each reads a sorted list from its front only until the first item that fails, so it costs about log₂ n plus the number of answers k, and no method can do better than k when every answer must be written out.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp8.8.1</span><span class="ph understand">understand</span>Why does reading a sorted list only until the first item that fails make the cost of a question grow with the number of answers and not with the number stored?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp89">
+  <h2 class="sthead"><span class="stno">39comp89</span>Moves to Watch Out For</h2>
+  <p data-pid="c9b85c">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{keep running totals; correct one entry}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; every later total changes: n turns a change; use doubling blocks (39comp85)
+\text{two forward places, with losses too}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a negative entry lets a longer stretch fall below the cap again (39comp82)
+\text{the kept flavour topped half the days}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the pairing count only names a candidate; a second sweep must count it (39comp83)
+\text{least of a stretch by subtraction}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a least has no undo; take two overlapping power-of-two blocks (39comp86)
+\text{total from two overlapping blocks}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the overlap is counted twice; overlap is safe only for a least (39comp86)
+\text{report a window in } \log_2 n \text{ turns}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; every answer must be written out: about log₂ n + k (39comp88)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp8.9.1</span><span class="ph understand">understand</span>Which move above uses overlapping blocks for a total, and why is overlap safe for the least but not for the total?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">39·comp8.10.1</span><span class="tagq">do</span>Take a list of your own, long enough for three levels of blocks, build its cells of doubling width, and answer a stretch total and a change by walking the cells, listing every cell touched.</div>
+  <div class="chq"><span class="chid">39·comp8.10.2</span><span class="tagq">make</span>Make a list with negative entries on which two forward-moving places miss the longest stretch within a cap, and say which promise breaks.</div>
+  <div class="chq"><span class="chid">39·comp8.10.3</span><span class="tagq">converse</span>The pairing count ends on any item that fills more than half the list. Decide whether an item it ends on must fill at least a third of the list, and give a list that shows it or a reason.</div>
+  <div class="chq"><span class="chid">39·comp8.10.4</span><span class="tagq">edge</span>Say what blocks of root size cost for a question and a change when the blocks are far smaller or far larger than the square root, and where the cost is least.</div>
+  <div class="chq"><span class="chid">39·comp8.10.5</span><span class="tagq">open</span>Doubling blocks give stretch totals with changes in a log of the length per step. Say what would be needed to answer the least of any stretch with changes as fast as the overlapping store answers it with none, and what you would try first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r39comp7.html">← 39·comp7 · how can a few scrambled bits remember a crowd?</a><a href="r39comp9.html">39·comp9 · which job comes next? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="380d66">A running total is a <b>prefix sum</b> (or cumulative sum), and the row of them a <b>summed-area table</b> in two dimensions. Two forward-moving places are the <b>two-pointer</b> or <b>sliding window</b> method; the best run is the <b>maximum subarray problem</b>, solved by <b>Kadane’s algorithm</b>; the pairing count is the <b>Boyer-Moore majority vote algorithm</b>. The promise kept by a sweep is a <b>loop invariant</b>. Blocks of root size are <b>square-root decomposition</b>, and sorting known questions by the block of their left end is <b>Mo’s algorithm</b>, an <b>offline</b> method. Cells of doubling width keyed by the lowest 1 are a <b>Fenwick tree</b> or <b>binary indexed tree</b>; the halves laid out as a heap are a <b>segment tree</b>. The store of overlapping power-of-two blocks is a <b>sparse table</b>, and the question it answers a <b>range minimum query</b>. The walk round a tree is an <b>Euler tour</b>, the meeting place of two places the <b>lowest common ancestor</b>, the store of 2ᵏ-step jumps <b>binary lifting</b> (or jump pointers), and cutting a tree into long paths <b>heavy-light decomposition</b>. The hall’s tree is an <b>interval tree</b>, the tree with sorted lists hung on it a <b>range tree</b>, the heap-and-search-tree mix a <b>priority search tree</b>, and the whole subject <b>range searching</b>; a cost of log n plus the answers is <b>output-sensitive</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="ada427">Jay Kadane gave the one-sweep best run in 1977, after Ulf Grenander posed the problem; Jon Bentley made it famous in a column of 1984. Robert Boyer and J Strother Moore found the pairing vote in 1980 and published it in 1981. Peter Fenwick described his tree in 1994, after Boris Ryabko’s earlier form of it. Jon Bentley introduced segment trees in 1977 and range trees in 1979. Herbert Edelsbrunner and Edward McCreight each described interval trees around 1980, and McCreight gave the priority search tree in 1985. Dov Harel and Robert Tarjan answered lowest common ancestors in a fixed number of steps after a linear build in 1984, and Michael Bender and Martín Farach-Colton gave the simpler route through Euler tours and sparse tables in 2000. Mo’s ordering is named after a contest programmer and is lore of programming contests.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

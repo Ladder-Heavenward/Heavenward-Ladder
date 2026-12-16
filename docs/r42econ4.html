@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·econ4 · What Changes When a Game Is Played on a Network?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42econ3.html">← 42·econ3 who gets which school, seat or room?</a><a href="r42eng2.html">next: 42·eng2 how do you draw something too big for the page? →</a></p>
+  <div class="tags"><span class="tag vcls">games and auctions</span><span class="tag econ">42·econ4 · economics</span></div>
+  <h1>What Changes When a Game Is Played on a Network?</h1>
+  <p data-pid="36a89b">What changes when a game is played on a network? 42h solved games of gain against loss on a grid of choices. Put the same players on a graph, so that moves, searches, links and shared gains must run along its links, and new questions open. This page decides when one chaser can always catch a runner on a graph, and why a runner in a round field can escape for ever though the chaser is as fast; how two people who cannot agree a place still meet; how to solve a game whose state moves from round to round, and who can force a play through a set of dots; which links players build when each link costs and each connection pays; how to share a gain when only linked players can work together; and when picking greedily comes close to best, and when a rising price must raise the best choice.</p>
+  <p class="gesture" data-pid="5f69e3">Read the graph first. A dot whose neighbours all lie beside another dot can be left out of the chase; a set of dots grows backwards into everything that can be forced into it; a link is worth what it adds to each end. Then use the counts and sums the rung already has: a sum that wanders while its squares settle, a map that shrinks, a gap that falls by a fixed share each step.</p>
+</header>
+
+<section class="class step" data-step="42econ41">
+  <h2 class="sthead"><span class="stno">42econ41</span>One Chaser on a Graph</h2>
+  <p data-pid="c097b4">Terry plays tag with Mike on the paths of a park: four benches a, b, c, d round a square, with paths a to b, b to c, c to d, d to a, and a cross path from a to c. Terry picks a bench first, then Mike; after that they move in turns, each along one path or staying put, and both can always see each other. Terry catches Mike by reaching his bench.</p>
+  <p data-pid="e780a3">From here on, a dot’s <i>reach</i> is the dot and its neighbours, and a dot is a <i>corner</i> when its reach lies inside another dot’s reach. On the last move before a catch, Mike stood at u with every move from u covered by Terry at w: u was a corner. Without the cross path no bench is a corner, and Mike always steps to the bench opposite Terry.</p>
+  <pre class="lines" data-k="ember" data-label="this page: peeling the park">
+\text{reach}(b) = \{a, b, c\} \subseteq \text{reach}(a) = \{a, b, c, d\} @@ b is a corner
+\text{take out } b:\ \text{triangle } a, c, d @@ 
+\text{in a triangle every dot is a corner} @@ peel to one dot
+\htmlClass{new}{\text{one chaser wins}} @@ without the cross path, no corner: the runner wins
+  </pre>
+  <p data-pid="b8a2cd">Why peeling is enough: by induction (4c), the chaser wins on the graph with corner u taken out, and he plays that game treating the runner at u as standing at w, the dot whose reach holds u’s. Every move of the runner is then a legal move of this shadow. When the shadow is caught the runner is at w or beside the chaser, caught one move later.</p>
+  <p data-pid="bcf4cb">Peeling technique: <b>one chaser can always catch the runner on a finite graph exactly when the graph can be peeled to a single dot by taking out, one at a time, a corner, a dot whose reach lies inside another dot’s reach; trees peel by their ends (42b1), and a cycle of four or more dots has no corner.</b> On any graph drawn flat, three chasers always suffice.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·econ4.1.1</span><span class="ph understand">understand</span>What is a corner of a graph, and why can one chaser win exactly when the graph peels down to one dot?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42econ42">
+  <h2 class="sthead"><span class="stno">42econ42</span>A Runner in a Round Field</h2>
+  <p data-pid="6614a4">Now the chase is in a round field, and both run at the same top speed at every moment, not in turns. Terry closes in along the line from the centre through Mike, and it looks as though he must catch him. Mike escapes by running in legs. In each leg he runs straight, at right angles to the line from Terry to himself, on the side that does not carry him outward.</p>
+  <p data-pid="7e344b">Any point Mike reaches after running a time t in the leg lies at a distance from Terry’s starting point that is the long side of a right triangle with sides d and t, so more than t: Terry cannot be there. And Mike’s distance r from the centre grows by Pythagoras by at most his run, squared. So pick leg lengths whose sum wanders while the sum of their squares settles.</p>
+  <pre class="lines" data-k="ember" data-label="this page: legs of length c over k">
+r_{k}^2 \le r_{k-1}^2 + t_k^2 @@ Pythagoras, run not outward
+t_k = \tfrac{c}{k}:\ \ \textstyle\sum t_k^2 = c^2 \sum \tfrac{1}{k^2} @@ settles (22f2)
+\textstyle\sum t_k = c\,(1 + \tfrac12 + \tfrac13 + \cdots) @@ wanders (22d3)
+\htmlClass{new}{\text{small } c:\ r \text{ stays inside, and the legs never end}} @@ never caught
+  </pre>
+  <p data-pid="393761">In the dark the question changes: neither sees the other, and a searcher who sweeps a fixed pattern can be dodged by a hider who knows it. So the searcher mixes, as in 42h, and the hider too, and the average time to a meeting grows with the field’s area over the width the searcher sweeps.</p>
+  <p data-pid="9fd318">Leg technique: <b>in a round field where chaser and runner have the same top speed and both see each other, the runner escapes for ever by legs run at right angles to the line from the chaser, never outward, with lengths whose sum wanders and whose squares add to a settled total small enough to keep him inside, such as a fixed share of 1, ½, ⅓, and so on.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·econ4.2.1</span><span class="ph understand">understand</span>Why can an equally fast chaser never reach the runner during a leg run at right angles to the line between them, and why must the leg lengths have a sum that wanders but squares that settle?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42econ43">
+  <h2 class="sthead"><span class="stno">42econ43</span>Meeting Without a Plan</h2>
+  <p data-pid="8aef88">Evita and Jean must meet somewhere on a circular path of n stops, starting at the same moment, each stop looking alike, with no place agreed. Both follow the same written plan, but each has her own whole-number label. A plan that never uses the labels can fail for ever: both make the same moves at the same moments, so the gap between them never changes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a plan built from the label">
+\text{label in base 2, each digit written twice} @@ 5 is 101: 110011
+\text{then add } 01 \text{ at the end} @@ 11001101
+\text{digit } 1: \text{ walk the whole circle};\ 0: \text{ wait } n \text{ steps} @@ 
+\htmlClass{new}{\text{first digit that differs: one walks past the other}} @@ met
+  </pre>
+  <p data-pid="3bf9c0">Doubled digits make only pairs 00 and 11, so the end mark 01 cannot appear early, and no code is the start of another. Two different labels therefore differ at some place before either code ends; in that block one waits while the other walks the circle past her. They meet within n times the longer code length steps.</p>
+  <p data-pid="dd0497">Without labels, chance must break the tie. Two people who can each be at one of two places, each choosing by a fair coin each round, meet with chance ½ each round, so on average in 2 rounds. On a long road with the other known to be a distance d away but on an unknown side, one can wait while the other walks d one way and, if no one is there, 2d back: d with chance ½ and 3d with chance ½, 2d on average (5stat3).</p>
+  <p data-pid="7592ce">Meeting technique: <b>two people with the same plan and no agreed place meet only if something breaks their likeness: distinct labels, turned into codes where none is the start of another, decide in each block who waits and who searches, so that they meet by the first block where the codes differ; without labels, coin tosses or agreed roles break it, and the plan is judged by its average time to meet.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·econ4.3.1</span><span class="ph understand">understand</span>Why can two people following the same plan fail for ever to meet, and how does turning their labels into codes that are not the start of one another guarantee a meeting?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42econ44">
+  <h2 class="sthead"><span class="stno">42econ44</span>A Game Whose State Moves</h2>
+  <p data-pid="b28a12">Mike and Jean play a game of gain against loss many times. In state A each picks one of two choices; Mike gains the number below and the game moves on, staying in A or going to B, each round counting half the one before. In state B neither has a choice: Mike gains 1 each round and the game stays in B. So B is worth 1 + 1/2 + 1/4 + ⋯ = 2 to Mike.</p>
+  <pre class="lines" data-k="ember" data-label="this page: state A, with V the worth of A">
+\begin{pmatrix} 2, \text{stay} & 0, \text{to } B \\ 1, \text{to } B & 3, \text{stay} \end{pmatrix} @@ gain, then where to
+\begin{pmatrix} 2 + \tfrac12 V & 0 + \tfrac12 \cdot 2 \\ 1 + \tfrac12 \cdot 2 & 3 + \tfrac12 V \end{pmatrix} @@ each entry counts the future
+  </pre>
+  <p data-pid="c78bc0">Guess V, solve the grid as a one-round game (42h2), call its value the new V, and repeat. 42h3 gives a two-by-two grid with no safe choice the value (ad − bc)/(a + d − b − c). Each round is 27logi5’s best-choice round with the max replaced by the value of a game, and taking the value shrinks distances too, so by 24c3 the rounds settle at the one fixed worth.</p>
+  <pre class="lines" data-k="ember" data-label="this page: rounds from V = 0">
+V = 0:\ \begin{pmatrix} 2 & 1 \\ 2 & 3 \end{pmatrix} \to 2 @@ safe choices: row two, column one
+V = 2:\ \tfrac{3 \cdot 4 - 1 \cdot 2}{3 + 4 - 1 - 2} = 2.5 @@ no safe choice
+V = 2.5:\ \tfrac{3.25 \cdot 4.25 - 2}{4.5} = 2.625 @@ 
+\htmlClass{new}{V = \tfrac83:\ \text{the grid gives back } \tfrac83} @@ the fixed worth
+  </pre>
+  <p data-pid="50b8e5">State-game technique: <b>in a game of gain against loss whose state moves by chances set by the choices, with each round counting a fixed share below 1 of the one before, the worth of each state is the value of its one-round grid with every entry the gain plus the counted worth of the next state; rounds of this map shrink distances and settle at the one fixed worth, and each player can do best with mixes that depend only on the state.</b> When gains are not opposed, plans that depend only on the state still give equilibria (42h4) for finitely many states and choices.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·econ4.4.1</span><span class="ph understand">understand</span>How is a game whose state moves solved one state at a time, and why do the rounds settle at one worth for each state?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42econ45">
+  <h2 class="sthead"><span class="stno">42econ45</span>Who Can Force a Visit</h2>
+  <p data-pid="de6559">Sarah and Claire move a token along one-way links between dots. Sarah owns some dots and chooses the link out of them; Claire chooses at the rest. Sarah wants the token to reach the dot t; Claire wants it never to. Work backwards from t: a dot of Sarah’s with one link into what is already won is won, and a dot of Claire’s with every link into it is won.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah owns s and q; Claire owns p, r, u">
+s \to p, q;\ \ p \to t, u;\ \ q \to r;\ \ r \to t;\ \ u \to u, s @@ the links
+\{t\} \to \{t, r\} @@ r has only the link to t
+\to \{t, r, q\} \to \{t, r, q, s\} @@ one link in is enough for Sarah
+p:\ \text{its link to } u \text{ stays outside} @@ not won
+\htmlClass{new}{\text{Claire wins from } p, u:\ p \to u \to u \to \cdots} @@ the rest
+  </pre>
+  <p data-pid="8945ea">From here on, a set’s <i>pull</i> for a player is everything won by growing the set backwards in this way until nothing new joins. Outside Sarah’s pull, Claire can always keep the token outside, since every dot of Sarah’s there has no link in, and every dot of Claire’s has a link out.</p>
+  <p data-pid="0d5fce">Now let every dot carry a whole-number rank and let the game run for ever: Sarah wins when the largest rank met again and again is even. Take the dots of the largest rank and the pull of them for the player that rank favours; solve the rest of the graph the same way, and where the other player wins part of it, take that part’s pull for her out and repeat. Each dot ends won by one player.</p>
+  <p data-pid="4f429c">Pull technique: <b>the dots from which a player can force a visit to a set are found by growing it backwards, adding her dots with one link into it and the other player’s dots with every link into it; in an endless game won by the parity of the largest rank met again and again, repeated pulls split the dots into those each player wins, and each can win with one fixed choice at each of her dots.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·econ4.5.1</span><span class="ph understand">understand</span>How is the set of dots from which a player can force a visit grown backwards, and why can the other player keep the token outside it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42econ46">
+  <h2 class="sthead"><span class="stno">42econ46</span>Which Links Get Built</h2>
+  <p data-pid="fd0593">Four firms, Joy’s, Randy’s, Terry’s and Mike’s, can open trading links. Each link costs each of its two ends c a year. A firm gains δ a year from each firm one link away, δ² from each two links away, and so on, with δ between 0 and 1: news passed on loses some worth at each step. Take δ = ½.</p>
+  <p data-pid="e0d582">From here on, a network is <i>pair-stable</i> when no firm gains by cutting one of its links, and no two unlinked firms would both gain, one strictly, by adding a link between them. Each firm answers the network as 7econ2 had players answer each other, but a link needs two to agree.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a star round Joy, δ = ½, c = 0.4">
+\text{Joy cuts a link: loses } \tfrac12,\ \text{saves } 0.4 @@ keeps it
+\text{an end cuts: loses } \tfrac12 + 2 \cdot \tfrac14 = 1 @@ keeps it
+\text{two ends add a link: each gains } \tfrac12 - \tfrac14 @@ less than 0.4
+\htmlClass{new}{\text{the star is pair-stable}} @@ 
+  </pre>
+  <p data-pid="eeeaf3">Raise c to 0.6. Joy now saves more by cutting than she loses, so the star falls apart, though it still gives the most total worth: 0.9, against 0.65 for a line and less for the full network. The empty network is pair-stable, worth 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: c = 0.6">
+\text{star: } 3 + 1.5 - 3.6 = 0.9 @@ pairs at one and two links, less costs
+\text{Joy cuts: saves } 0.6 > \tfrac12 @@ not stable
+\htmlClass{new}{\text{empty: adding gives } \tfrac12 < 0.6} @@ stable, worth 0
+  </pre>
+  <p data-pid="87624f">Pair-stable technique: <b>check a network link by link: no end gains by cutting, and no unlinked pair both gain by adding; when each link costs c to each end and connections at distance k pay δᵏ, the full network is the only pair-stable one below c = δ − δ², the star is pair-stable between δ − δ² and δ, and above δ the star that gives the most total worth falls apart, so the networks players build need not be the best.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·econ4.6.1</span><span class="ph understand">understand</span>What makes a network pair-stable, and why can the network with the most total worth fail to be one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42econ47">
+  <h2 class="sthead"><span class="stno">42econ47</span>Sharing Along the Links</h2>
+  <p data-pid="88e9c8">Joy’s, Randy’s and Terry’s firms can win a contract worth 1 by any two working together, but only firms joined by a link can work together, and the links run Joy to Randy and Randy to Terry. 6econ27 shared a gain by arrival order. Here a group’s worth is the sum of the worths of its linked pieces: Joy and Terry together are two pieces of one firm each, worth 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: worths along the line J, R, T">
+\{J, R\} = \{R, T\} = \{J, R, T\} = 1 @@ linked
+\{J, T\} = 0 @@ two pieces, each alone
+\text{Randy adds the 1 in 4 of the 6 orders} @@ arrival order (6econ27)
+\htmlClass{new}{J\ \tfrac16,\ R\ \tfrac23,\ T\ \tfrac16} @@ without the links: a third each
+  </pre>
+  <p data-pid="8f9141">Cut the link from Joy to Randy. Joy is alone and gets 0; Randy and Terry share 1 equally, a half each. Joy lost a sixth, and so did Randy: a link’s two ends gain or lose the same by it.</p>
+  <p data-pid="58df53">Linked-share technique: <b>to share a gain when only linked players can work together, give each group the summed worth of its linked pieces and share by arrival order; the shares add to the worth of each linked piece, and adding or cutting a link changes the shares of its two ends by the same amount, which no other rule does.</b> A player who joins pieces earns for it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·econ4.7.1</span><span class="ph understand">understand</span>How does the graph change the worth of a group, and why do the two ends of a link gain or lose the same when it is cut?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42econ48">
+  <h2 class="sthead"><span class="stno">42econ48</span>Gains That Shrink, and Choices That Rise Together</h2>
+  <p data-pid="e088c4">Claire places k notice boards to reach the most streets. 6math31’s reach has gains that shrink: a board adds no more to a large set of boards than to a smaller set inside it. 6math33 found that picking the best next board reaches at least three quarters of the best for two boards. The same step works for any k.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the gap after each greedy pick">
+g_i = \text{best reach} - \text{reach after } i \text{ picks} @@ 
+\text{the best } k \text{ boards add at least } g_i \text{ together} @@ gains shrink
+\text{so one of them adds at least } \tfrac{g_i}{k}:\ \ g_{i+1} \le (1 - \tfrac1k) g_i @@ 
+\htmlClass{new}{g_k \le (1 - \tfrac1k)^k \cdot \text{best} \le e^{-1} \cdot \text{best}} @@ since 1 − x ≤ e^(−x) (17)
+  </pre>
+  <p data-pid="22c16d">From here on, a worth of sets has <i>shrinking gains</i> when each item adds no more to a larger set than to a smaller set inside it. The reverse case is choices that reinforce: Randy’s bakery picks a number of ovens x, and bread sells at price t; the extra profit from more ovens rises with t. If x is best at t and a smaller x′ is best at a higher t′, then x does at least as well as x′ at t′, so the largest best choice never falls as t rises.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the best choice rises">
+f(x, t) \ge f(x\prime, t) @@ x best at t
+f(x, t\prime) - f(x\prime, t\prime) \ge f(x, t) - f(x\prime, t) @@ the extra rises with t
+\htmlClass{new}{f(x, t\prime) \ge f(x\prime, t\prime)} @@ x also best at t′
+  </pre>
+  <p data-pid="501ed0">Shrinking-gains technique: <b>when a worth of sets never falls as items are added and has shrinking gains, picking k items greedily reaches at least 1 − (1 − 1/k)ᵏ, above 1 − 1/e, of the best; and when the extra worth of a larger choice rises with a setting, the largest best choice rises with it, so in games where each player’s extra gain rises with the others’ choices, best replies rise together.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·econ4.8.1</span><span class="ph understand">understand</span>Why does greedy picking come within a fixed share of the best when gains shrink, and why does the best choice rise with a setting when the extra worth of a larger choice rises with it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42econ49">
+  <h2 class="sthead"><span class="stno">42econ49</span>Moves to Watch Out For</h2>
+  <p data-pid="9377c3">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{as fast as the runner, so the chaser catches him}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; legs at right angles with squares that settle keep him free (42econ42)
+\text{same plan, so they must meet}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; likeness must be broken, by labels or by chance (42econ43)
+\text{the best network is the one players build}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the star with the most worth falls apart once a link costs more than δ (42econ46)
+\text{shares ignore the links}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a group’s worth is the sum over its linked pieces (42econ47)
+\text{greedy picking is best}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it is within 1 − 1/e of best when gains shrink, not always best (42econ48)
+\text{no corner yet, so peel the next dot anyway}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; only a corner may be taken out; with none, the runner wins (42econ41)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·econ4.9.1</span><span class="ph understand">understand</span>Which move above confuses the network with the most total worth with the network that players would keep?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·econ4.10.1</span><span class="tagq">do</span>Peel a tree of your own choosing down to one dot, and write the chaser’s moves on it.</div>
+  <div class="chq"><span class="chid">42·econ4.10.2</span><span class="tagq">make</span>Make a game with two states, one with choices and one without, and find the worth of each by rounds until two places agree.</div>
+  <div class="chq"><span class="chid">42·econ4.10.3</span><span class="tagq">converse</span>One chaser wins on every graph that peels to one dot. Prove the other way round: if one chaser wins, the graph has a corner, and the graph with it taken out is also won by one chaser.</div>
+  <div class="chq"><span class="chid">42·econ4.10.4</span><span class="tagq">edge</span>In the round field, what happens if the runner’s legs have equal lengths? Find where the argument breaks.</div>
+  <div class="chq"><span class="chid">42·econ4.10.5</span><span class="tagq">open</span>Games won by the parity of the largest rank met again and again can be solved, but no method is known whose time grows only as a fixed power of the number of dots. Try small graphs and say what such a method would have to avoid.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42econ3.html">← 42·econ3 · who gets which school, seat or room?</a><a href="r42eng2.html">42·eng2 · how do you draw something too big for the page? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="19e7c0">Chasing on a graph is <b>pursuit and evasion</b>; graphs where one chaser wins are <b>cop-win</b> or <b>dismantlable</b> graphs, a corner is a <b>dominated vertex</b>, a dot’s reach its <b>closed neighbourhood</b>, the least number of chasers the <b>cop number</b>, and the shadow argument a <b>retraction</b>. The round field is the <b>lion and man</b> problem, the legs <b>Besicovitch’s</b> escape, and the search in the dark the <b>princess and monster</b> game. Meeting without a plan is <b>rendezvous search</b>; with labels it is <b>deterministic rendezvous</b>, the codes are <b>prefix-free</b>, and the waiting one plays <b>wait for mommy</b>. A game whose state moves is a <b>stochastic game</b>; plans that depend only on the state are <b>stationary</b> or <b>Markov</b> strategies, and their equilibria <b>Markov perfect equilibria</b>. The pull is an <b>attractor</b>, a reach game a <b>reachability game</b>, the endless game by ranks a <b>parity game</b>, solved by <b>Zielonka’s</b> method, with <b>positional determinacy</b>. Link building is <b>strategic network formation</b>; pair-stable is <b>pairwise stable</b>, and the model is the <b>connections model</b>. Sharing along the links is the <b>Myerson value</b>, the linked worth the <b>graph-restricted game</b>, and the equal change at both ends <b>fairness</b>. Shrinking gains are <b>submodular</b>, choices that reinforce have <b>increasing differences</b> or are <b>supermodular</b>, the rising best choice is <b>monotone comparative statics</b>, and games of rising best replies are <b>supermodular games</b> of <b>strategic complements</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="bc911a">Richard Nowakowski and Peter Winkler, and separately Alain Quilliot, characterised one-chaser graphs in 1983 and 1978; Martin Aigner and Michael Fromme showed three chasers suffice on flat graphs in 1984. Richard Rado posed the lion and man in the 1920s and Abram Besicovitch found the escape in 1952, made known by John Littlewood. Rufus Isaacs posed the princess and monster in 1965, and Shmuel Gal studied its search times. Steve Alpern posed rendezvous search in 1976; Edward Anderson and Richard Weber studied two places in 1990. Lloyd Shapley defined stochastic games in 1953; Arlington Fink proved equilibria in state-based plans in 1964; Eric Maskin and Jean Tirole named Markov perfect equilibrium in 1988. Parity games come from the logic of programs; Wiesław Zielonka gave the method in 1998, and Cristian Calude and colleagues the first method faster than any fixed power of exponential growth in 2017. Matthew Jackson and Asher Wolinsky gave the connections model and pairwise stability in 1996. Roger Myerson gave the linked share in 1977. George Nemhauser, Laurence Wolsey and Marshall Fisher proved the 1 − 1/e bound in 1978; Donald Topkis gave the rising best choice in 1978, and Paul Milgrom, John Roberts and Xavier Vives developed supermodular games around 1990.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

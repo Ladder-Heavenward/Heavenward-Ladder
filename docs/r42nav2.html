@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·nav2 · How Does a Robot Find a Way Through?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42math9.html">← 42·math9 how few colours will do?</a><a href="r42phys2.html">next: 42·phys2 how do many small magnets settle together? →</a></p>
+  <div class="tags"><span class="tag vcls">position fixing</span><span class="tag nav">42·nav2 · navigation</span></div>
+  <h1>How Does a Robot Find a Way Through?</h1>
+  <p data-pid="ae87d1">How does a robot find a way through? 42comp4 and 42comp14 grew the obstacles, linked corners that see each other, sampled random placements and rolled down a made-up slope. This page turns a map into something a shortest-path search can run on, in six more ways: a grid whose paths may cut straight across cells; a random tree that keeps shortening its own branches; a tour from which a robot sees a whole room; a chain of guesses that snaps a noisy track to the roads; a road search run from both ends over added shortcuts; and, at sea, a front of reachable water stepped forward in time, with the steering rule for a current that changes from place to place.</p>
+  <p class="gesture" data-pid="4bee9e">Turn the problem into dots and links, then search: grid cells, tree nodes, road junctions, candidate road points, places at a given hour. The search is always 42m2’s nearest first or 42n’s best pieces; the art is choosing dots and links so that the search is small and its answer is the true one.</p>
+</header>
+
+<section class="class step" data-step="42nav21">
+  <h2 class="sthead"><span class="stno">42nav21</span>Straight Across the Grid</h2>
+  <p data-pid="f6212e">Mike’s warehouse robot plans on a floor grid of 1 m cells, some filled by shelves. A* from 42comp4 moves between neighbouring cells, straight or diagonal. To a goal 5 cells east and 2 north across open floor it goes 3 cells straight and 2 diagonally, though the robot could drive straight there.</p>
+  <pre class="lines" data-k="ember" data-label="this page: open floor, 5 east and 2 north">
+\text{grid path: } 3 + 2\sqrt2 \approx 5.83 \text{ m} @@ eight directions only
+\text{straight: } \sqrt{5^2 + 2^2} = \sqrt{29} \approx 5.39 \text{ m} @@ right-triangle rule
+\htmlClass{new}{\text{about 8 per cent longer}} @@ the worst direction, near 22½°, is no worse
+  </pre>
+  <p data-pid="a66f6c">From here on, a cell <i>sees</i> another when the straight line between their centres passes only through free cells, checked cell by cell along the line as a line is drawn on a screen of squares. The fix is to let a cell take, as the cell it came from, any cell it sees, not only a neighbour.</p>
+  <pre class="lines" data-k="ember" data-label="this page: reaching cell n from s, whose parent is p">
+p \text{ sees } n:\ \text{parent}(n) = p @@ skip s
+\quad g(n) = g(p) + |p\,n| @@ straight length
+\text{else: parent}(n) = s,\ g(n) = g(s) + |s\,n| @@ the usual step
+\htmlClass{new}{\text{straight runs, bending near shelf corners}} @@ guess: straight distance to the goal
+  </pre>
+  <p data-pid="882c1f">Any-angle technique: <b>search the grid as usual, but when a cell is reached, let it hang from its predecessor’s parent whenever it sees that cell, so the path is made of straight runs between corners and not of grid steps.</b> The path is not always the shortest, which bends only at shelf corners (42comp41), but it is usually very near it, at about the cost of the grid search.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·nav2.1.1</span><span class="ph understand">understand</span>What does it mean for one grid cell to see another, and how does letting a cell hang from its predecessor’s parent straighten a grid path?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42nav22">
+  <h2 class="sthead"><span class="stno">42nav22</span>A Random Tree That Keeps Shortening</h2>
+  <p data-pid="6d3d3d">Sarah’s drone flies through a courtyard of pillars. 42comp42 and 42comp145 grow a random tree toward random points, and 42comp144 links random placements into a roadmap; 42comp43 and 42comp143 roll down a made-up slope or follow walls; 42comp41 links corners that see each other. The random tree finds a way fast, but its path zigzags, and adding more points never straightens it: each node keeps the parent it was first hung from.</p>
+  <p data-pid="8be943">The new move is to choose parents with care and to change them. When a new node q is added, look at every tree node within a set radius of it whose straight move to q is free: hang q from the one that gives q the shortest distance from the start. Then, for each of those near nodes, if going through q would shorten its own distance from the start, hang it from q instead.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a new node q with three near nodes">
+A:\ 10 + 3 = 13,\ \ B:\ 8 + 4 = 12 @@ distance from the start, plus the move to q
+\text{parent}(q) = B,\ g(q) = 12 @@ the least
+C:\ g = 15,\ \ 12 + 2 = 14 < 15 @@ C through q is shorter
+\htmlClass{new}{\text{parent}(C) = q} @@ C’s branch shortens, and all below it
+  </pre>
+  <p data-pid="e876ba">Rehanging technique: <b>add each new node to the random tree under whichever free near node gives it the shortest distance from the start, then rehang any near node that would be nearer the start through the new one; with a radius that shrinks slowly as the tree grows, the path found approaches a shortest one as nodes are added.</b> The last claim is held in trust; what is clear on the page is that rehanging never lengthens any branch.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·nav2.2.1</span><span class="ph understand">understand</span>Why does a random tree whose nodes keep the parent they were first hung from not approach a shortest path, and what do choosing and rehanging parents change?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42nav23">
+  <h2 class="sthead"><span class="stno">42nav23</span>A Tour That Sees the Whole Room</h2>
+  <p data-pid="ef3fbb">Claire’s night robot starts at the door of a gallery, must see every point of it at some moment, and must return. 42comp47 found how few fixed watchers see a room; one moving watcher asks for the shortest tour instead. The gallery is an L: a strip 10 m by 4 m along the bottom, with a column 4 m wide rising from its left end to 10 m. The door is at the bottom right corner.</p>
+  <p data-pid="b0df62">Each wall that ends at a dent corner, a corner pointing into the room, can be continued past the corner until it meets a wall. From here on, that line is the wall’s <i>sight cut</i>. The wall can be seen in full only from the side of its sight cut that it faces. So when the door is on the other side, a tour that sees everything must at least reach the cut.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the L, door at (10, 0)">
+\text{dent corner } (4, 4)\text{; wall } x = 4 \text{ continued down} @@ its sight cut runs to (4, 0)
+\text{that wall faces left, away from the door} @@ the tour must reach x ≤ 4
+\text{wall } y = 4 \text{ faces down, the door’s side} @@ its cut asks nothing
+\text{nearest point of the cut: } (4, 0) @@ 6 m from the door
+\htmlClass{new}{\text{tour: } 12 \text{ m, there and back}} @@ from (4, 0) the column is seen whole
+  </pre>
+  <p data-pid="963052">With several cuts, the shortest tour touches each in turn, and at each it bends as light does at a mirror. To find the shortest way from A to a line and on to B, reflect B in the line: the straight line from A to the reflection crosses the line at the best touching point, since every other way has the same length as a bent line to the reflection, and a straight line is shortest.</p>
+  <p data-pid="717d38">Watchman technique: <b>in a room without pillars, a tour from the door sees every point exactly when, for every wall ending at a dent corner, it reaches the side of the wall’s sight cut that the wall faces; the shortest such tour touches the cuts that lie between the door and their walls, in order round the walls, bending at each like light at a mirror.</b> That such a tour sees the whole room is held in trust. With pillars in the room, the shortest tour is as hard to find as 41k’s hardest problems.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·nav2.3.1</span><span class="ph understand">understand</span>What is a sight cut, why must a tour that sees a whole room reach the side of each cut that its wall faces, and how does a reflection find the shortest way to touch a line?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42nav24">
+  <h2 class="sthead"><span class="stno">42nav24</span>Snapping a Track to the Roads</h2>
+  <p data-pid="e91a8f">Jean’s phone records a position every ten seconds, each off by a few metres. Where a main road and a side road run close together, the dots fall between them, and the nearest road at each moment can flip back and forth. But a car cannot jump between roads: its next place must be a drive away along the roads.</p>
+  <p data-pid="ddd088">From here on, the <i>road candidates</i> of a fix are the points on nearby roads where the car might really have been. Score each candidate by how far it is from the fix, as a bell reading of spread width σ would be (30m3); score each step between candidates of neighbouring fixes by how far the drive along the roads differs from the straight distance between the fixes. In logs (30r1), chances that multiply become costs that add.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two fixes; main road M, side road S">
+\text{off fix 1: } M_1\ 6,\ S_1\ 4 \text{ m} @@ S nearer
+\text{off fix 2: } M_2\ 5,\ S_2\ 3 \text{ m} @@ S nearer again
+d^2/2\sigma^2,\ \sigma = 5:\ 0.72,\ 0.32,\ 0.50,\ 0.18 @@ closeness costs
+\text{fixes } 140 \text{ m apart; drives } 145,\ 400 \text{ m} @@ M₁ to M₂; S₁ to S₂, looping away
+|\text{drive} - \text{straight}|/10:\ 0.5,\ 26 @@ step costs
+M_1M_2:\ 0.72 + 0.5 + 0.50 = 1.72 @@ 
+S_1S_2:\ 0.32 + 26 + 0.18 = 26.5 @@ 
+\htmlClass{new}{\text{the main road wins}} @@ though each fix lies nearer the side road; mixed pairs cost more still
+  </pre>
+  <p data-pid="66c860">The candidates of each fix form a layer, the steps are links from one layer to the next, and the best sequence is a cheapest path through the layers: one forward pass, each candidate keeping its cheapest arrival (42n2), as in 42n4’s alignment and 32comp4’s cheapest path through a code. Map-matching technique: <b>treat the true place at each fix as a hidden state of a chain (30p1), score each candidate by its distance from the fix and each step by how far its drive differs from the straight distance between fixes, and find the cheapest path through the layers of candidates in one forward pass.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·nav2.4.1</span><span class="ph understand">understand</span>Why is the nearest road at each fix not enough, and how do layers of road candidates and costs on steps between them turn map matching into a cheapest path?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42nav25">
+  <h2 class="sthead"><span class="stno">42nav25</span>From Both Ends, With Shortcuts</h2>
+  <p data-pid="b24f26">Joy’s route planner covers a whole country. The nearest first (42m2) from her home settles every junction closer than her goal: on a flat map, a disc reaching the goal. Run it from both ends at once, from the goal along links taken backward, and it settles two discs of half the radius, half the area, as 42comp105’s deepening from both ends did for blind search.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two searches meeting">
+\pi r^2 \to 2 \cdot \pi (r/2)^2 = \tfrac12 \pi r^2 @@ one disc, or two half discs
+\mu = \text{best total over joining links} @@ settled on one side, reached on the other
+\htmlClass{new}{\text{stop when the two settled radii add to } \mu} @@ no shorter route is left
+  </pre>
+  <p data-pid="cf48b3">Shortcuts do far more. Rank the junctions from least to most important, and remove them one at a time from the bottom. From here on, removing a junction v this way is <i>bypassing</i> it: for each two of its neighbours u and w, if no route between them that avoids v is as short as the way u, v, w, add a shortcut link from u to w of the same length.</p>
+  <pre class="lines" data-k="ember" data-label="this page: bypassing v">
+u \overset{3}{-} v \overset{4}{-} w;\ \text{another } u \text{ to } w \text{ route: } 9 @@ 
+7 < 9:\ \text{add shortcut } u \overset{7}{-} w @@ if the other route were 6, add nothing
+\text{a shortest route: its lowest-ranked inner junction} @@ bypassed before its two route neighbours
+\htmlClass{new}{\text{a route as short that only rises, then falls}} @@ repeat the step
+  </pre>
+  <p data-pid="ce7e73">Shortcut technique: <b>bypass the junctions from least to most important, adding a shortcut wherever no route between two of its neighbours that avoids it is as short as the route through it; then every shortest route has a twin of the same length that climbs in rank and then descends, so two searches that only climb, one from each end, meet on it, and its shortcuts are unpacked into roads.</b> The work is done once for the whole map; each query then settles only a small part of it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·nav2.5.1</span><span class="ph understand">understand</span>Why does searching from both ends settle less of the map, and why do shortcuts added while bypassing junctions let both searches only climb in rank?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42nav26">
+  <h2 class="sthead"><span class="stno">42nav26</span>The Front of Reachable Water</h2>
+  <p data-pid="45769c">Terry plans a crossing in a sailing boat. A table gives the boat’s speed for each angle to the wind and each wind strength, and a forecast gives the wind every 6 hours. Close to the wind the boat cannot sail at all; across it, it is fast.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the first 6 hours, wind steady from the north">
+\text{60° off the wind: } 6 \text{ km/h} \to 36 \text{ km} @@ from the speed table
+\text{90°: } 8 \to 48 \text{ km};\ \ 135°:\ 9 \to 54 \text{ km} @@ 
+\text{180°, straight downwind: } 7 \to 42 \text{ km} @@ 
+\htmlClass{new}{\text{the ends of all the legs: the 6-hour front}} @@ headings every 10°
+  </pre>
+  <p data-pid="9f159a">From here on, the <i>front</i> at a given hour is the edge of the water the boat can have reached by then. From every point of the 6-hour front, sail again on every heading for 6 hours with the forecast for that place and time; of all the new end points, keep only the outer edge as the 12-hour front. Repeat until a front reaches the goal, then follow each point back to the point it came from.</p>
+  <p data-pid="e4901a">Only the outer edge is kept because a boat that can slow down or wait can reach any point inside the front by that hour, so a route through an inner point is never quicker than one through the edge. Front-stepping technique: <b>turn a route through changing weather into a search in time: from each point of the latest front, sail every heading for one time step using the forecast there, keep the outer edge of all the end points as the next front, stop at the first front that reaches the goal, and trace the route back.</b> It is 42m1’s layer by layer, with layers of equal time in place of equal counts of links.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·nav2.6.1</span><span class="ph understand">understand</span>What is the front at a given hour, why is only its outer edge kept, and how is the quickest route read back once a front reaches the goal?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42nav27">
+  <h2 class="sthead"><span class="stno">42nav27</span>Steering Across a Changing Current</h2>
+  <p data-pid="b1083c">Sarah rows across a river at 1 m/s through the water. The current runs along the river, still at the banks and 0.5 m/s in the middle. 28nav7’s wind triangle holds one heading against one steady current; here the current changes from place to place, and the quickest crossing changes its heading as it goes.</p>
+  <p data-pid="4c58d8">Split the river into thin strips, each with its own current u. Measure the heading θ from straight downstream. In one strip the quickest course is straight, and its time and its drift along the river depend on θ. To land at a chosen point the total drift is fixed, but drift can be traded between strips; at the quickest crossing no trade saves time, so the time each strip spends per metre of extra drift must be the same in every strip.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one strip, width w, rowing speed V">
+t = \tfrac{w}{V \sin\theta},\ \ d = t\,(V\cos\theta + u) @@ time across; drift along
+\tfrac{dt}{dd} = \tfrac{dt/d\theta}{dd/d\theta} = \tfrac{\cos\theta}{V + u\cos\theta} @@ slopes against θ (28)
+\text{the same in every strip} \iff \tfrac{V}{\cos\theta} + u \text{ fixed} @@ turn the fraction over
+\htmlClass{new}{\tfrac{d\theta}{dt} = -\,u^{\prime}(y)\cos^2\theta} @@ differentiate along the route, dy/dt = V sin θ
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah, starting 30° upstream of straight across">
+\theta = 120°:\ \tfrac{1}{\cos 120°} + 0 = -2 @@ at the bank
+\text{middle: } \cos\theta = \tfrac{1}{-2 - 0.5} = -0.4 @@ 
+\htmlClass{new}{\theta \approx 113.6°} @@ more nearly straight across where the current is fastest
+  </pre>
+  <p data-pid="ce25fc">Steering technique: <b>in a current that changes from place to place, the quickest crossing turns its bow at a rate set by how fast the current changes across its path; when the current runs along the river and changes only across it, V/cos θ + u keeps one value, as 29p1’s rule keeps one value along a best path, and the boat points more nearly straight across where the current is fastest, to spend less time in it.</b> For a current that changes in both directions the rule is stated here and not proved:</p>
+  <pre class="lines" data-k="ember" data-label="this page: current (u, v) changing both ways">
+\tfrac{d\theta}{dt} = \sin^2\theta\,\partial_x v @@ 
+\quad + \sin\theta\cos\theta\,(\partial_x u - \partial_y v) @@ 
+\htmlClass{new}{\quad - \cos^2\theta\,\partial_y u} @@ stated, not proved
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·nav2.7.1</span><span class="ph understand">understand</span>Why must every strip of a changing current trade drift for time at the same rate on the quickest crossing, and why does the boat point more nearly across where the current is fastest?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42nav28">
+  <h2 class="sthead"><span class="stno">42nav28</span>Moves to Watch Out For</h2>
+  <p data-pid="0577c3">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{grid path found, so it is shortest}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; eight directions make it up to about a twelfth longer; let cells hang from cells they see (42nav21)
+\text{more random nodes, so a shorter path}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only if parents are chosen and rehung; a plain random tree keeps its zigzags (42nav22)
+\text{snap each fix to its nearest road}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; score steps between fixes as well, and find the cheapest path through the layers (42nav24)
+\text{stop when the two searches first touch}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; keep the best joining total, and stop only when the settled radii add to it (42nav25)
+\text{keep every end point of every leg}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; correct but the points multiply each step; the outer edge is enough (42nav26)
+\text{hold one heading against the mean current}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the quickest crossing turns its bow as the current changes (42nav27)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·nav2.8.1</span><span class="ph understand">understand</span>Which move above trusts a search that stops too soon, and what rule tells it when no shorter route can remain?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·nav2.9.1</span><span class="tagq">do</span>Plan a route on a grid with blocked cells by the usual search and by letting cells hang from cells they see, and compare the lengths with the shortest route through corners.</div>
+  <div class="chq"><span class="chid">42·nav2.9.2</span><span class="tagq">make</span>Make a room whose shortest seeing tour must touch more than one sight cut, find the touching points by reflection, and check that the tour sees every point.</div>
+  <div class="chq"><span class="chid">42·nav2.9.3</span><span class="tagq">converse</span>Bypassing junctions adds shortcuts so that every shortest route can climb and then descend. Find a ranking for which a junction’s bypass adds many shortcuts, and say what makes a good ranking.</div>
+  <div class="chq"><span class="chid">42·nav2.9.4</span><span class="tagq">edge</span>Find a current, changing across a river, for which the steering rule gives a heading that cannot be held at some point of the crossing, and say what the quickest crossing does there.</div>
+  <div class="chq"><span class="chid">42·nav2.9.5</span><span class="tagq">open</span>The rehanging tree approaches a shortest path, but how fast it does so, for a given number of nodes, is known only roughly. Run it on a small courtyard and record how the length falls as nodes are added.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42math9.html">← 42·math9 · how few colours will do?</a><a href="r42phys2.html">42·phys2 · how do many small magnets settle together? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="dd72e7">Letting a cell hang from a cell it sees is <b>any-angle path planning</b>, the method <b>Theta*</b>, and the cell-by-cell sight check a line-drawing method such as <b>Bresenham’s line algorithm</b>. The rehanging tree is <b>RRT*</b>, the optimal form of the <b>rapidly exploring random tree</b>, and approaching the shortest is <b>asymptotic optimality</b>; the whole field is <b>motion planning</b>. The seeing tour is the <b>watchman route problem</b>, the sight cuts its <b>essential cuts</b>, and the mirror rule is <b>Heron’s</b> reflection; the fixed watchers of 42comp47 are the <b>art gallery problem</b>. Snapping a track to roads is <b>map matching</b>, by a <b>hidden Markov model</b> whose cheapest path is found by the <b>Viterbi algorithm</b>. Searching from both ends is <b>bidirectional search</b>, and bypassing with shortcuts is <b>node contraction</b> in <b>contraction hierarchies</b>. The front is an <b>isochrone</b>, and stepping it forward is <b>weather routing</b> by the <b>isochrone method</b>, with the speed table a boat’s <b>polar diagram</b>; 29p’s curve, also called an isochrone, is a different use of the word. The steering rule is the solution of <b>Zermelo’s navigation problem</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="82ea0e">Alex Nash, Kenny Daniel, Sven Koenig and Ariel Felner published Theta* in 2007. Sertac Karaman and Emilio Frazzoli published RRT* in 2011. Wei-Pang Chin and Simeon Ntafos introduced the watchman route in 1986, and Heron of Alexandria gave the reflection rule for mirrors in the first century. Paul Newson and John Krumm published hidden Markov map matching in 2009. Ira Pohl studied search from both ends in 1971, and Robert Geisberger, Peter Sanders, Dominik Schultes and Daniel Delling published contraction hierarchies in 2008. R. W. James set out the isochrone method for ship routing in 1957. Ernst Zermelo posed and solved the navigation problem in 1931.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·logi10 · How Do You Bring a Project In Sooner?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42eng2.html">← 42·eng2 how do you draw something too big for the page?</a><a href="r42logi3.html">next: 42·logi3 which few nodes can reach a whole network? →</a></p>
+  <div class="tags"><span class="tag vcls">planning and project management</span><span class="tag logi">42·logi10 · logistics</span></div>
+  <h1>How Do You Bring a Project In Sooner?</h1>
+  <p data-pid="a1622a">How do you bring a project in sooner? 42·logi.5 found the longest chain of tasks and the slack of the rest, 9logi2 slid tasks within their slack to flatten the crew, and 9logi3 held spare time as one margin at the end. This page works on the longest chain itself. It draws tasks as arrows between events, with dummy arrows where the order needs them; measures how much each task on the chain alone is holding up the finish, and prices it; buys days off the chain cheapest first until another chain catches up; schedules under a crew limit that sliding cannot meet; turns three guesses for each task into a chance of meeting the deadline (30g3, 30j3); sizes one pooled buffer by 30logi96’s spreads; and finds the average time through a network whose branches are taken by chance and can loop back.</p>
+  <p class="gesture" data-pid="9812d5">Only the longest chain sets the finish, so every speed-up, every price and every buffer is judged against it. And the longest chain moves: cut it, limit the crew, or let times vary, and another chain can take its place. After every change, find the longest chain again.</p>
+</header>
+
+<section class="class step" data-step="42logi101">
+  <h2 class="sthead"><span class="stno">42logi101</span>Tasks as Arrows, With Dummies</h2>
+  <p data-pid="e394e2">Randy plans a kitchen. The plumber’s first fix P and the electrician’s first fix W can start at once. Tiling T must wait for both. The cupboards K need only the wiring. 42·logi.5 drew tasks as dots; Randy’s planning sheet draws each task as an arrow from the event that lets it start to the event of its finish.</p>
+  <p data-pid="6e5798">P runs from event 1 to event 2, and W from 1 to 3. T must start from an event that comes after both, and K from one that comes after W alone. One event cannot do both jobs. So Randy draws an arrow of zero time from 3 to 2. From here on, a <i>dummy</i> is such an arrow: it takes no time and does no work, and only carries the order.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s kitchen">
+P:\ 1 \to 2,\ \ W:\ 1 \to 3 @@ both start at once
+\text{dummy}:\ 3 \to 2 @@ T must also wait for W
+T:\ 2 \to 4,\ \ K:\ 3 \to 4 @@ K waits for W only
+\htmlClass{new}{\text{earliest event time} = \text{latest arrow in}} @@ dummies add 0
+  </pre>
+  <p data-pid="f023fe">A second kind of dummy keeps names apart. In the warehouse of 42·logi.5, roofing E and wiring F both run from the event “D done” to the event “G may start”. Two arrows between the same two events cannot be told apart by their events, so E ends at an event of its own, joined to the next by a dummy.</p>
+  <p data-pid="683b73">Arrow-and-dummy technique: <b>draw each task as an arrow from the event that frees it to the event of its finish; where two tasks share some forerunners but not all, or would join the same two events, add a dummy arrow of zero time that carries only the order; then each event’s earliest time is the latest finish of the arrows into it, as in 42·logi.5’s forward pass.</b> Drawing tasks on dots needs no dummies; drawing them on arrows shows the events, the moments a site manager checks.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi10.1.1</span><span class="ph understand">understand</span>When must an arrow drawing of tasks have a dummy arrow, and why does a dummy take no time?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42logi102">
+  <h2 class="sthead"><span class="stno">42logi102</span>How Much Each Task Holds Up the Finish</h2>
+  <p data-pid="d5f56c">Back at the warehouse of 42·logi.5: fifteen days along the chain S, B, D, F, G, with C and E each holding one day of slack. Its owner earns 3 thousand a day in rent once it opens. How much is each task on the chain costing her? Taking a task away does not always bring the finish in by its whole length, because a task running beside it may then become the longest.</p>
+  <p data-pid="42a216">From here on, a task’s <i>hold-up</i> is how many days the finish would come in if that task took no time at all, and a task <i>runs beside</i> another when no chain of tasks leads from either to the other.</p>
+  <pre class="lines" data-k="ember" data-label="this page: hold-ups on the warehouse chain">
+S:\ \min(2,\ 1) = 1;\ \ B:\ \min(3,\ 1) = 1 @@ C runs beside, slack 1
+D:\ 5 @@ nothing runs beside it
+F:\ \min(3,\ 1) = 1;\ \ G:\ 2 @@ E runs beside F
+\htmlClass{new}{\text{priced at } 3:\ D\ 15,\ G\ 6,\ S, B, F\ 3} @@ thousands, in rent
+  </pre>
+  <p data-pid="ee73f6">Hold-up technique: <b>a task off the longest chain holds up nothing; a task on it holds up the finish by its own length if nothing runs beside it, and otherwise by the lesser of its length and the least slack among the tasks running beside it; its price is the hold-up times what a day of the finish is worth.</b> The price says what it is worth paying to shorten or drop a task. Wiring is worth at most 3 thousand to speed up, however long it takes, because roofing then sets the pace.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi10.2.1</span><span class="ph understand">understand</span>Why can taking a task off the longest chain bring the finish in by less than the task’s own length, and what sets the amount?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42logi103">
+  <h2 class="sthead"><span class="stno">42logi103</span>Buying Days, Cheapest First</h2>
+  <p data-pid="95548c">The crews can work faster for a price per day saved, up to a limit: B one day at 4 thousand, C one at 2, D two at 6 each, E one at 1, F one at 3, G one at 8; S cannot be hurried. Each day sooner earns 7 thousand. Which days are worth buying?</p>
+  <p data-pid="1f2ec7">Buy one day at a time. Each time, find every longest chain, and buy the cheapest set of speed-ups that shortens them all.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the warehouse, day by day">
+15 \to 14:\ F \text{ at } 3 @@ now E’s chain is longest too
+14 \to 13:\ B \text{ at } 4 @@ on both; now C’s chain ties
+13 \to 12 \to 11:\ D \text{ at } 6,\ 6 @@ on every chain
+11 \to 10:\ G \text{ at } 8 > 7 @@ not worth it: stop
+\htmlClass{new}{11 \text{ days},\ \text{cost } 19,\ \text{earns } 28} @@ four days bought
+  </pre>
+  <p data-pid="d41449">Buying E at 1 would have been cheapest of all, and worthless: E was not on the longest chain. After F was bought, shortening F further would not help even if it could, because E’s chain now ties.</p>
+  <p data-pid="c5527d">Buying-days technique: <b>to bring a project in sooner, buy one day at a time, each time choosing the cheapest set of speed-ups that shortens every longest chain, and stop when that price passes what a day sooner is worth or nothing more can be bought; a speed-up off the longest chains buys nothing.</b> Buying day by day is quick, but it can miss the cheapest plan for a given length, since a speed-up bought early may later be wasted; the exact plan for every length is a small best-corner problem (42g, 18logi).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi10.3.1</span><span class="ph understand">understand</span>Why must the longest chains be found again after every day bought, and when does buying stop?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42logi104">
+  <h2 class="sthead"><span class="stno">42logi104</span>When the Crew Limit Will Not Fit</h2>
+  <p data-pid="2e7fa1">The warehouse crews have sizes: S 2, B 2, C 3, D 4, E 3, F 3, G 2, and the site holds at most 5 workers on a day. 9logi2 slid tasks within their slack to keep under such a limit. Here that fails: after D, roofing E and wiring F need 6 together, and E has only one day of slack, which cannot move it clear of F’s three days.</p>
+  <p data-pid="ffde96">So some task must start later than its slack allows, and the finish moves. From here on, the <i>serial rule</i> lists the tasks by latest start, least first, and takes each in turn: it starts on the first day its forerunners are done and its crew fits under the limit on every day it runs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the serial rule on the warehouse">
+S \text{ days } 0 \text{ to } 2,\ C\ 0 \text{ to } 4:\ 2 + 3 = 5 @@ fits
+B:\ 2 + 3 = 5,\ \text{from day } 2;\ D \text{ from } 5 @@ fits
+F \text{ from } 10;\ E:\ 3 + 3 > 5,\ \text{from } 13 @@ E waits for F
+\htmlClass{new}{G \text{ from } 15:\ \text{done at } 17} @@ two days late
+\text{floor}:\ 10 + 3 + 2 + 2 = 17 @@ E and F cannot overlap
+  </pre>
+  <p data-pid="d27104">Limited-crew technique: <b>when sliding within slack cannot keep the crew under a limit, take the tasks in order of latest start and start each at the first day its forerunners are done and its crew fits; the finish may move later, and no plan finishes sooner than the longest chain when every pair of tasks that cannot share the crew is counted end to end.</b> The serial rule is quick and here is best, but on other networks a different order can do better. The new longest chain runs through the crew as well as through the order: E now follows F because they share the site.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi10.4.1</span><span class="ph understand">understand</span>Why can a crew limit move the finish when the longest chain has not changed, and how does the serial rule decide which task waits?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42logi105">
+  <h2 class="sthead"><span class="stno">42logi105</span>Three Guesses for Each Task</h2>
+  <p data-pid="a5066f">Terry plans a barn in three tasks one after another: ground works, frame, roof. His crews give three guesses for each, in days: the best case, the likely case and the worst case. Ground works 4, 6 and 14; frame 3, 5 and 7; roof 2, 4 and 12. Adding the likely times says 15 days.</p>
+  <p data-pid="bde890">From here on, a task’s <i>three-guess average</i> is the best plus four times the likely plus the worst, over six, and its <i>three-guess width</i> is the worst less the best, over six. Averages add along a chain (30g1), and so do the squares of the widths for tasks that run independently (30g3); 30j3’s bell then gives the chance of each finish.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s barn">
+\tfrac{4 + 24 + 14}{6} = 7,\ \ \tfrac{3 + 20 + 7}{6} = 5,\ \ \tfrac{2 + 16 + 12}{6} = 5 @@ averages: 17
+\big(\tfrac{10}{6}\big)^2 + \big(\tfrac{4}{6}\big)^2 + \big(\tfrac{10}{6}\big)^2 = 6 @@ squared widths add
+\text{width} = \sqrt6 \approx 2.45 @@ of the whole chain
+\text{by day } 20:\ \tfrac{20 - 17}{2.45} \approx 1.22 \to 0.89 @@ the bell (30j3)
+\htmlClass{new}{\text{by day } 15:\ \tfrac{15 - 17}{2.45} \approx -0.82 \to 0.21} @@ the likely plan
+  </pre>
+  <p data-pid="6ac5be">A plan built on likely times meets its date about one time in five, because bad cases run long and good ones run only a little short. The chain’s width is the root of the summed squares, smaller than the sum of the widths, because the tasks rarely all run late together.</p>
+  <p data-pid="7fcba7">Three-guess technique: <b>from best, likely and worst guesses a, m and b, take each task’s average as (a + 4m + b)/6 and its width as (b − a)/6; along the longest chain add the averages and add the squared widths, and read the chance of meeting a deadline from the bell.</b> The chance is too hopeful when another chain is nearly as long: the project ends when the later of them ends, and the later of two uncertain finishes is later on average than either.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi10.5.1</span><span class="ph understand">understand</span>Why does a plan built on each task’s likely time usually finish late, and why is the chain’s width less than the sum of its tasks’ widths?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42logi106">
+  <h2 class="sthead"><span class="stno">42logi106</span>One Pooled Buffer</h2>
+  <p data-pid="5130ce">Terry’s crews each pad their own task to feel safe: ground works 11 days, frame 7, roof 9, against likely times of 6, 5 and 4. 9logi3 said to take the padding off each task and hold half of it as one margin at the end. 30logi96 gives a better size: the paddings are the tasks’ own allowances, and allowances of independent tasks pool as the root of their summed squares.</p>
+  <pre class="lines" data-k="ember" data-label="this page: pooling the padding">
+11 - 6,\ 7 - 5,\ 9 - 4 = 5,\ 2,\ 5 @@ each task’s padding
+\text{padded chain: } 27;\ \text{likely: } 15 @@ 
+\sqrt{25 + 4 + 25} = \sqrt{54} \approx 7.3 @@ pooled (30logi96)
+\htmlClass{new}{15 + 7.3 \approx 22 \text{ days, not } 27} @@ one buffer at the end
+  </pre>
+  <p data-pid="afebec">With few tasks the root is more than half the padding, as here; with ten equal paddings it is about 3.2 of them, against 5 by the half rule. Where a side chain joins the longest one, its own padding is pooled the same way into a smaller buffer at the join, so that a late side chain eats its own buffer before the main one.</p>
+  <p data-pid="fc8c5d">From here on, the <i>buffer chart</i> plots the share of the chain done against the share of the buffer used. When two thirds of the chain is done and a third of the buffer is gone, all is well; when the buffer runs ahead of the work, act.</p>
+  <p data-pid="370e56">Pooled-buffer technique: <b>plan each task at its likely time, take off its padding, and hold one buffer at the end of the longest chain sized as the root of the sum of the squared paddings, with a smaller buffer, sized the same way, where each side chain joins it; then steer by comparing the share of buffer used with the share of the chain done.</b> The pooling assumes tasks run late independently; a cause shared by all, such as one wet month, needs its own allowance.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi10.6.1</span><span class="ph understand">understand</span>Why is one buffer sized from the squared paddings smaller than the paddings added, and what does it assume about the tasks?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42logi107">
+  <h2 class="sthead"><span class="stno">42logi107</span>Branches Taken by Chance</h2>
+  <p data-pid="8e965d">Claire’s workshop makes a part in 4 days and tests it in 1. It passes with chance 0.8. If it fails it is reworked in 2 days and tested again, as many times as it takes. And with chance 0.1 a special fixing must be ordered, adding 5 days whatever happens. No longest chain can be read off: the network loops back, and some arrows are taken only by chance.</p>
+  <p data-pid="22543a">Let T be the average time from the start of a test to a pass. The test takes 1 day; with chance 0.2 it fails, and then 2 days of rework bring the part back to the same place, with T still to go. So T satisfies one equation, the same as summing 15i’s geometric series over the tries.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the average through the loop">
+T = 1 + 0.2\,(2 + T) @@ fail, rework, start again
+0.8\,T = 1.4,\ \ T = 1.75 @@ average tries: 1/0.8 = 1.25
+4 + 1.75 = 5.75 @@ make, then test until it passes
+\htmlClass{new}{5.75 + 0.1 \times 5 = 6.25 \text{ days}} @@ the listed risk at its average (30logi96)
+  </pre>
+  <p data-pid="36fee6">Chance-network technique: <b>where branches of a project are taken with stated chances, the average time is the chance-weighted average over the branches (30g1); where a branch loops back to a point already passed, call the average time from that point T, write T in terms of itself, and solve; a risk that adds time with some chance adds its chance times its time.</b> Averages are safe for branches where only one is taken. Where two branches both must finish before the next task, the average of the later finish is more than the later of the two averages, as in 42logi105.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi10.7.1</span><span class="ph understand">understand</span>How does an average time through a loop that may repeat come from one equation, and when can the averages of branches not simply be compared?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42logi108">
+  <h2 class="sthead"><span class="stno">42logi108</span>Moves to Watch Out For</h2>
+  <p data-pid="65258f">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{task on the chain, so it holds up its whole length}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only up to the least slack of tasks running beside it (42logi102)
+\text{buy the cheapest speed-up anywhere}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a speed-up off the longest chains buys nothing (42logi103)
+\text{keep buying the same task}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; after each day find the longest chains again; a tie may need two bought (42logi103)
+\text{the likely times add to the date to promise}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; that date is met about one time in five; use the averages and the bell (42logi105)
+\text{chain width} = \text{sum of the widths}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the squared widths add, so the root is smaller (42logi105)
+\text{one wet month: pool it with the rest}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a cause shared by every task needs its own allowance (42logi106)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi10.8.1</span><span class="ph understand">understand</span>Which move above pays to speed up a task that cannot move the finish, and what must be checked before buying each day?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·logi10.9.1</span><span class="tagq">do</span>Draw a project of your own with tasks on arrows, find where it needs dummies, and give each task on its longest chain its hold-up.</div>
+  <div class="chq"><span class="chid">42·logi10.9.2</span><span class="tagq">make</span>Make a network with two chains of nearly equal length and three guesses for each task, and show how the chance of meeting a deadline changes when the second chain is counted.</div>
+  <div class="chq"><span class="chid">42·logi10.9.3</span><span class="tagq">converse</span>A task off every longest chain has no hold-up. Decide whether a task with no hold-up must be off every longest chain, and give a network or a reason.</div>
+  <div class="chq"><span class="chid">42·logi10.9.4</span><span class="tagq">edge</span>Say what happens to the pooled buffer when the tasks’ lateness has a shared cause, and how you would size it then.</div>
+  <div class="chq"><span class="chid">42·logi10.9.5</span><span class="tagq">open</span>Finding the shortest finish under a crew limit has no known fast method for every network. Say what a good order for the serial rule should favour, and how you would test it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42eng2.html">← 42·eng2 · how do you draw something too big for the page?</a><a href="r42logi3.html">42·logi3 · which few nodes can reach a whole network? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="64ec5d">Tasks drawn as arrows are the <b>arrow diagramming method</b> or <b>activity on arrow</b>, with <b>dummy activities</b>; tasks on dots are <b>activity on node</b> or the <b>precedence diagramming method</b>; events are <b>nodes</b> or <b>milestones</b>. Hold-up is <b>critical path drag</b>, its price <b>drag cost</b>, and tasks running beside each other are <b>parallel activities</b>; slack is <b>total float</b>. Buying days is <b>project crashing</b> or the <b>time-cost trade-off</b>, the cost of a day bought the <b>crash cost slope</b>, and speeding by overlapping tasks <b>fast tracking</b>. Keeping a crew under a limit within slack is <b>resource levelling</b> or <b>resource smoothing</b>, and letting the finish move <b>resource-constrained scheduling</b>; the serial rule is the <b>serial schedule generation scheme</b> with a <b>latest start time</b> priority. Three guesses are the <b>three-point estimate</b> of <b>PERT</b>, the Program Evaluation and Review Technique; the later of two uncertain finishes being later on average is <b>merge bias</b>. One pooled buffer is the <b>project buffer</b> of <b>critical chain project management</b>, the buffers at joins <b>feeding buffers</b>, the root rule the <b>root square error</b> method, and the buffer chart a <b>buffer consumption chart</b>. Networks with chance branches and loops are <b>GERT</b>, the Graphical Evaluation and Review Technique; risks that add time with a chance are handled by <b>event chain methodology</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="e19bf2">Morgan Walker and James Kelley drew tasks as arrows and bought days by the time-cost trade-off in their critical path method of 1957 to 1959, and Delbert Fulkerson gave an exact method for the trade-off in 1961. John Fondahl set out tasks on dots in 1961. The three-guess average comes from the PERT method of 1958, published by Donald Malcolm, John Roseboom, Charles Clark and Willard Fazar in 1959. Alan Pritsker published GERT in 1966. Eliyahu Goldratt set out critical chain in 1997, and Larry Leach and Robert Newbold wrote about sizing its buffers by the root rule soon after. Stephen Devaux named critical path drag in 1999. Lev Virine and Michael Trumper described event chains in the 2000s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

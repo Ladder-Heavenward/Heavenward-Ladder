@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>39·comp21 · Why Does One Gate Design Beat Another?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r39comp20.html">← 39·comp20 how do you test a chip you cannot see inside?</a><a href="r39comp3.html">next: 39·comp3 how do clever layouts save time and memory? →</a></p>
+  <div class="tags"><span class="tag vcls">computer hardware and chips</span><span class="tag comp">39·comp21 · computing</span></div>
+  <h1>Why Does One Gate Design Beat Another?</h1>
+  <p data-pid="096147">Why does one gate design beat another? Rung 39 built a not from a pair of switches (39e1) and every table from not-ands (39f1). But the same not-and has been built from resistors and bipolar switches, from diodes, from a shared current steered left or right, and from the paired switches of today, and each way wins on something and loses on something else. This page draws one gate several ways and counts its parts, its levels and its standing current; packs a whole formula into one gate, passes signals through switches and charges a node ahead of time; estimates how long a wire and a chain of gates take; builds a wide adder from copies of a narrow one; reads how many pins a block needs from how many gates it holds; and finally drops the clock and lets each gate say when it is done. It uses 39d’s valves, 39e’s switches, 39g’s delays, 39i’s carries, 24elec2’s filling capacitor and 17h’s straight lines on log paper.</p>
+  <p class="gesture" data-pid="3d0f3a">For each design ask four things: how many parts, how far apart the 1 and the 0 sit, what current flows while nothing changes, and how long a change takes to pass. Delay is charge to be moved over current that can move it, so count the resistance and the capacitance in its path. Then ask what the whole chip needs most, and let that pick the design.</p>
+</header>
+
+<section class="class step" data-step="39comp211">
+  <h2 class="sthead"><span class="stno">39comp211</span>One Not-And, Built Five Ways</h2>
+  <p data-pid="be3a7c">Randy has an old box of parts from several decades of electronics: bipolar switches (39elec), diodes (39d), resistors and a few modern switch pairs. He builds the same small gate with each kind and measures what each draws from the supply while its output sits still at 0.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>family</th><th>what pulls the output up</th><th>what pulls it down</th><th>standing current</th></tr>
+    <tr><th>resistor and bipolar switch</th><td>a resistor</td><td>a bipolar switch fed through a base resistor</td><td>while the output is 0</td></tr>
+    <tr><th>diode and bipolar switch</th><td>a resistor</td><td>a both of diodes (39d2) driving one bipolar switch</td><td>in both states</td></tr>
+    <tr><th>steered current</th><td>a resistor on each side</td><td>a fixed current steered to one side</td><td>always, the same</td></tr>
+    <tr><th>one kind of voltage switch</th><td>a resistor or an always-on switch</td><td>switches that close on high</td><td>while the output is 0</td></tr>
+    <tr><th>paired voltage switches</th><td>switches that close on low</td><td>switches that close on high</td><td>none (39e1)</td></tr>
+  </table></div>
+  <p data-pid="0944e0">Wherever a resistor pulls against a closed switch, current runs from supply to ground the whole time the output is 0. With a 10 kΩ pull-up on a 5 V supply that is half a milliamp, small for one gate and large for a chip.</p>
+  <pre class="lines" data-k="ember" data-label="this page: standing power of a resistor pull-up">
+I = \tfrac{5 \text{ V}}{10\,000\ \Omega} = 0.5 \text{ mA} @@ output held at 0
+P = 5 \times 0.5 = 2.5 \text{ mW} @@ one gate
+\htmlClass{new}{10\,000 \text{ gates, half at } 0:\ 12.5 \text{ W}} @@ heat with no work done
+  </pre>
+  <p data-pid="a93557">Speed differs too. A bipolar switch driven fully on piles up charge in its base, and must clear it before it can turn off (39elec3); the first two families are slow for that reason. The steered-current family never lets either switch go fully on: its 1 and 0 differ by less than a volt, and it pays a standing current always, but it was the fastest bipolar logic for decades. The paired switches draw no standing current and pay only the charge of each flip (39comp2), which is why chips of millions of gates use them.</p>
+  <p data-pid="5e100b">Family technique: <b>a gate family is judged by four counts: its parts, the gap between its 1 and its 0, the current it draws while nothing changes, and the time a change takes to pass; a resistor pulling against a closed switch draws current in one state, a steered current draws it in every state but never lets a switch go fully on, and a pair of opposite switches draws none, paying only for each flip.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp21.1.1</span><span class="ph understand">understand</span>What four counts compare one gate family with another, and why does a resistor pulling against a switch cost power while nothing changes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp212">
+  <h2 class="sthead"><span class="stno">39comp212</span>A Whole Formula in One Gate</h2>
+  <p data-pid="5f447c">Joy’s design needs not((a ∧ b) ∨ (c ∧ d)) at one point of a chip. Built from 39f’s not-ands it takes two not-ands for the boths, one more to join them, and a not at the end: four gates and three gate delays in the path.</p>
+  <p data-pid="adea1e">Built as one gate of paired switches it takes one stage. The lower network, switches that close on high, must join the output to ground exactly when the formula inside the not is 1: a and b in series, c and d in series, the two chains side by side. The upper network, switches that close on low, must join it to the supply in every other row, and it is the same drawing with series and side by side swapped.</p>
+  <pre class="lines" data-k="ember" data-label="this page: switches counted">
+\text{not-ands: } 3 \times 4 + 2 = 14 \text{ switches} @@ three not-ands and a not
+\text{delay: } 3 \text{ gates} @@ 
+\htmlClass{new}{\text{one gate: } 8 \text{ switches, one stage}} @@ four below, four above
+  </pre>
+  <p data-pid="fa11bf">From here on, a <i>one-stage formula gate</i> is a gate whose lower network is the formula written with series for and and side by side for or, and whose upper network is the same with the two swapped. It always gives the not of a formula with no nots inside, so its output is low when the formula is true.</p>
+  <p data-pid="4ee45b">One-stage technique: <b>any not of a formula built from ands and ors of plain inputs is one gate of paired switches: the lower network puts switches in series for each and and side by side for each or, the upper network swaps series and side by side, so exactly one network conducts in every row; it needs two switches per input letter and one stage of delay, though long series chains slow it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp21.2.1</span><span class="ph understand">understand</span>How is the upper network of a one-stage formula gate drawn from its lower network, and why does exactly one of them conduct in every row?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp213">
+  <h2 class="sthead"><span class="stno">39comp213</span>Switches That Pass, and Gates Charged Ahead</h2>
+  <p data-pid="90f6f5">Mike needs a chooser: pass a when s is 1, b when s is 0. Built from gates it takes a dozen switches. Built from two switches it takes two: one between a and the output, closed when s is 1, one between b and the output, closed when s is 0. The switches pass the signal itself, not the supply.</p>
+  <p data-pid="abec85">A switch that closes on high passes a clean 0 but a weak 1: as the output rises it nears the gate’s own voltage and the switch starts to open, stopping one threshold short (39e1). A switch that closes on low has the opposite weakness. Put one of each side by side, worked by s and not s, and each covers the other’s weak level.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what a single switch passes">
+\text{closes on high, passing 1: } V_{\text{dd}} - V_{\text{th}} @@ a weak 1
+3.3 - 0.4 = 2.9 \text{ V} @@ 
+\htmlClass{new}{\text{both kinds side by side: } 0 \text{ to } V_{\text{dd}}} @@ a full swing
+  </pre>
+  <p data-pid="3d596f">A second trick charges ahead. While the clock is low, one switch fills the output node to 1. When the clock rises, that switch opens and only a lower network of switches that close on high remains: if its formula is true, the node empties. Half the switches, and nothing fighting the fall. But the node can only fall once per clock, so a not follows each such gate, and a chain of them falls like a row of dominoes. A charged node also leaks, so the clock may not run too slowly.</p>
+  <p data-pid="f53102">Pass-and-precharge technique: <b>a switch can pass a signal instead of the supply, so a chooser takes two switches; one kind of switch passes one level weakly, so pairing the two kinds side by side passes both cleanly; and a node filled while the clock is low and emptied through a lower network alone when it rises uses about half the switches, but falls at most once a clock, needs a not after it, and must be refreshed before it leaks away.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp21.3.1</span><span class="ph understand">understand</span>Why does a single switch pass one level weakly, and what does a gate that is charged ahead gain and give up?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp214">
+  <h2 class="sthead"><span class="stno">39comp214</span>How Long a Wire Takes</h2>
+  <p data-pid="db1c0b">Evita’s chip sends a signal along a long wire. The driving gate acts as a resistance of 1 kΩ. The wire itself has resistance and has capacitance to the ground below it; she cuts it into four pieces, each 250 Ω, with 50 fF to ground at its far end, and the gate at the far end adds 10 fF.</p>
+  <p data-pid="3b5713">One resistance filling one capacitance takes a time RC to close most of the gap, and RC ln 2 to go half way (24elec22, 24elec24). A ladder of them is harder to solve exactly. The estimate charges each capacitance through the resistance between it and the driver, and adds.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s wire, end to end">
+50 \times (1250 + 1500 + 1750 + 2000) @@ fF times Ω, each piece
+= 325\,000 \text{ fF}\cdot\Omega = 325 \text{ ps} @@ fF times kΩ is ps
++\ 10 \times 2000 = 20 \text{ ps} @@ the far gate
+\htmlClass{new}{\text{estimate: } 345 \text{ ps}} @@ 
+  </pre>
+  <p data-pid="17f222">Where the wire branches, a capacitance on the other branch charges only through the trunk the two paths share. Now let the wire be cut into n even pieces, total resistance R and capacitance C. The piece k from the driver contributes C/n times kR/n, and 4k8’s doubled sum gives the total. A wire twice as long has twice R and twice C, so four times the delay; a gate placed half way to drive the second half afresh brings it back toward twice.</p>
+  <pre class="lines" data-k="ember" data-label="this page: an even wire">
+\sum_{k=1}^{n} \tfrac{C}{n}\cdot\tfrac{kR}{n} = RC\,\tfrac{n + 1}{2n} @@ the doubled sum (4k8)
+\htmlClass{new}{\to \tfrac{RC}{2} \text{ as } n \text{ grows}} @@ grows as length squared
+  </pre>
+  <p data-pid="f9111e">Shared-resistance technique: <b>the delay from the driver to a point of a tree of resistances with capacitances to ground is estimated by the sum, over every capacitance, of that capacitance times the resistance its path to the driver shares with the point’s path; for an even wire it is half its resistance times its capacitance, so it grows as the square of the length, and a gate placed part way along makes it grow about as the length.</b> For such trees the sum is never less than the time to go half way, so it is a safe estimate.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp21.4.1</span><span class="ph understand">understand</span>How is the delay to a point of a tree of resistances and capacitances estimated, and why does a long even wire take time growing as the square of its length?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp215">
+  <h2 class="sthead"><span class="stno">39comp215</span>Sizing a Chain of Gates</h2>
+  <p data-pid="e1b048">Sarah’s small gate must drive a big load: a wire and many gates, 64 times the input of a plain not. One not would take ages to fill it. A chain of nots, each larger than the last, fills it faster, but each extra not adds its own delay. How many, and how large?</p>
+  <p data-pid="6c5592">Measure delay in units of a plain not driving one copy of itself. A gate driving h times its own input takes g h plus p units, where h is the load it drives over its own input, g says how much harder the gate is to push than a not, and p is its own fixed delay. For a not, g and p are 1. A two-input not-and of paired switches needs its series switches doubled to drive as well, so its input weighs 4/3 of a not’s; a not-or’s weighs 5/3. This is why chips favour not-ands (39f1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: a load of 64, chains of nots">
+N \text{ stages: } D = N\cdot 64^{1/N} + N @@ each stage h equal
+N = 1:\ 65;\quad N = 2:\ 18 @@ 
+N = 3:\ 3 \times 4 + 3 = 15 @@ each stage four times the last
+\htmlClass{new}{N = 4:\ 15.3;\quad N = 5:\ 16.5} @@ more stages lose again
+  </pre>
+  <p data-pid="8421cd">Why equal? The product of the stages’ g h is fixed: the load over the input, times every g on the path. If two stages had efforts a and b with a ≠ b, give both the root of ab instead: the product stays, and the sum falls, because a + b − 2√(ab) is the square of √a − √b. So the least delay has every stage’s effort equal. From here on, the <i>path effort</i> is that fixed product, F.</p>
+<div class="eqline c6" data-tex="D_{\min} = N F^{1/N} + \textstyle\sum p,\quad \text{best near } F^{1/N} \approx 4"></div>
+  <p data-pid="8a2634">Equal-effort technique: <b>a gate driving a load h times its own input takes g h + p units of delay, with g the gate’s pushing cost against a not and p its own delay; along a path the product F of every g h is fixed by the load and the gates, so the least delay comes when every stage carries the same effort F to the power 1/N, and the best number of stages makes that effort about four.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp21.5.1</span><span class="ph understand">understand</span>Why does a chain of gates driving a fixed load go fastest when every stage carries the same effort, and what limits the number of stages?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp216">
+  <h2 class="sthead"><span class="stno">39comp216</span>A Wide Adder From Narrow Slices</h2>
+  <p data-pid="27c397">Terry’s workshop builds a machine whose numbers are 16 bits wide, but the chip he can buy adds only 4 bits: two 4-bit numbers in, a carry in, a 4-bit sum and a carry out. He wires four of them in a row, each one’s carry out to the next one’s carry in.</p>
+  <p data-pid="c20b37">From here on, a <i>slice</i> is one copy of such a narrow unit, built so that copies join by their carries. Why does the row add? By induction on the number of slices (4c). Claim: the first j slices together give the low 4j bits of the sum and the carry out of them. One slice does by its own design. If j slices do, the next slice receives exactly the carry into bit 4j, which is all bit 4j and above need from below (39i1), so j + 1 slices do.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the carry through four slices">
+c_{j+1} = G_j \lor (P_j \land c_j) @@ slice j makes or passes
+P_j = p_3 p_2 p_1 p_0 @@ every place passes
+G_j = g_3 \lor p_3 g_2 \lor p_3 p_2 g_1 \lor p_3 p_2 p_1 g_0 @@ 
+\htmlClass{new}{c_4 \text{ from } G_0..G_3,\ P_0..P_3 \text{ in two levels}} @@ 39i3’s tree, one size up
+  </pre>
+  <p data-pid="acfe98">A plain row ripples, slice to slice. Each slice also reports whether it makes a carry by itself and whether it passes one, and a small unit beside the row combines those four pairs as 39i3’s carry tree combined single places. The same slices then serve a 32-bit machine with eight copies and a second level of the tree.</p>
+  <p data-pid="f6874e">Slicing technique: <b>any job done place by place, where each place needs its own bits and one carry from below, can be built from identical narrow slices joined carry out to carry in; induction on the number of slices shows the row is right, and if each slice also reports whether it makes and whether it passes a carry, a unit beside the row finds every slice’s carry in about the logarithm of the number of slices.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp21.6.1</span><span class="ph understand">understand</span>Why does induction on the number of slices show a row of narrow adders adds correctly, and what must each slice report so the carries need not ripple?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp217">
+  <h2 class="sthead"><span class="stno">39comp217</span>Pins From Gates</h2>
+  <p data-pid="bae9bc">Claire splits a large design into blocks of several sizes and counts, for each block, its gates and the wires that leave it, its pins. A block of 16 gates has about 20 pins and one of 1024 gates about 240. A block’s pins grow more slowly than its gates, because most wires run between gates inside it.</p>
+  <p data-pid="98883d">From here on, the <i>pin law</i> says that a block of g gates has about t g to the power p pins. Its logarithm is a straight line: log T = log t + p log g, so on log paper the blocks lie along a line of slope p (17h4, 17h5).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the line through two blocks">
+p = \tfrac{\ln(240/20)}{\ln(1024/16)} = \tfrac{\ln 12}{\ln 64} \approx 0.6 @@ slope on log paper
+t = 20 / 16^{0.6} \approx 3.8 @@ pins per gate, small blocks
+\htmlClass{new}{g = 65\,536:\ 3.8 \times 2^{9.6} \approx 2900} @@ pins, by the line
+  </pre>
+  <p data-pid="add824">The slope says how much wire the chip needs. Lay a block of g gates on a square: its edge grows only as the square root of g, so when p is above one half the pins crowd its edge ever more as blocks grow, and some wires must run far; the average wire length then grows with the design. For the whole chip the line bends down: a package has only so many pins, and the largest blocks are designed to fit them.</p>
+  <p data-pid="86f78e">Pin-law technique: <b>the pins T of a block of g gates follow T ≈ t g^p, a straight line of slope p on log paper, so two or more blocks fix t and p and the line predicts the pins of a larger block; p above one half means pins outgrow the edge of a block laid on a square, so longer wires grow with the design, and the line fails at the top, where a package’s pins run out.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp21.7.1</span><span class="ph understand">understand</span>How are the two numbers of the pin law found from blocks of different sizes, and what does a slope above one half say about wire length?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp218">
+  <h2 class="sthead"><span class="stno">39comp218</span>Gates That Wait for Agreement</h2>
+  <p data-pid="09a9a1">Jean wants a pipeline with no clock: each stage passes its result on when the next stage is ready, however long its gates take that day. She needs a gate with memory. From here on, a <i>wait-for-both gate</i> sets its output to 1 when both inputs are 1, to 0 when both are 0, and otherwise keeps what it had.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the wait-for-both gate">
+c^{+} = a b \lor a c \lor b c @@ at least two of a, b, c
+a = b = 1 \Rightarrow c^{+} = 1;\ \ a = b = 0 \Rightarrow c^{+} = 0 @@ 
+\htmlClass{new}{a \ne b \Rightarrow c^{+} = c} @@ it holds
+  </pre>
+  <p data-pid="2dd7f4">That is 39i1’s “at least two of three”, the carry, with its output fed back as the third input: a table with state, as 39h’s latch. A lopsided version lets one input be needed only for the rise and not the fall. Chain them: stage k’s inputs are stage k − 1’s output and the not of stage k + 1’s. A stage copies the one before only once the one after has taken its last value. Data moves on each stage’s change, and any delay of any gate only slows it, never spoils it.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>event</th><th>request</th><th>stage 1</th><th>stage 2</th><th>stage 3</th><th>reply</th></tr>
+    <tr><th>start</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><th>request rises</th><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><th>passed on</th><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+    <tr><th>passed on</th><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+    <tr><th>reply rises</th><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+  </table></div>
+  <p data-pid="9602ff">For the data, each bit gets two wires: 1 on the first means 1, 1 on the second means 0, both 0 means not yet. A gate built this way, one wait-for-both gate for each row of its table and an or for each output wire, raises an output wire only once every input has arrived, so the receiver can see the result is complete. Some gates can answer early, such as an and with one input already 0, but must still wait for every input to clear before the next round.</p>
+  <p data-pid="ed5566">Wait-for-agreement technique: <b>a gate whose output becomes 1 when all inputs are 1, 0 when all are 0, and otherwise holds, is the majority of its inputs and its own output; chained, each stage waiting on the stage before and the not of the stage after, it passes data on handshakes that work for any gate delay; with two wires per bit, one gate per row of a table makes logic whose outputs show when they are complete.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp21.8.1</span><span class="ph understand">understand</span>What does a wait-for-both gate do when its inputs disagree, and why does a chain of them work whatever the delays of its gates?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp219">
+  <h2 class="sthead"><span class="stno">39comp219</span>Moves to Watch Out For</h2>
+  <p data-pid="c7c4be">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{paired switches, so no power at all}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; no standing current, but every flip pays the charge it moves (39comp211)
+\text{the upper network copies the lower}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the upper network swaps series and side by side (39comp212)
+\text{one switch passes a full 1}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a switch that closes on high stops a threshold short; pair the two kinds (39comp213)
+\text{twice the wire, twice the delay}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; resistance and capacitance both double: four times, unless a gate is placed part way (39comp214)
+\text{one huge not drives the load fastest}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; split the effort evenly over a few stages, each about four (39comp215)
+\text{no clock, so no ordering at all}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the handshakes order every stage; only the timing is free (39comp218)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp21.9.1</span><span class="ph understand">understand</span>Which move above takes a gate with no standing current to cost nothing, and what does it pay instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">39·comp21.10.1</span><span class="tagq">do</span>Choose a load and a chain of gates of different kinds, find the path effort, and size each stage for the least delay.</div>
+  <div class="chq"><span class="chid">39·comp21.10.2</span><span class="tagq">make</span>Make a one-stage formula gate for the not of a carry, at least two of three inputs, and check its two networks row by row.</div>
+  <div class="chq"><span class="chid">39·comp21.10.3</span><span class="tagq">converse</span>Equal effort per stage gives the least delay for a fixed number of stages. Decide whether a chain with equal efforts is always the best chain, whatever its number of stages.</div>
+  <div class="chq"><span class="chid">39·comp21.10.4</span><span class="tagq">edge</span>Say what the pin law predicts for a block of one gate and for a block that is the whole chip, and why each end can depart from the line.</div>
+  <div class="chq"><span class="chid">39·comp21.10.5</span><span class="tagq">open</span>Clockless circuits work for any gate delay but cost extra wires and gates. Say what kind of chip would gain most from dropping its clock, and what you would measure to decide.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r39comp20.html">← 39·comp20 · how do you test a chip you cannot see inside?</a><a href="r39comp3.html">39·comp3 · how do clever layouts save time and memory? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="29f6f0">The five families are <b>resistor-transistor logic</b> (RTL), <b>diode-transistor logic</b> (DTL), <b>emitter-coupled logic</b> (ECL), <b>NMOS logic</b> (with PMOS logic its mirror) and <b>CMOS</b>; together they are <b>logic families</b>, and the charge piled in a fully-on bipolar switch is <b>saturation</b> and its <b>storage time</b>. The one-stage formula gate is a <b>complex gate</b>, for this formula an <b>AND-OR-invert</b> (AOI) gate, and its two networks the <b>pull-down</b> and <b>pull-up networks</b>, each the <b>dual</b> of the other. A switch passing a signal is <b>pass-transistor logic</b>, the pair a <b>transmission gate</b>, the chooser a <b>multiplexer</b>; the charged node is <b>dynamic logic</b>, its filling <b>precharge</b> and its emptying <b>evaluate</b>, and the chain with a not after each gate <b>domino logic</b>. The shared-resistance sum is the <b>Elmore delay</b>, the gate placed part way a <b>repeater</b> or buffer. The g h + p sum is the method of <b>logical effort</b>: g is the <b>logical effort</b>, h the <b>electrical effort</b> or fanout, p the <b>parasitic delay</b>, F the <b>path effort</b>. A slice is a <b>bit slice</b>, and the unit beside the row a <b>carry-lookahead generator</b>. The pin law is <b>Rent’s rule</b>, p the <b>Rent exponent</b>, and the bend at the top <b>region II</b>. The wait-for-both gate is the <b>Muller C-element</b>, the lopsided one an <b>asymmetric C-element</b>, the chain a <b>Muller pipeline</b>, the two wires per bit <b>dual-rail encoding</b>, one gate per row <b>delay-insensitive minterm synthesis</b> (DIMS), and answering before every input is in <b>early output</b> or <b>early completion</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="e323be">Resistor-transistor logic was used in the Apollo guidance computer’s integrated circuits in the 1960s. Emitter-coupled logic was invented by Hannon Yourke at IBM in 1956. Frank Wanlass patented CMOS in 1963. William Elmore published his delay estimate in 1948, and Ivan Sutherland and Robert Sproull set out logical effort in 1991. E. F. Rent of IBM noted the pin law in internal memos around 1960, and Landman and Russo published it in 1971. David Muller described the C-element in the 1950s, and the Am2901 4-bit slice from AMD came out in 1975.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

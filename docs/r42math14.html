@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·math14 · Which Puzzles Become Easy as Dots and Lines?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42math13.html">← 42·math13 when does taking the best next step win?</a><a href="r42math15.html">next: 42·math15 how do graph tricks put things in order and tell them apart? →</a></p>
+  <div class="tags"><span class="tag vcls">graphs and networks</span><span class="tag math">42·math14 · mathematics</span></div>
+  <h1>Which Puzzles Become Easy as Dots and Lines?</h1>
+  <p data-pid="eaeb1e">Which puzzles become easy as dots and lines? Four coloured cubes to stack, a tree to number, a round of games to line up, a ring of phone calls, a sand drawing round a grid of dots, a walk that never crosses itself, a folded paper toy, and two family trees set face to face. Each looks like a puzzle of its own, and each turns into a graph (42a1) on which one known fact does the work: a cycle, a two-sided colouring, induction along a line, a path in time order, a count that comes back in step, a store of states, or the fitting of one tree inside another.</p>
+  <p class="gesture" data-pid="dc693e">Redraw first, solve second. Ask what the dots are and what a link means, and the puzzle’s demand usually becomes a demand on the graph: every dot met twice, every difference once, a path through every dot, a path forward in time, a line closing on itself. Then use the graph fact, and translate the answer back.</p>
+</header>
+
+<section class="class step" data-step="42math141">
+  <h2 class="sthead"><span class="stno">42math141</span>Four Cubes, One Graph</h2>
+  <p data-pid="aa36a4">Joy has four cubes with faces painted red, green, blue and white. She must stack them in a tower so that each of the four long sides shows all four colours. Turning cubes at random has tens of thousands of arrangements to try. Only opposite faces matter: a cube shows one pair of opposite faces at front and back and another at left and right.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>cube</th><th>first pair</th><th>second pair</th><th>third pair</th></tr>
+    <tr><th>1</th><td>red, green</td><td>green, white</td><td>white, blue</td></tr>
+    <tr><th>2</th><td>green, blue</td><td>red, blue</td><td>red, white</td></tr>
+    <tr><th>3</th><td>blue, white</td><td>green, white</td><td>red, green</td></tr>
+    <tr><th>4</th><td>white, red</td><td>red, blue</td><td>green, green</td></tr>
+  </table></div>
+  <p data-pid="c731a9">From here on, the <i>pair graph</i> has a dot for each colour and, for each cube, a link for each pair of opposite faces, labelled with the cube’s number; a pair of one colour is a loop. The front and back of the tower use one link from each cube, and each colour shows once at the front and once at the back, so those four links meet every colour exactly twice: they are cycles through all four dots.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two sets of cycles, no link shared">
+\text{red} \overset{1}{-} \text{green} \overset{2}{-} \text{blue} \overset{3}{-} \text{white} \overset{4}{-} \text{red} @@ front and back: one cycle
+\text{red} \overset{2}{-} \text{blue} \overset{4}{-} \text{red} @@ left and right: a cycle of two
+\text{green} \overset{1}{-} \text{white} \overset{3}{-} \text{green} @@ and another
+\htmlClass{new}{\text{each link: first colour in front}} @@ round each cycle: each colour once a side
+  </pre>
+  <p data-pid="fbc226">Cube-stacking technique: <b>draw the pair graph; find two sets of four links, one from each cube in each set, no link in both, each set meeting every colour exactly twice; then follow each cycle round, putting each link’s first colour at the front (or left) and its second at the back (or right).</b> Any cube can be turned to put any two of its opposite pairs front-back and left-right, either way round, so the drawing becomes a tower.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math14.1.1</span><span class="ph understand">understand</span>Why must the links chosen for the front and back of the tower meet every colour exactly twice, and how does following the cycles place each cube?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math142">
+  <h2 class="sthead"><span class="stno">42math142</span>Numbering a Tree So Every Difference Shows Once</h2>
+  <p data-pid="654e56">Sarah numbers the posts of a fence that runs in a line of five posts. She wants to use 0 to 4 once each so that the four gaps between neighbouring posts’ numbers are 1, 2, 3 and 4, each once. 0, 4, 1, 3, 2 does it.</p>
+  <p data-pid="2d8ab3">From here on, a tree with m links is <i>evenly numbered</i> when its dots carry different numbers from 0 to m and the differences along its links are exactly 1 to m. A path is: go low, high, low, high, 0, m, 1, m − 1, …, and each difference is one less than the one before. A star is: 0 at the centre and 1 to m on the ends.</p>
+  <p data-pid="73c967">A <i>caterpillar</i> is a tree that becomes a path when its ends are removed. Colour it two-sided (42a3). Walk along its spine, naming each spine dot and then the ends hanging from it. Number one side’s dots 0, 1, 2, … in that order and the other side’s m, m − 1, m − 2, … in that order.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a caterpillar of seven links">
+\text{spine } u, v, w;\ u: 2 \text{ ends},\ v: 1,\ w: 2 @@ 
+u = 0;\ \text{its ends } 7, 6;\ v = 5 @@ one side up, the other down
+v\text{’s end} = 1;\ w = 2;\ w\text{’s ends } 4, 3 @@ 
+\htmlClass{new}{\text{differences } 7, 6, 5, 4, 3, 2, 1} @@ each once
+  </pre>
+  <p data-pid="b771e5">Caterpillar technique: <b>every caterpillar, and so every path and star, can be evenly numbered: walk the spine, listing each spine dot and then its hanging ends, and number one side upward from 0 and the other downward from m in that order; each new dot joins the last-numbered dot of the other side, so each new difference is one less than the one before.</b> Whether every tree can be evenly numbered nobody knows; it has been checked by computer for all small trees.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math14.2.1</span><span class="ph understand">understand</span>How is a caterpillar numbered so that every difference along its links shows exactly once, and why does each new difference fall by one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math143">
+  <h2 class="sthead"><span class="stno">42math143</span>A Round Where Everyone Played Everyone</h2>
+  <p data-pid="4be81b">Joy, Evita, Sarah, Claire and Randy each play every other once at chess, with no draws. Joy beat Evita and Sarah; Evita beat Sarah, Claire and Randy; Sarah beat Claire and Randy; Claire beat Joy and Randy; Randy beat Joy. 42·bio4.4 counted circles of three in such a table. Three more facts hold for every such round.</p>
+  <p data-pid="c65d3e">First, the players can be lined up so each beat the next. By induction on the players (4c): line up all but one; if the newcomer beat the first, put it in front; if the last beat it, put it at the back; otherwise, walking down the line, some player beat it and the next did not, so it goes between them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: lining up the round">
+\text{Joy, Evita} \to \text{Joy, Evita, Sarah} @@ Evita beat Sarah
+\to \text{Claire, Joy, Evita, Sarah} @@ Claire beat Joy
+\htmlClass{new}{\to \text{Claire, Joy, Evita, Sarah, Randy}} @@ Sarah beat Randy
+  </pre>
+  <p data-pid="ed7c68">Second, a player with the most wins reaches everyone in one or two steps: it beat them, or beat someone who beat them. If a player Y beat it and also beat everyone it beat, Y would have more wins. Evita, with three, beat Claire, who beat Joy. Third, a list of wins s₁ ≤ s₂ ≤ … ≤ sₙ comes from some round exactly when the k smallest add to at least k(k − 1)/2 for every k, with equality at k = n.</p>
+  <pre class="lines" data-k="ember" data-label="this page: which win lists can happen">
+1, 2, 2, 2, 3:\ \ 1 \ge 0,\ 3 \ge 1,\ 5 \ge 3,\ 7 \ge 6,\ 10 = 10 @@ this round
+0, 0, 3, 3, 4:\ \ 0 + 0 < 1 @@ two players with no wins met each other
+\htmlClass{new}{\text{cut} = \tbinom n2 - \tbinom k2 + s_1 + \cdots + s_k} @@ as a flow (42f3)
+  </pre>
+  <p data-pid="dcf3fd">Round technique: <b>in a round where every pair met once with no draws, the players can be lined up so each beat the next; a player with the most wins beat every other directly or through one player; and the wins s₁ ≤ … ≤ sₙ can happen exactly when each k smallest add to at least k(k − 1)/2, with the whole adding to n(n − 1)/2.</b> The k players with fewest wins played k(k − 1)/2 games among themselves, which is why the count is needed. It is enough because, sending a unit from each game to its two players and on to a sink with room sᵢ, the cuts that matter, with the k players of fewest wins on the source side, have the size in the last row, and the largest flow equals the smallest cut (42f3).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math14.3.1</span><span class="ph understand">understand</span>Why can every round where each pair met once be lined up so that each player beat the next, and why must the fewest wins of any group add to at least the games played among them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math144">
+  <h2 class="sthead"><span class="stno">42math144</span>Spreading Every Secret by Phone</h2>
+  <p data-pid="fc4947">Four friends, Claire, Randy, Jean and Terry, each know one piece of news. On a call two friends tell each other everything they know. How few calls let everyone know everything? Claire calls Randy and Jean calls Terry; then Claire calls Jean and Randy calls Terry. Four calls.</p>
+  <p data-pid="fb06b2">Write each call as a link with its time. A piece of news reaches a friend exactly when a path of calls with rising times runs from its owner to that friend. For more than four friends, let each extra friend first call one of the four, let the four make their four calls, and let each extra friend call that one again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: calls for n friends">
+n = 4:\ 4 \text{ calls} @@ two pairs, then across
+n > 4:\ (n - 4) + 4 + (n - 4) @@ in, the four, out
+\htmlClass{new}{= 2n - 4} @@ n = 6: 8 calls
+  </pre>
+  <p data-pid="e364c2">Phone-tree technique: <b>news passes along paths of calls whose times rise; with n friends, n at least 4, a plan of 2n − 4 calls spreads every piece of news to everyone, and no plan does it in fewer.</b> The plan is shown above. That no plan does better is harder: a short argument gives only that some n − 1 calls must join everyone before anyone knows everything, and the full floor took four separate proofs. For two friends one call does it and for three, three.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math14.4.1</span><span class="ph understand">understand</span>When has a piece of news reached a friend, in terms of the calls and their times, and how does the plan for four friends extend to more?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math145">
+  <h2 class="sthead"><span class="stno">42math145</span>One Line Round a Grid of Dots</h2>
+  <p data-pid="744d26">Evita draws in sand round a grid of dots, 3 across and 2 down. Her line weaves between the dots at a slant, and at the edge of the grid it bounces back as a ray of light bounces off a mirror. It closes up having passed every dot on all four sides, in one line. On a grid 4 across and 2 down the same rule gives two separate lines.</p>
+  <p data-pid="c0c17d">Around each dot the line passes in four short strokes, so an m by n grid has 4mn strokes. Follow one stroke on. Sideways, the line runs to one wall and back to the other, and returns to the same place heading the same way every 4m strokes; up and down, every 4n. It closes when both return together.</p>
+  <pre class="lines" data-k="ember" data-label="this page: strokes and lines">
+\text{closes after } 4\operatorname{lcm}(m, n) \text{ strokes} @@ lcm(4m, 4n): back in step (5h3)
+\text{lines} = \tfrac{4mn}{4\operatorname{lcm}(m, n)} = \tfrac{mn}{\operatorname{lcm}(m, n)} @@ every line the same length
+= \gcd(m, n) @@ 
+\htmlClass{new}{3 \times 2:\ 1 \text{ line};\ \ 4 \times 2:\ 2;\ \ 6 \times 4:\ 2} @@ 
+  </pre>
+  <p data-pid="009232">Mirror-line technique: <b>a line drawn at a slant round an m by n grid of dots, bouncing off the border, closes after 4 lcm(m, n) of the 4mn strokes, so the drawing needs exactly gcd(m, n) separate lines; it is one line exactly when m and n share no factor.</b> To get one line on a grid whose sides share a factor, the drawer adds small inner mirrors between dots, which join separate lines into one.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math14.5.1</span><span class="ph understand">understand</span>Why does a line bouncing round a grid of dots close after the least common multiple of the sides, and how many separate lines does that leave?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math146">
+  <h2 class="sthead"><span class="stno">42math146</span>Walks That Never Cross Themselves</h2>
+  <p data-pid="bdbe3a">22·math3.6 counted Terry’s walks on a square grid of streets that never come back to a crossing: 4, 12, 36, 100, 284 for one to five blocks, growing about μ times a block, with μ between 2 and 3. A graph view sharpens the ceiling. After the first block a walk turns left, goes straight or turns right at each crossing: three ways, which gave the 3.</p>
+  <p data-pid="bc5907">Three left turns in a row bring a walk round a square to a crossing it has met, and so do three right turns. So count strings of turns with no three equal turns in a row. Keep three counts: strings ending straight, s; ending in one turn, o; ending in two equal turns, w.</p>
+  <pre class="lines" data-k="ember" data-label="this page: turns with no square">
+s_k = s_{k-1} + o_{k-1} + w_{k-1} @@ add straight
+o_k = 2s_{k-1} + o_{k-1} + w_{k-1} @@ a turn after straight, or the other turn
+w_k = o_{k-1} @@ the same turn again
+\text{totals } 3, 9, 25, 71, 201, 569 @@ 4 × 71 = 284 for five blocks
+\htmlClass{new}{\text{ratio} \to 2.83:\ \ 2 \le \mu \le 2.83} @@ the ceiling falls below 3
+  </pre>
+  <p data-pid="85e964">Shortest-loop technique: <b>to bound how fast the walks that never revisit grow, forbid only the shortest loops, count the walks that avoid them by a few running counts, and take the growth of those counts; it is a ceiling, since every true walk is among them, and forbidding longer loops lowers it further.</b> On a grid of hexagons each crossing has three streets, so the same count gives at most 3 · 2ⁿ⁻¹ walks and μ at most 2; there the growth is known exactly, √(2 + √2), about 1.85, proved in 2010. On the square grid no exact form is known.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math14.6.1</span><span class="ph understand">understand</span>Why does counting walks that avoid only the shortest loops give a ceiling on the growth of walks that never revisit, and why does it fall as longer loops are forbidden?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math147">
+  <h2 class="sthead"><span class="stno">42math147</span>A Paper Toy as a Graph of States</h2>
+  <p data-pid="3cf763">Mike folds a strip of paper triangles into a flat hexagon of six triangles, coloured differently on its faces. Pinching it at a corner and opening the centre turns it inside out and shows a face that was hidden. The plain one, of three faces, shows them in turn and comes back to the first: its states form a cycle of three. A larger one, of six faces, is harder: some flexes work only at some corners, and some faces are hard to find.</p>
+  <p data-pid="b2742f">From here on, a toy’s <i>state graph</i> has a dot for each state, which face is up and which down and which way round, and a link for each single flex between two states. Mike fills it in by flexing and writing down each new state, as 42o4 built a graph while walking it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: questions turned into graph questions">
+\text{which faces can be seen?} @@ the piece of the start (42m4)
+\text{fewest flexes from one face to another?} @@ layers out (42m1)
+\text{a run of flexes showing every face?} @@ a walk meeting every face
+\htmlClass{new}{\text{flex one corner till stuck; move on}} @@ a rule that tours the main states
+  </pre>
+  <p data-pid="862feb">State-graph technique: <b>write each state of a toy or puzzle as a dot and each single move as a link, filling the graph in as the moves are tried; then what can be reached, how few moves reach it, and whether some run of moves shows everything are questions of pieces, distances and walks on that graph.</b> For the six-face toy the rule in the last row runs round its main states and returns, and three of its faces turn up far more often than the other three.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math14.7.1</span><span class="ph understand">understand</span>How is a toy turned into a graph of states and moves, and which graph questions answer what can be reached and how quickly?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math148">
+  <h2 class="sthead"><span class="stno">42math148</span>Two Family Trees Face to Face</h2>
+  <p data-pid="9ccbd5">Fig trees of three kinds, A, B and C, each have their own kind of tiny wasp that carries their pollen: a on A, b on B, c on C. The figs’ family tree joins A and B first, then C. The wasps’ family tree joins a and c first, then b. If wasps split whenever their figs split, the two trees would have the same shape.</p>
+  <p data-pid="3d930a">Draw the trees face to face and join each wasp to its fig. 42·bio3.2 fitted a gene tree into a tree of kinds by copies and losses; a guest tree may also <i>switch</i>: a guest line jumps from one host line to another. Count each story’s joint splits, copies, switches and losses, give each kind of event a cost, and keep the cheapest story.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two stories for the wasps">
+\text{copies and losses only}:\ 1 \text{ copy},\ 3 \text{ losses} @@ as in 42·bio3.2
+\text{a switch}:\ 1 \text{ joint},\ 1 \text{ switch},\ 1 \text{ loss} @@ a’s line jumps to C
+\text{costs } 0, 1, 1, 1:\ \ 4 \text{ against } 2 @@ joint, copy, switch, loss
+\htmlClass{new}{\text{the switch story is plainer}} @@ at these costs
+  </pre>
+  <p data-pid="16abdb">Face-to-face technique: <b>to compare a guest tree with its hosts’ tree, draw them face to face, join each guest to its host, and find the story of joint splits, copies, switches and losses of least total cost; many joint splits and few switches support the rule that guests split when their hosts split.</b> The answer depends on the costs chosen, so try several. And a fair test shuffles the joining lines, as 30·stat.3 shuffled labels, and asks how often the shuffled trees match as well.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math14.8.1</span><span class="ph understand">understand</span>How are two family trees compared face to face, and why should the cheapest story be checked under several costs and against shuffled joining lines?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42math149">
+  <h2 class="sthead"><span class="stno">42math149</span>Moves to Watch Out For</h2>
+  <p data-pid="2ae857">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{one set of cycles found, so the tower stands}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; two sets are needed, front-back and left-right, with no link in both (42math141)
+\text{the player with most wins beat everyone}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it reaches everyone in one or two steps, not always in one (42math143)
+\text{wins add to the number of games, so the list can happen}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; every group of fewest winners must reach the games among them (42math143)
+\text{every grid drawing is one line}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the drawing needs gcd(m, n) lines (42math145)
+\text{the trees differ, so the guests never split with the hosts}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; one switch can explain a mismatch beside many joint splits (42math148)
+\text{forbidding squares gives the exact growth}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it gives a ceiling; longer loops still count (42math146)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·math14.9.1</span><span class="ph understand">understand</span>Which move above trusts a total count where every group must be checked, and what does the check ask?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·math14.10.1</span><span class="tagq">do</span>Evenly number a caterpillar of your own with at least two hanging ends on each spine dot, and list its differences.</div>
+  <div class="chq"><span class="chid">42·math14.10.2</span><span class="tagq">make</span>Make a set of four cubes whose pair graph has one set of cycles through every colour but not two with no link shared, so that no tower works.</div>
+  <div class="chq"><span class="chid">42·math14.10.3</span><span class="tagq">converse</span>A player with the most wins reaches everyone in one or two steps. Decide whether a player who reaches everyone in one or two steps must have the most wins, and give an example or a reason.</div>
+  <div class="chq"><span class="chid">42·math14.10.4</span><span class="tagq">edge</span>Say how many lines a mirror drawing needs on a grid one dot wide, and draw it to check.</div>
+  <div class="chq"><span class="chid">42·math14.10.5</span><span class="tagq">open</span>Nobody knows whether every tree can be evenly numbered. Choose a tree that is not a caterpillar, try to number it, and say what a general method would have to handle that the caterpillar method does not.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42math13.html">← 42·math13 · when does taking the best next step win?</a><a href="r42math15.html">42·math15 · how do graph tricks put things in order and tell them apart? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="7b2e12">The cube puzzle is <b>Instant Insanity</b>, and its pair graph the standard <b>graph-theoretic solution</b>. An even numbering is a <b>graceful labelling</b>, the open question the <b>Ringel-Kotzig graceful tree problem</b>, and a caterpillar a <b>caterpillar tree</b>. A round where every pair met is a <b>tournament</b>; the line-up is a <b>Hamiltonian path</b> (<b>Rédei’s result</b>), the player reaching all in two steps a <b>king</b>, and the win test <b>Landau’s condition</b> on <b>score sequences</b>. The phone puzzle is the <b>gossip problem</b> or <b>telephone problem</b>, its paths in rising time <b>time-respecting paths</b>, and its spreading cousin the <b>gossip protocol</b>. The sand drawings are <b>lusona</b> (one: <b>lusona</b>, also <b>sona</b>), and the bouncing lines <b>mirror curves</b>. Walks that never revisit are <b>self-avoiding walks</b>, their growth the <b>connective constant</b>. The paper toy is a <b>flexagon</b>, the plain one the <b>trihexaflexagon</b>, the six-face one the <b>hexahexaflexagon</b>, and the corner rule the <b>Tuckerman traverse</b>. Hosts and guests splitting together is <b>cospeciation</b>, the rule <b>Fahrenholz’s rule</b>, and the cheapest story a <b>cophylogenetic reconciliation</b> with <b>host switches</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="3e8a2a">Franz Armbruster designed the cube puzzle, sold as Instant Insanity from 1967; the graph method had appeared in 1947 under a shared pen name. Alexander Rosa introduced even numberings in 1967 and Solomon Golomb named them graceful in 1972; Gerhard Ringel and Anton Kotzig asked whether every tree has one. László Rédei found the line-up in 1934, and H. G. Landau gave kings and the win test in 1953. The gossip floor of 2n − 4 was proved in 1971 and 1972 by Robert Tijdeman, by Brenda Baker and Robert Shostak, by András Hajnal, Eric Milner and Endre Szemerédi, and by Richard Bumby. The lusona belong to the Chokwe of north-eastern Angola, and Paulus Gerdes studied their mathematics from the 1980s. Hugo Duminil-Copin and Stanislav Smirnov proved the hexagon growth √(2 + √2) in 2010. Arthur Stone folded the first flexagons in 1939, and Martin Gardner wrote of them in 1956. Heinrich Fahrenholz stated his rule in 1913, and Roderic Page set out tree reconciliation for hosts and guests in 1994.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>41·comp7 · What Can Be Proved About Time and Space Themselves?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r41comp6.html">← 41·comp6 which puzzles are hard, and why?</a><a href="r41comp8.html">next: 41·comp8 what tricks can one pair of qubits play? →</a></p>
+  <div class="tags"><span class="tag vcls">theory of computing</span><span class="tag comp">41·comp7 · computing</span></div>
+  <h1>What Can Be Proved About Time and Space Themselves?</h1>
+  <p data-pid="ae323e">What can be proved about time and space themselves? 41h sorted questions into classes by the steps and the room they need, and proved that more time answers more. This page proves more about the classes. Padding an input carries an equality of classes upward and a difference downward. Packing cells into fatter marks makes any machine faster by a constant, which is why constants are dropped; yet there are stretches of time that buy nothing new, and questions with no fastest program. Then come lower bounds, which say a question cannot be answered fast: by the states a head carries across a boundary, by an adversary and an average, and by the bits two people must send each other.</p>
+  <p class="gesture" data-pid="b98585">To compare classes, change the input, not the machine: pad it, or pack it. To prove a question needs many steps, find something every fast run would have to share and show that sharing it makes a wrong answer: two runs crossing a boundary in the same states, two inputs an adversary can still choose between, two pairs of inputs that end on the same transcript.</p>
+</header>
+
+<section class="class step" data-step="41comp71">
+  <h2 class="sthead"><span class="stno">41comp71</span>Padding a Question Until It Looks Fast</h2>
+  <p data-pid="91b5ce">Mike’s checker for a question takes about 2ⁿ steps on an input of n letters. He writes each input followed by 2ⁿ filler marks. On the new, longer input of length m, the same 2ⁿ steps are fewer than m: a power of the length, so fast by 41h1. Nothing ran faster. The input was stretched until the slow work looked small beside it.</p>
+  <p data-pid="a72d19">From here on, EXP is the class of sets decided within 2 to a power of n steps (41h5), and NEXP the class whose yes answers have certificates no longer than 2 to a power of n, checked within 2 to a power of n steps, as 41h2’s NP is with powers.</p>
+  <pre class="lines" data-k="ember" data-label="this page: if P equals NP, then EXP equals NEXP">
+A \in \text{NEXP}: \text{ certificates and checks within } 2^{n^k} @@ 
+A' = \{\, x \# 1^{2^{n^k}} : x \in A \,\} @@ the padded set
+\text{length } m \gt 2^{n^k}:\ A' \in \text{NP} @@ certificate and check within m
+\text{P} = \text{NP} \Rightarrow A' \text{ within } m^a \text{ steps} @@ suppose it
+x \mapsto x \# 1^{2^{n^k}},\ \text{then decide} @@ write the pad, then run
+\htmlClass{new}{(2 \cdot 2^{n^k})^a \le 2^{a(n^k + 1)}:\ A \in \text{EXP}} @@ so NEXP ⊆ EXP
+  </pre>
+  <p data-pid="d44ad4">Read backwards, the same lines say that if EXP and NEXP differ, so do P and NP. An equality is carried up from the small classes to the large; a difference is carried down. 41h4 padded its inputs with 0s for the same reason, to make n large where it needed it.</p>
+  <p data-pid="1e2e32">Padding technique: <b>stretching every input of a set by filler marks to a length that grows fast in n makes the same steps a smaller power of the new length, so an equality of small classes carries up to the classes of the stretched bounds, P = NP giving EXP = NEXP, and a difference of large classes carries down, EXP ≠ NEXP giving P ≠ NP.</b> Padding cannot carry an equality down: shrinking an input is not something a machine can do to a set.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·comp7.1.1</span><span class="ph understand">understand</span>How does padding make a slow question look fast, and why does it carry an equality of classes up and a difference down, not the other way?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41comp72">
+  <h2 class="sthead"><span class="stno">41comp72</span>Packing Cells Into Fatter Marks</h2>
+  <p data-pid="235327">Claire reads a long number aloud a digit at a time. Reading it in pairs, “forty-seven, twelve, ...”, she says half as many words. A tape machine can do the same. From here on, a <i>fat mark</i> is a block of b cells written as one mark of a larger alphabet.</p>
+  <p data-pid="d4ad97">The faster machine first copies its input onto a second tape in fat marks, b cells to a mark. Then it imitates the old machine by rounds. In b steps the old head cannot leave its own block and the two beside it, so in about eight steps the new head reads those three fat marks, works out where the old machine will be b steps on, writes the changes and moves.</p>
+  <pre class="lines" data-k="ember" data-label="this page: steps of the packed machine">
+\text{old: within } t(n) @@ 
+\text{packing: about } n + \tfrac{n}{b} @@ read the input once
+\text{rounds: about } \tfrac{t(n)}{b} \times 8 @@ b old steps for each round
+\htmlClass{new}{b = 8c:\ \text{about } n + \tfrac{t(n)}{c}} @@ any constant c
+  </pre>
+  <p data-pid="0a06a9">So a count of steps means nothing up to a constant factor: any machine can be made c times faster for any c, at the price of a larger alphabet and the n steps to read the input. That is why 39k2 kept only the family of a count.</p>
+  <p data-pid="96ad9f">Packing technique: <b>a machine within t(n) steps is imitated by one with fat marks of b cells, which reads its own block and the two beside it in a few steps and does b old steps at once, so for every constant c some machine decides the same set within about n + t(n)/c steps; constants in a time bound can always be divided away, but the n steps to read the input cannot.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·comp7.2.1</span><span class="ph understand">understand</span>How does packing cells into fatter marks cut a machine’s steps by any constant factor, and what cost does it leave untouched?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41comp73">
+  <h2 class="sthead"><span class="stno">41comp73</span>Stretches of Time That Buy Nothing</h2>
+  <p data-pid="5fdfb6">Terry runs five programs on an input of 3 letters. They stop after 4, 9, 40, 41 and 300 steps; a sixth never stops. He marks stretches of steps that grow as fast as doubling allows: from 3 to 8, from 8 to 256, from 256 to 2²⁵⁶, and on. Each stopping time falls in one stretch, and there are more stretches than runs, so some stretch holds no stop.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s stretches">
+(3, 8]:\ 4 @@ 
+(8, 256]:\ 9, 40, 41 @@ 
+(256, 2^{256}]:\ 300 @@ 
+\htmlClass{new}{(2^{256}, 2^{2^{256}}]:\ \text{no stop}} @@ so t(3) = 2²⁵⁶
+  </pre>
+  <p data-pid="52d59a">Do this at every length n, for the first n machines of 41c1’s list and every input of length n, and call the start of the first empty stretch t(n). A machine among the first n that stops within 2 to the t(n) on such an input already stopped within t(n). The finitely many short lengths are answered from a table.</p>
+  <p data-pid="ff0467">Why does 41h4 not forbid this? Its D counts to its bound to know when to stop. From here on, a bound is <i>self-timing</i> when some machine counts to t(n) within about t(n) steps. This t can be computed, but not within t(n) steps, so no machine can use it as a clock. More time buys more only for self-timing bounds.</p>
+  <p data-pid="80da82">Gap technique: <b>for finitely many runs, the stretches from k to 2ᵏ, with each k the 2-power of the one before, hold each stop in at most one stretch, so some stretch is empty; choosing t(n) as the start of an empty stretch at every length gives a computable bound such that every set decided within 2 to the t(n) is decided within t(n), possible only because t is not self-timing.</b> Two stranger facts, not proved here: some set has no fastest program, since every program for it can be beaten by another that takes about the logarithm of its steps, for all long enough inputs; and the union of a rising list of such classes is itself the class of one computable bound.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·comp7.3.1</span><span class="ph understand">understand</span>Why must some stretch of steps hold no stop of finitely many runs, and why does more time buy nothing new for a bound built from such stretches?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41comp74">
+  <h2 class="sthead"><span class="stno">41comp74</span>The States a Head Carries Across</h2>
+  <p data-pid="41d21d">Jean checks whether a word on a paper strip reads the same both ways, with only a finger and a short memory. She carries the first letter to the far end, checks it, walks back for the second, and so on: each letter is a round trip, about n² steps in all. A machine with two tapes copies the word, then reads one copy forward and the other backward, in about 3n steps. On one tape, nothing does better than a constant times n².</p>
+  <p data-pid="753be9">From here on, the <i>crossing list</i> at a boundary between two cells is the list of states the head is in each time it crosses that boundary, in order. If two runs have the same crossing list at the same boundary, the left part of one and the right part of the other splice into a run on the spliced input, ending the way the right part ends: neither side can tell.</p>
+  <pre class="lines" data-k="ember" data-label="this page: palindromes need about n² steps on one tape">
+x\,0^m\,\bar x,\ \ |x| = m:\ 2^m \text{ palindromes} @@ x̄ is x reversed; n = 3m
+\text{same list at a boundary in } 0^m \text{ for } x \ne y @@ 
+\Rightarrow \text{yes on } x\,0^m\,\bar y:\ \bot @@ not a palindrome
+\text{lists shorter than } L:\ \text{fewer than } q^L @@ q states
+L = \tfrac{m}{2\log_2 q}:\ \text{at most } 2^{m/2} \text{ short} @@ most x have long lists
+\text{steps} \ge \text{sum of list lengths} @@ each crossing is one step
+\htmlClass{new}{\text{some } x\text{: about } \tfrac{m^2}{4\log_2 q} = \tfrac{n^2}{36\log_2 q}} @@ m boundaries, half long
+  </pre>
+  <p data-pid="0947ce">Crossing-list technique: <b>the crossing list at a boundary is the list of states in which a one-tape head crosses it; two runs with the same list at the same boundary splice into a run on the spliced input with the same ending, so a one-tape machine for palindromes needs a different list for each of 2^(n/3) inputs at each middle boundary, and some input forces about n² over 36 log₂ q steps, a constant times n², where two tapes take about 3n.</b> So one tape costs a square, as 41h1’s tracks allowed, and the power-stays technique cannot be sharpened to keep the power.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·comp7.4.1</span><span class="ph understand">understand</span>What is a crossing list, why may two runs with the same list at a boundary be spliced, and how does that force steps of about the square of the length on one tape?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41comp75">
+  <h2 class="sthead"><span class="stno">41comp75</span>An Adversary, and an Average</h2>
+  <p data-pid="cca759">Evita looks for the one switch that is on in a row of n, reading one switch a look and stopping only when she has seen it on. 41comp21 counted about n/2 looks on average and said no method does better. Two arguments prove it.</p>
+  <p data-pid="71e659">From here on, an <i>adversary</i> answers each look of a fixed method as it likes, so long as some input still fits every answer. Against Evita’s fixed order it says “off” to every look but the last. However the order was chosen, she makes n looks.</p>
+  <p data-pid="bd888e">A coin method (41i1) escapes the adversary, who does not know its coins. But a coin method is a fixed method picked by chance. Fix an input law, the on switch equally likely in every place, and average.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one hard law bounds every coin method">
+R = \text{fixed method } D \text{ with chance } p_D @@ a coin method
+\text{avg cost of } R \text{ on the law} = \textstyle\sum_D p_D\, \text{avg cost of } D @@ averages add (30g)
+\ge \min_D \text{avg cost of } D = \tfrac{n + 1}{2} @@ any fixed order (41comp21)
+\text{worst input for } R \ge \text{avg on the law} @@ 
+\htmlClass{new}{\text{every coin method: some input costs } \ge \tfrac{n+1}{2}} @@ on average over its coins
+  </pre>
+  <p data-pid="35d152">Adversary-and-average technique: <b>an adversary answers a fixed method’s looks to keep two inputs with different answers alive as long as it can, and the method cannot stop before that; for coin methods, fix an input law: a coin method’s average cost on it is an average of fixed methods’ costs, so its worst input costs at least the least average cost of a fixed method on that law.</b> Looking in a random order costs (n + 1)/2 on every input, so it is best. That the best law always gives the best coin method’s cost exactly is 42h2’s minimax.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·comp7.5.1</span><span class="ph understand">understand</span>How does an adversary force a fixed method to look many times, and why does one hard input law bound every coin method?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41comp76">
+  <h2 class="sthead"><span class="stno">41comp76</span>Bits Two People Must Send</h2>
+  <p data-pid="abfd79">Joy and Randy each keep a calendar of n evenings, each free or busy: a list of n bits. They want to know whether the lists are the same, by sending bits to each other. Joy can send all n and Randy answer yes or no, n + 1 bits in all. From here on, the <i>transcript</i> of a run is the list of bits sent.</p>
+  <p data-pid="85438c">Each bit sent depends on its sender’s own list and the bits so far. So if Joy’s x with Randy’s y and Joy’s x′ with Randy’s y′ give the same transcript, then x with y′ and x′ with y give it too, and with it the same answer: the inputs sharing a transcript form a block of rows times columns in the grid of answers.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two bounds for equal calendars">
+(x, x) \text{ for every } x:\ 2^n \text{ yes pairs} @@ 
+x \ne x':\ (x, x') \text{ is a no} @@ so no two share a transcript
+\text{transcripts} \ge 2^n + 1 \Rightarrow \text{bits} \ge n + 1 @@ a no needs one too
+c \text{ bits:}\ \le 2^c \text{ blocks of one answer} @@ 
+M = \text{sum of its all-1 blocks, each of rank } 1 @@ one row pattern each (27c)
+\htmlClass{new}{c \ge \log_2 \operatorname{rank} M = \log_2 2^n = n} @@ the grid of equal is I
+  </pre>
+  <p data-pid="a374cd">From here on, a <i>fooling set</i> is a set of input pairs with the same answer, any two of which give the other answer when crossed. Shared coins change the count: comparing the lists read as polynomials at a random point (41i2) takes about log₂ n bits, with a small chance of error.</p>
+  <p data-pid="83f4a9">Transcript-block technique: <b>the pairs of inputs that give one transcript form a block of rows times columns with one answer, so c bits split the answer grid into at most 2ᶜ such blocks; a fooling set of size s forces more than log₂ s bits, and since the grid is the sum of its all-1 blocks, each of rank one, the bits are at least log₂ of the grid’s rank.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·comp7.6.1</span><span class="ph understand">understand</span>Why do the inputs that share a transcript form a block, and how do a fooling set and the rank of the answer grid each bound the bits that must be sent?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="41comp77">
+  <h2 class="sthead"><span class="stno">41comp77</span>Moves to Watch Out For</h2>
+  <p data-pid="12bba7">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{padded, so the slow question became fast}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; nothing ran faster; the input was stretched (41comp71)
+\text{P} \ne \text{NP} \Rightarrow \text{EXP} \ne \text{NEXP}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; padding carries an equality up and a difference down (41comp71)
+n^2 \text{ and } 5n^2 \text{ steps: different classes}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; fat marks divide any constant away (41comp72)
+\text{more time always answers more}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only for self-timing bounds; some stretches buy nothing (41comp73)
+\text{two tapes take } 3n\text{, so one tape does too}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; one tape needs a constant times n² for palindromes (41comp74)
+\text{a coin method escapes the adversary, so no bound}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; average over one hard input law instead (41comp75)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">41·comp7.7.1</span><span class="ph understand">understand</span>Which move above reads a stretched input as a faster machine, and what did the stretching really change?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">41·comp7.8.1</span><span class="tagq">do</span>Choose a small one-tape machine and an input, write its crossing list at each boundary, and compare their total length with its steps.</div>
+  <div class="chq"><span class="chid">41·comp7.8.2</span><span class="tagq">make</span>Make an adversary for finding the largest of a list by comparing pairs, and show it forces at least one fewer comparison than the list has items.</div>
+  <div class="chq"><span class="chid">41·comp7.8.3</span><span class="tagq">converse</span>Padding carries an equality of small classes up to large ones. Decide whether an equality of the large classes carries down to the small ones, and say where an attempt to pad backwards breaks.</div>
+  <div class="chq"><span class="chid">41·comp7.8.4</span><span class="tagq">edge</span>Say what the rank bound and a fooling set give for a question whose answer grid has every entry the same, and what the right number of bits is.</div>
+  <div class="chq"><span class="chid">41·comp7.8.5</span><span class="tagq">open</span>Nobody knows whether the bits needed are always within a power of the logarithm of the answer grid’s rank. Find a grid where a fooling set and the rank give different bounds, and say which is the stronger there.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r41comp6.html">← 41·comp6 · which puzzles are hard, and why?</a><a href="r41comp8.html">41·comp8 · what tricks can one pair of qubits play? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="38a2f4">Stretching inputs is the <b>padding argument</b>; EXP is <b>EXPTIME</b> and NEXP <b>NEXPTIME</b>. Packing cells is the <b>linear speedup</b> result, and its fat marks a <b>compressed alphabet</b>. The empty stretches give <b>Borodin’s gap</b> result; a self-timing bound is <b>time-constructible</b>; no fastest program is <b>Blum’s speedup</b>, and the rising union the <b>union</b> result of McCreight and Meyer. A crossing list is a <b>crossing sequence</b>, and the words that read the same both ways are <b>palindromes</b>. Answering looks to keep inputs alive is an <b>adversary argument</b>, and bounding coin methods by one hard input law is <b>Yao’s principle</b>. The bits two parties must send are their <b>communication complexity</b>; the blocks are <b>combinatorial rectangles</b>, the answer grid the <b>communication matrix</b>, the equal-lists question <b>EQ</b>, and the two bounds the <b>fooling set</b> method and the <b>rank lower bound</b>. Whether rank always comes within a power of its logarithm is the open <b>log-rank</b> question.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="545d4e">Juris Hartmanis and Richard Stearns proved the linear speedup and the more-time result in 1965. Manuel Blum proved the speedup in 1967; Edward McCreight and Albert Meyer the union in 1969; Allan Borodin the gap in 1972. Ronald Book used padding to compare classes in the early 1970s. Frederick Hennie used crossing sequences for one-tape lower bounds in 1965. Andrew Yao stated his principle in 1977 and founded communication complexity in 1979; Kurt Mehlhorn and Erik Schmidt gave the rank bound in 1982, and László Lovász and Michael Saks posed the log-rank question in 1988.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

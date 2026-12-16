@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>39·phys2 · How Do You See Inside a Chip?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r39math.html">← 39·math how many words can a machine or an orbit spell?</a><a href="r39concl.html">next: 39·∎ a machine made of switches →</a></p>
+  <div class="tags"><span class="tag vcls">matter and materials</span><span class="tag phys">39·phys2 · physics</span></div>
+  <h1>How Do You See Inside a Chip?</h1>
+  <p data-pid="5fbde0">How do you see inside a chip? 39·phys found the gap, the doping and the one-way layer, and 39·chem the one level μ that joined materials share. This page draws a junction’s bands by rule and finds how far the bending reaches, splits the level in two under light, reads a film’s gap and its kind from a straightened absorption edge, and times a pulse of carriers as it drifts and spreads. Then it builds a voltage that ignores warmth and a thermometer from the same parts, finds a fault by scanning a spot of light across a working chip, and reads how the carriers lie with depth by stripping a layer at a time.</p>
+  <p class="gesture" data-pid="4d5bc6">Draw the bands first: one level where nothing flows, bends only where charge sits, and a split where light or a push keeps the crowd out of balance. Then probe: put light, carriers or warmth in at one place and read what comes out at another, by its delay, its spread, its loss or its change.</p>
+</header>
+
+<section class="class step" data-step="39phys21">
+  <h2 class="sthead"><span class="stno">39phys21</span>Bands Drawn by Rule</h2>
+  <p data-pid="a06379">Sarah draws the bands of 39phys5’s junction, n-type and p-type silicon with 10¹⁶ dopants per cm³ on each side. Far from the join each side looks like its own crystal: μ near the upper edge on the n side and near the lower edge on the p side (39chem2). Near the join the carriers have spilled across and left a layer emptied of them, holding only the fixed charge of the dopants.</p>
+  <p data-pid="dd7fdd">From here on, the <i>free level</i> is the energy of an electron at rest just outside the material, and a material’s <i>edge depth</i> is how far its upper band edge lies below the free level. Where nothing flows, μ is one level throughout (39chem2); the free level runs without a break, since a jump would need an endless field; so the edges follow the free level, and they bend only where charge sits. In the emptied layer the charge per volume is even, so by 33l’s potentials the voltage there is a parabola.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s emptied layer">
+V^{\prime\prime} = -\tfrac{qN}{\varepsilon} \text{ on the n side} @@ even charge: a parabola (33l)
+\text{drop across a side of width } x:\ \tfrac{qNx^2}{2\varepsilon} @@ the field grows straight from the edge
+V_{bi} = 2 \cdot \tfrac{qN}{2\varepsilon}\big(\tfrac W2\big)^2 = \tfrac{qNW^2}{4\varepsilon} @@ equal doping, equal halves
+W = \sqrt{4\varepsilon V_{bi}/qN} \approx 0.43\ \mu\text{m} @@ ε = 11.7ε₀, V_bi = 0.71 V (39phys5)
+\htmlClass{new}{\text{peak field} \approx 3.3 \times 10^{6} \text{ V/m}} @@ at the join
+  </pre>
+  <p data-pid="82d590">Band-drawing technique: <b>to draw the bands of joined materials, hold μ level where no current flows, keep the free level unbroken so that each band edge stays its own depth below it, and bend the edges only where charge sits; across a layer emptied to its fixed dopants the bending is a parabola, and the layer’s width grows as the square root of the voltage across it over the doping.</b> Where two different materials meet, the edges jump at the join by the difference of their edge depths: that jump, the offset, is what traps carriers in the thin layers of a laser or a fast transistor, though measured offsets often differ from the rule by a tenth of an electron volt.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·phys2.1.1</span><span class="ph understand">understand</span>What does the band-drawing technique say, and why do the band edges bend only where charge sits?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39phys22">
+  <h2 class="sthead"><span class="stno">39phys22</span>Two Levels Under Light</h2>
+  <p data-pid="e969c9">Evita’s solar cell is p-type silicon with 10¹⁶ acceptors per cm³. In the dark it holds 10⁴ free electrons per cm³ (39chem1). In sunlight, light makes electrons and holes as fast as they meet and recombine, and the free electrons hold at 10¹⁴ per cm³, while the holes barely change. The product np is no longer nᵢ².</p>
+  <p data-pid="bf7ba8">Electrons settle among themselves far faster than they cross the gap to holes. So from here on, under light or a push, the electrons have a level of their own, μₙ, and the holes theirs, μₚ, each found from its own count by 39chem2’s one-level technique.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s cell in sunlight">
+n = 10^{14},\ \ p \approx 10^{16} @@ light adds electrons; holes barely change
+np = n_i^2\,e^{(\mu_n - \mu_p)/kT} @@ the two levels’ counts multiplied (39chem1)
+\mu_n - \mu_p = kT \ln \tfrac{10^{30}}{10^{20}} = 0.0259 \ln 10^{10} @@ 
+\htmlClass{new}{\mu_n - \mu_p \approx 0.60 \text{ eV}} @@ the cell gives about 0.6 V
+  </pre>
+  <p data-pid="0a1446">Split-level technique: <b>under light or a push, electrons and holes each settle to a level of their own; the product np is nᵢ² times e to the split over kT, and the split, in volts, is the most voltage a lit cell can give and the push across a junction pushed forward.</b></p>
+  <p data-pid="40caaa">The split cannot pass the bend the bands had in the dark, about 0.7 V for Evita’s cell (39phys5): at that push the bands lie flat and the layer that sorts electrons from holes is gone. From here on, the push that makes the bands lie flat is the <i>flat-band push</i>; brighter light brings the split closer to it, but never past.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·phys2.2.1</span><span class="ph understand">understand</span>What does the split-level technique say, and why can a lit cell never give more than the flat-band push?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39phys23">
+  <h2 class="sthead"><span class="stno">39phys23</span>The Gap From a Straightened Edge</h2>
+  <p data-pid="7c91c7">Claire measures how strongly a thin film of gallium arsenide takes in light at photon energies E just above its gap. Light falls by equal factors through equal thicknesses (17), and α is the rate: the share taken in per length. Near the edge, the number of pairs of levels that light of energy E can join grows as the square root of E − E_g when the lowest empty level sits right above the highest full one, a direct gap; this is taken from the measured shape of the bands.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>E, eV</th><th>(αE)², in (10⁴ eV/cm)²</th><th>(αE)^½, in (10⁴ eV/cm)^½</th></tr>
+    <tr><th>1.50</th><td>0.8</td><td>0.95</td></tr>
+    <tr><th>1.60</th><td>1.8</td><td>1.16</td></tr>
+    <tr><th>1.70</th><td>2.8</td><td>1.29</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s film">
+(\alpha E)^2 = c\,(E - E_g) @@ a direct gap: a straight line
+\tfrac{1.8 - 0.8}{0.1} = \tfrac{2.8 - 1.8}{0.1} = 10 @@ equal steps: straight
+E_g = 1.50 - \tfrac{0.8}{10} = 1.42 \text{ eV} @@ where the line meets the axis
+\htmlClass{new}{\text{the root column bends: the gap is direct}} @@ its steps 0.21, then 0.13
+  </pre>
+  <p data-pid="f52b46">Straightened-edge technique: <b>plot (αE)² and (αE)^½ against the photon energy E; the one that is straight just above the edge tells the kind of gap, the square for a direct gap and the root for an indirect one, and its line meets the axis at the gap.</b> In an indirect gap the lowest empty level sits at a different wave along the crystal from the highest full one, light carries almost none of that wave, and a shake of the crystal must take it up, so taking in starts weakly and grows as (E − E_g)². Silicon’s gap is of that kind.</p>
+  <p data-pid="e0a3dc">Heavy doping moves the edge. When donors fill the bottom of the upper band with electrons, light can only lift electrons to the levels above the filled part, so the straight line meets the axis above the true gap, by about the depth of the filling. A gap read from a heavily doped film is the gap plus that filling.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·phys2.3.1</span><span class="ph understand">understand</span>What does the straightened-edge technique say, and how does the power that gives a straight line tell a direct gap from an indirect one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39phys24">
+  <h2 class="sthead"><span class="stno">39phys24</span>A Pulse That Drifts and Spreads</h2>
+  <p data-pid="a70f20">Terry sets up a bar of n-type silicon with a steady field of 20 V/cm along it. A short flash at one contact puts in a pulse of holes, and a probe 0.5 cm downstream picks them up as a bump of voltage. The bump arrives 50 μs later, with a spread in time of 3.6 μs.</p>
+  <p data-pid="d28abd">From here on, u is 39chem7’s drift freedom, there called μ, renamed so as not to clash with the level μ. By 33chem1’s drift-spread technique the holes ride the field at v = uE while spreading as √(2Dt), and they meet electrons and are lost at a steady rate, so the bump’s area falls by equal factors with time.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s bar">
+v = \tfrac{0.5 \text{ cm}}{50\ \mu\text{s}} = 10^4 \text{ cm/s} @@ the delay
+u = \tfrac{v}{E} = \tfrac{10^4}{20} = 500 \text{ cm}^2/\text{V s} @@ drift freedom of holes
+\sigma_x = v\,\sigma_t = 10^4 \times 3.6\ \mu\text{s} = 0.036 \text{ cm} @@ the spread in time, made a length
+D = \tfrac{\sigma_x^2}{2t} = \tfrac{0.036^2}{2 \times 50 \times 10^{-6}} \approx 13 \text{ cm}^2/\text{s} @@ the spreading bell (33b3)
+\htmlClass{new}{\tfrac{kT}{q}\,u = 0.0259 \times 500 \approx 13} @@ the same: drift and spread tied (33chem1)
+  </pre>
+  <p data-pid="bf0473">Drifting-pulse technique: <b>put a short pulse of carriers into a bar with a steady field and record it downstream; the delay gives the drift speed and so the drift freedom, the spread of the bump gives the spreading constant, and the loss of its area between two delays gives the carriers’ lifetime.</b></p>
+  <p data-pid="748cbd">Terry halves the field: the bump arrives at 100 μs with 0.61 of its area at 50 μs. The extra 50 μs cost a factor e^(−50/τ) = 0.61, so the lifetime τ is about 100 μs.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·phys2.4.1</span><span class="ph understand">understand</span>What does the drifting-pulse technique say, and which feature of the bump gives each of the three properties of the carriers?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39phys25">
+  <h2 class="sthead"><span class="stno">39phys25</span>A Voltage That Ignores the Warmth</h2>
+  <p data-pid="0d2ab0">Claire’s phone needs a voltage that stays put however warm its chip runs, and a reading of how warm it is. Both come from junctions. At a steady current a junction’s voltage falls as it warms, since its backward current Iₛ grows with nᵢ² (39chem1), and nᵢ² grows as e^(−E_g/kT).</p>
+  <pre class="lines" data-k="ember" data-label="this page: one junction against warmth">
+I = C\,e^{-E_g/kT}\,e^{qV/kT} @@ Iₛ as nᵢ², and the decade law (39phys7)
+V = \tfrac{E_g}{q} - \tfrac{kT}{q}\ln\tfrac{C}{I} @@ solved for V: straight in T
+0.65 \text{ V at } 300 \text{ K, heading to } 1.2 \text{ V at } 0 \text{ K} @@ slope about −1.8 mV/K
+\Delta V = \tfrac{kT}{q}\ln 8 = 53.9 \text{ mV at } 300 \text{ K} @@ two junctions, 8 times the current per area
+\Delta V \text{ rises } 0.18 \text{ mV/K} @@ in proportion to the absolute warmth
+\htmlClass{new}{V + 10.2\,\Delta V \approx 0.65 + 0.55 = 1.2 \text{ V}} @@ the two slopes cancel
+  </pre>
+  <p data-pid="5e749c">The line heads for about 1.2 V, a little above the room-warmth gap of 1.12 eV, because the gap itself narrows slightly as the crystal warms. Warmth-cancel technique: <b>a junction’s voltage at a steady current falls in a nearly straight line with warmth, toward the gap voltage, about 1.2 V for silicon, while the difference of two junctions run at a fixed ratio of current per area rises in proportion to the absolute warmth; add the right multiple of the difference to one junction’s voltage and the sum stays near the gap voltage at every warmth, and the difference alone reads the warmth.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: the difference as a thermometer">
+T = \tfrac{q\,\Delta V}{k \ln 8} = \tfrac{\Delta V}{0.179 \text{ mV/K}} @@ 
+53.9 \text{ mV} \to 300 \text{ K},\ \ 64.6 \text{ mV} \to 360 \text{ K} @@ the chip is warm
+\htmlClass{new}{\text{no unknown } I_s \text{ is left in the reading}} @@ it cancels in the difference
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·phys2.5.1</span><span class="ph understand">understand</span>What does the warmth-cancel technique say, and why does the difference of two junctions read warmth when one junction alone cannot?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39phys26">
+  <h2 class="sthead"><span class="stno">39phys26</span>A Fault Found by a Scanned Spot</h2>
+  <p data-pid="06b274">Jean has a chip that fails. She sets it working in its socket, scans a small spot of laser light across it, and maps the current that flows at its pins for each place of the spot. Light above the gap makes pairs of electrons and holes; pairs made near a junction are swept across by its field and counted, and pairs made far away recombine first. The junctions light up on her map, and a damaged one stands out.</p>
+  <p data-pid="056b98">From here on, the <i>reach</i> L of a carrier is how far it wanders before it recombines. Carriers spreading with constant D and lost at rate 1/τ obey D n″ = n/τ, a model statement of 24h, so the count falls as e^(−x/L) away from where they are made, with L = √(Dτ); the current collected from a spot falls the same way with its distance from the junction.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s line scan">
+I(x) = I_0\,e^{-x/L} @@ collected from a spot x from the junction
+100,\ 37,\ 13.5,\ 5 \text{ nA at } 0, 10, 20, 30\ \mu\text{m} @@ Jean’s readings
+\ln I \text{ falls by 1 each } 10\ \mu\text{m}:\ L = 10\ \mu\text{m} @@ straight on log paper (17)
+\htmlClass{new}{\tau = \tfrac{L^2}{D} = \tfrac{10^{-6}}{13} \text{ s} \approx 77 \text{ ns}} @@ D from 39phys24
+  </pre>
+  <p data-pid="518c08">Scanned-spot technique: <b>scan a small spot of light over a working chip and map what it changes at the pins; light above the gap makes carriers that junctions collect, so junctions and their faults light up, and the fall of the collected current with distance from a junction gives the carriers’ reach; light below the gap only warms, so a map of the change in supply current shows hidden shorts and poor joints.</b></p>
+  <p data-pid="7ebe2a">Light below the gap passes through silicon (39phys2), so it can reach the circuit from the back of the chip, through the crystal. The same spot can also nudge the timing of a working gate and show which path is only just fast enough, and gates that switch give off faint light of their own, which a timed counter of photons catches, gate by gate.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·phys2.6.1</span><span class="ph understand">understand</span>What does the scanned-spot technique say, and why does light above the gap show junctions while light below it shows shorts?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39phys27">
+  <h2 class="sthead"><span class="stno">39phys27</span>A Profile by Stripping Layers</h2>
+  <p data-pid="877c95">Mike checks a shallow doped layer at a wafer’s surface. With a current I through the layer and a field B square to it, the sideways push of 28phys21 piles carriers on one edge until a voltage V_H across it balances the push (17meas81). The four edge contacts of 32comp56 give the sheet conductance G_s, one over the sheet resistance. But the layer’s carriers change with depth, and one reading of each mixes them all.</p>
+  <p data-pid="c86eda">For one even layer of thickness t, V_H = IB/(qnt) and G_s = qnut. Layers side by side add their conductances, and in a weak field their Hall readings add as qnu²t. So two sums can be read, and a thin slice of known thickness d can be taken off, by growing an oxide that uses up a few nanometres of silicon and dissolving it, and both read again: the differences of the running totals (22) belong to the slice alone.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one slice of Mike’s layer">
+S_1 = G_s = q\textstyle\sum n\,u\,t @@ the sheet conductance (32comp56)
+S_2 = G_s^2\,\tfrac{V_H}{IB} = q\textstyle\sum n\,u^2\,t @@ one even layer: (qnut)²/(qnt)
+\Delta S_1 = q\,n\,u\,d,\ \ \Delta S_2 = q\,n\,u^2\,d @@ strip a slice d thick
+u = \tfrac{\Delta S_2}{\Delta S_1},\ \ n = \tfrac{\Delta S_1^2}{q\,d\,\Delta S_2} @@ solve for the slice
+\htmlClass{new}{u = 100 \text{ cm}^2/\text{V s},\ n = 10^{19} \text{ per cm}^3} @@ ΔS₁ = 8 × 10⁻⁵ S, ΔS₂ = 8 × 10⁻³, d = 5 nm
+  </pre>
+  <p data-pid="3d9e67">Strip-and-measure technique: <b>read a layer’s sheet conductance and its Hall reading, strip a thin slice of known thickness, and read again; the changes in G_s and in G_s² times the Hall reading belong to the slice alone, their ratio gives its drift freedom, and the first squared over the second, over the charge and the thickness, gives its carrier count; slice after slice, the carriers are profiled with depth.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·phys2.7.1</span><span class="ph understand">understand</span>What does the strip-and-measure technique say, and why do the differences of the two readings belong to the stripped slice alone?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39phys28">
+  <h2 class="sthead"><span class="stno">39phys28</span>Moves to Watch Out For</h2>
+  <p data-pid="bfc29d">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\mu \text{ bends with the bands}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; where no current flows μ is one level; the edges bend under it (39phys21)
+\text{more doping, a wider emptied layer}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the width goes as the square root of the voltage over the doping: more doping, thinner (39phys21)
+\text{a lit cell gives the whole gap as voltage}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the split stops short of the flat-band push (39phys22)
+\text{any straight stretch meets the axis at the gap}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the right power must be straight, and heavy doping moves the edge up (39phys23)
+\text{the bump’s spread gives the lifetime}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the spread gives the spreading constant; the lost area gives the lifetime (39phys24)
+\text{one Hall reading gives the profile}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a profile needs a slice stripped between readings, and differences (39phys27)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·phys2.8.1</span><span class="ph understand">understand</span>Which move above mixes up what the spread of a drifting pulse measures, and which feature of the pulse measures the lifetime instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">39·phys2.9.1</span><span class="tagq">do</span>Draw the bands of a junction whose two sides are doped unequally, and find which side the emptied layer reaches further into and why.</div>
+  <div class="chq"><span class="chid">39·phys2.9.2</span><span class="tagq">make</span>Make a warmth-free voltage on paper from two junctions: choose a ratio of current per area, find the multiple of the difference that cancels the slope, and say what the sum comes to.</div>
+  <div class="chq"><span class="chid">39·phys2.9.3</span><span class="tagq">converse</span>A straight root plot points to an indirect gap. Turn it round: must a material with an indirect gap give a straight root plot just above its edge? Say what else could bend it.</div>
+  <div class="chq"><span class="chid">39·phys2.9.4</span><span class="tagq">edge</span>What happens to the drifting-pulse readings when the field is so weak that the bump spreads about as far as it drifts before it arrives?</div>
+  <div class="chq"><span class="chid">39·phys2.9.5</span><span class="tagq">open</span>In the newest chips some layers are only a few atoms thick, where a band is barely a band. How far the rules for drawing bands carry into such layers is still being worked out. Say which rules of this page you would still trust there, and what you would measure to decide.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r39math.html">← 39·math · how many words can a machine or an orbit spell?</a><a href="r39concl.html">39·∎ · a machine made of switches →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="beec70">The free level is the <b>vacuum level</b>, a material’s edge depth its <b>electron affinity</b>, and μ the <b>Fermi level</b>; a picture of the edges through a junction is a <b>band diagram</b>, the bending is <b>band bending</b>, and the emptied layer is the <b>depletion region</b>, of <b>depletion width</b> W. The jump at a join of two materials is the <b>band offset</b>, and the edge-depth rule for it is <b>Anderson’s rule</b>. The two levels under light are <b>quasi Fermi levels</b>, once called the <b>imref</b>; their split sets the <b>open-circuit voltage</b>, and the flat-band push is the <b>flat band potential</b>. The straightened edge is the <b>Tauc plot</b>, across <b>direct and indirect band gaps</b>, and the edge moved up by filling is the <b>Burstein and Moss shift</b>. The drifting pulse is the <b>Haynes and Shockley experiment</b>; drift freedom is <b>mobility</b>, the spreading constant the <b>diffusion coefficient</b>, their tie the <b>Einstein relation</b>, the reach the <b>diffusion length</b>, and the lifetime the <b>carrier lifetime</b>. The warmth-cancel circuit is a <b>bandgap voltage reference</b>, and the difference that reads warmth is <b>proportional to absolute temperature</b>, the <b>silicon bandgap temperature sensor</b>. The scanned spot gives <b>optical beam induced current</b>; reading the supply instead is <b>light induced voltage alteration</b>, warming by light below the gap is <b>thermal laser stimulation</b>, nudging timing is <b>laser assisted device alteration</b>, and the faint light of switching gates is caught by <b>time resolved photon emission</b>, all tools of <b>semiconductor fault diagnostics</b>, with <b>charge induced voltage alteration</b> the same idea with a beam of electrons. Stripping and reading is <b>differential Hall effect metrology</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="826fd5">Edwin Hall found the sideways voltage in 1879. Richard Haynes and William Shockley timed a drifting pulse of carriers in germanium in 1949, and Shockley introduced the two levels under a push about then. Albert Einstein tied drift to spread in 1905. Elias Burstein and Trevor Moss explained the moved edge in 1954. R. L. Anderson gave the rule for offsets in 1962. Jan Tauc and colleagues straightened the edge of amorphous germanium in 1966. Robert Widlar built a bandgap reference in 1971, and Paul Brokaw a simpler one in 1974. Mapping chips by a scanned spot of light grew from the 1960s, and the methods that read the supply or warm the metal came in the 1990s. Stripping and reading slice by slice is old; its automatic form is from the 2000s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

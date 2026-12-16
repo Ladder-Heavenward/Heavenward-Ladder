@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·stat · What Do the Links in a Network Say?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42phys2.html">← 42·phys2 how do many small magnets settle together?</a><a href="r42concl.html">next: 42·∎ counting alone says how things connect →</a></p>
+  <div class="tags"><span class="tag vcls">describing data</span><span class="tag stat">42·stat · statistics</span></div>
+  <h1>What Do the Links in a Network Say?</h1>
+  <p data-pid="7e2bf8">What do the links in a network say? A map of air routes, a website’s links, a class’s friendships or a field’s papers and their references is a graph (42a1), and a count read off it means little alone. This page sets each count against copies of the network shuffled so that every dot keeps its count of links. It asks whether the well linked join one another, which small wiring patterns are too common for chance, which groups have their own chances of linking, and how a whole network can be weighted by its counts. It cleans a noisy picture with the same weights, removes dots until a network falls apart, maps a field by the references its papers share, finds the spine of a field’s citations, and follows a rumour until it stops. It builds on 42a’s ends count and odd cycles, 42n1’s forward order, 42comp6’s networks, 31n1’s correlation, 30s1’s bell test, 30r1’s likelihood and 42phys’s arrows.</p>
+  <p class="gesture" data-pid="2632ff">Never read a network’s count alone. Make copies that keep what you do not want to test, every dot’s count of links, and scramble the rest; the count means something only by how far it stands from the copies. Then write down a chance for every network, and fit it, sample it or follow it forward in time.</p>
+</header>
+
+<section class="class step" data-step="42stat1">
+  <h2 class="sthead"><span class="stno">42stat1</span>Do the Well Linked Link to Each Other?</h2>
+  <p data-pid="c8700e">Terry has a map of air routes among five towns. A is a hub, linked to B, C and D; B and C are linked; D is linked to E. Each link has a count of links at each end: A has 3, B, C and D have 2, E has 1. Do the busy towns fly to busy towns, or to quiet ones?</p>
+  <p data-pid="df523c">List each route twice, once each way, as a pair: the count at the first end and the count at the second. Listing both ways makes the two lists alike, so neither end is favoured. Then take their correlation, the cosine of 31n1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s routes">
+(3,2),(3,2),(3,2),(2,2),(2,1) @@ each also listed backwards
+\text{average count at an end} = 2.2 @@ 22 ends over 10
+\textstyle\sum (x - 2.2)(y - 2.2) = -0.40 @@ 
+\textstyle\sum (x - 2.2)^2 = 3.6 @@ 
+\htmlClass{new}{r = -0.40/3.6 \approx -0.11} @@ busy towns lean to quiet ones
+  </pre>
+  <p data-pid="2db543">From here on, this correlation is the network’s <i>mixing score</i>. A star, one hub and its spokes, scores −1. Two closer readings follow the same idea. The share of possible links present among the dots with more than k links shows whether the best linked form a <i>top club</i>. A dense core whose members link to everyone, round a fringe that links only to the core, is 42comp65’s block pattern with one block of 0s.</p>
+  <p data-pid="c49df8">Mixing technique: <b>list each link both ways as the pair of link counts at its two ends and take the correlation of the pairs; above 0 the well linked join the well linked, below 0 they join the poorly linked; and read the score, like the share of links among the best linked, against copies that keep every dot’s count (footing 2), since chance alone pushes some networks below 0.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·stat.1.1</span><span class="ph understand">understand</span>Why is each link listed both ways before the correlation of the counts at its ends is taken, and what does the sign of the result say?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42stat2">
+  <h2 class="sthead"><span class="stno">42stat2</span>Copies That Keep Every Count</h2>
+  <p data-pid="f3bd83">Claire has the friendships of a school as a graph and finds that the best linked pupils are linked among themselves more often than the others. But a pupil with many friends is likely to be the friend of another such pupil by chance alone. She needs copies of her network that keep each pupil’s count of friends and scramble everything else.</p>
+  <p data-pid="25b9f6">Take two links at random, a to b and c to d, and swap their ends: a to d and c to b. Every dot keeps its count. Skip the swap if it would make a dot link to itself or two links join the same pair. Swap many times, about ten times the number of links, and the result is a fair copy.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one swap">
+a - b,\ c - d \to a - d,\ c - b @@ counts unchanged
+\text{measure on } 1000 \text{ copies: average } 0.21,\ \text{spread } 0.03 @@ Claire’s top-club share
+\text{her school: } 0.30 @@ 
+\htmlClass{new}{z = \tfrac{0.30 - 0.21}{0.03} = 3} @@ far from the copies (30s1)
+  </pre>
+  <p data-pid="5223bf">From here on, these are <i>count-keeping copies</i>. 42comp63 used a formula for the same idea: ends joined at random, so two dots with d₁ and d₂ links are joined with chance about d₁d₂/2m. That is no chance at all once d₁d₂ passes 2m, and in a network of m links a dot with more than about √(2m) links breaks it. With such hubs the formula and the copies disagree, and the copies are the fair test. A softer model gives each pair its own chance, fitted so that every dot has its count on average.</p>
+  <p data-pid="14642e">Count-keeping technique: <b>judge any measure of a network against copies made by repeatedly swapping the ends of two random links, skipping swaps that make a self-link or a repeated link, so that every dot keeps its count; report how many spreads the seen value lies from the copies’ average.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·stat.2.1</span><span class="ph understand">understand</span>Why must a network’s measures be judged against copies that keep every dot’s count of links, and how is such a copy made?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42stat3">
+  <h2 class="sthead"><span class="stno">42stat3</span>Small Wiring Patterns Against Chance</h2>
+  <p data-pid="659595">Sarah has the one-way links among the pages of a large website: page a links to page b. She looks at every three pages joined by links and sorts them by the pattern of the links. One pattern catches her eye: a links to b, b links to c, and a also links straight to c.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one pattern">
+a \to b,\ b \to c,\ a \to c @@ a shortcut beside a two-step route
+\text{seen: } 40 @@ 
+\text{count-keeping copies: average } 12,\ \text{spread } 4 @@ keeping counts in and out
+\htmlClass{new}{z = \tfrac{40 - 12}{4} = 7} @@ far more than chance
+  </pre>
+  <p data-pid="b89726">From here on, a <i>wiring pattern</i> is a shape of links among a few dots, counted wherever it appears. Among three dots joined by one-way links there are 13 patterns, and among four, 199. For one-way links the copies keep each dot’s count of links in and of links out, swapping heads of two links.</p>
+  <p data-pid="fe008e">Wiring-pattern technique: <b>count each small wiring pattern in the network, count it again in many count-keeping copies, and report for each pattern how many spreads its seen count lies above or below the copies’ average; the patterns far above are the network’s building blocks, and the list of all the scores is a profile that compares networks of different sizes.</b> A pattern scores high only against a fair copy: against copies that did not keep the counts, almost any pattern among busy dots would look rare.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·stat.3.1</span><span class="ph understand">understand</span>Why is a small wiring pattern counted in copies of the network before its seen count is called surprising?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42stat4">
+  <h2 class="sthead"><span class="stno">42stat4</span>Groups With Their Own Link Chances</h2>
+  <p data-pid="b5ee2a">Evita has the friendships among six new pupils who come from two old schools. Pupils 1, 2 and 3 are all friends, pupils 4, 5 and 6 are all friends, and 3 is a friend of 4. She guesses that each pair inside an old school is friends with one chance and each pair across with another, every pair on its own.</p>
+  <p data-pid="c28d58">For a grouping, the likelihood is the product over pairs of the chance of what was seen (30r1). Its best chances are the shares: links inside over pairs inside, links across over pairs across. Then compare groupings by their best log-likelihood.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two groupings">
+\{1,2,3\},\{4,5,6\}:\ \text{inside } 6/6,\ \text{across } 1/9 @@ 
+\ell = 0 + \ln \tfrac19 + 8 \ln \tfrac89 \approx -3.14 @@ 
+\{1,2,4\},\{3,5,6\}:\ \text{inside } 2/6,\ \text{across } 5/9 @@ 
+\ell = 2\ln\tfrac13 + 4\ln\tfrac23 + 5\ln\tfrac59 + 4\ln\tfrac49 @@ 
+\approx -3.82 - 6.18 = -10.0 @@ 
+\htmlClass{new}{\text{the old schools fit far better}} @@ 
+  </pre>
+  <p data-pid="e65812">From here on, this is a <i>group-chance model</i>: each dot belongs to a group, and each pair of groups has its own chance of a link. The search moves one dot at a time to the group that raises the log-likelihood most, as in 42comp62. Unlike 42comp63’s score, it finds groups that link mostly across as readily as groups that link inside. Real networks have hubs inside groups, so a fairer version also lets each dot carry its own count.</p>
+  <p data-pid="aa25b2">Group-chance technique: <b>give each dot a group and each pair of groups its own chance of a link, every pair independent; for a grouping, the best chances are the shares of pairs linked, and the grouping is found by moving dots to raise the log-likelihood.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·stat.4.1</span><span class="ph understand">understand</span>How is a grouping of a network scored when each pair of groups has its own chance of a link, and why can the model find groups that link mostly across?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42stat5">
+  <h2 class="sthead"><span class="stno">42stat5</span>Weighting Whole Networks by Their Counts</h2>
+  <p data-pid="50c927">Jean has the friendships of a class of 30: 435 pairs, 87 of them friends, and many more triangles of three friends than independent pairs would give. She wants a chance for every possible network that matches both counts on average.</p>
+  <p data-pid="6a7980">Weight each network G by e^(θ_L L(G) + θ_T T(G)), where L is its count of links and T its count of triangles, and divide by the total of the weights. This is 42phys1’s arrows again: each pair is an arrow, link or no link, and the weights are 30phys1’s shares, the most spread-out chances that give the chosen average counts.</p>
+  <pre class="lines" data-k="ember" data-label="this page: links alone first">
+\theta_T = 0:\ \text{each pair on its own} @@ 
+\text{chance} = \tfrac{e^{\theta_L}}{1 + e^{\theta_L}} = \tfrac{87}{435} = 0.2 @@ fit to the share
+\htmlClass{new}{\theta_L = \ln \tfrac{0.2}{0.8} \approx -1.39} @@ 
+\theta_T > 0:\ \text{pairs no longer independent} @@ a triangle lifts its third link
+  </pre>
+  <p data-pid="31a493">From here on, this is a <i>count-weight model</i>. With θ_T above 0 the total of the weights cannot be summed over all 2⁴³⁵ networks. It is fitted by drawing networks one pair at a time (30stat252): turn each pair on or off with its chance given the rest, and move θ until the drawn networks’ average counts match the seen ones. Too large a θ_T piles almost all the chance on the empty or the full network, so a triangle count is usually weighted down as it grows.</p>
+  <p data-pid="db3cd7">Count-weight technique: <b>give each possible network a weight e to the power of a sum of chosen counts, such as links and triangles, each times its own θ; these are the most spread-out chances that fix the counts’ averages, they reduce to independent pairs when only links are counted, and they are fitted by drawing networks one pair at a time until the drawn averages match the seen counts.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·stat.5.1</span><span class="ph understand">understand</span>What chance does a count-weight model give a network, and why does it reduce to independent pairs when only links are counted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42stat6">
+  <h2 class="sthead"><span class="stno">42stat6</span>Cleaning a Noisy Picture</h2>
+  <p data-pid="5b7535">Claire scans a black-and-white drawing, and the scanner flips each dot, a pixel, with chance 0.1. Neighbouring pixels of a drawing usually agree, so a white speck in a black region is likely noise.</p>
+  <p data-pid="a6d031">Write each true pixel as x = +1 (black) or −1 (white) and each seen one as y. Weight each true picture by e^(β Σ x_i x_j + η Σ x_i y_i), the first sum over neighbouring pairs, the second over pixels. The first term is 42phys1’s agreement; the second leans each pixel toward what was seen, with η = ½ ln((1 − q)/q) for a flip chance q.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one speck">
+\eta = \tfrac12 \ln 9 \approx 1.10 @@ q = 0.1
+\text{seen white, four black neighbours},\ \beta = 1 @@ 
+\beta \cdot 4 + \eta \cdot (-1) = 2.90 > 0 @@ its field
+\htmlClass{new}{x \to +1:\ \text{the speck is cleaned}} @@ downhill update (42phys5)
+  </pre>
+  <p data-pid="e97204">From here on, a <i>neighbour law</i> is a chance law on the pixels in which each pixel, given all the others, depends only on its neighbours. Every law with all chances above 0 that is a neighbour law can be written as a product of factors, each on a set of pixels that are all neighbours of one another, and every such product is a neighbour law. Updating one pixel at a time to its likelier value never lowers the chance of the whole picture (42phys5).</p>
+  <p data-pid="d3bdab">Neighbour-law technique: <b>a chance law with every chance above 0, in which each part given all the others depends only on its neighbours, is exactly a product of factors on sets of mutual neighbours; to clean a noisy picture, weight it by agreement between neighbours and agreement with what was seen, and set each pixel in turn to its likelier value given its neighbours and its reading.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·stat.6.1</span><span class="ph understand">understand</span>What makes a chance law on a grid a neighbour law, and how is a noisy picture cleaned with one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42stat7">
+  <h2 class="sthead"><span class="stno">42stat7</span>How Much Removal a Network Survives</h2>
+  <p data-pid="a9cfcf">Randy has a map of flight routes among many airports. Some airports close at random, on a day of fog. Or the busiest few close. He tracks the largest piece of the network still joined, and asks what share of airports can close before it falls apart.</p>
+  <p data-pid="c0ba6c">Follow a link to a dot. A dot with d links is reached by d of the links’ ends, so the dot reached has on average ⟨d²⟩/⟨d⟩ links, one of which was used to arrive. Leaving it, the walk branches like 30phys52’s loopless tree: the joined piece is endless exactly when each step opens on average more than one new link (30i4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the branching count">
+\kappa = \tfrac{\langle d^2 \rangle}{\langle d \rangle} @@ links at a dot reached by a link
+\text{a large piece} \iff \kappa - 1 > 1 @@ more than one new link a step
+\text{a share } f \text{ closed}:\ (1 - f)(\kappa - 1) > 1 @@ each new link survives
+\htmlClass{new}{f_c = 1 - \tfrac{1}{\kappa - 1}} @@ the share that breaks it
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: two networks, average four links each">
+\text{every airport four links}:\ \kappa = 4,\ f_c = \tfrac23 @@ 
+\text{a few hubs}:\ \langle d^2 \rangle = 160,\ \kappa = 40 @@ 
+\htmlClass{new}{f_c = 1 - \tfrac{1}{39} \approx 0.97} @@ hard to break at random
+  </pre>
+  <p data-pid="3cb51f">From here on, f_c is the network’s <i>breaking share</i>. Hubs make ⟨d²⟩ large, so a network with hubs survives random closing almost to the end. But closing the busiest first takes most of ⟨d²⟩ away at once, and the same network falls apart after a small share. Breaking-share technique: <b>a network whose links are otherwise random keeps a large joined piece exactly when κ = ⟨d²⟩/⟨d⟩ is above 2; closing a random share f of dots breaks it at f_c = 1 − 1/(κ − 1), so hubs make it hard to break at random, while closing the best linked first lowers κ fast and breaks it soon.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·stat.7.1</span><span class="ph understand">understand</span>Why does a network with hubs survive the random removal of most of its dots, and why does removing the best linked first break it so soon?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42stat8">
+  <h2 class="sthead"><span class="stno">42stat8</span>Papers That Share References</h2>
+  <p data-pid="7827b7">Claire has three papers and the four older works they cite, as a grid A with a row for each paper and a column for each work: 1 if the paper cites the work. Paper 1 cites works 1 and 2, paper 2 cites works 1, 2 and 3, and paper 3 cites works 3 and 4.</p>
+<div class="eqline c6" data-tex="A = \begin{pmatrix} 1 &amp; 1 &amp; 0 &amp; 0 \\ 1 &amp; 1 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1 &amp; 1 \end{pmatrix}"></div>
+  <p data-pid="b76acd">The entry in row i and column j of AAᵀ is the sum over works of A(i, w)A(j, w): the works that papers i and j both cite. The entry of AᵀA is the papers that cite both works (27d).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s two grids">
+AA^T = \begin{pmatrix} 2 & 2 & 0 \\ 2 & 3 & 1 \\ 0 & 1 & 2 \end{pmatrix} @@ shared references
+\text{papers 1 and 2}:\ \tfrac{2}{\sqrt{2 \cdot 3}} \approx 0.82 @@ scaled as a cosine (31n1)
+\htmlClass{new}{(A^TA)_{12} = 2} @@ works 1 and 2 cited together twice
+  </pre>
+  <p data-pid="1634b9">From here on, AAᵀ is the <i>shared-reference grid</i> and AᵀA the <i>cited-together grid</i>. The first is fixed once the papers are written; the second grows as later papers cite, so it follows how a field reads its past. Scaled as cosines, either can be grouped by 42comp6’s methods to draw a map of a field. Two works cited in the same sentence can be counted as closer than two cited pages apart.</p>
+  <p data-pid="a92a02">Shared-reference technique: <b>from the grid of papers by the works they cite, AAᵀ counts the references each pair of papers shares and AᵀA counts the papers citing each pair of works; scale each count by the square root of the two diagonal entries, as a cosine, and group the papers or the works by these closeness scores.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·stat.8.1</span><span class="ph understand">understand</span>What do the products of a paper-by-reference grid with its transpose, in the two orders, count, and why does one of them change over time while the other does not?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42stat9">
+  <h2 class="sthead"><span class="stno">42stat9</span>The Spine of a Field</h2>
+  <p data-pid="f341e5">Jean has seven papers in a small field and which earlier ones each builds on. She draws a one-way link from each earlier paper to each later one that cites it, so ideas flow along the links and no cycle is possible. Papers a and b start it; f and g are the latest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s links">
+a \to c,\ b \to c,\ c \to d,\ c \to e @@ 
+d \to f,\ e \to f,\ e \to g @@ 
+  </pre>
+  <p data-pid="b8797a">For each link u to v, count the routes from a starting paper to a latest paper that use it. That is the routes from a start into u times the routes from v out to an end. Count the first in forward order (42n1), each paper adding up its senders’ counts; count the second backwards.</p>
+  <pre class="lines" data-k="ember" data-label="this page: routes in and out">
+\text{in}:\ a\,1,\ b\,1,\ c\,2,\ d\,2,\ e\,2,\ f\,4,\ g\,2 @@ forward pass
+\text{out}:\ f\,1,\ g\,1,\ d\,1,\ e\,2,\ c\,3,\ a\,3,\ b\,3 @@ backward pass
+c \to e:\ 2 \times 2 = 4;\ \ c \to d:\ 2 \times 1 = 2 @@ 
+\htmlClass{new}{\text{spine}: a \text{ or } b \to c \to e \to f \text{ or } g} @@ heaviest links
+  </pre>
+  <p data-pid="c43d2c">From here on, a link’s <i>route count</i> is the number of start-to-end routes that use it. Main-route technique: <b>in a one-way network of citations with no cycle, a link u to v lies on (routes from a start to u) times (routes from v to an end) start-to-end routes, found by one forward and one backward pass in forward order; following the links with the largest route counts from the starts traces the field’s spine.</b> Ties, as here at both ends, are kept as branches of the spine.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·stat.9.1</span><span class="ph understand">understand</span>How is the number of start-to-end routes through a link found with two passes, and why is no cycle allowed in the network?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42stat10">
+  <h2 class="sthead"><span class="stno">42stat10</span>A Rumour Running Through a Crowd</h2>
+  <p data-pid="5320cc">Evita tells one friend a piece of news at a large school. Each pupil who is spreading it tells a random pupil. If that one has not heard, they start spreading too. If they have heard already, the spreader feels the news is old and stops.</p>
+  <p data-pid="159dfe">Write x for the share who have not heard, y for the share spreading, and the rest for those who have stopped. Each spreader meets someone who has not heard with chance x, and someone who has with chance 1 − x. Measure time so that each spreader makes one call a unit of time.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the shares">
+\dot x = -xy,\ \ \dot y = xy - y(1 - x) @@ dots: rates in time
+\tfrac{dy}{dx} = -1 + \tfrac{1 - x}{x} = \tfrac1x - 2 @@ divide
+y = \ln x - 2x + 2 @@ x = 1, y = 0 at the start
+y = 0 \text{ at the end}:\ x = e^{-2(1 - x)} @@ 
+\htmlClass{new}{x \approx 0.203} @@ about a fifth never hear
+  </pre>
+  <p data-pid="6c0d35">From here on, the <i>left-out share</i> is the share who never hear. It does not depend on the size of the school or on the speed of the calls, only on the rule that a spreader stops on meeting someone who knows. On a network instead of a well-mixed crowd, spreaders stop sooner among close friends who all know, and hubs carry the news further. Rumour technique: <b>with shares unaware, spreading and stopped, where each spreader recruits the unaware and stops on meeting anyone who knows, the share spreading as a function of the share unaware is y = ln x − 2x + 2, so the news stops leaving out the share x with x = e^(−2(1 − x)), about a fifth, whatever the size of the crowd.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·stat.10.1</span><span class="ph understand">understand</span>Why does a rumour that stops when its spreaders meet people who already know leave a fixed share unaware, whatever the size of the crowd?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42stat11">
+  <h2 class="sthead"><span class="stno">42stat11</span>Moves to Watch Out For</h2>
+  <p data-pid="a389f2">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the best linked link together, so they form a club}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; busy dots link by chance; judge against count-keeping copies (42stat2)
+\text{a pattern seen often, so a building block}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only its spreads above the copies’ count make it one (42stat3)
+\text{pair chance} = d_1 d_2 / 2m \text{ for every pair}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; past √(2m) links that is above 1; swap ends instead (42stat2)
+\text{a network with hubs breaks easily however dots are removed}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; at random it survives almost to the end; by rank it breaks soon (42stat7)
+\text{shared references grow as later papers cite}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; it is the cited-together grid that grows; shared references are fixed when written (42stat8)
+\text{every rumour reaches everyone in time}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; spreaders who stop on meeting those who know leave about a fifth out (42stat10)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·stat.11.1</span><span class="ph understand">understand</span>Which move above calls a count surprising without comparing it to copies, and what kind of copy would make the comparison fair?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·stat.12.1</span><span class="tagq">do</span>Draw a small network of your own, find its mixing score, then make one count-keeping swap and find the score again.</div>
+  <div class="chq"><span class="chid">42·stat.12.2</span><span class="tagq">make</span>Make a small one-way citation network with no cycle and two starts, count the routes through every link by the two passes, and draw its spine.</div>
+  <div class="chq"><span class="chid">42·stat.12.3</span><span class="tagq">converse</span>A product of factors on sets of mutual neighbours gives a neighbour law. Decide whether a neighbour law in which some arrangement is impossible must still be such a product, and say what goes wrong in the argument.</div>
+  <div class="chq"><span class="chid">42·stat.12.4</span><span class="tagq">edge</span>Find the breaking share of a network in which every dot has exactly two links, and say what the network looks like and why it breaks so easily.</div>
+  <div class="chq"><span class="chid">42·stat.12.5</span><span class="tagq">open</span>For a network with groups, nobody knows a fast method that always finds the grouping of the highest likelihood. Choose a small network, find the best grouping by hand, and say what makes the search hard as the network grows.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42phys2.html">← 42·phys2 · how do many small magnets settle together?</a><a href="r42concl.html">42·∎ · counting alone says how things connect →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="8418e2">The mixing score is <b>degree assortativity</b>, the <b>assortativity coefficient</b> of Newman; a network scoring above 0 is <b>assortative</b>, below 0 <b>disassortative</b>. The top club is the <b>rich club</b> and its share the <b>rich-club coefficient</b>; a core and fringe is <b>core and periphery structure</b>. Count-keeping copies come from <b>degree-preserving randomization</b> by <b>edge swaps</b>, a form of the <b>configuration model</b>; the pair chance d₁d₂/2m is the <b>Chung and Lu</b> model, its limit at √(2m) the <b>structural cut-off</b>, and the model with each pair its own fitted chance the <b>soft configuration model</b> or <b>maximum-entropy random graph model</b>. Wiring patterns are <b>network motifs</b> (counted in all their placements, <b>graphlets</b>), the shortcut beside a two-step route the <b>feed-forward loop</b>, and the list of scores a <b>significance profile</b>. The group-chance model is the <b>stochastic block model</b>, with each dot’s count added the <b>degree-corrected stochastic block model</b>. The count-weight model is an <b>exponential family random graph model</b> (ERGM, or p* model), and its piling onto empty or full networks <b>degeneracy</b>. A neighbour law is a <b>Markov random field</b>, its sets of mutual neighbours <b>cliques</b>, and the product form the <b>Hammersley and Clifford</b> result; the speck cleaning is <b>iterated conditional modes</b> on an <b>Ising</b> prior. The breaking share belongs to <b>network robustness</b> and <b>attack tolerance</b>; κ > 2 is the <b>Molloy and Reed criterion</b>, the large piece the <b>giant component</b>, and the closing of dots <b>site percolation</b>. Shared references are <b>bibliographic coupling</b>, cited together <b>co-citation</b>, the sentence-level weighting <b>co-citation proximity analysis</b>, and a group of journals citing one another to raise their counts a <b>citation cartel</b>. The route count is the <b>search path count</b> of <b>main path analysis</b> on a <b>citation graph</b>. The rumour is the <b>Maki and Thompson</b> model, a variant of the <b>Daley and Kendall</b> model of <b>rumor spread in social networks</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="934e67">Mark Newman defined the mixing score in 2002. Shi Zhou and Raúl Mondragón named the rich club in 2004, and Stephen Borgatti and Martin Everett formalised core and periphery in 1999. Sergei Maslov and Kim Sneppen used count-keeping swaps on networks in 2002, and Fan Chung and Linyuan Lu gave the pair chance model in 2002. Ron Milo, Uri Alon and colleagues introduced network motifs in 2002, and Nataša Pržulj graphlets in 2004. Paul Holland, Kathryn Laskey and Samuel Leinhardt proposed the stochastic block model in 1983, and Brian Karrer and Mark Newman the degree-corrected version in 2011. Ove Frank and David Strauss gave the triangle-weighted model in 1986. John Hammersley and Peter Clifford proved the product form in 1971, in a note long left unpublished; Julian Besag gave iterated conditional modes in 1986, and Stuart and Donald Geman cleaned pictures this way in 1984. Michael Molloy and Bruce Reed gave the criterion in 1995; Réka Albert, Hawoong Jeong and Albert-László Barabási compared random and ranked removal in 2000. Myer Kessler defined bibliographic coupling in 1963, and Henry Small and Irina Marshakova co-citation independently in 1973. Norman Hummon and Patrick Doreian introduced main path analysis in 1989. Daryl Daley and David Kendall proposed the rumour model in 1964, and Daniel Maki and Maynard Thompson the variant in 1973.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

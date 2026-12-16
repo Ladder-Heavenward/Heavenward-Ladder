@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>47·math2 · How Is a Group Built From Smaller Pieces?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r47math.html">← 47·math how do characters count symmetric things?</a><a href="r47phys2.html">next: 47·phys2 how do physicists count particles made and destroyed? →</a></p>
+  <div class="tags"><span class="tag vcls">algebra</span><span class="tag math">47·math2 · mathematics</span></div>
+  <h1>How Is a Group Built From Smaller Pieces?</h1>
+  <p data-pid="6100bf">How is a group built from smaller pieces? 47e cut every finite group into pieces that cannot be cut and found that the pieces do not fix the group: how they go together was left as a separate question. This page puts two groups together with one acting on the other; cuts a group by copies of two part-groups at once; counts how often two random members commute and shows it is never above five eighths unless all do; splits every member against a normal part-group and a largest prime-power part; makes three failures to commute cancel; and works with a group given only by letters and words, counting its members by a table of copies and rewriting its letters and words without changing it.</p>
+  <p class="gesture" data-pid="cf2f1a">Build, then count, then rewrite. A group is two smaller groups put together by an action, or more loosely by an extension; its members are counted by copies, by families and by tables of copies; and a group given by letters and words is changed by moves that keep the group, until two descriptions are seen to be one.</p>
+</header>
+
+<section class="class step" data-step="47math21">
+  <h2 class="sthead"><span class="stno">47math21</span>One Group Acting on Another</h2>
+  <p data-pid="0a864c">Jean’s square tile has eight symmetries (19f): four turns, which form a clock of 4, and four flips. Pick one flip f. Every symmetry is a turn followed by f or not, in exactly one way, and f turns the turns backwards: f r f⁻¹ = r⁻¹. Those two facts give the whole table of products.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the square from a clock of 4 and one flip">
+g = r^a f^b,\ \ 0 \le a \le 3,\ b \in \{0, 1\} @@ 4 · 2 = 8, each once
+f r^c = r^{-c} f @@ f r f⁻¹ = r⁻¹, and f undoes itself
+(r^a f^b)(r^c f^d) = r^{a + (-1)^b c} f^{b + d} @@ move f past r^c
+\htmlClass{new}{(r f)(r f) = r^{1 - 1} f^2 = e} @@ every r^a f is a flip
+  </pre>
+  <p data-pid="c830ca">From here on, H <i>acts on</i> a group N when each h in H gives a matching φ_h of N with itself that keeps products, with φ_{hh′} = φ_h φ_{h′}. The <i>acting build</i> N ⋊ H is the set of pairs (n, h), multiplied by (n, h)(n′, h′) = (n φ_h(n′), hh′). For the square, N is the clock of turns, H = {e, f}, and φ_f turns each turn backwards.</p>
+  <p data-pid="244fce">Acting-build technique: <b>the acting build of N and H is a group of |N||H| members, in which the pairs (n, e) form a normal part-group matching N and the pairs (e, h) a part-group matching H; and a group G with a normal part-group N and a part-group H that meet only in e, and give every member as nh, is the acting build of N and H with φ_h(n) = hnh⁻¹.</b> With every φ_h doing nothing it is the plain product of the two. So 47e4’s ℤ/6 and S₃, which share their pieces, are the plain product of clocks of 3 and 2 and the build in which the 2 turns the 3 backwards.</p>
+  <p data-pid="d42982">Not every group with a normal part-group is a build. In the clock ℤ/4, N = {0, 2} is normal with a quotient of 2 members, but the only member of order 2 is 2 itself, inside N, so no H of size 2 meets N only in 0. From here on, G is an <i>extension</i> of Q by N when N ◁ G and G/N matches Q (43·cb19); an extension that is an acting build <i>splits</i>. ℤ/4 is an extension of a clock of 2 by a clock of 2 that does not split; so is the group of eight quaternions ±1, ±i, ±j, ±k of 20j over the clock {±1}.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">47·math2.1.1</span><span class="ph understand">understand</span>How is a group built from two smaller ones with one acting on the other, and why is not every group with a normal part-group built that way?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="47math22">
+  <h2 class="sthead"><span class="stno">47math22</span>Copies From Both Sides</h2>
+  <p data-pid="8c978a">Joy picks a team of two from four friends; Sarah then picks hers. All that matters to them is how many the two teams share. The 24 shuffles of the friends send Joy’s team {1, 2} to every team of two, and shuffling within a team or within the rest changes nothing on either side. So the shuffles fall into classes HgH, where H is the part-group that keeps {1, 2} as a set.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two teams of two from four">
+H = \{e, (1\ 2), (3\ 4), (1\ 2)(3\ 4)\} @@ the shuffles that keep the team
+\text{share } 2:\ HeH = H,\ 4 \text{ members} @@ the same team
+\text{share } 1:\ H(2\ 3)H,\ 16 \text{ members} @@ {1, 2} sent to {1, 3}
+\text{share } 0:\ H(1\ 3)(2\ 4)H,\ 4 \text{ members} @@ the other two
+\htmlClass{new}{4 + 16 + 4 = 24:\ \text{three classes, unequal}} @@ unlike 19d’s copies
+  </pre>
+  <p data-pid="0b871c">From here on, for part-groups H and K of G, the <i>two-sided copy</i> HgK is the set of all hgk with h in H and k in K. Its size comes from asking when two products agree:</p>
+  <pre class="lines" data-k="ember" data-label="this page: the size of HgK">
+hgk = h^{\prime}gk^{\prime} \iff h^{\prime -1}h = g\,k^{\prime}k^{-1}g^{-1} @@ cancel (19b3)
+\text{each member is reached } |H \cap gKg^{-1}| \text{ times} @@ by the pairs (h, k)
+\htmlClass{new}{|HgK| = \tfrac{|H|\,|K|}{|H \cap gKg^{-1}|}} @@ share 1: 16/1; share 2 or 0: 16/4
+  </pre>
+  <p data-pid="0d23f7">Two-sided copies are the families into which H cuts the copies gK, so 42l2’s averaging counts them: G moves pairs (a copy of H, a copy of K), and each family of pairs is one two-sided copy. For the teams, a shuffle keeps 6, 2, 2 or 0 teams of two as e, a swap, a double swap or the rest, and (36 + 6 · 4 + 3 · 4)/24 = 72/24 = 3.</p>
+  <p data-pid="633e47">Two-sided technique: <b>the two-sided copies HgK of two part-groups cut G into pieces that never overlap; HgK has |H||K|/|H ∩ gKg⁻¹| members, so the pieces may differ in size; and their number is the average over G of the number of copies of H a member keeps in place times the number of copies of K it keeps in place.</b> The same pieces split a built-up representation of a group when it is cut down to a part-group, one piece of the answer for each two-sided copy; that rule is held in trust.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">47·math2.2.1</span><span class="ph understand">understand</span>How do two-sided copies of two part-groups cut a group, why can their sizes differ, and how is their number counted by averaging?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="47math23">
+  <h2 class="sthead"><span class="stno">47math23</span>How Often Two Members Commute</h2>
+  <p data-pid="581c11">Mike picks two of the square tile’s eight symmetries at random, one after the other with repeats allowed, and asks how often doing them in either order gives the same. Count the pairs: for each x, the y that commute with x form C(x), and |C(x)| is |G| divided by the size of x’s family (47h1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the square’s eight symmetries">
+\{e\},\ \{r^2\},\ \{r, r^3\},\ \{f, r^2f\},\ \{rf, r^3f\} @@ five families
+\textstyle\sum_x |C(x)| = \sum_x \tfrac{|G|}{|\text{family of } x|} = |G| \cdot k @@ each family adds |G|
+\htmlClass{new}{\tfrac{8 \cdot 5}{8^2} = \tfrac58} @@ k families over |G|
+  </pre>
+  <p data-pid="c90a86">From here on, the <i>commuting chance</i> of a finite group is the chance that two members picked at random, repeats allowed, commute; by the count above it is k/|G|, k the number of families. For S₃ it is 3/6 = 1/2, and for a turn-about group 1. Nothing lies between 5/8 and 1:</p>
+  <pre class="lines" data-k="ember" data-label="this page: why never between five eighths and one">
+G/Z(G) \text{ a clock} \Rightarrow G \text{ turn-about} @@ G is made by Z(G) and one g, and these commute
+G \text{ not turn-about} \Rightarrow |G/Z(G)| \ge 4 @@ size 1 or a prime would make a clock
+k \le |Z| + \tfrac{|G| - |Z|}{2} @@ families outside Z have at least two members (47h1)
+= \tfrac{|G|}{2} + \tfrac{|Z|}{2} \le \tfrac{|G|}{2} + \tfrac{|G|}{8} @@ |Z| ≤ |G|/4
+\htmlClass{new}{\tfrac{k}{|G|} \le \tfrac58} @@ reached by the square’s group
+  </pre>
+  <p data-pid="de0a3a">Commuting-chance technique: <b>the chance that two random members of a finite group commute is the number of families divided by the size of the group; and if the group is not turn-about it is at most 5/8, so a finite group in which more than five eighths of the pairs commute turns about.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">47·math2.3.1</span><span class="ph understand">understand</span>How is the chance that two random members commute counted by families, and why can it not lie above five eighths unless every pair commutes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="47math24">
+  <h2 class="sthead"><span class="stno">47math24</span>The Normaliser Covers the Rest</h2>
+  <p data-pid="802bf2">Terry’s cube has 24 turns, the shuffles of its four long diagonals. Twelve of them keep in place, as a whole, the four-cornered solid drawn on alternate corners of the cube: the even shuffles of the diagonals, N, normal since it has half the turns. P, the turns by thirds about one long diagonal, is a largest 3-part of N.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cube’s 24 turns">
+|N| = 12 = 4 \cdot 3,\ \ |P| = 3 @@ P is a largest 3-part of N
+N(P) = \text{turns keeping that diagonal},\ 6 @@ three about it, three half turns across it
+N(P) \cap N = P @@ the half turns across it are odd shuffles of the diagonals
+|N(P)\,N| = \tfrac{6 \cdot 12}{3} = 24 @@ a product of part-groups, one normal
+\htmlClass{new}{\text{every turn is one of } N(P) \text{ times one of } N} @@ 
+  </pre>
+  <p data-pid="38f86e">Normaliser-covers technique: <b>if N ◁ G and P is a largest p-part of N, then every member of G is a member of N(P), the members that send P to itself, times a member of N: G = N(P)N.</b> The proof uses only that N’s largest p-parts are conjugate inside N:</p>
+  <pre class="lines" data-k="ember" data-label="this page: why it covers">
+gPg^{-1} \subseteq gNg^{-1} = N @@ N is normal; a largest p-part of N
+gPg^{-1} = nPn^{-1} \text{ for some } n \in N @@ 47h4, inside N
+n^{-1}g \in N(P) @@ it sends P to P
+\htmlClass{new}{g = n \cdot n^{-1}g \in N\,N(P) = N(P)\,N} @@ NM = MN when N is normal
+  </pre>
+  <p data-pid="5f0a14">One use: a part-group M that holds N(P) for a largest p-part P of G is its own normaliser. Let L be the members that send M to itself; then M ◁ L, and P is a largest p-part of M. The technique in L gives L = N_L(P)M, and N_L(P) lies in N(P), which lies in M; so L = M.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">47·math2.4.1</span><span class="ph understand">understand</span>Why does every member of a group split as a member of a normal part-group times a member that sends a largest prime-power part of it to itself?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="47math25">
+  <h2 class="sthead"><span class="stno">47math25</span>Three Failures That Cancel</h2>
+  <p data-pid="b11834">A puzzle-cube solver changes a few pieces and leaves the rest alone by doing x, then y, then x undone, then y undone; 19math3’s set up, do, put back is its cousin. On this page, the <i>turn failure</i> of x and y is [x, y] = x⁻¹y⁻¹xy, 19c’s aba⁻¹b⁻¹ with a = x⁻¹ and b = y⁻¹, and x^y = y⁻¹xy. [x, y] = e exactly when x and y commute. Turn failures of turn failures obey a rule among three letters:</p>
+  <pre class="lines" data-k="ember" data-label="this page: three turn failures that cancel">
+[[x, y^{-1}], z]^y = u^{-1}v @@ multiply out and cancel
+u = xzx^{-1}yx,\ \ v = yxy^{-1}zy @@ v is u with x to y, y to z, z to x
+[[y, z^{-1}], x]^z = v^{-1}w,\ \ [[z, x^{-1}], y]^x = w^{-1}u @@ turn the letters round, w = zyz⁻¹xz
+\htmlClass{new}{u^{-1}v \cdot v^{-1}w \cdot w^{-1}u = e} @@ the three-way rule
+  </pre>
+  <p data-pid="db5cb6">From here on, for part-groups X and Y, [X, Y] is the part-group made by all [x, y]. Since [ab, y] = [a, y]^b [b, y], a part-group made by turn failures lies in a normal N as soon as its makers do.</p>
+  <p data-pid="4204b7">Three-part-groups technique: <b>for part-groups X, Y, Z and a normal part-group N, if [[X, Y], Z] and [[Y, Z], X] lie in N, then so does [[Z, X], Y]; in particular, with N = {e}, if Z commutes with every turn failure of X with Y, and X with every turn failure of Y with Z, then Y commutes with every turn failure of Z with X.</b> Why: in the three-way rule with x in X, y in Y, z in Z, the first two factors lie in N, so the third does; and as x runs over X so does x⁻¹.</p>
+  <p data-pid="efcd59">It is the tool for the chain G₁ = G, G_{i+1} = [G_i, G] of 47e.6.4’s kind, made by turn failures with the whole group at each step: with it one proves, step by step, that [G_i, G_j] lies in G_{i+j}. That is held in trust here.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">47·math2.5.1</span><span class="ph understand">understand</span>What does the rule among three turn failures say, and how does it let two conditions on turn failures settle a third?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="47math26">
+  <h2 class="sthead"><span class="stno">47math26</span>Filling a Table of Copies</h2>
+  <p data-pid="6d9c0f">Jean is told a toy spinner has two buttons. Button a turns it on by a step, and done three times brings it back; button b flips it, and done twice brings it back; a then b, done twice, brings it back. How many states can the toy reach? In 34i2’s letters and words it is G = ⟨a, b | a³, b², abab⟩. Count the copies of the part-group H made by b.</p>
+  <pre class="lines" data-k="ember" data-label="this page: copies of ⟨b⟩ in ⟨a, b | a³, b², abab⟩">
+\text{copy } 1 = H:\ \ 1b = 1 @@ b is in H
+a^3 \text{ from } 1:\ 1 \xrightarrow{a} 2 \xrightarrow{a} 3 \xrightarrow{a} 1 @@ new copies 2 = 1a, 3 = 2a; then 3a = 1
+abab \text{ from } 1:\ 1 \xrightarrow{a} 2 \xrightarrow{b} c \xrightarrow{a} d \xrightarrow{b} 1 @@ c and d not yet known
+d\,b = 1 \Rightarrow d = 1;\ \ c\,a = 1 \Rightarrow c = 3 @@ from the end backwards
+2b = 3,\ 3b = 2:\ \text{every word returns from } 1, 2, 3 @@ checked from each copy
+\htmlClass{new}{a \to (1\ 2\ 3),\ b \to (2\ 3):\ |G| = 3\,|H| = 6} @@ S₃, so |H| = 2
+  </pre>
+  <p data-pid="56e87f">The table makes G shuffle the three copies, a as a 3-loop and b as a swap; those make all six shuffles of three, so G has at least 6 members; and |G| = 3|H| with |H| at most 2. So the toy has 6 states. From here on, a <i>copy table</i> lists the copies of H by number and, for each letter, which copy it takes each one to.</p>
+  <p data-pid="74c337">Copy-table technique: <b>to count the copies of a part-group H, made by given words, in a group ⟨letters | words⟩, start with copy 1 = H, make each of H’s words return 1 to itself, and trace every word from every copy, adding a new copy where a step is not yet known and matching two copies where a word forces them equal; if the table closes, every entry filled and every word returning, its number of copies is the number of copies of H in G, and the letters act on them as shuffles.</b> With H = {e} the count is |G| itself.</p>
+  <p data-pid="2ccd78">If the group is endless, the table never closes. Nor can any method say ahead of time, for every list of letters and words, whether it will: whether such a group is finite is one of the questions of rung 41 that no machine can answer, which is held in trust here.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">47·math2.6.1</span><span class="ph understand">understand</span>How does filling a table of copies from letters and words count the copies of a part-group, and what does it mean when the table closes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="47math27">
+  <h2 class="sthead"><span class="stno">47math27</span>Rewriting Letters and Words</h2>
+  <p data-pid="c94594">Evita finds a second rule book for the same spinner: two buttons x and y, each a flip, done twice bringing it back, and x then y done three times bringing it back: ⟨x, y | x², y², (xy)³⟩. Is it the same group? Rewrite one book into the other by moves that never change the group.</p>
+  <pre class="lines" data-k="ember" data-label="this page: from one rule book to the other">
+\langle a, b \mid a^3, b^2, abab \rangle @@ the first book
+\langle a, b, y \mid a^3, b^2, abab,\ y = ab \rangle @@ add a letter, named by a word
+a = yb^{-1} = yb @@ b² = e
+\langle b, y \mid (yb)^3, b^2, y^2 \rangle @@ put yb for a and drop a; abab is yy
+\htmlClass{new}{\langle x, y \mid x^2, y^2, (yx)^3 \rangle} @@ b renamed x
+(xy)^3 = x\,(yx)^3\,x^{-1} @@ the second book’s word, up to a conjugate
+  </pre>
+  <p data-pid="531147">From here on, the four <i>rewrite moves</i> on ⟨letters | words⟩ are: add a word that follows from the words; drop a word that follows from the others; add a new letter with a word saying it equals a word in the old letters; and drop a letter that such a word defines, putting that word for it everywhere. Each keeps the group, by 34i2’s presented-map technique run both ways.</p>
+  <p data-pid="a1505a">The makers can be changed as well as the words. From here on, the <i>maker moves</i> on a list of makers are: swap two; replace one by its undo; replace one by its product with another. They keep a list of makers a list of makers, since each can be undone by more of them. On the spinner, replacing a by ab turns the makers (a, b) into (ab, b): the two flips y and x of the second book.</p>
+  <p data-pid="ccf751">Rewrite technique: <b>each rewrite move gives the same group, and two finite rule books name the same group exactly when finitely many rewrite moves turn one into the other; the maker moves keep a list of makers a list of makers, and in a free group (34i1) any two lists that make it freely, of the same length, are joined by maker moves.</b> On a pair of whole numbers under + the maker moves are 4j12’s gcd steps, ending at the gcd and 0. The second half of each statement is held in trust; and since no machine can always say whether a rule book names the group of one member, no machine can always find the moves.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">47·math2.7.1</span><span class="ph understand">understand</span>Which moves change the letters and words of a group without changing the group, and which moves change a list of makers while keeping it a list of makers?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="47math28">
+  <h2 class="sthead"><span class="stno">47math28</span>Moves to Watch Out For</h2>
+  <p data-pid="7287da">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+(r^af^b)(r^cf^d) = r^{a + c}f^{b + d}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; f turns r^c backwards on its way past: r^(a + (−1)^b c) (47math21)
+\text{every extension splits}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; in the clock of 4 over {0, 2} no part-group of size 2 lies outside {0, 2} (47math21)
+|HgK| = |H|\,|K| \text{ always}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; divide by |H ∩ gKg⁻¹|: the copy for teams that share both has 4 members, not 16 (47math22)
+\text{commuting chance } \tfrac34 \text{, not turn-about}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; above five eighths a finite group turns about (47math23)
+G = N(P)N \text{ for } P \text{ any } p\text{-part of } N\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; P must be a largest p-part of N, so its conjugates in N are all of them (47math24)
+\text{the table closed, so } |G| = \text{the copies}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; times |H|; only with H = {e} is the count |G| itself (47math26)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">47·math2.8.1</span><span class="ph understand">understand</span>Which move above treats a two-sided copy as if it had as many members as its two part-groups multiplied, and what must be divided out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">47·math2.9.1</span><span class="tagq">do</span>Build a group as an acting build of one clock by another of your choosing, write its rule of products, and find its commuting chance.</div>
+  <div class="chq"><span class="chid">47·math2.9.2</span><span class="tagq">make</span>Make a rule book of letters and words for a group you know, fill its copy table for a part-group of your choosing, and check the count against the group’s size.</div>
+  <div class="chq"><span class="chid">47·math2.9.3</span><span class="tagq">converse</span>The commuting chance of a group that does not turn about is at most five eighths. Turn it round: which groups reach five eighths exactly? Find what their centres and their quotients by the centre must be.</div>
+  <div class="chq"><span class="chid">47·math2.9.4</span><span class="tagq">edge</span>Run the copy table for a rule book whose group is endless, such as one letter and no words, and say what the table does and why it cannot close.</div>
+  <div class="chq"><span class="chid">47·math2.9.5</span><span class="tagq">open</span>It is not known whether every rule book that names the group of one member, with as many words as letters, can be rewritten into the plain book, each letter equal to e, using only maker moves on its words and replacing a word by a conjugate. Try small cases and say what makes them hard.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r47math.html">← 47·math · how do characters count symmetric things?</a><a href="r47phys2.html">47·phys2 · how do physicists count particles made and destroyed? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="8b0dc9">The acting build is the <b>semidirect product</b>, the plain product the <b>direct product</b>, and the square’s group the <b>dihedral group</b> of order 8, the semidirect product of a cyclic group of 4 by one of 2. An extension is a <b>group extension</b>, one that is an acting build a <b>split extension</b>; ℤ/4 and the <b>quaternion group</b> are extensions that do not split. A two-sided copy is a <b>double coset</b>, and the rule for cutting a built-up representation down is <b>Mackey’s formula</b>. The commuting chance is the <b>commuting probability</b>, and five eighths its <b>5/8 bound</b>. The normaliser-covers technique is <b>Frattini’s argument</b>, N(P) the <b>normalizer</b>, and a part-group that is its own normaliser <b>self-normalizing</b>. A turn failure is a <b>commutator</b>; the three-way rule is the <b>Hall-Witt identity</b>, the three-part-groups technique the <b>three subgroups</b> result, and the chain of turn failures with the whole group the <b>lower central series</b>. A rule book is a <b>presentation</b>, a copy table a <b>coset table</b>, and filling it <b>Todd-Coxeter coset enumeration</b>. The rewrite moves are <b>Tietze transformations</b> and the maker moves <b>Nielsen transformations</b>; that no machine can decide whether a presentation names a finite group, or the trivial group, is the <b>Adian-Rabin</b> result; the open question is the <b>Andrews-Curtis</b> question.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="0c5bfe">Otto Hölder worked out how groups are put together from pieces in the 1890s, and Otto Schreier gave the general theory of extensions in 1926. Georg Frobenius used double cosets in 1887 in his proof of Sylow’s results, and George Mackey gave his formula in 1951. Paul Erdős and Pál Turán studied the commuting chance in 1968, and William Gustafson proved the five-eighths bound in 1973. Giovanni Frattini gave his argument in 1885. Philip Hall and Ernst Witt found the three-way rule in the 1930s, and Hall used it for the three part-groups. John Todd and Harold Coxeter published coset enumeration in 1936, one of the first methods later run on computers. Heinrich Tietze gave his moves in 1908 and Jakob Nielsen his in the 1920s. Sergei Adian in 1955 and Michael Rabin in 1958 proved that no machine decides such questions, and James Andrews and Morton Curtis asked their question in 1965.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

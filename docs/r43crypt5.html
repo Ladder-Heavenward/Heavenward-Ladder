@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>43·crypt5 · Can Strangers Play Fair Over a Phone Line?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r43crypt4.html">← 43·crypt4 what other locks can be built on a clock?</a><a href="r43crypt6.html">next: 43·crypt6 can a chip keep a key safe and prove what it runs? →</a></p>
+  <div class="tags"><span class="tag vcls">protocols and authentication</span><span class="tag crypt">43·crypt5 · cryptography</span></div>
+  <h1>Can Strangers Play Fair Over a Phone Line?</h1>
+  <p data-pid="137482">Can strangers play fair over a phone line? Two friends in different towns want to toss a coin, deal a hand of cards, find which names are on both their lists, or swap two keys, and neither trusts the other to be honest about what is on the far side of the line. 4math25 settled a toss with a sealed note held by a friend; here there is no friend. Powers on a clock do the friend’s work. A call is sealed in a product of two powers that cannot be opened two ways. Cards are dealt under two commuting locks, as 43crypt41 sent a box. Items raised to two secret powers meet exactly when they are equal. And two secrets are swapped a bit at a time, or through a referee who is called only when something goes wrong, so that nobody walks away far ahead. This page reads each with 43r2’s shared secret, 43comp3’s fingerprint of two powers, 43f2’s square test and 43o4’s signatures.</p>
+  <p class="gesture" data-pid="32aa00">Ask, at every moment of the exchange, what each side knows and what each side can still change. A fair protocol fixes a choice before the other side speaks, lets each side lock what it sends so that only the right person can read it, and never lets one side hold everything while the other holds nothing. Then look for the hour or the sign that the arithmetic lets slip.</p>
+</header>
+
+<section class="class step" data-step="43crypt51">
+  <h2 class="sthead"><span class="stno">43crypt51</span>A Call Sealed Before the Other Speaks</h2>
+  <p data-pid="810046">Joy and Randy, in different towns, want to toss a coin by phone. If Joy tosses and reports, Randy must trust her. 4math25 had Claire seal a bit with a friend before Randy called. Over a line the seal must be arithmetic: something Joy sends now that fixes her bit, shows nothing of it, and can be opened later only one way.</p>
+  <p data-pid="fc6839">Take a prime clock and two hours g and h of the same large prime order, h made from a public fingerprint so that nobody knows log_g h. From here on, a <i>seal</i> on a bit b is the hour gᵇhʳ, with r a fresh secret power. Joy sends the seal, Randy calls his bit aloud, Joy opens by telling b and r, and Randy checks. Same bits give heads.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the clock of 23, g = 2, h = 3, both of order 11">
+b = 1,\ r = 7:\ \ 2 \cdot 3^7 \equiv 2 \cdot 2 = 4 @@ Joy’s seal
+\text{Randy calls } 0;\ \text{Joy opens } (1, 7) @@ Randy checks: 4
+\text{bits differ: tails} @@ 
+3^3 \equiv 4:\ \ (0, 3) \text{ opens the same seal} @@ two openings
+\htmlClass{new}{2^1 3^7 = 2^0 3^3 \Rightarrow \log_2 3 \equiv 8 \pmod{11}} @@ a second opening gives the log (43comp3)
+  </pre>
+  <p data-pid="f6d493">For each bit there is exactly one r that makes the seal, since the powers of h fill every hour of its order, so the seal shows nothing of b. And any two openings give log_g h, which nobody knows: so Joy cannot change her mind.</p>
+  <p data-pid="64b2ac">Seal technique: <b>to fix a choice without showing it, send gᵇhʳ with r fresh, where g and h have the same prime order and nobody knows the log of h to the base g; every choice fits every seal for exactly one r, so the seal hides the choice; and two openings of one seal give that log, so the seal cannot be opened two ways; a toss is fair when one side seals, the other calls, and the seal is opened.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·crypt5.1.1</span><span class="ph understand">understand</span>Why does a seal of this kind show nothing of the sealed choice, and why would opening it two ways give away a log nobody knows?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43crypt52">
+  <h2 class="sthead"><span class="stno">43crypt52</span>Cards Dealt Under Two Locks</h2>
+  <p data-pid="85e03a">Joy and Randy want to play cards by phone. Each must get cards the other has not seen, from a deck neither could stack. They use 43crypt41’s padlocks: powers on a prime clock, which commute. Each card is written as an hour, and the names of the hours are public.</p>
+  <p data-pid="34e0ae">Joy locks every card with her power a, shuffles, and sends the row. Randy cannot read them. He picks one and sends it back: Joy takes her lock off and reads her card. He picks another for himself, adds his lock b, and sends it. Joy takes hers off, which she can do under his, since powers commute, and sends it back. Randy takes his off and reads his card. Joy never saw it bare.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the clock of 23; sun 2, moon 3, star 6">
+a = 5,\ a\prime = 9;\ \ b = 15,\ b\prime = 3 @@ undos on the clock of 22
+2^5, 3^5, 6^5 \equiv 9, 13, 2 @@ Joy locks, shuffles, sends 13, 2, 9
+13^9 \equiv 3 @@ Randy hands back 13: Joy reads the moon
+2^{15} \equiv 16,\ \ 16^9 \equiv 8 @@ Randy locks his pick, Joy unlocks hers
+\htmlClass{new}{8^3 \equiv 6} @@ Randy reads the star; Joy saw 16 and 8
+  </pre>
+  <p data-pid="f7746e">Joy saw her own locked row, so she could follow her own card. Randy chose which hour went to whom after the shuffle, so Joy cannot steer the deal. At the end each shows the powers, and each checks the other played the deck as dealt.</p>
+  <p data-pid="3848c9">Two-lock deal technique: <b>to deal hidden cards by phone, one side locks every card with a power and shuffles; the other picks cards from the locked row, handing some straight back for the first side to unlock, and locking the rest with his own power before the first side takes hers off; because powers commute, each side ends with cards only it has seen, and the powers shown at the end let both check the deal.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·crypt5.2.1</span><span class="ph understand">understand</span>Why can one side take off its lock while the other side’s lock is still on, and why can neither side steer which cards go to whom?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43crypt53">
+  <h2 class="sthead"><span class="stno">43crypt53</span>Every Card a Square</h2>
+  <p data-pid="cc656d">Suppose the sun were written as 5 and the moon and star as 2 and 3. Randy holds Joy’s locked row. He cannot undo her lock, but he can ask each locked hour 43f2’s question: is it a square? A power that shares nothing with p − 1 is odd, and an odd power keeps the square sign.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the lock keeps">
+\Big(\tfrac{m^{a}}{p}\Big) = \Big(\tfrac{m}{p}\Big)^{a} = \Big(\tfrac{m}{p}\Big) @@ a odd, the sign ±1 (43f2)
+5:\ 5^{11} \equiv -1;\ \ 5^5 \equiv 20:\ 20^{11} \equiv -1 @@ not a square, locked or bare
+\htmlClass{new}{\text{the only locked non-square is the sun}} @@ Randy finds it without the key
+  </pre>
+  <p data-pid="a75927">The cure is to write every card as a square, as footing 2 did with 2, 3 and 6, or to take p = 2q + 1 with q prime and use only the squares, which are the hours of order q. Then every locked card has the same sign, and the sign says nothing.</p>
+  <p data-pid="cb3c18">Square-sign technique: <b>an odd power keeps the square sign of every hour of a prime clock, so a lock by such a power leaks whether each card is a square; cards must all be written as squares, and the clock chosen so the squares have large prime order, or the sign tells which card is which.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·crypt5.3.1</span><span class="ph understand">understand</span>Why does a lock by a power that shares nothing with one less than the prime keep the square sign, and how must the cards be written so the sign tells nothing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43crypt54">
+  <h2 class="sthead"><span class="stno">43crypt54</span>Matching Items Without Showing Them</h2>
+  <p data-pid="d4452e">Gomez’s club and Finn’s club each have a list of dogs entered for the spring show. They want to know which dogs are on both lists, and nothing about the rest. Each fingerprints its names to squares of a prime clock (22crypt), so the hours show nothing but whether two names are equal.</p>
+  <p data-pid="b582ec">Each club picks a secret power. Joy, for Gomez’s club, sends her hours raised to a. Randy, for Finn’s, sends his raised to b, and sends Joy’s back raised to b, in her order. Joy raises Randy’s to a. Since powers commute, a name on both lists ends as the same hour, xᵃᵇ, on both sides (43r2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the clock of 23; a = 3, b = 5">
+\text{Joy: } 4, 9, 13 \to 18, 16, 12 @@ raised to a, sent
+\text{Randy: } 9, 16 \to 8, 6 @@ raised to b, sent
+18, 16, 12 \to 3, 6, 18 @@ Randy returns Joy’s, raised to b
+8, 6 \to 6, 9 @@ Joy raises Randy’s to a
+\htmlClass{new}{6 \text{ in both: Joy’s second name}} @@ one dog on both lists
+  </pre>
+  <p data-pid="bcfd2b">Randy never sees Joy’s hours without her power on them, and to test a guess against them he would need a. Each side learns how long the other’s list is. When each list has one item, this checks that two people hold the same password without either saying it. It assumes both follow the steps; a side that lists every name there could be learns the other’s whole list.</p>
+  <p data-pid="e4955c">Matching technique: <b>to find the items two sides share, each fingerprints its items to hours of large prime order, raises them to its own secret power and sends them; each raises the other’s to its own power; because powers commute, an item on both lists becomes the same hour on both sides, and items on one list only stay hidden behind a power the other cannot take off.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·crypt5.4.1</span><span class="ph understand">understand</span>Why do equal items meet at the same hour after both secret powers are applied, and what does each side still learn about the other’s list?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43crypt55">
+  <h2 class="sthead"><span class="stno">43crypt55</span>Giving Up a Secret a Bit at a Time</h2>
+  <p data-pid="b16d5d">Terry and Evita each hold a key of n bits, and each wants the other’s. If Terry sends his whole key first, Evita can keep hers. So they take turns, one bit at a time, each checking the other’s bits as they come against a seal of the whole key sent at the start (footing 1).</p>
+  <p data-pid="20e868">If Evita stops early, after Terry has sent k bits and she has sent k − 1, each must search for the rest of the other’s key. Terry has a search of one bit more than Evita’s.</p>
+  <pre class="lines" data-k="ember" data-label="the count of the advantage">
+\text{Evita lacks } n - k \text{ bits:}\ 2^{\,n - k} \text{ tries} @@ 
+\text{Terry lacks } n - k + 1:\ 2^{\,n - k + 1} \text{ tries} @@ 
+\htmlClass{new}{\text{ratio } 2,\ \text{whenever she stops}} @@ never far ahead
+  </pre>
+  <p data-pid="304b8e">Halving the search at each turn means neither side is ever more than one bit ahead. The cost is n rounds of messages, and a fair outcome needs both sides to have about the same computing power, since a stronger side can stop where the rest is easy for it and hard for the other.</p>
+  <p data-pid="1ae5ab">Bit-at-a-time technique: <b>two sides swap secrets fairly without a referee by first sealing them and then sending them one bit at a time in turn, each checking the other’s bits against the seal; whoever stops early is ahead by at most one bit, so the other’s remaining search is at most twice her own.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·crypt5.5.1</span><span class="ph understand">understand</span>Why does swapping secrets one bit at a time leave the side that stops early at most a factor of two ahead, and what does that fairness assume?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43crypt56">
+  <h2 class="sthead"><span class="stno">43crypt56</span>A Referee Called Only on Dispute</h2>
+  <p data-pid="280fe1">Sarah and Mike sign a lease by email, each with 43o4’s turned key. Whoever signs first risks the other keeping her signature and never sending his. A referee could collect both and pass them on, but then the referee must take part in every lease. Sarah wants a referee who is called only when something goes wrong.</p>
+  <p data-pid="3281bd">Sarah sends Mike her signature locked with the referee’s printed key, with a proof, in the manner of 7crypt’s cave, that the lock holds a true signature on this lease. Mike checks it and sends his own signature in the open. Sarah then sends hers in the open. If she does not, Mike takes the locked signature and his own to the referee, who opens Sarah’s for Mike and passes Mike’s to Sarah.</p>
+  <pre class="lines" data-k="ember" data-label="what each holds at each step">
+1:\ \text{Mike holds Sarah’s, locked to the referee} @@ nothing yet usable
+2:\ \text{Sarah holds Mike’s} @@ Mike can go to the referee
+3:\ \text{Mike holds Sarah’s, open} @@ done
+\htmlClass{new}{\text{a stop at any step is undone by the referee}} @@ or the lease is cancelled
+  </pre>
+  <p data-pid="37a817">If Mike never answers step 1, Sarah asks the referee to cancel, and the referee notes it and will not open her signature later. When both play fair, the referee never hears of the lease.</p>
+  <p data-pid="c4907e">Called-referee technique: <b>a fair exchange of signatures needs a referee, but only on dispute: the first side sends its signature locked to the referee with a proof of what is locked, the second answers in the open, and the first then opens; whoever is left short at any step goes to the referee, who either opens the locked signature and passes on the other, or cancels the exchange for both.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·crypt5.6.1</span><span class="ph understand">understand</span>Why does locking the first signature to a referee, with a proof of what is locked, let the referee stay out of every exchange that goes well?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43crypt57">
+  <h2 class="sthead"><span class="stno">43crypt57</span>Moves to Watch Out For</h2>
+  <p data-pid="f963a2">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{seal a bit as a fingerprint of the bit alone}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; there are two bits: anyone fingerprints both and compares; seal with a fresh secret part (43crypt51)
+\text{let the sealer choose } h\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; if she knows the log of h she opens the seal either way (43crypt51)
+\text{write the cards as any hours at all}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; an odd power keeps the square sign, so non-squares are found through the lock (43crypt53)
+\text{list every possible name to learn the overlap}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; that side learns the other’s whole list; the method assumes honest lists (43crypt54)
+\text{swap whole keys, one each way}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; whoever sends second can keep hers: send a bit at a time (43crypt55)
+\text{the referee must see every lease}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a locked signature with a proof keeps the referee out unless there is a dispute (43crypt56)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·crypt5.7.1</span><span class="ph understand">understand</span>Which move above lets one side fix a choice in a way that can still be changed or guessed, and what must the seal contain to stop it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">43·crypt5.8.1</span><span class="tagq">do</span>Choose a small prime clock and two hours of the same prime order, seal a bit, open it, and check that every bit fits the seal for exactly one secret power.</div>
+  <div class="chq"><span class="chid">43·crypt5.8.2</span><span class="tagq">make</span>Make a deal of several cards on a prime clock with two powers and their undos, writing every card as a square, and list what each side sees.</div>
+  <div class="chq"><span class="chid">43·crypt5.8.3</span><span class="tagq">converse</span>Equal items meet at the same hour after both powers are applied. Decide whether two items that meet must be equal, and say what that depends on.</div>
+  <div class="chq"><span class="chid">43·crypt5.8.4</span><span class="tagq">edge</span>Say what happens to a bit-at-a-time exchange when one side has far more computing power than the other, and how the number of bits each sends could be changed to keep it fair.</div>
+  <div class="chq"><span class="chid">43·crypt5.8.5</span><span class="tagq">open</span>A fair exchange with no referee at all, between two sides of equal power, cannot be made perfectly fair. Say what the best such exchange could promise, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r43crypt4.html">← 43·crypt4 · what other locks can be built on a clock?</a><a href="r43crypt6.html">43·crypt6 · can a chip keep a key safe and prove what it runs? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="d23316">Settling a toss by phone is <b>coin flipping by telephone</b>, a <b>commitment scheme</b> in use; the seal is a <b>commitment</b>, opening it is <b>decommitment</b> or <b>opening</b>, and the seal gᵇhʳ is the <b>Pedersen commitment</b>, <b>perfectly hiding</b> and <b>computationally binding</b>. Dealing cards by phone is <b>mental poker</b>; dealing with commuting powers is the <b>SRA</b> protocol, a use of <b>commutative encryption</b>, and the square-sign leak is the leak of <b>quadratic residuosity</b> through a power, fixed by working in a <b>prime-order subgroup</b> of a <b>safe prime</b>. Finding shared items is <b>private set intersection</b> (PSI), and this way is <b>Diffie-Hellman PSI</b>; checking that two secrets are equal is the <b>socialist millionaire problem</b>, and fingerprinting names to hours is <b>hashing to the group</b>. Following the steps but trying to learn more is the <b>semi-honest</b> or <b>honest-but-curious</b> model. Swapping secrets bit by bit is <b>gradual release</b>, and the whole problem is <b>fair exchange</b>; signing in this way is <b>contract signing</b>. The referee called only on dispute is <b>optimistic fair exchange</b> with an <b>offline trusted third party</b>, and the locked signature with its proof is <b>verifiable encryption</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="b444bc">Manuel Blum gave coin flipping by telephone in 1981, published in 1983. Torben Pedersen gave his commitment in 1991. Adi Shamir, Ronald Rivest and Leonard Adleman wrote on mental poker in 1979, published in 1981, and Richard Lipton pointed out the square-sign leak in 1981. Catherine Meadows gave matching by commuting powers in 1986, and Bernardo Huberman, Matt Franklin and Tad Hogg used it to find shared interests in 1999. Markus Jakobsson and Moti Yung named the socialist millionaire problem in 1996. Shimon Even, Oded Goldreich and Abraham Lempel gave a contract-signing protocol by gradual release in 1985. N. Asokan, Matthias Schunter and Michael Waidner gave optimistic fair exchange in 1997, and with Victor Shoup the signature exchange by verifiable encryption in 1998. Richard Cleve showed in 1986 that a toss between two sides with no referee cannot be made perfectly fair.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

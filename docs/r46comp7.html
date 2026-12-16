@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>46·comp7 · How Do Switches and Rings Keep Packets Moving?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r46comp6.html">← 46·comp6 how does a message find its way across a network?</a><a href="r46comp8.html">next: 46·comp8 how do many workers share one loop? →</a></p>
+  <div class="tags"><span class="tag vcls">networks and the internet</span><span class="tag comp">46·comp7 · computing</span></div>
+  <h1>How Do Switches and Rings Keep Packets Moving?</h1>
+  <p data-pid="111e96">How do switches and rings keep packets moving? Inside a large computer, a data centre or a telephone exchange, thousands of ports must reach each other through boxes that each join only a few, and a cut cable must not stop the traffic. This page compares ways of wiring many machines by three counts, routes a packet through stages of small switches by reading one address bit at each, builds three stages that never block, cures a line that waits behind its own head by matching inputs to outputs, sends a packet as a train that follows its head, and lays out spare paths and rings that heal before anything breaks. It reads them with 39a’s bits, 42a’s graphs, 42e’s matchings, 42f’s cuts and 40comp24’s cycles of waiting.</p>
+  <p class="gesture" data-pid="b600b2">Name every port by a number in bits, and let each stage settle one bit. Count what each wiring costs and buys, look for a cycle wherever things wait on each other, and set the spare path aside before the break, not after.</p>
+</header>
+
+<section class="class step" data-step="46comp71">
+  <h2 class="sthead"><span class="stno">46comp71</span>Wiring Patterns and Three Counts</h2>
+  <p data-pid="5ceb18">Randy must join sixteen processors so that each can send to any other. Joining every pair takes 120 links and fifteen ports on each. A ring takes sixteen links, but a message may need eight hops. Between them sits a cube: number the processors in four bits, and join two when their numbers differ in exactly one bit.</p>
+  <p data-pid="908096">From here on, a wiring’s <i>width</i> is the number of links at each machine, its <i>reach</i> the most hops between any two (42a2), and its <i>middle cut</i> the fewest links that must be cut to split the machines into two equal halves, which bounds what one half can send the other at once (42f1).</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>sixteen machines</th><th>width</th><th>reach</th><th>middle cut</th></tr>
+    <tr><th>ring</th><td>2</td><td>8</td><td>2</td></tr>
+    <tr><th>cube in four bits</th><td>4</td><td>4</td><td>8</td></tr>
+    <tr><th>every pair</th><td>15</td><td>1</td><td>64</td></tr>
+  </table></div>
+  <p data-pid="26b8d2">For 2ᵏ machines the cube has width k, reach k and middle cut 2ᵏ⁻¹. Routing in it is by bits. Take the exactly-one of the two numbers (39a3): each 1 marks a bit still wrong. Correct one at a time, crossing the link for that bit, and the hops are the number of 1s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: from 0110 to 1011">
+0110 \oplus 1011 = 1101 @@ three bits wrong
+0110 \to 1110 \to 1010 \to 1011 @@ first, second, fourth bit corrected
+\htmlClass{new}{3 \text{ hops, the number of } 1\text{s}} @@ any order of the wrong bits works
+  </pre>
+  <p data-pid="e9a0d8">Other patterns trade the counts. A tree is cheap but its middle cut is one link at the top; a tree whose links grow thicker toward the top, from here on a <i>thickening tree</i>, keeps the middle cut large and is how most data centres are wired. Putting a small ring of k machines at each corner of a k-bit cube keeps the width at 3 however large the cube grows, at the cost of more hops.</p>
+  <p data-pid="1e25a5">Wiring technique: <b>compare ways of joining machines by width, the links at each machine, reach, the most hops between two, and middle cut, the fewest links that split them in half; a cube on 2ᵏ machines numbered in k bits, joined when they differ in one bit, has width k, reach k and middle cut 2ᵏ⁻¹, and a packet is routed by correcting the bits where the exactly-one of source and destination is 1, one hop each.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·comp7.1.1</span><span class="ph understand">understand</span>What do width, reach and middle cut each measure in a wiring of machines, and how is a packet routed in a cube by correcting address bits?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46comp72">
+  <h2 class="sthead"><span class="stno">46comp72</span>One Address Bit per Stage</h2>
+  <p data-pid="d2dad0">Jean’s switch has eight inputs and eight outputs, built from small boxes that each have two inputs and two outputs. A box sends a packet out of its upper output or its lower. Lay three columns of four boxes, wired so that the first column splits the outputs into halves, the second into quarters, the third into single outputs.</p>
+  <p data-pid="dede00">Then no box needs a table. Number the outputs in three bits. At the first column, a box reads the first bit of the destination: 0 goes up, 1 goes down. The second column reads the second bit, the third the third. Whatever input it starts from, the packet arrives at the output its number names.</p>
+  <pre class="lines" data-k="ember" data-label="this page: to output 101">
+\text{column 1 reads } 1: \text{ down} @@ into the lower half
+\text{column 2 reads } 0: \text{ up} @@ into the upper quarter of it
+\text{column 3 reads } 1: \text{ down} @@ 
+\htmlClass{new}{\text{output } 101,\ \text{from any input}} @@ one bit per column
+  </pre>
+  <p data-pid="5ef817">For N ports, the columns number log₂N and the boxes ½N log₂N, each with four crossing points, against N² crossing points for a grid joining every input to every output. For 1024 ports that is 20 480 against 1 048 576. The cost is that two packets may meet at one box both wanting the same output, and one must wait, even when their destinations differ. Sorting the packets by destination before the columns removes those meetings.</p>
+  <p data-pid="931e06">The oldest form of the idea is the telephone exchange that stepped by dialled digits: each digit moved one stepping switch to one of ten levels, and the next digit was read by the switch at the next stage.</p>
+  <p data-pid="d04c57">Bit-per-stage technique: <b>a switch of N ports built from log₂N columns of two-way boxes, wired so that each column halves the set of outputs still possible, routes a packet with no tables by reading one bit of its destination at each column, up for 0 and down for 1; it needs about ½N log₂N boxes against N² crossing points, but two packets may contend for one box’s output inside it, which sorting them first prevents.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·comp7.2.1</span><span class="ph understand">understand</span>How does reading one bit of the destination at each stage route a packet through columns of small boxes, and what does that wiring save and risk?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46comp73">
+  <h2 class="sthead"><span class="stno">46comp73</span>Three Stages That Never Block</h2>
+  <p data-pid="e4dac0">Joy’s exchange must join any free input to any free output at any time, without moving calls already set up. She builds it in three stages. The first has r boxes, each with n inputs and m outputs, one to each of m middle boxes. Each middle box has one link to each of r last-stage boxes, and each last-stage box has n outputs.</p>
+  <p data-pid="2befe6">A new call arrives from first box A to last box B. A has n inputs, and at most n − 1 others are busy, each using one middle box. B likewise uses at most n − 1 middle boxes. So at most 2n − 2 middle boxes are closed to the call, and one more is always free.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why 2n − 1 middle boxes are enough">
+\text{busy at A: at most } n - 1 @@ middle boxes it uses
+\text{busy at B: at most } n - 1 @@ 
+\text{closed to the call: at most } 2n - 2 @@ 
+\htmlClass{new}{m \ge 2n - 1:\ \text{a middle box is free}} @@ never blocks
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: 1024 ports, n = r = 32">
+m = 63 @@ 2 × 32 − 1
+3 \times 32 \times 32 \times 63 = 193\,536 @@ crossing points, three stages
+\htmlClass{new}{\text{against } 1\,048\,576 \text{ for one grid}} @@ under a fifth
+  </pre>
+  <p data-pid="4e838f">Allowed to move a call already set up to another middle box, m = n middle boxes are enough. The thickening tree of footing 1 is these three stages folded in half, with the first and last boxes as one.</p>
+  <p data-pid="9b6bb1">Three-stage technique: <b>a switch of r first boxes of n inputs, m middle boxes and r last boxes of n outputs, each first and last box linked once to each middle box, never blocks a new call if m ≥ 2n − 1, since the call’s first and last boxes close at most 2n − 2 middle boxes between them; it needs far fewer crossing points than one grid, and m = n suffices if calls may be moved.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·comp7.3.1</span><span class="ph understand">understand</span>Why are twice the inputs per first-stage box, less one, enough middle boxes to carry any new call, and what changes if calls may be moved?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46comp74">
+  <h2 class="sthead"><span class="stno">46comp74</span>One Line per Output</h2>
+  <p data-pid="57800a">In Evita’s router each input keeps one line of packets. Input 1’s first packet and input 2’s first packet both want output 1; one waits. Behind input 2’s first packet sits a packet for output 2, which is idle, but it cannot pass the head of its line. From here on, this is <i>blocking at the head</i>. With every input sending to outputs at random, it holds a large router to about 59% of its capacity, 2 − √2.</p>
+  <p data-pid="a0cdd3">The cure is for each input to keep one line for each output. Then in each time slot the router chooses which inputs send to which outputs: no input sends twice and no output receives twice, so the choice is a matching (42e1) in the two-sided graph of inputs and outputs, with a link wherever an input has a packet for an output. A largest matching each slot, grown as in 42e3, lets the router carry all it is offered when no output is asked for more than it can give.</p>
+  <p data-pid="ca3134">A router must choose in nanoseconds, so it uses a quick rule. Write the requests as a grid, inputs down and outputs across. Cells on one slanting line share no row and no column, so they can be decided together. Sweep the slanting lines from one corner; grant each request whose row and column are still free, and close that row and column.</p>
+  <pre class="lines" data-k="ember" data-label="this page: requests 1→{1, 2}, 2→{1}, 3→{2, 3}">
+\text{line 1: } (1,1)\ \text{granted} @@ row 1, column 1 closed
+\text{line 2: } (1,2), (2,1)\ \text{closed} @@ 
+\text{line 4: } (3,2)\ \text{granted} @@ lines 3 and 5: nothing free
+\htmlClass{new}{2 \text{ sent; } 1{\to}2,\ 2{\to}1,\ 3{\to}3 \text{ sends } 3} @@ quick, not always largest
+  </pre>
+  <p data-pid="d30d4b">The sweep gives a matching nothing can be added to, though not always the largest, so the starting corner is moved each slot to share the misses. A router whose traffic is known ahead can skip choosing: it runs a fixed list of matchings, one per slot of a repeating frame, with every router keeping time to one shared clock.</p>
+  <p data-pid="7324c7">Line-per-output technique: <b>one line per input lets a packet for an idle output wait behind one for a busy output, which caps the router near 2 − √2 of its capacity under random traffic; one line per output at each input removes that, and each slot the router sends along a matching of inputs to outputs, chosen quickly by sweeping the request grid along slanting lines, granting where row and column are free, or set in advance by a fixed list of matchings timed by a shared clock.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·comp7.4.1</span><span class="ph understand">understand</span>Why does one line per input waste an idle output, and why is the choice of who sends each slot a matching between inputs and outputs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46comp75">
+  <h2 class="sthead"><span class="stno">46comp75</span>A Packet as a Train of Pieces</h2>
+  <p data-pid="b39f37">Sarah’s processors pass packets through a chain of small switches. The plain way is for each switch to receive the whole packet, then send it on. Each hop costs the whole packet’s length. Instead, cut the packet into small pieces, the first carrying the destination. As soon as a switch has read the first piece, it sends it on and holds the path open; the other pieces follow one behind the other, like a train.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 32 pieces, 8 hops, one piece a tick per link">
+\text{whole packet each hop: } 8 \times 32 = 256 @@ ticks
+\text{as a train: } 8 + 31 = 39 @@ head through, then the rest
+\htmlClass{new}{\text{hops} + \text{length, not hops} \times \text{length}} @@ 
+  </pre>
+  <p data-pid="71075a">Each switch needs room for only a piece or two, not a whole packet. But a train blocked at its head stays stretched across every switch behind it, holding all their links. If four trains on a ring of four switches each hold one link and wait for the next, each waits on the one ahead and none moves. That is 40comp24’s cycle of waiting, now in links.</p>
+  <p data-pid="59fa1d">The cures break the cycle. On a grid, every train moves along rows first and then along columns, never back: waits then point only from row links to column links or within a fixed order of each, and no cycle can form. On a ring, each link is split into two lanes, and a train moves to the second lane when it passes one chosen point, so no train waits round the whole ring on its own lane.</p>
+  <p data-pid="c4ff2a">Train technique: <b>a packet cut into pieces that follow its head through each switch at once takes about hops plus length to arrive, against hops times length when each switch waits for the whole packet, and needs only a piece or two of room per switch; but a blocked train holds every link behind its head, so trains waiting round a cycle of links never move, which is prevented by routing in a fixed order of directions or by changing lane at a fixed point on a ring.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·comp7.5.1</span><span class="ph understand">understand</span>Why does a packet sent as a train of pieces arrive in about hops plus length, and how can trains wait on each other for ever?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46comp76">
+  <h2 class="sthead"><span class="stno">46comp76</span>Spare Paths Ready Before the Break</h2>
+  <p data-pid="5bc5d7">Terry’s company carries traffic between two cities over fibre. A cut is expected somewhere every year. If a spare path is chosen only after a cut, finding it takes seconds. So he sets the spare path aside in advance, sharing no link with the working one, and the ends switch to it as soon as they notice the cut.</p>
+  <p data-pid="2db874">How many paths share no link? By 42f3, the most paths between two points with no link in common equals the fewest links whose cut separates them. If that is 1, no spare can be set aside. Sending on both paths at once lets the receiver just take the better copy; keeping the spare idle until needed lets it carry other low-value traffic meanwhile. Either way the spare equals the working capacity: one spare unit for each working unit.</p>
+  <p data-pid="483f92">Spares for each short stretch of a path, in place of the whole, switch faster, since the ends of the stretch are near the cut. And a spare ring can do better. A ring through some nodes protects its own links, each by the rest of the ring. It also protects each link that joins two of its nodes across the inside, from here on a <i>chord</i>, and protects it twice, since the ring offers two ways round.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a spare ring of six links with three chords">
+\text{own links: } 6 \times 1 = 6 @@ working units protected
+\text{chords: } 3 \times 2 = 6 @@ two ways round each
+\tfrac{6 \text{ spare}}{12 \text{ working}} = 50\% @@ 
+\htmlClass{new}{\text{against } 100\% \text{ for a spare per path}} @@ 
+  </pre>
+  <p data-pid="a63de6">Spare-path technique: <b>set aside before any break a spare path sharing no link with the working one, as many as the fewest links that separate the ends allow; a spare per path costs as much capacity as it protects; spares per stretch switch faster; a spare ring protects its own links once and each chord joining two of its nodes twice, so with c chords on a ring of n links it protects n + 2c working units with n spare.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·comp7.6.1</span><span class="ph understand">understand</span>Why must a spare path set aside in advance share no link with the working path, and why does a spare ring protect a chord twice?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46comp77">
+  <h2 class="sthead"><span class="stno">46comp77</span>Rings That Heal</h2>
+  <p data-pid="a8718a">Claire’s factory joins its machines in a ring of switches. At each switch a box, from here on an <i>add-drop box</i>, takes off the ring the traffic meant for that switch, puts on its own, and passes the rest straight through. A ring is the cheapest wiring with two ways between every pair, so any one cut leaves every machine joined.</p>
+  <p data-pid="e84d14">One way to use the ring is to send each frame both ways round at once. The receiver keeps the first copy and drops the second. After a cut, one copy still arrives: nothing needs to switch, so nothing is lost. The cost is that every frame crosses the ring twice.</p>
+  <p data-pid="ce668c">The other way keeps a loop from forming, as 46comp22’s tree does. One switch, the ring’s keeper, holds one of its two ports shut. It sends test frames round the ring, and while they come back the port stays shut. When test frames stop returning, the keeper opens the port and every switch forgets where machines were, so it relearns them along the new paths.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the keeper’s ring">
+\text{test every } 20 \text{ ms;\ 3 missed: a cut} @@ 60 ms to notice
+\text{open the port, forget, relearn} @@ a few ms more
+\text{two cuts: arcs of } a \text{ and } n - a @@ the ring splits
+\htmlClass{new}{a\,(n - a) \text{ pairs cut off}} @@ worst when the arcs are equal
+  </pre>
+  <p data-pid="57d324">A router at the ring’s edge can be doubled the same way. Two routers share one number; the main one announces itself every second, and when the standby misses a few announcements it takes the number over. On rings of fibre, the add-drop box can be told from afar which colours of light to take off and put on, so routes are changed without a visit.</p>
+  <p data-pid="d10ada">Ring technique: <b>a ring joins every pair two ways, so it survives any one cut and two cuts split it into arcs of a and n − a machines, cutting off a(n − a) pairs; sending every frame both ways and keeping the first copy heals at once at the cost of double traffic, while keeping one port shut and opening it when test frames stop returning uses the ring once but takes the testing time to heal; a shared router number passed to a standby when announcements stop heals the ring’s exit the same way.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·comp7.7.1</span><span class="ph understand">understand</span>Why does a ring survive any single cut, and what do sending both ways round and keeping one port shut each cost in traffic and in time to heal?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46comp78">
+  <h2 class="sthead"><span class="stno">46comp78</span>Moves to Watch Out For</h2>
+  <p data-pid="14f4f0">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{more links, so a larger middle cut}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a tree with many links still splits at one top link (46comp71)
+\text{columns of boxes never block}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; two packets may want one box’s output inside it (46comp72)
+\text{three stages need } 2n \text{ middle boxes}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal, but 2n − 1 suffice (46comp73)
+\text{one line per input is enough}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a packet for an idle output waits behind the head (46comp74)
+\text{trains never hold links, so no stall}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a blocked train holds every link behind its head (46comp75)
+\text{spare path chosen after the cut}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; set aside before, sharing no link with the working path (46comp76)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·comp7.8.1</span><span class="ph understand">understand</span>Which move above lets a packet for an idle output sit waiting, and what arrangement of lines cures it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">46·comp7.9.1</span><span class="tagq">do</span>Choose a number of bits for a cube of machines, find its width, reach and middle cut, and route a packet between two numbers by correcting bits.</div>
+  <div class="chq"><span class="chid">46·comp7.9.2</span><span class="tagq">make</span>Make up a grid of requests from inputs to outputs, sweep it along slanting lines from one corner, and compare the result with a largest matching.</div>
+  <div class="chq"><span class="chid">46·comp7.9.3</span><span class="tagq">converse</span>Three stages with enough middle boxes never block. Decide whether a three-stage switch that never blocks must have that many middle boxes, and give a reason.</div>
+  <div class="chq"><span class="chid">46·comp7.9.4</span><span class="tagq">edge</span>Say what a train of pieces gains over sending the whole packet at each hop when the packet is a single piece, and when there is a single hop.</div>
+  <div class="chq"><span class="chid">46·comp7.9.5</span><span class="tagq">open</span>A spare ring protects its chords twice. Say how you would choose a set of spare rings to protect every link of a given network with the least spare capacity, and what makes the choice hard.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r46comp6.html">← 46·comp6 · how does a message find its way across a network?</a><a href="r46comp8.html">46·comp8 · how do many workers share one loop? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="78df8a">The three counts are <b>degree</b>, <b>diameter</b> and <b>bisection width</b> of an <b>interconnection network</b>. The cube is the <b>hypercube</b>, routing by correcting bits <b>e-cube routing</b>, the cube with rings at its corners <b>cube-connected cycles</b>, the thickening tree a <b>fat tree</b>, and a tree that also joins neighbours on a level a <b>hypertree</b>; the <b>Fibonacci cube</b> keeps only the numbers with no two 1s side by side. Columns of two-way boxes routed by bits are a <b>butterfly network</b> or <b>banyan switch</b>, the same wiring drawn with one perfect shuffle per column a <b>shuffle-exchange network</b> or <b>omega network</b>; sorting first makes a <b>Batcher-banyan</b> switch; the grid joining every input to every output is a <b>crossbar</b>; the stepping exchange is the <b>Strowger switch</b> or <b>stepping switch</b>. The three stages are a <b>Clos network</b>, <b>strict-sense nonblocking</b> when m ≥ 2n − 1 and <b>rearrangeably nonblocking</b> when m ≥ n. Blocking at the head is <b>head-of-line blocking</b>, the cure <b>virtual output queueing</b>, the quick sweep a <b>wavefront arbiter</b>, and a fixed list of matchings timed by a shared clock <b>time-driven switching</b>. The train is <b>wormhole switching</b>, its pieces <b>flits</b>, the whole-packet way <b>store-and-forward</b>, routing rows then columns <b>dimension-order routing</b>, and the lanes <b>virtual channels</b> with a <b>dateline</b>. A spare per path is <b>path protection</b>, 1+1 when sent on both and 1:1 when the spare idles; per stretch, <b>segment protection</b>; the spare ring a <b>p-cycle</b>, whose chords are <b>straddling spans</b>. The healing ring is a <b>self-healing ring</b>, the box an <b>add-drop multiplexer</b>, and one set from afar a <b>reconfigurable optical add-drop multiplexer</b> (ROADM). Sending both ways is <b>High-availability Seamless Redundancy</b> (HSR), the keeper’s ring the <b>Media Redundancy Protocol</b> (MRP) with its <b>ring manager</b>, and the shared router number the <b>Common Address Redundancy Protocol</b> (CARP), like <b>VRRP</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="496150">Almon Strowger patented the stepping exchange in 1891. Charles Clos described the three-stage network in 1953. Václav Beneš studied rearrangeable networks in the 1960s, and Kenneth Batcher gave sorting networks in 1968. Franco Preparata and Jean Vuillemin described cube-connected cycles in 1981, and Charles Leiserson the fat tree in 1985. Mark Karol, Michael Hluchyj and Samuel Morgan found the 2 − √2 limit of head-of-line blocking in 1987. William Dally and Charles Seitz described wormhole routing and its deadlock-free routing in 1986 and 1987. Wayne Grover and Demetrios Stamatelakis introduced p-cycles in 1998.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

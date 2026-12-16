@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·logi5 · How Does the Simplex Walk Get Faster?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42logi4.html">← 42·logi4 how can one cut in a network make a choice?</a><a href="r42logi6.html">next: 42·logi6 how do you solve a big plan in pieces? →</a></p>
+  <div class="tags"><span class="tag vcls">planning and project management</span><span class="tag logi">42·logi5 · logistics</span></div>
+  <h1>How Does the Simplex Walk Get Faster?</h1>
+  <p data-pid="233319">How does the simplex walk get faster? 42p walked from corner to corner by rewriting the whole dictionary at every step. A plan with a few hundred limits and many thousands of unknowns makes that table huge, and almost all of it is never looked at. This page keeps only the undoing grid of the kept columns and prices every other column from it, walks the twin’s corners when a plan is priced right but breaks a limit, pivots by one rule of smallest names that needs no allowed start and never circles, and builds a squashed cube on which the plain walk visits every corner. It spends 42g2’s price-bound, 42p2’s pivot and ratio test, 42p3’s last row, 42p4’s smallest names, 27d3’s undoable grids and 27l1’s row moves.</p>
+  <p class="gesture" data-pid="2c6944">A step of the walk needs only three things: the prices, one column, and the constants. All three come from the undoing grid of the kept columns, so keep that and nothing else. When the start is wrong in the other way, priced right but not allowed, walk the twin instead. When both are wrong, one rule of smallest names repairs either fault where it finds it. And do not trust a count of steps on any one rule: a squashed cube makes it visit every corner.</p>
+</header>
+
+<section class="class step" data-step="42logi51">
+  <h2 class="sthead"><span class="stno">42logi51</span>Keep Only the Undoing Grid</h2>
+  <p data-pid="b62b2d">Joy runs the glass works of 42g on a computer, with x doors and y windows, earning 3x + 5y, under x ≤ 4, 2y ≤ 12 and 3x + 2y ≤ 18. With the slacks, the limits are the grid A with five columns, x, y, s₁, s₂, s₃, and the bounds b = (4, 12, 18). The kept unknowns name some columns of A; from here on, the <i>kept grid</i> B is the square grid of those columns, and its undoing grid B⁻¹ (27d3) holds everything a step needs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what B⁻¹ gives">
+\text{constants} = B^{-1} b @@ the kept unknowns’ values
+y^{\mathsf T} = c_B^{\mathsf T} B^{-1} @@ the prices, c_B the kept earnings
+r_j = c_j - y \cdot A_j @@ one column priced
+\htmlClass{new}{d = B^{-1} A_j} @@ the entering column, for the ratio test
+  </pre>
+  <p data-pid="ee67bb">The walk of 42p2, done this way: start with the slacks kept, so B = I and the prices are 0. Price the columns, choose y, find its column, and take the ratio test. After the swap, one round of row moves (27l1) turns the old B⁻¹ into the new one, pivoting on the entering column’s entry in the leaving row.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s walk, short form">
+B = I:\ r_x = 3,\ r_y = 5 @@ y enters
+d = (0, 2, 2),\ B^{-1}b = (4, 12, 18) @@ ratios 6 and 9: s₂ leaves
+y = (0, \tfrac52, 0):\ r_x = 3,\ r_{s_2} = -\tfrac52 @@ x enters
+d = (1, 0, 3),\ B^{-1}b = (4, 6, 6) @@ ratios 4 and 2: s₃ leaves
+\htmlClass{new}{y = (0, \tfrac32, 1):\ r_{s_2} = -\tfrac32,\ r_{s_3} = -1} @@ stop at 36, as 42p3
+  </pre>
+  <p data-pid="f4d7b1">Rewriting the whole table touches every entry, about m times n + m numbers a step for m limits and n unknowns. The short form touches the m by m undoing grid and one dot product per column priced, and a column that is mostly zeros prices in a few multiplications. With thousands of columns and a few hundred rows, that is the whole saving; and a column need not even be written down until it is priced.</p>
+  <p data-pid="cce4c0">Undoing-grid technique: <b>a step of the walk needs only the prices yᵀ = c_Bᵀ B⁻¹, the entering column B⁻¹A_j and the constants B⁻¹b, where B is the grid of the kept columns; so keep only B⁻¹, price each other column by r_j = c_j − y · A_j, and after each swap update B⁻¹ by one round of row moves pivoting on the entering column.</b> Each update multiplies by an undoable grid that differs from I in one column, so a long list of them can be kept in place of B⁻¹; rounding errors grow along the list, so B⁻¹ is worked out afresh from B every so often (27j2).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi5.1.1</span><span class="ph understand">understand</span>Which three things does a step of the walk need, and why can all of them be found from the undoing grid of the kept columns alone?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42logi52">
+  <h2 class="sthead"><span class="stno">42logi52</span>Priced Right, Limits Broken</h2>
+  <p data-pid="eabf5f">Mike hires two kinds of crew shift for his packing room. A short shift costs 2 and gives 1 hour of packing and 1 of labelling; a long shift costs 3 and gives 1 hour of packing and 3 of labelling. He needs at least 4 hours of packing and 6 of labelling, at least cost. With a short shifts and b long ones, he maximises z = −2a − 3b.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s dictionary at no shifts">
+s_1 = -4 + a + b @@ packing short by 4
+s_2 = -6 + a + 3b @@ labelling short by 6
+\htmlClass{new}{z = 0 - 2a - 3b} @@ no coefficient positive
+  </pre>
+  <p data-pid="e693e3">No coefficient of z is positive, so by 42p3 the slacks’ coefficients would already be covering prices; but the constants are below 0, so the plan is not allowed. From here on, a dictionary is <i>priced right</i> when no coefficient of z is positive. Walk keeping it priced right, and repair the constants. Choose a kept unknown with a negative constant to leave. Among the unknowns on the right with a positive coefficient in its row, let the one enter whose size of z coefficient over row coefficient is least; that ratio test keeps every coefficient of z at most 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two twin steps">
+s_2 \text{ leaves; ratios } \tfrac21,\ \tfrac33:\ b \text{ enters} @@ 
+s_1 = -2 + \tfrac23 a + \tfrac13 s_2,\ \ z = -6 - a - s_2 @@ 
+s_1 \text{ leaves; ratios } \tfrac32,\ 3:\ a \text{ enters} @@ 
+a = 3 + \tfrac32 s_1 - \tfrac12 s_2,\ \ b = 1 - \tfrac12 s_1 + \tfrac12 s_2 @@ 
+\htmlClass{new}{z = -9 - \tfrac32 s_1 - \tfrac12 s_2} @@ allowed and priced right: best
+  </pre>
+  <p data-pid="8e815e">Twin-walk technique: <b>from a dictionary that is priced right but has negative constants, let a kept unknown with a negative constant leave, and let enter, among the unknowns with a positive coefficient in its row, the one whose size of z coefficient over that coefficient is least; each step stays priced right and is a step of the walk on the twin program, so when no constant is negative the plan is best, with the slacks’ coefficients as its prices, and a leaving row with no positive coefficient proves there is no allowed plan.</b> Mike’s prices, 3/2 for an hour of packing and 1/2 for labelling, total 4 · 3/2 + 6 · 1/2 = 9, the cost of his plan, by 42g2. The twin walk is the usual way to add a new limit to a plan already solved: the old last dictionary stays priced right, and a few twin steps repair the one broken limit. It runs on the short form of 42logi51 just as well.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi5.2.1</span><span class="ph understand">understand</span>What does it mean for a dictionary to be priced right, and why does each step of the twin walk keep it so while it repairs the constants?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42logi53">
+  <h2 class="sthead"><span class="stno">42logi53</span>One Rule of Smallest Names</h2>
+  <p data-pid="d0a1b4">Mike asks for a rule that starts from any dictionary, allowed or not, priced right or not, with no first phase (42p4). Give the unknowns an order of names, here a, b, s₁, s₂. From here on, an unknown is <i>out of place</i> when it is kept with a negative constant, or on the right with a positive coefficient in z.</p>
+  <p data-pid="1ad017">Take the out-of-place unknown with the smallest name. If it is kept, it leaves, and the smallest-named unknown with a positive coefficient in its row enters. If it is on the right, it enters, and the smallest-named kept unknown with a negative coefficient in its column leaves. No ratio test is taken, and z may fall on the way.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s dictionary again">
+s_1 \text{ out of place: } a \text{ enters} @@ smallest name, positive in s₁’s row
+a = 4 - b + s_1,\ \ s_2 = -2 + 2b + s_1 @@ z = −8 − b − 2s₁
+s_2 \text{ out of place: } b \text{ enters} @@ b comes before s₁
+\htmlClass{new}{a = 3,\ b = 1,\ z = -9} @@ nothing out of place: best
+  </pre>
+  <p data-pid="ec9bc9">Smallest-names technique: <b>in any dictionary, take the out-of-place unknown with the smallest name; if it is kept, swap it with the smallest-named unknown that has a positive coefficient in its row, and if it is on the right, with the smallest-named kept unknown that has a negative coefficient in its column; this walk never circles, so it stops, with every unknown in place and the plan best, or at a kept row with no positive coefficient, so no allowed plan, or at a column with no negative coefficient, so the twin has no covering prices.</b> That it never circles is held in trust, as stated; it is 42p4’s smallest names put to work on both faults at once. It visits points that are not corners of the allowed plans at all, and on some squashed shapes it too takes a number of steps that doubles with every unknown.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi5.3.1</span><span class="ph understand">understand</span>When is an unknown out of place, and what does the rule of smallest names do with the first one it finds, kept or on the right?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42logi54">
+  <h2 class="sthead"><span class="stno">42logi54</span>A Cube the Walk Visits Whole</h2>
+  <p data-pid="599bcc">Terry tests the plain walk, which enters the unknown with the largest coefficient in z. He builds a box with two unknowns, squashed so that its top edge slopes steeply: x₁ ≤ 5 and 4x₁ + x₂ ≤ 25, earning 2x₁ + x₂. It has four corners.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two unknowns">
+(0, 0):\ 0\ \to\ (5, 0):\ 10 @@ x₁ enters, coefficient 2
+\to (5, 5):\ 15 @@ x₂ enters
+\htmlClass{new}{\to (0, 25):\ 25} @@ s₁ enters, x₁ leaves; all four
+  </pre>
+  <p data-pid="7158f5">Add a third unknown: 8x₁ + 4x₂ + x₃ ≤ 125, earning 4x₁ + 2x₂ + x₃. The walk first runs the two-unknown walk on the floor x₃ = 0, then lets x₃ in, and then runs the same walk backwards on the roof, each step raising the earnings. From here on, the <i>squashed cube</i> in n unknowns has limits 2ⁱ⁻ʲ⁺¹ summed times xⱼ over j before i, plus xᵢ, at most 5ⁱ, and earns the sum of 2ⁿ⁻ʲxⱼ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three unknowns, eight corners">
+(0,0,0),\ (5,0,0),\ (5,5,0),\ (0,25,0) @@ 0, 20, 30, 50: the floor
+(0,25,25),\ (5,5,65),\ (5,0,85) @@ 75, 95, 105: the roof, backwards
+\htmlClass{new}{(0, 0, 125):\ 125} @@ seven steps, every corner
+  </pre>
+  <p data-pid="dd86a5">Squashed-cube technique: <b>on the squashed cube in n unknowns, the walk from 0 that enters the unknown with the largest coefficient in z visits all 2ⁿ corners, in 2ⁿ − 1 steps: it walks the cube in n − 1 unknowns on the floor, lets xₙ in, and walks that cube backwards on the roof, so the count of steps doubles with each unknown.</b> That the walk keeps this pattern for every n goes by induction (4c) on n, and is held in trust here, as stated. Other entering rules have their own squashed shapes; methods with a guaranteed count that grows as a power of the size were found in 1979 and 1984 (42p4), and on real plans the walk still takes a small multiple of the number of limits.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi5.4.1</span><span class="ph understand">understand</span>How does the walk on a squashed cube reuse the walk on one fewer unknown, and why does that double the count of steps?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42logi55">
+  <h2 class="sthead"><span class="stno">42logi55</span>Moves to Watch Out For</h2>
+  <p data-pid="9e04f6">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{keep } B \text{ and solve it afresh each step}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but one round of row moves updates B⁻¹ far more cheaply (42logi51)
+\text{price every column, every step}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; any column with a positive price may enter; many need never be priced (42logi51)
+\text{twin walk: enter by the least ratio of constants}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the ratio is of z’s coefficients over the row’s, to stay priced right (42logi52)
+\text{no positive entry in the leaving row: unbounded}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; in the twin walk that row proves there is no allowed plan (42logi52)
+\text{smallest names: take the ratio test too}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the rule takes no ratio test; its order of names alone stops circling (42logi53)
+\text{the walk visits few corners, so the count is small}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; on a squashed cube the plain walk visits every corner (42logi54)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi5.5.1</span><span class="ph understand">understand</span>Which move above takes the wrong ratio in the twin walk, and what must the ratio protect?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·logi5.6.1</span><span class="tagq">do</span>Take a program of your own with more unknowns than limits. Run the walk in the short form, keeping only the undoing grid of the kept columns, and check the last prices against the full dictionary.</div>
+  <div class="chq"><span class="chid">42·logi5.6.2</span><span class="tagq">make</span>Make a solved plan, then add one new limit that cuts off its best corner. Repair it with twin steps from the old last dictionary, and count how many steps it took against starting over.</div>
+  <div class="chq"><span class="chid">42·logi5.6.3</span><span class="tagq">converse</span>The twin walk is said to be the plain walk on the twin program. Write the twin of a small program, run both walks side by side, and match each dictionary of one with a dictionary of the other.</div>
+  <div class="chq"><span class="chid">42·logi5.6.4</span><span class="tagq">edge</span>Run the rule of smallest names on a dictionary that has no allowed plan. Where does it stop, and which row proves it? Do the same on one whose earnings have no ceiling.</div>
+  <div class="chq"><span class="chid">42·logi5.6.5</span><span class="tagq">open</span>Nobody knows whether some rule for choosing the entering and leaving unknowns makes the walk take a number of steps that grows only as a power of the size of the program. Say what such a rule would have to avoid on a squashed cube.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42logi4.html">← 42·logi4 · how can one cut in a network make a choice?</a><a href="r42logi6.html">42·logi6 · how do you solve a big plan in pieces? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="4ae371">The short form is the <b>revised simplex method</b>; the kept grid is the <b>basis matrix</b>, pricing a column finds its <b>reduced cost</b>, the list of row-move grids is the <b>product form of the inverse</b>, and working B⁻¹ out afresh is <b>reinversion</b> or <b>refactorization</b>. Pricing only some columns is <b>partial pricing</b>. The twin walk is the <b>dual simplex method</b>, and a dictionary priced right is <b>dual feasible</b>. The rule of smallest names on both faults is the <b>criss-cross algorithm</b>, a <b>least-index</b> pivot rule like <b>Bland’s rule</b>. The squashed cube is the <b>Klee-Minty cube</b>, the plain walk’s rule is <b>Dantzig’s rule</b> of the largest coefficient, and the open question is whether a <b>strongly polynomial</b> pivot rule exists, near to the <b>polynomial Hirsch</b> question.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="630fdb">George Dantzig and William Orchard-Hays gave the revised method and the product form of the inverse in 1953 and 1954, for the first computers to run the walk. Carlton Lemke gave the dual simplex method in 1954. Tamás Terlaky gave the criss-cross rule in 1985, and Zhe-Min Wang independently in 1987; Stanley Zionts had used the name for another rule in 1969. Kees Roos built a squashed shape for the criss-cross rule in 1990. Victor Klee and George Minty published their cube in 1972. Leonid Khachiyan’s method of 1979 and Narendra Karmarkar’s of 1984 have power-of-the-size counts, and Daniel Spielman and Shang-Hua Teng explained in 2001 why the walk is fast in practice.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

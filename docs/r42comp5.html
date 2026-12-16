@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·comp5 · How Else Can a Network Be Routed or Spanned?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42comp4.html">← 42·comp4 how does a robot find a way around obstacles?</a><a href="r42comp6.html">next: 42·comp6 what can the links of a network reveal? →</a></p>
+  <div class="tags"><span class="tag vcls">algorithms</span><span class="tag comp">42·comp5 · computing</span></div>
+  <h1>How Else Can a Network Be Routed or Spanned?</h1>
+  <p data-pid="07d4fa">How else can a network be routed or spanned? 42m found the shortest route and the cheapest spanning tree, 42n allowed negative lengths, and 42f pushed flow until a cut was full. Real questions ask for more: the second-best route, a spare route sharing no link, a fast flow, a cheapest tree when links run one way, a cheaper network with junctions added, a faster clock, an order of things that keeps groups together, and the best tree-shaped model of data. Three moves do most of the work. Walk out in layers and use only links that lead forward. Add a price to each dot and reweight the links by it, which changes no comparison between routes. And shrink a cycle to one dot, solve the smaller problem, and open the cycle up again.</p>
+  <p class="gesture" data-pid="f06333">Before inventing a new method, ask which old one the question already is. A ride is a list of junctions, a clock period a longest path, a set of limits on differences a shortest-route problem, and the best tree model a heaviest spanning tree. Then mend the old method only where the new question breaks it: forbid the links an earlier answer used, reweight away negative lengths, keep only forward links, or shrink a cycle that greed has made.</p>
+</header>
+
+<section class="class step" data-step="42comp51">
+  <h2 class="sthead"><span class="stno">42comp51</span>A Ride as a List of Numbers</h2>
+  <p data-pid="ca8a7b">Terry rides a country cycle network where every junction carries a number and every path between junctions is signposted to the next number. He does not carry a map on the ride, only a list. At home he plans it on the network map, which shows each junction and the length of each signposted path in kilometres.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s map, from junction 12 to junction 44">
+12\text{-}15: 4,\ 12\text{-}27: 6,\ 15\text{-}31: 5 @@ 
+27\text{-}31: 2,\ 27\text{-}40: 7,\ 31\text{-}44: 6,\ 40\text{-}44: 3 @@ 
+\text{settled: } 12{:}\,0,\ 15{:}\,4,\ 27{:}\,6,\ 31{:}\,8,\ 40{:}\,13,\ 44{:}\,14 @@ the nearest first (42m2)
+\htmlClass{new}{\text{the ride: } 12,\ 27,\ 31,\ 44} @@ 14 km
+  </pre>
+  <p data-pid="eda87c">Every route of three paths ties for fewest junctions, which the layers of 42m1 would find; the nearest first picks the shortest of them. Between two numbers the signs lead, so the list of numbers is the whole plan, and a missed turn costs only a ride back to the last number.</p>
+  <p data-pid="ca5fd1">Junction-list technique: <b>a network signposted only at numbered junctions is a graph whose dots are the junctions and whose links are the signposted paths, each with its length; a route is a list of junction numbers, each next to the one before, and the shortest list by length or by count of junctions is found by the nearest first or by layers.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp5.1.1</span><span class="ph understand">understand</span>Why is a list of junction numbers a whole plan on a numbered network, and which earlier method finds the shortest list?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp52">
+  <h2 class="sthead"><span class="stno">42comp52</span>The Second-Best Route</h2>
+  <p data-pid="47882f">Jean’s delivery map has a best route from s to t, but she wants a ready second-best for days when it is closed. Any other route agrees with the best one up to some dot, then leaves it by a link the best one does not use. So try each dot of the best route in turn as the place to leave.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s map">
+s\text{-}a: 1,\ s\text{-}b: 2,\ a\text{-}c: 1 @@ 
+b\text{-}c: 1,\ a\text{-}t: 4,\ b\text{-}t: 3,\ c\text{-}t: 1 @@ 
+\text{best: } s, a, c, t = 3 @@ the nearest first
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: leaving the best route at each dot">
+\text{leave at } s,\ \text{no } s\text{-}a:\ s, b, c, t = 4 @@ 
+\text{leave at } a,\ \text{no } a\text{-}c,\ \text{no } s:\ 1 + 4 = 5 @@ 
+\text{leave at } c,\ \text{no } c\text{-}t,\ \text{no } s, a:\ 2 + 4 = 6 @@ c, b, t
+\htmlClass{new}{\text{second best: } s, b, c, t = 4} @@ the cheapest in the pool
+  </pre>
+  <p data-pid="a58cb9">The fixed part up to the leaving dot is the root. Forbidding the root’s earlier dots keeps the route from looping back; forbidding the link the best route used there makes it truly leave. For the third best, the same is done along the second, also forbidding every link that an earlier route with the same root took, and the pool keeps the candidates already found.</p>
+  <p data-pid="7f30ea">Next-route technique: <b>given the best k routes, find the next by taking each dot of the latest route as a leaving dot: keep the route up to it as a fixed root, forbid the root’s other dots and every link out of the leaving dot that an earlier route with the same root used, find the shortest way on, and add root plus way on to a pool; the cheapest route in the pool not yet taken is the next best.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp5.2.1</span><span class="ph understand">understand</span>Why does every route other than the best agree with it up to some dot, and how does forbidding links at that dot list the next best?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp53">
+  <h2 class="sthead"><span class="stno">42comp53</span>Reweighting Keeps the Best Route Best</h2>
+  <p data-pid="d273c8">Claire runs a courier network of one-way links. Some links have negative lengths, because a parcel picked up on the way pays for more than the leg costs. 42n’s rounds handle these but are slow when every pair of dots is wanted. The nearest first is fast, but 42m2 needs lengths of at least 0.</p>
+  <p data-pid="5bdfaf">Give every dot a price p, and replace each length by itself plus the price of its tail less the price of its head. Along any route from s to t the inner prices cancel, so every route from s to t shifts by the same amount, and the best stays best. Choose p(v) as the distance to v from an extra dot joined to every dot by a link of length 0, found by 42n2’s rounds; a distance is never more than a neighbour’s distance plus the link between them, so every new length is at least 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s three dots">
+a \to b: 2,\ a \to c: 1,\ b \to c: -3 @@ 
+p(a) = 0,\ p(b) = 0,\ p(c) = -3 @@ from the extra dot
+\ell^{\prime}(u, w) = \ell(u, w) + p(u) - p(w) @@ 
+a \to b: 2,\ a \to c: 4,\ b \to c: 0 @@ none negative
+\htmlClass{new}{a, b, c:\ -1 + 3 = 2;\quad a, c:\ 1 + 3 = 4} @@ both shifted by 3
+  </pre>
+  <p data-pid="a4454d">Then one round-based run and a nearest first from every dot give every distance. The same reweighting, with the distances from s as prices, lets Claire find a spare route sharing no link with the first: reweight, turn the first route’s links backward, find the shortest route again, and drop any link used both ways; the two that remain share no link and have the least total length.</p>
+  <p data-pid="1200bc">Reweighting technique: <b>adding to each link the price of its tail less the price of its head shifts every route between two given dots by the same amount, so it changes no comparison between them; with prices equal to distances from one extra dot joined to all, every new length is at least 0 and the nearest first can be run from every dot; with distances from s as prices, a second search on the reweighted graph with the first route reversed gives two routes with no link in common and the least total.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp5.3.1</span><span class="ph understand">understand</span>Why does reweighting each link by the price of its tail less the price of its head leave the best route unchanged?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp54">
+  <h2 class="sthead"><span class="stno">42comp54</span>Flow Along Whole Layers at Once</h2>
+  <p data-pid="34e884">Mike’s pipe network carries water from s to t. 42f2 pushed flow along any route with room left, one route at a time, and some choices of route take very many pushes. Choose better: walk out from s in layers over the links with room (42m1), and keep only the links that step from one layer to the next.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s pipes, with room">
+s \to a: 3,\ s \to b: 2,\ a \to b: 1,\ a \to t: 2,\ b \to t: 3 @@ 
+\text{layers: } s;\ a, b;\ t @@ a to b stays in one layer, dropped
+\text{push } 2 \text{ along } s, a, t;\ 2 \text{ along } s, b, t @@ until every forward route has a full link
+\text{new layers: } s;\ a;\ b;\ t @@ t is farther
+\htmlClass{new}{\text{push } 1 \text{ along } s, a, b, t:\ \text{flow } 5} @@ the cut round s is 3 + 2
+  </pre>
+  <p data-pid="cebe12">After a phase every route of the old shortest length has a full link, and the only new room runs backward, from a layer to the one before, which cannot make a route shorter. So the distance from s to t in links grows by at least one each phase, and there are fewer phases than dots.</p>
+  <p data-pid="735ec6">Layered-flow technique: <b>split the links with room into layers by distance from s, keep only links from one layer to the next, and push flow along these forward routes until each has a full link; each such phase lengthens the shortest route with room, so at most n − 1 phases reach the largest flow.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp5.4.1</span><span class="ph understand">understand</span>Why does a phase of pushing along forward links make the shortest route with room longer, and how does that bound the number of phases?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp55">
+  <h2 class="sthead"><span class="stno">42comp55</span>Pushing Extra Downhill</h2>
+  <p data-pid="632b03">Mike tries a second method on the same pipes. Instead of whole routes, let any dot hold more water coming in than going out for a while, from here on its <i>extra</i>. Give every dot a height. The source starts at the height n, the number of dots, and every other dot at 0, and the source fills every pipe leaving it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: pushing on Mike’s pipes, n = 4">
+s \to a: 3,\ s \to b: 2 @@ the source fills its pipes
+a:\ \text{extra } 3,\ \text{no lower neighbour: raise to } 1 @@ 
+a \to t: 2,\ a \to b: 1 @@ pushed downhill
+b:\ \text{extra } 3,\ \text{raise to } 1;\ b \to t: 3 @@ 
+\htmlClass{new}{\text{no extra left: flow } 5} @@ as by layers
+  </pre>
+  <p data-pid="7657f0">Water is pushed only along a link with room to a neighbour exactly one lower. A dot with extra and no such neighbour is raised to one above its lowest neighbour with room. Extra that can never reach t climbs above the source’s height and flows back to it. No height passes 2n − 1, which bounds the work.</p>
+  <p data-pid="1292f0">Push-and-raise technique: <b>let dots hold extra flow, give each a height, start the source at n and fill its links; push extra from a dot to a neighbour exactly one lower along a link with room, and raise a dot with extra and no such neighbour to one above its lowest neighbour with room; when no dot holds extra, the flow is largest.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp5.5.1</span><span class="ph understand">understand</span>What does a dot do with extra flow when no neighbour with room is lower, and why does the method end with the largest flow?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp56">
+  <h2 class="sthead"><span class="stno">42comp56</span>The Cheapest Tree When Links Run One Way</h2>
+  <p data-pid="999fdb">Evita sends a file from a hub r to three offices over one-way links, each with a price. She wants the cheapest set of links by which every office is reached from r, each office by exactly one incoming link. 42m3’s greedy tree ignores direction, and its cheapest tree may not reach outward from r.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s links">
+r \to a: 5,\ r \to b: 6,\ a \to b: 1,\ b \to a: 2,\ b \to c: 3 @@ 
+\text{cheapest in: } b \to a,\ a \to b,\ b \to c @@ a cycle through a and b
+\text{shrink } \{a, b\} \text{ to one dot } X @@ 
+r \to a: 5 - 2 = 3,\quad r \to b: 6 - 1 = 5 @@ less the cycle link it would replace
+\htmlClass{new}{\text{take } r \to a;\ \text{drop } b \to a:\ 5 + 1 + 3 = 9} @@ open the cycle up
+  </pre>
+  <p data-pid="f5ff7b">If the cheapest incoming links make no cycle, they are the answer. A cycle cannot be all kept, since nothing would reach it from r, but all but one of its links can be. A link entering the cycle at v replaces the cycle’s link into v, so its true added price is its own price less that link’s. Shrink, reprice, solve the smaller graph, and open up.</p>
+  <p data-pid="edead6">Shrink-the-cycle technique: <b>to find the cheapest set of one-way links reaching every dot from r, each dot by one link, take each dot’s cheapest incoming link; if they make a cycle, shrink it to one dot, price each link entering it at its own price less that of the cycle link into the same dot, solve the smaller graph, and open the cycle up, dropping the one cycle link its chosen entering link replaces.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp5.6.1</span><span class="ph understand">understand</span>Why can a cycle of cheapest incoming links not all be kept, and why is a link entering the cycle repriced by subtracting a cycle link?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp57">
+  <h2 class="sthead"><span class="stno">42comp57</span>Junctions That Shorten a Network</h2>
+  <p data-pid="e888d4">Joy must join three villages at the corners of a triangle with sides of 10 km. The cheapest spanning tree uses two sides, 20 km. A junction at the centre, with a road to each village, does better.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s three villages">
+\text{spanning tree: } 10 + 10 = 20 \text{ km} @@ 42m3
+\text{centre to corner} = \tfrac{10}{\sqrt{3}} \approx 5.77 \text{ km} @@ 
+\htmlClass{new}{3 \times 5.77 \approx 17.3 \text{ km}} @@ about 13% shorter
+  </pre>
+  <p data-pid="a620c9">Where should a junction go? Nudge it a little in some direction: each road lengthens or shortens by the nudge times the cosine of the angle between the nudge and that road (21b). At the best place no nudge helps, so the three unit arrows along the roads add to nothing, which puts them a third of a turn apart: 120°. If a village’s own corner angle is 120° or more, the junction sits at that village.</p>
+<div class="eqline c6" data-tex="\vec{u}_1 + \vec{u}_2 + \vec{u}_3 = \vec{0} \Rightarrow 120^\circ \text{ apart}"></div>
+  <p data-pid="0f5184">For many villages the best network has at most n − 2 junctions, each with three roads at 120°, but which villages share junctions has very many shapes, and no fast recipe is known. On a graph, where junctions must be dots, the cheapest spanning tree on the distances between the chosen dots, opened back into paths, costs at most twice the best.</p>
+  <p data-pid="f04a6c">Junction technique: <b>points can be joined more cheaply than by any spanning tree on them by adding junctions; at a best junction three links meet at 120°, because the unit arrows along them must add to nothing; a best network on n points has at most n − 2 junctions, and choosing their shape is hard in general.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp5.7.1</span><span class="ph understand">understand</span>Why do three links meet at equal angles at a best junction, and when does a best network on three points use no junction at all?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp58">
+  <h2 class="sthead"><span class="stno">42comp58</span>A Faster Clock by Moving Registers</h2>
+  <p data-pid="2386a7">Jean’s circuit is a loop of three gates, A, B and C, each taking 3 ns, with registers (39h4) on the links between them. A signal starts at a register’s output and must settle before the next clock rise at a register’s input. So the clock period must cover the slowest run of gates with no register between them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s loop">
+\text{registers: } A \to B: 0,\ B \to C: 0,\ C \to A: 2 @@ 
+\text{slowest run: } A, B, C = 9 \text{ ns} @@ the clock period
+\text{slide one register from } C\text{’s output to its input} @@ r(C) = 1
+B \to C: 1,\ C \to A: 1 @@ the loop still holds 2
+\htmlClass{new}{\text{slowest run: } A, B = 6 \text{ ns}} @@ 
+  </pre>
+  <p data-pid="2f7611">Sliding r(v) registers from a gate’s outputs to its inputs changes each link’s count to w(u, v) + r(v) − r(u). The inner terms cancel round any loop, so every loop keeps its registers, and the circuit gives the same outputs, shifted in time. The counts must stay at least 0, and every run of gates slower than the period c must keep at least one register.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the limits, all differences">
+r(u) - r(v) \le w(u, v) @@ no count below 0
+r(u) - r(v) \le W(u, v) - 1 @@ u to v slower than c, W its fewest registers
+\htmlClass{new}{x - y \le b:\ \text{a link of length } b} @@ solved by rounds (42n2)
+  </pre>
+  <p data-pid="bbff03">Register-sliding technique: <b>sliding r(v) registers from each gate’s outputs to its inputs gives each link w + r(head) − r(tail) registers, keeps every loop’s count, and keeps the outputs; a clock period c is reachable exactly when limits r(u) − r(v) ≤ b, one for each link and one for each too-slow run, have an answer, which is a shortest-route problem solved by rounds, with no answer exactly when some cycle has negative total.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp5.8.1</span><span class="ph understand">understand</span>Why does sliding registers across gates keep the count on every loop, and why are the limits for a target clock period a shortest-route problem?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp59">
+  <h2 class="sthead"><span class="stno">42comp59</span>Keeping Groups Side by Side</h2>
+  <p data-pid="5548c4">Evita hangs five photographs, a to e, in one row. Each of three stories needs its photographs side by side: a and b; b and c; d and e. From here on, a <i>choice tree</i> holds every allowed order at once. Its leaves are the photographs; an any-order node lets its children come in any order, and a fixed node lets them come only in its order or its reverse.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one story at a time">
+\text{start: any order of } a, b, c, d, e @@ 120 orders
+\{a, b\}:\ \text{any}(\text{any}(a, b), c, d, e) @@ 48
+\{b, c\}:\ \text{any}(\text{fixed}(a, b, c), d, e) @@ 12
+\{d, e\}:\ \text{any}(\text{fixed}(a, b, c), \text{any}(d, e)) @@ 2 × 2 × 2 = 8
+\htmlClass{new}{\{a, c\}:\ \text{no order}} @@ b sits between them
+  </pre>
+  <p data-pid="4d8226">Each new group is fitted by a small set of local patterns on the tree, working up from the group’s leaves; if no pattern fits, no order exists. Written as a grid of 0s and 1s, one row per story and one column per photograph, the question is whether the columns can be ordered so that each row’s 1s stand together, and the choice tree answers it in time about the size of the grid.</p>
+  <p data-pid="3cfec8">Choice-tree technique: <b>keep every order of a set allowed by the groups so far in one tree of any-order and fixed-or-reversed nodes, and add one group at a time by local patterns; a group that fits no pattern shows that no order keeps every group together, and a grid of 0s and 1s has its columns orderable with each row’s 1s together exactly when its rows, as groups, pass.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp5.9.1</span><span class="ph understand">understand</span>What do the two kinds of node in a choice tree allow, and how does the tree show that no order keeps every group together?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp510">
+  <h2 class="sthead"><span class="stno">42comp510</span>The Best Tree-Shaped Model of Data</h2>
+  <p data-pid="8c08d5">Sarah records four yes-or-no readings in her garden each morning for a year: cloud, rain, wet grass and the sprinkler on. She wants a model in which each reading depends on at most one other, a tree, fitted to her records. For each pair she finds what one tells about the other, the shared information of 30comp3, in bits.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s pairs">
+\text{rain, wet}: 0.40;\ \text{cloud, rain}: 0.30 @@ 
+\text{sprinkler, wet}: 0.20;\ \text{cloud, wet}: 0.15 @@ 
+\text{cloud, sprinkler}: 0.05;\ \text{rain, sprinkler}: 0.02 @@ 
+\htmlClass{new}{\text{heaviest tree: cloud, rain, wet, sprinkler}} @@ 0.90 bits, greedy (42m3)
+  </pre>
+  <p data-pid="f3d823">Why the heaviest tree? Under a fitted tree model the average surprise of a morning’s records (30comp1) is the sum of each reading’s own surprise, less the shared information along each link of the tree. The first sum is the same for every tree, so the best tree has the largest total shared information, found by 42m3’s greedy choice taken heaviest first.</p>
+<div class="eqline c6" data-tex="\text{surprise} = \textstyle\sum_i H(X_i) - \sum_{\text{links}} I"></div>
+  <p data-pid="f47872">Heaviest-tree technique: <b>to fit the best model in which each reading depends on at most one other, weight each pair of readings by their shared information in the data and take the heaviest spanning tree; the model’s average surprise is the sum of the readings’ own surprises less the tree’s total weight, so the heaviest tree fits best.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp5.10.1</span><span class="ph understand">understand</span>Why does the best tree-shaped model of data come from the heaviest spanning tree on shared information?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp511">
+  <h2 class="sthead"><span class="stno">42comp511</span>Moves to Watch Out For</h2>
+  <p data-pid="f5a259">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{second best: drop one link of the best, any link}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the root must stay fixed and earlier links forbidden at each leaving dot (42comp52)
+\text{add one constant to every length to clear negatives}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; routes with more links grow more, so the best can change; reweight by prices (42comp53)
+\text{keep links inside a layer in the layered flow}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only forward links guarantee the route lengthens each phase (42comp54)
+\text{greedy cheapest tree on one-way links}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it ignores direction; take cheapest incoming links and shrink cycles (42comp56)
+\text{junction where the roads meet at right angles}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; at a best junction three links meet at 120° (42comp57)
+\text{a register slid across a gate adds one to the loop}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; counts change by r(head) less r(tail), which cancels round every loop (42comp58)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp5.11.1</span><span class="ph understand">understand</span>Which move above adds the same amount to every link to clear negative lengths, and why can that change which route is best?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·comp5.12.1</span><span class="tagq">do</span>Draw a small network with lengths, find its best route, and list the next two best by leaving the latest route at each dot in turn.</div>
+  <div class="chq"><span class="chid">42·comp5.12.2</span><span class="tagq">make</span>Make a one-way network in which each dot’s cheapest incoming link forms a cycle, and find the cheapest set of links reaching every dot from the root by shrinking it.</div>
+  <div class="chq"><span class="chid">42·comp5.12.3</span><span class="tagq">converse</span>Reweighting by prices changes no comparison between routes with the same ends. Decide whether any change of lengths that keeps every such comparison must come from prices, and give a reason.</div>
+  <div class="chq"><span class="chid">42·comp5.12.4</span><span class="tagq">edge</span>Say what the junction method gives for three points on one straight line, and for three points where one corner angle is exactly a third of a turn.</div>
+  <div class="chq"><span class="chid">42·comp5.12.5</span><span class="tagq">open</span>No fast recipe is known for the best network with junctions on many points. Say what makes the choice of junctions hard, and what quick method you would try first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42comp4.html">← 42·comp4 · how does a robot find a way around obstacles?</a><a href="r42comp6.html">42·comp6 · what can the links of a network reveal? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="e55bd1">A network signposted by numbered junctions is a <b>numbered-junction network</b> (in Dutch a <b>knooppuntennetwerk</b>). Listing the next best routes is <b>k shortest path routing</b>, the method of footing 2 <b>Yen’s algorithm</b>, its root and leaving dot the <b>root path</b> and <b>spur node</b>. Reweighting by prices is <b>Johnson’s algorithm</b>, the prices a <b>potential function</b>, and the spare route method <b>Suurballe’s algorithm</b> for <b>edge-disjoint paths</b>. Flow in layers is <b>Dinic’s algorithm</b>, the layers a <b>level graph</b>, a phase’s flow a <b>blocking flow</b>; pushing extra is the <b>push-relabel algorithm</b>, the extra <b>excess</b>, a raise a <b>relabel</b>, and a flow with extra a <b>preflow</b>. The cheapest one-way tree is a <b>minimum spanning arborescence</b> or <b>optimum branching</b>, found by <b>Edmonds’ algorithm</b>, also called the <b>Chu-Liu/Edmonds algorithm</b>. Junctions make a <b>Steiner tree</b>, the junctions <b>Steiner points</b>, the best one for three points the <b>Fermat point</b>, and the twice-the-best method on graphs the <b>metric closure</b> approximation. Moving registers is <b>retiming</b>, and limits on differences are <b>difference constraints</b>. The choice tree is a <b>PQ tree</b>, with <b>P-nodes</b> and <b>Q-nodes</b>, and its grid question the <b>consecutive ones property</b>. The best tree model is the <b>Chow-Liu tree</b>, weighted by <b>mutual information</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="229dc1">Hugo Bollen designed the first numbered-junction cycle network, in the Belgian province of Limburg, opened in 1995. Jin Yen published his method in 1971, John Suurballe his in 1974 and Donald Johnson his in 1977. Yefim Dinitz published flow in layers in 1970, and Andrew Goldberg and Robert Tarjan the push-relabel method in 1986. Yoeng-Jin Chu and Tseng-Hong Liu found the branching method in 1965 and Jack Edmonds independently in 1967. Pierre de Fermat posed the three-point question in the 1600s, and Vojtěch Jarník and Miloš Kössler studied the many-point network in 1934. Charles Leiserson and James Saxe published retiming in 1983. Delbert Fulkerson and Oliver Gross studied the consecutive ones property in 1965, and Kellogg Booth and George Lueker invented PQ trees in 1976. C. K. Chow and C. N. Liu published their tree in 1968.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

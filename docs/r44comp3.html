@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>44·comp3 · How Are Stronger Error-Correcting Codes Built?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r44comp2.html">← 44·comp2 how does a message check itself?</a><a href="r44crypt3.html">next: 44·crypt3 how is a modern block cipher built from a finite field? →</a></p>
+  <div class="tags"><span class="tag vcls">coding and information</span><span class="tag comp">44·comp3 · computing</span></div>
+  <h1>How Are Stronger Error-Correcting Codes Built?</h1>
+  <p data-pid="bc9906">How are stronger error-correcting codes built? 44comp built H’s code, which fixes one flip in seven bits, and the value code, which fixes damaged symbols over a field. This page decodes any straight code by a table of its shifted copies, counts a code’s weights from its check code, doubles codes into longer ones read as value tables of 44l4’s polynomials and decodes them by vote, keeps words greedily in dictionary order, puts one code inside another, returns a short list when the damage is too great for one answer, and reads one message bit from just two places of a damaged word.</p>
+  <p class="gesture" data-pid="c231d2">A code is built by a rule that keeps its words far apart, and read by the cheapest rule that still finds the nearest word. When the damage passes half the distance, ask for less: a short list, or one bit. When a code is too long to search, build it from smaller codes whose distances multiply or double.</p>
+</header>
+
+<section class="class step" data-step="44comp31">
+  <h2 class="sthead"><span class="stno">44comp31</span>A Table of Shifted Copies</h2>
+  <p data-pid="676c90">Sarah steers a model boat by radio with four commands, each sent as five bits: 00000, 01101, 10110 and 11011. These four words are a straight code of least distance 3 (44comp2), so one flip is fixed. Her receiver needs a rule for every one of the 32 words that can arrive.</p>
+  <p data-pid="537ab2">Add a word e to every code word and you get a shifted copy e + C of the code, as 19d2 shifted a part-group. Copies never overlap (19d3), so the 32 words fall into 32 ÷ 4 = 8 copies. From here on, a copy’s <i>leader</i> is a lightest word in it. A received word r lies in one copy; the flips most likely to have happened are its leader, so read r as r plus the leader.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>leader</th><th>H r</th><th>the rest of the copy</th></tr>
+    <tr><th>00000</th><td>000</td><td>01101 10110 11011</td></tr>
+    <tr><th>10000</th><td>100</td><td>11101 00110 01011</td></tr>
+    <tr><th>01000</th><td>010</td><td>00101 11110 10011</td></tr>
+    <tr><th>00100</th><td>001</td><td>01001 10010 11111</td></tr>
+    <tr><th>00010</th><td>101</td><td>01111 10100 11001</td></tr>
+    <tr><th>00001</th><td>011</td><td>01100 10111 11010</td></tr>
+    <tr><th>11000</th><td>110</td><td>10101 01110 00011</td></tr>
+    <tr><th>10001</th><td>111</td><td>11100 00111 01010</td></tr>
+  </table></div>
+  <p data-pid="4472c7">Copy technique: <b>list the shifted copies of a straight code and choose a lightest word in each as its leader; read every received word as itself plus its copy’s leader, which is a nearest code word; and name the copy by H r alone, since two words lie in one copy exactly when H gives them the same value.</b> So the receiver stores only the 8 leaders, filed by H r, not all 32 words. 44comp3’s flip-finder is this table for H’s code, where every leader has weight at most 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one word read">
+H = (10010,\ 01001,\ 00111) @@ rows, each even on every code word
+r = 10100,\ \ H r = 101 @@ one dot with each row
+\text{leader of } 101 = 00010 @@ the table
+\htmlClass{new}{r + 00010 = 10110} @@ the third command
+  </pre>
+  <p data-pid="42cbdf">The last two copies each hold two words of weight 2: 11000 and 00011 in one, 10001 and 01010 in the other. The leader is a choice, and it fixes only the two-flip patterns chosen. A code with no ties, where every word lies within t of exactly one code word, is perfect (44comp4).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·comp3.1.1</span><span class="ph understand">understand</span>How does the table of shifted copies decode any straight code, and why does the receiver need only one leader for each value of the check?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44comp32">
+  <h2 class="sthead"><span class="stno">44comp32</span>The Code Seen From Its Checks</h2>
+  <p data-pid="ff0d0b">Jean stores data in memory chips guarded by H’s code of 44comp2, 16 words of length 7. She wants the chance that a burst of flips turns one code word into another and slips through unseen. That needs the count of code words of each weight. Her chip maker sends a shorter list instead: the 8 words made by adding rows of H, one of weight 0 and seven of weight 4.</p>
+  <p data-pid="13b200">From here on, the <i>check code</i> of a straight code C is the set of words whose dot with every word of C is 0, on the clock of 2. The rows of a check grid H make it, and by lost-plus-reached (27c) a code of dimension k in length n has a check code of dimension n − k. The <i>weight count</i> of a code is the polynomial W(x, y), the sum over its words of x to the number of 0s times y to the number of 1s.</p>
+  <p data-pid="58fe9b">Weight-count technique: <b>a straight code’s weight count is its check code’s weight count with x + y put for x and x − y for y, divided by the size of the check code.</b> Why: for a word u, the dots u · c over the check code are all 0 when u is in C, and otherwise 0 for exactly half of them, since the dot keeps sums and reaches 1 (27c). So the sum of (−1) to the u · c over the check code counts the check code when u is in C and is 0 otherwise. Sum that against x and y over all words u, swap the two sums, and each place splits off on its own: a factor x + y where c has a 0, x − y where it has a 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: H’s code from its check code">
+W_{\text{check}} = x^7 + 7x^3y^4 @@ one 0, seven of weight 4
+\tfrac18\big[(x+y)^7 + 7(x+y)^3(x-y)^4\big] @@ put x + y and x − y
+\htmlClass{new}{= x^7 + 7x^4y^3 + 7x^3y^4 + y^7} @@ H’s code: 1, 7, 7, 1
+  </pre>
+  <p data-pid="f6b20f">A flip pattern passes unseen exactly when it is itself a code word. With each bit flipped by chance p, Jean’s chance of an unseen error is the weight count less its first term, at x = 1 − p and y = p. For a long code with few checks, the check code is the short list, and the technique saves the long count.</p>
+  <pre class="lines" data-k="ember" data-label="this page: unseen errors">
+7p^3(1-p)^4 + 7p^4(1-p)^3 + p^7 @@ the code words of weight above 0
+\htmlClass{new}{p = 0.01:\ \approx 6.8 \times 10^{-6}} @@ about seven in a million
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·comp3.2.1</span><span class="ph understand">understand</span>What is the check code of a straight code, and how does the weight-count technique turn its weights into the weights of the code?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44comp33">
+  <h2 class="sthead"><span class="stno">44comp33</span>Codes Doubled</h2>
+  <p data-pid="1d1fc9">Terry’s weather balloon sends each reading as one of 64 shades, 6 bits, over a weak radio link that flips many bits. H’s code is too weak; he wants a code of length 32 whose words lie at least 16 apart, so it fixes any 7 flips. He builds it by doubling.</p>
+  <p data-pid="94c955">Take two straight codes of the same length: A with least distance d₁ and B with least distance d₂. Join each word u of A to u + v for each v of B. Doubling technique: <b>the words (u, u + v), with u in A and v in B, form a straight code of twice the length whose dimension is the sum of the two and whose least distance is the smaller of 2d₁ and d₂.</b> If v is 0, the word is u twice, of weight at least 2d₁. If not, the weight of u plus the weight of u + v is at least the weight of v (44comp1’s triangle inequality), so at least d₂.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one doubling">
+A:\ \text{even words of length } 4,\ d_1 = 2 @@ 8 words
+B:\ \{0000,\ 1111\},\ d_2 = 4 @@ 2 words
+\htmlClass{new}{\text{length } 8,\ 2^{3+1} = 16 \text{ words},\ d = 4} @@ smaller of 2 · 2 and 4
+  </pre>
+  <p data-pid="6c2e2b">The doubled codes have a second face. A table on m inputs is exactly one polynomial over the clock of 2 (44l4). From here on, the <i>degree-r value code</i> of m inputs is the set of value tables, of length 2ᵐ, of the polynomials of degree at most r. Split f by its last input: f = g + xₘh, with g of degree at most r and h at most r − 1. Its table at xₘ = 0 is g’s, and at xₘ = 1 is g + h’s: exactly the doubling. By induction on m its least distance is 2 to the power m − r.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s code">
+m = 5,\ r = 1:\ a_0 + a_1x_1 + \cdots + a_5x_5 @@ 6 message bits
+\text{length } 2^5 = 32,\ d = 2^{5-1} = 16 @@ value tables
+\htmlClass{new}{2t + 1 \le 16:\ t = 7 \text{ flips fixed}} @@ fix-radius (44comp1)
+  </pre>
+  <p data-pid="f80204">The degree-1 code is the one whose words are the tables of every sum of inputs, with a constant 0 or 1 added: any two differ in exactly half the places or in all of them. Its price is a length that doubles with every message bit added.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·comp3.3.1</span><span class="ph understand">understand</span>How does the doubling build a longer code from two shorter ones, and why is its least distance the smaller of the two quantities it names?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44comp34">
+  <h2 class="sthead"><span class="stno">44comp34</span>Decoding by Vote</h2>
+  <p data-pid="ad4dfa">Terry’s ground station cannot try all 64 code words for every reading on a slow chip. It reads each coefficient of the polynomial by a vote. Take the degree-1 code of 3 inputs, length 8, with words listed at the points 000, 001, … , 111. The message a₀, a₁, a₂, a₃ = 1, 0, 1, 1 is the table of 1 + x₂ + x₃.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one word, one flip">
+c = 10011001 @@ at 000, 001, …, 111
+r = 10011101 @@ the flip at point 101
+a_1 = c(p) + c(p + 100)\ \text{for every } p @@ only the x₁ term changes
+\text{votes } 0, 1, 0, 0 \Rightarrow a_1 = 0 @@ pairs 000·100, 001·101, …
+a_2:\ 1, 1, 1, 0;\ \ a_3:\ 1, 1, 0, 1 @@ 
+\htmlClass{new}{a_0:\ r + x_2 + x_3 = 11111011 \Rightarrow 1} @@ seven votes of eight
+  </pre>
+  <p data-pid="f0eeec">The 8 points fall into 4 pairs that differ only in x₁, and each pair is one vote for a₁. One flip spoils one pair, so it is outvoted. Then the found terms are taken away, and every place votes for a₀.</p>
+  <p data-pid="56b227">Vote technique: <b>to read the coefficient of a top term xₛ, of degree r, from a received table, sum the table over each flat on which the inputs of S run through all their values and the others stay fixed; every term of degree at most r but that one sums to 0, so each of the 2 to the m − r flats is a vote; take the majority, remove the top terms found, and go down one degree.</b> A term missing one input of S is summed over pairs that agree, so it cancels; t flips spoil at most t of the disjoint flats, so every vote is right while 2t is below the least distance.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·comp3.4.1</span><span class="ph understand">understand</span>Why does summing a received table over a flat give one vote for one coefficient, and how many flips can the votes outlast?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44comp35">
+  <h2 class="sthead"><span class="stno">44comp35</span>Keep Every Word Far Enough</h2>
+  <p data-pid="7efe3c">Claire lists all 128 words of length 7 in dictionary order, 0000000 first. She keeps each word that lies at least 3 from every word already kept, and skips the rest. She keeps 16: 0000000, 0000111, 0011001, 0011110, and so on to 1111111.</p>
+  <p data-pid="899e7c">Her 16 is the most that 44comp4’s ball count allows, 128 ÷ 8. Done for length 23 and distance 7, the same greedy rule keeps 4096 words, and they meet the ball count exactly: the code is perfect.</p>
+  <pre class="lines" data-k="ember" data-label="this page: length 23, distance 7">
+C(23,0) + C(23,1) + C(23,2) + C(23,3) @@ a ball of radius 3
+= 1 + 23 + 253 + 1771 = 2048 @@ 
+\htmlClass{new}{4096 \times 2048 = 2^{23}} @@ the balls fill every word
+  </pre>
+  <p data-pid="cfcb6d">Greedy technique: <b>run through all words in dictionary order and keep each word at least d from all kept so far; the kept words always form a straight code, and since the run stops only when every word lies within d − 1 of a kept word, the code has at least 2ⁿ divided by the ball of radius d − 1.</b> That a greedy list is closed under ⊕ is not obvious and is not proved here; the count is plain, since the balls of radius d − 1 round the kept words must cover everything.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a floor and a ceiling">
+\tfrac{2^n}{C(n,0) + \cdots + C(n,\,d-1)} \le \text{best} \le \tfrac{2^n}{C(n,0) + \cdots + C(n,\,t)} @@ greedy; balls (44comp4)
+n = 7,\ d = 3:\ \ 128/29 \le \text{best} \le 16 @@ at least 5
+\htmlClass{new}{\text{the greedy list: } 16} @@ the ceiling met
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·comp3.5.1</span><span class="ph understand">understand</span>What does the greedy rule keep, and why does its stopping give a floor on the size of the best code?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44comp36">
+  <h2 class="sthead"><span class="stno">44comp36</span>A Code Inside a Code</h2>
+  <p data-pid="144d2b">Mike’s archive writes data in blocks. An outer value code over the field of 16 (44comp5, 44g2) takes 9 symbols of 4 bits to 15 symbols, least distance 15 − 9 + 1 = 7. Each symbol of 4 bits is then sent by H’s code as 7 bits, least distance 3. A block is 105 bits carrying 36.</p>
+  <p data-pid="1acb07">From here on, the <i>outer code</i> works on symbols and the <i>inner code</i> on the bits of one symbol. Nesting technique: <b>code the message by an outer code of least distance D over a field, then send each symbol by an inner code of least distance d; the result has least distance at least D times d, and is decoded inner first, then outer.</b> Two different messages differ in at least D outer symbols, and each such symbol’s inner words differ in at least d bits.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s block">
+D = 7,\ d = 3:\ \text{least distance} \ge 21 @@ the product
+\text{inner: a symbol goes wrong only with 2 flips} @@ it fixes 1
+\text{outer: fixes 3 wrong symbols} @@ 2 · 3 ≤ 15 − 9
+\htmlClass{new}{\text{any } 7 \text{ flips fixed};\ 8 \text{ can spoil } 4 \text{ symbols}} @@ about a quarter of 21
+  </pre>
+  <p data-pid="ceda11">Inner then outer fixes only about a quarter of the product. The inner decoder knows more than it says: a block fixed with one flip is less sure than one with none. Let the outer code mark the least sure symbols as erased. Dropping s erased places from a value code leaves one of length n − s, so it fixes e wrong symbols and s erased ones when 2e + s ≤ D − 1 (44comp5). Trying several cut-offs for what counts as unsure, and keeping any answer close enough, fixes nearly half the product.</p>
+  <p data-pid="1f72e8">Letting the inner code change from symbol to symbol, over all the short codes of its size, gives codes of fixed rate whose distance stays a fixed share of the length as they grow, built by a recipe rather than by search. Grouping a value code’s symbols into bundles before decoding carries the list decoding of the next footing almost as far as any code can go.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·comp3.6.1</span><span class="ph understand">understand</span>Why is the least distance of a code inside a code at least the product of the two distances, and why does decoding inner then outer fall short of it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44comp37">
+  <h2 class="sthead"><span class="stno">44comp37</span>A Short List Instead of One Answer</h2>
+  <p data-pid="369e6f">Randy’s value code over ℤ/13 sends lines, a + bx, as their values at all 13 hours. Its least distance is 12, so it fixes 5 damaged symbols. A scratched label has 7 damaged. No single answer can be promised; but a short list can, and a later check, a fingerprint of the message, picks from it.</p>
+  <p data-pid="c963ff">From here on, <i>list decoding</i> to t agreements returns every code word that agrees with the received word in at least t places. Fit a curve through all 13 points first: a polynomial Q(x, y) = Q₀(x) + Q₁(x)y + Q₂(x)y², with Qⱼ of degree at most 5 − j, that is 0 at every received point. It has 15 unknown coefficients and 13 equations, so one other than 0 exists (27c).</p>
+  <pre class="lines" data-k="ember" data-label="this page: why every close line divides Q">
+\text{unknowns } 6 + 5 + 4 = 15 > 13 @@ so Q exists
+Q\big(x, f(x)\big) \text{ has degree} \le 5 @@ f a line
+\text{zero at every agreement: } t \ge 6 \text{ zeros} @@ 
+Q\big(x, f(x)\big) = 0 \Rightarrow y - f(x) \mid Q @@ remainder is value (44c3)
+\htmlClass{new}{\text{at most } 2 \text{ lines, up to } 7 \text{ damaged}} @@ Q has degree 2 in y
+  </pre>
+  <p data-pid="ad0c01">List technique: <b>to list every polynomial of degree below k that agrees with n received points in at least t places, find a Q(x, y) other than 0 that vanishes at all n points with more unknown coefficients than n, of weighted degree below t; every such polynomial f makes y − f(x) a factor of Q, so the list is among Q’s factors and is no longer than Q’s degree in y.</b></p>
+  <p data-pid="3c7fc9">How long can any list be? Keep t agreements of each of the L words. Two code words agree in at most a = k − 1 places, so the pairs counted place by place are at most a for each pair of words. The dot bound (18b1) does the rest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the list’s length">
+\textstyle\sum m_i = Lt @@ mᵢ: words agreeing at place i
+\textstyle\sum m_i^2 \ge (Lt)^2/n @@ dot bound with all 1s
+\textstyle\sum m_i^2 - \sum m_i \le L(L-1)a @@ pairs at each place
+\htmlClass{new}{L \le \tfrac{t - a}{t^2/n - a}\ \text{when } t^2 > an} @@ n = 13, a = 1, t = 6: L ≤ 2
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·comp3.7.1</span><span class="ph understand">understand</span>When the damage passes half the least distance, what does list decoding return, and why must every close polynomial be a factor of the fitted curve?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44comp38">
+  <h2 class="sthead"><span class="stno">44comp38</span>One Bit From Two Places</h2>
+  <p data-pid="77d071">Evita keeps a huge archive in which a share of the stored places may be damaged, and she often wants just one bit of the message. Decoding the whole word for one bit is waste. The degree-1 code with no constant answers: the word for a message x of k bits lists the dot x · r at all 2ᵏ points r.</p>
+  <pre class="lines" data-k="ember" data-label="this page: x = 101">
+c(r) = x \cdot r:\ 0, 1, 0, 1, 1, 0, 1, 0 @@ at 000, 001, …, 111
+x_1 = c(r) + c(r + 100) @@ the dot keeps sums
+r = 011:\ c(011) + c(111) = 1 + 0 @@ 
+\htmlClass{new}{x_1 = 1} @@ two places read
+  </pre>
+  <p data-pid="de952b">Any r works, so Evita picks r at random. If a share δ of the places is damaged, each of the two places she reads is damaged with chance δ, so both are sound with chance at least 1 − 2δ. Repeat with fresh r and take the majority, and the chance of a wrong bit falls as fast as the repeats allow.</p>
+  <p data-pid="e5e8dd">Two-place technique: <b>in the code that lists x · r at every r, the bit xᵢ is c(r) + c(r + eᵢ) for every r; reading at a random r gives the right bit with chance at least 1 − 2δ when a share δ of places is damaged, by reading just two places.</b> The price is length 2ᵏ for k bits. Value tables of higher degree, read along a random line, give much shorter words for a few more places read.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·comp3.8.1</span><span class="ph understand">understand</span>How can one message bit be read from two places of a damaged code word, and what does the code pay for that?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44comp39">
+  <h2 class="sthead"><span class="stno">44comp39</span>Moves to Watch Out For</h2>
+  <p data-pid="db4621">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a leader of weight 2, so every two flips are fixed}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only the two-flip patterns chosen as leaders are fixed (44comp31)
+\text{the doubled code has distance } 2d_1 + d_2\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it is the smaller of 2d₁ and d₂ (44comp33)
+\text{inner then outer fixes half of } Dd\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; plain two-stage decoding reaches about a quarter; half needs the inner doubts passed on (44comp36)
+\text{the list decoder returns the word sent}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it returns a short list, and a further check picks from it (44comp37)
+\text{two places read, so the bit is certain}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it is right with chance at least 1 − 2δ; repeat and vote (44comp38)
+\text{the greedy code is the best code}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the greedy count promises only the floor; meeting the ceiling is luck of the length (44comp35)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·comp3.9.1</span><span class="ph understand">understand</span>Which move above takes a guaranteed floor for the best possible, and what count gives that floor?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">44·comp3.10.1</span><span class="tagq">do</span>Choose a small straight code, list its shifted copies with a leader for each, file the leaders by the check, and decode a received word with two flips.</div>
+  <div class="chq"><span class="chid">44·comp3.10.2</span><span class="tagq">make</span>Make a code by doubling two codes you know, find its length, dimension and least distance, and say how many flips it fixes.</div>
+  <div class="chq"><span class="chid">44·comp3.10.3</span><span class="tagq">converse</span>The vote technique reads coefficients from a table; the doubling builds the table from smaller ones. Say how the flats of the vote match the halves of the doubling, and which of the two is the other run backwards.</div>
+  <div class="chq"><span class="chid">44·comp3.10.4</span><span class="tagq">edge</span>Find the largest share of damaged places at which reading one bit from two places is still better than a coin, and say what happens just past it.</div>
+  <div class="chq"><span class="chid">44·comp3.10.5</span><span class="tagq">open</span>Nobody knows whether long binary codes can beat the greedy floor by a fixed share of rate at every distance. Say what you would have to build, or show, to settle it either way.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r44comp2.html">← 44·comp2 · how does a message check itself?</a><a href="r44crypt3.html">44·crypt3 · how is a modern block cipher built from a finite field? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="4e52ee">The table of shifted copies is the <b>standard array</b>, its rows <b>cosets</b>, the leaders <b>coset leaders</b>, and H r the <b>syndrome</b>; reading by it is <b>syndrome decoding</b>. The check code is the <b>dual code</b>, the weight count the <b>weight enumerator</b>, and the weight-count technique the <b>MacWilliams identity</b>. The doubling is the <b>(u | u + v) construction</b>, also <b>Plotkin’s construction</b>; the degree-r value codes are the <b>Reed-Muller codes</b> RM(r, m), and the degree-1 code without its constant is the <b>Hadamard code</b>; reading by votes over flats is <b>majority-logic decoding</b>, or <b>Reed’s decoding</b>. The greedy list is a <b>lexicographic code</b> or <b>lexicode</b>, its floor the <b>Gilbert-Varshamov bound</b>, and the perfect code of length 23 the <b>binary Golay code</b>. A code inside a code is a <b>concatenated code</b>, with <b>outer</b> and <b>inner codes</b>; passing on the inner doubts is <b>generalized minimum-distance decoding</b>, with <b>errors and erasures</b>; changing the inner code gives <b>Justesen codes</b>, the frontier they map is the <b>Zyablov bound</b>, and the bundled value codes are <b>folded Reed-Solomon codes</b>. Returning a short list is <b>list decoding</b>; the fitted curve is <b>Sudan’s algorithm</b>, later widened by Guruswami and Sudan; the count of the list’s length is the <b>Johnson bound</b>. Reading one bit from a few places is a <b>locally decodable code</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="9f862b">David Slepian set out the standard array in 1956. Jessie MacWilliams proved her identity in 1963. Irving Reed and David Muller published the codes in 1954, Reed with the majority decoder; a degree-1 Reed-Muller code of length 32 carried the pictures of Mars sent by the probe Mariner 9 in 1971. Marcel Golay published the perfect code in 1949. Edgar Gilbert gave the floor in 1952 and Rom Varshamov the straight-code form in 1957; Vladimir Levenshtein studied greedy codes in 1960, and John Conway and Neil Sloane tied them to the winning positions of games in 1986. David Forney introduced concatenated codes and their soft decoding in 1966; Jørn Justesen built his codes in 1972; Victor Zyablov gave his bound in 1971. Peter Elias and John Wozencraft proposed list decoding in the late 1950s; Madhu Sudan gave his algorithm in 1997, with Venkatesan Guruswami in 1999, and Guruswami and Atri Rudra the folded codes in 2008. Jonathan Katz and Luca Trevisan defined locally decodable codes in 2000.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

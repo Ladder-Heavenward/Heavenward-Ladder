@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>44·crypt5 · Can a Lock Be Built Without Primes?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r44crypt4.html">← 44·crypt4 can a row of switches make an endless key?</a><a href="r44crypt6.html">next: 44·crypt6 can a key maker hide a back door in the keys? →</a></p>
+  <div class="tags"><span class="tag vcls">modern ciphers</span><span class="tag crypt">44·crypt5 · cryptography</span></div>
+  <h1>Can a Lock Be Built Without Primes?</h1>
+  <p data-pid="135988">Can a lock be built without primes? 43o’s lock rests on factoring a clock, and 44·crypt’s secret on finding a count from a curve point; 44·now2 showed that a quantum computer would undo both, and built one lock of another kind, from equations on a clock blurred by small errors. This page builds three more, each from a technique of rung 44 and of 44·comp. One multiplies short polynomials in a ring that wraps round, read on two clocks at once. One hides a code that fixes flips behind a scramble, and locks by adding flips on purpose. One signs with quadratic equations that turn straight once half their unknowns are fixed. For each, the page shows how the lock is built, why its holder can open it, and which rule for its sizes the working justifies.</p>
+  <p class="gesture" data-pid="d6a1ba">Each lock has a secret shape that makes one job easy: short polynomials keep a product small, a known code finds its flips, a missing kind of term makes the equations straight. The public sees the same object with the shape scrambled away. Ask of every lock: what is easy for the holder, what scramble hides it, and what count of the public’s work sets the sizes.</p>
+</header>
+
+<section class="class step" data-step="44crypt51">
+  <h2 class="sthead"><span class="stno">44crypt51</span>Short Polynomials on Two Clocks</h2>
+  <p data-pid="5f8e7a">Sarah’s doorbell camera must agree a key with her phone in a way a future quantum computer cannot undo, on a chip with little memory. Its maker chose a lock built from polynomials whose coefficients are only −1, 0 and 1. Work in the ring of polynomials on the clock of q with xᴺ = 1, the quotient of 44b by xᴺ − 1: a product is found by multiplying and then moving each x to the power N + k back to xᵏ, as 44·now2 wrapped with a sign, here with none. From here on, a polynomial is <i>short</i> when every coefficient is −1, 0 or 1.</p>
+  <p data-pid="cef72d">The holder picks two short polynomials f and g, and two clocks, a small one p and a large one q, sharing nothing. f must have an undo on both clocks: the remainder chain of 44j1, run on f and xᴺ − 1, gives it as a sum, as 43b1 gave the undo of an hour. The printed key is h; a message m is short, and the sender adds a fresh short r each time.</p>
+  <pre class="lines" data-k="ember" data-label="this page: N = 7, p = 3, q = 41">
+f = (-1, 0, 1, 1, -1, 0, 1) @@ coefficients of 1, x, …, x⁶
+g = (0, -1, -1, 0, 1, 0, 1) @@ short, and kept secret
+h \equiv p\, f^{-1} g = (8, 37, 24, 32, 6, 38, 19) @@ on the clock of 41: printed
+m = (-1, 0, 0, 1, -1, 0, 1) @@ the message, short
+e \equiv r h + m = (23, 4, 39, 2, 3, 20, 32) @@ r = (−1, 1, 0, 0, 0, −1, 1), fresh
+f e \equiv p\, r g + f m @@ the undo of f cancels
+= (2, 2, -2, -4, -4, 8, -2) @@ read from −20 to 20
+\htmlClass{new}{f^{-1}(f e) \equiv m \pmod 3} @@ the p r g part is a multiple of 3
+  </pre>
+  <p data-pid="6ceea6">Two-clock technique: <b>if f, g, r and m are short and q is large enough that every coefficient of p·r·g + f·m lies strictly between −q/2 and q/2, then f·e on the clock of q, read from −q/2 to q/2, is that polynomial exactly, and multiplying it by the undo of f on the clock of p gives m.</b> Each coefficient of r·g adds at most as many ±1 products as r has entries other than 0, so the working gives the rule for the sizes: <b>take q above twice p times the count of r’s entries other than 0, plus f’s count.</b> Here that is 2 × (3 × 4 + 5) = 34, below 41. If the rule is broken, a coefficient wraps round the clock of q and the message comes back wrong.</p>
+  <p data-pid="aad6a9">To the public, h looks like any polynomial on the clock of 41. Finding a short f with f·h short is finding a short point in a lattice of 2N dimensions, 44crypt7’s task; so the holder’s secret is a good basis, and the sizes in use take N in the hundreds, which no known method, ordinary or quantum, can shortcut.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·crypt5.1.1</span><span class="ph understand">understand</span>Why must the large clock exceed a bound set by the short polynomials, and what goes wrong for the holder if it does not?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44crypt52">
+  <h2 class="sthead"><span class="stno">44crypt52</span>A Code Hidden Behind a Scramble</h2>
+  <p data-pid="c4847c">Jean’s backup service wants a lock that has stood unbroken the longest of the new kinds, and is willing to pay for it with a large printed key. It takes 44comp3’s code, which finds one flip in seven bits by three sums, and hides it. The holder mixes the four message bits by an undoable grid S over the field of two, and shuffles the seven places by a fixed order P. The printed grid is the code’s, with S applied before and P after; to the public it looks like any code.</p>
+  <p data-pid="7ce358">To lock, write the message through the printed grid and flip t places chosen at random, here one. To unlock, the holder puts the places back in their own order, lets the code find and fix the flip, reads the mixed message from places 3, 5, 6 and 7, and undoes S.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one flip in seven bits">
+m = 1011,\ \ mS = 1110 @@ S mixes the message
+\text{code word } 0010110,\ \text{shuffled } 1100100 @@ 44comp3’s layout, then P
+\text{sent: } 1100000 @@ place 5 flipped on purpose
+\text{places put back: } 0010100 @@ the holder undoes P
+H \text{ gives } 110 = 6;\ \text{fixed: } 0010110 @@ the flip-finder (44comp3)
+\htmlClass{new}{mS = 1110,\ \ m = 1011} @@ undo S
+  </pre>
+  <p data-pid="d5c885">Hidden-code technique: <b>a code that the holder can correct, hidden behind an undoable mixing of the message and a shuffle of the places, locks by adding as many flips as it fixes; the holder undoes the shuffle, fixes the flips, and undoes the mixing, while the public faces a code with no known shape.</b> A second form sends the flips themselves as the message: the sender picks a word with t ones and sends only what the printed check grid makes of it, and the holder finds the flips.</p>
+  <p data-pid="1475d1">Seven bits with one flip has only seven places for it, so trying them all opens the lock. The count of ways to place t flips among n bits is C(n, t) (4k), and the design must make it, and every cleverer search, far beyond reach: so the rules are <b>a long code that fixes many flips, from a family whose hidden form looks like a code drawn at random</b>. One standard set has 3488 bits and fixes 64 flips; C(3488, 64) is about 2⁴⁵⁶. The price is the printed grid, about a quarter of a million bytes. Not every family hides well: 44comp5’s value codes keep a shape a search can see, so the family is chosen with care.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the count that sets the size">
+C(7, 1) = 7 @@ the toy: seven tries
+\log_2 C(3488, 64) \approx 456 @@ one standard set
+768 \times 2720 \text{ bits} = 261\,120 \text{ bytes} @@ its printed grid, in shortened form
+\htmlClass{new}{\text{big key, fast and simple work}} @@ the trade
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·crypt5.2.1</span><span class="ph understand">understand</span>How does the holder of a hidden code open a word with flips added on purpose, and what count must the designer make too large to search?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44crypt53">
+  <h2 class="sthead"><span class="stno">44crypt53</span>Oil and Vinegar Unknowns</h2>
+  <p data-pid="7a89c8">Terry’s car must check that every update to its software was signed by the maker, with a check that is quick on a small chip and that a quantum computer cannot forge. One way signs with quadratic equations on a finite field. From here on, in a list of quadratic equations, the <i>vinegar</i> unknowns may meet anything, and the <i>oil</i> unknowns never meet each other: no term is oil times oil. There are more vinegar unknowns than oil, and as many equations as oil unknowns.</p>
+  <p data-pid="12ae70">To sign a target (the fingerprint of the update, 22·crypt), the maker fixes the vinegar unknowns at random. Every term left is then a fixed number, or a fixed number times one oil unknown: the equations are straight in the oil, and 27l’s row moves on the clock solve them. If the straight system has no single answer, the maker draws fresh vinegar.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two equations on the clock of 7">
+F_1 = v_1 o_1 + v_2 o_2 + v_1 v_3 @@ no oil times oil
+F_2 = v_3 o_1 + 2 v_1 o_2 + v_2^2 @@ 
+\text{target } (3, 5);\ \ v = (1, 2, 4) @@ vinegar drawn at random
+o_1 + 2 o_2 + 4 = 3,\ \ 4 o_1 + 2 o_2 + 4 = 5 @@ now straight in the oil
+3 o_1 = 2 \Rightarrow o_1 = 3,\ \ o_2 = 5 @@ the undo of 3 is 5 (43b2)
+\htmlClass{new}{F_1 = 17 \equiv 3,\ \ F_2 = 26 \equiv 5} @@ the signature works
+  </pre>
+  <p data-pid="04c347">Fixed-vinegar technique: <b>if no term of a quadratic system is oil times oil, then fixing the vinegar unknowns leaves a straight system in the oil, solved by row moves; the signer hides this shape by printing the system with all its unknowns mixed by a secret undoable grid, and a signature is the answer mixed back.</b> Anyone checks a signature by putting it into the printed equations, a few hundred products. Without the grid the printed system is a general one, every unknown meeting every other, and no fast way is known to solve such systems, on ordinary or quantum machines.</p>
+  <p data-pid="5f9c80">The working justifies three rules. <b>Take the vinegar unknowns at least about twice as many as the oil</b>: with as many of each, a search was found that pulls the hidden oil apart from the vinegar, and the extra vinegar is what the name’s unbalanced means. <b>Draw fresh vinegar for every signature</b>, so no two signatures share a straight system. <b>Choose the counts so that solving the printed system costs more than 2¹²⁸ steps</b>, which takes dozens of oil unknowns over a field of 16 or 256; the printed system is then large, but each signature is short.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·crypt5.3.1</span><span class="ph understand">understand</span>Why does fixing the vinegar unknowns turn the signer’s quadratic system straight, and what keeps the public from doing the same?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44crypt54">
+  <h2 class="sthead"><span class="stno">44crypt54</span>Moves to Watch Out For</h2>
+  <p data-pid="87bbca">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+q \text{ need only exceed } p\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; every coefficient of p r g + f m must sit inside the clock of q, or the message comes back wrong (44crypt51)
+\text{reuse one short } r \text{ for every message}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; r is fresh each time, so that two locked messages share nothing the public can subtract (44crypt51)
+\text{add more flips than the code fixes}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; then the holder cannot correct them either; the lock adds exactly as many as the code fixes (44crypt52)
+\text{any code that fixes flips will hide}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; some families keep a shape a search can see; the family must look like a code drawn at random (44crypt52)
+\text{as many vinegar unknowns as oil}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the balanced form lets a search pull the oil apart; take about twice as much vinegar (44crypt53)
+\text{fix the oil, solve for the vinegar}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; vinegar meets vinegar, so fixing oil leaves a quadratic; fix the vinegar first (44crypt53)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·crypt5.4.1</span><span class="ph understand">understand</span>Which move above reuses a part of the lock that should be fresh each time, and what does the public gain from the reuse?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">44·crypt5.5.1</span><span class="tagq">do</span>Lock a short message of your own with the short-polynomial lock and its printed key, choosing a fresh short polynomial, and check that the holder reads it back.</div>
+  <div class="chq"><span class="chid">44·crypt5.5.2</span><span class="tagq">make</span>Make a quadratic system with no oil times oil term on a small prime clock, sign a target of your choice, then mix the unknowns by an undoable grid and check the signature against the printed system.</div>
+  <div class="chq"><span class="chid">44·crypt5.5.3</span><span class="tagq">converse</span>The hidden code is opened by its holder because the holder can fix flips. Is every lock that adds noise on purpose opened that way? Compare it with the lock of the page on errors on a clock.</div>
+  <div class="chq"><span class="chid">44·crypt5.5.4</span><span class="tagq">edge</span>Take the short-polynomial lock at the edge of the size rule, with one coefficient landing exactly on half the large clock. Say what the holder reads and how the rule should be stated to rule it out.</div>
+  <div class="chq"><span class="chid">44·crypt5.5.5</span><span class="tagq">open</span>Nobody has proved that any of these three locks is as hard to open as a problem known to be hard. Which of the three counts in this page rests on a belief, and what would a proof have to show?</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r44crypt4.html">← 44·crypt4 · can a row of switches make an endless key?</a><a href="r44crypt6.html">44·crypt6 · can a key maker hide a back door in the keys? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="0138e8">The short-polynomial lock is <b>NTRU</b>, in its encryption form <b>NTRUEncrypt</b>; the ring is the <b>convolution polynomial ring</b>, a short polynomial is <b>ternary</b>, and reading a coefficient from −q/2 to q/2 is <b>centred lifting</b>; a wrapped coefficient is a <b>decryption failure</b>. The task of finding short f and g from h is a <b>shortest vector problem</b> in the <b>NTRU lattice</b>. The hidden-code lock is the <b>McEliece cryptosystem</b>; sending the flips through the check grid is the <b>Niederreiter cryptosystem</b>. The mixing grid is the <b>scrambler</b>, the shuffle a <b>permutation matrix</b>, and the family used in the standard set is the binary <b>Goppa codes</b>; the set with 3488 bits and 64 flips is <b>Classic McEliece</b> mceliece348864. A search that sees the shape of a hidden code is a <b>structural attack</b>, and the general search is <b>information set decoding</b>. The signature with oil and vinegar unknowns is the <b>unbalanced oil and vinegar</b> scheme, <b>UOV</b>, one of the <b>multivariate quadratic</b> schemes; solving a general system is the <b>MQ problem</b>, and the mixing grid is the secret <b>affine map</b> T. All three belong to <b>post-quantum cryptography</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="7b522a">Robert McEliece proposed the hidden-code lock in 1978, and Harald Niederreiter the check-grid form in 1986. Jeffrey Hoffstein, Jill Pipher and Joseph Silverman made NTRU in 1996 and published it in 1998. Jacques Patarin proposed oil and vinegar in 1997; Aviad Kipnis and Adi Shamir showed in 1998 that the balanced form was weak; and Kipnis, Patarin and Louis Goubin proposed the unbalanced form in 1999. Classic McEliece, an NTRU set, and UOV were all among the entries to NIST’s rounds for post-quantum standards, which chose a lock built from errors on a clock in 2024.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

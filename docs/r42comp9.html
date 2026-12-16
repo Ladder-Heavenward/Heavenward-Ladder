@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·comp9 · How Does a Database Join Two Tables Fast?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42comp8.html">← 42·comp8 can a hard problem be easy when one number is small?</a><a href="r42econ2.html">next: 42·econ2 what is the best plan when every resource has a price? →</a></p>
+  <div class="tags"><span class="tag vcls">data and databases</span><span class="tag comp">42·comp9 · computing</span></div>
+  <h1>How Does a Database Join Two Tables Fast?</h1>
+  <p data-pid="069b80">How does a database join two tables fast? 9comp4 defined the join as the product of two tables sifted for matching keys. Written out, the product of a hundred thousand loans and ten thousand readers is a billion pairs, nearly all thrown away. This page joins without forming the product: by a loop with an index, by sorting both tables and walking them together, and by a table of slots for the smaller side. It chooses which tables to join first from estimates of their sizes; tests whether a join’s tables form a tree by peeling off ears, and then joins them with no wasted rows by one pass up the tree and one pass down; shows that three tables joined in a triangle can never give more than about N to the power 3/2 rows, and joins them one column at a time within that bound; and reads a question asked of a graph store as a join over its table of links. It builds on 9comp3 to 9comp7, 39k’s step counts, 39l’s sorting, 39n4’s table of slots, 39o’s tables and 42m1’s layers.</p>
+  <p class="gesture" data-pid="ec6dc7">Never form the product. Find each row’s partners directly, by an index, by order, or by slots, and pay for the rows that come out, not for the pairs that do not. The order of joining, the shape the tables make together, and the column joined first decide how many rows are carried in the middle; on a tree that can be none wasted, and on a triangle no more than the bound.</p>
+</header>
+
+<section class="class step" data-step="42comp91">
+  <h2 class="sthead"><span class="stno">42comp91</span>Every Pair, or Every Row With an Index</h2>
+  <p data-pid="60dcf4">Terry runs a library. The loans table has 100 000 rows, each naming a reader by id, and the readers table has 10 000 rows, one for each id. To join them, the plainest method takes each loan and reads every reader, keeping the pairs whose ids match: the product of 9comp4, sifted as it is made, never stored.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s two tables">
+10^5 \times 10^4 = 10^9 \text{ checks} @@ every pair
+\text{index on reader id: } \log_2 10^4 \approx 14 \text{ looks} @@ halving (9comp7)
+\htmlClass{new}{10^5 \times 14 \approx 1.4 \times 10^6 \text{ looks}} @@ a loop with an index
+  </pre>
+  <p data-pid="22ce42">From here on, the table read row by row is the <i>outer</i> table and the one searched for partners the <i>inner</i>. With an index on the inner table’s join column, each outer row finds its partners by halving, not by reading everything.</p>
+  <p data-pid="456d27">Pair-loop technique: <b>a join can be made by taking each row of the outer table and finding its partners in the inner one; read in full, the inner table costs the product of the sizes, and with an index on its join column each outer row costs about log₂ of the inner size, plus its partners.</b> The loop works for any condition, not only equal keys, which is why it is kept for conditions no other method serves.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp9.1.1</span><span class="ph understand">understand</span>What does a loop over the outer table cost when the inner table is read in full, and what changes when the inner table has an index on its join column?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp92">
+  <h2 class="sthead"><span class="stno">42comp92</span>Sort Both, Then Walk Together</h2>
+  <p data-pid="7b67ea">Terry has no index. He sorts both tables by reader id, then runs one finger down each. If the two ids under the fingers differ, the smaller finger moves on; if they match, every loan with that id pairs with every reader with it, and both fingers pass the run of that id.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two fingers">
+\text{sort: } n \log_2 n \text{ each} @@ 39l
+\text{loans: } 3, 3, 5, 8;\ \text{readers: } 3, 5, 7, 8 @@ reader ids
+3{:}\ \text{two loans} \times \text{one reader} = 2 \text{ rows} @@ 
+7:\ \text{no loan, skipped} @@ 
+\htmlClass{new}{\text{walk: } |R| + |S| + \text{rows out}} @@ 
+  </pre>
+  <p data-pid="5690ce">Sort-walk technique: <b>sort both tables by the join column and walk one finger down each, moving the smaller one on and pairing the runs of each value that both share; the cost is the two sorts, about n log₂ n each, plus the sizes and the rows that come out.</b> A table already in order skips its sort, and the walk serves “before” and “after” conditions too, since order is all it uses.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp9.2.1</span><span class="ph understand">understand</span>Why does the walk move the finger at the smaller value, and what does a run of one value on both sides produce?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp93">
+  <h2 class="sthead"><span class="stno">42comp93</span>A Table of Slots for the Smaller Side</h2>
+  <p data-pid="bc85e0">Terry puts the smaller table, the readers, into a table of slots by reader id (39n4). Then he reads the loans once, and for each loan looks in the slot its id scrambles to. On average a look costs a fixed number of steps, whatever the sizes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: build, then look">
+\text{build: } 10^4 \text{ entries} @@ the smaller table
+\text{look: } 10^5 \text{ loans, one slot each} @@ 
+\htmlClass{new}{\text{about } |R| + |S| + \text{rows out}} @@ on average
+  </pre>
+  <p data-pid="ef1185">From here on, the smaller table, put into slots, is the <i>build</i> side, and the larger, read past it, the <i>look</i> side. If the build side does not fit in memory, both tables are first split by the same scramble into pieces, and each pair of matching pieces is joined alone: rows with equal ids land in pieces with the same number.</p>
+  <p data-pid="03d002">Slot-join technique: <b>put the smaller table into a table of slots by its join column and read the larger table past it, looking up each row’s slot; on average the cost is the two sizes plus the rows that come out, with no sort.</b> Slots find only equal values, so the method serves equal-key joins and no others.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp9.3.1</span><span class="ph understand">understand</span>Why does the smaller table go into the slots, and why can a table of slots serve only joins on equal values?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp94">
+  <h2 class="sthead"><span class="stno">42comp94</span>Which Pair to Join First</h2>
+  <p data-pid="ffe7fa">Terry asks for every book lent to readers who live in Fernwood. Three tables: loans of 100 000 rows, readers of 10 000, books of 50 000, and 100 readers live in Fernwood. The answer is the same in any order of joining (9comp4’s join is a composing), but the rows carried in the middle are not.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two orders">
+|R \bowtie S| \approx \tfrac{|R| \cdot |S|}{\text{distinct ids}} @@ each id equally common
+\text{loans} \bowtie \text{Fernwood readers} \approx \tfrac{10^5 \cdot 100}{10^4} = 1000 @@ 
+\text{then} \bowtie \text{books}:\ 1000 \text{ rows} @@ one book a loan
+\text{loans} \bowtie \text{books first}:\ 10^5 \text{ in the middle} @@ 
+\htmlClass{new}{\text{sift early, join small first}} @@ 
+  </pre>
+  <p data-pid="a581dc">A planner keeps, for each column, the number of rows and of distinct values, and estimates each join as the product of the sizes over the larger count of distinct values. To choose among orders it fills a table over sets of tables, as in 39o: the cheapest plan for a set is the cheapest way to join the best plan for a smaller set with one more table. For k tables that is 2ᵏ sets, not k! orders.</p>
+  <p data-pid="c8df53">Join-order technique: <b>estimate each join’s size as the product of the two sizes over the larger count of distinct values in the join column, sift each table before joining, and choose the order by a table over sets of tables, each set’s cheapest plan built from a smaller set’s and one more table.</b> The estimate assumes the values are spread evenly and the columns unrelated; when they are not, the planner can choose badly.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp9.4.1</span><span class="ph understand">understand</span>How is the size of a join estimated from counts the planner keeps, and how does a table over sets of tables choose an order without trying every one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp95">
+  <h2 class="sthead"><span class="stno">42comp95</span>Peeling Ears Off a Join</h2>
+  <p data-pid="b3fdfd">Joy’s school keeps pupils with their class, classes with their teacher, and teachers with their room. A question joining all three makes a chain: each table shares one column with the next. A chain wastes little. A question joining pupils, clubs and the pupils’ friends round in a ring can waste much. Which is which can be tested.</p>
+  <p data-pid="1cc897">From here on, a join is <i>tree-shaped</i> when its tables can be placed on a tree so that the tables holding any one column form one piece of the tree. To test it, peel. A column found in only one table is crossed out of it. A table whose columns all lie inside one other table is an <i>ear</i>, and is taken off and hung on that table. Repeat until neither move applies.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a chain and a triangle">
+(p, c),\ (c, t),\ (t, r) @@ pupil, class, teacher, room
+\text{cross out } p, r:\ (c),\ (c, t),\ (t) @@ each in one table
+(c) \subseteq (c, t),\ (t) \subseteq (c, t) @@ ears, hung on (c, t)
+\htmlClass{new}{\text{one table left: tree-shaped}} @@ 
+(a, b),\ (b, c),\ (a, c):\ \text{no move} @@ stuck: not a tree
+  </pre>
+  <p data-pid="4a51a6">Ear technique: <b>a join is tree-shaped exactly when crossing out columns found in only one table, and taking off tables whose columns all lie inside another table, leaves one table; hanging each removed table on the table that held its columns gives the tree.</b> The order of the moves does not change whether the peeling ends with one table.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp9.5.1</span><span class="ph understand">understand</span>What two moves does peeling make, and what does it show about a join when the peeling ends with one table, or gets stuck?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp96">
+  <h2 class="sthead"><span class="stno">42comp96</span>One Pass Up, One Pass Down</h2>
+  <p data-pid="ee9475">Joy’s chain is tree-shaped. Some pupils are in classes with no teacher listed, and some teachers have no room yet; their rows lead nowhere, yet a plain join drags them through the middle. From here on, to <i>trim</i> a table by another keeps only its rows that have a partner in the other, a sift that adds no columns, done by slots.</p>
+  <p data-pid="abed94">Take the tree from peeling, with one table as its top. Pass up from the leaves, trimming each table by each table below it. Then the top table’s rows all reach down. Pass down from the top, trimming each table by the one above it. Now every row left takes part in some answer row, so joining down the tree only ever grows a row into its answers.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the chain, top (c, t)">
+(c, t) \leftarrow (c, t) \ltimes (p, c) @@ up: classes with a pupil
+(c, t) \leftarrow (c, t) \ltimes (t, r) @@ up: teachers with a room
+(p, c) \leftarrow (p, c) \ltimes (c, t) @@ down: pupils whose class survived
+(t, r) \leftarrow (t, r) \ltimes (c, t) @@ down
+\htmlClass{new}{\text{every middle row} \le \text{the answer}} @@ no dangling rows
+  </pre>
+  <p data-pid="76edf6">Two-pass technique: <b>on a tree-shaped join, trim each table by its children from the leaves up, then each child by its parent from the top down; every row left then takes part in some answer, so joining down the tree never carries a middle result larger than the answer, and the whole costs about the sizes of the tables plus the answer.</b> One pass is not enough: after the pass up, a leaf can still hold rows whose partner above was trimmed.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp9.6.1</span><span class="ph understand">understand</span>Why does a tree-shaped join need a pass up and a pass down, and why does no middle result then grow larger than the answer?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp97">
+  <h2 class="sthead"><span class="stno">42comp97</span>Three Tables in a Triangle</h2>
+  <p data-pid="a1605a">Sarah’s club keeps who knows whom, and she asks for every three members who all know one another. That is three tables joined in a triangle: R(a, b), S(b, c), T(a, c), each of N rows. Peeling gets stuck, and any join of two tables first can be huge: if half the rows of R and half of S share one value of b, R and S alone give N²/4 rows, however few triangles there are.</p>
+  <p data-pid="7e1e56">Yet the triangles themselves are few. For each row (a, b) of R, a third member c must be in S beside b and in T beside a, so the count of c is at most the smaller of those two counts. Split the a’s by whether T has more than √N rows for them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the count of triangles">
+\text{answers} \le \textstyle\sum_{(a,b) \in R} \min(d_S(b),\ d_T(a)) @@ 
+d_T(a) \le \sqrt N:\ \text{each term} \le \sqrt N,\ \text{sum} \le N\sqrt N @@ light a
+\text{heavy } a:\ \text{fewer than } \sqrt N \text{ of them} @@ T has N rows
+\textstyle\sum_{\text{heavy } a} \sum_b d_S(b) \le \sqrt N \cdot N @@ 
+\htmlClass{new}{\text{answers} \le 2N^{3/2}} @@ 
+  </pre>
+  <p data-pid="217396">So join one column at a time. For each a in both R and T, take the b’s that R has beside a and S has at all; for each such b, the c’s beside b in S that T also has beside a. Each list is met by walking the shorter and looking up in the longer, so the work is the same sum of smaller counts, again at most 2N³ᐟ², while any plan joining pairs can carry N²/4.</p>
+  <p data-pid="854fb2">Column-at-a-time technique: <b>three tables of N rows joined in a triangle give at most 2N³ᐟ² rows, and joining one column at a time, meeting each pair of lists by walking the shorter, stays within that bound up to a fixed factor and the cost of a look, while joining two tables first can carry about N² rows.</b> When a, b and c each take √N values and every pair is present, the count is N³ᐟ², so the power 3/2 cannot be lowered. The exact bound N³ᐟ², and its form for any shape of join, come from weights on the tables that cover every column; that general form is held in trust.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp9.7.1</span><span class="ph understand">understand</span>Why can joining two of the three tables first carry far more rows than the answer, and how does joining one column at a time stay within the bound?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp98">
+  <h2 class="sthead"><span class="stno">42comp98</span>A Pattern Asked of a Graph Store</h2>
+  <p data-pid="5287ca">Evita’s book club keeps its data as a graph: members and books are dots, and links carry a label, knows or read. She asks for every book read by someone a member knows and not by the member. The question is a small pattern of dots and labelled links, and the store must find every place in the graph that fits it.</p>
+<div class="eqline c6" data-tex="(p) \xrightarrow{\text{knows}} (q) \xrightarrow{\text{read}} (x),\ \ \text{no } (p) \xrightarrow{\text{read}} (x)"></div>
+  <p data-pid="c2310b">Kept as a table of links, from, label, to, each link of the pattern is one copy of that table sifted by its label, and a dot shared by two links is a column the copies are joined on. A path pattern is a chain, tree-shaped, and the two passes serve it; a pattern that closes a triangle is the triangle of 42comp97. A walk step by step, start here, follow knows, keep those who match, follow read, joins the current set of dots with the link table at each step and sifts, layer by layer as in 42m1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the pattern as a join">
+E(\text{from}, \text{label}, \text{to}) @@ the link table
+K = \sigma_{\text{knows}} E,\ \ D = \sigma_{\text{read}} E @@ two sifted copies
+K(p, q) \bowtie D(q, x) @@ joined on the shared dot q
+\htmlClass{new}{\text{minus } D(p, x)} @@ the “not” removes matches
+  </pre>
+  <p data-pid="42811e">Pattern-join technique: <b>a pattern of dots and labelled links asked of a graph is a join of one sifted copy of the link table for each link of the pattern, joined on the dots they share; a walk with filters is the same join made one step at a time.</b> So the pattern’s shape sets the cost: a tree-shaped pattern takes two passes, and a pattern with a cycle needs the column-at-a-time join.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp9.8.1</span><span class="ph understand">understand</span>How does a pattern of dots and labelled links become a join over the table of links, and what does the shape of the pattern say about its cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp99">
+  <h2 class="sthead"><span class="stno">42comp99</span>Moves to Watch Out For</h2>
+  <p data-pid="2f60e7">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{form the product, then sift}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it gives the join, but pays for every pair; find partners directly (42comp91)
+\text{join by slots on a “before” condition}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; slots find only equal values; sort and walk instead (42comp93)
+\text{join the two largest tables first}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; sift first and join small results first, by estimated sizes (42comp94)
+\text{every column in two tables, so tree-shaped}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a triangle of tables has that and peels to nothing (42comp95)
+\text{one trimming pass up the tree is enough}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; leaves can keep rows whose partner was trimmed; pass down too (42comp96)
+\text{the best pair-at-a-time plan is near the answer}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; on a triangle any pair can carry about N² rows; join by columns (42comp97)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp9.9.1</span><span class="ph understand">understand</span>Which move above pays for rows that never reach the answer, and which footing’s method avoids carrying them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·comp9.10.1</span><span class="tagq">do</span>Make two small tables of your own sharing a column, with some values repeated on both sides, and join them by sorting and walking two fingers, writing each step.</div>
+  <div class="chq"><span class="chid">42·comp9.10.2</span><span class="tagq">make</span>Make a join of four tables that peels to one table, write the tree that peeling gives, and say which table you would put at the top.</div>
+  <div class="chq"><span class="chid">42·comp9.10.3</span><span class="tagq">converse</span>Every tree-shaped join peels to one table. Say why a join that peels to one table can be placed on a tree with the tables holding each column in one piece, using the order in which the tables were hung.</div>
+  <div class="chq"><span class="chid">42·comp9.10.4</span><span class="tagq">edge</span>Say what each join method does when a join column holds the same value in every row of both tables, and how large the answer is then.</div>
+  <div class="chq"><span class="chid">42·comp9.10.5</span><span class="tagq">open</span>A planner’s estimates assume values are spread evenly and columns are unrelated, and real data often breaks both. Nobody has a way to estimate the sizes of long joins that is both cheap and always close. Say what you would keep about each table to do better, and what it would cost to keep.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42comp8.html">← 42·comp8 · can a hard problem be easy when one number is small?</a><a href="r42econ2.html">42·econ2 · what is the best plan when every resource has a price? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="6a4eca">The loop is a <b>nested loop join</b>, with an index an <b>index nested loop join</b>; the outer and inner tables are so named. Sorting and walking is a <b>sort-merge join</b>, and slots a <b>hash join</b>, with a <b>build</b> and a <b>probe</b> side; splitting both tables by the same scramble is a <b>Grace hash join</b>. Choosing the order is <b>query optimization</b>, the estimates <b>cardinality estimation</b> from <b>statistics</b> such as distinct counts and <b>histograms</b>, and the table over sets of tables the <b>Selinger</b> or <b>System R</b> dynamic programming. A tree-shaped join is an <b>acyclic join</b> (an <b>alpha-acyclic hypergraph</b>), its tree a <b>join tree</b>, and peeling the <b>GYO reduction</b>. Trimming is a <b>semijoin</b>, written ⋉, and the two passes the <b>Yannakakis algorithm</b>, removing <b>dangling tuples</b>. The triangle is the <b>triangle query</b>; joining by columns is a <b>worst-case optimal join</b>, such as <b>Generic Join</b>, <b>NPRR</b> or <b>Leapfrog Triejoin</b>, and the bound by weights covering every column the <b>AGM bound</b>, from a <b>fractional edge cover</b>. A graph store is a <b>graph database</b> holding a <b>property graph</b>; a pattern is asked in a language such as <b>Cypher</b> or <b>GQL</b>, and a walk step by step in <b>Gremlin</b>, a <b>graph traversal</b> language.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="95090f">Edgar Codd set out the relational model with its join in 1970. Patricia Selinger and colleagues described choosing join orders by estimated cost in System R in 1979. Hash joins were developed in the 1980s, among them the Grace hash join of Masaru Kitsuregawa, Hidehiko Tanaka and Tohru Moto-oka in 1983. Peeling was given by Marc Graham in 1979 and by Clement Yu and Meral Özsoyoğlu the same year; Catriel Beeri, Ronald Fagin, David Maier and Mihalis Yannakakis studied acyclic joins in 1983, and Yannakakis gave the two passes in 1981. Albert Atserias, Martin Grohe and Dániel Marx proved the bound by covering weights in 2008; Hung Ngo, Ely Porat, Christopher Ré and Atri Rudra gave a join that meets it in 2012, and Todd Veldhuizen gave Leapfrog Triejoin in 2014. Neo4j introduced Cypher about 2011, Apache TinkerPop’s Gremlin dates from about 2009, and GQL became a standard in 2024.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

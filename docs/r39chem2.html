@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>39·chem2 · How Do You Measure What Is Inside a Thin Layer?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r39now.html">← 39·now how little energy can a switch spend?</a><a href="r39comp10.html">next: 39·comp10 how many steps must a sort take? →</a></p>
+  <div class="tags"><span class="tag vcls">analysis and lab methods</span><span class="tag chem">39·chem2 · chemistry</span></div>
+  <h1>How Do You Measure What Is Inside a Thin Layer?</h1>
+  <p data-pid="06c333">How do you measure what is inside a thin layer? A chip is a stack of layers, most far thinner than a hair, and 39chem put dopants into them a few atoms in a million. Nobody can count those atoms by looking. What can be read is a resistance, a capacitance, and the energies and angles of particles sent in and bounced back. This page turns four needles on a sheet into its sheet resistance, parts a contact from the film it touches, reads the dopant count against depth from a junction’s capacitance, moves the donors next door to free their electrons, names a film’s atoms and its thickness from bounced cores, reads a crystal face’s net from slow electrons, and finds a film’s thickness from how far an electron’s signal can come.</p>
+  <p class="gesture" data-pid="4f093c">Every probe here sends something in and reads what comes back, and every reading mixes two things: the film and its contacts, the count and its depth, the atom and how far down it sits. The move each time is to vary one thing the experimenter controls, the gap, the push, the angle, and read the other off a line, a slope or a log.</p>
+</header>
+
+<section class="class step" data-step="39chem21">
+  <h2 class="sthead"><span class="stno">39chem21</span>Four Needles in a Line</h2>
+  <p data-pid="af7050">Terry checks a wafer after phosphorus has been driven into its top layer. 39chem7 put four needles in a row on a wafer, a current through the outer two and a voltage read across the inner two, and 32comp56 turned readings on a sample’s edge into a sheet resistance. Her needles are 1 mm apart, the wafer is many times wider, and the layer is far thinner than 1 mm. She passes 1 mA and reads 10 mV. What factor turns that into the layer’s sheet resistance?</p>
+  <p data-pid="d5ff26">Current poured into a thin sheet at one point spreads out in circles. At distance r it crosses a ring of length 2πr, so a ring of width dr is a strip dr long and 2πr wide: dr/(2πr) squares, each of resistance R_s (32comp56). Adding the rings is an integral of 1/r, which is a log (16).</p>
+  <pre class="lines" data-k="ember" data-label="this page: current spreading in a sheet">
+dV = \tfrac{I R_s}{2\pi}\cdot\tfrac{dr}{r} @@ one ring, width dr
+V(r_1) - V(r_2) = \tfrac{I R_s}{2\pi}\ln\tfrac{r_2}{r_1} @@ add the rings
+\text{in at A: } \tfrac{I R_s}{2\pi}\ln\tfrac{2s}{s} @@ inner needles s and 2s from A
+\text{out at D: the same again} @@ the outflow pulls alike
+V = \tfrac{I R_s}{\pi}\ln 2 @@ the two together
+\htmlClass{new}{R_s = \tfrac{\pi}{\ln 2}\cdot\tfrac{V}{I} \approx 4.53\,\tfrac{V}{I}} @@ s has dropped out
+\tfrac{10 \text{ mV}}{1 \text{ mA}} = 10\ \Omega:\ R_s \approx 45.3\ \Omega @@ Terry’s layer, per square
+  </pre>
+  <p data-pid="cd39b2">Four-needle technique: <b>on a thin sheet much wider than the needle spacing, four needles equally spaced in a line, with a current through the outer two and the voltage read across the inner two, give the sheet resistance as π/ln 2 times V/I; times the layer’s thickness, that is its resistivity.</b> The spacing drops out, so the needles need only be equal and in line. Near an edge, or on a layer as thick as the spacing, the circles are cut off, and a correction factor from a table takes the place of π/ln 2.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·chem2.1.1</span><span class="ph understand">understand</span>Why does current spreading from a point in a sheet give a log, and why does the needle spacing drop out of the four-needle rule?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39chem22">
+  <h2 class="sthead"><span class="stno">39chem22</span>Parting the Contact From the Film</h2>
+  <p data-pid="1df676">Evita lays metal pads on the same layer, all 100 μm wide, with gaps of 10, 20 and 40 μm between neighbours. A resistance read between two pads holds three parts in a row: the first contact, the strip of film across the gap, the second contact. Only the middle part grows with the gap.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s pads">
+R = 2R_c + R_s\,\tfrac{L}{W} @@ two contacts, then L/W squares
+L = 10, 20, 40\ \mu\text{m}:\ R = 14, 24, 44\ \Omega @@ measured
+\text{slope} = \tfrac{24 - 14}{20 - 10} = 1\ \Omega \text{ per } \mu\text{m} @@ a line (13a1)
+R_s = 1 \times 100 = 100\ \Omega @@ slope times the width
+\htmlClass{new}{2R_c = 14 - 10 = 4\ \Omega:\ R_c = 2\ \Omega} @@ the line at zero gap
+R = 0 \text{ at } L = -4\ \mu\text{m} @@ the crowding length is half: 2 μm
+  </pre>
+  <p data-pid="43ea07">Gap-line technique: <b>read the resistance between pads of one width at several gaps and draw it against the gap; the slope times the width is the film’s sheet resistance, and the line’s value at zero gap is the two contacts together.</b> One gap alone cannot part them. Three gaps also check that the points lie on a line: a point off it marks a bad pad.</p>
+  <p data-pid="3fbc6b">From here on, a contact is <i>straight</i> when its current is in proportion to its voltage and the same each way, so that reversing the current gives the same reading. A metal on lightly doped silicon often is not: it forms a one-way layer like 39phys5’s. Heavy doping under the pad thins that layer until electrons leak straight through it (35phys4), and the contact becomes a plain resistance. Current also crowds into the edge of a pad nearest the gap, so a pad longer than a short crowding length gains almost nothing; the line gives that length too, as half the gap at which it meets zero resistance.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·chem2.2.1</span><span class="ph understand">understand</span>How does a line of resistance against gap part the contacts from the film, and why can a single gap not do it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39chem23">
+  <h2 class="sthead"><span class="stno">39chem23</span>Doping Against Depth From Capacitance</h2>
+  <p data-pid="2ff615">Claire has a diode made by a heavily doped p layer on a lightly doped n wafer, with an area A of 1 mm². Pushed backwards it passes almost nothing (39phys7). But next to the junction lies a layer that 39phys5’s spill has emptied of free electrons, holding only the fixed charge of its donors, and a backward push widens it. Two conducting sides with an empty layer between are a capacitor (28phys4).</p>
+  <p data-pid="821469">From here on, the <i>empty layer</i> is that layer next to a junction with no free carriers, only fixed dopant charge. With N donors per m³ the plate rule (24phys71) makes the field rise steadily across its width W, so the voltage across it, the area under the field, grows as W².</p>
+  <pre class="lines" data-k="ember" data-label="this page: the empty layer as a capacitor">
+V_{bi} + V = \tfrac{qN}{2\varepsilon}\,W^2 @@ field rises across W; area under it
+C = \tfrac{\varepsilon A}{W} @@ plates W apart (28phys4)
+\tfrac{1}{C^2} = \tfrac{W^2}{\varepsilon^2 A^2} = \tfrac{2(V_{bi} + V)}{q\varepsilon N A^2} @@ put W² in
+\htmlClass{new}{N = \tfrac{2}{q\varepsilon A^2} \div \tfrac{d(1/C^2)}{dV}} @@ the slope gives the count
+\htmlClass{new}{\text{depth } W = \tfrac{\varepsilon A}{C}} @@ C itself gives where
+  </pre>
+  <p data-pid="9187aa">Capacitance-profile technique: <b>push a one-sided junction backwards by steps and read its capacitance; one over its square, against the push, is a line whose slope gives the dopant count of the lighter side, C itself gives the depth εA/C at which that count holds, and where the line bends the count changes with depth.</b> The line run back to 1/C² = 0 meets the push axis at minus the barrier, 39phys5’s V_bi.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s diode">
+\tfrac{d(1/C^2)}{dV} = 1.2 \times 10^{19} @@ measured, per F² per V
+\varepsilon = 11.7\,\varepsilon_0 \approx 1.04 \times 10^{-10} @@ silicon, F/m
+q\varepsilon A^2 \times \text{slope} \approx 2.0 \times 10^{-22} @@ A = 10⁻⁶ m²
+\htmlClass{new}{N \approx 10^{22} \text{ per m}^3} @@ 10¹⁶ per cm³
+C = 100 \text{ pF}:\ W \approx 1.04\ \mu\text{m} @@ how deep that count is
+  </pre>
+  <p data-pid="56c560">A second way reads resistance instead. Grind the wafer’s edge at a shallow slope, so that each micrometre of depth is stretched along the surface, and step two fine probes down the slope. A small tip’s resistance is set by the material just under it, in proportion to its resistivity, so each step gives the resistivity at one depth, and 39chem7 turns it into a dopant count. A third varies how big the small wobble of push is: charge held in deep traps answers differently from the donors, and the two are told apart.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·chem2.3.1</span><span class="ph understand">understand</span>Why does the slope of one over capacitance squared, against a backward push, give the dopant count, and what tells the depth at which that count holds?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39chem24">
+  <h2 class="sthead"><span class="stno">39chem24</span>Donors Moved Next Door</h2>
+  <p data-pid="13698b">Jean’s lab grows a crystal of gallium arsenide and lays on top a layer of aluminium gallium arsenide, the same crystal with some gallium swapped for aluminium, of nearly the same spacing and a wider gap (39chem4). Only the top layer gets donors, and a thin undoped spacer separates them from the face between the two.</p>
+  <p data-pid="3a574b">The donors’ electrons are free to move. Across the face, the gallium arsenide offers them a lower level, so they spill over, as electrons spilled in 39phys5, and gather in a sheet a few nanometres thick against the face, held there by the pull of the donors they left. They now drift along a layer with no donors in it. A charged donor turns a passing electron aside; these charges sit across the face, held off by the spacer, and turn them aside far less.</p>
+  <p data-pid="3f3884">Next-door technique: <b>to get carriers that drift freely, put their dopants in a wider-gap layer beside a clean narrower-gap layer; the carriers fall into the clean layer and travel apart from the charges that freed them, and the gain is read as the mobility, the conductivity over the charge times the carrier count.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s sheet">
+\sigma = n e \mu \Rightarrow \mu = \tfrac{1}{e\,n_s R_s} @@ per square, n_s per m² (39chem7)
+n_s = 5 \times 10^{15} \text{ per m}^2 @@ from capacitance (39chem23)
+R_s = 1000\ \Omega @@ four needles (39chem21)
+e\,n_s R_s = 1.6 \times 10^{-19} \cdot 5 \times 10^{15} \cdot 1000 @@ = 0.8
+\htmlClass{new}{\mu = 1.25 \text{ m}^2/(\text{V s})} @@ silicon’s electrons: 0.14
+  </pre>
+  <p data-pid="7531bb">Cooling shows the gain best. In a doped layer, cold stills the crystal’s jiggling but the donors still turn electrons aside, so the mobility stops rising; in the clean sheet little is left to do it, and the mobility climbs many times further. Silicon chips use cousins of the idea: a thin working layer of silicon laid on oxide, so that no current strays into the crystal beneath, and silicon grown stretched on a slightly wider crystal, which also raises its electrons’ mobility. Each gain is read the same way, as σ over the charge times the count.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·chem2.4.1</span><span class="ph understand">understand</span>Why do carriers drift more freely when their dopants sit in a neighbouring wider-gap layer, and how is the gain read from measurements?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39chem25">
+  <h2 class="sthead"><span class="stno">39chem25</span>Mass and Depth From a Bounced Core</h2>
+  <p data-pid="41e74e">Mike’s lab sends helium cores, all at energy E₀, at a film of gold on a block of carbon, as Claire’s did in 27phys72, where the energy a core keeps when bounced straight back names the atom: K = ((M − m)/(M + m))². The new part is depth. A core bounced by a gold atom deep in the film loses energy on the way in and again on the way out, by 27phys73’s loss per length, so a film gives not one energy but a band of them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a band, not a line">
+E = E_0 - S_{\text{in}}\,x @@ going in to depth x
+E_{\text{back}} = K(E_0 - S_{\text{in}}x) - S_{\text{out}}x @@ bounce, then out again
+= KE_0 - (KS_{\text{in}} + S_{\text{out}})\,x @@ losses nearly steady in a thin film
+\htmlClass{new}{\Delta E = [S]\,t,\ \ [S] = KS_{\text{in}} + S_{\text{out}}} @@ band width, film t thick
+[S] = 2.5 \text{ keV per nm},\ \Delta E = 50 \text{ keV} @@ from Mike’s table and his band
+\htmlClass{new}{t = 20 \text{ nm}} @@ 
+  </pre>
+  <p data-pid="fce646">Bounce-depth technique: <b>in a beam of light cores bounced straight back, the top edge of each element’s band sits at KE₀ and names the atom, the band’s width over the stopping factor KS_in + S_out gives the thickness of the film it lies in, and an element buried under a layer shows up shifted down by the energy lost crossing that layer.</b></p>
+  <p data-pid="484f22">Hydrogen cannot be seen this way. An atom lighter than the core cannot send it straight back: with M less than m, 14phys5’s rule leaves the core still moving forward. So turn the detector to catch the light atoms knocked forward instead. With both energy and momentum kept, a struck atom takes the share below, and its energy names it too.</p>
+  <pre class="lines" data-k="ember" data-label="this page: catching what is knocked forward">
+\text{head on: share } \tfrac{4mM}{(m + M)^2} @@ energy and momentum kept (14phys5)
+\text{at angle } \varphi:\ \tfrac{4mM}{(m + M)^2}\cos^2\varphi @@ momentum as arrows (21phys)
+\text{helium on hydrogen: } \tfrac{16}{25} = 0.64 @@ m = 4, M = 1
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·chem2.5.1</span><span class="ph understand">understand</span>How does a band of bounced energies give both which atom it is and how thick a film is, and why must atoms lighter than the core be caught moving forward instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39chem26">
+  <h2 class="sthead"><span class="stno">39chem26</span>A Face’s Net From Slow Electrons</h2>
+  <p data-pid="b00a4a">Randy heats a silicon crystal in a vacuum until its face is clean, then fires electrons of about 100 eV straight at it and watches a curved glowing screen in front. A net of bright spots appears. 35phys8 read one row spacing from one angle, d sin θ = λ. Electrons this slow are turned back within the top few layers (39chem27), so the face acts as a flat net of atoms, not a stack, and each direction across the net makes its own row of spots.</p>
+  <pre class="lines" data-k="ember" data-label="this page: spots from a flat net">
+\lambda = \tfrac{h}{\sqrt{2mE}} \approx \tfrac{1.23}{\sqrt{E}} \text{ nm} @@ E in eV (35phys1)
+E = 100:\ \lambda \approx 0.123 \text{ nm} @@ 
+a\sin\theta = k\lambda @@ each direction of the net (35phys8)
+\htmlClass{new}{\text{spot spacing} \propto \tfrac{1}{a}} @@ a longer repeat, closer spots
+\text{repeat } 7a \Rightarrow \text{spots at sevenths} @@ six new between each old pair
+  </pre>
+  <p data-pid="a6354f">Spot-net technique: <b>slow electrons bounced off a crystal face make a net of spots that is the face’s net turned inside out: each repeat a of the face puts spots at sin θ = kλ/a, so a face whose top atoms rebuild with a longer repeat shows extra spots at the matching fractions.</b> The pattern gives the repeat and its directions. Where within each repeat the atoms sit is read from how each spot’s brightness changes with the energy, a sum worked by machine.</p>
+  <p data-pid="793877">Randy’s clean face shows six extra spots between each pair of the bulk’s: its top atoms have rebuilt into a pattern seven bulk spacings across. Turn the voltage up and every spot slides toward the middle of the screen, as λ shrinks. Run the other way, electrons sent in and the light given off as they drop into empty levels read the levels above the gap, which bounced cores and spots do not see.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·chem2.6.1</span><span class="ph understand">understand</span>What does a net of spots from slow electrons tell about a crystal face, and what shows that its top atoms have rebuilt into a longer repeat?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39chem27">
+  <h2 class="sthead"><span class="stno">39chem27</span>How Deep an Electron’s Signal Comes From</h2>
+  <p data-pid="2c3cde">Sarah grows a thin oxide on a silicon wafer and wants its thickness without cutting it. She shines X-rays on it and counts the electrons knocked out of silicon atoms at the energy that names silicon (17phys’s lumps of light). An electron from below the oxide must cross it, and any that loses energy on the way drops out of the count at that energy.</p>
+  <p data-pid="7d5d5d">Each thin slice passes the same share, so shares multiply slice by slice, as light through two filters did (36phys2), and the kept share fades as an exponential (17). From here on, an electron’s <i>fade length</i> λ is the distance over which its unchanged signal falls by a factor e. A detector tilted by θ from straight out lengthens the path by 1/cos θ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s oxide">
+I = I_0\,e^{-d/(\lambda\cos\theta)} @@ through a layer d thick
+d = \lambda\cos\theta\,\ln\tfrac{I_0}{I} @@ the log undoes the exponential
+\lambda = 3 \text{ nm},\ \theta = 0,\ I = \tfrac14 I_0 @@ her readings
+\htmlClass{new}{d = 3\ln 4 \approx 4.2 \text{ nm}} @@ 
+\theta = 60^\circ:\ \cos\theta = \tfrac12 @@ the path doubles: the top counts more
+  </pre>
+  <p data-pid="1a3b5a">Fade-depth technique: <b>an electron’s unchanged signal from depth d falls as e^(−d/(λ cos θ)), so the share of a buried layer’s signal that comes through a film gives the film’s thickness, λ cos θ ln(I₀/I); tilting the detector makes the signal come from nearer the top.</b> In practice I₀ is not read before the film grows: the film’s own signal is read beside the buried one, and their ratio, each scaled by how strongly its atoms give electrons, is used instead.</p>
+  <p data-pid="6717f6">The fade length depends on the electron’s energy far more than on the solid. It is least, under a nanometre, for electrons of some tens of eV to about a hundred, and grows slowly on either side. So slow electrons see only the top (39chem26); the electrons an atom gives off at energies fixed by its own levels name only the top few layers; and the swarm of slow electrons knocked loose by a scanning beam makes a picture of the very surface.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·chem2.7.1</span><span class="ph understand">understand</span>Why does an electron’s signal fade as an exponential with depth, and how does the share that comes through a film give the film’s thickness?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39chem28">
+  <h2 class="sthead"><span class="stno">39chem28</span>Moves to Watch Out For</h2>
+  <p data-pid="6c7dfb">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+R_s = \tfrac{V}{I} \text{ from four needles}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the current spreads in circles, which adds the factor π/ln 2 (39chem21)
+\text{one gap gives the contact resistance}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; one reading holds contacts and film together; a line over several gaps parts them (39chem22)
+\text{slope of } 1/C \text{ gives the doping}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the empty layer’s voltage grows as W², so it is 1/C² that falls on a line (39chem23)
+\text{dope the channel itself for more carriers}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it adds carriers, but its charged donors turn them aside; put the donors next door (39chem24)
+\text{bounced cores show the hydrogen}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; an atom lighter than the core cannot send it back; catch the recoils forward (39chem25)
+\text{tilt the detector to see deeper}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; tilting lengthens the path out by 1/cos θ, so the signal comes from nearer the top (39chem27)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·chem2.8.1</span><span class="ph understand">understand</span>Which move above reads a sheet as if the current ran straight between the needles, and what does spreading in circles change?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">39·chem2.9.1</span><span class="tagq">do</span>Work out the reading for needles in a line on a wide sheet when the current enters and leaves by the inner pair and the voltage is read across the outer pair, and compare it with the usual way round.</div>
+  <div class="chq"><span class="chid">39·chem2.9.2</span><span class="tagq">make</span>Design a set of pad widths and gaps that would catch a bad pad and also give the crowding length, and say how each reading should sit against the line.</div>
+  <div class="chq"><span class="chid">39·chem2.9.3</span><span class="tagq">converse</span>The capacitance profile reads a count from a slope. Decide whether a profile alone can tell donors from charge held in deep traps, and say what further measurement would settle it.</div>
+  <div class="chq"><span class="chid">39·chem2.9.4</span><span class="tagq">edge</span>Say what the capacitance profile reports when the junction is not one-sided, with both sides lightly doped, and how its slope must then be read.</div>
+  <div class="chq"><span class="chid">39·chem2.9.5</span><span class="tagq">open</span>Bounced cores give mass and depth, slow electrons the net of a face, fading signals a thickness. Say which question about a buried face between two layers none of these probes answers well, and what a probe that answered it would have to do.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r39now.html">← 39·now · how little energy can a switch spend?</a><a href="r39comp10.html">39·comp10 · how many steps must a sort take? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="c21cc0">Four needles in a line are a <b>four-point probe</b> (a form of <b>four-terminal sensing</b>), and π/ln 2 ≈ 4.532 is the factor for an endless thin sheet, with <b>geometric correction factors</b> for edges and thickness; sheet resistance is quoted in <b>ohms per square</b>. The gap line is the <b>transfer length method</b> (TLM), giving the <b>contact resistance</b> and, with the pad’s area, the <b>specific contact resistivity</b>; the crowding length is the <b>transfer length</b> and the crowding <b>current crowding</b>. A straight contact is an <b>ohmic contact</b>, the one-way kind a <b>Schottky barrier</b>, and leaking through it <b>tunnelling</b> or <b>field emission</b>. The empty layer is the <b>depletion region</b>; reading it by capacitance is <b>capacitance-voltage profiling</b> (C-V profiling), and the line of 1/C² is a <b>Mott-Schottky plot</b>. The ground slope and two probes are <b>spreading resistance profiling</b> (SRP), and varying the wobble is <b>drive-level capacitance profiling</b> (DLCP). Donors next door are <b>modulation doping</b>; the sheet is a <b>two-dimensional electron gas</b> at a <b>heterojunction</b>, and the device built on it the <b>high-electron-mobility transistor</b> (HEMT). Silicon on oxide is <b>silicon on insulator</b> (SOI), and the stretched kind <b>strained silicon directly on insulator</b> (SSDOI). Bounced cores are <b>Rutherford backscattering spectrometry</b> (RBS), with K the <b>kinematic factor</b> and [S] the <b>stopping factor</b>; catching what is knocked forward is <b>elastic recoil detection</b> (ERDA); beams that set off a change in one kind of nucleus are <b>nuclear reaction analysis</b>; all are <b>ion beam analysis</b>. Weighing the ions knocked off a surface is <b>secondary-ion mass spectrometry</b> (SIMS). Spots from slow electrons are <b>low-energy electron diffraction</b> (LEED), the inside-out net the <b>reciprocal lattice</b>, and a rebuilt face a <b>surface reconstruction</b>, Randy’s being <b>Si(111) 7×7</b>; electrons in and light out is <b>inverse photoemission spectroscopy</b>. The fade length is the <b>inelastic mean free path</b>, its curve against energy the <b>universal curve</b>; Sarah’s method is <b>X-ray photoelectron spectroscopy</b> (XPS), atoms giving off electrons at their own energies <b>Auger electron spectroscopy</b>, the swarm <b>secondary electrons</b>, and electrons given off by a freshly scratched or strained surface <b>exoelectron emission</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="441617">Frank Wenner used four electrodes in a line to read the ground’s resistivity in 1915; L. B. Valdes applied the four-point probe to semiconductor slices in 1954, and F. M. Smits published its correction factors in 1958. William Shockley proposed reading contacts from a row of gaps in 1964, and H. H. Berger worked the method out in 1972. Reading doping against depth from a junction’s capacitance was set out by J. Hilibrand and R. D. Gold in 1960. Ray Dingle, Horst Störmer, Arthur Gossard and William Wiegmann reported modulation doping in 1978, and Takashi Mimura built the first high-electron-mobility transistor in 1979 to 1980. Hans Geiger and Ernest Marsden bounced helium cores back from gold foil in 1909, and Ernest Rutherford explained it in 1911; J. L’Ecuyer and colleagues introduced recoil detection in 1976. Clinton Davisson and Lester Germer found electrons bouncing from a crystal in 1927; R. E. Schlier and H. E. Farnsworth saw the sevenfold silicon face in 1959, and Kunio Takayanagi gave its accepted model in 1985. Lise Meitner described the electron an atom gives off on refilling an inner level in 1922, and Pierre Auger found it independently in 1923. M. P. Seah and W. A. Dench gathered the universal curve in 1979. Richard Herzog and Franz Viehböck built an early ion mass probe in 1949.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

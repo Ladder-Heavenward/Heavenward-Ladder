@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>39·comp12 · How Does a Map Find the Nearest Café?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r39comp11.html">← 39·comp11 how does remembering answers solve big problems?</a><a href="r39comp13.html">next: 39·comp13 how do gates multiply and divide? →</a></p>
+  <div class="tags"><span class="tag vcls">data structures</span><span class="tag comp">39·comp12 · computing</span></div>
+  <h1>How Does a Map Find the Nearest Café?</h1>
+  <p data-pid="931a23">How does a map find the nearest café? Joy’s phone holds the places of a hundred thousand cafés, and it answers in a blink. Measuring the distance to every one would cost a hundred thousand sums a look. This page sorts points into trees that halve space, searches by distance alone when there are no coordinates, slides a line across the plane to find crossings and close pairs, tests whether two shapes touch by their shadows, cuts a polygon into triangles, finds the cheapest network inside the triangle mesh, and measures how far apart two paths are when order matters.</p>
+  <p class="gesture" data-pid="ffbc6b">Do not compare everything with everything. Sort the plane first, by a tree, by a sweep or by a mesh, so that each question looks only at the few things that could matter, and let one cheap bound, a distance to a line or the triangle inequality, throw the rest away unseen.</p>
+</header>
+
+<section class="class step" data-step="39comp121">
+  <h2 class="sthead"><span class="stno">39comp121</span>Halving the Map, Line by Line</h2>
+  <p data-pid="100b22">Joy’s phone keeps each café as a point (x, y) in kilometres (18a1). It sorts them once: split the cafés at the middle value of x, split each half at the middle value of y, each quarter at the middle x again, and so on, turning between x and y, until each box holds one café.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the tree of cafés">
+n = 100\,000 @@ cafés
+\lceil \log_2 n \rceil = 17 \text{ levels} @@ each split halves (17d)
+\text{build: a sort at each level} @@ sorting (39l)
+\htmlClass{new}{\text{one look: a path of } 17 \text{ splits}} @@ and a few side trips
+  </pre>
+  <p data-pid="200f99">From here on, a <i>halving tree</i> is this tree of splits, each split a line across one coordinate at the middle value of the points beneath it. Halving-tree technique: <b>to find the point nearest a query, go down the tree to the box that holds the query and take its point as the best so far; then climb back up, and cross a split into its other side only when the splitting line is nearer to the query than the best so far.</b> A point on the far side of a line is at least as far as the line.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy at (3.2, 1.5)">
+\text{best so far: } 0.4 \text{ km} @@ the café in her own box
+\text{split } x = 3.5:\ \ 0.3 < 0.4 @@ cross and look
+\text{split } y = 2.6:\ \ 1.1 > 0.4 @@ skip that whole side
+\htmlClass{new}{\text{a handful of distances, not } 100\,000} @@ 
+  </pre>
+  <p data-pid="7e221f">For points spread fairly evenly in the plane, a look opens only a few boxes beyond its own path. In many coordinates at once the lines are rarely farther than the best so far, and the tree checks nearly everything. Other trees cut space the same way: the box tree of 33comp29 cuts each box into four or eight about its middle; a tree of boxes drawn round nearby shapes, and boxes round groups of boxes, lets a search skip every group whose box is farther than the best so far; and a tree of cuts along any lines sorts walls from front to back for drawing.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp12.1.1</span><span class="ph understand">understand</span>How does a tree of splits find the nearest point without measuring every point, and when must the search cross to the other side of a split?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp122">
+  <h2 class="sthead"><span class="stno">39comp122</span>Nearest by Distance Alone</h2>
+  <p data-pid="904a74">Evita’s spelling checker meets a word not in its dictionary and offers the dictionary word with the fewest edits, by 39o2’s table. Words have no coordinates, so no line can split them. But the edit count passes the triangle inequality: going from one word to a third through a second never takes fewer edits than going straight.</p>
+  <p data-pid="57a7ef">Pick one word v of the dictionary as a lookout. Find the middle value μ of the other words’ distances from v. Words within μ go inside, the rest outside, and each part is split the same way with a lookout of its own. Searching for the word nearest q with best distance τ so far, the triangle inequality bounds every word x from below.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why a side can be skipped">
+d(q, x) \ge |d(x, v) - d(q, v)| @@ triangle inequality (18b2)
+x \text{ inside: } d(q, x) \ge d(q, v) - \mu @@ since d(x, v) ≤ μ
+x \text{ outside: } d(q, x) > \mu - d(q, v) @@ since d(x, v) > μ
+d(q, v) = 6,\ \mu = 3,\ \tau = 2 @@ Evita’s word
+\htmlClass{new}{6 - 3 > 2:\ \text{skip every inside word}} @@ 
+  </pre>
+  <p data-pid="ef6a67">Lookout technique: <b>when only distances are known and they pass the triangle inequality, split the points by whether they lie within the middle distance μ of a chosen point v; a search with best distance τ so far skips the inside when d(q, v) − μ is more than τ, and skips the outside when μ − d(q, v) is at least τ.</b></p>
+  <p data-pid="e2cdd3">The same bound lets balls, each a centre and a radius round a group, be stored in pages on a drive and skipped whole: a ball whose centre is farther from q than its radius plus τ holds nothing better.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp12.2.1</span><span class="ph understand">understand</span>What does a search by distance alone need the distance to obey, and how does that let it skip a whole part of the points?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp123">
+  <h2 class="sthead"><span class="stno">39comp123</span>Which Roads Cross</h2>
+  <p data-pid="bf74ae">Claire has a map of ten thousand straight pieces of road and must mark every crossing. Testing each pair by 18g2’s sides, two pieces cross when the ends of each lie on opposite sides of the other’s line, takes fifty million tests, though only two thousand pairs cross.</p>
+  <p data-pid="40f3ae">Slide a line from left to right across the map. At each moment it cuts some pieces, in an order from bottom to top; keep that order in a search tree (39n3). Just before two pieces cross, nothing lies between them on the line, so they are neighbours in the order. So only neighbours need testing, and the order changes only at <i>events</i>: a left end, a right end, a crossing. The events wait in a heap (39n2), nearest first.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what each event does">
+\text{left end: put in, test both new neighbours} @@ 
+\text{right end: take out, test the pair it parted} @@ 
+\text{crossing: mark, swap the two, test outward} @@ new crossings join the heap
+\text{events: } 2n + k,\ \text{each about } \log_2 n @@ k the crossings
+\htmlClass{new}{22\,000 \times 14 \approx 300\,000 \text{ steps}} @@ against 50 000 000 tests
+  </pre>
+  <p data-pid="2dbd61">Sweep technique: <b>slide a line across the plane, keep the shapes it cuts in their order along it, and act only at events where that order changes; when only neighbours in the order can meet next, each event costs a few steps of a search tree, and the whole sweep about (n + k) log n.</b> When nearly every pair crosses, k is near n²/2 and the sweep is no better than all pairs.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp12.3.1</span><span class="ph understand">understand</span>Why does a sweeping line need to test only neighbours in its order, and at which events must it test again?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp124">
+  <h2 class="sthead"><span class="stno">39comp124</span>The Closest Pair and the Covered Area</h2>
+  <p data-pid="5a679d">Mike checks the trees of his orchard for the two planted closest together. He sorts the trees by x and sweeps. With δ the closest gap found so far, a new tree can be closer than δ only to trees less than δ behind the line and less than δ above or below it. Those wait in a search tree sorted by y.</p>
+  <p data-pid="705b8c">Strip technique: <b>sweeping points in order of x with δ the closest gap so far, a new point need be compared only with the points in the box δ wide behind it and 2δ tall; that box holds at most eight points, so the closest pair costs about n log n.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: why at most eight">
+\delta \times 2\delta \to 8 \text{ squares of side } \tfrac{\delta}{2} @@ cut the box
+\text{diagonal } \tfrac{\delta}{\sqrt2} < \delta @@ right triangle (18a4)
+\text{two in one square: closer than } \delta @@ impossible: δ is the least so far
+\htmlClass{new}{\le 8 \text{ checks per tree}} @@ 
+  </pre>
+  <p data-pid="3b5e0a">Mike also lays rectangular nets over his beds, overlapping, and wants the area they cover. The sweep stops at each net’s left and right side. Between two stops the covered length on the line stays fixed, so the area there is that length times the gap between the stops.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two nets">
+[0, 4] \times [0, 2],\ \ [2, 6] \times [1, 3] @@ the nets, in metres
+x\ 0 \text{ to } 2:\ 2 \times 2 = 4 @@ one net
+x\ 2 \text{ to } 4:\ 3 \times 2 = 6 @@ covered length 0 to 3
+x\ 4 \text{ to } 6:\ 2 \times 2 = 4 @@ the other net
+\htmlClass{new}{4 + 6 + 4 = 14 \text{ m}^2} @@ not 8 + 8
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp12.4.1</span><span class="ph understand">understand</span>How does a sweep find the closest pair without comparing every pair, and why does each new point need only a few comparisons?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp125">
+  <h2 class="sthead"><span class="stno">39comp125</span>Do Two Shapes Touch?</h2>
+  <p data-pid="b63e5d">Randy writes a game where crates slide and tumble. Sixty times a second it must know which crates touch. A crate drawn as a box with sides along the axes is easy: two such boxes overlap exactly when their spans along x overlap and their spans along y overlap.</p>
+  <p data-pid="68365a">A tilted crate needs more. Its <i>shadow</i> on a direction u is the span of the dot products p · u over its corners (18b1). By 27math35’s wall, two dentless polygons that do not meet have a wall between them, and the wall can be turned until it lies along a side of one of them. On the direction square to that wall, their shadows do not overlap.</p>
+  <p data-pid="2d4a54">Shadow technique: <b>two dentless polygons are apart exactly when, for some side of one of them, their shadows on the direction square to that side do not overlap; so testing the sides’ square directions one at a time settles it, and one gap is enough to stop.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: a square and a tilted triangle">
+\text{square } (0,0), (2,0), (2,2), (0,2) @@ 
+\text{triangle } (2,4), (4,2), (5,5) @@ 
+x:\ [0, 2],\ [2, 5]\ \ \text{they meet} @@ the boxes cannot tell
+u = (1, 1):\ [0, 4],\ [6, 10] @@ square to the side (2,4) to (4,2)
+\htmlClass{new}{\text{a gap: apart}} @@ 
+  </pre>
+  <p data-pid="fd0f15">With many crates, Randy first sorts the x spans of their boxes. Only pairs whose x spans overlap go on to the next test, and since crates move little between frames, last frame’s order is nearly sorted already. Two dentless shapes A and B meet exactly when 0 lies in the point sum of A and the turned-over −B (27math31); a faster test walks over corners of that sum toward 0.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp12.5.1</span><span class="ph understand">understand</span>How do shadows on chosen directions decide whether two dentless shapes touch, and why is it enough to try the directions square to their sides?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp126">
+  <h2 class="sthead"><span class="stno">39comp126</span>Cutting a Polygon Into Triangles</h2>
+  <p data-pid="722808">Sarah paves a garden bed whose edge has seven corners, with two dents, in triangular slabs cut to fit. She needs the bed cut into triangles whose corners are the bed’s own corners. From here on, an <i>ear</i> of a polygon is a corner whose two neighbours can be joined by a line that stays inside it.</p>
+  <p data-pid="21ab6e">Ear technique: <b>a polygon without holes and with more than three corners always has at least two ears that do not overlap; cutting off one ear at a time leaves n − 2 triangles.</b> A corner b with neighbours a and c is an ear when a, b, c turn left, 21comp21’s turn test, and no other corner lies in the triangle abc.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why an ear exists">
+b:\ \text{the leftmost corner} @@ it turns left
+ac \text{ inside: } b \text{ is an ear} @@ 
+\text{else } d \text{ in } abc \text{ farthest from } ac @@ bd is a diagonal
+\text{split at } bd:\ \text{two smaller polygons} @@ each has two ears, induction (4c)
+\htmlClass{new}{\text{one ear of each lies off } bd} @@ two ears in all
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s bed">
+7 \text{ corners} \to 5 \text{ triangles} @@ each cut takes one corner
+\text{angles: } 5 \times 180^\circ = 900^\circ @@ the bed’s angles add to this
+  </pre>
+  <p data-pid="8605d1">Searching for an ear each time costs about n² in all; a sweep, as in 39comp123, first cuts the polygon into pieces that are easy to cut, in about n log n. For loose points instead of a polygon, 21comp21 wraps the hull and 21comp24 names the mesh of empty circles; any mesh turns into it by flips: when a corner lies inside the circle through the other three corners of two triangles that share an edge, swap that edge for the other diagonal.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp12.6.1</span><span class="ph understand">understand</span>What is an ear of a polygon, why does every polygon without holes and with more than three corners have one, and how many triangles does cutting off ears leave?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp127">
+  <h2 class="sthead"><span class="stno">39comp127</span>The Cheapest Network Lies in the Mesh</h2>
+  <p data-pid="184850">Jean must join weather stations by cable with the least total length. 21logi4’s cheapest-tree technique takes links shortest first, but with all pairs as candidates there are n(n − 1)/2 links to sort. Most can be thrown away first.</p>
+  <p data-pid="92b66b">From here on, the <i>nearest graph</i> joins each point to its nearest point, and the <i>lune graph</i> joins p and q when no third point is nearer than d(p, q) to both of them. Nested-graphs technique: <b>each link from a point to its nearest point lies in some cheapest tree; each link of a cheapest tree is in the lune graph; and each lune link is an edge of the mesh of empty circles; so the cheapest tree can be found among the mesh’s fewer than 3n edges, in about n log n.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: each inside the next">
+pq \text{ nearest, not in tree } T @@ 
+T + pq:\ \text{a loop through } p,\ \text{link } pr @@ 
+d(p, q) \le d(p, r):\ \text{swap } pr \text{ for } pq @@ no dearer
+r \text{ nearer both } p, q:\ \text{drop } pq,\ \text{add } pr \text{ or } qr @@ a cheaper tree
+\text{circle on } pq \text{ as diameter} \subset \text{lune} @@ empty circle: a mesh edge
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: why fewer than 3n edges">
+V - E + F = 2 @@ 29f4
+3F \le 2E @@ each face, the outside too, has three edges or more
+\htmlClass{new}{E \le 3V - 6} @@ n stations: under 3n cables to sort
+  </pre>
+  <p data-pid="ac8846">The nearest graph is a forest and can leave parts unjoined; the cheapest tree joins everything; the lune graph adds a few short loops; the mesh holds them all.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp12.7.1</span><span class="ph understand">understand</span>Why does the cheapest network joining points use only edges of the mesh of empty circles, and how does that save work?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp128">
+  <h2 class="sthead"><span class="stno">39comp128</span>How Far Apart Two Paths Are</h2>
+  <p data-pid="900ee2">Jean walks along the river path and Gomez along the hedge, each at any pace, each able to pause, neither ever turning back. How short can the leash be? 18math25’s shape gap ignores order, and here order matters.</p>
+  <p data-pid="38a8f1">Take points along each path, p₁ to pₘ and q₁ to qₙ. Let F(i, j) be the shortest leash that brings Jean to pᵢ and Gomez to qⱼ. To arrive there, one or both took the last step, so F is filled as 39o2’s table is filled.</p>
+<div class="eqline c6" data-tex="F(i,j) = \max\big(d(p_i,q_j),\ \min(F_{i-1,j},\ F_{i,j-1},\ F_{i-1,j-1})\big)"></div>
+  <p data-pid="ffeffb">Leash technique: <b>the shortest leash for two walkers who keep to their paths and never step back is found, on points along the paths, by a table whose cell is the larger of its own pair’s distance and the least of the three cells before it; it costs mn cells, and it is never less than the shape gap.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: the same points, run backwards">
+p:\ (0,0), (1,0), (2,0) @@ 
+q:\ (0,1), (1,1), (2,1):\ \ F = 1 @@ side by side
+q \text{ backwards: shape gap still } 1 @@ same set of points
+\htmlClass{new}{F \ge d\big((0,0), (2,1)\big) = \sqrt5} @@ they must start apart
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp12.8.1</span><span class="ph understand">understand</span>Why can two paths be close as sets of points and still need a long leash, and how does the table find the shortest one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp129">
+  <h2 class="sthead"><span class="stno">39comp129</span>Moves to Watch Out For</h2>
+  <p data-pid="f3ebc1">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the nearest point is in the query’s own box}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a split line nearer than the best so far hides a nearer point; cross it (39comp121)
+\text{no coordinates, so no tree can prune}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the triangle inequality alone bounds every point of a part (39comp122)
+\text{test neighbours once, at the start of the sweep}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the order changes at every event; test each new pair of neighbours (39comp123)
+\text{the boxes overlap, so the shapes touch}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; boxes only say maybe; the side directions decide (39comp125)
+\text{cheapest tree: sort all } n^2 \text{ links}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but the tree lies in the mesh’s fewer than 3n edges (39comp127)
+\text{same points, so the same leash}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the leash depends on the order along each path (39comp128)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp12.9.1</span><span class="ph understand">understand</span>Which move above trusts a coarse test as if it settled the question, and what test settles it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">39·comp12.10.1</span><span class="tagq">do</span>Build a halving tree on a few points of your own, then search it for the point nearest a query, and count how many points you measured.</div>
+  <div class="chq"><span class="chid">39·comp12.10.2</span><span class="tagq">make</span>Make a set of points where a halving tree must open nearly every box for some query, and say what about your set defeats the pruning.</div>
+  <div class="chq"><span class="chid">39·comp12.10.3</span><span class="tagq">converse</span>Every link of the cheapest tree lies in the mesh of empty circles. Decide whether every edge of that mesh lies in some cheapest tree, and find a case either way.</div>
+  <div class="chq"><span class="chid">39·comp12.10.4</span><span class="tagq">edge</span>Find what the sweep for crossings must do when three pieces cross at one point, or when a piece stands upright, square to the sweep.</div>
+  <div class="chq"><span class="chid">39·comp12.10.5</span><span class="tagq">open</span>Nobody knows how to find, in the worst case, the point nearest a query among many points in very many coordinates much faster than checking nearly all of them. Say why the trees of this page lose their power there, and what kind of answer would settle it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r39comp11.html">← 39·comp11 · how does remembering answers solve big problems?</a><a href="r39comp13.html">39·comp13 · how do gates multiply and divide? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="ce9eb5">A halving tree is a <b>k-d tree</b>; cutting each box into four or eight gives the <b>quadtree</b> and <b>octree</b>; boxes round groups of shapes make an <b>R-tree</b> or a <b>bounding volume hierarchy</b>, and cuts along any lines a <b>binary space partitioning</b> (BSP) tree. The search is <b>nearest neighbour search</b>. A tree of lookouts is a <b>vantage-point tree</b>, a <b>metric tree</b>; balls in pages make an <b>M-tree</b>; the spelling distance is the <b>Levenshtein distance</b>. The sweep is the <b>sweep line algorithm</b>; for crossings it is the <b>Bentley-Ottmann algorithm</b>; the covered area of rectangles is <b>Klee’s measure problem</b>; the closest pair is the <b>closest pair of points problem</b>. The shadow technique is the <b>separating axis</b> test, a case of <b>hyperplane separation</b>; the boxes are <b>axis-aligned bounding boxes</b>, sorting their spans is <b>sweep and prune</b>, and the walk toward 0 is the <b>Gilbert-Johnson-Keerthi</b> (GJK) <b>distance algorithm</b> on the <b>Minkowski difference</b>; the whole subject is <b>collision detection</b>. Cutting into triangles is <b>polygon triangulation</b>, ear by ear <b>ear clipping</b>, and the fact that ears exist <b>two ears</b>, Meisters’ result; the mesh of empty circles is the <b>Delaunay triangulation</b>, the patches its <b>Voronoi diagram</b>, and swapping diagonals <b>edge flipping</b>. The nearest graph is the <b>nearest neighbor graph</b>, the lune graph the <b>relative neighborhood graph</b>, and the cheapest network the <b>Euclidean minimum spanning tree</b>. The leash is the <b>Fréchet distance</b>, its table form the <b>discrete Fréchet distance</b>, and the shape gap the <b>Hausdorff distance</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="3a99ec">Jon Bentley described the k-d tree in 1975, and Raphael Finkel and Bentley the quadtree in 1974; Antonin Guttman gave the R-tree in 1984, and Henry Fuchs, Zvi Kedem and Bruce Naylor the BSP tree in 1980. Jeffrey Uhlmann and Peter Yianilos set out lookout trees around 1991 to 1993, and Paolo Ciaccia, Marco Patella and Pavel Zezula the M-tree in 1997. Bentley and Thomas Ottmann published the crossing sweep in 1979; Michael Shamos and Dan Hoey gave fast closest pairs and nearest graphs in 1975; Victor Klee posed the covered area in 1977. Hermann Minkowski studied separating walls for convex shapes; Elmer Gilbert, Daniel Johnson and S. Sathiya Keerthi gave their distance walk in 1988. Gary Meisters proved that two ears always exist in 1975, and Bernard Chazelle cut any simple polygon into triangles in linear time in 1991. Boris Delaunay described his triangulation in 1934, and Charles Lawson the flips in 1977. Godfried Toussaint named the relative neighbourhood graph in 1980. Maurice Fréchet defined his distance in 1906; Thomas Eiter and Heikki Mannila gave the table form in 1994, and Helmut Alt and Michael Godau the exact form for polygonal paths in 1995.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

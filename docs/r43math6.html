@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>43·math6 · How Do You Find Every Whole Solution?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r43math5.html">← 43·math5 how do you count the primes inside a number?</a><a href="r43math7.html">next: 43·math7 how do you prove a huge number is prime? →</a></p>
+  <div class="tags"><span class="tag vcls">number theory</span><span class="tag math">43·math6 · mathematics</span></div>
+  <h1>How Do You Find Every Whole Solution?</h1>
+  <p data-pid="009bcb">How do you find every whole solution? 43k found every right triangle with whole sides from one line of fraction slope, and proved by descent that some equations have none. This page finds every answer of more equations in three ways. Rewrite so that one side factors, and read the answers off the divisors. Lay a line of fraction slope through one known point, and read every other answer off the slope: whole boxes with a whole diagonal, whole triangles with a corner of a sixth of a turn. And jump: from one answer of an equation that is quadratic in each letter, swap one letter for the other root, and walk down to the smallest answer or up a tree of all of them. Then it composes near misses of x² − ny² = 1 into an answer, finds every pair of neighbours built from a few primes, and shows that points at whole distances off one line are finitely many.</p>
+  <p class="gesture" data-pid="28ee28">Do not search for answers one at a time: find the move that turns one answer into another, or one parameter into every answer, and prove that the move reaches them all. Each footing names its move: factor, a slope through a known point, a jump to the other root, a product of two near misses, or a crossing of curves.</p>
+</header>
+
+<section class="class step" data-step="43math61">
+  <h2 class="sthead"><span class="stno">43math61</span>Add a Constant, Then Factor</h2>
+  <p data-pid="2819b3">Terry wants a rectangular lawn with whole sides in metres whose area, in square metres, equals its perimeter, in metres: xy = 2x + 2y. Moved to one side, it is xy − 2x − 2y = 0, and adding 4 to both sides makes the left a product.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s lawn">
+xy - 2x - 2y + 4 = 4 @@ add 4
+(x - 2)(y - 2) = 4 @@ spread (5a), read backwards
+1 \cdot 4,\ \ 2 \cdot 2,\ \ 4 \cdot 1 @@ divisor pairs; negative pairs give no lengths
+\htmlClass{new}{3 \times 6,\ \ 4 \times 4,\ \ 6 \times 3} @@ every lawn
+  </pre>
+  <p data-pid="395bbd">Add-and-factor technique: <b>xy + ax + by = c is the same as (x + b)(y + a) = c + ab; so when c + ab is not 0, the whole answers come from the divisor pairs of c + ab, finitely many, and each pair gives one answer.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math6.1.1</span><span class="ph understand">understand</span>How does adding one constant to both sides turn a whole-number equation with a product term into a search through divisor pairs, and when does that search give finitely many answers?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math62">
+  <h2 class="sthead"><span class="stno">43math62</span>A Fourth Power Plus Four Fourth Powers</h2>
+  <p data-pid="2564d3">Evita tests numbers of the form n⁴ + 4ⁿ for primes. 1 + 4 = 5 is prime, but 5⁴ + 4⁵ = 625 + 1024 = 1649 is 17 · 97. A fourth power plus four times a fourth power factors, by adding and taking away the middle term of a square.</p>
+  <pre class="lines" data-k="ember" data-label="this page: complete the square, then split">
+a^4 + 4b^4 = (a^2 + 2b^2)^2 - (2ab)^2 @@ add and take away 4a²b²
+= (a^2 - 2ab + 2b^2)(a^2 + 2ab + 2b^2) @@ difference of squares
+a^2 - 2ab + 2b^2 = (a - b)^2 + b^2 @@ above 1 unless a = b = 1
+\htmlClass{new}{n \text{ odd}:\ 4^n = 4\big(2^{(n-1)/2}\big)^4} @@ so n⁴ + 4ⁿ splits for odd n > 1
+  </pre>
+  <p data-pid="2c1385">Square-split technique: <b>a⁴ + 4b⁴ = (a² − 2ab + 2b²)(a² + 2ab + 2b²), and both factors exceed 1 unless a = b = 1.</b> So n⁴ + 4ⁿ is prime only for n = 1: for even n it is even and above 2, and for odd n it is a⁴ + 4b⁴ with b a power of 2.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math6.2.1</span><span class="ph understand">understand</span>How does adding and taking away a middle term split a fourth power plus four times a fourth power, and why is neither factor one in general?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math63">
+  <h2 class="sthead"><span class="stno">43math63</span>Boxes With a Whole Diagonal</h2>
+  <p data-pid="72607c">Mike wants a crate with whole edges whose diagonal, corner to far corner, is whole too, so that a rod of whole length fits it exactly. By 18a7 the diagonal d of an a by b by c box has d² = a² + b² + c². A crate 2 by 3 by 6 has diagonal 7.</p>
+  <p data-pid="124ca7">Divide by d²: a whole box gives a fraction point of the sphere x² + y² + z² = 1. 43k1’s slope technique works in space. Lay a line through (−1, 0, 0) that climbs s in y and t in z for each unit in x; it meets the sphere again at one point, and fraction slopes give fraction points.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the line through (−1, 0, 0)">
+(-1 + \lambda,\ \lambda s,\ \lambda t):\ \ \lambda\big(\lambda(1 + s^2 + t^2) - 2\big) = 0 @@ put it in the sphere
+\Big(\tfrac{1 - s^2 - t^2}{1 + s^2 + t^2},\ \tfrac{2s}{1 + s^2 + t^2},\ \tfrac{2t}{1 + s^2 + t^2}\Big) @@ the other crossing
+s = \tfrac uw,\ t = \tfrac vw:\ \ (w^2 - u^2 - v^2,\ 2uw,\ 2vw,\ w^2 + u^2 + v^2) @@ clear the bottoms
+\htmlClass{new}{u, v, w = 1, 2, 3:\ \ (4, 6, 12, 14) = 2 \cdot (2, 3, 6, 7)} @@ Mike’s crate
+  </pre>
+  <p data-pid="a4bef1">Box-diagonal technique: <b>every box with whole edges and whole diagonal is, up to a whole factor, the order of its edges and their signs, (w² − u² − v², 2uw, 2vw, w² + u² + v²) for whole u, v, w; for every fraction point of the sphere but (−1, 0, 0) lies on a line of fraction slopes through it.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: the clock of 8 sorts the edges">
+\text{squares on the clock of } 8:\ 0, 1, 4 @@ odd squares are 1
+d \text{ even} \Rightarrow a, b, c \text{ all even} @@ sharing no factor rules it out
+d^2 \equiv 1:\ \text{exactly one edge odd} @@ two odd squares give 2 or 6, three give 3
+\htmlClass{new}{(1, 2, 2, 3),\ (2, 3, 6, 7),\ (1, 4, 8, 9),\ (4, 4, 7, 9)} @@ the first, sharing no factor
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math6.3.1</span><span class="ph understand">understand</span>How does a line of fraction slopes through one point of the sphere give every box with whole edges and a whole diagonal, and why is exactly one edge of such a box odd when the four share no factor?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math64">
+  <h2 class="sthead"><span class="stno">43math64</span>Triangles With a Corner of a Sixth of a Turn</h2>
+  <p data-pid="5962f9">Evita frames a triangular bed with whole sides and one corner of a sixth of a turn, π/3 or 60 degrees (21j). By 21h2 the third side c has c² = a² + b² − 2ab cos(π/3) = a² − ab + b². Divide by c², and the job is to find the fraction points of x² − xy + y² = 1. One is (−1, 0).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the line through (−1, 0)">
+y = t(x + 1):\ \ (x + 1)\big((x - 1) - tx + t^2(x + 1)\big) = 0 @@ x² − 1 has the factor x + 1
+x = \tfrac{1 - t^2}{1 - t + t^2},\ \ y = \tfrac{2t - t^2}{1 - t + t^2} @@ the other crossing
+t = \tfrac nm:\ \ (m^2 - n^2,\ 2mn - n^2,\ m^2 - mn + n^2) @@ clear the bottoms
+\htmlClass{new}{m, n = 3, 1:\ \ 8, 5, 7} @@ 64 − 40 + 25 = 49
+  </pre>
+  <p data-pid="1e641e">Sixth-turn technique: <b>every triangle with whole sides and a corner of a sixth of a turn has, up to a whole factor, the sides m² − n² and 2mn − n² about that corner and m² − mn + n² facing it, for whole m > n > 0.</b> And a corner of a third of a turn has c² = a² + ab + b²; each such triangle comes from one with a sixth of a turn.</p>
+  <pre class="lines" data-k="ember" data-label="this page: from a sixth of a turn to a third">
+a \gt b:\ \ (a - b)^2 + (a - b)b + b^2 = a^2 - ab + b^2 @@ multiply out
+8, 5, 7 \to 3, 5, 7 @@ 9 + 15 + 25 = 49
+\htmlClass{new}{\text{cut an equilateral triangle of side } b \text{ off the corner}} @@ the corner left is a third of a turn
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math6.4.1</span><span class="ph understand">understand</span>How does a line through one known point find every whole triangle with a corner of a sixth of a turn, and how are the triangles with a corner of a third of a turn read off them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math65">
+  <h2 class="sthead"><span class="stno">43math65</span>Jump to the Other Root</h2>
+  <p data-pid="9a861b">Randy shows Jean a puzzle: whole a and b with ab + 1 dividing a² + b². For 8 and 30 the quotient is 964/241 = 4; for 2 and 8 it is 68/17 = 4; for 3 and 27 it is 9. The quotient always seems to be a square.</p>
+  <p data-pid="fd0d6b">Fix the quotient k and one number b. Then a is a root of x² − kbx + b² − k = 0. By 8i4’s sum and product, the other root is a′ = kb − a = (b² − k)/a. The first form shows a′ is whole; the second, that it is smaller than a when a ≥ b.</p>
+  <pre class="lines" data-k="ember" data-label="this page: jumping down from 30 and 8">
+(30, 8):\ \ 4 \cdot 8 - 30 = 2 @@ jump the larger
+(8, 2):\ \ 4 \cdot 2 - 8 = 0 @@ jump again
+a\prime \lt 0 \Rightarrow a\prime b + 1 \le 0 \lt a^{\prime 2} + b^2 @@ impossible: k > 0
+\htmlClass{new}{a\prime = 0:\ \ k = \tfrac{0 + b^2}{0 + 1} = b^2} @@ the quotient is a square
+  </pre>
+  <p data-pid="382ef5">Root-jump technique: <b>given one whole answer of a relation that is quadratic in each letter, hold the other letters fixed and replace one by the other root of its quadratic, found from the sum or the product of the roots; the new answer is whole, and when the jump makes it smaller, descent (43k2) ends at a smallest answer, whose form is read off and carried back up.</b> In Randy’s puzzle every chain of jumps reaches a 0, so the quotient is the square of the number left beside it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math6.5.1</span><span class="ph understand">understand</span>What does a jump to the other root of a quadratic do to a whole answer, and how does descent then fix the form of every answer?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math66">
+  <h2 class="sthead"><span class="stno">43math66</span>A Tree of Triples</h2>
+  <p data-pid="0a1d8a">Sarah looks for whole x, y, z with x² + y² + z² = 3xyz. She finds (1, 1, 1), (1, 1, 2), (1, 2, 5), (1, 5, 13) and (2, 5, 29). From here on, such a triple is a <i>tree triple</i>.</p>
+  <p data-pid="3e3802">The equation is quadratic in z with the other two held fixed, and the sum of its roots is 3xy, so z can jump to z′ = 3xy − z. Each tree triple has three jumps, one for each letter. For x ≤ y < z the jump of z goes down, so descent reaches (1, 1, 1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the tree, and why the jump goes down">
+f(t) = t^2 - 3xy\,t + x^2 + y^2 @@ roots z and z′
+f(y) = x^2 + 2y^2 - 3xy^2 \le 3y^2(1 - x) \le 0 @@ so y lies between the roots
+(1, 2, 5) \to (1, 5, 13),\ (2, 5, 29) @@ jump the smaller letters
+(1, 5, 13) \to (1, 13, 34),\ (5, 13, 194) @@ 
+\htmlClass{new}{1, 2, 5, 13, 29, 34, 89, 169, 194, 233, 433} @@ the largest letters, in order
+  </pre>
+  <p data-pid="07a8c7">Tree-triple technique: <b>every tree triple is reached from (1, 1, 1) by jumps z to 3xy − z; the triples form a tree in which each one past (1, 1, 2) has one jump down and two up.</b> The largest letters mark the numbers hardest to approach by fractions: 43q3’s bound for them sharpens from 1/q² to 1/(√5 q²), then 1/(√8 q²), and on through √(9 − 4/m²) for each largest letter m; that is held in trust here.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math6.6.1</span><span class="ph understand">understand</span>How do jumps to the other root build every whole answer of the three-squares equation into one tree, and why does each answer have exactly one jump downward?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math67">
+  <h2 class="sthead"><span class="stno">43math67</span>Composing Near Misses</h2>
+  <p data-pid="deab04">Jean wants whole x, y with x² − 13y² = 1, which 43q5 found by a staircase. She starts from a near miss: 4² − 13 · 1² = 3. From here on, a <i>near miss</i> (a, b, k) has a² − nb² = k. 43q5 saw that numbers a + b√n multiply with their misses multiplying; so a near miss times m + √n, divided by k, is a new near miss.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one composing step">
+(a^2 - nb^2)(m^2 - n) = (am + nb)^2 - n(a + bm)^2 @@ multiply out (43q5)
+\Big(\tfrac{am + nb}{k}, \tfrac{a + bm}{k}, \tfrac{m^2 - n}{k}\Big) @@ divide by k²
+k \mid a + bm \Rightarrow k \mid am + nb @@ am + nb ≡ −(a² − nb²)/b ≡ 0, when b is a unit on the clock of k
+  </pre>
+  <p data-pid="509950">So choose m with k dividing a + bm, and of those the m with m² − n smallest in size. For n = 13 two steps reach a miss of −1, and squaring a miss of −1 gives a miss of 1, as 43q5’s square did.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s steps">
+(4, 1, 3) \xrightarrow{m = 2} (7, 2, -3) @@ 3 divides 4 + 2
+(7, 2, -3) \xrightarrow{m = 4} (18, 5, -1) @@ 3 divides 7 + 8
+\htmlClass{new}{(18 + 5\sqrt{13})^2 = 649 + 180\sqrt{13}} @@ 649² − 13 · 180² = 1
+  </pre>
+  <p data-pid="12b8c6">Near-miss technique: <b>from a near miss (a, b, k) of x² − ny² = 1, compose with m + √n for the m that makes k divide a + bm and m² − n smallest in size, and divide by k; repeat until the miss is 1, or until it is −1, ±2 or ±4, when composing the miss with itself and dividing finishes.</b> For n = 61 one step gives (39, 5, −4); the cube of (39 + 5√61)/2 is 29718 + 3805√61, with miss −1, and its square is 43q5’s least answer.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math6.7.1</span><span class="ph understand">understand</span>How does composing a near miss with another number of the same kind shrink the miss, and how is a miss of minus one turned into an answer?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math68">
+  <h2 class="sthead"><span class="stno">43math68</span>Neighbours Built From a Few Primes</h2>
+  <p data-pid="f9a0a2">Jean tunes strings by ratios of neighbours, (x + 1)/x, with x and x + 1 built from the primes 2 and 3 only: 2/1, 3/2, 4/3 and 9/8. Are there more? Write x(x + 1) = qy², with q a product of different primes from the set. Then X = 2x + 1 has X² − q(2y)² = 1, an equation of 43q5.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the climbs for 2 and 3">
+q = 2:\ (3, 2), (17, 12), (99, 70) @@ x = 1, 8; then 35 has 5 and 7
+q = 3:\ (2, 1), (7, 4), (26, 15) @@ only x = 3: X must be odd
+q = 6:\ (5, 2), (49, 20), (485, 198) @@ x = 2; then 10 has 5
+\htmlClass{new}{1 \cdot 2,\ \ 2 \cdot 3,\ \ 3 \cdot 4,\ \ 8 \cdot 9} @@ every pair
+  </pre>
+  <p data-pid="3e1546">Each climb (43q5’s unit climb) has endlessly many answers, but only answers whose y is built from the set count. Checking the first few on each climb is enough: the first three when the largest prime is 3 or 5, and the first (p + 1)/2 for a larger largest prime p. That cut is held in trust here; its proof shows that a later y always gains a new prime.</p>
+  <p data-pid="db70b4">Neighbours technique: <b>the pairs of neighbours x and x + 1 built only from a given finite set of primes are found by solving X² − qY² = 1 for each product q of different primes from the set, q above 1, and keeping the answers with X odd and Y built from the set; only the first few answers on each climb can qualify, so the pairs are finitely many.</b> With 2, 3 and 5 there are ten, ending at 80 · 81.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math6.8.1</span><span class="ph understand">understand</span>How does a pair of neighbours built from a few primes become an answer of a squares equation, and why are such pairs finitely many?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math69">
+  <h2 class="sthead"><span class="stno">43math69</span>Points at Whole Distances</h2>
+  <p data-pid="5afcf5">Claire sets fence posts in a field so that every two posts are a whole number of metres apart. Along one straight line she can go on for ever. Off a line, can she? Take three posts A, B, C not in a line, say A at (0, 0), B at (3, 0) and C at (0, 4).</p>
+  <p data-pid="303af8">For any further post X, the distances XA and XB differ by a whole number at most AB = 3, by the triangle inequality (18b2). By 18e3, the points whose distances to A and B differ by a fixed amount lie on one curve of the second degree: a hyperbola, the line square to AB through its middle, or two rays of line AB. So X lies on one of 4 such curves for A and B, and one of 5 for A and C.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s field">
+|XA - XB| \in \{0, 1, 2, 3\} @@ 4 curves
+|XA - XC| \in \{0, 1, 2, 3, 4\} @@ 5 curves
+\text{two such curves: at most } 4 \text{ crossings} @@ eliminate one unknown; degree at most 4 (9g3)
+\htmlClass{new}{\text{at most } 4 \cdot 5 \cdot 4 = 80 \text{ more posts}} @@ 
+  </pre>
+  <p data-pid="b33382">Whole-distance technique: <b>a set of points of the plane in which every two are a whole distance apart is finite unless all its points lie on one line; with A, B, C of the set not in a line, the set has at most 4(AB + 1)(AC + 1) further points.</b> Finite sets off a line can still be as large as you like: points on one circle at suitable places, a fact held in trust here.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math6.9.1</span><span class="ph understand">understand</span>Why must any further point of a set at whole distances lie on one of a few curves fixed by three points of the set, and why does that make the set finite when the three are not in a line?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math610">
+  <h2 class="sthead"><span class="stno">43math610</span>Moves to Watch Out For</h2>
+  <p data-pid="26b4cf">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+xy + ax + by = c:\ \text{try every } x \text{ in turn}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal but endless; add ab and read the divisor pairs of c + ab (43math61)
+\text{every box has } d \text{ odd, so } a, b, c \text{ all odd}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; on the clock of 8 exactly one edge is odd (43math63)
+\text{the other root of the quadratic may be a fraction}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; kb − a is whole; the product form only shows its size (43math65)
+z\prime = 3xy + z\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the roots add to 3xy, so z′ = 3xy − z (43math66)
+(a, b, k) \text{ composed with } m + \sqrt n:\ \text{any } m\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; k must divide a + bm, or the new miss is not whole (43math67)
+\text{endlessly many whole-distance points, so on a line}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the proof starts from three points not in a line and finds finitely many more (43math69)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math6.10.1</span><span class="ph understand">understand</span>Which move above forgets that the roots of a quadratic add to minus its middle coefficient, and how does the jump then go wrong?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">43·math6.11.1</span><span class="tagq">do</span>Find every rectangle with whole sides whose area is a fixed multiple of its perimeter by adding a constant and factoring.</div>
+  <div class="chq"><span class="chid">43·math6.11.2</span><span class="tagq">make</span>Make several boxes with whole edges and a whole diagonal that share no factor, from slopes of your choice, and check each one.</div>
+  <div class="chq"><span class="chid">43·math6.11.3</span><span class="tagq">converse</span>The root-jump technique turns any answer into another. Turn it round: for a quotient that is a square, build an answer of the divisibility puzzle that needs as many jumps down as you choose.</div>
+  <div class="chq"><span class="chid">43·math6.11.4</span><span class="tagq">edge</span>The near-miss technique asks that the last number of a near miss divide a + bm. Find a near miss in which no m works, and say what the composing step must do then.</div>
+  <div class="chq"><span class="chid">43·math6.11.5</span><span class="tagq">open</span>Nobody knows whether each largest letter of a tree triple belongs to only one triple. Check it for the triples you can build, and say what a proof would have to rule out.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r43math5.html">← 43·math5 · how do you count the primes inside a number?</a><a href="r43math7.html">43·math7 · how do you prove a huge number is prime? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="5f8800">Equations asked only for whole answers are <b>Diophantine equations</b>. The add-and-factor technique is <b>Simon’s favorite factoring trick</b>, and the square-split technique the <b>Sophie Germain identity</b>. A box with a whole diagonal is a <b>Pythagorean quadruple</b>; the four-letter form (m² + n² − p² − q², 2(mq + np), 2(nq − mp), m² + n² + p² + q²) gives every one sharing no factor without scaling. Whole triangles with a corner of 60 degrees are <b>Eisenstein triples</b>, named for the <b>Eisenstein integers</b>, and 3, 5, 7 is the least with a corner of 120 degrees. The root jump is <b>Vieta jumping</b>, from <b>Vieta’s formulas</b>; Randy’s puzzle is problem 6 of the <b>International Mathematical Olympiad</b> of 1988. Tree triples are <b>Markov triples</b>, their largest letters <b>Markov numbers</b>, and the tree the <b>Markov tree</b>; the sharpened bounds are the <b>Lagrange spectrum</b> and <b>Hurwitz’s</b> 1/(√5 q²), and the open question is the <b>Markov uniqueness</b> question. x² − ny² = 1 is <b>Pell’s equation</b>; composing near misses is <b>Brahmagupta’s identity</b>, and the near-miss technique the <b>chakravala method</b>. The neighbours technique is <b>Størmer’s</b>, neighbours from a set of primes are <b>smooth</b> neighbours, and their ratios <b>superparticular ratios</b>. The whole-distance technique is the <b>Erdős and Anning</b> result, and the curves of 18e3 are <b>hyperbolas</b> with foci A and B.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="8629ff">Brahmagupta gave the composing rule in 628. Jayadeva described the chakravala method in the eleventh century, and Bhāskara II used it in 1150 to solve n = 61, the case Pierre de Fermat set as a challenge in 1657; Joseph-Louis Lagrange proved in 1768 that the staircase always works. Sophie Germain’s identity is named for her work of the early 1800s. Andrey Markov found his numbers in 1879 and 1880, and Georg Frobenius asked the uniqueness question in 1913. Carl Størmer proved his result in 1897, and D. H. Lehmer gave the cut to the first few answers in 1964. Norman Anning and Paul Erdős proved the whole-distance result in 1945. The divisibility puzzle was set at the Olympiad in 1988.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

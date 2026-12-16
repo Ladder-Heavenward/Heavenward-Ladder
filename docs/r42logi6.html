@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·logi6 · How Do You Solve a Big Plan in Pieces?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42logi5.html">← 42·logi5 how does the simplex walk get faster?</a><a href="r42logi7.html">next: 42·logi7 what other tricks work on a set of linear limits? →</a></p>
+  <div class="tags"><span class="tag vcls">planning and project management</span><span class="tag logi">42·logi6 · logistics</span></div>
+  <h1>How Do You Solve a Big Plan in Pieces?</h1>
+  <p data-pid="d7c427">How do you solve a big plan in pieces? A plan for a whole network of flights, a mill that cuts thousands of orders, a firm with many workshops sharing a few lorries: each is one program in the sense of 42g, too big to write down whole, but made of small parts joined by a few shared limits. This page prices the seats on each leg of a network of flights and accepts a booking only if its fare beats its legs’ prices, adds cutting patterns to a mill’s plan one at a time as the prices ask for them, splits a plan into a master and many workshops that trade prices for proposals, splits it the other way into a hard choice and an easy rest that sends back cuts, and moves a hard limit into the earnings with a price that is tuned until it gives a tight ceiling. It spends 42g2’s price-bound, 42g4’s equal prices, 42p3’s last row, 42·logi.4’s port prices, 42n1’s best pieces, 18logi43’s cuts and 30logi2’s held seat.</p>
+  <p class="gesture" data-pid="c48776">Prices are the messages between the pieces. The master sends prices; a piece answers with its best plan at those prices, a new column for the master, or a cut that the master must obey. Every round gives a bound on each side: the master’s plan is allowed, the pieces’ answers say how much better any plan could be, and the work stops when the two meet.</p>
+</header>
+
+<section class="class step" data-step="42logi61">
+  <h2 class="sthead"><span class="stno">42logi61</span>Seat Prices on Each Leg</h2>
+  <p data-pid="779fa0">Sarah runs a small airline with two flights a day: P to Q and Q to R, each with 100 seats. She sells three trips: P to Q for 100, Q to R for 120, and P to R, on both flights, for 150. She expects 80, 70 and 60 people to ask. Which bookings should she accept as they come in?</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s best plan">
+\max\ 100x_1 + 120x_2 + 150x_3 @@ 
+x_1 + x_3 \le 100,\ \ x_2 + x_3 \le 100 @@ seats on each flight
+x_1 \le 80,\ x_2 \le 70,\ x_3 \le 60 @@ expected asks
+\htmlClass{new}{x = (70, 70, 30):\ 19\,900} @@ a best corner
+  </pre>
+  <p data-pid="deab75">From here on, a leg’s <i>seat price</i> is the twin price of its seat limit. Here P to Q is worth 100 a seat and Q to R 50, with 70 on the limit of 70 asks for Q to R. They cover every trip, and they total what the plan earns, so by 42g4 the plan is best.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the seat prices">
+100 \ge 100,\ \ 50 + 70 \ge 120 @@ one-leg trips covered
+100 + 50 \ge 150 @@ the through trip covered
+100 \cdot 100 + 50 \cdot 100 + 70 \cdot 70 = 19\,900 @@ equal to the plan
+\htmlClass{new}{\text{P to R at } 140:\ \text{refuse};\ \text{Q to R at } 90:\ \text{accept}} @@ fare against legs’ prices
+  </pre>
+  <p data-pid="b2196a">Seat-price technique: <b>solve the best plan of the whole network with expected asks, take the twin price of each leg’s seats, and accept a booking only if its fare is at least the sum of the seat prices of the legs it uses; re-solve as seats sell and the expected asks change.</b> It is 42·logi.4’s port prices put to a new use: a trip using two legs must pay for the seats it keeps from the trips that use either one. The prices treat asks as fixed; 30logi2’s held seat weighs chances on one leg, and the seat price carries the idea across a network.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi6.1.1</span><span class="ph understand">understand</span>Why must a booking’s fare beat the sum of the seat prices of every leg it uses, and where do those seat prices come from?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42logi62">
+  <h2 class="sthead"><span class="stno">42logi62</span>A New Cutting Pattern From the Prices</h2>
+  <p data-pid="da300f">Claire’s mill cuts paper rolls 10 wide into strips. Orders call for 12 strips of width 3, 8 of width 4 and 6 of width 5. From here on, a <i>pattern</i> is a way to cut one roll, a column listing how many strips of each width it gives. The plan is how many rolls to cut by each pattern, as few rolls as possible. There are many patterns; she starts with three.</p>
+  <pre class="lines" data-k="ember" data-label="this page: rounds of new patterns">
+(3,0,0),\ (0,2,0),\ (0,0,2):\ 4 + 4 + 3 = 11 @@ rolls
+\text{prices } \tfrac13,\ \tfrac12,\ \tfrac12 @@ the twin, a strip’s worth in rolls
+3 + 3 + 4:\ \tfrac23 + \tfrac12 = \tfrac76 > 1 @@ a pattern worth more than its roll
+6 \times (2,1,0) + 1 \times (0,2,0) + 3 \times (0,0,2) @@ 10 rolls
+\text{prices } \tfrac14,\ \tfrac12,\ \tfrac12:\ \text{no pattern above } 1 @@ stop
+\htmlClass{new}{10 \text{ rolls, and } 98 \text{ of width cannot fit in } 9} @@ best
+  </pre>
+  <p data-pid="3061cd">Each round has two parts. The plan with the patterns so far gives prices, the worth of a strip of each width in rolls. Then the best pattern at those prices is a question in widths alone: the most worth that fits in 10. A table of best answers by width, 0 to 10, built from best pieces (42n1), finds it. If that worth is above 1, the pattern earns more than the roll it costs, and it is added as a new column; by 42p3, a corner whose columns all price at most 1 is best.</p>
+  <p data-pid="e830ea">Column-making technique: <b>solve the plan with a few of its columns, read the prices from the last row, and find the column of greatest worth at those prices by a small question of its own; if no column’s worth beats its cost, the plan is best over every column, even those never written down; if one does, add it and solve again.</b> The rolls’ answer here came out whole; when it does not, rounding up the counts of the plan over all patterns is a good start, and 18logi43’s cuts or a search finish the job.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi6.2.1</span><span class="ph understand">understand</span>How do the prices of a plan with only a few columns pick out a new column worth adding, and when do they prove that no unwritten column can help?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42logi63">
+  <h2 class="sthead"><span class="stno">42logi63</span>A Master and Its Workshops</h2>
+  <p data-pid="549431">Jean runs two workshops that share one lorry. Workshop 1 can make up to 4 crates of chairs, earning 3 each; workshop 2 up to 6 crates of tables, earning 2 each. Each crate takes the lorry one hour, and it has 7 hours. Each workshop knows its own limits; only the lorry joins them.</p>
+  <p data-pid="1e50ad">From here on, a <i>proposal</i> is a corner plan of one workshop alone, and the <i>master</i> chooses, for each workshop, weights at least 0 adding to 1 on its proposals, under the shared limit. The master’s prices go back: one on the lorry hour, and one for each workshop, the worth the master already gives it. Each workshop then finds its best plan, earning less the lorry price for each hour, and proposes it if it beats its own price.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two rounds">
+\text{prices } 0:\ \text{proposals } 4 \text{ and } 6,\ \text{worth } 12,\ 12 @@ ceiling 24
+4\alpha + 6\beta \le 7:\ \alpha = 1,\ \beta = \tfrac12 @@ master earns 18
+\text{lorry } 2;\ \text{workshops } 4,\ 0 @@ the master’s prices
+(3 - 2) \cdot 4 = 4,\ \ (2 - 2) \cdot 6 = 0 @@ no proposal beats its price
+\htmlClass{new}{4 \text{ chairs},\ 3 \text{ tables}:\ 18} @@ best
+  </pre>
+  <p data-pid="eac81b">Master-and-proposals technique: <b>when a plan is many separate parts joined by a few shared limits, let a master weigh each part’s proposals under the shared limits; send each part the prices of the shared limits, let it propose its best plan at those prices, and add the proposal as a column if it beats the master’s price for that part; the master plus each part’s gain over its price is a ceiling every round, and when no part gains, the master’s mix is best.</b> It is the column-making technique of 42logi62 with each workshop as the small question. The master’s plan, half of workshop 2’s proposal, is 3 tables, which is no corner of workshop 2 alone: weights mix proposals into plans no single workshop would propose.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi6.3.1</span><span class="ph understand">understand</span>What does the master send to each part, what does each part send back, and why does the master’s value plus every part’s gain bound the best plan from above?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42logi64">
+  <h2 class="sthead"><span class="stno">42logi64</span>Cuts Sent Back to a Master</h2>
+  <p data-pid="e504d1">Terry decides how many machines to buy, a whole number from 0 to 3 at 3 each. Then 10 jobs must be done: each machine does up to 4, and any job left over is sent out at 2 a job. The choice of machines is the hard part; once it is made, the rest is an easy program.</p>
+  <p data-pid="b4fc0d">For y machines, the easy program sends out u ≥ 10 − 4y jobs at 2 each. Its twin chooses a price π between 0 and 2 for each job short, and earns π(10 − 4y). The twin’s allowed prices do not depend on y, so each one gives a floor on the cost of sending out, for every y at once, by 42g2. From here on, such a floor is a <i>cut</i> sent back to the master.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two rounds">
+\text{no cuts: } y = 0,\ \text{floor } 0 @@ master
+y = 0:\ u = 10,\ \pi = 2,\ \text{cost } 20 @@ easy part
+\text{cut: } \theta \ge 20 - 8y @@ the twin’s price, for every y
+\min\ 3y + \theta:\ y = 3,\ \theta = 0,\ \text{floor } 9 @@ master
+\htmlClass{new}{y = 3:\ u = 0,\ \text{cost } 9} @@ floor meets cost: best
+  </pre>
+  <p data-pid="479b46">Cuts-back technique: <b>split a plan into a hard choice for the master and an easy program that depends on it; let the master choose with a stand-in θ for the easy part’s cost, solve the easy part for that choice, and send back the cut θ ≥ its twin’s value at that twin answer, which holds for every choice; if the easy part has no allowed plan, its no-answer certificate (42g3) sends back a cut that rules the choice out; stop when the master’s floor meets the cost of its choice.</b> It is the master-and-proposals technique turned on its side: that one adds columns to the master, this one adds rows. Each cut is a limit every good choice keeps, as 18logi43’s cuts are.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi6.4.1</span><span class="ph understand">understand</span>Why does a price found by the easy part’s twin give a limit the master may trust for every choice, and not only for the choice just tried?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42logi65">
+  <h2 class="sthead"><span class="stno">42logi65</span>A Hard Limit Moved Into the Earnings</h2>
+  <p data-pid="364cd7">Randy can take any of four jobs this week, each whole or not at all, but he has only 5 hours. Job A earns 6 in 3 hours, B earns 5 in 2, C earns 4 in 2 and D earns 3 in 3. Without the hours limit the choice is easy: take everything. With it, the choice is a packing question.</p>
+  <p data-pid="6110ac">Charge a price λ ≥ 0 for each hour, and pay back 5λ for the 5 hours he has. Then each job is taken alone if it earns more than its hours cost. Every plan that keeps the limit earns at most this, since it pays for at most 5 hours; so every λ gives a ceiling. From here on, that ceiling is the <i>priced ceiling</i> at λ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the priced ceiling">
+\lambda = 0:\ 18 @@ take all; 10 hours
+\lambda = 1:\ 5 + 3 + 3 + 2 + 0 = 13 @@ A, B, C: 7 hours, too many
+\lambda = 2:\ 10 + 0 + 1 + 0 + 0 = 11 @@ B, and A or C at no gain
+\lambda = \tfrac52:\ 12.5 @@ nothing gains; too few
+\htmlClass{new}{A, B:\ 5 \text{ hours, earns } 11} @@ the ceiling is met
+  </pre>
+  <p data-pid="2f98d2">Priced-limit technique: <b>move a hard limit into the earnings by charging a price λ ≥ 0 for what it limits and paying back λ times its bound; the easy plan left gives a ceiling on the best plan for every λ, so tune λ to make the ceiling least, raising it when the easy plan uses too much and lowering it when it uses too little; if some easy plan at that λ keeps the limit and uses it fully, it is best.</b> The ceiling met here is the met bound of inflogi1, and λ is the stretch of 28g2’s lines-up technique on a limit that has corners. For whole-number choices the least ceiling can stay above the best plan; then it still bounds a search from above.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi6.5.1</span><span class="ph understand">understand</span>Why does every price on a hard limit give a ceiling on the best plan, and what shows that the least ceiling has been met?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42logi66">
+  <h2 class="sthead"><span class="stno">42logi66</span>Moves to Watch Out For</h2>
+  <p data-pid="1ec328">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{accept any booking above its own leg’s price}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a trip pays the seat prices of every leg it uses, added (42logi61)
+\text{the best plan has only the patterns written}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a new pattern is worth adding while its worth at the prices beats its cost (42logi62)
+\text{master stops when its own value stops rising}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; stop when no part gains over its price; a round can add a column and earn the same (42logi63)
+\text{the cut holds only for the choice just tried}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the twin’s prices do not depend on the choice, so the cut holds for every choice (42logi64)
+\text{any priced ceiling is the best plan}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; every λ gives a ceiling; tune it to the least, which may still stay above (42logi65)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi6.6.1</span><span class="ph understand">understand</span>Which move above takes one price’s ceiling for the best plan, and what must be done with the price before the ceiling can prove anything?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·logi6.7.1</span><span class="tagq">do</span>Choose trips over a few legs with fares and expected asks of your own, solve the best plan, and read off the seat prices. Which fare would you refuse, and which would you accept, below its full price?</div>
+  <div class="chq"><span class="chid">42·logi6.7.2</span><span class="tagq">make</span>Make a mill’s orders of your own with several widths, start from one pattern per width, and add patterns from the prices until none is worth more than its roll. Is the answer whole?</div>
+  <div class="chq"><span class="chid">42·logi6.7.3</span><span class="tagq">converse</span>The master-and-proposals technique adds columns and the cuts-back technique adds rows. Write the twin of a small plan split one way, and show that splitting the twin the other way gives the same rounds.</div>
+  <div class="chq"><span class="chid">42·logi6.7.4</span><span class="tagq">edge</span>Find a packing of jobs into hours for which no price on the hours makes the priced ceiling meet the best whole plan. What does the least ceiling become, and what plan lies under it?</div>
+  <div class="chq"><span class="chid">42·logi6.7.5</span><span class="tagq">open</span>How many rounds a master needs before its floor and ceiling meet is not known in advance for most splits, and rounds can tail off slowly. Choose a split, run it, and say what slows the last rounds and what might speed them.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42logi5.html">← 42·logi5 · how does the simplex walk get faster?</a><a href="r42logi7.html">42·logi7 · what other tricks work on a set of linear limits? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="248fe1">A seat price is a <b>bid price</b>, and the seat-price technique is <b>bid-price control</b> in <b>network revenue management</b>, from a <b>deterministic linear program</b>; the trip using two legs pays its <b>displacement cost</b>. Claire’s question is the <b>cutting stock problem</b>, the column-making technique is <b>column generation</b>, the best pattern is a <b>knapsack problem</b> as <b>pricing problem</b>, and the plan with only some columns is the <b>restricted master problem</b>. The master-and-proposals technique is <b>Dantzig-Wolfe decomposition</b>, the weights adding to 1 are <b>convexity constraints</b>, and the ceiling is the <b>Lagrangian bound</b> of the master. The cuts-back technique is <b>Benders decomposition</b>, with <b>optimality cuts</b> and <b>feasibility cuts</b>. The priced-limit technique is <b>Lagrangian relaxation</b>, λ a <b>Lagrange multiplier</b>, the least ceiling the <b>Lagrangian dual</b>, the gap left a <b>duality gap</b>, and tuning λ by too much or too little a <b>subgradient method</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="529514">Lester Ford and Delbert Fulkerson generated columns for flows of many goods in 1958. George Dantzig and Philip Wolfe gave their decomposition in 1960, and Paul Gilmore and Ralph Gomory cut stock by generating patterns in 1961 and 1963. Jacques Benders gave his decomposition in 1962. Michael Held and Richard Karp used priced limits on the tour of all stops in 1970 and 1971, Arthur Geoffrion named Lagrangian relaxation in 1974, and Marshall Fisher surveyed it in 1981. Bid prices for airline seats were set out by Robert Simpson in 1989 and Elizabeth Williamson in 1992, and Kalyan Talluri and Garrett van Ryzin studied when they work in 1998.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

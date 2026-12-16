@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·comp3 · How Does a Search Tree Keep Its Balance?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42comp2.html">← 42·comp2 how few states can a word machine have?</a><a href="r42comp4.html">next: 42·comp4 how does a robot find a way around obstacles? →</a></p>
+  <div class="tags"><span class="tag vcls">data structures</span><span class="tag comp">42·comp3 · computing</span></div>
+  <h1>How Does a Search Tree Keep Its Balance?</h1>
+  <p data-pid="612b2f">How does a search tree keep its balance? 39n3’s search tree is quick when keys come in random order and a single long path when they come sorted, and 39n3 promised trees that mend themselves. This page builds the turn that changes a tree’s shape but not its order, reads a tree of red and black links as 39comp52’s wide-node tree drawn with two-way nodes, builds in one pass the tree that is a heap on values and in order on places, and keeps balance by sizes, by ranks or by chance. Then it writes every set operation from one join round a middle key, finds the k-th smallest on one path, keeps a list’s order answerable by one comparison while items are put in anywhere, and holds trees that are linked and cut, and sequences held by both ends. It spends 39n’s heap and search tree, 39comp52’s wide nodes, 39comp72’s coin towers, 39comp86 and 39comp87’s least of a stretch and meeting places, 28logi22’s middle of middles and 42m1’s charges.</p>
+  <p class="gesture" data-pid="dbfbfc">A turn moves a node up and its parent down and keeps the order, so a tree can be reshaped one turn at a time. Choose a rule that keeps the depth near log₂ n, by counting black links, sizes, ranks or random priorities, and mend the rule with turns along one path. Store a little at each node, a size or a sum, and questions about rank and order are answered on one path too.</p>
+</header>
+
+<section class="class step" data-step="42comp31">
+  <h2 class="sthead"><span class="stno">42comp31</span>A Turn That Keeps the Order</h2>
+  <p data-pid="d40c54">Terry’s search tree (39n3) received its keys almost sorted, and leans far to the left. Take a node x whose left child is y. Lift y into x’s place, hang x as y’s right child, and move y’s old right side across to be x’s new left side. Every key still has the smaller ones on its left and the larger on its right. From here on, this move is a <i>turn</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one turn at x">
+A < y < B < x < C @@ before: x on top, y on its left
+y \text{ up},\ x \text{ down to its right},\ B \text{ to } x @@ three links change
+A < y < B < x < C @@ after: the same order
+\htmlClass{new}{A \text{ one level up},\ C \text{ one level down}} @@ the depth moves across
+  </pre>
+  <p data-pid="352fa1">Which turns to make is set by a rule. Take 39comp52’s wide-node tree with two to four children a node, every leaf at one depth. Draw each wide node as one, two or three two-way nodes joined by <i>inside links</i>, and mark the links between wide nodes as <i>outside links</i>. Inside links are drawn red, outside links black. Then no path has two inside links in a row, and every path from the top to an empty place has the same number of outside links.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the drawn tree is shallow">
+h = \text{outside links on every path} @@ all leaves at one depth
+n \ge 2^h - 1 @@ each wide node has at least two children
+\text{inside links on a path} \le h @@ never two in a row
+\htmlClass{new}{\text{depth} \le 2h \le 2\log_2(n + 1)} @@ 
+  </pre>
+  <p data-pid="927adc">Splitting an overfull wide node is a change of colours, and putting a key into a node with two keys is a turn or two. If inside links may lean only to the left, each wide node has just one drawing and the cases halve; if also no wide node may hold three keys, the cases fall to two small moves.</p>
+  <p data-pid="ef5b36">Turn technique: <b>a turn lifts a child into its parent’s place and hangs the parent beneath it on the other side, passing one side across, so it keeps the order of the keys and changes three links; a search tree whose links are coloured as the drawing of a wide-node tree with two to four children, no two inside links in a row and the same number of outside links on every path, has depth at most 2 log₂(n + 1), and every addition or removal is mended by recolourings and a few turns on one path.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp3.1.1</span><span class="ph understand">understand</span>Why does a turn keep the order of a search tree, and why is a tree drawn from a wide-node tree with inside and outside links never much deeper than twice the log of its size?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp32">
+  <h2 class="sthead"><span class="stno">42comp32</span>A Heap on Values, in Order on Places</h2>
+  <p data-pid="c73d61">Sarah has a week of daily low temperatures: 5, 2, 7, 4, 9, 1, 6. She builds a tree by the rule: the coldest day is the top, the days before it make its left side and the days after it its right side, each built by the same rule. The tree is a heap on the temperatures (39n2) and a search tree on the days. She builds it in one pass, keeping on a pile (39n1) the right edge of the tree so far.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one pass with a pile">
+2:\ \text{take off } 5;\ 5 \text{ hangs left of } 2 @@ pile: 2
+7:\ \text{right of } 2 @@ pile: 2, 7
+4:\ \text{take off } 7;\ 7 \text{ left of } 4;\ 4 \text{ right of } 2 @@ pile: 2, 4
+9:\ \text{right of } 4;\quad 1:\ \text{take off } 9, 4, 2 @@ 2 hangs left of 1
+\htmlClass{new}{6:\ \text{right of } 1} @@ top: 1
+  </pre>
+  <p data-pid="931707">Each new value takes off the pile every larger value, hangs the last one taken off as its left side, and goes onto the pile as the right child of what is left on top. Each value goes on the pile once and comes off at most once, so the pass costs about 2n steps, charged as 42m1 charged its links.</p>
+  <p data-pid="f33df6">The least of any stretch of days is where the two end days’ routes to the top first meet. The coldest day between them is an ancestor of both, since each lies on its side or is it, and no lower node holds both. So 39comp86’s least of a stretch and 39comp87’s meeting places are one question in two dresses: each answers the other.</p>
+<div class="eqline c6" data-tex="\min(\text{days } 3 \text{ to } 5) = \text{meeting of } 7 \text{ and } 9 = 4"></div>
+  <p data-pid="3c480b">Heap-in-order technique: <b>the tree whose top is the least value of a list, with the values before it on its left and those after it on its right, each built by the same rule, is a heap on the values and a search tree on the places; it is built in one pass by keeping its right edge on a pile, taking off every larger value as each new one comes, in about 2n steps; and the least of any stretch is the meeting place of its two ends in this tree.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp3.2.1</span><span class="ph understand">understand</span>How is the tree that is a heap on values and in order on places built in one pass with a pile, and why is the least of a stretch the meeting place of its ends?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp33">
+  <h2 class="sthead"><span class="stno">42comp33</span>Balance by Size, by Rank, or by Chance</h2>
+  <p data-pid="0284ed">Evita keeps a library’s call numbers in a search tree, and at each node she stores how many keys lie below it. Her rule: each side of a node holds at least a quarter of the node’s keys. Going down a level then leaves at most three quarters of the keys, so the depth is at most log to the base 4/3 of n. When an addition breaks the rule at a node, one or two turns there mend it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three rules">
+\text{size: each side} \ge \tfrac14 \text{ of its node} @@ stored sizes
+\text{depth} \le \log_{4/3} n \approx 2.41 \log_2 n @@ 
+\text{rank: each child } 1 \text{ or } 2 \text{ ranks below} @@ depth at most 2 log₂ n
+\text{chance: random priorities, a heap on them} @@ footing 2’s tree
+\htmlClass{new}{\text{the tree of keys added in priority order}} @@ 39n3: about 1.39 log₂ n on average
+  </pre>
+  <p data-pid="1fc2ea">A second rule gives each node a whole-number rank, a missing child rank −1, and asks that each child be one or two ranks below its parent, with a leaf at rank 0. Asking also that no node have both children two below gives the oldest self-mending tree; dropping that ask keeps the depth below 2 log₂ n and lets a removal be mended by at most two turns.</p>
+  <p data-pid="1cf212">A third rule uses chance. Give each key a random priority and keep footing 2’s tree on the pairs of key and priority: a search tree on keys, a heap on priorities. Its top is the key of least priority, and so on down, so it is exactly the tree 39n3 would build by adding the keys in order of priority, a random order whatever order they came in. To add a key, hang it as usual and turn it up while its priority beats its parent’s. With priorities drawn as 39comp72’s tower heights, a key can instead be put in by cutting the search path into its smaller and larger keys and hanging them as its two sides, with no turns.</p>
+  <p data-pid="b55f4d">39comp52’s wide-node tree is itself a rule: between a and b children a node. An overfull node of b + 1 children must split into two nodes of at least a, so b must be at least 2a − 1; with b at least 2a, splits are rare enough to cost a fixed amount an addition on average.</p>
+  <p data-pid="20393f">Balance-rule technique: <b>a search tree stays shallow under any rule that shrinks what lies below by a fixed share at each level: sizes, each side at least a fixed share of its node; ranks, each child one or two below its parent; or chance, a random priority for each key with the heap rule on priorities, which makes the tree the one built by adding the keys in random order; each rule is mended after an addition or removal by turns on one path, and a wide-node tree with a to b children needs b at least 2a − 1.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp3.3.1</span><span class="ph understand">understand</span>How do rules on sizes, ranks and random priorities each keep a search tree shallow, and why is the tree with random priorities the one built by adding keys in random order?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp34">
+  <h2 class="sthead"><span class="stno">42comp34</span>Split and Join, Nothing Else</h2>
+  <p data-pid="4bb5ad">Claire’s two shops each keep their customers in a balanced search tree, and she wants the customers of either, of both, or of the first only. Adding one tree’s keys to the other one at a time costs a full search each. Instead she writes every operation from one move. From here on, to <i>join</i> L, k and R, where every key of L is below k and every key of R above it, is to make one balanced tree of all of them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: join, split, union">
+\text{join}(L, k, R):\ L < k < R @@ 
+\text{heights near: } k \text{ on top} @@ 
+\text{else: down the taller’s edge to the other’s height} @@ hang k there, mend upward
+\text{split}(T, k):\ \text{cut along the path; join back} @@ the keys below k, and above
+\text{union}(A, B):\ k = \text{top of } A;\ \text{split } B \text{ at } k @@ 
+\htmlClass{new}{\text{join}(\text{union}(A_<, B_<),\ k,\ \text{union}(A_>, B_>))} @@ the two unions share nothing
+  </pre>
+  <p data-pid="af36ee">A join walks down the taller tree’s edge until the height matches the other, hangs k with the shorter tree there, and mends the rule upward with footing 1’s turns, at a cost about the difference of the heights. A split walks down the search path for k, cuts off the sides left and right of it, and joins them back into two trees, about log₂ n in all. Both and first-only are written the same way, keeping or dropping k as the set operation says.</p>
+  <p data-pid="112589">The two smaller unions touch different keys, so two processors can run them at once, and their halves at once again, so the whole finishes in a number of rounds near a power of log n. Only join knows the balance rule; split, union, both and first-only are the same for every rule of footing 3.</p>
+  <p data-pid="ea86c6">Join-only technique: <b>write every operation on balanced search trees from one join, which makes one tree of two trees and a middle key by walking down the taller tree’s edge to the other’s height and mending upward; split is a walk down the search path that joins the pieces back, and union, both and first-only split one tree at the other’s top key, work on the two halves separately, at once if there are processors to spare, and join the results round that key; only join depends on the balance rule.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp3.4.1</span><span class="ph understand">understand</span>How are union and the other set operations written from one join round a middle key, and why can their two halves run at the same time?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp35">
+  <h2 class="sthead"><span class="stno">42comp35</span>The k-th Smallest on One Path</h2>
+  <p data-pid="42b4e2">Randy keeps the results of a race as they come in, in a balanced search tree with the size of each subtree stored at its node. Who is in 100th place? At a node whose left side holds s results, if k is at most s go left; if k is s + 1, this is it; otherwise go right looking for the (k − s − 1)-th. The rank of a result is found the other way: walk down to it, adding s + 1 each time the walk goes right.</p>
+  <pre class="lines" data-k="ember" data-label="this page: select by stored sizes">
+k \le s:\ \text{go left} @@ s = the left side’s size
+k = s + 1:\ \text{here} @@ 
+k > s + 1:\ \text{go right, seek } k - s - 1 @@ 
+\htmlClass{new}{\text{one path: depth} \le 2\log_2(n + 1)} @@ footing 1
+\text{a turn changes the sizes of two nodes only} @@ kept in a fixed number of steps
+  </pre>
+  <p data-pid="2d02c7">Asked once, about a list that will not change, a tree is not worth building. 28logi22’s middle of middles finds the k-th smallest in work in proportion to n, but slowly. A random pivot, as in 39l2’s sort, keeps only the side holding the k-th: fast on average, slow on rare draws. Mixed, run the random pivot, and switch to middle of middles if the pieces stop shrinking fast enough: fast on average and never worse than in proportion to n.</p>
+  <p data-pid="a087cf">Sampling does better still. From a million items draw ten thousand at random, sort them, and take two of them that should lie just below and just above the k-th of the whole. Nearly every item is compared with one or two of those and thrown away; only a few thousand land between them, and the k-th is found among those. The comparisons come to about n plus the lesser of k and n − k.</p>
+  <pre class="lines" data-k="ember" data-label="this page: narrowing by a sample">
+\text{sample } 10^4 \text{ of } 10^6,\ \text{sorted} @@ 
+\text{two sample values round place } k \cdot 10^{-2} @@ just below, just above
+\text{keep only the items between them} @@ a few thousand
+\htmlClass{new}{\text{about } n + \min(k, n - k) \text{ comparisons}} @@ 
+  </pre>
+  <p data-pid="3ab057">Rank-and-select technique: <b>store at each node of a balanced search tree the size of its subtree; then the k-th smallest is found on one path by comparing k with the left side’s size and going left, stopping, or going right with that size and one taken off, and a key’s rank by adding the left sizes passed; for a list asked once, a random pivot with middle of middles as a fallback, or two values from a sorted random sample that pen the k-th between them, find it in about n comparisons.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp3.5.1</span><span class="ph understand">understand</span>How do stored subtree sizes give the k-th smallest and the rank of a key on one path, and how does a random sample narrow the search in a list asked only once?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp36">
+  <h2 class="sthead"><span class="stno">42comp36</span>Is This One Before That One?</h2>
+  <p data-pid="7d75ba">Jean’s outline program keeps thousands of lines in an order that changes as she types a new line anywhere. It must answer, again and again, whether one line comes before another. So each line gets a number label, in the same order as the lines, and the question is one comparison. A new line between labels a and b takes their middle; when a and b are neighbours there is no middle, and some labels must move.</p>
+  <pre class="lines" data-k="ember" data-label="this page: room made where it is short">
+\text{labels } 0 \text{ to } 2^m - 1;\ \text{between } a, b:\ \tfrac{a + b}{2} @@ while there is a gap
+\text{no gap: double the range round the new line} @@ its half, its quarter, and so on up
+\text{until its share of used labels is below its limit} @@ 
+\text{limits: } 1 \text{ for the smallest range},\ \tfrac12 \text{ for all} @@ evenly between
+\htmlClass{new}{\text{spread that range’s lines evenly}} @@ about (log₂ n)² moves a line on average
+  </pre>
+  <p data-pid="e7b9be">After a range is spread, each half of it sits below the range’s own limit, and the limits of neighbouring levels differ by a fixed step. So many lines must land in that range before it is crowded again, and the cost of the spread is charged to them, as 42m1 charged its links. Each line is charged a share at each of about log₂ n levels, giving about (log₂ n)² label moves a line on average.</p>
+  <p data-pid="d3c688">Grouping cuts it further. Cut the list into groups of about log₂ n lines, label the groups by the method above, and label lines inside a group with plenty of room; a group that fills is split in two. A label is then a group’s label and a line’s label within it, compared in two steps, and the moves fall to a fixed number a line on average.</p>
+  <p data-pid="135ae6">Order-label technique: <b>give list items number labels in the list’s order, so that before or after is one comparison; put a new item at the middle of its neighbours’ labels, and when there is no gap, double the range round it until its share of used labels is below a limit that loosens toward small ranges, then spread that range’s items evenly; charging each spread to the items that crowded it costs about the square of log₂ n moves an item on average, and labelling groups of about log₂ n items brings it to a fixed number.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp3.6.1</span><span class="ph understand">understand</span>How do number labels answer whether one item comes before another, and why does spreading only the smallest range that is sparse enough keep the relabelling cheap?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp37">
+  <h2 class="sthead"><span class="stno">42comp37</span>Paths Held as Trees</h2>
+  <p data-pid="37b48e">Sarah’s flow program, working as in 42f, keeps a forest of links along which flow can still be pushed. It must find the least room left on the path from a node up to its root, push flow along the whole path, cut a link that fills, and link a new one. Done link by link, each costs the length of the path.</p>
+  <p data-pid="8dd517">For a tree that does not change, call a link heavy when the node below it holds more than half of the nodes below its parent, and light otherwise. Going up a light link at least doubles the number of nodes below, so every route to the root crosses at most log₂ n light links. The heavy links join into paths, so every route is at most log₂ n + 1 pieces of heavy paths. Keep each heavy path in a balanced search tree ordered by depth, with the least room of its subtree stored at each node: a route’s least is then about (log₂ n)² steps, and a push along it the same, stored lazily at the nodes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a route in pieces">
+\text{light link up: nodes below at least double} @@ 
+\text{at most } \log_2 n \text{ light links on a route} @@ 
+\text{each heavy path: a search tree by depth} @@ least room stored at each node
+\htmlClass{new}{\text{a route’s least: about } (\log_2 n)^2} @@ 
+  </pre>
+  <p data-pid="2a9ac9">When links come and go, heavy and light change, so the paths are chosen by use instead: the path to the last node asked about is made one path, split off from and joined to its neighbours by footing 4’s moves. With a self-adjusting tree for each path, the total comes to about log n a step on average; that count is held here in trust.</p>
+  <p data-pid="087c4d">Path-tree technique: <b>cut a forest into paths, hold each path in a balanced search tree ordered by depth with a sum or least stored at each node, and answer a question about a route to the root from the few paths it crosses; in a fixed tree, paths along links to the larger side make every route cross at most log₂ n of them, and in a changing forest the path to the last node asked about is rebuilt by splits and joins, so linking, cutting and route sums cost about log n each on average.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp3.7.1</span><span class="ph understand">understand</span>Why does every route to the root cross only a few light links, and how does holding each path in a search tree make route questions cheap?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp38">
+  <h2 class="sthead"><span class="stno">42comp38</span>A Sequence Held by Both Ends</h2>
+  <p data-pid="c70549">Mike’s editor keeps a long text as a sequence of pieces, and most edits land at the start or the end, while now and then it is cut in two or two are joined. A balanced tree reaches either end in log n steps. A tree held by its ends does better. From here on, a <i>finger</i> is a direct hold on one end of a sequence.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a tree hung by its ends">
+\text{each end: one to four items} @@ a finger on each
+\text{middle: the same shape, of nodes of two or three} @@ 
+\text{fifth item at an end: three go down as one node} @@ like a carry (39comp91)
+\htmlClass{new}{\text{a fixed cost an end change, on average}} @@ 
+  </pre>
+  <p data-pid="f83c93">Each level holds one to four items at each end and, between them, a middle that is the same structure one level down, whose items are nodes of two or three of the level above. Adding at an end that already holds four pushes three of them down as one node, and that push can push again, as a carry runs along a binary numeral; but an end left with two items needs several additions before it pushes again, so the average is a fixed cost. Joining two such sequences, or cutting one at a place, costs about the log of the smaller piece, and storing sizes at the nodes finds a place by footing 5’s rule.</p>
+  <p data-pid="ae9d54">Finger technique: <b>hold a sequence as one to four items at each end with a direct hold on each, and between them the same structure one level down whose items are nodes of two or three; adding or taking at either end costs a fixed amount on average, since a push down happens only when an end overfills and leaves room behind it, while joining and cutting cost about the log of the smaller piece.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp3.8.1</span><span class="ph understand">understand</span>Why does a sequence held by both ends make changes at the ends cheap on average, and what plays the part of a carry?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp39">
+  <h2 class="sthead"><span class="stno">42comp39</span>Moves to Watch Out For</h2>
+  <p data-pid="59f5de">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{turn the tree, then put the order right}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a turn keeps the order by itself (42comp31)
+\text{the new value goes right of the pile’s top at once}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; first take off every larger value and hang the last one left of it (42comp32)
+\text{keys came sorted, so the random-priority tree is a path}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; its shape follows the priorities, not the order of arrival (42comp33)
+\text{union by adding the keys one at a time}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal, but a search each; split and join halve the work and run in parallel (42comp34)
+\text{the k-th smallest: walk the keys in order}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal, but k steps; stored sizes give one path (42comp35)
+\text{no gap, so relabel the whole list}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; relabel only the smallest range round it that is sparse enough (42comp36)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp3.9.1</span><span class="ph understand">understand</span>Which move above relabels more of the list than it needs to, and how is the range to spread chosen instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·comp3.10.1</span><span class="tagq">do</span>Take a list of values of your own, build its heap-in-order tree with a pile, and answer several least-of-a-stretch questions from the tree.</div>
+  <div class="chq"><span class="chid">42·comp3.10.2</span><span class="tagq">make</span>Make a wide-node tree whose nodes hold up to three keys, draw it with inside and outside links, add a key, and show each recolouring and turn.</div>
+  <div class="chq"><span class="chid">42·comp3.10.3</span><span class="tagq">converse</span>Turns keep the order of a search tree. Decide whether every search tree on a set of keys can be reached from every other by turns alone, and estimate how many turns may be needed.</div>
+  <div class="chq"><span class="chid">42·comp3.10.4</span><span class="tagq">edge</span>Say what the heap-in-order tree of an already sorted list looks like, and what giving each key a random priority changes.</div>
+  <div class="chq"><span class="chid">42·comp3.10.5</span><span class="tagq">open</span>Nobody knows whether one self-adjusting tree serves every sequence of searches within a fixed multiple of the best tree for that sequence. Say how you would compare two trees on the same sequence, and what evidence would persuade you either way.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42comp2.html">← 42·comp2 · how few states can a word machine have?</a><a href="r42comp4.html">42·comp4 · how does a robot find a way around obstacles? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="c34f98">A turn is a <b>tree rotation</b>, and a tree that mends itself a <b>self-balancing binary search tree</b>. The wide-node tree with two to four children is a <b>2-3-4 tree</b>, a <b>B-tree</b> of order four, and its drawing with coloured links is the <b>red-black tree</b>; with inside links leaning left it is the <b>left-leaning red-black tree</b>, and with no wide node of three keys the <b>AA tree</b>. The general wide-node tree is the <b>(a,b)-tree</b>. The tree on sizes is the <b>weight-balanced tree</b> or <b>BB[α] tree</b>; the oldest rank rule is the <b>AVL tree</b>, and the rule without the ask is the <b>weak AVL</b> or <b>WAVL tree</b>. The heap-in-order tree is the <b>Cartesian tree</b>; with random priorities it is the <b>treap</b> or <b>randomized binary search tree</b>, and with tower heights put in by cutting the path the <b>zip tree</b>. The least of a stretch is <b>range minimum query</b>, and the meeting place the <b>lowest common ancestor</b>. Writing everything from join is <b>join-based tree algorithms</b>. A tree with sizes is an <b>order statistic tree</b>, with <b>select</b> and <b>rank</b>; the random pivot is <b>quickselect</b>, the fallback mix <b>introselect</b>, and the sampling method the <b>Floyd-Rivest algorithm</b>. Labels kept in order are the <b>order-maintenance problem</b> and the <b>list-labeling problem</b>. Paths held as trees are <b>link/cut trees</b>, the heavy links the <b>heavy path decomposition</b>, and the self-adjusting tree the <b>splay tree</b>; the sequence held by its ends is the <b>finger tree</b>, and its ends of one to four items its <b>digits</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="61a9a6">Georgy Adelson-Velsky and Evgenii Landis published the first self-mending tree in 1962. Rudolf Bayer and Edward McCreight published the B-tree in 1970 and 1972, Bayer the symmetric binary B-tree in 1972, and Leonidas Guibas and Robert Sedgewick its red and black colours in 1978; Sedgewick gave the left-leaning form in 2008 and Arne Andersson the AA tree in 1993. Jürg Nievergelt and Edward Reingold gave the weight-balanced tree in 1972. Bernhard Haeupler, Siddhartha Sen and Robert Tarjan gave the WAVL tree in 2009 and 2015, and Tarjan, Caleb Levy and Stephen Timmel the zip tree in 2019. Jean Vuillemin introduced the Cartesian tree in 1980, and Harold Gabow, Jon Bentley and Tarjan tied it to the least of a stretch in 1984. Raimund Seidel and Cecilia Aragon published the treap in 1989. Guy Blelloch, Daniel Ferizovic and Yihan Sun wrote set operations from join alone in 2016. Tony Hoare gave quickselect in 1961, Manuel Blum, Robert Floyd, Vaughan Pratt, Ronald Rivest and Tarjan the middle of middles in 1973, Floyd and Rivest their sampling method in 1975, and David Musser introselect in 1997. Alon Itai, Alan Konheim and Michael Rodeh studied list labelling in 1981, and Paul Dietz in 1982 and Dietz with Daniel Sleator in 1987 kept order with a fixed cost on average. Sleator and Tarjan gave link/cut trees in 1981 and 1983 and splay trees in 1985, and asked the self-adjusting question of this page’s open standing question. Guibas, McCreight, Michael Plass and Janet Roberts described trees held by fingers in 1977, and Ralf Hinze and Ross Paterson the finger tree of two and three in 2006.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

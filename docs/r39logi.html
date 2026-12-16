@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>39·logi · Can a Table of Best Answers So Far Find the Best Plan?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r39eng.html">← 39·eng what does an engineer’s rule of thumb leave out?</a><a href="r39math.html">next: 39·math how many words can a machine or an orbit spell? →</a></p>
+  <div class="tags"><span class="tag vcls">planning and project management</span><span class="tag logi">39·logi · logistics</span></div>
+  <h1>Can a Table of Best Answers So Far Find the Best Plan?</h1>
+  <p data-pid="e96fc2">Can a table of best answers so far find the best plan? 39o kept the answers to the smaller copies of a job in a table, and so lined up two strings and paid an amount in the fewest coins. This page carries the same table into planning. It chooses the weeks to order in when demand changes from week to week, and tests a quick rule that usually agrees. It fills a table of the runs a side can still expect in a game of cricket, finds the best tour that goes out along a valley and back, and the truly best tour through a handful of stops. It cuts a sheet with straight saw cuts for the most value, finds a best line-up while keeping only two rows of the table, and reads a typed line without trying the same rule twice at the same place.</p>
+  <p class="gesture" data-pid="cf1009">Name the smaller jobs, write the best answer to each once, and fill the table so that every cell needs only cells already filled. Read the plan back from the last cell. When the table is too big to keep, keep only the rows the next row needs, and find the plan by halving.</p>
+</header>
+
+<section class="class step" data-step="39logi1">
+  <h2 class="sthead"><span class="stno">39logi1</span>Which Weeks to Order In</h2>
+  <p data-pid="ba552d">Claire runs a café and buys flour by the bag. Her next four weeks need 30, 10, 40 and 20 bags. Each delivery costs 50, whatever its size, and each bag kept over a week costs 1. 14logi1’s balance assumes the same demand every week; hers changes from week to week, so she fills a table instead.</p>
+  <p data-pid="854658">From here on, the <i>best cost to week t</i>, F(t), is the least cost of covering weeks 1 to t, with F(0) = 0. The last order before the end comes in some week j and covers weeks j to t; before it, weeks 1 to j − 1 are covered as cheaply as they can be, or a cheaper start would make a cheaper whole (39o2). It pays to order only when the stock has run out, since a bag that arrives early is only held longer.</p>
+  <p data-pid="2ffc19">Order-week technique: <b>the best cost to week t is the least, over the week j of the last order, of the best cost to week j − 1, plus one delivery, plus the holding of weeks j to t’s demand from week j; fill t = 1, 2, 3, … in turn and read the order weeks back from the last cell.</b> It is 39o4’s coin table with weeks in place of amounts.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s four weeks">
+F(1) = 50 @@ one delivery
+F(2) = \min(50 + 10,\ 50 + 50) = 60 @@ order in week 1, or in week 2
+F(3) = \min(140,\ 140,\ 60 + 50) = 110 @@ last order in week 3
+F(4) = \min(200,\ 180,\ 60 + 50 + 20,\ 110 + 50) @@ week 3’s order holds 20 bags a week
+\htmlClass{new}{F(4) = 130:\ \text{order in weeks 1 and 3}} @@ read back: week 3, then F(2)’s week 1
+  </pre>
+  <p data-pid="350ad4">A season of n weeks has 2 to the power n − 1 choices of order weeks, but the table looks at only about n²/2 pairs of weeks (39q1). A year of 52 weeks has more than two thousand million million plans and under fourteen hundred looks.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·logi.1.1</span><span class="ph understand">understand</span>What does the order-week technique say, and why does it pay to order only when the stock has run out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39logi2">
+  <h2 class="sthead"><span class="stno">39logi2</span>A Quick Rule That Stops Early</h2>
+  <p data-pid="0ef2c5">Claire’s supplier suggests a quicker habit: stretch the first order one week at a time while the cost per week it covers keeps falling, and start a new order at the first rise. Her four weeks of 30, 10, 40 and 20 bags go like this.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the average cost per week">
+\text{week 1}:\ \tfrac{50}{1} = 50 @@ one delivery
+\text{weeks 1 to 2}:\ \tfrac{50 + 10}{2} = 30 @@ falls: stretch
+\text{weeks 1 to 3}:\ \tfrac{50 + 10 + 80}{3} \approx 46.7 @@ rises: 40 bags held two weeks
+\text{weeks 3 to 4}:\ \tfrac{50 + 20}{2} = 35 @@ a new order in week 3, which falls
+\htmlClass{new}{\text{weeks 1 and 3, cost } 130} @@ the table’s plan (39logi1)
+  </pre>
+  <p data-pid="99a60b">Average-cost technique: <b>stretch each order one week at a time while its delivery and holding cost, averaged over the weeks it covers, falls, and start the next order at the first rise; it needs one pass and no table, but it can stop too soon and miss the best plan.</b></p>
+  <p data-pid="cd6700">It misses when a small rise hides a longer stretch that would pay. Take a steady 10 bags a week for four weeks. The averages run 50, 30, about 26.7, then 27.5: the rule stops after three weeks and orders again in week 4.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a steady ten a week">
+\text{rule: } (50 + 30) + 50 = 130 @@ three weeks, then one
+\text{one order: } 50 + (10 + 20 + 30) = 110 @@ the table finds it
+\htmlClass{new}{\text{the rule pays } 20 \text{ more}} @@ it cannot see past the first rise
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·logi.2.1</span><span class="ph understand">understand</span>What does the average-cost technique say, and why can it miss a plan that the order-week table finds?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39logi3">
+  <h2 class="sthead"><span class="stno">39logi3</span>Runs Still to Come</h2>
+  <p data-pid="37c3b5">Terry and Mike play garden cricket, with an innings of a few balls and two wickets. From many past games Terry reckons that each ball takes a wicket, with no run, one time in five, and otherwise scores one run. How many runs can a side still expect with b balls left and k wickets in hand?</p>
+  <p data-pid="2b2c40">From here on, the <i>runs to come</i>, R(b, k), is the expected value (30g) of the runs a side will still score. With no balls left, or no wickets in hand, it is 0. Each ball leaves a state with one ball fewer, so every cell needs cells with fewer balls, and the table is filled from the last ball backwards.</p>
+  <p data-pid="4861ad">Runs-to-come technique: <b>the expected further runs with b balls left and k wickets in hand are the average, over what the next ball can do, of its runs plus the expected further runs from the state it leaves; fill the table from the last ball backwards.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: the garden game">
+R(b, k) = 0.8\,\big(1 + R(b - 1, k)\big) @@ a run, then the rest
+\qquad +\ 0.2\,R(b - 1, k - 1) @@ or a wicket
+R(1, 1) = R(1, 2) = 0.8 @@ 
+R(2, 1) = 1.44,\ \ R(2, 2) = 1.6 @@ 
+\htmlClass{new}{R(3, 1) = 1.952,\ \ R(3, 2) = 2.368} @@ a full innings expects about 2.37
+  </pre>
+  <p data-pid="6ee4a7">The table is a measure of what a side has left. If rain cuts the second side’s innings to two balls with both wickets, it keeps 1.6 out of 2.368 of a full innings, about 68%, and a fair target is the first side’s score scaled by that share. Tables for real matches use overs left and wickets lost, with chances read from the records of many matches, and the same backward fill gives the chance of winning from each state.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·logi.3.1</span><span class="ph understand">understand</span>What does the runs-to-come technique say, and why must its table be filled from the end of the game backwards?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39logi4">
+  <h2 class="sthead"><span class="stno">39logi4</span>Out Along a Valley and Back</h2>
+  <p data-pid="e82cd5">Randy’s van leaves farm A at the west end of a valley, visits farms B, C, D and E further east, and returns. In kilometres the farms stand at A (0, 0), B (3, 4), C (6, 0), D (9, 4) and E (12, 0). 22logi1 counted the tours and found no fast way to the best one in general. Randy settles for a narrower kind: going out, each farm is further east than the last; coming back, each is further west.</p>
+  <p data-pid="e30801">From here on, such a tour is <i>out and back</i>. Cut it at the far end and it is two paths from A, each heading east, that between them visit every farm. Let L(i, j), for i west of j, be the shortest such pair that covers every farm up to j, one path ending at i and the other at j. The farm just west of j is on one of the two paths, so it ends one of them, or it is i itself.</p>
+  <p data-pid="e0a172">Out-and-back technique: <b>with the stops sorted west to east, the shortest pair of eastward paths ending at i and j, covering every stop up to j, is the pair ending at i and j − 1 plus the link from j − 1 to j when i is west of j − 1; when i is j − 1, it is the least over every k west of j − 1 of the pair ending at k and j − 1 plus the link from k to j; the best out-and-back tour closes the last pair, in about n² looks.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s five farms">
+L(A, B) = 5 @@ the link A to B
+L(A, C) = 5 + 5 = 10,\ \ L(B, C) = 5 + 6 = 11 @@ L(A, B) plus B to C; or plus A to C
+L(C, D) = \min(10 + 9.85,\ 11 + 6) = 17 @@ D joined from A or from B
+L(D, E) = \min(15 + 12,\ 16 + 9.85,\ 17 + 6) @@ L(A, D) = 15, L(B, D) = 16
+\htmlClass{new}{23 + 5 = 28 \text{ km}:\ A, B, D, E, C, A} @@ close with D to E
+  </pre>
+  <p data-pid="96a90e">Here the best out-and-back tour is also the best of all the tours, but that is luck: many tours are not out and back, so in general the technique gives a good tour and a length that the best tour cannot exceed. On a flat map the best out-and-back tour never crosses itself.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·logi.4.1</span><span class="ph understand">understand</span>What does the out-and-back technique say, and why does narrowing the kind of tour let a table of pairs find the best one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39logi5">
+  <h2 class="sthead"><span class="stno">39logi5</span>The Best Tour, Built Over Sets of Stops</h2>
+  <p data-pid="436a9a">Evita drives from a depot O to four shops, A, B, C and D, and back. She wants the truly best tour, not a narrower kind. The road distances in kilometres are these.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th></th><th>O</th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
+    <tr><th>O</th><td></td><td>4</td><td>6</td><td>5</td><td>7</td></tr>
+    <tr><th>A</th><td>4</td><td></td><td>3</td><td>6</td><td>5</td></tr>
+    <tr><th>B</th><td>6</td><td>3</td><td></td><td>4</td><td>6</td></tr>
+    <tr><th>C</th><td>5</td><td>6</td><td>4</td><td></td><td>3</td></tr>
+    <tr><th>D</th><td>7</td><td>5</td><td>6</td><td>3</td><td></td></tr>
+  </table></div>
+  <p data-pid="ef4495">From here on, C(S, k) is the length of the shortest path that leaves O, visits every shop of a set S once, and ends at k in S. Its last link comes from some m in S, and before that link it is a shortest path through S without k, ending at m, or a shorter one would shorten the whole (39o2). Subset-table technique: <b>the shortest path from the depot through every stop of a set S, ending at k, is the least over m in S other than k of the shortest path through S without k ending at m, plus the link from m to k; fill the table by sets of growing size, and the best tour is the least over k of the whole set’s path ending at k plus the link home.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: one chain of cells">
+C(\{D\}, D) = 7 @@ straight from O
+C(\{C, D\}, C) = 7 + 3 = 10 @@ the least way into C
+C(\{B, C, D\}, B) = 10 + 4 = 14 @@ 
+C(\{A, B, C, D\}, A) = 14 + 3 = 17 @@ least over three ways in
+\htmlClass{new}{17 + 4 = 21:\ O, D, C, B, A, O} @@ least over the four ends
+  </pre>
+  <p data-pid="66c840">With n stops the table has n times 2 to the power n − 1 cells, each a least over at most n looks. Twenty stops have about 1.2 × 10¹⁸ tours (22logi1) but only about ten million cells and two hundred million looks. The cells double with each stop, though, and memory counts too (39k4): forty stops would need about 2 × 10¹³ cells. So the table reaches twenty-odd stops, and 22logi’s nearest-stop technique and floor remain for more.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·logi.5.1</span><span class="ph understand">understand</span>What does the subset-table technique say, and why does it beat trying every tour while still growing too fast for many stops?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39logi6">
+  <h2 class="sthead"><span class="stno">39logi6</span>Straight Cuts Across a Sheet</h2>
+  <p data-pid="0aef35">Jean cuts shelves, boards and panels from a sheet of plywood 4 units wide and 3 high. Her saw only makes cuts that run straight across the whole piece being cut, and pieces may not be turned. A shelf 2 by 2 sells for 5, a board 1 wide and 3 high for 2, and a panel 3 wide and 1 high for 3. What is the sheet worth?</p>
+  <p data-pid="3c88f5">From here on, such a cut is an <i>edge-to-edge cut</i>. The first cut leaves two smaller rectangles, each cut in the same way, so the best value of a piece depends only on its width w and height h; call it V(w, h). Edge-to-edge technique: <b>the best value of a w by h rectangle under edge-to-edge cuts is the most of the best single piece that fits and, over every cut down at x and every cut across at y, the best values of the two parts added; fill the table from small rectangles up, in about wh(w + h) looks.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s sheet">
+V(4, 1) = 3,\ \ V(2, 2) = 5 @@ a panel; a shelf
+V(4, 2) = V(2, 2) + V(2, 2) = 10 @@ cut down the middle
+V(3, 3) = V(3, 1) + V(3, 2) = 3 + 6 = 9 @@ cut across at 1
+V(4, 3) = \max(3 + 10,\ 2 + 9,\ \ldots) @@ across at 1; down at 1; the rest less
+\htmlClass{new}{V(4, 3) = 13} @@ a panel above, two shelves below
+  </pre>
+  <p data-pid="157512">One unit square is left as waste, and no layout of these pieces is worth more. A layout with pieces locked like bricks in a wall, which no edge-to-edge cut separates, can sometimes fit more, but a saw that cuts right across cannot make it. The same table splits a shape into rectangles by edge-to-edge cuts of least total length, with the length of a cut in place of value.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·logi.6.1</span><span class="ph understand">understand</span>What does the edge-to-edge technique say, and why does one first cut leave two jobs of the same kind?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39logi7">
+  <h2 class="sthead"><span class="stno">39logi7</span>A Line-up Kept in Two Rows</h2>
+  <p data-pid="53fae2">Mike’s spelling checker compares a typed word with the words of its list by 39o2’s distance. For two long strings, two files of a million lines each, the whole table has a million million cells, far more than he can keep (39k4). Each row needs only the row above it, so two rows give the distance; but the line-up itself is read back from the whole table.</p>
+  <p data-pid="2c4e51">A best line-up passes through the middle row of the table at some column. Fill forward from the top to the middle row, fill from the bottom with both strings reversed to the same row, and add the two at each column: where the sum is least, a best line-up crosses. Mike tries it on KITTEN and SITTING, split into KIT and TEN.</p>
+  <pre class="lines" data-k="ember" data-label="this page: KITTEN against SITTING">
+\text{KIT against the first 0 to 7 letters} @@ 
+3,\ 3,\ 2,\ 1,\ 2,\ 3,\ 4,\ 5 @@ forward, two rows kept
+\text{TEN against the rest}:\ 5,\ 4,\ 3,\ 2,\ 3,\ 3,\ 3,\ 3 @@ backward, two rows kept
+\text{sums}:\ 8,\ 7,\ 5,\ 3,\ 5,\ 6,\ 7,\ 8 @@ 
+\htmlClass{new}{\text{least } 3:\ \text{KIT with SIT, TEN with TING}} @@ distance 3; solve each half the same way
+  </pre>
+  <p data-pid="decb38">Halving-alignment technique: <b>to find a best line-up while keeping only two rows, fill the alignment table forward to its middle row and backward to the same row; a best line-up crosses the middle row where the two add to least, so split there and solve the two smaller tables the same way; the memory grows like the strings’ lengths and the looks only double.</b> The looks double because each round of halving costs half the round before.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·logi.7.1</span><span class="ph understand">understand</span>What does the halving-alignment technique say, and why does the column with the least sum mark where a best line-up crosses the middle row?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39logi8">
+  <h2 class="sthead"><span class="stno">39logi8</span>A Reader That Tries Each Rule Once</h2>
+  <p data-pid="19852b">Sarah’s calculator reads a typed line such as 2*(3+4) by three reading rules, each with choices tried in order. A sum is a product, a plus and a sum, or else just a product. A product is an atom, a times and a product, or else just an atom. An atom is a sum in brackets, or else a digit. Once a choice succeeds, the reader keeps it and never comes back.</p>
+  <p data-pid="3b16da">From here on, these are <i>reading rules with ordered choices</i>. Read (7): the sum tries its first choice, reads a product, finds no plus, and gives up; its second choice reads the same product at the same place again. The product does the same with its atom, and inside the brackets the whole story repeats. Each layer of brackets makes about four times the work.</p>
+  <pre class="lines" data-k="ember" data-label="this page: calls for d layers of brackets round one digit">
+\text{no table}: C(d) = 4\,C(d - 1) + 7 @@ the first choice fails, the second repeats it
+C = 7,\ 35,\ 147,\ 595,\ 2387,\ \ldots @@ d = 0, 1, 2, 3, 4
+\htmlClass{new}{\text{with a table}: 3(d + 1)} @@ each rule once at each place
+  </pre>
+  <p data-pid="b13797">Remembered-reading technique: <b>keep a table of what each rule did at each place in the line, whether it succeeded and where it ended; a reader with ordered choices then runs each rule at most once at each place, so its work grows like the number of rules times the length of the line.</b> It is 39o1’s kept answers, with a rule and a place in the line as the size.</p>
+  <p data-pid="7840f7">The price is memory: one cell for each rule at each place, kept until the line is read. Rung 40 writes reading rules for whole languages; this footing only stops a reader from doing the same work twice.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·logi.8.1</span><span class="ph understand">understand</span>What does the remembered-reading technique say, and why does a reader with ordered choices repeat its work without the table?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39logi9">
+  <h2 class="sthead"><span class="stno">39logi9</span>Moves to Watch Out For</h2>
+  <p data-pid="a83c4a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the quick average rule always finds the best plan}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it stops at the first rise and can miss a longer order that pays (39logi2)
+\text{order a little every week to save holding}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; each delivery costs its fee; the table weighs fees against holding (39logi1)
+\text{fill the runs-to-come table from the first ball}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; each cell needs the states one ball later, so the fill runs backwards (39logi3)
+\text{the subset table finds best tours for any number of stops}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; its cells double with each stop and soon outgrow memory (39logi5)
+\text{two kept rows give the best line-up}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; they give the distance only; the line-up needs the middle-row split, again and again (39logi7)
+\text{a reader with a table needs no more memory}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; one cell for each rule at each place in the line (39logi8)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·logi.9.1</span><span class="ph understand">understand</span>Which move above fills a table in the wrong direction, and how do you tell which way a table must be filled?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">39·logi.10.1</span><span class="tagq">do</span>Fill the order-week table for a season of your own, with a delivery fee and a holding cost of your choosing, and read back the order weeks.</div>
+  <div class="chq"><span class="chid">39·logi.10.2</span><span class="tagq">make</span>Make a pattern of demand for which the average-cost technique orders more often than the order-week table, and say where its first rise misleads it.</div>
+  <div class="chq"><span class="chid">39·logi.10.3</span><span class="tagq">converse</span>A best plan for all the weeks begins with a best plan for the weeks before its last order. Turn it round: is a best plan for the first weeks always the start of a best plan for all of them? Find a case where it is not.</div>
+  <div class="chq"><span class="chid">39·logi.10.4</span><span class="tagq">edge</span>What happens to the out-and-back technique when two stops lie exactly north and south of each other, and how must the sorting be settled so that the table still works?</div>
+  <div class="chq"><span class="chid">39·logi.10.5</span><span class="tagq">open</span>Nobody knows a technique that finds the best tour in a number of looks growing like a fixed power of the number of stops, and nobody has shown that none exists. Say what such a technique would have to do better than the subset table, and why a proof either way is hard.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r39eng.html">← 39·eng · what does an engineer’s rule of thumb leave out?</a><a href="r39math.html">39·math · how many words can a machine or an orbit spell? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="8366e1">Choosing order weeks for changing demand is <b>dynamic lot sizing</b>, the <b>dynamic lot-size model</b>; the order-week table is the <b>Wagner and Whitin algorithm</b>, and ordering only when the stock has run out is its <b>zero-inventory property</b>. The average-cost rule is the <b>Silver and Meal heuristic</b>. The runs to come are a side’s <b>resources</b> in the <b>Duckworth and Lewis method</b>, now the <b>Duckworth, Lewis and Stern method</b>, used to set targets in shortened matches; the table of expected further runs and of chances of winning is the <b>WASP</b>, the Winning and Score Predictor. An out-and-back tour is a <b>bitonic tour</b>. The subset table is the <b>Held and Karp algorithm</b>, also credited to Bellman, for the <b>travelling salesman problem</b>. Edge-to-edge cuts are <b>guillotine cuts</b>, the job is <b>guillotine cutting</b>, and splitting a shape by such cuts is a <b>guillotine partition</b>. The halving alignment is <b>Hirschberg’s algorithm</b>. Reading rules with ordered choices form a <b>parsing expression grammar</b>, and a reader that keeps a table of rule and place is a <b>packrat parser</b>; keeping answers this way is <b>memoization</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="c2655d">Harvey Wagner and Thomson Whitin published the order-week table in 1958, and Edward Silver and Harlan Meal their quick rule in 1973. Frank Duckworth and Tony Lewis devised their method for rain-shortened cricket in the 1990s; it was first used in 1997, and Steven Stern revised it in 2014. Seamus Hogan and Scott Brooker built the WASP, which television in New Zealand began to show in 2012. Michael Held and Richard Karp, and separately Richard Bellman, gave the subset table in 1962. The out-and-back tour is credited to Jon Bentley and appears as an exercise in standard textbooks of algorithms. Paul Gilmore and Ralph Gomory studied cutting by stages in 1965, and Nicos Christofides and Charles Whitlock gave a table for edge-to-edge cutting in 1977. Daniel Hirschberg gave the halving alignment in 1975. Bryan Ford named the packrat parser in 2002 and parsing expression grammars in 2004, building on work by Alexander Birman and Jeffrey Ullman in the early 1970s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

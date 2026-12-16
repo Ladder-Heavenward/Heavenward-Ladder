@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·logi7 · What Other Tricks Work on a Set of Linear Limits?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42logi6.html">← 42·logi6 how do you solve a big plan in pieces?</a><a href="r42logi8.html">next: 42·logi8 what can shortest paths and flows do on a network? →</a></p>
+  <div class="tags"><span class="tag vcls">planning and project management</span><span class="tag logi">42·logi7 · logistics</span></div>
+  <h1>What Other Tricks Work on a Set of Linear Limits?</h1>
+  <p data-pid="168d10">What other tricks work on a set of linear limits? 42g proved that a best plan sits at a corner and that prices prove it best, and 42p walks the corners by hand. The same list of limits answers more questions than “which plan earns most”. This page takes unknowns out of a list of limits to read the range one quantity can take, finds the point of a region farthest from every wall, turns the best ratio of two sums into an ordinary program, makes a bowl least over a region by stepping toward one best corner after another, and reads a network’s smallest steady routes and its totals that never change off what its grid loses. It uses 42g’s one-out and price-bound techniques, 18c’s distance from a point to a line, 28h’s bowls and 27c’s and 27h’s counts of what a grid loses and what readings it kills.</p>
+  <p class="gesture" data-pid="aa695b">Change the question until it is a program, solve the program, and change the answer back. A range is a program with every other unknown taken out; a deepest point is a program with the radius as one more unknown; a ratio is a program after dividing through by the bottom; a bowl is a run of programs with its uphill vector as the costs. And where nothing is to be made best, the grid alone says which mixes of processes can run steadily and which totals they never move.</p>
+</header>
+
+<section class="class step" data-step="42logi71">
+  <h2 class="sthead"><span class="stno">42logi71</span>Taking Unknowns Out to Read a Range</h2>
+  <p data-pid="03f9fa">Jean has 10 hours this week for a project: x hours drafting and y hours building a model. The model needs at least 2 hours, and the drafting may run at most 4 hours ahead of the building. How many hours can the drafting get, at most and at least?</p>
+  <pre class="lines" data-k="ember" data-label="this page: taking y out">
+x + y \le 10,\ \ y \ge 2,\ \ x - y \le 4,\ \ x \ge 0 @@ the limits
+y \le 10 - x;\ \ y \ge 2,\ \ y \ge x - 4 @@ one upper bound on y, two lower
+2 \le 10 - x \Rightarrow x \le 8 @@ pair the upper with the first lower
+x - 4 \le 10 - x \Rightarrow x \le 7 @@ pair it with the second
+\htmlClass{new}{0 \le x \le 7} @@ x alone, with x ≥ 0 kept
+  </pre>
+  <p data-pid="976207">The one-out technique of 42g3 kept exactly the limits on x that some y can meet. So 7 is the most drafting the week allows, and 0 the least. To get a whole plan at x = 7, put y back: it must lie between its largest lower bound, the larger of 2 and 3, and its smallest upper bound, 3. So y = 3.</p>
+  <p data-pid="e57e02">Range technique: <b>to find every value one quantity can take under a list of limits, take every other unknown out by the one-out technique; the limits left on that quantity alone give its least and its greatest. To get a whole plan for a chosen value, put the unknowns back in the reverse order, each between its largest lower bound and its smallest upper bound.</b> Taking out all but two unknowns gives the region of those two, which can then be drawn and read as in 18logi.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what each step costs">
+u \text{ uppers},\ \ell \text{ lowers} \to u \cdot \ell \text{ new limits} @@ one for every pair
+10 \text{ uppers},\ 10 \text{ lowers} \to 100 @@ one step
+\htmlClass{new}{\text{a few steps can outgrow any sheet}} @@ many new limits are spare
+  </pre>
+  <p data-pid="844d09">So the range technique is for a few unknowns, or for seeing how one quantity depends on two or three others. For a single greatest value, one program, solved by 42p, is cheaper: make x largest under the same limits.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi7.1.1</span><span class="ph understand">understand</span>How does taking every other unknown out of a list of limits give the range of one quantity, how is a whole plan put back for a chosen value, and why does the method grow costly as unknowns are taken out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42logi72">
+  <h2 class="sthead"><span class="stno">42logi72</span>The Deepest Point of a Region</h2>
+  <p data-pid="4bd552">Evita wants the largest round tank that fits in a yard bounded by three straight fences, in metres: along x = 0, along y = 0, and along 3x + 4y = 24. Where should its centre go?</p>
+  <p data-pid="6fa888">A tank of radius r centred at (x, y) fits when its centre is at least r from every fence. By 18c, the distance from a point inside to the fence Ax + By = C is how far the point misses the equation, divided by the length of (A, B). The fence 3x + 4y = 24 has weights of length 5. So every limit stays straight, and r is one more unknown.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the tank as a program">
+r \le x,\quad r \le y @@ the two straight fences
+r \le \tfrac{24 - 3x - 4y}{5} @@ the slanted fence (18c)
+x = y = r,\ \ 24 - 7r = 5r \Rightarrow r = 2 @@ the corner where all three are tight
+3(r - x) + 4(r - y) + (3x + 4y + 5r) \le 24 @@ weights 3, 4, 1 on the limits
+\htmlClass{new}{12r \le 24:\ \ r \le 2 \text{ for every centre}} @@ the price-bound technique (42g2)
+  </pre>
+  <p data-pid="0cee91">So the tank has radius 2 m and its centre is at (2, 2). The three weights are covering prices, and they prove no centre does better without trying any other.</p>
+  <p data-pid="e38778">Deepest-point technique: <b>the largest disc inside a region cut out by limits aᵢ · x ≤ bᵢ has its centre and radius at a best corner of one program: make r largest with aᵢ · x + r|aᵢ| ≤ bᵢ for every i. In space the same program gives the largest ball.</b> Read as a plan, the deepest point is the plan with the most room for error: it stays allowed when it is moved anywhere by up to r. It is the reverse of 21logi1’s centre, the smallest circle round a set of points.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi7.2.1</span><span class="ph understand">understand</span>Why do the limits stay straight when the radius of the largest disc is made one more unknown, and what does the deepest point of a region of plans offer a planner?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42logi73">
+  <h2 class="sthead"><span class="stno">42logi73</span>The Best Ratio of Two Sums</h2>
+  <p data-pid="d2acdb">Randy runs x loads of one kind and y of another each week, with at most 3 of the first and 4 of the second. They earn 4x + 3y, in hundreds, and take 2x + y hours, plus 1 hour of setting up. He wants the most earnings per hour, not the most earnings.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the ratio at each corner">
+(0, 0):\ 0,\qquad (3, 0):\ \tfrac{12}{7} \approx 1.71 @@ 
+(3, 4):\ \tfrac{24}{11} \approx 2.18 @@ the most earnings
+\htmlClass{new}{(0, 4):\ \tfrac{12}{5} = 2.4} @@ the most earnings per hour
+  </pre>
+  <p data-pid="ce273c">Trying the corners worked here because the plans with one ratio lie on a straight line, so a best plan is again a corner. With many unknowns there are too many corners. Divide through by the bottom instead: let t be one over the hours, and u = tx, v = ty. Then the ratio is 4u + 3v, and every limit stays straight.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the changed program">
+t = \tfrac{1}{2x + y + 1},\ \ u = tx,\ \ v = ty @@ t > 0 on every plan
+x \le 3 \Rightarrow u \le 3t,\ \ y \le 4 \Rightarrow v \le 4t @@ multiply by t
+2u + v + t = 1 @@ t times the bottom
+\text{most } 4u + 3v:\ \ u = 0,\ v = \tfrac45,\ t = \tfrac15 @@ a program, as in 42g
+\htmlClass{new}{x = \tfrac{u}{t} = 0,\ \ y = \tfrac{v}{t} = 4,\ \ \text{ratio } \tfrac{12}{5}} @@ change back
+  </pre>
+  <p data-pid="a63f87">Ratio technique: <b>to make (c · x + α)/(d · x + β) largest under Ax ≤ b and x ≥ 0, where the bottom is above 0 on every allowed plan, set t = 1/(d · x + β) and u = tx; then make c · u + αt largest under Au ≤ bt, d · u + βt = 1 and u, t ≥ 0, an ordinary program, and read the plan as x = u/t.</b> Each allowed plan gives an allowed (u, t) with the same value, and each allowed (u, t) with t above 0 gives a plan back; when the allowed plans are bounded, t = 0 forces u = 0, which breaks d · u + βt = 1.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi7.3.1</span><span class="ph understand">understand</span>Why does dividing through by the bottom turn the best ratio of two sums into an ordinary program, and how is the plan read back from the changed unknowns?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42logi74">
+  <h2 class="sthead"><span class="stno">42logi74</span>Stepping Toward One Corner at a Time</h2>
+  <p data-pid="bab742">Joy has 4 working days a week for two projects, x days on one and y on the other. She would like 3 and 2, which is more than 4, and she counts the shortfall as (x − 3)² + (y − 2)². That is a bowl (28h1), and the allowed plans are a triangle with corners (0, 0), (4, 0) and (0, 4).</p>
+  <p data-pid="dd4a41">At a plan, replace the bowl by its flat map: the uphill vector ∇f. The program with ∇f as its costs has a best corner s, the direction that falls fastest while staying allowed. Move from the plan toward s, only as far as lowers f most; along a segment f is a bowl in one unknown, so that is where its slope is 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three rounds">
+(0,0):\ \nabla f = (-6, -4) \to s = (4, 0) @@ least of −6s₁ − 4s₂
+\text{share } \tfrac34 \text{ of the way: } (3, 0),\ f = 4 @@ the slope along it is 0
+(3,0):\ \nabla f = (0, -4) \to s = (0, 4) @@ 
+\text{share } 0.32:\ (2.04, 1.28),\ f = 1.44 @@ 
+(2.04, 1.28):\ \nabla f = (-1.92, -1.44) \to s = (4, 0) @@ back to the first corner
+\htmlClass{new}{\text{gap } \nabla f \cdot (x - s) = 1.92} @@ f is at most 1.92 above its least
+  </pre>
+  <p data-pid="223615">The best plan is (2.5, 1.5), with f = 0.5, and the rounds zigzag toward it between the two corners. The gap says how far off they still are without knowing the best: by the bowl technique, f at the best plan is at least f(x) + ∇f(x) · (x* − x), and s makes ∇f · s least over every allowed plan, x* among them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the gap bounds the error">
+f(x^*) \ge f(x) + \nabla f(x) \cdot (x^* - x) @@ the bowl technique (28h1)
+\nabla f(x) \cdot x^* \ge \nabla f(x) \cdot s @@ s is a best corner for these costs
+\htmlClass{new}{f(x) - f(x^*) \le \nabla f(x) \cdot (x - s)} @@ stop when the gap is small
+  </pre>
+  <p data-pid="ca12dd">Corner-step technique: <b>to make a bowl f least over the allowed plans of a program, at the current plan x find a best corner s of the program whose costs are ∇f(x), and move from x toward s as far as lowers f most; every plan made is a mix of corners, so it stays allowed, and the gap ∇f(x) · (x − s) is never below f(x) less the least of f.</b> The same rounds share traffic among the roads of a town, where each round sends every trip along its quickest road at the present loads. Near a best plan on a face, the rounds slow to a zigzag.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi7.4.1</span><span class="ph understand">understand</span>What program is solved at each round of stepping toward a corner, why does every plan it makes stay allowed, and how does the gap bound the error without knowing the best plan?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42logi75">
+  <h2 class="sthead"><span class="stno">42logi75</span>Steady Routes and Totals That Never Change</h2>
+  <p data-pid="91184a">Mike’s depot sends drinks out in returnable crates. A clean crate is filled; a full crate goes to a shop and comes back dirty; a dirty crate is washed, or scrapped if broken; and new clean crates are bought. Each process uses one crate of one kind and makes one of another.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>crates</th><th>fill</th><th>deliver</th><th>wash</th><th>scrap</th><th>buy</th></tr>
+    <tr><th>full</th><td>+1</td><td>−1</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><th>dirty</th><td>0</td><td>+1</td><td>−1</td><td>−1</td><td>0</td></tr>
+    <tr><th>clean</th><td>−1</td><td>0</td><td>+1</td><td>0</td><td>+1</td></tr>
+  </table></div>
+  <p data-pid="43a9fe">From here on, the <i>make-and-use grid</i> of a network has a row for each good and a column for each process, saying how much of the good one unit of the process makes, plus, or uses, minus. A <i>steady route</i> is a list of process rates v ≥ 0 that the grid sends to zero: every stock stays level. A <i>smallest steady route</i> is one whose set of processes in use holds the set of no other steady route but its own stretches.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the depot’s steady routes">
+\text{fill} = \text{deliver} = \text{wash} + \text{scrap} @@ full and dirty rows
+\text{fill} = \text{wash} + \text{buy} \Rightarrow \text{scrap} = \text{buy} @@ clean row
+5 - 3 = 2 \text{ free rates} @@ what the grid loses (27c)
+\text{loop: fill, deliver, wash} @@ a smallest steady route
+\text{through: buy, fill, deliver, scrap} @@ the other
+\htmlClass{new}{v = a \cdot \text{loop} + b \cdot \text{through},\ \ a, b \ge 0} @@ a is the washing, b the scrapping
+  </pre>
+  <p data-pid="eb0a54">Smallest-routes technique: <b>each set of processes carries at most one smallest steady route, up to stretching, so there are finitely many; and every steady route is a sum of smallest ones with weights at least 0, each using only processes the route uses.</b> If two on one set were not stretches, take the largest t with v − tw ≥ 0: it is steady and uses fewer processes. Given a steady route, take one inside its set with fewest processes, subtract as much of it as keeps every rate at least 0, and one process drops out; repeat.</p>
+  <p data-pid="1f6b05">Now read the grid the other way. A weighting of the goods that every column reads as 0 keeps the weighted stock fixed at every rate. Total-kept technique: <b>the weightings of the goods that every column of the make-and-use grid reads as 0 form a space whose dimension is the number of goods less the dimension of what the grid reaches (27h), and each keeps its weighted total of stock fixed whatever the rates.</b> Without buying and scrapping, the weights 1, 1, 1 are one: the crates in the system stay the same in number. If the count still drifts, some process is missing from the map.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi7.5.1</span><span class="ph understand">understand</span>What is a smallest steady route of a network, why is every steady route a sum of them with weights at least zero, and how are the totals that never change read off the grid?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42logi76">
+  <h2 class="sthead"><span class="stno">42logi76</span>Moves to Watch Out For</h2>
+  <p data-pid="031c92">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{take } y \text{ out by adding every two limits}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; only an upper bound with a lower one, weighted so that y drops out (42logi71)
+\text{the range of } x \text{ is where each limit alone allows it}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; some y must meet all the limits at once; take y out first (42logi71)
+\text{the deepest point is the average of the corners}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it is the best corner of a program with the radius as an unknown (42logi72)
+\text{the best ratio is at the plan that earns most}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the bottom grows too; divide through by it and solve the changed program (42logi73)
+\text{step all the way to the best corner each round}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it overshoots; move only as far as lowers the bowl most (42logi74)
+\text{a steady route may run a process backwards}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; rates are at least 0; a process that cannot run backwards needs its own column (42logi75)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·logi7.6.1</span><span class="ph understand">understand</span>Which move above chases the largest total when the question asks for a ratio, and what change of unknowns turns the ratio question into an ordinary program?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·logi7.7.1</span><span class="tagq">do</span>Write three limits of your own on two unknowns, take one unknown out, read the range of the other, and put a whole plan back at its greatest value.</div>
+  <div class="chq"><span class="chid">42·logi7.7.2</span><span class="tagq">make</span>Make a region cut out by four limits whose largest disc can slide, so that its deepest point is not one point, and say how the program shows it.</div>
+  <div class="chq"><span class="chid">42·logi7.7.3</span><span class="tagq">converse</span>Every steady route is a sum of smallest steady routes with weights at least zero. Decide whether every such sum is a steady route, and whether a sum of steady routes with some weights below zero can still be one.</div>
+  <div class="chq"><span class="chid">42·logi7.7.4</span><span class="tagq">edge</span>In the ratio technique, let the bottom reach zero at some allowed plan. Say what goes wrong with the change of unknowns, and what the ratio does near that plan.</div>
+  <div class="chq"><span class="chid">42·logi7.7.5</span><span class="tagq">open</span>Whether every corner of a bounded region cut out by limits can always be listed at a cost that grows only as a power of the sizes of the limits and of the list is not known. Try listing the corners of a cube with one corner cut off by a slanted limit, and say why a recipe cannot know in advance how long its list will be.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42logi6.html">← 42·logi6 · how do you solve a big plan in pieces?</a><a href="r42logi8.html">42·logi8 · what can shortest paths and flows do on a network? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="1e0e0c">Taking unknowns out is <b>Fourier-Motzkin elimination</b>; what is left is the <b>projection</b> of the region, and putting the unknowns back is <b>back-substitution</b>. Limits implied by others are <b>redundant constraints</b>. The deepest point is the <b>Chebyshev centre</b> of a polyhedron, the centre of its largest inscribed ball. The best ratio of two sums is <b>linear-fractional programming</b>, and dividing through by the bottom is the <b>Charnes-Cooper transformation</b>. Stepping toward one corner at a time is the <b>Frank-Wolfe algorithm</b>, or <b>conditional gradient method</b>; the move as far as lowers f most is a <b>line search</b>, and the gap is the <b>Frank-Wolfe gap</b>, a <b>duality gap</b>. Sharing traffic by it is <b>traffic assignment</b> to a <b>user equilibrium</b>. The make-and-use grid is a <b>stoichiometric matrix</b>; steady routes are <b>steady-state fluxes</b>, they fill the <b>flux cone</b>, and smallest steady routes are <b>elementary flux modes</b>, also <b>elementary modes</b>. The totals that never change are <b>conservation relations</b> or <b>conserved moieties</b>, read from the <b>left null space</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="8a794b">Joseph Fourier described taking unknowns out of inequalities in 1826, and Theodore Motzkin found it again in 1936. The deepest point carries the name of Pafnuty Chebyshev, whose work on best approximation lies behind it. Bela Martos and others worked on ratios of linear sums in the late 1950s and early 1960s, and Abraham Charnes and William Cooper gave the change of unknowns in 1962. Marguerite Frank and Philip Wolfe published the corner step in 1956; Larry LeBlanc and colleagues used it to share traffic among roads in 1975. Stefan Schuster and Claus Hilgetag defined elementary modes for networks of chemical changes in 1994, and the totals that never change were studied for the same networks from the 1960s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

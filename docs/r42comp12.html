@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·comp12 · How Do You Breed Programs and Networks?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42comp11.html">← 42·comp11 how does a machine play a board game?</a><a href="r42comp13.html">next: 42·comp13 how does a machine search through too many possibilities? →</a></p>
+  <div class="tags"><span class="tag vcls">machine learning and AI</span><span class="tag comp">42·comp12 · computing</span></div>
+  <h1>How Do You Breed Programs and Networks?</h1>
+  <p data-pid="d4df47">How do you breed programs and networks? 30comp8 bred strings of bits: score them, pick parents, cut two strings at one gap and join the halves, flip a few bits. A program, a formula, a round of towns or the wiring of a network is not a string of free bits, and cutting two of them at the same gap usually makes nonsense. This page gives each kind its own crossover that keeps the pieces valid: swap branches of trees, read integers through a grammar, keep the neighbours two tours share, and stamp every new link with a number so two networks can be lined up. It ends with programs bred, or written, to compete for one memory.</p>
+  <p class="gesture" data-pid="1b0a0d">Choose how a thing is written as genes so that every child is a thing of the same kind. Trees swap whole branches; orderings pass on neighbours, not places; networks line up genes by their birth numbers. Then score fairly: by a test that counts what the thing gets right, and, for a formula, by its length as well as its fit.</p>
+</header>
+
+<section class="class step" data-step="42comp121">
+  <h2 class="sthead"><span class="stno">42comp121</span>Programs as Trees, Bred by Swapping Branches</h2>
+  <p data-pid="72c149">Mike breeds programs that steer an ant along a broken trail of food on a grid that wraps round at its edges. The ant has three actions: move one square, turn left, turn right. A program is a tree (40i4): its leaves are actions, and its inner nodes are “if food is ahead, do the first branch, else the second”, “do two branches in turn” and “do three in turn”. A program is run again and again until a fixed number of steps is spent; its score is the food eaten.</p>
+  <p data-pid="3b2921">From here on, a <i>branch swap</i> picks a node at random in each of two parent trees and exchanges the subtrees below them. Every node here returns an action, so any branch fits in any place, and every child is a program that runs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one branch swap">
+\text{if food: move; else do-two(left, move)} @@ parent 1
+\text{do-three(move, right, if food: move; else left)} @@ parent 2
+\text{swap do-two(left, move) with right} @@ 
+\text{if food: move; else right} @@ child 1
+\htmlClass{new}{\text{do-three(move, do-two(left, move), ...)}} @@ child 2, the rest kept
+  </pre>
+  <p data-pid="2ef1fe">A swap can make a tree much bigger or smaller than its parents, unlike 30comp82’s cut, which keeps the length. Trees tend to swell over the rounds with branches that never run, so the size is capped or a small cost per node is taken off the score. A change is a branch swapped with a fresh random tree.</p>
+  <p data-pid="f998f2">Branch-swap technique: <b>write each program as a tree of operations, every one of which accepts whatever any other returns; breed by exchanging randomly chosen subtrees of two parents and by replacing a subtree with a fresh random one; score each program by a test that counts what it gets right, such as the food it finds or the share of all inputs it answers correctly, and cap the size, since trees swell.</b> Where an operation could fail, as division by 0, it is given a fixed answer so that every tree runs.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp12.1.1</span><span class="ph understand">understand</span>Why must every operation in a bred program tree accept whatever any other returns, and how does swapping branches differ from cutting two strings at one gap?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp122">
+  <h2 class="sthead"><span class="stno">42comp122</span>Three Other Ways to Write a Program as Genes</h2>
+  <p data-pid="381be9">Joy wants her breeding to find x × x + 1, and tries three other ways to write a program as genes, each with its own crossover.</p>
+  <p data-pid="9a8097">First, as a list of instructions on a few registers, like 39j’s machine. Crossover swaps runs of instructions between parents, and the list may hold lines whose results nothing reads. Second, as a row of nodes, each gene naming an operation and two earlier places it reads from: the inputs are places 0 and 1, holding x and the constant 1. An output gene names the place the answer comes from. Nodes it never reaches are inactive, and they drift freely until a change wires them in.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a row of nodes">
+\text{node 2: } (\times, 0, 0) = x^2 @@ 
+\text{node 3: } (+, 0, 1) = x + 1 @@ inactive: nothing reads it
+\text{node 4: } (+, 2, 1) = x^2 + 1 @@ 
+\htmlClass{new}{\text{output gene: } 4} @@ x × x + 1
+  </pre>
+  <p data-pid="d1ca0c">Third, as a list of whole numbers read through a grammar (41g3). Joy’s grammar has one placeholder e and four choices: e + e, e × e, x, 1. Reading left to right, each number replaces the leftmost e by the choice its remainder on division by 4 (4j) names. A change to one number changes the choice it makes and every later reading, so changes near the start matter most. A fourth kind reads a fixed-length string row by row into a tree, level by level.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the numbers 8, 5, 2, 6, 7">
+8 = 2 \cdot 4 + 0 \to e + e @@ 
+5 = 4 + 1 \to (e \times e) + e @@ the leftmost e
+2 \to x,\ \ 6 = 4 + 2 \to x @@ 
+\htmlClass{new}{7 = 4 + 3 \to (x \times x) + 1} @@ no e left: done
+  </pre>
+  <p data-pid="afc661">Genome-reading technique: <b>a program may be bred as a list of register instructions crossed by swapping runs, as a row of nodes each reading two earlier places with an output gene naming the answer, or as whole numbers that choose grammar rules for the leftmost placeholder by their remainders; in each the genes are read into a program that always runs, and parts not read are carried free until a change brings them in.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp12.2.1</span><span class="ph understand">understand</span>Why does a row of nodes carry inactive parts, and why does a change near the start of a list of numbers read through a grammar matter more than one near the end?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp123">
+  <h2 class="sthead"><span class="stno">42comp123</span>A Formula Found From Data</h2>
+  <p data-pid="97882f">Claire has four readings from a small experiment, and no formula. She breeds formula trees and scores each one by the sum of its squared misses, 31m’s least squares. A tree may hold a number to be fitted: for the shape a × x + b, least squares sets a and b directly.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>formula</th><th>nodes</th><th>squared misses on (0, 1), (1, 2), (2, 5), (3, 10)</th></tr>
+    <tr><th>x</th><td>1</td><td>1 + 1 + 9 + 49 = 60</td></tr>
+    <tr><th>x + 1</th><td>3</td><td>0 + 0 + 4 + 36 = 40</td></tr>
+    <tr><th>3x, the best a × x + b</th><td>3</td><td>1 + 1 + 1 + 1 = 4</td></tr>
+    <tr><th>x × x + 1</th><td>5</td><td>0</td></tr>
+  </table></div>
+  <p data-pid="6a321e">A longer tree can always fit better: enough nodes pass through every reading and say nothing about the next. So Claire keeps, for each size, the best fit. From here on, a formula is <i>unbeaten</i> when no other is both as short and as close, with one of the two strictly. Her unbeaten formulas are x, then 3x and x × x, equally good, then x × x + 1, and she chooses among them by adding a cost per node.</p>
+  <pre class="lines" data-k="ember" data-label="this page: misses plus a cost per node">
+\text{cost } 1:\ \ 3x \to 4 + 3 = 7,\ \ x^2 + 1 \to 0 + 5 = 5 @@ x × x + 1 wins
+\text{cost } 3:\ \ 3x \to 4 + 9 = 13,\ \ x^2 + 1 \to 15 @@ 3x wins
+\htmlClass{new}{\text{the cost per node sets the trade}} @@ 
+  </pre>
+  <p data-pid="8b3238">Fit-and-length technique: <b>to find a formula from data, breed formula trees, fit their constants by least squares, and score each by its squared misses; keep, for each size, the unbeaten formulas, those no other matches in both size and fit while beating in one, and choose among them by a stated cost per node, since a long enough formula fits any readings and predicts nothing.</b> The jump in fit from 3x to x × x + 1 suggests a real law; gains that stay small as nodes are added suggest only noise is being fitted.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp12.3.1</span><span class="ph understand">understand</span>Why is a formula found from data scored by its length as well as its fit, and what is a formula that no other beats?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp124">
+  <h2 class="sthead"><span class="stno">42comp124</span>Children of Two Tours</h2>
+  <p data-pid="af1077">Randy breeds rounds through six towns. A round is an ordering of the towns, read round in a loop. Cutting two rounds at one gap and joining the halves fails: parents ABCDEF and BDCAEF give ABC with AEF, which visits A twice and never D. One fix keeps the child and repairs it, putting the missing towns in place of the repeats; but the repaired child may share little with either parent.</p>
+  <p data-pid="45115f">What makes a round good is which towns sit next to which, not where each sits in the list. So Randy keeps neighbours. From here on, a town’s <i>neighbour list</i> holds every town next to it in either parent (42o1’s lists).</p>
+  <pre class="lines" data-k="ember" data-label="this page: neighbour lists of both parents">
+A{:}\ BCEF \quad B{:}\ ACDF \quad C{:}\ ABD @@ 
+D{:}\ BCE \quad E{:}\ ADF \quad F{:}\ ABE @@ 
+\text{start A; strike A from every list} @@ 
+\text{A’s list: C, E, F have 2 left, B has 3: take C} @@ a tie, first in order
+\htmlClass{new}{A \to C \to B \to D \to E \to F} @@ every link from a parent
+  </pre>
+  <p data-pid="28392c">At each step the child moves to the neighbour with the fewest neighbours left, so that towns about to run out of choices are used while they still can be, as 7math4 moved to the square with fewest onward moves. Only when a list is empty does it jump to a town at random.</p>
+  <p data-pid="2760a1">Shared-neighbour technique: <b>to cross two orderings that are read round as a loop, list for each item its neighbours in either parent; start from one item, strike it from every list, and step to the item in its list that has the fewest neighbours left, jumping at random only when the list is empty; the child is a valid ordering whose links nearly all come from a parent.</b> Cutting and repairing keeps places, which are not what makes a round good.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp12.4.1</span><span class="ph understand">understand</span>Why does cutting two orderings at one gap fail, and why does a child built from neighbour lists keep what makes the parents good?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp125">
+  <h2 class="sthead"><span class="stno">42comp125</span>Growing a Network’s Wiring</h2>
+  <p data-pid="9f7095">Evita breeds small networks (32comp3) to steer a toy car. They start with no hidden nodes, inputs wired straight to the output, and grow. A network is a list of link genes, each with its two ends, its weight, whether it is switched on, and a stamp. From here on, a <i>birth stamp</i> is a number taken from one counter for the whole pool, given to each new link the first time it appears.</p>
+  <p data-pid="be35fe">Two changes grow the wiring. Adding a link joins two unjoined nodes. Adding a node splits a link: the old link is switched off, and two new links run through a new node, the first with weight 1 and the second with the old weight, so the network at first behaves as before.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>stamp</th><th>link</th><th>parent A, the fitter</th><th>parent B</th></tr>
+    <tr><th>1</th><td>input 1 to output</td><td>off: split</td><td>on</td></tr>
+    <tr><th>2</th><td>input 2 to output</td><td>on</td><td>off: split</td></tr>
+    <tr><th>3</th><td>input 1 to new node 4</td><td>on</td><td></td></tr>
+    <tr><th>4</th><td>node 4 to output</td><td>on</td><td></td></tr>
+    <tr><th>5</th><td>input 2 to new node 5</td><td></td><td>on</td></tr>
+    <tr><th>6</th><td>node 5 to output</td><td></td><td>on</td></tr>
+  </table></div>
+  <p data-pid="f29315">To cross A and B, Evita lines up the genes by stamp, not by place in the list. Genes with the same stamp match, here 1 and 2: the child takes each from either parent at random. Genes only one parent has are taken from the fitter, so the child gets 3 and 4 and not 5 and 6. Had B split link 1 in the same round, the pool’s list of this round’s new links would have given its new links the stamps 3 and 4 as well. Networks are also sorted into kinds by how many genes fail to match and how far the matching weights differ, and each new wiring competes first within its kind, so it has time to tune its weights before it must beat the old ones.</p>
+  <p data-pid="cfb49b">Birth-stamp technique: <b>write a network as a list of link genes, grow it by adding a link or by splitting a link through a new node, and stamp each new link with a number from one counter; cross two networks by lining up genes with equal stamps, taking each at random from either parent and the unmatched ones from the fitter, so that wirings grown apart can still be bred together.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp12.5.1</span><span class="ph understand">understand</span>Why are two networks lined up by the birth numbers of their genes, not by their places in the list, and why does splitting a link start with weights that change nothing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp126">
+  <h2 class="sthead"><span class="stno">42comp126</span>Programs That Share One Memory</h2>
+  <p data-pid="fa4945">Terry and Jean play a game for programs. Two programs are loaded into one memory of 8000 cells in a ring: cell 8000 is cell 0 again, so addresses are remainders on division by 8000 (4j). Each turn, each program runs one instruction, numbered as in 39j, with addresses counted from the instruction itself. A program that runs a stop instruction is out. The last program running wins.</p>
+  <p data-pid="580c3a">The smallest program is one instruction: copy this cell to the next. It runs, the copy runs, and it walks round the memory one cell a turn. Terry’s program instead writes a stop instruction every s cells, a <i>stamper</i>. Which cells it reaches depends on the step and the ring.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a step round a ring of 8000">
+k\,s \text{ first a multiple of } 8000:\ k = \tfrac{8000}{\gcd(s,\,8000)} @@ back to the start
+\text{step } 4:\ \tfrac{8000}{4} = 2000 \text{ cells} @@ misses three in four
+\text{step } 3:\ \gcd(3, 8000) = 1 @@ 40g4’s loop
+\htmlClass{new}{\text{every cell, each once}} @@ before it repeats
+  </pre>
+  <p data-pid="39235d">A step of 4 lands only on cells 4 apart, which a program 4 cells long can survive by sitting between them. A step sharing no factor with 8000 reaches every cell; good steps are chosen so that the gaps shrink evenly at every stage. Jean’s program makes copies of itself elsewhere, a <i>copier</i>, and a third design looks for the other program before writing, a <i>scanner</i>. The stamper beats the scanner, the scanner the copier, and the copier the stamper, so no design wins against all. When programs that copy themselves are let mutate in a shared memory, they evolve without any score but survival.</p>
+  <p data-pid="cbd1c0">Shared-ring technique: <b>in a memory read as a ring of m cells, a program stepping by s reaches m / gcd(s, m) cells before it repeats, every cell exactly when s and m share no factor; programs that stamp, copy or scan beat each other in a circle, so the best program depends on the field, and a pool bred against itself keeps changing.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp12.6.1</span><span class="ph understand">understand</span>When does a program stepping round a ring of memory reach every cell, and why can no single design beat all the others?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp127">
+  <h2 class="sthead"><span class="stno">42comp127</span>Moves to Watch Out For</h2>
+  <p data-pid="0296be">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{cut two rounds at one gap and join the halves}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; towns repeat and go missing; keep neighbours instead (42comp124)
+\text{line up two networks’ genes by place in the list}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; grown apart, their places differ; line up by birth stamp (42comp125)
+\text{keep the formula with the least error}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a long enough formula fits anything; trade fit against length (42comp123)
+\text{put a branch that returns a number where an action goes}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; every operation must accept whatever any other returns (42comp121)
+\text{step by } 4 \text{ to reach every cell of the ring}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a step sharing a factor with the ring reaches only some cells (42comp126)
+\text{one design beats every other}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; stamper, scanner and copier beat each other in a circle (42comp126)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp12.7.1</span><span class="ph understand">understand</span>Which move above crosses two parents in a way that breaks the child, and what crossover keeps every child valid?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·comp12.8.1</span><span class="tagq">do</span>Take two small orderings of your own, read as loops, build their neighbour lists, and breed a child with the fewest-neighbours rule.</div>
+  <div class="chq"><span class="chid">42·comp12.8.2</span><span class="tagq">make</span>Make a short grammar for formulas and a list of whole numbers that it reads into a formula of your choice, then change the first number and say what the formula becomes.</div>
+  <div class="chq"><span class="chid">42·comp12.8.3</span><span class="tagq">converse</span>A step that shares no factor with the ring reaches every cell. Decide whether a step that reaches every cell must share no factor with the ring, and give a reason.</div>
+  <div class="chq"><span class="chid">42·comp12.8.4</span><span class="tagq">edge</span>Say what the fit-and-length score does when the readings fit a straight line exactly, and when they are pure noise.</div>
+  <div class="chq"><span class="chid">42·comp12.8.5</span><span class="tagq">open</span>Bred trees tend to swell with branches that never run. Say what you think causes it, and design a test that would tell two causes apart.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42comp11.html">← 42·comp11 · how does a machine play a board game?</a><a href="r42comp13.html">42·comp13 · how does a machine search through too many possibilities? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="c9c9db">Breeding program trees is <b>genetic programming</b>; the branch swap is <b>subtree crossover</b>, the fresh branch <b>subtree mutation</b>, the rule that every operation accepts every result <b>closure</b>, the fixed answer for division by 0 <b>protected division</b>, and the swelling <b>bloat</b>. The ant’s test is the <b>Santa Fe Trail problem</b>, and the share of inputs answered right is scored on the <b>parity benchmark</b>. Register lists are <b>linear genetic programming</b>, unread lines <b>introns</b>; the row of nodes is <b>Cartesian genetic programming</b>; numbers read through a grammar are <b>grammatical evolution</b>, each number a <b>codon</b>; the fixed-length string read level by level is <b>gene expression programming</b> and its <b>Karva notation</b>. A gene list is the <b>genotype</b> and what it is read into the <b>phenotype</b>. Finding a formula from data is <b>symbolic regression</b>, and the unbeaten formulas form the <b>Pareto front</b>. Fixing a broken child is <b>genotypic</b> or <b>phenotypic repair</b>, and the neighbour-list crossover the <b>edge recombination operator</b>. Growing a network’s wiring is <b>neuroevolution</b>, the method here <b>NEAT</b> (NeuroEvolution of Augmenting Topologies), the birth stamp the <b>innovation number</b>, unmatched genes <b>disjoint</b> and <b>excess</b>, and the kinds <b>species</b>; a network that paints a larger network’s weights is <b>HyperNEAT</b>, and a related method <b>EANT</b>. The game of programs is <b>Core War</b>, its language <b>Redcode</b>, the one-instruction walker the <b>Imp</b>, and the three designs <b>stone</b>, <b>paper</b> and <b>scissors</b>; self-copying programs left to evolve are <b>Tierra</b>, <b>Avida</b> and, with simple bodies in a world, <b>Polyworld</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="9b68e1">Nichael Cramer bred program trees in 1985, and John Koza made genetic programming a field in his book of 1992, with the ant’s trail, parity and many formulas found from data. Julian Miller gave the row of nodes about 1999; Conor Ryan, J. J. Collins and Michael O’Neill gave grammatical evolution in 1998; Cândida Ferreira gave gene expression programming in 2001. Michael Schmidt and Hod Lipson found laws of motion from data by breeding formulas in 2009. Darrell Whitley and colleagues gave the edge recombination operator in 1989. Kenneth Stanley and Risto Miikkulainen gave NEAT in 2002, and Stanley and colleagues HyperNEAT in 2009. A. K. Dewdney and D. G. Jones described the game of programs in 1984. Thomas Ray built Tierra in 1991; Charles Ofria, Chris Adami and Titus Brown began Avida in 1993; Larry Yaeger built Polyworld in 1994.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

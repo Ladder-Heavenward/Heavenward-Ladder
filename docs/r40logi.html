@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>40·logi · What If the Formula Does Not Fit?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r40crypt.html">← 40·crypt how does a program keep data from running as code?</a><a href="r40concl.html">next: 40·∎ writing for the machine →</a></p>
+  <div class="tags"><span class="tag vcls">queues</span><span class="tag logi">40·logi · logistics</span></div>
+  <h1>What If the Formula Does Not Fit?</h1>
+  <p data-pid="4d05d7">What if the formula does not fit? 30o4 gave the average line at one window, but only for arrivals that are rare and independent and service times that forget. A real bakery opens with a morning rush, serves in nearly fixed times and closes at noon, and no formula on the ladder covers it. Then the system is run instead of solved: a program keeps a clock and a list of coming events, draws each wait from its chance curve, plays a day forward, and averages over many days. This page builds that loop, draws the waits it needs, finds rare days cheaply, compares two plans on the same arrivals, and then uses the same idea on growing spheres, cars on a ring road, every household in a town and a firm’s record of how its work really ran. It uses 30g’s co-spread, 30o’s waits, 30q’s width of an average, 30r’s likelihood, 30stat24’s draws, 39comp97’s clock that jumps, 14logi3’s traffic and 5comp26’s map from a log.</p>
+  <p class="gesture" data-pid="2e36ed">Write down what the system holds at each moment and which events change it. Keep the coming events in time order, jump the clock to the next, carry it out and schedule what it causes. Draw every random wait from its chance curve with an even fraction, run many independent days, and report the average with its width. When two plans are compared, run both on the same random arrivals.</p>
+</header>
+
+<section class="class step" data-step="40logi1">
+  <h2 class="sthead"><span class="stno">40logi1</span>A Clock and a List of Coming Events</h2>
+  <p data-pid="3847e0">Claire’s bakery has one counter. Customers come faster between seven and eight than later, each sale takes close to two minutes, and the doors shut at noon. She wants the average number waiting and the longest wait of a morning. 30o4’s steady line assumes rare arrivals at a steady rate and service that forgets, and a line that runs for ever; none of that holds.</p>
+  <p data-pid="baaf10">So the morning is played forward. The state is the number in the shop and whether the counter is busy. Only two events change it: an arrival and the end of a sale. 39comp97 keeps the coming events in a heap by their time; each turn takes the earliest, moves the clock straight to it, carries it out and adds the events it causes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what each event does">
+\text{arrival: } n \leftarrow n + 1 @@ schedule the next arrival
+\text{counter free: start a sale} @@ schedule its end
+\text{end of sale: } n \leftarrow n - 1 @@ if anyone waits, start the next sale
+\text{area} \leftarrow \text{area} + n \cdot (\text{gap since last event}) @@ before every change of n
+\htmlClass{new}{\text{average in shop} = \text{area} / \text{length of morning}} @@ a time-weighted average
+  </pre>
+  <p data-pid="d3bfa7">One morning is one draw of a chance quantity. So run many mornings, each on fresh random numbers, and report the average of the mornings with 30q1’s width. Before trusting the program, run it once on a case where 30o4 applies and check that it gives the formula’s answer within its width.</p>
+  <p data-pid="5b17f6">Event-run technique: <b>write the state and the events that change it; keep coming events in time order, jump the clock to the earliest, add the state times the gap to each running area, carry the event out and schedule what it causes; repeat to the end of the run, average many independent runs, give the width of that average, and first check the program on a case a formula can answer.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·logi.1.1</span><span class="ph understand">understand</span>What does an event-driven run keep, what happens at each event, and why must many runs be averaged and the program first checked against a formula?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40logi2">
+  <h2 class="sthead"><span class="stno">40logi2</span>Drawing a Wait From Its Chance Curve</h2>
+  <p data-pid="da5fce">The run needs a gap until the next arrival at each arrival. 30stat242 drew any value by running its running total backwards: take an even fraction U and return the value whose running total is U. For 30o1’s rare arrivals at rate λ, the chance a gap exceeds t is e^(−λt), so the gap can be read off at once.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a gap of rate λ from one even fraction">
+T = -\tfrac{1}{\lambda}\ln U @@ U an even fraction in (0, 1)
+P(T \gt t) = P(\ln U \lt -\lambda t) @@ ln is rising
+= P(U \lt e^{-\lambda t}) = e^{-\lambda t} @@ U is even
+\htmlClass{new}{\text{the first-gap law of 30o1}} @@ as required
+  </pre>
+  <p data-pid="2aeb2f">For sale times Claire has a notebook of a few hundred timed sales, not a formula. Sort them and treat their running share as the running total: an even fraction U picks the sale time whose place in the sorted list is U of the way along. For a morning rush, keep a rate that changes with the hour and use 30stat246’s thinning.</p>
+  <p data-pid="6b5017">Backwards-draw technique: <b>to draw a wait with a given running total, run the running total backwards on an even fraction; a forgetting wait of rate λ is −ln U over λ, a wait known only from a record is the record’s value at share U of its sorted list, and a rate that changes with the hour is handled by thinning a faster steady stream.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·logi.2.1</span><span class="ph understand">understand</span>How does one even fraction become a wait of a given chance curve, and how is a wait drawn when only a record of past waits is known?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40logi3">
+  <h2 class="sthead"><span class="stno">40logi3</span>Throwing Away, and Weighting Back</h2>
+  <p data-pid="ee9e6d">Some of Claire’s sales take long because a cake is boxed. The sale times have two humps, and their running total has no handy backwards form. 30stat245’s covering curve handles it: draw from an easy shape that lies above the curve after scaling, and keep each draw with the share the true curve reaches under the cover.</p>
+  <p data-pid="286c18">A harder question is rare: how often in a year does the line outgrow the shop and spill into the street? If that happens on one morning in a thousand, plain runs need many thousands of mornings to see it a few times. 30stat247’s weighting fixes this. Run mornings with arrivals at a higher rate λ′, so spills are common, and weight each by how much more likely its arrivals are under the true rate λ, by 30r’s likelihood.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the weight of a morning with N arrivals in time L">
+w = \frac{\lambda^N e^{-\lambda L}}{\lambda^{\prime N} e^{-\lambda^\prime L}} @@ true likelihood over the run’s
+= (\lambda/\lambda^\prime)^N\, e^{-(\lambda - \lambda^\prime)L} @@ the arrival times cancel
+\widehat{p} = \tfrac{1}{n}\textstyle\sum w \cdot [\text{spill}] @@ average weight on spill mornings
+\htmlClass{new}{\text{right on average for every } \lambda^\prime} @@ small spread when spills are common
+  </pre>
+  <p data-pid="321d1f">Throw-and-weight technique: <b>draw from an awkward chance curve by drawing under a covering easy one and keeping each draw with the share the true curve reaches; estimate a rare event by running under changed rates where it is common, and weight each run by its likelihood under the true rates over that under the changed ones, which keeps the average right and shrinks its spread.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·logi.3.1</span><span class="ph understand">understand</span>How is a value drawn from a chance curve with no backwards form, and how does running under changed rates with a weight find a rare event in far fewer runs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40logi4">
+  <h2 class="sthead"><span class="stno">40logi4</span>Two Plans on the Same Arrivals</h2>
+  <p data-pid="061f1c">Claire wonders whether a second till for the rush would cut the average wait by a minute. Run each plan on its own fresh mornings and the difference of their averages is buried in the spread of each: the mornings themselves differ more than the plans do.</p>
+  <p data-pid="353446">So run both plans on the same mornings: the same arrival times and the same sale times. A busy morning is then busy for both, and the difference measures only the plans. 30g’s co-spread says why.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the spread of a difference">
+\mathrm{Var}(A - B) = \mathrm{Var}\,A + \mathrm{Var}\,B - 2\,\mathrm{Cov}(A, B) @@ 30g
+\text{fresh mornings: } \mathrm{Cov}(A, B) = 0 @@ the spreads add
+\text{same mornings: } \mathrm{Cov}(A, B) \gt 0 @@ the shared part cancels
+\htmlClass{new}{\text{same width, far fewer mornings}} @@ by 30q1, runs go as spread
+  </pre>
+  <p data-pid="774c0a">Keeping the mornings the same takes care. Give each kind of draw its own stream of even fractions, one for arrivals and one for sale times, so that a change in one plan does not shift which fraction each customer receives. A second trick from 30stat248 also helps: run each morning again on 1 − U in place of every U, and average the pair.</p>
+  <p data-pid="da7efd">Shared-arrivals technique: <b>compare two plans on the same random arrivals and service times, with a separate stream of even fractions for each kind of draw so the draws stay matched; the co-spread of the two results is then large, the spread of their difference small, and the difference is seen with far fewer runs; pairing each run with its mirror on 1 − U cuts the spread further when results move steadily with U.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·logi.4.1</span><span class="ph understand">understand</span>Why does running two plans on the same arrivals show their difference with fewer runs, and what must be done so that the draws stay matched?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40logi5">
+  <h2 class="sthead"><span class="stno">40logi5</span>Spheres That Grow While They Fly</h2>
+  <p data-pid="fa63ec">How tightly can ball bearings, grains in a silo or marbles in a jar be packed at random? Jean answers it on the computer with discs in a box. Each disc flies in a straight line and all of them swell at the same slow rate g. Nothing happens between collisions, so the clock jumps from one collision to the next, as in footing 1.</p>
+  <p data-pid="3b1488">Two discs, with centres apart by Δp and moving apart by Δu per unit time, each of radius r₀ + gt, touch when the distance between centres equals twice the radius. Squaring gives a quadratic in t, and the smallest root above zero, if there is one, is their collision time.</p>
+  <pre class="lines" data-k="ember" data-label="this page: when two swelling discs touch">
+|\Delta p + \Delta u\, t| = 2r_0 + 2g\,t @@ centres one diameter apart
+a = |\Delta u|^2 - 4g^2 @@ the quadratic’s first factor
+b = 2(\Delta p \cdot \Delta u) - 8 r_0 g @@ the middle factor
+c = |\Delta p|^2 - 4r_0^2 @@ positive while they are apart
+\htmlClass{new}{a t^2 + b t + c = 0,\ \text{least root} \gt 0} @@ the next contact
+  </pre>
+  <p data-pid="01f8b2">At each collision the two discs trade the parts of their speeds along the line between centres, as equal balls do, and each gets an extra g along that line so they part although both are swelling. Only the pairs that touched need new collision times. As the discs grow they are crowded into a jammed packing, and the share of the box they fill is the answer.</p>
+  <p data-pid="feb11e">Swelling-collision technique: <b>let bodies fly straight and swell at a fixed rate, find each pair’s next contact as the least positive root of a quadratic, keep the contacts in an event heap, jump to the earliest, bounce the pair with an extra parting speed equal to the swelling rate, and recompute only that pair’s future contacts, until the bodies jam.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·logi.5.1</span><span class="ph understand">understand</span>How is the next contact time of two swelling bodies found, and why does only the pair that touched need new contact times?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40logi6">
+  <h2 class="sthead"><span class="stno">40logi6</span>Cars as Cells on a Ring</h2>
+  <p data-pid="dde7bd">On a busy ring road traffic sometimes stops for no visible reason and starts again a minute later. Terry builds a model with the road cut into cells, each a car length, each empty or holding one car with a whole-number speed from zero up to a top speed. Time moves in fixed ticks, and at each tick every car applies four rules at once.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four rules for every car, every tick">
+v \leftarrow \min(v + 1,\ v_{\max}) @@ speed up
+v \leftarrow \min(v,\ \text{gap}) @@ never into the car ahead
+\text{with chance } p:\ v \leftarrow \max(v - 1, 0) @@ a random slowing
+\htmlClass{new}{\text{move forward } v \text{ cells}} @@ all cars together
+  </pre>
+  <p data-pid="013157">With p zero, cars settle into even spacing and never stop. With p above zero, one car’s random slowing makes the next brake harder, as in 14logi33’s growing ripple, and above a certain crowding a stopped cluster forms from nothing and drifts backwards against the traffic. Counting cars past one cell per tick gives 14logi31’s flow against crowding.</p>
+  <p data-pid="5e3352">Ring-of-cells technique: <b>cut a road into cells, give each car a whole-number speed, and at each tick let every car speed up by one, cut its speed to the gap ahead, slow by one with a small chance, and move; random slowings alone make jams that form and drift backwards once the road is crowded enough, and flow against crowding is read by counting.</b> Here fixed ticks are natural, since every car may change at every tick.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·logi.6.1</span><span class="ph understand">understand</span>What four rules move each car in the ring-of-cells model, and how do jams appear with no cause but random slowing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40logi7">
+  <h2 class="sthead"><span class="stno">40logi7</span>Every Household, One at a Time</h2>
+  <p data-pid="a88467">Sarah’s town charges every household the same yearly fee for collecting rubbish and is thinking of charging by the bin instead. Two questions matter: does the town still raise the same total, and which households pay more or less? An average household cannot answer the second.</p>
+  <p data-pid="1eedfa">So she takes a survey sample of households, each with its size, its bins and a weight: how many households in the town it stands for. Apply each rule to each household in the sample, multiply by its weight and add for the town’s totals; compare the two rules household by household for who gains and who loses.</p>
+  <pre class="lines" data-k="ember" data-label="this page: totals and gainers from a weighted sample">
+\text{total under a rule} = \textstyle\sum_i w_i\, c_i @@ weight times charge, added
+\text{change for household } i = c_i^{\text{new}} - c_i^{\text{old}} @@ one row at a time
+\text{households paying less} = \textstyle\sum_{\text{change} \lt 0} w_i @@ weights of the gainers
+\htmlClass{new}{\text{group by size: who gains, who loses}} @@ no average hides it
+  </pre>
+  <p data-pid="1283bc">To look years ahead, each household can also be aged a year at a time by chance rules, children born and grown, people moving in and out, and the rules applied again each year.</p>
+  <p data-pid="fd1809">Household-run technique: <b>apply each rule to every unit of a weighted sample, add weight times result for the totals, and compare the rules unit by unit to count, by weight, who gains and who loses and by how much in each group; to look ahead, age every unit a step at a time by chance rules and apply the rules again.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·logi.7.1</span><span class="ph understand">understand</span>Why is a rule applied to every unit of a weighted sample rather than to an average unit, and how are the totals and the gainers counted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40logi8">
+  <h2 class="sthead"><span class="stno">40logi8</span>Replaying a Record on the Map</h2>
+  <p data-pid="5e71ae">Mike’s repair shop has a map of how a job should run: book in, check, repair, test, hand back, drawn from its log by 5comp26. Now he asks the reverse question: how well does each job in the log follow the map? One job skipped the test; another was tested twice.</p>
+  <p data-pid="f0ddcf">Replay each job on the map with marks. Put one mark on the start hand-off. For each step in the job’s record, the step takes a mark from every hand-off before it and puts one on every hand-off after it. If a mark it needs is not there, add it and count it missing. At the end take the mark from the finish, and count every mark left behind as left over.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a fit score from four counts">
+m = \text{missing},\ c = \text{taken} @@ marks a step needed but lacked
+r = \text{left over},\ q = \text{put} @@ marks never used
+\text{fit} = \tfrac{1}{2}(1 - m/c) + \tfrac{1}{2}(1 - r/q) @@ between 0 and 1
+\htmlClass{new}{\text{fit} = 1 \iff \text{the job follows the map}} @@ no mark missing or left
+  </pre>
+  <p data-pid="f012f5">Add the four counts over all jobs for the fit of the whole log. The places where marks go missing show where the work leaves the map. Done as each record arrives, keeping each open job’s marks, the replay warns while the job is still running.</p>
+  <p data-pid="6abc71">Replay technique: <b>replay each recorded case on the process map, each step taking a mark from every hand-off before it and putting one on every hand-off after it; count marks added because they were missing and marks left over at the end, and score fit as half of one less the missing share plus half of one less the left-over share, by case or over the whole log, and as records arrive.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·logi.8.1</span><span class="ph understand">understand</span>How is a recorded case replayed on a process map with marks, and what do the missing and left-over counts say about the fit?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="40logi9">
+  <h2 class="sthead"><span class="stno">40logi9</span>Moves to Watch Out For</h2>
+  <p data-pid="e9b5b5">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{one long morning is enough}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; one run is one draw; average many and give the width (40logi1)
+\text{each plan on its own fresh mornings}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal, but the mornings’ spread buries the difference (40logi4)
+\text{weight every run by one}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; runs under changed rates need the likelihood weight (40logi3)
+\text{tick the discs forward in small steps}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal, but contacts are missed or late; jump to them (40logi5)
+\text{a jam needs a cause ahead}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; random slowings alone make jams once crowded (40logi6)
+\text{a job that ends fits the map}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; count the missing and left-over marks (40logi8)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">40·logi.9.1</span><span class="ph understand">understand</span>Which move above compares two plans on separate random draws, and what should be shared instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">40·logi.10.1</span><span class="tagq">do</span>Write in words the events, state and running areas for a shop with two counters and one line, and say what each event schedules.</div>
+  <div class="chq"><span class="chid">40·logi.10.2</span><span class="tagq">make</span>Make a small weighted sample of units of your own and two rules, and find the totals under each and the weighted count of units that gain from the change.</div>
+  <div class="chq"><span class="chid">40·logi.10.3</span><span class="tagq">converse</span>Running two plans on the same arrivals shrinks the spread of their difference when the results move together. Decide whether it can ever make the spread larger, and give a case or a reason.</div>
+  <div class="chq"><span class="chid">40·logi.10.4</span><span class="tagq">edge</span>Set the chance of random slowing in the ring-of-cells model to zero, and then to one. Say what happens to jams and to flow in each case, and why.</div>
+  <div class="chq"><span class="chid">40·logi.10.5</span><span class="tagq">open</span>How densely equal spheres can be packed at random has no agreed exact answer: the jammed share depends on how the packing is made. Say what would have to be fixed in the definition before a single number could be claimed.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r40crypt.html">← 40·crypt · how does a program keep data from running as code?</a><a href="r40concl.html">40·∎ · writing for the machine →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="6ba787">The event-driven run is <b>discrete-event simulation</b>, its list the <b>future event list</b>, the time-weighted average a <b>time average</b>, and checking against a formula <b>model validation</b>; running many independent days is <b>independent replications</b>. Running a running total backwards is <b>inverse-transform sampling</b>, using a sorted record an <b>empirical distribution</b>, and keeping draws under a cover <b>rejection sampling</b>; running under changed rates and weighting back is <b>importance sampling</b>, the weight the <b>likelihood ratio</b>. Same arrivals for both plans is <b>common random numbers</b>, one stream per kind of draw <b>synchronization</b>, and the mirror pair <b>antithetic variates</b>; together they are <b>variance reduction</b>. Swelling discs are the <b>Lubachevsky-Stillinger algorithm</b>, an <b>event-driven molecular dynamics</b>, and the jammed share the <b>random close packing</b> density. The ring of cells is the <b>Nagel-Schreckenberg model</b>, a <b>cellular automaton</b>, and jams from nothing are <b>phantom traffic jams</b>. Household by household is <b>microsimulation</b>, most often used for tax and benefit rules; ageing each unit is <b>dynamic microsimulation</b>. Replaying a log is <b>conformance checking</b> by <b>token replay</b> on a <b>Petri net</b>, the score its <b>fitness</b>, and replay as records arrive <b>streaming conformance checking</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="8ee4bf">Keith Tocher described event-list simulation in “The Art of Simulation” in 1963, and Geoffrey Gordon’s GPSS of 1961 was an early simulation language. John von Neumann described inverse-transform and rejection sampling around 1947 to 1951; John Hammersley and K. W. Morton gave antithetic variates in 1956. Boris Lubachevsky and Frank Stillinger published their swelling-disc method in 1990. Kai Nagel and Michael Schreckenberg published their traffic model in 1992. Guy Orcutt proposed microsimulation in 1957. Anne Rozinat and Wil van der Aalst set out token-replay fitness in 2008.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

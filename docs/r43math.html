@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>43·math · Can Every Pattern of Lamps Be Switched Off?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r43crypt7.html">← 43·crypt7 can a key be held by many and opened by some?</a><a href="r43math10.html">next: 43·math10 how often does a clock pattern repeat? →</a></p>
+  <div class="tags"><span class="tag vcls">linear algebra</span><span class="tag math">43·math · mathematics</span></div>
+  <h1>Can Every Pattern of Lamps Be Switched Off?</h1>
+  <p data-pid="ccd05c">Can every pattern of lamps be switched off? A board of lamps whose buttons each toggle a lamp and its neighbours looks like a puzzle of cunning. It is a system of equations on the clock of 2, and 27l’s elimination settles it, once 43b5 has made the lists of bits a space. This page solves lamp boards, counts how many lamps an opponent can force to stay lit, and follows marbles through flip-flops. Then the same vectors of bits describe the loops of a graph, cap the number of clubs in a town whose clubs overlap evenly, show that a round robin cannot be split into fewer than one less sessions than players, find paths along a cube that never come back near themselves, and build cell rules that can be run backwards.</p>
+  <p class="gesture" data-pid="64dc45">Turn each choice into a vector of bits and each effect into a sum on the clock of 2: pressing twice is not pressing, and the order of presses does not matter. Then ask the questions of rung 27: which patterns are reached, how many ways reach each, and how many vectors can be free. A bound on a family of sets often comes from writing the sets as vectors and showing that they are free, so that there are no more of them than the dimension.</p>
+</header>
+
+<section class="class step" data-step="43math1">
+  <h2 class="sthead"><span class="stno">43math1</span>Pressing Lamps Is Adding on the Clock of 2</h2>
+  <p data-pid="f3ec0a">Joy has a row of three lamps with a button under each. A button toggles its own lamp and the lamps beside it. Only the first lamp is lit. Pressing a button twice undoes it, and the order of presses does not matter, so a plan is a list of three bits x, one for each button, and its effect is a sum on the clock of 2.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s row, solved by elimination">
+x_1 + x_2 = 1 @@ lamp 1: buttons 1 and 2
+x_1 + x_2 + x_3 = 0 @@ lamp 2: all three
+x_2 + x_3 = 0 @@ lamp 3: buttons 2 and 3
+x_3 = 1,\ \ x_2 = 1,\ \ x_1 = 0 @@ subtract the first from the second (27l1)
+\htmlClass{new}{\text{press buttons } 2 \text{ and } 3} @@ button 2 gives 011, button 3 dark
+  </pre>
+  <p data-pid="38d6e0">A row of five behaves differently. Pressing buttons 1, 2, 4 and 5 toggles every lamp an even number of times, so it does nothing: the grid of the row has a lost vector (27c1), and its reach has dimension 4. Since the grid is the same on both sides of its diagonal, a pattern can be switched off exactly when its dot with that lost vector is 0 on the clock of 2.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the row of five">
+A(1, 1, 0, 1, 1) = 0 @@ every lamp toggled twice or not at all
+(1, 0, 0, 0, 0) \cdot (1, 1, 0, 1, 1) = 1 @@ a lone end lamp
+\htmlClass{new}{\text{the end lamp alone cannot be switched off}} @@ 
+  </pre>
+  <p data-pid="567353">Lamp technique: <b>on a board where each button toggles a fixed set of lamps, a plan is a vector over the clock of 2 and its effect is A times it, where column j of A lists the lamps button j toggles; a pattern b can be switched off exactly when Ax = b has an answer, found by elimination on the clock of 2, and then it has 2ᵏ answers, k the dimension of what A loses.</b> On the square board of five by five, A reaches dimension 23 of 25, so one pattern in four can be switched off, each in four ways.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math.1.1</span><span class="ph understand">understand</span>Why is a plan of button presses a vector on the clock of two, and how does elimination decide whether a pattern of lamps can be switched off?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math2">
+  <h2 class="sthead"><span class="stno">43math2</span>Rows and Columns Against a Setting</h2>
+  <p data-pid="a10621">Mike lights some lamps on a square board of n by n. Randy has a switch for each row and each column; a switch toggles its whole line. He wants as few lamps lit as he can, and Mike wants to choose the setting that leaves Randy the most.</p>
+  <p data-pid="025ec6">Randy’s plans are vectors too: the sum of the rows and columns he flips. Flipping every row is the same as flipping every column, and that is the only way two plans agree, so his plans reach a space of dimension 2n − 1. From Mike’s setting a, Randy can reach a plus any vector of that space.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a board of four by four">
+2^{2 \cdot 4 - 1} = 2^7 \text{ patterns from each setting} @@ the reach of the switches
+\text{lamps lit} \le 2:\ \ 1 + 16 + 120 = 137 \text{ patterns} @@ none, one or two (4k)
+2^7 \cdot 137 = 17\,536 \lt 2^{16} = 65\,536 @@ too few to cover every setting
+\htmlClass{new}{\text{some setting keeps at least } 3 \text{ lit}} @@ in fact 4, by a search of all settings
+  </pre>
+  <p data-pid="c2b787">And Randy can always do fairly well: once the columns are set, flip each row whose lamps are more than half lit, which leaves at most n⌊n/2⌋ lit. On the board of ten by ten the count gives at least 27 and the halving at most 50; a search of all settings by machine found the answer, 35.</p>
+  <p data-pid="b7a71f">Switch-game technique: <b>on an n by n board with a switch for each row and each column, the patterns reachable from a setting are that setting plus a space of dimension 2n − 1, so if the patterns with at most r lamps lit, times 2^(2n − 1), number fewer than 2^(n²), some setting keeps more than r lit whatever is switched; and setting each row last to at most half lit caps the worst setting at n⌊n/2⌋.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math.2.1</span><span class="ph understand">understand</span>On a board with a switch for each row and each column, how does counting the reachable patterns show that some setting keeps many lamps lit?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math3">
+  <h2 class="sthead"><span class="stno">43math3</span>Marbles Through Flip-Flops</h2>
+  <p data-pid="4e09a4">Mike’s toy is a board of flip-flops. A marble that meets a flip-flop pointing left rolls left, and the flip-flop turns to point right; the next marble rolls right, and it turns back. In his first board the right-hand exit of each flip-flop feeds the next one down, and the left-hand exit leaves the board. All start pointing left, and he drops five marbles into the top.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a chain of three, five marbles">
+\text{top: } 5 \text{ marbles, } 5 \equiv 1 \pmod 2 @@ points right; passes 2 down
+\text{middle: } 2 \text{ marbles}, \equiv 0 @@ points left; passes 1 down
+\text{bottom: } 1 \text{ marble}, \equiv 1 @@ points right
+\htmlClass{new}{1, 0, 1 \text{ from the bottom up: } 101 = 5} @@ the count in twos (4i14)
+  </pre>
+  <p data-pid="b0d4e1">A flip-flop is a digit in twos: its state is how many marbles it has met, on the clock of 2, and it passes on half of them. Which half, rounded up or down, depends on where it started. So a whole board is predicted by counting the marbles through each flip-flop from the top down.</p>
+  <p data-pid="5ef7f8">His second board has a top flip-flop A whose exits feed B on the left and C on the right, with a second hole dropping straight into C. Marbles into A give A, B, C the patterns 000, 110, 011, 101 and then 000 again, so A and B take all four pairs as the count runs round the clock of 4. The hole into C then sets C alone, and all eight patterns are reached.</p>
+  <p data-pid="650ea8">Flip-flop technique: <b>on a board of flip-flops, each flip-flop’s state is its starting state plus the number of marbles that have passed it, on the clock of 2, and it sends half of them each way, any odd one to the side it starts on; so a pattern is predicted by counting the marbles through each flip-flop from the top down, and reached by fixing the flip-flops in order from the top, using holes that feed the lower ones without disturbing those already fixed.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math.3.1</span><span class="ph understand">understand</span>How does counting the marbles through each flip-flop predict a whole board, and why does a chain of flip-flops count in twos?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math4">
+  <h2 class="sthead"><span class="stno">43math4</span>Loops as Vectors</h2>
+  <p data-pid="8fcb33">Claire’s park has 6 gates and 8 paths between them, all in one piece. She wants to know how many walking loops are really different. Write any set of paths as a list of 8 bits, one per path. Adding two such lists on the clock of 2 keeps the paths in one or the other but not both.</p>
+  <p data-pid="ed91ea">From here on, a <i>loop set</i> is a set of paths that meets every gate an even number of times. Two loops added make a loop set, since at each gate the counts add on the clock of 2. So the loop sets are what the map from paths to gates loses, where each path goes to its two ends: a space (27c1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: how many loops, by 27c2">
+\text{paths} \to \text{gates}:\ \text{a path to its two ends} @@ on the clock of 2
+\text{reached: an even number of gates in each piece} @@ dimension 6 − 1 = 5
+\text{lost} = 8 - 5 = 3 @@ lost plus reached (27c2)
+\htmlClass{new}{\text{loops} = \text{links} - \text{dots} + \text{pieces}} @@ in general
+  </pre>
+  <p data-pid="c3051b">A basis comes from a spanning tree (42b3). Each path off the tree closes exactly one loop with the tree’s path between its ends. Those loops are free, since each holds a path no other has, and there are 8 − 5 = 3 of them, the dimension. A drawing without crossings (42d) gives another basis: the edges round each bounded face, and then every path lies in at most two loops of the basis.</p>
+  <p data-pid="0110ad">Loop-space technique: <b>the sets of links of a graph that meet every dot an even number of times form a space over the clock of 2, of dimension links − dots + pieces; the loops closed by the links outside a spanning tree are a basis; and a graph drawn without crossings has a basis, its faces, in which each link lies in at most two loops.</b> The converse also holds: only a graph that can be drawn without crossings has such a basis. Its proof needs more than this page.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math.4.1</span><span class="ph understand">understand</span>Why do the sets of links that meet every dot an even number of times form a space, and how is a basis of it read off a spanning tree?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math5">
+  <h2 class="sthead"><span class="stno">43math5</span>Clubs That Overlap Evenly</h2>
+  <p data-pid="a3e6e6">Jean’s town has n residents and a law on clubs: every club has an odd number of members, and every two clubs share an even number. How many clubs can there be? Write each club as a list of n bits, a 1 for each member. On the clock of 2 the dot of a club with itself is its size, 1, and with another club their overlap, 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the clubs are free">
+c_1v_1 + \cdots + c_mv_m = 0 @@ suppose
+\text{dot with } v_j:\ c_j(v_j \cdot v_j) = c_j = 0 @@ all the other dots are 0
+\htmlClass{new}{m \le n} @@ no more free than builders (27b2)
+  </pre>
+  <p data-pid="447954">The law matters. If every club and every overlap is even, the residents can pair off, and any choice of pairs makes a club: 2^(n/2) clubs for even n, far more than n.</p>
+  <p data-pid="7fb2f8">Over the ordinary numbers the same move gives a further bound. Suppose every two different clubs share exactly λ members, λ at least 1. At most one club has exactly λ members, since two such would be one club, and every club has at least λ. If c₁v₁ + ⋯ + c_mv_m = 0, its length squared (27k1) is 0, and each term below is at least 0, so every c is 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: every two share λ">
+0 = \lambda \big(\textstyle\sum c_i\big)^2 + \sum (|A_i| - \lambda)\,c_i^2 @@ v_i · v_j = λ, v_i · v_i = |A_i|
+|A_i| \gt \lambda \Rightarrow c_i = 0 @@ a sum of terms at least 0
+\htmlClass{new}{\text{one } c_j \text{ left}:\ \lambda c_j^2 = 0,\ \ m \le n} @@ 
+7 \text{ judges, } 7 \text{ panels of } 3,\ \text{two share one} @@ the bound is met
+  </pre>
+  <p data-pid="821a38">Free-sets technique: <b>to bound a family of subsets of n things, write each as a vector of n numbers and show from the sizes of the sets and their overlaps that the vectors are free; then the family has at most n members. On the clock of 2 odd sets with even overlaps are free; over the ordinary numbers sets that pairwise share exactly λ members, λ at least 1, are free.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math.5.1</span><span class="ph understand">understand</span>How does writing sets as vectors bound the number of sets in a family, and which conditions on sizes and overlaps make the vectors free?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math6">
+  <h2 class="sthead"><span class="stno">43math6</span>Every Pair Plays Once</h2>
+  <p data-pid="357a15">Sarah’s club of n players holds sessions of a special kind. In each session two teams are named, the rest sit out, and every player of one team plays every player of the other. Every pair of players must meet exactly once over all the sessions. With n − 1 sessions it can be done: in session k, player k plays everyone after her.</p>
+  <p data-pid="ca4cbe">Fewer will not do. Give each player a number x_i. A pair meets in exactly one session, so the sum of x_i x_j over all pairs is the sum, over sessions, of the left team’s total times the right team’s total.</p>
+  <pre class="lines" data-k="ember" data-label="this page: fewer than n − 1 sessions fail">
+\textstyle\sum_{i \lt j} x_ix_j = \sum_k L_k R_k @@ L_k, R_k: the teams’ totals
+L_1 = \cdots = L_s = 0,\ \ \textstyle\sum x_i = 0 @@ s + 1 conditions, s < n − 1
+\text{fewer than } n \text{ conditions:} \ x \ne 0 @@ lost plus reached (27c2)
+0 = \big(\textstyle\sum x_i\big)^2 = \sum x_i^2 + 2\sum_{i \lt j} x_ix_j @@ 
+\htmlClass{new}{0 = \textstyle\sum x_i^2 + 0,\ \ x = 0} @@ which it is not
+  </pre>
+  <p data-pid="19606b">Two-team technique: <b>the pairs of n things cannot be split into fewer than n − 1 sets of the form “every member of L with every member of R”; for with fewer, numbers that are not all 0 can be chosen to make the total and every L-total 0, and then the sum of squares of those numbers would be 0.</b> The proof spends a dimension count, not a search: no list of plans is ever made.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math.6.1</span><span class="ph understand">understand</span>Why can the pairs of a group never be split into fewer than one less than the group’s size of sessions of two teams playing each other?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math7">
+  <h2 class="sthead"><span class="stno">43math7</span>A Path Along the Cube That Keeps Its Distance</h2>
+  <p data-pid="3abc58">Terry’s dial reports its place as a word of 3 bits, and 4math55’s one-bit list makes neighbours differ in one bit. But if one bit of a reading slips, the word read may belong to a place far down the list. He wants a list of words where a single slip either gives a word not on the list, and is caught, or gives a word next to the right one.</p>
+  <p data-pid="f53f76">The words of n bits are the corners of 31math1’s n-cube, and words differing in one bit are joined by an edge. From here on, a <i>snake</i> is a path along edges of the cube in which no two words are joined by an edge unless they are next to each other on the path. A slip of one bit moves along an edge, so it lands off the snake or on a neighbour.</p>
+  <pre class="lines" data-k="ember" data-label="this page: snakes on small cubes">
+000,\ 001,\ 011,\ 111,\ 110 @@ a snake of 4 edges on the 3-cube
+000 \text{ and } 110 \text{ differ in two bits} @@ not joined: fine
+0000, 0001, 0011, 0111, 0110, 1110, 1100, 1101 @@ 7 edges on the 4-cube
+\htmlClass{new}{4,\ 7,\ 13,\ 26,\ 50,\ 98} @@ the longest, n = 3 to 8
+  </pre>
+  <p data-pid="301d07">Snake technique: <b>a path along the edges of the n-cube in which no two words are joined by an edge unless they are next on the path gives a list of places in which a single slipped bit gives a word off the list, which is caught, or the next place; the longest such paths are found by search.</b> The first values were found by hand, the later ones by long machine searches, and beyond the 8-cube only bounds are known.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math.7.1</span><span class="ph understand">understand</span>What must a path along the edges of a cube avoid to catch every single slipped bit, and what does a slip do when it is not caught?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math8">
+  <h2 class="sthead"><span class="stno">43math8</span>Cell Rules That Can Run Backwards</h2>
+  <p data-pid="9790ea">Evita runs a row of cells, each 0 or 1, joined in a ring. At each step every cell becomes a fixed function of itself and its two neighbours, as 4comp41’s count rules did on a sheet. A neighbourhood is 3 bits, so the rule is a table of 8 outputs. Read in order from 111 down to 000, the outputs are a number in twos (4i14), and that number names the rule.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the rule where a cell becomes left plus right">
+111, 110, \ldots, 000 \to 0, 1, 0, 1, 1, 0, 1, 0 @@ left ⊕ right
+01011010 = 64 + 16 + 8 + 2 = 90 @@ its name
+\htmlClass{new}{\text{a map of the space of rows on the clock of 2}} @@ so it adds (43b5)
+  </pre>
+  <p data-pid="032902">Can a rule be run backwards? Only if no two rows go to one, which 22comp5 required of a gate that forgets nothing. A search of all rows on rings up to 12 cells finds just six such one-line rules of the 256: leave every cell alone, shift the row one way or the other, and those three with every bit turned over. Every other rule, rule 90 among them, sends two rows to one.</p>
+  <p data-pid="928891">Three ways build rules that do run backwards. Second order: the next row is the rule applied to this row, added on the clock of 2 to the row before; then the row before is the rule applied to this row, added to the next. Blocks: cut the sheet into blocks of two by two, send each of a block’s 16 states to a different one, and shift the cut by one cell each step. Gas: each cell holds four bits, a particle moving north, east, south or west; two particles meeting head on turn a quarter turn, then every particle moves one cell its way.</p>
+  <pre class="lines" data-k="ember" data-label="this page: second order runs backwards">
+r_{t+1} = f(r_t) \oplus r_{t-1} @@ any rule f
+\htmlClass{new}{r_{t-1} = f(r_t) \oplus r_{t+1}} @@ add f(rₜ) to both sides
+\text{gas: particles and momentum kept} @@ head-on pairs turn; then all move
+  </pre>
+  <p data-pid="304293">Backward-rule technique: <b>a cell rule runs backwards exactly when no two rows go to one row; few plain rules do, but any rule f becomes one that does when the next row is f of this row added to the row before, and a rule on blocks runs backwards when each block’s states are only shuffled, so that every step, being made of steps that can be undone, can be undone.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math.8.1</span><span class="ph understand">understand</span>Why do so few one-line cell rules run backwards, and what three ways build rules that always can?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43math9">
+  <h2 class="sthead"><span class="stno">43math9</span>Moves to Watch Out For</h2>
+  <p data-pid="8c462b">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{press a button twice for a stronger effect}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; twice toggles every lamp twice: nothing changes (43math1)
+\text{every pattern on a square board can be cleared}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the five by five board reaches only one pattern in four (43math1)
+\text{a chain’s every flip-flop shows the drops mod } 2\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; only the top one; each later one counts what is passed down (43math3)
+\text{independent loops} = \text{links} - \text{dots}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; add the number of pieces: links − dots + pieces (43math4)
+\text{even clubs, even overlaps: at most } n\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the bound needs odd clubs; pairs give 2^(n/2) (43math5)
+\text{a table with as many 0s as 1s runs backwards}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; balance is not enough: only six one-line rules send no two rows to one (43math8)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·math.9.1</span><span class="ph understand">understand</span>Which move above forgets that a graph may come in several pieces, and how does the dimension count put them back?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">43·math.10.1</span><span class="tagq">do</span>Write the board of three by three with buttons that toggle a cross as a grid on the clock of two, and switch off a pattern of your choice by elimination.</div>
+  <div class="chq"><span class="chid">43·math.10.2</span><span class="tagq">make</span>Make the longest snake you can on the cube of five dimensions, and check every pair of its words that are not neighbours on it.</div>
+  <div class="chq"><span class="chid">43·math.10.3</span><span class="tagq">converse</span>The free-sets technique bounds a family when every two sets share the same number of members. Turn it round: find families that meet the bound exactly, and say what each member’s size must then be.</div>
+  <div class="chq"><span class="chid">43·math.10.4</span><span class="tagq">edge</span>Join the board’s edges so each button toggles the same number of lamps, top to bottom and side to side. Which sizes of such a board can switch off every pattern?</div>
+  <div class="chq"><span class="chid">43·math.10.5</span><span class="tagq">open</span>Nobody knows the longest snake on cubes beyond eight dimensions, nor how its length grows. Estimate its share of all corners for the sizes known, and say what you would have to show to settle the next size.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r43crypt7.html">← 43·crypt7 · can a key be held by many and opened by some?</a><a href="r43math10.html">43·math10 · how often does a clock pattern repeat? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="573f29">The lamp board is <b>Lights Out</b>, and pressing under each lit lamp row by row is <b>light chasing</b>; the board of row and column switches is the <b>Berlekamp switching game</b>, and the most lamps a setting can force is the <b>covering radius</b> of a <b>code</b>. Mike’s toy is the <b>Think-a-Dot</b> of eight flip-flops. The loop sets are the <b>cycle space</b> of a graph, inside its <b>edge space</b>, with the map to the <b>vertex space</b>; links − dots + pieces is the <b>cyclomatic number</b> or <b>circuit rank</b>, the loops off a spanning tree a <b>fundamental cycle basis</b>, and the converse is <b>Mac Lane’s planarity criterion</b>. The clubs are <b>Oddtown</b> and <b>Eventown</b>, the free-sets technique the <b>linear algebra method</b> in combinatorics, and the λ bound <b>Fisher’s inequality</b> in its nonuniform form; the judges and panels are the <b>Fano plane</b>. The two-team bound is the <b>Graham and Pollak</b> result on decomposing the <b>complete graph</b> into <b>complete bipartite graphs</b>. A snake is a <b>snake-in-the-box</b>, on the <b>hypercube graph</b>. Numbering one-line rules is the <b>Wolfram code</b> of the <b>elementary cellular automata</b>, rule 90 being additive; rules that run backwards are <b>reversible cellular automata</b>, made by the <b>second-order</b> technique, as <b>block cellular automata</b> on the <b>Margolus neighbourhood</b>, or as a <b>lattice gas automaton</b> such as the <b>HPP model</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="9858e6">Tiger Electronics sold Lights Out in 1995. Elwyn Berlekamp built his switching board at Bell Labs in the 1960s; Peter Fishburn and Neil Sloane studied the ten by ten board in 1989, and Jordan Carlson and Daniel Stolarski settled it at 35 in 2004. E.S.R., Inc. made the Think-a-Dot in 1965. Gustav Kirchhoff counted independent loops for electric circuits in 1847, and Saunders Mac Lane gave his criterion in 1937. Ronald Fisher proved his bound for designs in 1940; Berlekamp counted the clubs of Eventown in 1969. Ronald Graham and Henry Pollak proved the two-team bound in 1971 for telephone switching, and Helge Tverberg gave the short proof used here in 1982. William Kautz introduced snakes in 1958 for codes on dials; Patric Östergård and Ville Pettersson showed 98 is the longest on the 8-cube in 2014. Stephen Wolfram numbered the one-line rules in 1983. Gustav Hedlund studied rules that run backwards in 1969, Edward Fredkin the second-order rules, Norman Margolus the blocks in 1984, and Jean Hardy, Yves Pomeau and Olivier de Pazzis the gas in 1973.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>43·crypt2 · How Does a Computer Do Clock Sums on Huge Numbers?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r43comp3.html">← 43·comp3 how do many transmitters share one channel?</a><a href="r43crypt3.html">next: 43·crypt3 why must number-clock keys be made with care? →</a></p>
+  <div class="tags"><span class="tag vcls">keys and key exchange</span><span class="tag crypt">43·crypt2 · cryptography</span></div>
+  <h1>How Does a Computer Do Clock Sums on Huge Numbers?</h1>
+  <p data-pid="f862a5">How does a computer do clock sums on huge numbers? A phone that signs a message with 43o’s lock raises a number of six hundred digits to a power of six hundred digits on a clock of six hundred digits. 43n’s square-and-multiply needs a few thousand products, and after each one a remainder on dividing by the clock’s size; long division is the slowest thing a chip does. This page multiplies long numbers by three half-size products, takes remainders by dropping digits in place of dividing, finds an undo on a clock and a gcd with halving and subtracting alone, runs the long gcd on leading digits, and reads a fraction back from its hour on a clock.</p>
+  <p class="gesture" data-pid="394217">Trade the hard step for easy ones. Dividing by n is hard, dividing by a round number is dropping digits, so add a multiple of n that makes the number round, or keep a round-number copy of one over n. Dividing by 2 is a shift, so halve where the gcd algorithm divided. Long numbers are slow, so steer the long work with their leading digits. And when the answer is a fraction, find its hour first and read the fraction back at the end.</p>
+</header>
+
+<section class="class step" data-step="43crypt21">
+  <h2 class="sthead"><span class="stno">43crypt21</span>Three Half-Size Products on Limbs</h2>
+  <p data-pid="5c3ebf">Sarah’s phone holds a lock’s numbers of 2048 bits as 40comp51’s limbs: 32 limbs of 64 bits each. Schoolbook multiplying costs 32 × 32 = 1024 limb products. 22l2 cut each number into halves and used three half-size products in place of four.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 1234 times 5678 in limbs of base 100">
+xu = 12 \times 56 = 672,\ \ yv = 34 \times 78 = 2652 @@ the top and bottom halves
+(x + y)(u + v) = 46 \times 134 = 6164 @@ the third product
+6164 - 672 - 2652 = 2840 @@ the middle, by subtracting
+\htmlClass{new}{672 \cdot 100^2 + 2840 \cdot 100 + 2652 = 7\,006\,652} @@ as 40comp51 found by four
+  </pre>
+  <p data-pid="018d00">What is new on limbs is the cost of the adding. The sums x + y and u + v may carry into one more limb, and the subtractions and the carries take time of their own, proportional to the length. For a few limbs, four products and no extra adding are quicker; so a program splits in halves only while the pieces are longer than a set number of limbs, and multiplies schoolbook below it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 32 limbs">
+32^2 = 1024 @@ schoolbook limb products
+3^5 = 243 @@ split all the way down
+\htmlClass{new}{3^3 \times 4^2 = 432} @@ split to pieces of four limbs, then schoolbook
+  </pre>
+  <p data-pid="69597c">Split-limb technique: <b>multiply long numbers held as limbs by cutting each into halves and finding the top product, the bottom product and the product of the two sums, whose difference from the other two is the middle; repeat while the pieces are longer than a set number of limbs and multiply schoolbook below it, where the extra adding and carrying cost more than the product saved.</b> The split uses three pieces for every four by 22l2’s master technique, and a whole power on a clock uses it in every one of its products.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·crypt2.1.1</span><span class="ph understand">understand</span>How do three half-size products replace four, and why does a program stop splitting below some length?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43crypt22">
+  <h2 class="sthead"><span class="stno">43crypt22</span>Dividing by a Round Number in Place of n</h2>
+  <p data-pid="c1bbe3">After each product, square-and-multiply needs the remainder on dividing by n. Evita works by hand on the clock of 97 with the round number R = 100, which shares nothing with 97. She cannot divide by 97 cheaply, but dividing by 100 is dropping two digits. So to a product T she adds the multiple of 97 that makes it end in 00, then drops the 00.</p>
+  <p data-pid="1b0b30">The multiple is m = T · n′ on the clock of R, where n′ is minus the undo of n there: then T + mn ends in 00, since mn ≡ −T. The result is T over R on the clock of n, not T. So Evita keeps every number in its <i>round form</i>, from here on a times R on the clock of n: the round forms of a and b give a product whose reduction is the round form of ab.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 45 times 76 on the clock of 97">
+97^{-1} \equiv 33 \pmod{100},\ \ n^\prime = 67 @@ found below
+45 \to 38,\ \ 76 \to 34 @@ round forms: times 100 on the clock of 97
+T = 38 \times 34 = 1292,\ \ m \equiv 92 \times 67 \equiv 64 @@ only the last two digits
+1292 + 64 \times 97 = 7500 \to 75 @@ ends in 00: drop it
+\htmlClass{new}{75 \to 25 = 45 \times 76 \bmod 97} @@ reduce once more to leave the form
+  </pre>
+  <p data-pid="1238bb">Since T is below n² and m is below R, T + mn is below 2nR, so the result is below 2n and at most one subtraction of n finishes. The undo of n on the clock of R comes from 39comp13’s reciprocal that doubles its places, x(2 − nx), started from an undo of the last digit, as 43k3 lifts a root to higher powers.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the undo of 97 on the clock of 100">
+97 \equiv 7,\ \ 7 \times 3 = 21 \equiv 1 \pmod{10} @@ one digit
+3\,(2 - 97 \times 3) = -867 \equiv 33 \pmod{100} @@ two digits
+\htmlClass{new}{97 \times 33 = 3201 \equiv 1} @@ 
+  </pre>
+  <p data-pid="0e5cba">Round-number technique: <b>to reduce on the clock of n with R a round number sharing nothing with n and larger than n, add to T the multiple m of n with m ≡ −T/n on the clock of R, so the sum is a multiple of R, and drop R; the result is T/R on the clock of n, below 2n, and keeping every number as a times R makes every product come out in the same form, with one division to enter and one reduction to leave.</b> On a chip R is a power of 2 and dropping it is a shift, so n must be odd, as every lock’s clock is.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·crypt2.2.1</span><span class="ph understand">understand</span>How does adding a multiple of n turn a remainder on the clock of n into dropping digits, and why must the numbers be kept in round form?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43crypt23">
+  <h2 class="sthead"><span class="stno">43crypt23</span>A Stored Reciprocal in Place of Division</h2>
+  <p data-pid="5694ba">Claire’s program reduces many products on one clock of 97. Once, at the start, it divides a round number by 97 and keeps the quotient, a copy of one over 97 scaled up. After that, each quotient is guessed by one product and dropping digits, and the remainder costs one more product and a subtraction.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 3420 on the clock of 97">
+\mu = \lfloor 10^4 / 97 \rfloor = 103 @@ once, at the start
+q = \lfloor 3420 \times 103 / 10^4 \rfloor = \lfloor 35.226 \rfloor = 35 @@ drop four digits
+\htmlClass{new}{3420 - 35 \times 97 = 25} @@ the remainder, no subtraction needed
+  </pre>
+  <p data-pid="88ce50">The guess is never too large, because μ is at most 10⁴/n. It is short by little, because μ misses 10⁴/n by less than 1, and x is below 10⁴.</p>
+  <pre class="lines" data-k="ember" data-label="why the guess is close">
+\mu \gt \tfrac{B}{n} - 1,\ \ x \lt n^2 \le B @@ B the round number
+\tfrac{x\mu}{B} \gt \tfrac{x}{n} - \tfrac{x}{B} \gt \tfrac{x}{n} - 1 @@ 
+\htmlClass{new}{q \gt \tfrac{x}{n} - 2,\ \text{so } q \ge \lfloor x/n \rfloor - 1} @@ at most one subtraction
+  </pre>
+  <p data-pid="2fc340">Stored-reciprocal technique: <b>to reduce many numbers below n² on the clock of n, keep μ = ⌊B/n⌋ for a round number B at least n²; guess each quotient as ⌊xμ/B⌋ by one product and dropping digits, subtract that many n, and subtract n once more if the rest is still n or more.</b> Unlike the round-number technique it gives the true remainder, with no round form to enter or leave; real versions drop the low digits of x first as well, and may then be two short.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·crypt2.3.1</span><span class="ph understand">understand</span>How does a stored scaled copy of one over n give a quotient by multiplying, and why is the guess never more than a little short?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43crypt24">
+  <h2 class="sthead"><span class="stno">43crypt24</span>An Undo by Halving and Subtracting</h2>
+  <p data-pid="ecf7f4">Joy’s small chip must find the undo of 5 on the clock of 23 and can only shift, test the last bit and subtract. 39comp13’s halving gcd (39comp1310) finds gcd(5, 23) that way. To get the undo too, she keeps beside each number v an hour x with v ≡ 5x, and does to x whatever she does to v.</p>
+  <p data-pid="72286d">Subtracting is easy: two such pairs subtract to a third. Halving v needs half of x on the clock of 23. If x is even it is x/2; if x is odd, x + 23 is even and the same hour, so it is (x + 23)/2. From here on, that is <i>halving on an odd clock</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the undo of 5 on the clock of 23">
+(5, 1),\ (23, 0) @@ v and x, with v ≡ 5x
+23 - 5 = 18:\ \ 0 - 1 \equiv 22 @@ subtract
+18 \to 9:\ \ 22 \to 11 @@ halve
+9 - 5 = 4:\ \ 11 - 1 = 10 @@ subtract
+4 \to 2 \to 1:\ \ 10 \to 5 \to \tfrac{5 + 23}{2} = 14 @@ halve twice
+\htmlClass{new}{5 \times 14 = 70 = 3 \times 23 + 1} @@ the undo is 14
+  </pre>
+  <p data-pid="af1ebe">Halving-undo technique: <b>to find the undo of a on an odd clock n by shifts, tests of the last bit and subtractions, run the halving gcd on a and n while keeping beside each number v an hour x with v ≡ ax; subtract the hours when the numbers are subtracted, and halve the hour on the odd clock, as x/2 or (x + n)/2, when the number is halved; when a number reaches 1, its hour is the undo.</b> No step divides, and like the halving gcd it ends within about 2 log₂ an steps.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·crypt2.4.1</span><span class="ph understand">understand</span>How is an undo found on an odd clock with only halving and subtracting, and why may an odd hour be halved there?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43crypt25">
+  <h2 class="sthead"><span class="stno">43crypt25</span>Leading Digits Steer the Long gcd</h2>
+  <p data-pid="a87c6e">Randy runs the gcd algorithm on two numbers of hundreds of digits. Most of its quotients are small, often 1, and each round costs a long multiply and subtract. Here are numbers of seven digits, to watch: a = 8 051 291 and b = 5 066 603. Their leading three digits are 805 and 506, so a/b lies between 805/507 and 806/506.</p>
+  <pre class="lines" data-k="ember" data-label="this page: quotients from three digits">
+805/507 \text{ and } 806/506:\ \ 1, 1, 1, 2, \ldots @@ the first quotients of each
+\text{they agree on four, then part} @@ 
+r_2 = a - b,\ \ r_3 = -a + 2b @@ each remainder from the two before
+r_4 = 2a - 3b,\ \ r_5 = -5a + 8b @@ 
+\htmlClass{new}{(902\,773,\ 276\,369)} @@ four rounds by four long products
+  </pre>
+  <p data-pid="111b65">Every number between the two ends starts its staircase (43q1) with the steps the two ends share, so the quotients that agree are the true ones. Four rounds of the long algorithm become a little run on three-digit numbers and one jump of the long pair by the small grid of whole numbers 2, −3, −5, 8.</p>
+  <p data-pid="110962">Leading-digit technique: <b>run the gcd algorithm on the leading digits of a and b, once with the leading part of b rounded up and once with that of a rounded up, keeping the quotients while both runs agree; they are the true quotients, and the long pair jumps those rounds at once by the grid of whole numbers the quotients build, with one word of work in each small round.</b> Then take fresh leading digits and repeat.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·crypt2.5.1</span><span class="ph understand">understand</span>Why are the quotients that agree for both roundings of the leading digits the true quotients, and what is saved by jumping several rounds at once?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43crypt26">
+  <h2 class="sthead"><span class="stno">43crypt26</span>A Fraction From Its Clock Hour</h2>
+  <p data-pid="ef4e40">Mike’s program solves equations whose answers are fractions, and works on a prime clock so that no number grows past one word. Solving 7x ≡ 3 on the clock of 101, it gets the hour 87. Which fraction is it? Run the gcd algorithm on 101 and 87, keeping each remainder as a multiple of 87 (43b2), and stop at the first remainder below √(101/2), about 7.1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 87 on the clock of 101">
+101 = 1 \times 87 + 14:\ \ 14 \equiv -1 \times 87 @@ 
+87 = 6 \times 14 + 3:\ \ 3 \equiv 87 + 6 \times 87 = 7 \times 87 @@ 
+3 \lt 7.1,\ \ 7 \lt 7.1 @@ stop
+\htmlClass{new}{87 \equiv \tfrac{3}{7} \pmod{101}} @@ the fraction read back
+  </pre>
+  <p data-pid="c175fd">Only one fraction with top and bottom below √(m/2) sits at a given hour. If a/b and c/d both do, ad − bc ≡ 0 on the clock of m, and it lies strictly between −m and m, so it is 0 and the fractions are equal. That the stopped run finds it comes from 43q3, held in trust there: u/m lies within 1/(2b²) of a fraction k/b, so k/b is a convergent of u/m.</p>
+  <pre class="lines" data-k="ember" data-label="why one fraction">
+ad \equiv bc \pmod m @@ both are the same hour
+|ad - bc| \lt \tfrac m2 + \tfrac m2 = m @@ tops and bottoms below the root
+\htmlClass{new}{ad = bc} @@ a multiple of m nearer 0 than m
+  </pre>
+  <p data-pid="b6792b">Read-back technique: <b>to recover a fraction a/b from its hour u on the clock of m, run the gcd algorithm on m and u keeping each remainder as a multiple of u, and stop at the first remainder below √(m/2); remainder over multiple is the fraction, and it is the right one whenever the true top and bottom are below √(m/2), so choose m larger than twice their product.</b> Several prime clocks joined by remainders (43c) give a clock as large as needed.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·crypt2.6.1</span><span class="ph understand">understand</span>How is a fraction read back from its hour on a clock, and how large must the clock be for the answer to be the right one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43crypt27">
+  <h2 class="sthead"><span class="stno">43crypt27</span>Moves to Watch Out For</h2>
+  <p data-pid="0aba62">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the reduction of } T \text{ is } T \bmod n\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it is T over R on the clock of n, so numbers are kept in round form (43crypt22)
+R = 100 \text{ for the clock of } 95\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; R must share nothing with n, or the multiple that makes T round may not exist (43crypt22)
+\lfloor x\mu/B \rfloor \text{ is the quotient}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it can be short by one, so the rest may need one more subtraction (43crypt23)
+\text{half of } 5 \text{ on the clock of } 23 \text{ is } 2.5\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; on an odd clock half of an odd hour is the hour plus n, halved (43crypt24)
+\text{keep the leading-digit quotients to the end}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; only while both roundings agree; after that they may be false (43crypt25)
+\text{stop the run at any small remainder}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; stop at the first below the root of half the clock; earlier or later gives a wrong fraction (43crypt26)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·crypt2.7.1</span><span class="ph understand">understand</span>Which move above forgets that a reduction by a round number returns the product over that round number, and how is the round form kept straight?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">43·crypt2.8.1</span><span class="tagq">do</span>Choose an odd clock and a round number sharing nothing with it, find the minus undo by doubling places, and reduce a product by the round-number technique; check by ordinary division.</div>
+  <div class="chq"><span class="chid">43·crypt2.8.2</span><span class="tagq">make</span>Make a whole power on a clock with every product reduced by the round-number technique, entering and leaving the round form once, and count the reductions against square-and-multiply’s count of products.</div>
+  <div class="chq"><span class="chid">43·crypt2.8.3</span><span class="tagq">converse</span>The read-back technique finds the fraction when the clock is large enough. Show the converse fails: on a clock that is too small, find two different fractions with small tops and bottoms at the same hour.</div>
+  <div class="chq"><span class="chid">43·crypt2.8.4</span><span class="tagq">edge</span>The halving undo needs an odd clock. What goes wrong on an even clock, and which hours there have no undo at all?</div>
+  <div class="chq"><span class="chid">43·crypt2.8.5</span><span class="tagq">open</span>Long numbers of n digits can now be multiplied in about n log n steps. Nobody knows whether fewer is possible. Say what a proof that it is not would have to count.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r43comp3.html">← 43·comp3 · how do many transmitters share one channel?</a><a href="r43crypt3.html">43·crypt3 · why must number-clock keys be made with care? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="862644">The three-product split is <b>Karatsuba multiplication</b>; its cousins with more pieces are <b>Toom-Cook</b>, and for very long numbers <b>Schönhage-Strassen</b> and the method of <b>Harvey and van der Hoeven</b>; the set number of limbs is the <b>Karatsuba threshold</b>. Reduction by a round number is <b>Montgomery reduction</b> (<b>REDC</b>), the round form the <b>Montgomery form</b>, and multiplying in it <b>Montgomery modular multiplication</b>; finding the undo on the clock of a power of 2 by doubling places is <b>Newton’s</b> or <b>Hensel’s</b> lifting. The stored reciprocal is <b>Barrett reduction</b>. The halving gcd is the <b>binary GCD</b> or <b>Stein’s algorithm</b>, and the undo by halving the <b>binary extended Euclidean algorithm</b> for the <b>modular multiplicative inverse</b>. Steering by leading digits is <b>Lehmer’s GCD algorithm</b>. Reading a fraction back is <b>rational reconstruction</b>, and the clock’s size bound is its <b>uniqueness</b> condition.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="b63ae6">Anatoly Karatsuba found the split in 1960, against Andrey Kolmogorov’s guess that n² was the least; it was published with Yuri Ofman in 1962. Peter Montgomery published his reduction in 1985, and Paul Barrett his in 1986; Stephen Dussé and Burton Kaliski gave the quick undo on a power of 2 in 1990. Josef Stein published the halving gcd in 1967, though a halving method appears in the Chinese Nine Chapters on the Mathematical Art. Derrick Henry Lehmer gave the leading-digit method in 1938. Paul Wang gave rational reconstruction in 1981. David Harvey and Joris van der Hoeven multiplied in n log n steps in 2019.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

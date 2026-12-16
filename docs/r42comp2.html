@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·comp2 · How Few States Can a Word Machine Have?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42comp14.html">← 42·comp14 how does a robot find a way round obstacles?</a><a href="r42comp3.html">next: 42·comp3 how does a search tree keep its balance? →</a></p>
+  <div class="tags"><span class="tag vcls">theory of computing</span><span class="tag comp">42·comp2 · computing</span></div>
+  <h1>How Few States Can a Word Machine Have?</h1>
+  <p data-pid="ed31fb">How few states can a word machine have? A spelling list of a million words, a check for typing slips, a test that tells two long logs apart and a lost driver who wants one set of directions that works from anywhere all ask for a machine with no memory (12comp5) that is as small as it can be. This page stores shared endings once, finds the fewest states of any such machine and proves that no fewer will do, shows a guessing machine that a choice-free one can only imitate with exponentially many states, builds a machine for every word within a few edits of a given one, tells two words apart with a small count, finds one word that resets every state, and learns a machine by asking questions. It spends 12comp’s machines, 41g’s joined machines and pumping, 39comp61’s letter trees, 39o2’s lining up of two strings, 38logic2’s tracking of a set of states and 42m1’s layers.</p>
+  <p class="gesture" data-pid="f86116">Two states are one state when no word read after them tells them apart. So merge what nothing tells apart, and to prove a machine must be large, find many words that something does tell apart. A machine that may guess is imitated by tracking the set of states it might be in, and that set is where the size can blow up.</p>
+</header>
+
+<section class="class step" data-step="42comp21">
+  <h2 class="sthead"><span class="stno">42comp21</span>Shared Endings Stored Once</h2>
+  <p data-pid="6421ae">Sarah’s word game keeps its word list as a letter tree (39comp61): words that begin alike share their first branches. But words also end alike. In tap, taps, top and tops, the endings after ta and after to are the same: p, then maybe s. From here on, the <i>future</i> of a node is the set of strings that lead from it to the end of a word. Two nodes with the same future can be one node.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four words">
+\text{tree: root},\ t,\ ta,\ tap,\ taps,\ to,\ top,\ tops @@ 8 nodes
+\text{future of } ta = \text{future of } to = \{p,\ ps\} @@ 
+\text{merge } tap \text{ with } top,\ taps \text{ with } tops @@ from the bottom up
+\htmlClass{new}{\text{merge } ta \text{ with } to:\ 5 \text{ nodes}} @@ 
+  </pre>
+  <p data-pid="bca703">Merging is done as the list is built. Add the words in sorted order. Once a word is added, the part of the previous word that the new one does not share will never be entered again, since every later word sorts after both. So merge that part, from its deepest node up, with an equal node already kept in a table of slots (39n4). Two nodes are equal when both end a word or neither does, and their branches go by the same letters to the same nodes; 39comp167 joined splits by the same rule.</p>
+  <p data-pid="20fbda">Shared-ending technique: <b>add words in sorted order to a letter tree, and each time a word is added, merge every node of the part of the last word it does not share, deepest first, with an equal node already kept, equal meaning both end a word or neither does and their branches go by the same letters to the same nodes; the result checks exactly the words, stores every shared beginning and every shared ending once, and no machine without loops that checks them has fewer states.</b> A list of a million words shrinks to a small share of its letter tree, since endings such as s, ed and ing are kept once.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp2.1.1</span><span class="ph understand">understand</span>When may two nodes of a letter tree be merged, and why does adding words in sorted order let them be merged as the list is built?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp22">
+  <h2 class="sthead"><span class="stno">42comp22</span>The Fewest States, and Words That Tell Them Apart</h2>
+  <p data-pid="24f1b5">Jean built 12comp5’s remainder machine for numerals in twos, but by 6, accepting remainders 0 and 3: a multiple of 3. It has six states, and three would do. From here on, a word z <i>tells apart</i> two states when reading z from one ends in an accepting state and from the other does not. States that no word tells apart can be merged.</p>
+  <pre class="lines" data-k="ember" data-label="this page: six states down to three">
+\text{state } r,\ \text{digit } d:\ r \to 2r + d \text{ by } 6 @@ 12comp5
+\{0, 3\},\ \{1, 2, 4, 5\} @@ accepting, or not
+\text{on } 1:\ 1, 4 \to \{0, 3\};\ \ 2, 5 \to \text{the rest} @@ split the second group
+\{0, 3\},\ \{1, 4\},\ \{2, 5\} @@ no letter splits these
+\htmlClass{new}{3 \text{ states: the remainders by } 3} @@ 
+  </pre>
+  <p data-pid="f2e1ea">The groups only ever split, and a split is forced by a word, so states left together are never told apart. To show three is the least, take the numerals 0, 1 and 10, for zero, one and two. Each pair is told apart by some word read after it: 0 is accepted as it stands, 1 needs a 1 after it to make three, and 10 needs a 1 after it to make five, which is no multiple of 3. Any machine with fewer than three states ends two of them in one state (8·cb5), and from there every word after them is read alike: a contradiction.</p>
+  <p data-pid="3a90ad">Telling-word technique: <b>split a machine’s states into accepting and not, then split any group two of whose states go on some letter into different groups, until nothing splits; each group is one state of the smallest machine for the same set of words; and if k words are told apart in pairs by words read after them, every machine with no memory for that set has at least k states.</b> 12comp7’s wall for aⁿbⁿ is the endless case: the words aⁱ are all told apart.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp2.2.1</span><span class="ph understand">understand</span>How are the states of a machine merged until it is smallest, and how do words that tell each other apart prove that no smaller machine exists?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp23">
+  <h2 class="sthead"><span class="stno">42comp23</span>A Guessing Machine Is Small, Its Copy Is Not</h2>
+  <p data-pid="9b0471">Randy checks a log written in the letters a and b for the rule “the fourth letter from the end is an a”. From here on, a <i>guessing machine</i> may have several next states for a letter; it accepts a word when some run of it ends in an accepting state. A guessing machine for Randy’s rule waits, guesses that this a is the one, then counts three more letters and must be at the end: five states.</p>
+  <p data-pid="b5cf14">38logic2 imitated a guessing machine by tracking the set of states it might be in. That set is a state of a choice-free machine, which can have as many states as there are sets. For Randy’s rule no choice-free machine does better. Take two different words u and v of four letters; they differ at some place i, where u has a and v has b. Read any i − 1 more letters after each, and that place is fourth from the end, so one is accepted and the other not.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the copy must be large">
+\text{guess, then count } n - 1:\ n + 1 \text{ states} @@ the n-th letter from the end is a
+u \ne v,\ \text{length } n,\ \text{differ at place } i @@ 
+\text{read } i - 1 \text{ letters more after each} @@ the place is now n-th from the end
+\text{one accepted, one not} @@ told apart
+\htmlClass{new}{2^n \text{ words told apart}:\ \ge 2^n \text{ states}} @@ footing 2
+  </pre>
+  <p data-pid="45cf86">Other kinds of machine sit between. A machine that may move its reading head back as well as forward checks only patterns, but may need far fewer states; whether a guessing two-way machine can always be copied by a choice-free two-way one with only a power more states is not known. A machine whose states may demand that every run accept, not just some, can blow up twice: 2 to the power 2ⁿ. And finding the smallest guessing machine for a pattern is among the hardest questions that need only room a power of the input (41h5).</p>
+  <p data-pid="e4cf22">Blow-up technique: <b>a guessing machine with q states is copied by a choice-free machine whose states are the sets of its states, at most 2^q of them; for the words whose n-th letter from the end is a fixed letter, a guessing machine needs only n + 1 states, but the 2ⁿ words of length n are told apart in pairs, so every choice-free machine for them has at least 2ⁿ states and the blow-up cannot be avoided.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp2.3.1</span><span class="ph understand">understand</span>How is a guessing machine copied by a choice-free one, and how do words that tell each other apart show that the copy must sometimes be exponentially larger?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp24">
+  <h2 class="sthead"><span class="stno">42comp24</span>A Machine for Every Near Miss</h2>
+  <p data-pid="8b048f">Claire’s phone offers a word from its list when she types cta. It looks for every listed word within one edit of what she typed: one letter added, dropped or changed. 39o2 measured the edits between two strings with a table, but running that table against every word of a long list is slow. So the phone builds, from the typed word, one guessing machine that accepts every word within k edits of it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the near-word machine for w, n letters">
+\text{state } (i, e):\ i \text{ letters of } w \text{ used},\ e \text{ edits} @@ (n + 1)(k + 1) states
+\text{letter} = w_{i+1}:\ (i, e) \to (i + 1, e) @@ a match
+\text{any letter}:\ (i, e + 1) \text{ or } (i + 1, e + 1) @@ one added, or one changed
+\text{no letter read}:\ (i, e) \to (i + 1, e + 1) @@ one of w dropped
+\htmlClass{new}{\text{accept when } n - i \le k - e} @@ drop the rest of w
+  </pre>
+  <p data-pid="070707">The set of states it might be in, after reading a beginning, is a column of 39o2’s table cut off at k edits. Walk the word list, kept as the shared-ending machine of footing 1, and this machine together, letter by letter, as 41g1’s joined machines run side by side. When the set of states goes empty, no word below that branch is within k edits, and the whole branch is skipped.</p>
+  <p data-pid="bba2e9">Near-word technique: <b>from a word w of n letters and a number of edits k, build the guessing machine whose states are pairs of letters of w used and edits spent, moving on a match without an edit and on an added, dropped or changed letter with one; it accepts exactly the words within k edits of w, and walking it beside a word list kept as a machine skips every branch where its set of states goes empty, so only branches within k edits of some beginning are read.</b> For a fixed k its choice-free copy has a number of states that grows only in proportion to n.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp2.4.1</span><span class="ph understand">understand</span>What do the states of a machine that accepts every word within a few edits of a given word record, and how does walking it beside a word list save work?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp25">
+  <h2 class="sthead"><span class="stno">42comp25</span>Telling Two Words Apart With a Count</h2>
+  <p data-pid="8d1244">Terry has two long words of one letter, a written 100 times and a written 112 times. What is the smallest machine that accepts one and not the other? A machine counting the length by its remainder by 5 does it: 100 leaves 0 and 112 leaves 2. Can four states do it? No.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a hundred against a hundred and twelve">
+d = 112 - 100 = 12 @@ the difference
+12 \text{ is a multiple of } 1, 2, 3, 4 @@ 
+4 \text{ states on one letter: a loop of length } c \le 4 @@ pigeonhole (8·cb5)
+\text{past the loop, lengths } c \text{ apart end alike} @@ 
+\htmlClass{new}{5 \text{ states}:\ 100 \to 0,\ 112 \to 2} @@ remainders by 5
+  </pre>
+  <p data-pid="3a1b49">A machine with q states reading one letter over and over repeats a state within q letters, and from then on goes round a loop of at most q states. Two words longer than that whose lengths differ by a multiple of the loop end in one state. So when the difference is a multiple of every number up to q, more than q states are needed. In general a difference d has fewer than log₂ d + 1 prime factors, each at least 2, so some small prime does not divide it, and counting the length by that prime tells the words apart.</p>
+  <p data-pid="0d4287">Words of the same length need another count: the a’s, or the a’s in places of one remainder, by a number that does not divide the difference. Two words of length n can always be told apart by a machine much smaller than n, but how small is not settled: the best machines known grow about as the cube root of n, and the best proof that more is needed gives only about log n.</p>
+  <p data-pid="b986d7">Separating technique: <b>to tell two words apart with a small machine, count something by its remainder: when the lengths differ by d, count the length by any number that does not divide d; when they agree, count the letters of one kind, or those in places of one remainder, by a number that does not divide their difference; a machine reading one letter repeats a state and then loops, so one-letter words whose lengths differ by a multiple of every number up to q, both past the loop, need more than q states.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp2.5.1</span><span class="ph understand">understand</span>How does counting by a remainder tell two words apart, and why can no small machine tell apart one-letter words whose lengths differ by a multiple of every small number?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp26">
+  <h2 class="sthead"><span class="stno">42comp26</span>One Word That Resets Every State</h2>
+  <p data-pid="d43e9f">Mike’s dial has four positions, 0 to 3, and a broken display. Button a turns it one place round. Button b moves position 0 to position 1 and leaves the others where they are. He presses b, a, a, a, b, a, a, a, b, and the dial is at 1 wherever it began. From here on, a <i>resetting word</i> of a machine is a word that sends every state to one and the same state.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the set of places the dial might be in">
+\{0, 1, 2, 3\} \xrightarrow{b} \{1, 2, 3\} @@ b merges 0 into 1
+\xrightarrow{aaa} \{0, 1, 2\} \xrightarrow{b} \{1, 2\} @@ 
+\xrightarrow{aaa} \{0, 1\} \xrightarrow{b} \{1\} @@ 
+\htmlClass{new}{9 \text{ letters, and none shorter works}} @@ checked by 42m1 over the sets
+  </pre>
+  <p data-pid="3cb38f">A machine has a resetting word exactly when every pair of states can be sent to one state by some word. One way is plain: a resetting word does it to every pair. The other way: while more than one state is possible, pick two, find a shortest word that merges them by walking in layers over pairs of states (42m1), and read it; the set loses at least one state each time. With n states a pair needs a word of at most about n²/2 letters, so the whole is at most about n³/2. Mike’s dial, with n = 4, needs (n − 1)² letters, and machines of this kind need (n − 1)² for every n.</p>
+  <p data-pid="5cfc0c">The same question was asked of road maps. A town has one-way roads, two leaving every corner, every corner reachable from every other, and the lengths of its round trips sharing no common factor above 1. Can the two roads at each corner be coloured red and blue so that one list of colours brings a driver to the same corner from anywhere? Yes, for every such map; that was shown in 2007 and is held here in trust.</p>
+  <p data-pid="d44ce6">Reset technique: <b>a machine has a word that sends every state to one state exactly when every pair of its states can be merged by some word; then merge any two states still possible by a shortest word found by searching the pairs of states in layers, read it, and repeat, losing a state each time; this finds a resetting word of at most about the cube of the number of states over two, while some machines need the square of one less than their number of states.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp2.6.1</span><span class="ph understand">understand</span>When does a machine have one word that sends every state to one state, and how is such a word built a pair at a time?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp27">
+  <h2 class="sthead"><span class="stno">42comp27</span>Guessing From Examples Alone</h2>
+  <p data-pid="d8ee0c">Evita is shown, one at a time and without end, words that a hidden machine accepts, and never any that it rejects. After each word she names a guess. She succeeds if, from some point on, her guess never changes and is right. From here on, to <i>learn from examples alone</i> is to succeed in this game for every language in a family and every order the words may come in, so long as every word of the language comes some time.</p>
+  <p data-pid="f999b3">No one can learn every pattern this way. Say the family holds every finite set of words and one endless one, L. Show a few words of L over and over: they make a finite language, so the learner must at some point guess exactly them. Now show more of L until the learner guesses L, which it must, or it would fail on a showing of L that begins this way. Then repeat the new finite set until it guesses that. Each round is a correct showing of a finite language, so the learner must change its mind each round, and the whole run, which shows every word of L, makes it change its mind without end.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the trap for the learner">
+F_1 \text{ shown over and over: it must guess } F_1 @@ a finite language
+\text{more of } L \text{ shown: it must guess } L @@ 
+F_2 = \text{all shown so far, repeated: guess } F_2 @@ 
+\htmlClass{new}{\text{every word of } L \text{ shown, the guess never settles}} @@ 
+  </pre>
+  <p data-pid="9fa8ad">Examples-alone technique: <b>a learner shown only accepted words, who must settle on a right guess for every language of a family whatever order the words come in, cannot do it for any family that holds every finite language and one endless one, since a showing of the endless one can be built that looks finite again and again; so patterns cannot be learned from accepted words alone, though they can be when rejected words are shown too, by guessing the first machine in a list that agrees with everything shown so far.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp2.7.1</span><span class="ph understand">understand</span>Why can no learner shown only accepted words settle on every pattern, and what changes when rejected words are shown as well?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp28">
+  <h2 class="sthead"><span class="stno">42comp28</span>Learning a Machine by Asking</h2>
+  <p data-pid="03ad5e">Joy’s door lock accepts some codes and refuses others, and she wants its machine. She may ask two kinds of question: is this word accepted, and is this machine the right one, to which a no comes with a word on which they differ. She keeps a table: a row for each beginning she has tried, a column for each ending, and in each cell whether the beginning followed by the ending is accepted.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one round of the table">
+\text{cell } (s, e):\ \text{is } se \text{ accepted?} @@ a question of the first kind
+\text{rows alike across every column: one state} @@ endings tell rows apart (footing 2)
+\text{each row with one more letter matches a row} @@ else add it as a new state
+\text{build the machine; ask “is this it?”} @@ a question of the second kind
+\htmlClass{new}{\text{no: add the word’s beginnings and endings}} @@ the table grows
+  </pre>
+  <p data-pid="4a50a0">The endings are telling words, so rows that differ are surely different states of the smallest machine, and the number of different rows can never pass its number of states n. Each wrong guess brings a word that adds at least one new different row. So at most n wrong guesses come before the right machine, and the questions of the first kind number about a power of n and of the longest word returned.</p>
+  <p data-pid="881d4c">Asking technique: <b>keep a table whose rows are beginnings, whose columns are endings, and whose cells say whether each beginning followed by each ending is accepted; make each different row a state, add rows until every row with one letter more matches a row, build the machine and ask whether it is right; a wrong answer’s word adds a new different row, so the smallest machine with n states is found after at most n wrong guesses and a number of questions that grows only as a power of n and of the words returned.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp2.8.1</span><span class="ph understand">understand</span>What does each row and column of the learner’s table stand for, and why can the learner make only as many wrong guesses as the machine has states?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42comp29">
+  <h2 class="sthead"><span class="stno">42comp29</span>Moves to Watch Out For</h2>
+  <p data-pid="540bbf">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{both accept, so merge the two states}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; they must agree after every word read from them, not only the empty one (42comp22)
+\text{add the words in any order, merging as you go}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; merge only the part no later word enters; sorted order fixes it (42comp21)
+\text{copy a guessing machine by following one guess}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; track the whole set of states it might be in (42comp23)
+\text{every state can reach one state, so a reset exists}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; every pair of states must be merged by one word (42comp26)
+\text{shown enough accepted words, a learner settles}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; not for every finite language and one endless one (42comp27)
+\text{four states fail, so the words are alike}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a few more states, counting by another remainder, may tell them apart (42comp25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·comp2.9.1</span><span class="ph understand">understand</span>Which move above merges two states on the evidence of a single word, and what must be checked instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·comp2.10.1</span><span class="tagq">do</span>Choose a short list of words that share endings, build its shared-ending machine in sorted order, and count the states saved against the letter tree.</div>
+  <div class="chq"><span class="chid">42·comp2.10.2</span><span class="tagq">make</span>Make a guessing machine for a rule about the last few letters of a word, copy it by sets of states, and prove by telling words that no smaller choice-free machine exists.</div>
+  <div class="chq"><span class="chid">42·comp2.10.3</span><span class="tagq">converse</span>A resetting word merges every pair of states. Decide whether a machine in which every pair of states can be merged must have one word that merges all of them, and give the reason in your own words.</div>
+  <div class="chq"><span class="chid">42·comp2.10.4</span><span class="tagq">edge</span>Say what the near-word machine becomes when no edits are allowed, and when the number of edits allowed is at least the length of the word.</div>
+  <div class="chq"><span class="chid">42·comp2.10.5</span><span class="tagq">open</span>Nobody knows whether every machine with a resetting word has one no longer than the square of one less than its number of states. Test the claim on small machines of your own, and say what a counterexample would have to look like.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42comp14.html">← 42·comp14 · how does a robot find a way round obstacles?</a><a href="r42comp3.html">42·comp3 · how does a search tree keep its balance? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="21422c">The shared-ending machine is the <b>deterministic acyclic finite state automaton</b> (DAFSA), also the <b>minimal acyclic automaton</b> or <b>directed acyclic word graph</b>, built by <b>incremental construction</b> from a sorted list. A node’s future is its <b>right language</b>. Splitting groups is <b>DFA minimization</b> by <b>partition refinement</b>; telling words are <b>distinguishing words</b> or <b>separating suffixes</b>, and counting them is the <b>Myhill-Nerode</b> method. A guessing machine is a <b>nondeterministic finite automaton</b> (NFA), its copy by sets the <b>powerset</b> or <b>subset construction</b>, and the study of sizes is <b>state complexity</b>; the two-way machine is the <b>two-way finite automaton</b>, the every-run kind the <b>alternating finite automaton</b>, the at-most-one-run kind the <b>unambiguous finite automaton</b>, and finding the smallest guessing machine is <b>NFA minimization</b>, which is <b>PSPACE-complete</b>. The near-word machine is the <b>Levenshtein automaton</b>, and edits counted this way the <b>Levenshtein distance</b>. Telling two words apart is the <b>separating words problem</b>. A resetting word is a <b>synchronizing word</b> or <b>reset sequence</b>, the dial is the <b>Černý automaton</b>, and the coloured roads are the <b>road coloring</b> question. Learning from examples alone is <b>language identification in the limit</b>, accepted words alone a <b>positive presentation</b> or <b>text</b>; learning by asking is <b>query learning</b> with <b>membership</b> and <b>equivalence queries</b>, and the table method is <b>L*</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="f4a724">Edward Moore gave splitting by groups in 1956; John Myhill in 1957 and Anil Nerode in 1958 gave the count of words told apart; John Hopcroft made splitting fast in 1971. Michael Rabin and Dana Scott introduced guessing machines and their copy by sets in 1959; Albert Meyer and Michael Fischer, and F. R. Moore, gave examples of the full blow-up in 1971. William Sakoda and Michael Sipser posed the two-way question in 1978, and Tao Jiang and B. Ravikumar showed in 1993 how hard the smallest guessing machine is. Jan Daciuk, Stoyan Mihov, Bruce Watson and Richard Watson published the sorted-list construction in 2000. Vladimir Levenshtein defined the edit distance in 1965, and Klaus Schulz and Stoyan Mihov built its machine in 2002. Pavel Goralčík and Václav Koubek posed the separating words problem in 1986; John Michael Robson improved the bound in 1989, and Zachary Chase brought it to about the cube root in 2021. Ján Černý gave his machines in 1964 and asked about the square. Roy Adler and Benjamin Weiss posed the road question about 1970, with L. Wayne Goodwyn in 1977, and Avraham Trahtman answered it in 2007. E. Mark Gold set out learning in the limit in 1967, and Dana Angluin the table method in 1987.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>44·crypt3 · How Is a Modern Block Cipher Built From a Finite Field?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r44comp3.html">← 44·comp3 how are stronger error-correcting codes built?</a><a href="r44crypt4.html">next: 44·crypt4 can a row of switches make an endless key? →</a></p>
+  <div class="tags"><span class="tag vcls">modern ciphers</span><span class="tag crypt">44·crypt3 · cryptography</span></div>
+  <h1>How Is a Modern Block Cipher Built From a Finite Field?</h1>
+  <p data-pid="020db2">How is a modern block cipher built from a finite field? 20crypt2 built ciphers from half-swap rounds and 20crypt3 opened their tables. The cipher made a standard in 2001 is built another way: every round swaps each byte through one table, then spreads the bytes, and both steps are arithmetic in the field of 256 members (44g2). This page multiplies in that field by tables of powers, builds the byte table from the field’s reciprocal, spreads with a grid over the field, tags messages by a polynomial over a field of 2¹²⁸ members, and ties each block of a disk to its place. Then it reads three kinds of analysis as the design rules they force: high degree, rounds well past every pattern that survives, and rounds and keys that never look alike.</p>
+  <p class="gesture" data-pid="89037f">Build from parts whose worst case can be counted: a table whose best difference and best lean are known, a spreading grid that touches many bytes, a field where every step undoes. Then for each kind of analysis ask how many rounds it reaches, and stack more rounds than that, with constants that make no two rounds alike.</p>
+</header>
+
+<section class="class step" data-step="44crypt31">
+  <h2 class="sthead"><span class="stno">44crypt31</span>Multiplying by a Table of Powers</h2>
+  <p data-pid="729f4f">Evita writes byte arithmetic for a small chip with no multiply instruction. A byte is a polynomial over ℤ/2 of degree below 8, its bits the coefficients, kept on the clock of m = x⁸ + x⁴ + x³ + x + 1. That m cannot be split, so the bytes form a field of 256 members (44g2). Adding is ⊕. Multiplying by shifts and ⊕ takes eight steps; she wants one look-up.</p>
+  <p data-pid="dcebff">Some member reaches every member but 0 by its powers (44g4). The byte x, written 02 in sixteens, does not: its powers come back to 1 after 51 steps. The byte x + 1, written 03, reaches all 255. From here on, a <i>log table</i> lists, for each member other than 0, the power of 03 that gives it, and an <i>antilog table</i> lists the powers.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one product by tables">
+\log 57 = 98,\ \ \log 83 = 80 @@ in sixteens; from the log table
+98 + 80 = 178 @@ on the clock of 255 (43r1)
+\htmlClass{new}{57 \cdot 83 = \text{antilog } 178 = \text{C1}} @@ one add, three look-ups
+a^{-1} = \text{antilog}(255 - \log a) @@ the reciprocal
+  </pre>
+  <p data-pid="eea395">Power-table technique: <b>pick a member g of a finite field that reaches every member other than 0, tabulate its powers and their logs, then multiply by adding logs on the clock of q − 1 and divide by taking them away; to add while staying in logs, keep one more table Z with 1 + gⁿ = g to the Z(n), since gⁱ + gʲ = gⁱ(1 + g to the j − i).</b> Here Z(1) = 25, because 1 + 03 = 02, the 25th power of 03.</p>
+  <p data-pid="9fa77c">A table looked up at a secret byte leaks: the look-up is faster when the entry sits in the fast memory of 39comp, so timing reveals which entry was read (39crypt). So a designer writes the cipher’s field arithmetic either without tables indexed by secrets, or as fixed sequences of shifts and ⊕ that take the same time for every byte (39crypt5).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·crypt3.1.1</span><span class="ph understand">understand</span>How do a table of powers and a table of logs turn multiplying in a finite field into adding, and why must a cipher’s secret bytes not choose which entry is read?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44crypt32">
+  <h2 class="sthead"><span class="stno">44crypt32</span>A Table Built From the Reciprocal</h2>
+  <p data-pid="84df08">Each round of the 2001 cipher passes every byte of the block through one fixed table of 256 entries. The table is not a list chosen at random: it is the field’s reciprocal, with 0 sent to 0, followed by a fixed straight map of the 8 bits over ℤ/2 and an added constant 63.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one entry">
+53^{-1} = \text{CA} @@ 53 · CA = 1 in the field
+\text{CA} \mapsto \text{ED} @@ the straight map, then + 63
+\htmlClass{new}{S(53) = \text{ED},\ \ S(00) = 63} @@ 0 has no reciprocal; it stays 0
+  </pre>
+  <p data-pid="a1c68a">Each property the designers wanted answers one kind of analysis. For any change of input and any change of output, at most 4 of the 256 inputs carry the one into the other: a change passes with chance at most 1/64 (20crypt24). Every ⊕ of input and output bits holds with a lean of at most 1/16 (30crypt22). Each output bit, written as 44l4’s polynomial in the 8 input bits, has degree 7, the most a shuffle of 8 bits allows. The straight map hides the field’s neat algebra, which the reciprocal alone would carry from round to round.</p>
+  <p data-pid="add545">Reciprocal-table technique: <b>build a cipher’s byte table from the field’s reciprocal, then a fixed straight map of the bits and an added constant; every change then passes with chance at most 4 in 256, every ⊕ of bits leans by at most 1/16, every output bit has the top degree, and the table is undone by undoing the straight map and taking the reciprocal again.</b> The reciprocal is its own undo, so the way back needs only the straight map’s undo.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·crypt3.2.1</span><span class="ph understand">understand</span>Which properties does a byte table built from the field’s reciprocal give, and which kind of analysis does each one answer?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44crypt33">
+  <h2 class="sthead"><span class="stno">44crypt33</span>Rows Shifted, Columns Mixed</h2>
+  <p data-pid="ee5ad3">The 2001 cipher writes its block of 16 bytes as a 4 by 4 grid, filled column by column. One round has four steps: every byte through the table; row i shifted i places to the left; each column multiplied by a fixed grid M over the field; the round key added by ⊕. A key of 128 bits runs 10 rounds, the last without the mixing.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one column mixed">
+M = \begin{pmatrix} 02&03&01&01\\ 01&02&03&01\\ 01&01&02&03\\ 03&01&01&02 \end{pmatrix} @@ each row the last turned by one
+M\,(\text{DB}, 13, 53, 45) = (\text{8E}, \text{4D}, \text{A1}, \text{BC}) @@ products in the field, added by ⊕
+M^{-1}:\ \text{rows } 0\text{E}, 0\text{B}, 0\text{D}, 09 \text{ turned} @@ the way back
+\htmlClass{new}{M^{-1}(\text{8E}, \text{4D}, \text{A1}, \text{BC}) = (\text{DB}, 13, 53, 45)} @@ 
+  </pre>
+  <p data-pid="1c662a">The grid M has a spreading property: a column whose input and output differ in a bytes and b bytes, not both none, always has a + b at least 5. So one changed byte changes the whole column, and the row shift sends the four bytes of one column into four different columns in the next round. Tracking only which bytes carry a change, not what the change is, shows that any four rounds force at least 25 tables to carry one. At 1/64 each, a tracked change survives four rounds with chance at most 2⁻¹⁵⁰, below one in 2¹²⁸.</p>
+  <p data-pid="ed5801">Substitute-and-spread technique: <b>build a round from one byte table applied to every byte, a fixed shift of the rows, a mixing grid over the field on each column, and the round key added; undo it by undoing each step in reverse order (20crypt23); choose the grid so that every column’s changes in and out touch at least five bytes together, so that every tracked change must pass many tables.</b> Unlike the half-swap round, every bit is changed in every round, so the table and the grid must both be undoable.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·crypt3.3.1</span><span class="ph understand">understand</span>How is one round built from a table, a shift and a mixing grid, how is it undone, and why does the mixing grid force a change through many tables?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44crypt34">
+  <h2 class="sthead"><span class="stno">44crypt34</span>Counting With a Field Tag</h2>
+  <p data-pid="38014e">Sarah’s video call locks each packet and tags it in one pass. The lock is 27crypt31’s count: the block cipher scrambles a once-only number joined to a count, and the outputs are added to the message. The tag is 27crypt22’s polynomial tag, moved from a prime clock into the field of 2¹²⁸ members, whose members are blocks of 128 bits on the clock of x¹²⁸ + x⁷ + x² + x + 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the tag">
+H = E_K(\text{the zero block}) @@ a secret field member
+X_1, \ldots, X_m @@ header, locked blocks, lengths
+S = X_1H^m + X_2H^{m-1} + \cdots + X_mH @@ a polynomial in H
+\htmlClass{new}{T = S \oplus E_K(N \,\|\, 1)} @@ masked by one more count block
+  </pre>
+  <p data-pid="b58c90">In this field adding is ⊕ and multiplying is shifts and ⊕ with no carries, so the tag is cheap in a chip. A forger who changes the blocks must hit a root of a polynomial of degree m that is not 0, so wins with chance at most m in 2¹²⁸ (27crypt23; a polynomial over a field has no more roots than its degree, 44c3).</p>
+  <p data-pid="2cf979">Field-tag technique: <b>lock by counting, then tag the header and the locked blocks as a polynomial in a secret field member H, evaluated in the field of 2¹²⁸ members and masked by one more count block; a forger wins with chance at most the degree over 2¹²⁸, and a once-only number used twice gives away both the stream and H.</b> Two tags under one number differ by a polynomial with H as a root (27crypt25), and 44j’s factoring finds it. Other designs lock by counting and tag by 27crypt33’s chain instead, in two passes; the rule is the same: check the tag before using anything (27crypt24).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·crypt3.4.1</span><span class="ph understand">understand</span>How is a tag built as a polynomial over a field of blocks, what bounds a forger’s chance, and why must the once-only number never repeat?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44crypt35">
+  <h2 class="sthead"><span class="stno">44crypt35</span>A Block’s Place Mixed Into Its Key</h2>
+  <p data-pid="bcefb9">Mike’s laptop locks its whole disk. A sector must stay the same size, so there is no room for a once-only number or a tag, and every block must undo alone. Locking each block alone leaks the outline, as 20crypt25’s sky did: a file full of one repeated pattern shows where it is stored.</p>
+  <p data-pid="1ab445">From here on, a <i>tweak</i> is a public value, here the sector number and the block’s place in it, that changes the cipher without being a key. 41crypt24 put a fixed shuffle between two added keys. Here the cipher sits between two copies of one mask made from the place.</p>
+  <pre class="lines" data-k="ember" data-label="this page: block j of sector i">
+\Delta = E_{K_2}(i) \cdot x^j @@ in the field of 2¹²⁸
+C = E_{K_1}(P \oplus \Delta) \oplus \Delta @@ mask, lock, mask
+\Delta \cdot x:\ \text{shift left; if a bit falls off,} \oplus 87 @@ doubling (27crypt34)
+\htmlClass{new}{P = E_{K_1}^{-1}(C \oplus \Delta) \oplus \Delta} @@ each block undoes alone
+  </pre>
+  <p data-pid="0a9127">Place-mask technique: <b>to tie a block to its place, mask it before and after the block cipher by Δ = E_K₂(sector) · xʲ in the field of 2¹²⁸ members; equal blocks at different places then lock differently, each block still undoes alone, and the next block’s mask costs one doubling.</b> Two limits stay. The same block written again at the same place locks the same, so copies taken at two times show which blocks changed. And nothing checks a changed block: it unlocks to noise that the disk passes on, which 41crypt25’s wide block spreads over the whole sector instead.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·crypt3.5.1</span><span class="ph understand">understand</span>How does a mask made from a block’s place stop equal blocks from looking equal, and what does a disk cipher without a once-only number still leak?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44crypt36">
+  <h2 class="sthead"><span class="stno">44crypt36</span>Low Degree Lets Few Texts Pin a Cipher</h2>
+  <p data-pid="acc421">Randy builds a toy cipher on the clock of 11: one round sends x to (x + k)³, a shuffle there because 3 shares nothing with 10. With k = 5 the round is a polynomial of degree 3. Four pairs of message and locked text fix it, with no need to find k (43crypt2, 44c5).</p>
+  <pre class="lines" data-k="ember" data-label="this page: one round of the toy">
+(x + 5)^3 = x^3 + 4x^2 + 9x + 4 @@ on the clock of 11
+x = 0, 1, 2, 3 \mapsto 4, 7, 2, 6 @@ four pairs
+\text{one polynomial of degree} \le 3 \text{ fits} @@ 44c5
+\htmlClass{new}{\text{every other text locked without } k} @@ 
+  </pre>
+  <p data-pid="bc712b">Every map of a field with q members is a polynomial of degree below q (44c5), and r rounds of cubing have degree 3ʳ. The fewer the pairs that fix the polynomial, the weaker the cipher. The reciprocal is x to the q − 2, as high as a shuffle’s polynomial can go, in one round.</p>
+  <p data-pid="8f57e5">The same holds bit by bit. Sum a map over a flat in which d + 1 input bits run through all their values: every term of 44l4’s polynomial of degree at most d misses one of those bits, is summed over pairs that agree, and cancels. So a map of degree d sums to 0 over every flat of d + 1 bits, a pattern no random shuffle shows. 44comp34 used the same sums to vote.</p>
+  <p data-pid="5ac96e">Degree technique: <b>a cipher whose output is a polynomial of degree d in its input, over the field, is fixed by d + 1 pairs, and one of bit-degree d sums to 0 over every flat of d + 1 input bits; so the byte table must have high degree, and the rounds must carry every output bit’s degree to the top with rounds to spare.</b> A round of the 2001 cipher at most multiplies the degree by 7, so the designers count the rounds until the degree is full, and then add more.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·crypt3.6.1</span><span class="ph understand">understand</span>Why can a cipher of low degree be pinned down from a few pairs, and what rule about degree does that force on the table and the rounds?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44crypt37">
+  <h2 class="sthead"><span class="stno">44crypt37</span>Patterns That Survive a Few Rounds</h2>
+  <p data-pid="f85d34">Claire studies a five-round half-swap cipher (20crypt22) whose round scrambles are each a shuffle. A change α in the left half only never comes out as the change α in the right half only. Following the change forward three rounds and backward two, the two ends cannot meet.</p>
+  <pre class="lines" data-k="ember" data-label="this page: forward and back">
+(\alpha, 0) \to (0, \alpha) \to (\alpha, \beta) @@ β ≠ 0: the scramble is a shuffle
+\to (\beta,\ \alpha \oplus \gamma),\ \ \gamma \ne 0 @@ three rounds forward
+(0, \alpha) \leftarrow (\alpha, 0) \leftarrow (\delta, \alpha) @@ two rounds back
+\htmlClass{new}{\alpha \oplus \gamma = \alpha \text{ needs } \gamma = 0} @@ never: the change cannot happen
+  </pre>
+  <p data-pid="065c7d">Other patterns survive too. A set of 256 blocks that differ in one byte only, which runs through every value, still runs through every value after the table, since the table is a shuffle; the grid then gives sums that cancel, because all 256 field members add to 0, for a few rounds more. And two short tracks, one through the front half with chance p and one through the back with chance q, can be joined in a test that holds with chance about p²q², often far more than any one long track.</p>
+  <p data-pid="32f3cc">Margin technique: <b>for each kind of pattern, a change that can never happen, a set whose sums cancel, two short tracks joined, find the most rounds it survives; an attacker can add a few rounds by guessing round keys at either end, so give the cipher more rounds than every surviving pattern plus those, with a margin.</b> The margin is the designer’s answer to analysis not yet found.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·crypt3.7.1</span><span class="ph understand">understand</span>What kinds of pattern can survive a few rounds of a cipher, and how do they decide how many rounds a designer must give it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44crypt38">
+  <h2 class="sthead"><span class="stno">44crypt38</span>Rounds and Keys That Must Not Look Alike</h2>
+  <p data-pid="3f3c3a">Terry’s toy cipher uses one round key in every round, so every round is the same keyed map F. 20crypt34 saw such a key undo itself. Here is a worse fault: if two messages satisfy P′ = F(P), their locked texts satisfy C′ = F(C), however many rounds there are, because each round of one run is a round behind the other.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a pair one round apart">
+P \xrightarrow{F} P' \xrightarrow{F} \cdots @@ the second run is the first, one round on
+C = F^r(P),\ \ C' = F^r(P') = F(C) @@ every round alike
+\htmlClass{new}{\text{about } 2^{n/2} \text{ texts hold such a pair}} @@ a match among random draws (22crypt4)
+  </pre>
+  <p data-pid="04e4f3">A single round is weak, so finding the pair leaves only F to beat, and the number of rounds bought nothing. The same fault appears between keys: if two keys that differ by a known pattern give round keys that differ by the same pattern every round, a change can be carried through the whole cipher by a change in the key.</p>
+  <p data-pid="6f99b5">Unlike-rounds technique: <b>make every round differ, by a different constant added in each round’s key, and make the round keys from the key through the byte table, so that no shift of rounds and no known change of key turns one run of the cipher into another.</b> The 2001 cipher’s key steps pass key bytes through its table and add a different constant each round. And a system should never make keys that differ by a known pattern: grow them from a fingerprint (22crypt5).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·crypt3.8.1</span><span class="ph understand">understand</span>Why must the rounds of a cipher differ from each other, and what does a designer do to the round keys to make sure they do?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44crypt39">
+  <h2 class="sthead"><span class="stno">44crypt39</span>Moves to Watch Out For</h2>
+  <p data-pid="099445">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the byte } 02 \text{ reaches every member}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; its powers return to 1 after 51 steps; 03 reaches all 255 (44crypt31)
+\text{more rounds make a cipher with one round key stronger}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a pair one round apart crosses every round at once (44crypt38)
+\text{one changed byte changes one byte of the column}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the grid makes changes in and out touch at least five bytes (44crypt33)
+\text{the tag’s once-only number may repeat if the key is long}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a repeat gives away the stream and H, whatever the key (44crypt34)
+\text{masked blocks also catch a changed block}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; nothing checks it; it unlocks to noise (44crypt35)
+\text{rounds enough once no single track survives}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; two short tracks joined, and sums that cancel, may reach further; add a margin past all (44crypt37)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·crypt3.9.1</span><span class="ph understand">understand</span>Which move above assumes that stacking rounds always helps, and which footing shows why it may buy nothing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">44·crypt3.10.1</span><span class="tagq">do</span>Build the log and antilog tables of a small field of your choosing from a member that reaches every other, and multiply and divide two members by them.</div>
+  <div class="chq"><span class="chid">44·crypt3.10.2</span><span class="tagq">make</span>Make a toy round from a table, a shift and a mixing grid on a small block, and write out its undo step by step in the right order.</div>
+  <div class="chq"><span class="chid">44·crypt3.10.3</span><span class="tagq">converse</span>A cipher of low degree is fixed by few pairs. Is a cipher of top degree therefore safe? Say what else the designer must count.</div>
+  <div class="chq"><span class="chid">44·crypt3.10.4</span><span class="tagq">edge</span>Find what goes wrong in a place mask if the doubling were done with a member whose powers return to the start after only a few steps.</div>
+  <div class="chq"><span class="chid">44·crypt3.10.5</span><span class="tagq">open</span>Nobody can prove that any practical block cipher is a good keyed shuffle; designers argue from every analysis known. Say what kind of argument would show that no pattern survives some number of rounds, and why it is hard to give.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r44comp3.html">← 44·comp3 · how are stronger error-correcting codes built?</a><a href="r44crypt4.html">44·crypt4 · can a row of switches make an endless key? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="643f6b">The log and antilog tables are the <b>discrete log tables</b> of GF(2⁸), and Z is the <b>Zech logarithm</b>; a member that reaches all the others is a <b>primitive element</b>, and leaking through a table look-up is a <b>cache-timing</b> side channel. The byte table is an <b>S-box</b>, here the <b>AES S-box</b>, built by <b>inversion</b> and an <b>affine map</b>; a change’s chance is its <b>differential uniformity</b>, and the lean is the <b>linearity</b>. A round of table and spreading is a <b>substitution-permutation network</b>; the four steps are <b>SubBytes</b>, <b>ShiftRows</b>, <b>MixColumns</b> and <b>AddRoundKey</b>, and the cipher is <b>AES</b>, or <b>Rijndael</b>. The grid’s count of five is its <b>branch number</b>, M is an <b>MDS matrix</b>, and counting the tables a change must pass is the <b>wide trail strategy</b>; tracking only which bytes change is a <b>truncated differential</b>. Counting with a field tag is <b>Galois/Counter Mode</b> (GCM), its tag <b>GHASH</b>; the chain-tag designs are <b>CCM</b> and <b>EAX</b>; the once-only number is the <b>nonce</b>. The place mask is <b>XEX</b>, and with two keys <b>XTS</b>; the tweak is a <b>tweakable block cipher</b>’s tweak, and finding a file by its repeated pattern is a <b>watermarking attack</b>. Pinning a low-degree cipher is the <b>interpolation attack</b>; sums over flats are <b>higher-order differentials</b> and the <b>cube attack</b>; the change that cannot happen is an <b>impossible differential</b>, the cancelling sums an <b>integral</b> or <b>square attack</b>, and two short tracks joined a <b>boomerang attack</b>. The pair one round apart is a <b>slide attack</b>, the key fault a <b>related-key attack</b>, and the per-round constants <b>round constants</b> in the <b>key schedule</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="1c5448">Joan Daemen and Vincent Rijmen designed Rijndael, chosen by the US standards body NIST in 2000 and published as AES in 2001. Kaisa Nyberg set out in 1993 why the field’s reciprocal makes a good table. Julius Zech published his tables in 1849. David McGrew and John Viega designed GCM in 2004. Phillip Rogaway gave XEX in 2004, and XTS was made a disk standard in 2007. Thomas Jakobsen and Lars Knudsen gave the interpolation attack in 1997; Xuejia Lai described higher-order differentials in 1994 and Knudsen truncated ones the same year; Itai Dinur and Adi Shamir gave the cube attack in 2008. Impossible differentials were set out by Eli Biham, Alex Biryukov and Adi Shamir and by Knudsen in 1998; the square attack came with the cipher Square in 1997; David Wagner gave the boomerang in 1999, and Biryukov and Wagner the slide attack the same year. Biham gave related-key attacks in 1993.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

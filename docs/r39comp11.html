@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>39·comp11 · How Does Remembering Answers Solve Big Problems?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r39comp10.html">← 39·comp10 how many steps must a sort take?</a><a href="r39comp12.html">next: 39·comp12 how does a map find the nearest café? →</a></p>
+  <div class="tags"><span class="tag vcls">algorithms</span><span class="tag comp">39·comp11 · computing</span></div>
+  <h1>How Does Remembering Answers Solve Big Problems?</h1>
+  <p data-pid="e223bd">How does remembering answers solve big problems? 39o kept each answer of a recursion once and filled tables for two strings and for coins. This page fills more tables, each indexed by something new: by capacity, to pack a bag; by the place a run ends; by a set of stops written as bits, to plan a round trip; by tries left; by a range of keys, for the cheapest search tree; by the dots of a picture, to cut a seam that no one notices; and by break points, to set a paragraph. It ends with the smaller craft of setting type: where a word may break, and how a line is stretched without anyone seeing.</p>
+  <p class="gesture" data-pid="56ef0c">Ask what the last choice of a best plan could have been, and what best plan for a smaller piece each choice leaves. Name a table cell for every smaller piece, fill the cells in an order where each needs only cells already filled, and read the whole answer from the last cell, then trace back the choices that made it.</p>
+</header>
+
+<section class="class step" data-step="39comp111">
+  <h2 class="sthead"><span class="stno">39comp111</span>Packing a Bag to Its Limit</h2>
+  <p data-pid="919b01">Joy’s rucksack takes 10 kg. She can bring a tent of 5 kg, a stove of 4 kg, food of 6 kg and a camera of 3 kg, and she scores how much each is worth to her: 10, 7, 12 and 5. 6econ56 and 6math34 tried every set, 2ⁿ of them. Taking the most worth per kilogram first takes the tent and the stove, worth 17, and nothing else fits.</p>
+  <p data-pid="2e3f06">From here on, T(i, c) is the most worth the first i things can give within a capacity of c. Either thing i is left out, and the best is T(i − 1, c), or it goes in, and the rest is the best of the first i − 1 within what is left.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>kg</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr>
+    <tr><th>tent</th><td>0</td><td>0</td><td>10</td><td>10</td><td>10</td><td>10</td><td>10</td><td>10</td></tr>
+    <tr><th>+ stove</th><td>0</td><td>7</td><td>10</td><td>10</td><td>10</td><td>10</td><td>17</td><td>17</td></tr>
+    <tr><th>+ food</th><td>0</td><td>7</td><td>10</td><td>12</td><td>12</td><td>12</td><td>17</td><td>19</td></tr>
+    <tr><th>+ camera</th><td>5</td><td>7</td><td>10</td><td>12</td><td>12</td><td>15</td><td>17</td><td>19</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: two cells of Joy’s table">
+T(i, c) = \max\big(T(i - 1, c),\ v_i + T(i - 1, c - w_i)\big) @@ out, or in
+T(\text{food}, 10) = \max(17,\ 12 + T(\text{stove}, 4)) @@ 12 + 7
+\htmlClass{new}{= 19:\ \text{food and stove}} @@ not the 17 of most worth per kg
+\text{cells: } (n + 1)(C + 1),\ \text{two looks each} @@ against 2ⁿ sets
+  </pre>
+  <p data-pid="c81948">Capacity-table technique: <b>the most worth the first i things can give within capacity c is the larger of the best without thing i and its worth plus the best of the first i − 1 within c less its weight; a table over things and capacities gives the best pack in about n times C steps, where trying sets takes 2ⁿ.</b> With each worth equal to its weight, the same table says which totals can be made exactly, as 6math34’s hoppers asked. The cost grows with the capacity itself, not with its number of digits: weighed in grams instead of kilograms, Joy’s table has a thousand times the columns.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp11.1.1</span><span class="ph understand">understand</span>Why does a table over things and capacities find the best pack without trying every set, and what makes its cost grow?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp112">
+  <h2 class="sthead"><span class="stno">39comp112</span>The Longest Rising Run</h2>
+  <p data-pid="b8dea1">Randy’s shelf holds 8 books whose numbers read, left to right, 3, 7, 2, 5, 8, 4, 6, 9. He wants them in order by moving as few as he can, each moved book taken out and slid back in its place. Books that already rise, left to right, can stay; every other book must move.</p>
+  <p data-pid="a5de26">From here on, a <i>rising run</i> is a choice of items, read left to right, each larger than the one before; they need not stand together. Let L(i) be the length of the longest rising run that ends at item i. Its item before i is some earlier, smaller item, and the run up to it is a longest one ending there.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s shelf">
+L(i) = 1 + \max\{L(j) : j \lt i,\ a_j \lt a_i\} @@ or 1 if there is none
+3, 7, 2, 5, 8, 4, 6, 9 @@ the books
+L:\ 1, 2, 1, 2, 3, 2, 3, 4 @@ filled left to right
+\htmlClass{new}{\text{longest } 4:\ 3, 5, 6, 9} @@ trace back from the 4
+8 - 4 = 4 \text{ books move} @@ 7, 2, 8 and 4
+  </pre>
+  <p data-pid="de911f">Run-end technique: <b>the longest rising run ending at item i is one more than the longest ending at any earlier, smaller item; a table of these n lengths, filled left to right, gives the longest rising run in about n²/2 looks, and the items outside it are the fewest that must be moved to put the list in order.</b> Keeping, for each length, only the smallest item that ends a run of that length lets each new item find its place by a halving search (39l1), for about n log₂ n looks.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp11.2.1</span><span class="ph understand">understand</span>How does a table of the longest runs ending at each place find the longest rising run, and why does it give the fewest items that must be moved?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp113">
+  <h2 class="sthead"><span class="stno">39comp113</span>A Round Trip Over Sets of Stops</h2>
+  <p data-pid="645fba">Mike’s bakery van leaves the bakery, calls at 15 shops, and comes back; he knows the driving time between every two places and wants the shortest round. Trying every order of the shops means 14! orders after the first, nearly 10¹¹. The best round through a set of shops that ends at a given shop does not care in what order those shops were visited before it.</p>
+  <p data-pid="af95d6">From here on, G(S, j) is the shortest drive that leaves the bakery, calls at exactly the shops in the set S, and ends at shop j in S. Write each set as a row of bits, one for each shop, 1 if it is in the set: a set is then a whole number below 2ⁿ (39a), and the table is a list.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s table">
+G(S, j) = \min_{i}\big[G(S \setminus \{j\}, i) @@ i the stop before j
+\qquad\qquad + \ d(i, j)\big] @@ then the drive from i to j
+\{1, 3\} \to 0101 @@ one bit a shop
+\text{cells: } 2^n \cdot n,\ \ \text{looks each: up to } n @@ 
+n = 15:\ 15^2 \cdot 2^{15} \approx 7.4 \times 10^6 @@ the table
+\htmlClass{new}{14! \approx 8.7 \times 10^{10} \text{ orders}} @@ more than ten thousand times as many
+  </pre>
+  <p data-pid="492e7c">Subset-table technique: <b>the shortest route from the start through exactly the stops in a set S, ending at stop j, is the least over the stop i just before j of the shortest through S without j ending at i, plus the step from i to j; with each set written as a row of bits, a table of 2ⁿ sets by n ends gives the best round trip in about n² 2ⁿ steps, against (n − 1)! orders.</b> The wall has moved but not gone: by 39k3, a count in 2ⁿ on a machine s times faster fits only log₂ s more stops, and the table needs 2ⁿ n cells of memory.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp11.3.1</span><span class="ph understand">understand</span>Why does a table indexed by sets of stops beat trying every order, and why does it still grow too fast for many stops?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp114">
+  <h2 class="sthead"><span class="stno">39comp114</span>Fewest Drops, by Table</h2>
+  <p data-pid="d37ae7">Terry has two eggs and a tower, as in 6math7, where the most floors d drops can cover came out as a sum of choosing counts. Now suppose no one had found that sum. From here on, W(e, f) is the fewest drops that surely find the breaking floor among f floors with e eggs. The first drop, from floor x, either breaks, leaving x − 1 floors below and one egg fewer, or not, leaving f − x floors above.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s table">
+W(e, 0) = 0,\ \ W(1, f) = f @@ one egg goes up a floor at a time
+W(e, f) = 1 + \min_x \max\big(W(e - 1, x - 1), @@ it breaks: below
+\qquad\qquad W(e, f - x)\big) @@ it holds: above; the worse of the two
+W(2, 4):\ x = 1, 2, 3, 4 \to 2, 2, 2, 3 @@ the inner maxes
+\htmlClass{new}{W(2, 4) = 1 + 2 = 3} @@ 
+W(2, f),\ f = 1 \ldots 10:\ 1, 2, 2, 3, 3, 3, 4, 4, 4, 4 @@ the filled row
+\text{cost: } e\,f \text{ cells, } f \text{ looks each} @@ about e f²
+  </pre>
+  <p data-pid="70233c">The table agrees with 6math7: four drops cover 1 + 2 + 3 + 4 = 10 floors with two eggs, and W(2, 10) = 4. Turning the table round is cheaper. Index it by eggs and drops instead, and fill the most floors R(e, d) by 6math7’s step, R(e, d) = R(e − 1, d − 1) + 1 + R(e, d − 1): one look a cell, and stop at the first d whose reach covers the tower.</p>
+  <p data-pid="5b4d93">Turned-table technique: <b>a best-plan table can be indexed by the answer in place of the question: in place of the fewest drops for each count of floors, tabulate the most floors for each count of drops, which takes one look a cell where the first table takes one look for every choice of first floor.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp11.4.1</span><span class="ph understand">understand</span>How does a table over breakable trials left and the range left to search find the fewest tests, and why is a table indexed by tests allowed cheaper?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp115">
+  <h2 class="sthead"><span class="stno">39comp115</span>The Cheapest Search Tree</h2>
+  <p data-pid="f14471">Joy’s phone keeps a small word list, ant, bee and cat, in a search tree (39n3), where a look costs one comparison for each level it goes down. She finds that of every 10 looks, 5 are for ant, 1 for bee and 4 for cat. The balanced tree puts bee on top.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two trees for Joy’s words">
+\text{bee on top: } 1 \cdot 1 + 5 \cdot 2 + 4 \cdot 2 = 19 @@ balanced
+\text{ant, then cat, then bee: } 5 + 4 \cdot 2 + 1 \cdot 3 = 16 @@ lopsided
+\htmlClass{new}{1.6 \text{ comparisons a look, against } 1.9} @@ averages (30g)
+  </pre>
+  <p data-pid="485c85">From here on, the cost of a tree is the sum over its keys of how often each is asked for times its depth. Every part of a search tree below one place holds a range of keys in order. Choosing a range’s top key r splits it into the ranges either side, each hung one level lower, which adds the whole range’s weight W once.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s triangular table">
+E(i, j) = W(i, j) + \min_r\big[E(i, r - 1) + E(r + 1, j)\big] @@ r the top key
+E(\text{ant}) = 5,\ E(\text{bee}) = 1,\ E(\text{cat}) = 4 @@ one key each
+E(\text{ant, bee}) = 7,\ \ E(\text{bee, cat}) = 6 @@ two keys
+E(\text{all}) = 10 + \min(0 + 6,\ 5 + 4,\ 7 + 0) @@ top ant, bee or cat
+\htmlClass{new}{= 16:\ \text{ant on top}} @@ 
+  </pre>
+  <p data-pid="bc242e">Range-table technique: <b>the cheapest search tree for a range of keys, given how often each is asked for, is the cheapest, over every choice of top key, of the cheapest trees for the ranges either side, plus the range’s total weight; a triangular table of ranges, filled from short to long, gives the best tree in about n³/6 steps.</b> The best top key for a range never lies left of the best for the range one shorter at its right end, nor right of the best for the one shorter at its left, which cuts the work to about n². The same triangular table chooses the order in which to multiply a chain of 27d’s grids, where a product of grids p by q and q by r costs pqr multiplications.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp11.5.1</span><span class="ph understand">understand</span>Why is the cheapest search tree for a range built from the cheapest trees for the ranges either side of its top key, and why need a balanced tree not be cheapest?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp116">
+  <h2 class="sthead"><span class="stno">39comp116</span>A Seam Nobody Notices</h2>
+  <p data-pid="655f5a">Evita must fit a wide beach photo into a narrower frame. Squeezing it makes everyone thin; cutting off a column cuts someone in half. Instead she takes out one dot from every row, the dots joined from top to bottom, along a path through plain sky and sand where nothing changes much.</p>
+  <p data-pid="55b641">From here on, a dot’s <i>contrast</i> is how much it differs from its neighbours, and a <i>seam</i> is a path of one dot in each row, each touching the one above it straight or on the slant. M(i, j) is the least total contrast of a seam from the top row ending at dot (i, j).</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>contrast e</th><th>col 1</th><th>col 2</th><th>col 3</th><th>col 4</th></tr>
+    <tr><th>row 1</th><td>3</td><td>1</td><td>4</td><td>2</td></tr>
+    <tr><th>row 2</th><td>2</td><td>5</td><td>1</td><td>3</td></tr>
+    <tr><th>row 3</th><td>4</td><td>1</td><td>6</td><td>2</td></tr>
+  </table></div>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>least total M</th><th>col 1</th><th>col 2</th><th>col 3</th><th>col 4</th></tr>
+    <tr><th>row 1</th><td>3</td><td>1</td><td>4</td><td>2</td></tr>
+    <tr><th>row 2</th><td>3</td><td>6</td><td>2</td><td>5</td></tr>
+    <tr><th>row 3</th><td>7</td><td>3</td><td>8</td><td>4</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: filling and tracing">
+M(i, j) = e(i, j) + \text{least of} @@ 
+M(i - 1, j - 1),\ M(i - 1, j),\ M(i - 1, j + 1) @@ the three dots above
+M(3, 2) = 1 + \min(3, 6, 2) = 3 @@ least in the bottom row
+\htmlClass{new}{\text{seam: col } 2,\ 3,\ 2;\ \ 1 + 1 + 1 = 3} @@ traced back up
+  </pre>
+  <p data-pid="fbf0a6">Seam technique: <b>the least total contrast of a seam ending at a dot is the dot’s contrast plus the least of the totals at the up to three dots that can come before it; filling this table row by row, then tracing back from the least total in the bottom row, gives the seam to remove in about three looks a dot.</b> To narrow by many columns, remove a seam and fill the table again, since the dots beside the seam have new neighbours; turned a quarter turn, the same table takes out rows. Raising the contrast of a face by hand keeps every seam away from it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp11.6.1</span><span class="ph understand">understand</span>How does a table of least totals, filled row by row, find a joined path of least contrast from top to bottom, and why must it be filled again after each removal?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp117">
+  <h2 class="sthead"><span class="stno">39comp117</span>Breaking a Paragraph Into Lines</h2>
+  <p data-pid="807315">Jean sets a narrow newsletter column 6 letters wide, and the words aaa, bb, cc and ddddd must go in it, one space between words. Filling each line as far as it goes gives aaa bb, then cc, then ddddd. The spare room at the lines’ ends is 0, 4 and 1.</p>
+  <p data-pid="c28446">From here on, a line’s <i>badness</i> is its spare room squared, and the best breaks make the total badness least. The square makes one very loose line cost more than two slightly loose ones, which matches what the eye sees: one gappy line stands out.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s column">
+\text{as far as it goes: } 0^2 + 4^2 + 1^2 = 17 @@ aaa bb / cc / ddddd
+B(j) = \min_i\big[B(i) + \text{bad}(i + 1, \ldots, j)\big] @@ the last line holds words i + 1 to j
+B(0) = 0,\ B(1) = 9,\ B(2) = 0 @@ aaa; aaa bb
+B(3) = \min(9 + 1,\ 0 + 16) = 10 @@ bb cc after aaa
+B(4) = 10 + 1 = 11 @@ ddddd alone
+\htmlClass{new}{\text{aaa / bb cc / ddddd}:\ 9 + 1 + 1 = 11} @@ traced back
+  </pre>
+  <p data-pid="3bd89b">Break-table technique: <b>the least badness for setting the first j words is the least, over the word i after which the last line starts, of the least badness for the first i words plus the badness of that line; a table over break points gives the best breaks in about n times the words a line can hold, where filling each line as far as it goes can leave one line very loose.</b> In real typesetting, spare room is measured against how far each line’s spaces may stretch or shrink, the last line of a paragraph is let off, and costs are added for a hyphen, for hyphens on two lines in a row, and for a tight line next to a loose one: all go into the same table.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp11.7.1</span><span class="ph understand">understand</span>Why does a table over break points beat filling each line as far as it goes, and why is a line’s spare room squared?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp118">
+  <h2 class="sthead"><span class="stno">39comp118</span>Where a Word May Break</h2>
+  <p data-pid="0a0fab">The break table needs to know where a word may take a hyphen. A list of every word with its breaks is very long, and new words keep coming. Jean’s typesetting program keeps instead a list of a few thousand short letter patterns, each with digits in some of its gaps, and works out the breaks of “hyphenation” from them.</p>
+  <p data-pid="c42f48">From here on, a <i>scored pattern</i> is a few letters with a digit in some gaps between them. Wherever it matches inside a word it offers those scores to those gaps; each gap keeps the highest score offered, an odd score allows a break there, and an even score forbids one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the patterns that match “hyphenation”">
+\text{hy3ph} @@ y to p: 3
+\text{he2n},\ \text{hena4},\ \text{hen5at} @@ e to n: 2; a to t: 4; n to a: 5
+\text{1na},\ \text{n2at},\ \text{1tio},\ \text{2io},\ \text{o2n} @@ scores of 1 and 2: lower, or even
+\text{h y}^3\text{p h e}^2\text{n}^5\text{a}^4\text{t}^2\text{i o}^2\text{n} @@ highest in each gap
+\htmlClass{new}{\text{hy-phen-ation}} @@ odd: 3 and 5
+  </pre>
+  <p data-pid="bc8216">Pattern-score technique: <b>to find where a word may break, lay every matching scored pattern over it, keep the highest score in each gap, and allow a break exactly where that score is odd; since a higher digit overrides a lower one, exceptions are written as longer patterns with higher digits.</b> The patterns are found by machine from a hyphenated word list, level by level: odd levels allow breaks, even levels forbid the wrong ones the level before allowed. Words they still get wrong go in a short list of exceptions, and breaks too near either end of a word are not used.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp11.8.1</span><span class="ph understand">understand</span>How do overlaid scored patterns decide where a word may break, and why does keeping the highest score let exceptions be written?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp119">
+  <h2 class="sthead"><span class="stno">39comp119</span>Spacing Type Evenly</h2>
+  <p data-pid="2b6da7">Claire’s newsletter is set with both edges straight, and in some lines the gaps between words gape. Read from arm’s length the page should look an even grey, and a gappy line shows as a pale streak. She can stretch more than the spaces.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one of Claire’s lines">
+\text{spare: } 3 \text{ letters};\ 9 \text{ gaps} @@ a line of 60 letters
+\text{spaces alone: } \tfrac39 \approx 0.33 \text{ letter each} @@ 
+\text{letters stretched } 1\%:\ 60 \times 0.01 = 0.6 @@ too little to see
+\htmlClass{new}{\text{spaces: } \tfrac{2.4}{9} \approx 0.27 \text{ letter each}} @@ a fifth less
+  </pre>
+  <p data-pid="327f68">Even-colour technique: <b>spread the stretch a justified line needs over many changes each too small to see: gaps between particular letter pairs set from a table, letter widths stretched or shrunk by a per cent or two, and hyphens and stops hung a little past the margin so the edge looks straight to the eye; and set lines of about 60 to 70 characters, long enough for even gaps and short enough for the eye to find the next line.</b></p>
+  <p data-pid="c78779">Pairs such as A and V, or T and o, look too far apart at their standard widths, so a table moves each such pair closer. A hyphen at a line’s end is thin and seems to bite into the edge unless it hangs slightly out. These small stretches are handed to footing 7’s table as extra room, so fewer lines need a hyphen at all. The same table, one level up, breaks a paragraph into pages: a first line left alone at a page’s foot, or a last line alone at the next page’s head, is given a cost, and the least total wins.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp11.9.1</span><span class="ph understand">understand</span>Why does spreading the stretch of a justified line over many small changes give a more even page, and what limits how long a line should be?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39comp1110">
+  <h2 class="sthead"><span class="stno">39comp1110</span>Moves to Watch Out For</h2>
+  <p data-pid="09e2df">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{most worth per kg first packs best}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a high-ratio item can leave room that a better pair would fill; the capacity table checks every capacity (39comp111)
+\text{a rising run must use neighbours}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; its items need only rise left to right; they may stand apart (39comp112)
+\text{the set table makes round trips easy}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it trades (n − 1)! for n² 2ⁿ, still too fast-growing for many stops (39comp113)
+\text{the balanced tree is always cheapest}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a key asked for often belongs near the top, even if the tree leans (39comp115)
+\text{fill each line as far as it goes}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it sets the text, but can leave one very loose line; the break table spreads the room (39comp117)
+\text{break where any pattern gives an odd score}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; each gap keeps the highest score offered; a higher even score forbids (39comp118)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·comp11.10.1</span><span class="ph understand">understand</span>Which move above trusts a choice that looks best now, and which table finds the plan that is best over all?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">39·comp11.11.1</span><span class="tagq">do</span>Fill the capacity table for a small pack of your own choosing, and trace back from the last cell which things went in.</div>
+  <div class="chq"><span class="chid">39·comp11.11.2</span><span class="tagq">make</span>Make a list of items for which the longest rising run is not unique, and say how the table can count how many longest runs there are.</div>
+  <div class="chq"><span class="chid">39·comp11.11.3</span><span class="tagq">converse</span>The turned table tabulates the most a given number of tries can settle. Decide whether every best-plan table can be turned round this way, and give a case where it cannot or a reason it always can.</div>
+  <div class="chq"><span class="chid">39·comp11.11.4</span><span class="tagq">edge</span>Say what the cheapest search tree is when every key is asked for equally often, and when one key takes nearly every look.</div>
+  <div class="chq"><span class="chid">39·comp11.11.5</span><span class="tagq">open</span>No one knows a method for the best round trip, or for the best pack within a capacity, whose steps grow only as a power of the size for every input. Say what such a method would have to avoid that the tables here do not, and why a faster machine alone will not do.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r39comp10.html">← 39·comp10 · how many steps must a sort take?</a><a href="r39comp12.html">39·comp12 · how does a map find the nearest café? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="000f80">Packing a bag is the <b>0-1 knapsack problem</b> and the exact totals the <b>subset sum problem</b>; a table whose cost grows with the capacity’s size, not its digits, is <b>pseudo-polynomial</b>. The rising run is the <b>longest increasing subsequence</b>, its faster form <b>patience sorting</b>. The round trip is the <b>travelling salesman problem</b>, and the table over sets the <b>Held-Karp algorithm</b>, with sets as <b>bitmasks</b>. Eggs and drops are the <b>egg dropping puzzle</b>, and the turned table is the same <b>dynamic programming</b> indexed by the answer. The cheapest search tree is the <b>optimal binary search tree</b>, its narrowing of top keys <b>Knuth’s optimization</b>, and the chain of grids the <b>matrix chain multiplication</b> problem. The seam is <b>seam carving</b>, or <b>content-aware image resizing</b>, contrast its <b>energy function</b>. Best breaks are the <b>Knuth-Plass line-breaking algorithm</b>, badness its <b>badness</b>, and filling as far as it goes the <b>greedy</b> or first-fit way. Scored patterns are <b>Liang’s hyphenation algorithm</b> by <b>pattern matching</b>, and the program <b>patgen</b>. Fine spacing is <b>microtypography</b>: pair gaps are <b>kerning</b>, stretched letters <b>font expansion</b> or the <b>hz-program</b>, hung stops <b>hanging punctuation</b> and <b>optical margin alignment</b>; the even grey is the <b>colour</b> of the page, the line’s length its <b>measure</b>, and a paragraph’s line stranded at a page’s head or foot a <b>widow</b> or an <b>orphan</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="e99087">Richard Bellman named dynamic programming in the 1950s and studied packing problems in it; George Dantzig wrote on the knapsack problem in 1957. Bellman, and separately Michael Held and Richard Karp, gave the table over sets for the round trip in 1962. Donald Knuth gave the cheapest search tree table, with its speed-up, in 1971; T. C. Hu and Man-Tak Shing sped up the matrix chain in the early 1980s. Shai Avidan and Ariel Shamir published seam carving in 2007. Donald Knuth and Michael Plass described best breaks in 1981. Frank Liang gave the scored patterns in his 1983 thesis under Knuth, for the TeX typesetting system. Hermann Zapf worked with URW on the hz-program in the early 1990s, and Hàn Thế Thành built font expansion and hung punctuation into pdfTeX in his 2001 thesis. Robert Bringhurst’s Elements of Typographic Style gives 45 to 75 characters as the range for a line, with 66 as the ideal.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>49·comp4 · How Does a Machine Line up Two Languages?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r49comp3.html">← 49·comp3 how does a machine label every word in a sentence?</a><a href="r49comp5.html">next: 49·comp5 can a script or a language be designed? →</a></p>
+  <div class="tags"><span class="tag vcls">machine learning and AI</span><span class="tag comp">49·comp4 · computing</span></div>
+  <h1>How Does a Machine Line up Two Languages?</h1>
+  <p data-pid="a867c7">How does a machine line up two languages? 49o asked what a translation keeps. A machine that learns to translate starts from texts already translated by people, and first it must find which sentence went to which, and which word to which. This page pairs sentences by their lengths with a table, learns word links by guess and refit, sets out three ways to build a translator and a check by translating back, scores an output by the runs of words it shares with a person’s translation, and lines up one fixed passage in many tongues to read sound matches and word order down the columns.</p>
+  <p class="gesture" data-pid="fefd46">Line the two texts up, and count. Long sentences translate as long ones, and words that keep turning up in paired sentences translate each other. A table keeps the best way to each place, as in 39o2 and 49comp23, and guess and refit, as in 30stat271, does the rest.</p>
+</header>
+
+<section class="class step" data-step="49comp41">
+  <h2 class="sthead"><span class="stno">49comp41</span>Pairing Sentences by Their Lengths</h2>
+  <p data-pid="a2359e">Jean has a leaflet in English and its French translation. The French has one sentence more, since the translator split one. Which English sentence went to which French ones? She counts the letters in each sentence.</p>
+  <pre class="lines" data-k="ember" data-label="this page: lengths in letters">
+\text{English: } 50,\ 120,\ 40 @@ 
+\text{French: } 55,\ 70,\ 62,\ 45 @@ 
+\delta = (\ell_F - \ell_E)/\sqrt{6.8\,\ell_E} @@ the gap, in its own spread
+50 \leftrightarrow 55:\ \delta \approx 0.27 @@ one to one
+120 \leftrightarrow 70:\ \delta \approx -1.75 @@ far off
+\htmlClass{new}{120 \leftrightarrow 70 + 62:\ \delta \approx 0.42} @@ one to two fits
+  </pre>
+  <p data-pid="074695">Over many texts the gap between a sentence’s length and its translation’s, scaled by the square root of the length, falls close to 30j’s bell. So a small gap is likely and a large one rare. Each kind of pairing also has its own chance: in the study that set the method out, about nine pairings in ten were one to one, about one in eleven one to two or two to one, and very few anything else.</p>
+  <p data-pid="c81b43">Length-pairing technique: <b>score each way of pairing a few sentences of one text with a few of the other by the chance of that kind of pairing times the bell’s chance of the length gap, and find the best pairing of the whole texts with a table whose cell for the first i sentences of one and the first j of the other keeps only the best score that ends there.</b> It is 39o2’s alignment table, with sentences for letters.</p>
+  <p data-pid="136c9c">The method reads no words at all, so it works for any two languages. It goes wrong where a translator dropped or added a whole sentence of ordinary length; a later pass can check the pairs by the words they share.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp4.1.1</span><span class="ph understand">understand</span>How is one pairing of sentences scored from their lengths, and how does a table find the best pairing of two whole texts?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49comp42">
+  <h2 class="sthead"><span class="stno">49comp42</span>Which Word Translates Which, by Guess and Refit</h2>
+  <p data-pid="49516e">Randy has two sentence pairs: “the house” with “la maison”, and “the flower” with “la fleur”. Nothing says which word goes with which. He starts by giving every French word the same chance of translating every English word.</p>
+  <p data-pid="b1be0d">Then he repeats two steps. Guess: in each pair, share each French word among the English words it might translate, in proportion to the present chances. Refit: add the shares over all pairs, and turn each English word’s totals into chances.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two rounds">
+\text{start: every chance } 1/3 @@ three French words
+\text{round 1: } la \mid the = 1/2 @@ “the” is in both pairs
+maison \mid the = 1/4,\ \ maison \mid house = 1/2 @@ 
+\text{round 2: maison shared } 1/3 : 2/3 @@ house takes more
+\htmlClass{new}{la \mid the = 3/5,\ \ maison \mid house = 4/7} @@ the links sharpen
+  </pre>
+  <p data-pid="3e5f63">Word-link technique: <b>start with every word of one language equally likely to translate every word of the other; then repeat: in each sentence pair share each word among the words it might translate, in proportion to the present chances, add the shares over all pairs, and turn the totals into new chances.</b> It is 30stat271’s guess and refit, with the hidden label being which word each word came from. No round lowers the chance of the paired text as a whole.</p>
+  <p data-pid="7bbe66">Fuller models add a chance for where a word moves to, how many words one word becomes, and a word with no partner. With the links learned, an output can be built word by word and reordered.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp4.2.1</span><span class="ph understand">understand</span>What are the two steps of a round of guess and refit for word links, and why does a word that appears in many pairs pull its partner’s chance up?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49comp43">
+  <h2 class="sthead"><span class="stno">49comp43</span>Three Ways to Build a Translator</h2>
+  <p data-pid="e9ff50">Mike wants “the black cat sleeps” in French. Word by word from a dictionary gives “le noir chat dort”, and French puts a colour after its noun. So the first way, look-up alone, gets the order wrong.</p>
+  <p data-pid="9679c2">The second way parses the English into 49e’s tree, rewrites the tree by a rule for this pair of languages, a colour word moves after its noun, and reads off “le chat noir dort”. The third way parses the English all the way to its claim, 49g’s meaning built from the parts, with no words of either language left, and then writes the claim out in French.</p>
+  <pre class="lines" data-k="ember" data-label="this page: rule sets for many languages">
+\text{rewrite rules: } n(n - 1) @@ one set per ordered pair
+\text{through the claim: } 2n @@ in and out, per language
+\htmlClass{new}{n = 10:\ 90 \text{ against } 20} @@ the claim pays as n grows
+  </pre>
+  <p data-pid="63202a">Three-ways technique: <b>a translator can look up words, or parse to a tree, rewrite the tree for the pair of languages and write it out, or parse to a claim held in no language and write that out; the higher it climbs, the more each step must understand, and the fewer rule sets the languages share between them.</b></p>
+  <p data-pid="0d8d29">Translate the output back and compare it with the start. If the meaning returned, the check passed for that sentence. It is a weak check: an error made the same way both times hides, and 49o2 found that a good translation there and back need not return the same words.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp4.3.1</span><span class="ph understand">understand</span>What are the three ways to build a translator, and what does translating back show and fail to show?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49comp44">
+  <h2 class="sthead"><span class="stno">49comp44</span>Scoring a Translation by Shared Runs</h2>
+  <p data-pid="752f91">Claire’s translation reads “the cat sat on the mat”, and a machine writes “the cat sat on a mat”. She counts the machine’s runs of one, two, three and four words that also turn up in her version.</p>
+  <pre class="lines" data-k="ember" data-label="this page: shares of shared runs">
+\text{one word: } 5/6 @@ “a” is not in hers
+\text{two: } 3/5,\ \ \text{three: } 2/4 @@ 
+\text{four: } 1/3 @@ “the cat sat on”
+\htmlClass{new}{(5/6 \cdot 3/5 \cdot 2/4 \cdot 1/3)^{1/4} \approx 0.54} @@ the fourth root of the product
+  </pre>
+  <p data-pid="7381f4">Two guards keep the score honest. A run counts no more times than it appears in the person’s version, so “the the the” scores 2/3 for single words, not 3/3. And an output shorter than the person’s is cut by a factor, since a short output can shine on shares by saying little.</p>
+<div class="eqline c6" data-tex="\text{score} = e^{\min(0,\ 1 - r/c)} \left(p_1 p_2 p_3 p_4\right)^{1/4}"></div>
+  <p data-pid="3eb442">Shared-runs technique: <b>for runs of one to four words, find the share of the output’s runs that turn up in one or more translations by people, each run counted no more times than it appears there; take the fourth root of the product of the four shares, and multiply by e to the power 1 − r/c when the output’s length c is less than the reference length r.</b> It is taken over a whole body of text: one sentence with no shared run of four scores 0.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp4.4.1</span><span class="ph understand">understand</span>How is a translation scored by shared runs, and what do the two guards stop?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49comp45">
+  <h2 class="sthead"><span class="stno">49comp45</span>One Fixed Passage in Many Tongues</h2>
+  <p data-pid="0f4f04">Sarah collects one short fable, “The North Wind and the Sun”, as it is told in many languages for the study of sounds. She writes the first line of three versions one under another, word under word.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>English</th><th>German</th><th>Dutch</th></tr>
+    <tr><td>the</td><td>der</td><td>de</td></tr>
+    <tr><td>north wind</td><td>Nordwind</td><td>noordenwind</td></tr>
+    <tr><td>and</td><td>und</td><td>en</td></tr>
+    <tr><td>the</td><td>die</td><td>de</td></tr>
+    <tr><td>sun</td><td>Sonne</td><td>zon</td></tr>
+  </table></div>
+  <p data-pid="7229bb">Down the columns, the English “th” stands where German and Dutch have “d”, and the English “s” of “sun” stands where Dutch has “z”. One column proves nothing; the match counts when it comes back across many words, as it does in thank, danke, dank and in see, zee. Along the rows, a clause that hangs inside a sentence ends with its verb in the German and Dutch versions, and not in the English.</p>
+  <p data-pid="064ae6">The text is fixed so that each difference comes from the language and not from a writer’s choice. For dialects of one language, a passage is written to hold the sounds that are known to differ, and speakers from many places read it aloud while a listener writes down what they say.</p>
+  <p data-pid="3e7282">Fixed-passage technique: <b>gather one short fixed text in many languages or dialects, line the versions up word under word, read sound matches down the columns and word order along the rows, and count a sound match only when it repeats across many columns.</b> The matches feed 49p1’s kin technique.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp4.5.1</span><span class="ph understand">understand</span>Why is the passage held fixed, and when does a sound match read down the columns count?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49comp46">
+  <h2 class="sthead"><span class="stno">49comp46</span>Moves to Watch Out For</h2>
+  <p data-pid="c5cb55">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{pair the sentences one to one, in order}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; translators split and join sentences; the table weighs one to two and two to one (49comp41)
+\text{one sentence pair fixes the word links}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the links sharpen only as shares add over many pairs (49comp42)
+\text{it came back the same, so it is right}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; an error made both ways hides; translating back is a weak check (49comp43)
+\text{“the the the” scores } 3/3\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a run counts no more times than in the reference: 2/3 (49comp44)
+\text{a short output scores high}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal on the shares, but the length factor cuts it (49comp44)
+\text{one column, so the sounds match}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a match counts only when it repeats down many columns (49comp45)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp4.6.1</span><span class="ph understand">understand</span>Which move above counts a repeated word too often, and what limit does the score put on it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">49·comp4.7.1</span><span class="tagq">do</span>Take a short paragraph and its translation in any pair of languages you can read, count the letters of each sentence, and pair them by the length gap.</div>
+  <div class="chq"><span class="chid">49·comp4.7.2</span><span class="tagq">make</span>Make three short sentence pairs in two languages you know, run two rounds of guess and refit by hand, and say which link sharpens first.</div>
+  <div class="chq"><span class="chid">49·comp4.7.3</span><span class="tagq">converse</span>A good translation scores high by shared runs. Decide whether a high score by shared runs makes a good translation, and build an output that shows the answer.</div>
+  <div class="chq"><span class="chid">49·comp4.7.4</span><span class="tagq">edge</span>Say what the length-pairing technique does with two languages whose scripts use very different numbers of marks for the same sentence, and how the scale must change.</div>
+  <div class="chq"><span class="chid">49·comp4.7.5</span><span class="tagq">open</span>Nobody has a score for translations that agrees with careful readers as well as they agree with each other. Say what such a score would have to look at that shared runs do not.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r49comp3.html">← 49·comp3 · how does a machine label every word in a sentence?</a><a href="r49comp5.html">49·comp5 · can a script or a language be designed? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="f52888">Pairing sentences by length is the <b>Gale and Church alignment algorithm</b>, and pairing in general is <b>sentence alignment</b> of a <b>parallel corpus</b> or <b>bitext</b>. Learning word links by guess and refit is the <b>IBM alignment models</b>, here <b>IBM Model 1</b>, fitted by the <b>expectation-maximization algorithm</b>; the chances are <b>lexical translation probabilities</b>, how many words one becomes is <b>fertility</b>, and the partnerless word the <b>NULL word</b>. Translating with such chances is <b>statistical machine translation</b>. Look-up alone is <b>dictionary-based machine translation</b>; rewriting the tree is <b>transfer-based machine translation</b>; going through a claim held in no language is <b>interlingual machine translation</b>, the claim an <b>interlingua</b>, and the climb from words to claim is drawn as the <b>Vauquois triangle</b>. Translating back is <b>round-trip translation</b> or <b>back-translation</b>. The score by shared runs is <b>BLEU</b>: runs are <b>n-grams</b>, the shares <b>modified n-gram precision</b>, the counting limit <b>clipping</b>, and the length factor the <b>brevity penalty</b>. A fixed passage for comparing speech is a <b>specimen</b> text: the fable is the one used by the <b>International Phonetic Association</b>, and the dialect passage is the <b>Dialect Test</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="13f2e0">Warren Weaver proposed machine translation in a memorandum of 1949, and a word-and-rule system was shown in the Georgetown and IBM demonstration of 1954. Bernard Vauquois drew his triangle in 1968. William Gale and Kenneth Church published sentence pairing by length in 1991 and 1993. Peter Brown and colleagues at IBM set out their alignment models in 1993. Kishore Papineni, Salim Roukos, Todd Ward and Wei-Jing Zhu, also at IBM, published BLEU in 2002. The International Phonetic Association has printed “The North Wind and the Sun” in many languages since the early 1900s, and its Handbook of 1999 gives it for each language described. Alexander Ellis wrote the Dialect Test for his survey of English dialects, published in 1889.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>
