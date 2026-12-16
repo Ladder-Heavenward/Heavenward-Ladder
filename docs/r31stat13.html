@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>31·stat13 · How Do You Sort Cases When One Kind Is Rare?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r31stat12.html">← 31·stat12 how can two things be linked without a straight line?</a><a href="r31stat14.html">next: 31·stat14 are the dots clumped, or just random? →</a></p>
+  <div class="tags"><span class="tag vcls">regression and models</span><span class="tag stat">31·stat13 · statistics</span></div>
+  <h1>How Do You Sort Cases When One Kind Is Rare?</h1>
+  <p data-pid="2a7367">How do you sort cases when one kind is rare? 31stat4’s logistic model learns, from cases already labelled, a rule that gives each new case a chance of being the yes kind. When yes cases are one in a hundred, the fit barely sees them, and 7stat8 showed that the share of right calls then flatters any rule. This page rebalances the cases the fit learns from, by dropping common ones or repeating rare ones, and puts the true chances back by one subtraction; it makes new rare cases between neighbouring ones; it ranks a large pile of unread documents by a rule that learns as people read; and it measures how much of the rare kind a review has found from a random sample of what was left unread, with 30q3’s interval.</p>
+  <p class="gesture" data-pid="8e7a29">Let the fit see the rare kind, then undo exactly what the rebalancing did to the chances. And never judge a search by what it found: judge it by a fair sample of what it left behind.</p>
+</header>
+
+<section class="class step" data-step="31stat131">
+  <h2 class="sthead"><span class="stno">31stat131</span>Dropping Common Cases, Then Putting the Odds Back</h2>
+  <p data-pid="3ce6d8">Mike photographs tiles on a line and wants a rule that flags cracked ones. Of 20 000 labelled photos, 200 show cracks. A rule that calls every tile sound is right 99 times in 100 and catches none (7stat8). His logistic fit on all of them gives every tile a small chance, so at a cut of one half it flags almost nothing. So he keeps all 200 cracked tiles and a random tenth of the sound ones, 1980, and fits again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what keeping does to the odds">
+P(\text{kept} \mid \text{cracked}) = 1 @@ 
+P(\text{kept} \mid \text{sound}) = \tfrac{1}{10} @@ 
+\text{odds among kept} = \tfrac{p(x)}{(1 - p(x))/10} @@ given chances (30f2)
+\htmlClass{new}{\text{log-odds kept} = \text{true} + \ln 10} @@ at every x
+  </pre>
+  <p data-pid="2afb81">Keeping a tenth of the sound tiles multiplies the odds of cracked by ten for every photo alike. In the logistic model (31stat4) that raises the number on the column of ones by ln 10 and leaves every other number as it was. So the fit on the kept tiles ranks the tiles just as well, and its chances are too high by a known amount.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one tile, its chance put back">
+\text{kept-data log-odds } 0.5:\ p = \tfrac{1}{1 + e^{-0.5}} \approx 0.62 @@ too high
+0.5 - \ln 10 = 0.5 - 2.30 = -1.80 @@ 
+\htmlClass{new}{p = \tfrac{1}{1 + e^{1.80}} \approx 0.14} @@ the true chance
+  </pre>
+  <p data-pid="e85b47">Repeating each cracked photo ten times instead does the same to the odds, and takes the same subtraction. From here on, the <i>keep ratio</i> is the rare kind’s keep rate over the common kind’s.</p>
+  <p data-pid="a323ad">Rebalance technique: <b>keeping each rare case with chance a and each common case with chance b, or repeating them in that ratio, multiplies the odds of the rare kind by a/b at every input, so a logistic fit on the rebalanced cases has the number on its column of ones raised by ln(a/b) and its other numbers unchanged; subtract ln(a/b) to get the true chances back.</b> Rebalancing helps the fit find the rare kind and changes the chances, not the order of the cases; a cut-off for acting is then set on the true chances, as in 7stat10.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat13.1.1</span><span class="ph understand">understand</span>Why does keeping only a share of the common kind change the fitted chances but not the order of the cases, and how are the true chances recovered?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat132">
+  <h2 class="sthead"><span class="stno">31stat132</span>New Rare Cases Between Neighbours</h2>
+  <p data-pid="4b7bfa">Repeating Mike’s 200 cracked photos adds no new information: the fit learns those exact photos ever more closely, the trap of 31stat1. Each photo is boiled down to a list of readings, such as the pitch of the ring when the tile is tapped and how dark its darkest line is. Mike makes new cracked cases instead: for a cracked tile a, he finds its nearest cracked neighbours by 31a’s length, picks one, b, and puts a new case at an even random point on the segment between them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one made-up cracked case">
+a = (410,\ 3.0),\ \ b = (430,\ 2.0) @@ pitch in Hz, darkness
+u = 0.25 @@ an even fraction
+a + u(b - a) = (410 + 5,\ 3.0 - 0.25) @@ 
+\htmlClass{new}{= (415,\ 2.75)} @@ a new cracked case
+  </pre>
+  <p data-pid="0f7d5d">Two cautions. Where cracked tiles lie scattered among sound ones, the segment between two of them crosses sound ground, and the made-up case is a lie. And any cases held back to score the rule (31stat3, 31stat6) must be set aside before any are made up, or a made-up case lands next to a held-back one and the score flatters. Footing 1’s subtraction holds only roughly here, so the chances are checked on held-back cases at the true mix.</p>
+  <p data-pid="a9efd4">Between-neighbours technique: <b>to give a fit more rare cases without repeating any, take a rare case, pick one of its nearest rare neighbours, and add a case at a random point on the segment between them; do it only after the scoring cases are set aside, beware of rare cases lying among common ones, and check the chances on held-back cases at the true mix.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat13.2.1</span><span class="ph understand">understand</span>Why does a rare case made between two rare neighbours help a fit more than a copy, and why must the scoring cases be set aside first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat133">
+  <h2 class="sthead"><span class="stno">31stat133</span>Ranking a Pile by What Has Been Read</h2>
+  <p data-pid="051ded">Sarah’s firm must hand over every email about one contract, for a records request in a dispute between two firms. There are 100 000 emails, and perhaps one in fifty is about the contract. Reading them all would take months. So people read a first batch and mark each yes or no; a logistic rule (31stat4) whose columns count words is fitted to those marks; it scores every unread email, and the next batch is read from the top of the ranking. After each batch the rule is fitted again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the yield of each batch of 1000">
+\text{batch } 1:\ 600 \text{ yes} @@ the top of the ranking
+\text{batch } 4:\ 150 \text{ yes} @@ 
+\text{batch } 8:\ 20 \text{ yes} @@ 
+\htmlClass{new}{8000 \text{ read},\ 1700 \text{ yes found}} @@ the yield has nearly dried up
+  </pre>
+  <p data-pid="8ee768">Each batch also teaches the rule, since its marks are the newest and hardest cases, so the yes emails gather ever nearer the top. A few emails drawn at random from the whole pile go into each batch, so the rule also meets kinds of yes it has not yet ranked high. The falling yield says the search is nearly done; how nearly is footing 4’s question.</p>
+  <p data-pid="c734e2">Read-and-rank technique: <b>fit a rule to the documents read so far, rank the unread by its chance of yes, read the next batch from the top, and fit again after each batch, with a few random documents mixed in; yes documents gather near the top, so most are found after reading a small part of the pile, and the falling yield of the batches shows the pile running dry.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat13.3.1</span><span class="ph understand">understand</span>Why does refitting the rule after each batch bring the rare kind ever nearer the top, and why mix in a few documents drawn at random?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat134">
+  <h2 class="sthead"><span class="stno">31stat134</span>How Much Has Been Found</h2>
+  <p data-pid="d7d566">Sarah must say what share of the yes emails her review found: its catch share (7stat8). Of 92 000 emails left unread she draws 1500 at random and reads them: 9 are yes. From here on, the <i>leftover share</i> is the share of yes among the unread.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the leftover share and its interval">
+\hat p = \tfrac{9}{1500} = 0.006 @@ 
+\sqrt{\hat p(1 - \hat p)/1500} \approx 0.0020 @@ its spread width (30q3)
+0.006 \pm 1.96 \times 0.0020 @@ 
+\htmlClass{new}{0.0021 \text{ to } 0.0099} @@ the leftover share
+  </pre>
+  <p data-pid="773902">Times the 92 000 unread, that is about 552 yes emails missed, between 193 and 912. The catch share is found over found plus missed, so it falls as the missed count rises: the upper end of the missed count gives the lower end of the catch share.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the catch share">
+\tfrac{1700}{1700 + 552} \approx 0.75 @@ the middle
+\tfrac{1700}{1700 + 912} \approx 0.65 @@ many missed
+\htmlClass{new}{\tfrac{1700}{1700 + 193} \approx 0.90} @@ few missed
+  </pre>
+  <p data-pid="e1a282">With only 9 yes in the sample, the bell is rough here, and an interval from the count itself, a little wider at the top, is the safer report. The sample must be drawn at random from the unread pile after the review stops, and never used to train the rule. The emails handed over are checked the other way, by reading a sample of them for the share that are truly yes.</p>
+  <p data-pid="5740e0">Leftover-sample technique: <b>to judge how much of the rare kind a review has found, draw a random sample from the unread pile, take its share of the rare kind times the size of the pile as the number missed, and report found over found plus missed as the catch share; its interval comes from the share’s interval, the upper end of the missed count giving the lower end of the catch share.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat13.4.1</span><span class="ph understand">understand</span>Why must the catch share of a review be judged from a random sample of what was left unread rather than from the yield of its last batches?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat135">
+  <h2 class="sthead"><span class="stno">31stat135</span>Moves to Watch Out For</h2>
+  <p data-pid="abbecb">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{right 99 times in 100, so a good rule}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a rule that always says the common kind scores that; look at the catch share (31stat131)
+\text{rebalanced fit’s chances used as true}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; subtract the log of the keep ratio from the number on the ones (31stat131)
+\text{ten copies of each rare case, so ten times the facts}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; copies add nothing new; the fit learns them by heart (31stat132)
+\text{cases made up, then some held back}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; set the scoring cases aside before making any (31stat132)
+\text{last batch nearly empty, so all found}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the yield says little of what is missed; sample the unread pile (31stat134)
+\text{the sample drawn from the top of the unread}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the sample must be random over the whole unread pile (31stat134)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat13.5.1</span><span class="ph understand">understand</span>Which move above reads the drying yield of a ranked review as proof that nothing is missed, and what should be done instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">31·stat13.6.1</span><span class="tagq">do</span>Make up a rare kind, a keep rate for each kind and a fitted log-odds on the rebalanced cases, and find the true chance; then check it by counting a made-up population through the keeping.</div>
+  <div class="chq"><span class="chid">31·stat13.6.2</span><span class="tagq">make</span>Make up a handful of rare cases with two readings each, and build new cases between neighbours by hand; mark any that land among the common kind.</div>
+  <div class="chq"><span class="chid">31·stat13.6.3</span><span class="tagq">converse</span>Rebalancing leaves the order of the cases unchanged. Decide whether a rule that orders the cases well must give the right chances, and give an example or a reason.</div>
+  <div class="chq"><span class="chid">31·stat13.6.4</span><span class="tagq">edge</span>Say what happens to the interval for the catch share when the sample of the unread pile holds no case of the rare kind at all, and what can still be said.</div>
+  <div class="chq"><span class="chid">31·stat13.6.5</span><span class="tagq">open</span>A ranked review finds the kinds of yes its rule has learned to rank high. Say how you would check whether a whole kind of yes has been missed, and what it would cost.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r31stat12.html">← 31·stat12 · how can two things be linked without a straight line?</a><a href="r31stat14.html">31·stat14 · are the dots clumped, or just random? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="da86d0">A rare kind is the <b>minority class</b>, and a case set with few of it shows <b>class imbalance</b>; the flattering share of right calls is the <b>accuracy paradox</b>. Dropping common cases is <b>undersampling</b>, repeating rare ones <b>random oversampling</b>, and both are <b>oversampling and undersampling in data analysis</b>. Putting the odds back is <b>prior correction</b> or <b>intercept correction</b>; keeping the rare kind whole and sampling the common kind is <b>case-control sampling</b>. Making cases between neighbours is the <b>synthetic minority oversampling technique</b> (SMOTE), its neighbours the <b>k nearest neighbours</b>, and checking chances at the true mix <b>calibration</b>. Ranking a pile by a rule that learns as people read is <b>technology-assisted review</b> (TAR) or <b>predictive coding</b> in <b>electronic discovery</b>; refitting after every batch is <b>continuous active learning</b>, the first batch the <b>seed set</b>. The catch share is <b>recall</b>, the share truly yes among those handed over <b>precision</b>, and the leftover share <b>elusion</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="310b34">Ross Prentice and Ronald Pyke showed in 1979 that a logistic fit to case-control samples keeps its slopes and shifts only its constant. Gary King and Langche Zeng set out the correction for rare events in 2001. Nitesh Chawla, Kevin Bowyer, Lawrence Hall and Philip Kegelmeyer published SMOTE in 2002. A United States court first accepted predictive coding for document review in 2012, and Gordon Cormack and Maura Grossman compared ways of running it, among them continuous active learning, in 2014.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

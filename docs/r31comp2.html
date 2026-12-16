@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>31·comp2 · How Do You Find the Few Patterns Inside a Big Table?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r31chem3.html">← 31·chem3 how do orbitals mix when three atoms share electrons?</a><a href="r31comp3.html">next: 31·comp3 how does a network learn a shortcut? →</a></p>
+  <div class="tags"><span class="tag vcls">machine learning and AI</span><span class="tag comp">31·comp2 · computing</span></div>
+  <h1>How Do You Find the Few Patterns Inside a Big Table?</h1>
+  <p data-pid="ccae1a">How do you find the few patterns inside a big table? A table of which words sit on which pages, of who rated which film, of how loud each pitch is at each moment, or of greys in a film of moving smoke can hold millions of numbers. Very often it is close to a product of two thin tables: a few hidden patterns, and how much of each pattern every row holds. This page finds those patterns with 31f’s turn, stretch and turn, with 31m’s least squares taken in turns, and with random arrows, and then reads them: as topics, as tastes, as notes, as swirls, or as places on a map.</p>
+  <p class="gesture" data-pid="c6505e">Guess that the table is a few patterns mixed. Then find the patterns: keep the largest stretches, or hold one thin table still and fit the other, and swap. Ask what each pattern must obey, signs that never go below 0, only a few patterns per row, three directions instead of two, and choose the method that keeps that rule.</p>
+</header>
+
+<section class="class step" data-step="31comp21">
+  <h2 class="sthead"><span class="stno">31comp21</span>Topics From the Words on Each Page</h2>
+  <p data-pid="633518">Claire has a table of five words against four short pages: a 1 where the word is on the page. Page one says car and engine, page two auto and engine, page three flower and petal, page four petal alone. Car and auto never share a page, so their rows are at right angles: as far as the raw table can tell, they have nothing in common.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the rows of car and auto">
+\text{car} = (1,\ 0,\ 0,\ 0) @@ 
+\text{auto} = (0,\ 1,\ 0,\ 0) @@ 
+\cos(\text{car}, \text{auto}) = 0 @@ never on one page
+  </pre>
+  <p data-pid="82a39c">Take the turn, stretch and turn of the table (31f2) and keep only the two largest stretches (31f4). The kept piece is the nearest table that reaches two dimensions, and in it car and auto take the same row, because both sit beside engine.</p>
+  <pre class="lines" data-k="ember" data-label="this page: keep the two largest">
+\sigma = \sqrt3,\ 1.62,\ 1,\ 0.62 @@ roots of the stretches of AᵀA
+\text{car} \to (\tfrac12,\ \tfrac12,\ 0,\ 0) @@ the kept piece’s row
+\text{auto} \to (\tfrac12,\ \tfrac12,\ 0,\ 0) @@ 
+\htmlClass{new}{\cos(\text{car}, \text{auto}) = 1} @@ one topic
+  </pre>
+  <p data-pid="82fb0f">From here on, a <i>topic</i> is one kept axis of a word-by-page table. Each word’s arrow is its row of the kept piece read along the kept axes, and each page’s arrow likewise; alike words, and alike pages, are compared by cosine, as 31comp3 compared word arrows.</p>
+  <p data-pid="631f07">Topic technique: <b>write the table of words against pages as A = UΣVᵀ and keep the r largest stretches, A ≈ UᵣΣᵣVᵣᵀ; words that share neighbours get near arrows though they never share a page, and a new page or a question is placed among the old ones by reading it along the same r axes.</b> A topic model does the same job with counts read as chances: each page a mix of topics, each topic a spread of chances over words, every share at least 0, as footing 4 keeps them.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp2.1.1</span><span class="ph understand">understand</span>Why can two rows that never share a column end up with the same arrow once only the largest stretches are kept?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp22">
+  <h2 class="sthead"><span class="stno">31comp22</span>Two Thin Tables Behind the Ratings</h2>
+  <p data-pid="bb88af">Mike runs a film club site. Its table of members against films is mostly blank. He guesses that each member has a few tastes and each film a few qualities, and that a rating is roughly their dot product. With one taste number per member and one quality number per film, a rating is their product.</p>
+  <p data-pid="597fa8">Only the seen cells can be fitted. So he holds the film numbers still and fits each member’s number by 31m3’s line through zero over the films that member rated; then holds the members still and fits each film; and repeats. Joy rated film A 4 and film B 2; she has not seen film C.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one round for Joy">
+r_{ij} \approx p_i\,q_j @@ taste times quality
+q_A = 2,\ q_B = 1,\ q_C = 1.5 @@ films held still
+p = \tfrac{2 \cdot 4 + 1 \cdot 2}{2^2 + 1^2} = 2 @@ through zero (31m3)
+\htmlClass{new}{\text{Joy on C: } 2 \times 1.5 = 3} @@ a guess for a blank
+  </pre>
+  <p data-pid="7aa8f9">Each half round is a least-squares fit, so it can only lower the total of squared misses over the seen cells; the rounds settle, though not always at the best pair. A charge on the sizes of the numbers (31stat32) keeps a member who rated one film from getting a wild number. From here on, a <i>thin table</i> is a table with few columns, one for each hidden pattern.</p>
+<div class="eqline c6" data-tex="\min \textstyle\sum_{\text{seen}} (r_{ij} - p_i \cdot q_j)^2 + \lambda(|p|^2 + |q|^2)"></div>
+  <p data-pid="0bc1dd">Two-thin-tables technique: <b>fit a table with blanks as the product of a thin table of row arrows and a thin table of column arrows, by least squares over the seen cells only, with a charge on their sizes; hold one thin table still, fit the other row by row, and swap; a blank is then guessed as the dot product of its row arrow and column arrow.</b> 30comp61 compared films with films; this compares every member with every film through a few shared patterns.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp2.2.1</span><span class="ph understand">understand</span>Why does fitting the seen cells of a table as a product of two thin tables give a guess for every blank, and why are the two thin tables fitted in turns?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp23">
+  <h2 class="sthead"><span class="stno">31comp23</span>Filling the Gaps With the Fewest Patterns</h2>
+  <p data-pid="e3d08c">Jean logs how much energy each of two heaters uses each week. Each heater’s use is its power times the hours the house ran cold that week, so every row is a multiple of every other: the full table reaches one dimension. One reading is lost.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a table that reaches one dimension">
+\begin{pmatrix} 2 & 4 \\ 3 & ? \end{pmatrix} @@ rows in proportion
+\tfrac{?}{3} = \tfrac{4}{2} @@ same ratio as the first row
+\htmlClass{new}{? = 6} @@ the only fill that keeps one dimension
+  </pre>
+  <p data-pid="a85306">For a big table the same idea runs as a repeat. Fill every blank with a first guess. Take the turn, stretch and turn and keep the r largest stretches (31f4). Put the seen cells back as they were. Repeat. A softer form shrinks every stretch by a fixed amount instead of cutting the small ones, so that the sum of the stretches is kept small; 31math2 sizes a grid by that sum.</p>
+  <p data-pid="d50c21">A table of m rows and n columns that reaches r dimensions is set by far fewer than mn numbers, so few cells can be enough. Two rules hold. There must be more seen cells than free numbers, and every row and every column must have some: a row with no seen cell can never be filled.</p>
+<div class="eqline c6" data-tex="\text{free numbers} = r(m + n - r) \ll mn"></div>
+  <p data-pid="6c1d76">Fewest-patterns technique: <b>to fill a table believed to reach few dimensions, guess the blanks, keep the r largest stretches, restore the seen cells and repeat, or shrink every stretch by a fixed amount each time; the fill is the table of fewest patterns that agrees with what was seen, and it can only be found when the seen cells outnumber the r(m + n − r) free numbers and touch every row and column.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp2.3.1</span><span class="ph understand">understand</span>What does it mean to fill a table with the fewest patterns that agree with what was seen, and why can a row with no seen cell never be filled?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp24">
+  <h2 class="sthead"><span class="stno">31comp24</span>Parts That Only Add</h2>
+  <p data-pid="034d31">Randy records a short piano piece and makes a table: rows are pitch bands, columns are tenths of a second, entries how loud each band is. Every entry is at least 0. Each note played is a pattern over the bands, its tone and overtones, times a row saying how loud it is at each moment.</p>
+  <p data-pid="8aaa7b">The turn, stretch and turn finds axes with minus signs, which cannot be notes: a note never takes loudness away. So he asks for V ≈ WH with every entry of W and of H at least 0. From here on, a <i>part</i> is one column of W with its row of H.</p>
+  <p data-pid="b6e8b2">The fit goes downhill on the squared misses, but each entry gets its own step, chosen so that the step turns into a multiplication. A positive number times a positive ratio stays positive, so no entry ever crosses 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the step for H, entry by entry">
+H \leftarrow H - \eta\,(W^{\mathsf T}WH - W^{\mathsf T}V) @@ a downhill step
+\eta = H / (W^{\mathsf T}WH) @@ its own size per entry
+H \leftarrow H \times \tfrac{W^{\mathsf T}V}{W^{\mathsf T}WH} @@ multiply and divide
+W = 2,\ H = 1,\ V = 6:\ H \leftarrow 1 \times \tfrac{12}{4} = 3 @@ one cell
+\htmlClass{new}{WH = 6:\ \text{fitted, still positive}} @@ 
+  </pre>
+  <p data-pid="0d9d33">Parts technique: <b>to split a table of entries at least 0 into parts that only add, fit V ≈ WH with W and H at least 0 by turns of H ← H × (WᵀV)/(WᵀWH) and W ← W × (VHᵀ)/(WHHᵀ), entry by entry; each turn never raises the squared misses, a ratio of 1 means that entry is settled, and the parts come out as pieces, notes or topics, not as axes with signs.</b> When two microphones each hear a mix of two players, the mixing has signs, and the players are pulled apart instead by making each unmixed track as unlike a bell as it can be; that unmixing is named in the cellar and not taught here.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp2.4.1</span><span class="ph understand">understand</span>Why does a multiply-and-divide step keep every entry of a split at least zero, and why are parts that only add easier to read than axes with signs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp25">
+  <h2 class="sthead"><span class="stno">31comp25</span>A Few Patterns for Each Item</h2>
+  <p data-pid="10d372">Terry cuts many small squares out of photos of brick walls and lists the greys of each. He wants a stock of patterns, more patterns than greys in a square if need be, so that each square is the sum of only a few of them, with weights. From here on, the <i>stock</i> is the set of patterns, and a square’s <i>few</i> are the patterns it uses.</p>
+  <p data-pid="c7c1c1">He works in turns. With the stock held, each square picks its few: take the pattern with the largest reading on what is still unexplained, fit the weights of all those picked by least squares (31m), and repeat until the budget is used. 31stat35’s charge on the sizes of the weights picks columns in the same spirit. With the few held, each pattern is refitted by least squares to the squares that use it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one square of four greys, budget one">
+x = (3,\ 3,\ 0,\ 1) @@ the greys
+d_1 = \tfrac{1}{\sqrt2}(1, 1, 0, 0),\ d_2 = \tfrac{1}{\sqrt2}(0, 0, 1, 1) @@ two patterns
+x\cdot d_1 \approx 4.24,\ \ x\cdot d_2 \approx 0.71 @@ readings
+\htmlClass{new}{x \approx 4.24\,d_1 = (3,\ 3,\ 0,\ 0)} @@ the lone 1 is dropped
+  </pre>
+  <p data-pid="2a4930">What is dropped is what no few patterns explain, and speckle of noise is usually just that; so rebuilding each square from its few cleans it.</p>
+  <p data-pid="318690">Few-patterns technique: <b>learn a stock of patterns so that each item is a weighted sum of only a few, by turns: with the stock held, pick each item’s few greedily by largest reading on the leftover, or by a charge on the sizes of the weights, and fit their weights by least squares; with the few held, refit each pattern by least squares; rebuilding from the few keeps the structure and drops what fits no pattern.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp2.5.1</span><span class="ph understand">understand</span>How are the stock of patterns and each item’s few patterns found by turns, and why does rebuilding from only a few patterns clean away speckle?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp26">
+  <h2 class="sthead"><span class="stno">31comp26</span>Tables With Three Directions</h2>
+  <p data-pid="258d53">Evita’s café keeps counts of sales by product, by day of the week and by hour: a table with three directions. A table of one pattern is now a product of three lists, one for each direction, and a table of r patterns a sum of r such products.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a table of one pattern">
+T_{ijk} \approx \textstyle\sum_{s=1}^{r} a_{si}\,b_{sj}\,c_{sk} @@ r patterns
+a = (1, 2),\ b = (1, 3),\ c = (1, 1) @@ one pattern, two by two by two
+T_{221} = 2 \times 3 \times 1 = 6 @@ one entry
+\htmlClass{new}{\text{to store: } 3rn \text{ against } n^3} @@ for n on each side
+  </pre>
+  <p data-pid="8e4b45">The lists are fitted as in footing 2: hold two directions still and the third is a least-squares fit, then move on to the next. Three directions behave worse than two. There is no turn, stretch and turn, and a best fit with r patterns need not exist: fits can come ever closer to the table without any reaching it.</p>
+  <p data-pid="41c04f">The other way is to lay the table flat in each direction in turn: rows for that direction, one column for every pair of the other two. Take the turn, stretch and turn of each flat table and keep its top few u’s, a turn in each direction. The table read along all three turns is a small block in the middle, from here on its <i>core</i>.</p>
+  <p data-pid="18c849">Three-way technique: <b>a table with three directions is written either as a short sum of products of three lists, fitted by least squares one direction at a time, or as a small core read along a turn in each direction, each turn taken from the largest stretches of the table laid flat in that direction; the first is compact but may have no best fit, the second always exists.</b> Rung 48 carries such tables as objects in their own right.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp2.6.1</span><span class="ph understand">understand</span>How is a table with three directions written as a sum of products of lists, and what can go wrong that cannot go wrong with two directions?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp27">
+  <h2 class="sthead"><span class="stno">31comp27</span>One Step That Explains a Moving Picture</h2>
+  <p data-pid="3921ad">Joy films smoke drifting past a post in a steady wind. Swirls come off one side, then the other. Each frame is a long list of greys, a snapshot. She asks for one grid A that carries each snapshot to the next.</p>
+  <p data-pid="14a3d4">Stack the snapshots as columns of X, and the same snapshots one frame later as columns of Y. The best A in least squares has a huge number of entries, so she works inside the kept axes of X: keep its r largest stretches, X ≈ UΣVᵀ, and form a small grid with r rows.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the small step grid">
+x_{t+1} \approx A\,x_t @@ one step
+\tilde A = U^{\mathsf T}\,Y\,V\,\Sigma^{-1} @@ r by r
+\tilde A w = \lambda w:\ \text{shape } U w @@ stretches and shapes
+  </pre>
+  <p data-pid="9e6460">The stretches are turning numbers. Each step multiplies a shape by λ: its size says how fast the shape grows or fades, and its angle how far it turns, so the angle per step over 2π times the time per frame is the shape’s frequency.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one stretch read">
+\lambda = 0.99\,e^{0.2i},\ \ 0.05 \text{ s a frame} @@ 
+|\lambda| = 0.99:\ \text{fades } 1\% \text{ a frame} @@ 
+\htmlClass{new}{f = \tfrac{0.2}{2\pi \times 0.05} \approx 0.64 \text{ Hz}} @@ the shedding pace
+  </pre>
+  <p data-pid="9cd6d8">Step-grid technique: <b>from snapshots of a moving system, fit the one grid that best carries each snapshot to the next, worked inside the r largest stretches of the snapshot table as Ã = UᵀYVΣ⁻¹; each stretch λ of Ã is a shape Uw that changes by λ each step, growing or fading by |λ| and turning at the frequency set by the angle of λ.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp2.7.1</span><span class="ph understand">understand</span>How does one fitted step grid turn a run of snapshots into shapes, and what do the size and angle of each stretch say about its shape?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp28">
+  <h2 class="sthead"><span class="stno">31comp28</span>Squashing Points With Random Arrows</h2>
+  <p data-pid="735ae5">Claire has ten thousand photos, each a list of a million greys, and wants the distance between every pair. She multiplies each list by one random grid R of k rows, each entry a bell draw with spread 1/k. Each new list has k numbers.</p>
+  <p data-pid="535114">For one fixed difference u, the size squared |Ru|² is a sum of k independent squares whose average is |u|². By 30stat65 the chance it strays from |u|² by a share ε falls exponentially in k. There are about n²/2 pairs, and the chance that any one strays is at most the sum of their chances.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how many rows">
+P(\text{one pair strays}) \le 2e^{-k(\epsilon^2 - \epsilon^3)/4} @@ 30stat65
+n^2 e^{-k(\epsilon^2 - \epsilon^3)/4} < 1 @@ every pair at once
+k > \tfrac{8 \ln n}{\epsilon^2 - \epsilon^3} @@ 
+n = 10^4,\ \epsilon = 0.1:\ k \approx 8200 @@ 
+\htmlClass{new}{\text{a million greys to about } 8200} @@ every distance within 10%
+  </pre>
+  <p data-pid="757459">The million never enters the count. The rows needed grow with the log of the number of points and with one over the square of the share allowed, whatever the first length was.</p>
+  <p data-pid="3352bd">Random-arrows technique: <b>multiplying n points by a random grid of k rows, with independent bell entries of spread 1/k, keeps every distance between them within a share ε with good chance once k exceeds about 8 ln n over ε²; the first number of directions does not matter, and no grid fitted to the data is needed.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp2.8.1</span><span class="ph understand">understand</span>Why does a random grid keep every distance nearly the same, and why does the number of rows it needs not depend on how long the lists were?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp29">
+  <h2 class="sthead"><span class="stno">31comp29</span>Placing Points to Match Their Distances</h2>
+  <p data-pid="8f8097">Sarah has a table of how far apart some towns are by road and wants a map. 31·stat11 rebuilds a map exactly when the distances are those of points on a flat page. Road distances never quite are, so she places points and moves them downhill (28q) on the misses.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three towns, then a fourth">
+d = 3,\ 4,\ 5:\ (0,0),\ (3,0),\ (0,4) @@ fits exactly
+\text{misfit} = \textstyle\sum_{i<j} (|y_i - y_j| - d_{ij})^2 @@ the misses squared
+\htmlClass{new}{\text{a fourth, } 1 \text{ from each: misfit} > 0} @@ no flat place fits
+  </pre>
+  <p data-pid="c19cb9">Long distances have the largest misses, so they rule the fit. Dividing each miss squared by the distance it aims at makes the near pairs count more. From here on, the <i>misfit</i> is the weighted sum of squared misses.</p>
+  <p data-pid="dc1f6b">Distance-map technique: <b>place points on a page so that the misfit, the sum of squared misses between map distances and given distances, weighted to favour the pairs that matter, is least, by downhill steps from a start such as the exact rebuild; a misfit above 0 measures how far the distances are from any flat map.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp2.9.1</span><span class="ph understand">understand</span>Why are points placed by going downhill on a misfit rather than rebuilt exactly, and what does weighting the misses change about the map?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp210">
+  <h2 class="sthead"><span class="stno">31comp210</span>Keeping Neighbours, Not Distances</h2>
+  <p data-pid="6b9b3e">Mike has thousands of photos of handwritten letters, each a long list of greys, and wants a flat picture where the same letters gather. Distances between far photos mean little in so many directions; who is near whom means a lot.</p>
+  <p data-pid="50dd1f">So each photo gives its neighbours chances, falling as e to minus the distance squared over a width, with each photo’s width set so that it has about the same number of real choices among neighbours: e to the average surprise, 31comp2’s count. The map gives chances too, but falling only as one over one plus the distance squared, so that photos far apart can sit far apart.</p>
+  <pre class="lines" data-k="ember" data-label="this page: chances in the data and on the map">
+p_{j|i} \propto e^{-|x_i - x_j|^2/2s_i^2} @@ in the data
+q_{ij} \propto \dfrac{1}{1 + |y_i - y_j|^2} @@ on the map
+\text{gap} = \textstyle\sum p \ln \tfrac{p}{q} @@ 30comp38’s gap
+\htmlClass{new}{\text{move each } y \text{ downhill on the gap}} @@ 28q
+  </pre>
+  <p data-pid="601922">The groups on such a map are real, but the sizes of the groups and the gaps between them are not measured: they come from the method.</p>
+  <p data-pid="9bb6b5">Neighbour-map technique: <b>turn nearness in the data into chances with a width per point that fixes its number of real neighbours, turn nearness on the map into chances that fall slowly with distance, and move the map points downhill on the information gap between the two; near things stay near, but sizes of groups and gaps between groups carry no meaning.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp2.10.1</span><span class="ph understand">understand</span>Why does a neighbour map use chances that fall slowly with distance on the page, and what on such a map should not be read as a measurement?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp211">
+  <h2 class="sthead"><span class="stno">31comp211</span>Moves to Watch Out For</h2>
+  <p data-pid="ea27be">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{fit every cell, blanks as } 0\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a blank is unknown, not a rating of 0; fit the seen cells only (31comp22)
+\text{keep axes with minus signs as notes}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a part that takes loudness away is no note; keep every entry at least 0 (31comp24)
+\text{a row with no seen cell, filled}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; nothing ties it to the patterns; every row and column needs a seen cell (31comp23)
+\text{three directions: keep the top stretches}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; there is no turn, stretch and turn; fit products of lists or take a core (31comp26)
+\text{random rows: } k \text{ grows with the length}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; k grows with ln n and 1/ε², not with the first length (31comp28)
+\text{two groups far apart on the map, so unlike}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; gaps between groups on a neighbour map are not measured (31comp210)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp2.11.1</span><span class="ph understand">understand</span>Which move above treats a blank cell as if it were a value, and what should the fit use instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">31·comp2.12.1</span><span class="tagq">do</span>Choose a small table with a single blank whose rows are all in proportion, fill the blank, then fit the same table by two thin tables in turns from a poor start and watch the guess for the blank settle.</div>
+  <div class="chq"><span class="chid">31·comp2.12.2</span><span class="tagq">make</span>Make up a table of counts that is the sum of a few parts that only add, and check that the multiply-and-divide steps never send an entry below zero.</div>
+  <div class="chq"><span class="chid">31·comp2.12.3</span><span class="tagq">converse</span>Keeping the largest stretches gives the nearest table of few dimensions. Decide whether the nearest table of few dimensions that agrees only with the seen cells is always unique, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">31·comp2.12.4</span><span class="tagq">edge</span>Say what a random grid of few rows does to points that are already all at the same distance from each other, and what happens to the count of rows as the share allowed goes to zero.</div>
+  <div class="chq"><span class="chid">31·comp2.12.5</span><span class="tagq">open</span>Fits by turns of two thin tables often settle at the best answer though nothing promises it. Say what about the table might make them settle well, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r31chem3.html">← 31·chem3 · how do orbitals mix when three atoms share electrons?</a><a href="r31comp3.html">31·comp3 · how does a network learn a shortcut? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="95e4b7">Topics from a word-by-page table are <b>latent semantic analysis</b> (LSA, or latent semantic indexing), the table a <b>term-document matrix</b>; the chance form is a <b>topic model</b>, such as <b>probabilistic latent semantic analysis</b> and <b>latent Dirichlet allocation</b>. Two thin tables for ratings are <b>matrix factorization</b> in <b>collaborative filtering</b>, the arrows <b>latent factors</b>, the turns <b>alternating least squares</b>, and the charge <b>regularization</b>. Filling by fewest patterns is <b>matrix completion</b> by <b>low-rank</b> fitting; the cut-and-restore repeat is <b>hard impute</b> or <b>singular value projection</b>, the shrink <b>singular value thresholding</b> or <b>soft impute</b>, and the sum of the stretches the <b>nuclear norm</b>; r(m + n − r) is the dimension of the set of matrices of rank r. Parts that only add are <b>non-negative matrix factorization</b> (NMF) with <b>multiplicative updates</b>; unmixing by making tracks unlike a bell is <b>independent component analysis</b> (ICA), solving the <b>cocktail party problem</b>. A stock with few patterns per item is <b>sparse dictionary learning</b>, the patterns <b>atoms</b>, a stock with more patterns than greys <b>overcomplete</b>, the greedy pick <b>matching pursuit</b> and <b>orthogonal matching pursuit</b>, and refitting each atom by its top piece <b>K-SVD</b>. Tables with three directions are <b>tensors</b>; a sum of products of lists is the <b>tensor rank decomposition</b> or <b>canonical polyadic decomposition</b> (CP, also CANDECOMP or PARAFAC), laying flat is <b>unfolding</b> or <b>matricization</b>, a core with a turn in each direction the <b>Tucker decomposition</b> and, from each unfolding’s singular vectors, the <b>higher-order singular value decomposition</b>; fits that approach but never reach are <b>degenerate</b>, and the gap is <b>border rank</b>. The step grid from snapshots is <b>dynamic mode decomposition</b> (DMD), its shapes <b>DMD modes</b>, close kin of the <b>Koopman operator</b>. Squashing by random arrows is <b>random projection</b>, and the count of rows the <b>Johnson-Lindenstrauss</b> bound. Placing points by distances is <b>multidimensional scaling</b> (MDS); the exact rebuild is <b>classical MDS</b>, the misfit <b>stress</b>, the weighted form <b>Sammon mapping</b>. Keeping neighbours is <b>t-distributed stochastic neighbor embedding</b> (t-SNE), the number of real neighbours its <b>perplexity</b>, the map chances a <b>Student’s t-distribution</b> with one degree of freedom, and the gap the <b>Kullback-Leibler divergence</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="54d005">Scott Deerwester, Susan Dumais, George Furnas, Thomas Landauer and Richard Harshman published latent semantic analysis in 1990. Thomas Hofmann gave probabilistic latent semantic analysis in 1999, and David Blei, Andrew Ng and Michael Jordan latent Dirichlet allocation in 2003. Factoring ratings by turns spread during the Netflix Prize contest of 2006 to 2009, through a blog post by Simon Funk in 2006 and a survey by Yehuda Koren, Robert Bell and Chris Volinsky in 2009. Emmanuel Candès and Benjamin Recht showed in 2009 when few cells fill a low-rank table exactly, and Rahul Mazumder, Trevor Hastie and Robert Tibshirani gave soft impute in 2010. Pentti Paatero and Unto Tapper introduced positive matrix factorization in 1994, and Daniel Lee and Sebastian Seung made it widely known in 1999, with the multiplicative updates in 2001. Pierre Comon set out independent component analysis in 1994. Bruno Olshausen and David Field learned sparse patterns from photos in 1996; Stéphane Mallat and Zhifeng Zhang gave matching pursuit in 1993, and Michal Aharon, Michael Elad and Alfred Bruckstein K-SVD in 2006. Frank Hitchcock wrote a table as a sum of products of lists in 1927; J. Douglas Carroll with Jih-Jie Chang, and Richard Harshman, rediscovered it in 1970; Ledyard Tucker gave the core form in 1966, and Lieven De Lathauwer, Bart De Moor and Joos Vandewalle the higher-order singular value decomposition in 2000. Peter Schmid introduced dynamic mode decomposition around 2008 and published it in 2010. William Johnson and Joram Lindenstrauss proved the random-arrow bound in 1984. Warren Torgerson gave classical scaling in 1952, Joseph Kruskal fitting by stress in 1964, and John Sammon his mapping in 1969. Laurens van der Maaten and Geoffrey Hinton published t-SNE in 2008.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

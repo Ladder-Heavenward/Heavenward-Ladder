@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>34·math2 · How Do You Glue and Cut Spaces?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r34math.html">← 34·math how do holes multiply and pair?</a><a href="r34math3.html">next: 34·math3 how strange can a space or a knot be? →</a></p>
+  <div class="tags"><span class="tag vcls">topology</span><span class="tag math">34·math2 · mathematics</span></div>
+  <h1>How Do You Glue and Cut Spaces?</h1>
+  <p data-pid="b93161">How do you glue and cut spaces? 34b5 glued spaces, 34f sewed every closed surface from a polygon, and 34j counted holes on cuttings into triangles. This page cuts pieces finer at their centres until any map can be drawn piece by piece; turns any map into an inclusion and reads what it kills from a cone; sews a triangle that shrinks to a point yet cannot be pushed in from any edge; counts the handles of a surface that covers another with branch points; builds the cross-cap in space from one formula; tells apart surfaces that go on for ever by counting their ends; and twists a surface along a loop to make all its symmetries.</p>
+  <p class="gesture" data-pid="e3483a">Gluing and cutting change how a space is built, not what it is, and every new space is checked by the counts already in hand: the alternating count of 34f, the loop group of 34i and the holes of 34k. When a count is kept and the space looks different, look for what the count cannot see: a free edge, an end, a twist.</p>
+</header>
+
+<section class="class step" data-step="34math21">
+  <h2 class="sthead"><span class="stno">34math21</span>Cutting Every Piece at Its Centres</h2>
+  <p data-pid="44e24f">Evita draws a hillside for a computer picture as a mesh of triangles, and the triangles are too coarse. She cuts each one at its centre and at the midpoints of its edges, and joins each centre to the corners and midpoints: six smaller triangles where there was one. Then she does it again.</p>
+  <p data-pid="53144c">From here on, the <i>centre</i> of a piece is the average of its corners, and the <i>centre cut</i> of a k-piece is the cutting whose new pieces have as corners the centres of a corner, an edge holding it, a face holding that, and so on up to the whole piece: one new piece for each order of the k + 1 corners. Centre-cut technique: <b>the centre cut makes (k + 1)! pieces of each k-piece, keeps the alternating count (34f2), and shrinks the widest piece to at most k/(k + 1) of its width; so repeated centre cuts make every piece as small as wanted, and after enough of them every continuous map between cut spaces slides to one that carries each piece straight onto a piece.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: one triangle, cut">
+V, E, F:\ 3 + 3 + 1,\ \ 6 + 6,\ \ 6 @@ corners, midpoints, centre
+7 - 12 + 6 = 1 @@ the count of a disc, kept
+\text{a centre to a corner} \le \tfrac{k}{k+1}\,\text{width} @@ k of the k + 1 corners pull it away
+\htmlClass{new}{\text{after } m \text{ cuts: } \big(\tfrac23\big)^m \text{ of the width}} @@ heads to 0 (8)
+  </pre>
+  <p data-pid="6d3baa">From here on, the <i>star</i> of a corner is the open set made of the insides of all pieces that have it as a corner. For a map f from X to Y:</p>
+  <pre class="lines" data-k="ember" data-label="this page: a map, piece by piece">
+\text{stars of } Y\text{’s corners cover } Y @@ every point is inside some piece
+f^{-1}(\text{stars}) \text{ cover } X @@ pull-back (34b2)
+\text{a reach } r \text{ fits every } r\text{-ball in one} @@ cover-reach (34d4)
+\text{cut } X \text{ till each star is narrower than } r @@ the centre cut
+v \mapsto w \text{ with } f(\text{star } v) \subseteq \text{star } w @@ corner to corner
+\htmlClass{new}{\text{straight across each piece; slides to } f} @@ straight slides in each piece of Y
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">34·math2.1.1</span><span class="ph understand">understand</span>Why does cutting every piece at its centres make the pieces as small as wanted, and how does that let any continuous map be drawn piece by piece?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="34math22">
+  <h2 class="sthead"><span class="stno">34math22</span>Every Map an Inclusion, and the Cone That Shows What It Kills</h2>
+  <p data-pid="b65b3d">Claire wraps a ring of elastic twice round a round post, and ties a thread from each point of the ring, held high above, down to where that point lands on the post. The threads sweep out a surface between the ring and the post.</p>
+  <p data-pid="b2980c">From here on, the <i>threaded space</i> of a map f from X to Y is X × [0, 1] and Y, glued (34b5) so that (x, 1) is the point f(x). X sits at the top. Sliding every thread down to its foot slides the whole space onto Y and never moves Y, so f is the inclusion of X at the top followed by that slide. Squeeze the top, X × {0}, to one point, and the result is the <i>cone</i> of f.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the ring wrapped twice">
+f(z) = z^2 \text{ on the circle} @@ 26a’s powers, the elastic
+\text{threaded space: the twisted band} @@ its rim goes twice round its middle (34f3)
+\text{cone: a disc on a loop by } x\,x @@ the cross-cap (34f3)
+\htmlClass{new}{H_1 = \mathbb Z/2} @@ the loop, killed twice over
+  </pre>
+  <p data-pid="1052e8">The cone keeps the holes of Y that f does not reach, and sets to nothing those it does: the circle’s loop, reached twice, becomes a loop that twice over is nothing. A hole of X that f sends to nothing comes back one dimension up, as the cone over it. For f(z) = zⁿ the cone has H₁ = ℤ/n; for the circle sent to a single point, the cone is the sphere, and the lost loop is its 2-hole.</p>
+  <p data-pid="a2164f">Threaded-space technique: <b>gluing X × [0, 1] to Y along f at one end makes a space that slides onto Y and holds X at the other end, so every map is an inclusion followed by a slide; squeezing that end to a point makes the cone of f, whose k-holes are made from the k-holes of Y with the images of those of X set to nothing, and the (k − 1)-holes of X that f sends to nothing.</b> How the two kinds fit together is a chain of maps that rung 48 carries.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">34·math2.2.1</span><span class="ph understand">understand</span>How does the threaded space turn any map into an inclusion, and what does the cone of a map show about the holes the map sends to nothing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="34math23">
+  <h2 class="sthead"><span class="stno">34math23</span>A Space That Shrinks but Cannot Be Pushed In</h2>
+  <p data-pid="1ab79e">Randy makes a party hat from a paper triangle by gluing two edges into a cone. Now sew the third edge onto the same seam as well, all three edges as one, read round the triangle as a a a⁻¹. Paper in space cannot do it without passing through itself, but 34b5’s gluing can.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the sewn hat">
+V = 1,\ E = 1,\ F = 1:\ \chi = 1 @@ every corner sews to one
+\langle a \mid a\,a\,a^{-1}\rangle = \langle a \mid a \rangle @@ the loop group (34i2): nothing
+\partial(\text{face}) = a + a - a = a \ne 0 @@ no 2-hole
+\htmlClass{new}{\text{the holes of a point}} @@ and it slides to a point
+  </pre>
+  <p data-pid="7a9885">That it slides to a point, and not only has a point’s holes and loops, is held in trust here. From here on, a <i>free edge</i> of a cutting is an edge that only one face meets, and a <i>push-in</i> removes such a face with its free edge, which slides the space onto what is left. A filled triangle pushes in, edge by edge, to a corner. In the sewn hat, every edge of every cutting lies inside the triangle, met by two faces, or on the seam, met by three. No push-in can start.</p>
+  <p data-pid="bd685b">Free-edge technique: <b>a space can slide to a point and yet have no free edge in any cutting, so that no push-in can begin; the triangle sewn by a a a⁻¹ is one, with the loop group and the holes of a point.</b> A box with two rooms is another: each room is reached by a tunnel through the other room, and each tunnel is walled off from the room it passes through, so every wall has space on both sides.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">34·math2.3.1</span><span class="ph understand">understand</span>How can a space slide to a point and still offer no free edge to start pushing in from?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="34math24">
+  <h2 class="sthead"><span class="stno">34math24</span>Counting Handles Over Branch Points</h2>
+  <p data-pid="0e93c1">Jean pushes a rod straight through a bicycle inner tube, across its middle, piercing the rubber at four points. A half turn about the rod puts the tube back on itself. Pair each point with the one the half turn sends it to: the four pierced points pair only with themselves. The pairs make a closed surface. Which one?</p>
+  <p data-pid="da458c">From here on, a <i>branched covering</i> with n sheets is a map onto a closed surface that is a covering (34g5) away from finitely many <i>branch points</i>, and near each point above a branch point acts as z ↦ zᵉ (26i2), e sheets joined there. Cut the surface below with the branch points among its corners. Each face and edge lifts to n; each corner lifts to n, except that a point where e sheets join counts once, not e times.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s tube">
+\chi(\tilde S) = n\,\chi(S) - \textstyle\sum (e - 1) @@ faces and edges n times, corners fewer
+0 = 2\,\chi(S) - 4 \times 1 @@ two sheets, four points, e = 2
+\htmlClass{new}{\chi(S) = 2:\ \text{the sphere}} @@ by 34f4
+  </pre>
+  <p data-pid="afcbbb">Branch-count technique: <b>if S̃ is an n-sheeted branched covering of a closed surface S, then χ(S̃) = nχ(S) − Σ(e − 1), the sum over the points above the branch points, with e the sheets joined at each.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: other coverings">
+\text{two sheets, } 2g + 2 \text{ points}: 4 - (2g + 2) = 2 - 2g @@ g handles over the sphere
+z \mapsto z^2 \text{ round an axis}: 4 - 2 = 2 @@ the sphere over itself, at two poles
+\htmlClass{new}{\text{no branch points}: \chi(\tilde S) = n\,\chi(S)} @@ the sphere covers only itself and the cross-cap
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">34·math2.4.1</span><span class="ph understand">understand</span>How does the count of a surface that covers another with branch points follow from cutting the lower surface, and what does each point where sheets join take away?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="34math25">
+  <h2 class="sthead"><span class="stno">34math25</span>The Cross-Cap Built in Space</h2>
+  <p data-pid="3d0639">Jean’s 3D printer takes a formula. She sends each point (x, y, z) of a ball’s surface to (yz, zx, xy). Opposite points (x, y, z) and (−x, −y, −z) land on the same point, so the printed shape is the sphere with opposite points joined: the cross-cap of 34n3, as 34g5’s covering shows.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the printed surface">
+X = yz,\ Y = zx,\ Z = xy @@ on x² + y² + z² = 1
+X^2Y^2 + Y^2Z^2 + Z^2X^2 = x^2y^2z^2 @@ factor out x² + y² + z²
+\htmlClass{new}{X^2Y^2 + Y^2Z^2 + Z^2X^2 = XYZ} @@ the surface’s equation
+  </pre>
+  <p data-pid="4ff1e2">From here on, a <i>pinch point</i> is a point where a line along which a surface crosses itself comes to an end, and the two crossing sheets fold into one. On Jean’s surface, a point of the X axis has zx = xy = 0, so x = 0, or else y = z = 0, which gives the centre; with x = 0, X = yz and y² + z² = 1, which has two opposite pairs of answers while |X| < ½ and one pair at |X| = ½.</p>
+  <pre class="lines" data-k="ember" data-label="this page: where it crosses">
+|yz| \le \tfrac12 \text{ when } y^2 + z^2 = 1 @@ (y − z)² ≥ 0 and (y + z)² ≥ 0
+|X| < \tfrac12:\ \text{two sheets cross} @@ two pairs of answers
+\htmlClass{new}{X = \pm\tfrac12:\ \text{pinch points}} @@ one pair: the sheets fold
+  </pre>
+  <p data-pid="1795c1">Cross-cap-model technique: <b>(x, y, z) ↦ (yz, zx, xy) sends opposite points of the sphere to one point and so builds the cross-cap in space, as the surface X²Y² + Y²Z² + Z²X² = XYZ; it crosses itself along three segments of the axes, which meet three at a time at the centre and end at six pinch points at distance one half.</b> The cross-cap cannot sit in space without crossing itself; a model with crossings but no pinch point exists, and so does a way to turn a sphere inside out through surfaces that cross themselves but never pinch or crease, whose half-way stage is a surface of four-fold turning symmetry. Both are held in trust. Squeeze one ring round a torus to a point instead, and the holes are 1, 1, 1, with count 1.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">34·math2.5.1</span><span class="ph understand">understand</span>How does sending opposite points of the sphere to one point build the cross-cap in space, and where does that model cross and pinch?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="34math26">
+  <h2 class="sthead"><span class="stno">34math26</span>Surfaces That Go On for Ever</h2>
+  <p data-pid="60d0be">Mike builds a climbing frame from hollow tubes: two long rails joined by rungs. The surface of the tubes has a handle for each rung after the first. Picture the rails going on for ever both ways, then a second frame that starts at a wall and goes on for ever one way. Both surfaces have handles without end. Are they the same shape?</p>
+  <p data-pid="6d017c">From here on, for a space in one piece, take a finitely covered part K and count the pieces of what is left outside K that lie in no finitely covered part; the space’s number of <i>ends</i> is the largest such count, over every K. A same-shape map carries finitely covered parts to finitely covered parts (34e2) and pieces to pieces, so it keeps the number of ends.</p>
+  <pre class="lines" data-k="ember" data-label="this page: ends counted">
+\text{plane: 1 end, no handles} @@ outside a disc, one piece
+\text{open tube: 2 ends} @@ outside a band, two pieces
+\text{frame from a wall: 1 end, endless handles} @@ 
+\htmlClass{new}{\text{frame both ways: 2 ends, endless handles}} @@ so not the same shape
+  </pre>
+  <p data-pid="300c47">End-count technique: <b>the number of ends of a space in one piece is the most pieces left outside a finitely covered part that lie in no finitely covered part; same-shape maps keep it, so two surfaces with endless handles and different numbers of ends are not the same shape.</b></p>
+  <p data-pid="7c31a1">For two-sided surfaces with no edge, that is nearly all there is: such a surface is fixed, up to shape, by its number of handles, its set of ends, and which ends have handles crowding toward them. That listing is held in trust here. The set of ends need not be finite: it can be a dust like the one rung 35 builds by throwing away middle thirds (35i).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">34·math2.6.1</span><span class="ph understand">understand</span>What is an end of a space, and why does counting ends tell apart two surfaces that both have handles without end?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="34math27">
+  <h2 class="sthead"><span class="stno">34math27</span>Twisting Along a Loop</h2>
+  <p data-pid="89ab5d">Sarah paints a stripe along the length of a bicycle inner tube. She cuts the tube straight across, turns one cut end a full turn, and glues it back. The tube is the same tube, but the stripe now winds once round it near the cut.</p>
+  <p data-pid="02dccc">From here on, a <i>twist</i> along a loop on a surface cuts along the loop, turns one side a full turn and sews it back. On the torus take a, the loop round the tube, and b, the loop along it; they make H₁ = ℤ² (34k3). A twist along a sends b to b + a and keeps a; a twist along b sends a to a − b, turning the other way.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two twists as grids">
+T_a = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix},\ T_b = \begin{pmatrix} 1 & 0 \\ -1 & 1 \end{pmatrix} @@ columns: where a and b go
+T_a T_b T_a = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix} @@ a quarter turn
+\htmlClass{new}{(T_a T_b T_a)^2 = -I} @@ a half turn of the torus
+  </pre>
+  <p data-pid="d0d9b8">From here on, the <i>symmetry group</i> of a two-sided surface is its same-shape maps to itself that keep its sides, counted alike when they slide into one another. On the torus, every grid of whole numbers with determinant 1 (27e) is a straight map of the plane that carries the whole-number points to themselves, and so a symmetry; that these are all of them is held in trust. Multiplying by Tₐᵏ adds k times the second row to the first, and by T_bᵏ takes k times the first from the second: the row moves of 27l. The remainder chain of greatest common factors brings any first column to (1, 0) or (−1, 0).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the scrambler of 34math4">
+A = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix} \xrightarrow{T_a^{-1}} \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix} @@ first row less the second
+\xrightarrow{T_b} I @@ second row less the first
+\htmlClass{new}{A = T_a\,T_b^{-1}} @@ two twists
+  </pre>
+  <p data-pid="addaa8">Twist technique: <b>a twist along a loop keeps the surface but carries every loop that crosses it once round it once more; on the torus the twists along the two basic loops act on the holes as the grids Tₐ and T_b, and by the remainder chain their products give every grid of whole numbers with determinant 1, so every symmetry of the torus is made of twists.</b> On a surface of g handles, 2g + 1 twists are enough; that is held in trust.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">34·math2.7.1</span><span class="ph understand">understand</span>What does a twist along a loop do to the loops that cross it, and why do the twists along two loops make every symmetry of the torus?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="34math28">
+  <h2 class="sthead"><span class="stno">34math28</span>Moves to Watch Out For</h2>
+  <p data-pid="cf0f3f">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{one centre cut suits every map}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; how many cuts depends on the map’s reach r (34math21)
+\text{the cone has the holes of } Y\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; what f reaches is set to nothing, what f kills moves up one (34math22)
+\text{it slides to a point, so it pushes in}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the sewn hat slides to a point with no free edge (34math23)
+\chi(\tilde S) = n\,\chi(S) \text{ with branch points}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each point where e sheets join takes away e − 1 (34math24)
+\text{endless handles, so the same shape}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; count the ends too (34math26)
+\text{a twist changes the surface}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; it keeps the surface and moves the loops that cross the cut (34math27)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">34·math2.8.1</span><span class="ph understand">understand</span>Which move above forgets what each point where sheets join takes away from the count, and how much does it take?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">34·math2.9.1</span><span class="tagq">do</span>Choose a number of sheets and some branch points for a covering of the sphere, decide how many sheets join above each, and find the count and the handles of the surface above; check that the handles come out a whole number.</div>
+  <div class="chq"><span class="chid">34·math2.9.2</span><span class="tagq">make</span>Make a cutting of the sewn hat into triangles and check that every edge is met by two faces or three, never one.</div>
+  <div class="chq"><span class="chid">34·math2.9.3</span><span class="tagq">converse</span>A space that pushes in to a point slides to a point. Decide whether every space that slides to a point pushes in to a point, and say what the sewn hat shows.</div>
+  <div class="chq"><span class="chid">34·math2.9.4</span><span class="tagq">edge</span>Say what the branch count gives when there are no branch points, and which closed surfaces can then cover the sphere and which the cross-cap.</div>
+  <div class="chq"><span class="chid">34·math2.9.5</span><span class="tagq">open</span>Whether every space of triangles that slides to a point, multiplied by a stretch, pushes in to a point is not known. Try it on the sewn hat, and say what you would have to show for every such space.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r34math.html">← 34·math · how do holes multiply and pair?</a><a href="r34math3.html">34·math3 · how strange can a space or a knot be? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="bb502c">The centre is the <b>barycentre</b>, the centre cut <b>barycentric subdivision</b>, a k-piece a <b>simplex</b>, the star an <b>open star</b>, and the piece-by-piece map a <b>simplicial approximation</b>. The threaded space is the <b>mapping cylinder</b> and the cone the <b>mapping cone</b>; the slide onto Y is a <b>deformation retraction</b>, and the chain of maps rung 48 carries is a <b>long exact sequence</b>. The sewn hat is the <b>dunce hat</b>, the box with two rooms <b>Bing’s house</b> or the <b>house with two rooms</b>; a space that slides to a point is <b>contractible</b>, a free edge a <b>free face</b>, a push-in an <b>elementary collapse</b>, and the open question <b>Zeeman’s</b> collapsing question. A branched covering’s e is its <b>ramification index</b>, and the branch count is the <b>Riemann-Hurwitz formula</b>; two sheets over the sphere give a <b>hyperelliptic</b> surface, and Jean’s tube folds into the <b>pillowcase</b>. Jean’s printed surface is the <b>Roman surface</b> or <b>Steiner surface</b>, a model of the <b>real projective plane</b>; a pinch point is a <b>Whitney umbrella</b>; the model with no pinch point is <b>Boy’s surface</b>, turning a sphere inside out is <b>sphere eversion</b>, its half-way stage the <b>Morin surface</b>, and the torus squeezed at a ring the <b>pinched torus</b>. Ends are <b>Freudenthal ends</b>; the frame from a wall is the <b>Loch Ness monster</b> surface, the frame both ways the <b>Jacob’s ladder</b> surface, a surface of g handles a <b>genus g surface</b>, and the listing of surfaces without end that of <b>Kerékjártó</b> and <b>Richards</b>. A twist is a <b>Dehn twist</b>, the symmetry group the <b>mapping class group</b>, the torus’s grids <b>SL(2, ℤ)</b>, and the 2g + 1 twists the <b>Humphries generators</b>, after <b>Lickorish’s</b> twist result.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="566f12">L. E. J. Brouwer approximated maps piece by piece around 1911 to 1912. J. H. C. Whitehead used the mapping cylinder in his work of the 1940s and 1950s. Christopher Zeeman studied the dunce hat in 1964, and R. H. Bing described his house in the same year. Bernhard Riemann used the branch count in 1857 and Adolf Hurwitz proved it in general in 1891. Jakob Steiner found his surface in Rome in 1844. Werner Boy found his surface in 1901. Stephen Smale proved in 1957 to 1958 that a sphere can be turned inside out, and Bernard Morin found the half-way surface in the 1970s. Hans Freudenthal defined ends in 1931. Béla Kerékjártó listed surfaces without end in 1923, and Ian Richards completed the list in 1963. Max Dehn studied twists in 1938, Raymond Lickorish showed in 1964 that finitely many twists make every symmetry, and Stephen Humphries found the least number in 1979.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

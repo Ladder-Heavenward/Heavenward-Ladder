@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>33·econ · Can Option Prices Be Solved Like Heat Spreading?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r33comp5.html">← 33·comp5 how does software smooth and mend a photo?</a><a href="r33eng.html">next: 33·eng how do you draw a flow or a field by hand? →</a></p>
+  <div class="tags"><span class="tag vcls">accounting and finance</span><span class="tag econ">33·econ · economics</span></div>
+  <h1>Can Option Prices Be Solved Like Heat Spreading?</h1>
+  <p data-pid="43cb8b">Can option prices be solved like heat spreading? 30·econ2 rolled options back down trees of many short steps and watched the prices close in on one number, and 33·then turned the price statement into the heat statement by a change of knobs. This page meets the two halves. It finds the number the trees close in on, in closed form, and reads it for futures, shares and currencies; takes its slopes; prices the right to swap one share for another and a firm’s shares; steps the price statement on a grid; prices payoffs that watch the whole path; lets a rate be pulled back to its middle; lets the width depend on the price; prices the wobble itself; and asks how much of a pot to keep in a share that wanders.</p>
+  <p class="gesture" data-pid="fc4b78">Under the copying weights the forward is a fair game, so a price is the brought-back average of the payoff over a bell. Where the payoff is simple, complete the square and the average comes out in closed form; where it is not, step the heat statement on a grid or draw the paths. Choose the money unit that makes the sum easiest, and check every answer against the trees.</p>
+</header>
+
+<section class="class step" data-step="33econ1">
+  <h2 class="sthead"><span class="stno">33econ1</span>The Price the Trees Close In On</h2>
+  <p data-pid="874637">Sarah’s right to buy a wheat future at 100 in a year, with the futures price at 100, a width of 20% a year and the bank at 5%, was rolled back on trees in 30econ21: 9.48, 6.72, 8.22, and 7.58 at a thousand steps. The log of the last futures price is a sum of many small independent steps, so it heads to a bell (30j3) with spread σ²T; the weights make the future a fair game, so its average stays F.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the last price, and the right to buy">
+F_T = F\,e^{\sigma\sqrt{T}Z - \sigma^2T/2} @@ Z a standard bell
+E\,F_T = F @@ the bell’s average-function (30j2)
+C = e^{-rT}\,E\max(F_T - K,\ 0) @@ brought back (8econ45)
+F_T > K \iff Z > -d_2 @@ 
+d_2 = \tfrac{\ln(F/K) - \sigma^2T/2}{\sigma\sqrt{T}} @@ 
+  </pre>
+  <p data-pid="ca35cb">The payoff is F_T less K on the paying side. The K part is K times the chance Φ(d₂). For the F_T part, completing the square in the bell’s density slides the bell along by σ√T.</p>
+  <pre class="lines" data-k="ember" data-label="this page: completing the square">
+e^{s z}\,\varphi(z) = e^{s^2/2}\,\varphi(z - s) @@ s = σ√T
+E[F_T;\ Z > -d_2] = F\,\Phi(d_2 + s) @@ the bell slid by s
+d_1 = d_2 + \sigma\sqrt{T} @@ 
+\htmlClass{new}{C = e^{-rT}\big[F\Phi(d_1) - K\Phi(d_2)\big]} @@ the bell price
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s wheat option">
+d_1 = 0.1,\ \ d_2 = -0.1 @@ 
+0.9512 \times 100 \times (0.5398 - 0.4602) @@ 
+\htmlClass{new}{= 7.58} @@ the thousand-step tree’s number
+  </pre>
+  <p data-pid="4badb7">From here on, the <i>bell price</i> is this closed form. 33then5 turned the price statement into heat and spread the last day’s value backward by a bell of spread σ²τ (33b3): that spreading is the same average, so the statement gives the same price. Bell-price technique: <b>if, under the copying weights, the forward is a fair game whose log at the last date is a bell of spread σ²T, a right to buy at K is worth e^{−rT}[FΦ(d₁) − KΦ(d₂)], with d₁ = (ln(F/K) + σ²T/2)/(σ√T) and d₂ = d₁ − σ√T; it is the limit of the trees of shrinking steps and the answer of the price statement.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·econ.1.1</span><span class="ph understand">understand</span>Why does completing the square in the bell’s density turn the average payoff of a right to buy into two values of Φ, and why do trees of shrinking steps reach the same number?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33econ2">
+  <h2 class="sthead"><span class="stno">33econ2</span>Futures, Shares and Currencies</h2>
+  <p data-pid="5d85a7">The bell price is written on the forward, so one formula serves every kind of underlying: only F changes. A futures price is its own forward, which is Sarah’s case. A share paying nothing has F = Se^{rT}, and the formula becomes SΦ(d₁) − Ke^{−rT}Φ(d₂). A currency has F = Se^{(r − r_f)T}, the foreign rate playing a dividend (30econ22); a right to sell follows by parity (30econ23).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s share and Claire’s currency">
+S = K = 100,\ \sigma = 20\%,\ r = 5\%: @@ Joy’s right to buy
+d_1 = 0.35,\ \ d_2 = 0.15 @@ 
+100 \times 0.6368 - 95.12 \times 0.5596 = 10.45 @@ 
+P = e^{-rT}\big[K\Phi(-d_2) - F\Phi(-d_1)\big] @@ a right to sell
+F = 1.1222,\ d_1 = 0.25,\ d_2 = 0.15 @@ Claire’s, width 10%
+\htmlClass{new}{P = 0.0324} @@ 30econ22’s thousand steps
+  </pre>
+  <p data-pid="738393">Mike’s firm buys a right on a share priced abroad at 100 in its own currency, paid at home at one home unit for each point. Let X be the home price of one foreign unit. Under the home weights X grows at r − r_f, and the home value XS of the share must grow like the home bank. The wandering chain on a product (33d2) adds a cross term, the averaged product of the two moves.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the tilted forward">
+\tfrac{d(XS)}{XS} = \tfrac{dX}{X} + \tfrac{dS}{S} + \tfrac{dX\,dS}{XS} @@ the wandering chain
+r = (r - r_f) + \text{drift of } S + c @@ c = ρσ_Sσ_X
+\text{drift of } S = r_f - c @@ 
+F = 100\,e^{0.03 - 0.006} = 102.43 @@ ρ = 0.3, widths 20% and 10%
+\htmlClass{new}{C = 8.88,\ \text{not } 9.23} @@ the tilt costs 0.35
+  </pre>
+  <p data-pid="e1d71b">Forward-reading technique: <b>the bell price takes the forward of whatever is bought: the futures price itself, Se^{rT} for a share paying nothing, Se^{(r − r_f)T} for a currency; and a payoff on a foreign price paid at home at a fixed rate uses the tilted forward Se^{(r_f − c)T}, where r_f is the bank rate of the price’s own currency and c the averaged product of the moves in the price’s log and the exchange rate’s log, a year’s worth.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·econ.2.1</span><span class="ph understand">understand</span>Why does one closed price serve futures, shares and currencies alike, and where does the cross term in the tilted forward come from?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33econ3">
+  <h2 class="sthead"><span class="stno">33econ3</span>The Slopes in Closed Form</h2>
+  <p data-pid="b13c89">Joy read the slopes of her book of 100 rights to buy off a tree in 30econ28: 63.7 in price, a bend of 1.88, 37.5 a point of width, and −1.76 a day. Now the price is a formula, so the slopes are slopes of a formula. One fact does most of the work: the two bell heights in it balance, so the terms from the slopes of d₁ and d₂ cancel.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one right to buy">
+S\varphi(d_1) = Ke^{-rT}\varphi(d_2) @@ complete the square again
+\Delta = \Phi(d_1) = 0.6368 @@ the d-slope terms cancel
+\Gamma = \tfrac{\varphi(d_1)}{S\sigma\sqrt{T}} = 0.01876 @@ 
+\nu = S\varphi(d_1)\sqrt{T} = 37.52 @@ per whole unit of width
+\theta = -\tfrac{S\varphi(d_1)\sigma}{2\sqrt{T}} - rKe^{-rT}\Phi(d_2) @@ 
+\theta = -3.752 - 2.661 = -6.414 @@ a year
+  </pre>
+  <p data-pid="dd2ec3">For the book of 100: 63.7, 1.88, 0.375 times 100 = 37.5 a point of width, and −6.414 × 100 / 365 = −1.76 a day. The tree’s differences were the formula’s slopes all along. The four slopes also check the price statement of 33then5.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the price statement, checked">
+\theta + \tfrac12\sigma^2S^2\Gamma + rS\Delta - rC @@ 
+= -6.414 + 3.752 + 3.184 - 0.523 @@ 
+\htmlClass{new}{= 0} @@ to the last digit
+  </pre>
+  <p data-pid="af011b">Closed-slopes technique: <b>for a right to buy on a share paying nothing, the slope in price is Φ(d₁), the bend φ(d₁)/(Sσ√T), the slope in width Sφ(d₁)√T, and the slope in time −Sφ(d₁)σ/(2√T) − rKe^{−rT}Φ(d₂); the d-slope terms cancel because Sφ(d₁) = Ke^{−rT}φ(d₂), and the four together satisfy the price statement θ + ½σ²S²Γ + rSΔ = rC.</b> The bend is largest near the strike and near the last date, where a hedge must be traded most often.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·econ.3.1</span><span class="ph understand">understand</span>Why do the slopes of d₁ and d₂ drop out of the slope in price, and how do the four slopes check the price statement?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33econ4">
+  <h2 class="sthead"><span class="stno">33econ4</span>The Right to Swap One Share for Another</h2>
+  <p data-pid="c1a288">Terry’s right in 30econ24 paid the gap between two shares, both at 100, if the first ended above the second; widths 20% and 30%, logs linked at one half. Simulation gave 10.32 ± 0.28. Measure everything in shares of the second instead of in money. The payoff is the second share times max(A/B − 1, 0): a right to buy the ratio at 1. In shares of B nothing earns interest, so the bank rate drops out.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the ratio’s width">
+\sigma^2 = \sigma_A^2 + \sigma_B^2 - 2\rho\,\sigma_A\sigma_B @@ the spread of a difference (30g2)
+= 0.04 + 0.09 - 0.06 = 0.07,\ \ \sigma = 0.2646 @@ 
+d_1 = \tfrac{\ln(A/B) + \sigma^2T/2}{\sigma\sqrt{T}} = 0.1323 @@ d₂ = −0.1323
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s price">
+A\,\Phi(d_1) - B\,\Phi(d_2) @@ the bell price, r = 0, in B’s units
+100 \times (0.5526 - 0.4474) @@ 
+\htmlClass{new}{= 10.52} @@ inside 10.32 ± 0.28
+  </pre>
+  <p data-pid="0dbd82">From here on, a <i>money unit</i> is whatever the prices are counted in. Choosing the second share as the money unit turns a payoff on two prices into a payoff on one, their ratio, whose width comes from both and from how they move together. The more they move together, the cheaper the right.</p>
+  <p data-pid="e446ed">Swap-right technique: <b>the right to give one share B for another A at the last date is worth AΦ(d₁) − BΦ(d₂), with d₁ = (ln(A/B) + σ²T/2)/(σ√T), d₂ = d₁ − σ√T and σ² = σ_A² + σ_B² − 2ρσ_Aσ_B; it is the bell price of the ratio, with the second share as the money unit, and no bank rate enters.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·econ.4.1</span><span class="ph understand">understand</span>Why does counting in shares of one asset turn the right to swap two assets into an option on one ratio, and why does the bank rate drop out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33econ5">
+  <h2 class="sthead"><span class="stno">33econ5</span>A Firm’s Shares in Closed Form</h2>
+  <p data-pid="3c9d02">In 30econ83 a firm with assets of 100, owing 80 due in a year, asset width 25% and the bank at 5%, had shares worth 25.4 on a tree of a thousand steps, lenders 74.6, and a weighted chance of default between 0.16 and 0.17 that zigzagged with the steps. The shares are a right to buy the assets at 80, so the bell price on a share paying nothing gives them at once.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the firm, closed">
+d_1 = \tfrac{\ln(100/80) + 0.05 + 0.03125}{0.25} = 1.2176 @@ 
+d_2 = 0.9676 @@ the distance to default
+100 \times 0.8883 - 76.10 \times 0.8334 = 25.41 @@ the shares
+100 - 25.41 = 74.59 @@ the lenders
+\ln(80/74.59) - 0.05 = 2.0\% @@ the lenders’ extra rate
+\htmlClass{new}{P(V_T < 80) = \Phi(-d_2) = 0.167} @@ the zigzag settles
+  </pre>
+  <p data-pid="5f5b00">The default chance here is under the copying weights, where the assets grow like the bank. A chance meant as a forecast puts the assets’ own expected growth μ in place of r inside d₂; with μ above r the distance grows and the chance falls.</p>
+  <p data-pid="c7544a">Closed-firm technique: <b>a firm’s shares are the bell price of a right to buy its assets V at what it owes D, payable at T; the lenders hold V less the shares; and the chance of default is Φ(−d₂), d₂ = (ln(V/D) + (r − σ²/2)T)/(σ√T) being the distance to default in widths, under the copying weights, or with μ for r as a forecast.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·econ.5.1</span><span class="ph understand">understand</span>How does the bell price give a firm’s shares and its chance of default, and what changes when that chance is meant as a forecast?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33econ6">
+  <h2 class="sthead"><span class="stno">33econ6</span>Stepping the Price Statement on a Grid</h2>
+  <p data-pid="efb353">Many payoffs have no closed form. 33k2 stepped heat on a grid by second quotients and found a tick that breaks it. In the log price x and the time left τ, 33then5’s price statement has the heat statement’s second slope, a drift and a leak. One explicit tick makes each new value a weighted sum of three old ones, brought back by one tick.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one tick of the grid">
+V_\tau = \tfrac12\sigma^2V_{xx} + \big(r - \tfrac12\sigma^2\big)V_x - rV @@ in x = ln S
+a = \sigma^2\Delta\tau / \Delta x^2 @@ 
+p_{\pm} = \tfrac{a}{2} \pm \tfrac{(r - \sigma^2/2)\Delta\tau}{2\Delta x},\ \ p_0 = 1 - a @@ 
+V_j^{\text{new}} = e^{-r\Delta\tau}\big(p_+V_{j+1} + p_0V_j + p_-V_{j-1}\big) @@ 
+\htmlClass{new}{a \le 1 \iff \text{no weight below } 0} @@ 33k2’s tick, with κ = ½σ²
+  </pre>
+  <p data-pid="626672">With no weight below 0 and weights adding to 1, the tick is a tree with three branches at each fork. From here on, a <i>three-way tree</i> is such a tick. Joy’s right to buy, priced on finer and finer grids:</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s 10.45 on grids">
+\Delta x = 0.2,\ 4 \text{ ticks}:\ 9.59 @@ a = 0.25
+\Delta x = 0.1,\ 10 \text{ ticks}:\ 10.29 @@ a = 0.4
+\Delta x = 0.05:\ 10.41,\ \ 0.025:\ 10.44 @@ 
+\Delta x = 0.05,\ 10 \text{ ticks}:\ -460 @@ a = 1.6: the zigzag grows
+\htmlClass{new}{\text{a right to sell, any day}: 6.09} @@ against 5.57 at the end only
+  </pre>
+  <p data-pid="d33e7a">The last line is why grids are used. A right to sell that may be used on any day has no closed form; on the grid, after each tick the value is replaced by the larger of itself and what using it now pays, as 30econ23 took the greater at each choice fork. Payoffs on several prices still go to simulation (30econ24): a grid in many prices grows too fast.</p>
+  <p data-pid="3eb8eb">Price-grid technique: <b>in the log price, step the price statement backward from the payoff with three-point ticks whose weights a/2 ± (r − σ²/2)Δτ/(2Δx) and 1 − a, a = σ²Δτ/Δx², are a three-way tree when a ≤ 1, bringing back each tick; the grid prices converge as Δx shrinks, a tick with a above 1 blows up, and a choice to act early is priced by taking the greater of holding and acting at every node.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·econ.6.1</span><span class="ph understand">understand</span>Why are the weights of one explicit tick on the price grid a three-way tree, and what goes wrong when the tick is too long for the spacing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33econ7">
+  <h2 class="sthead"><span class="stno">33econ7</span>Payoffs That Watch the Path</h2>
+  <p data-pid="4cfd61">Some payoffs are a piece of the bell price. Joy’s bank offers her a right that pays 1 if the share ends above 100 and nothing otherwise. It is the K part of the bell price alone.</p>
+  <pre class="lines" data-k="ember" data-label="this page: pays 1 above 100">
+e^{-rT}\,\Phi(d_2) @@ the chance under the weights, brought back
+\htmlClass{new}{0.9512 \times 0.5596 = 0.532} @@ 
+  </pre>
+  <p data-pid="945deb">A right to buy that dies the moment the share touches 130 is priced on footing 6’s grid with an edge at 130 held at 0, as 33j1 held a rod’s end: 3.34, against 10.45 without the edge, since the paths that pay most are the ones that die. A payoff on the average of the share’s twelve month-end prices, or on the share less its lowest month-end price, needs the whole path, so Randy simulates as 30econ24 did.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s paths, 20 000 of them">
+\max(\bar S - 100,\ 0):\ 6.24 \pm 0.12 @@ the average of twelve months
+S_T - \min S:\ 14.77 \pm 0.20 @@ the lowest month-end
+\htmlClass{new}{\text{plain right to buy}:\ 10.45} @@ an average wobbles less
+  </pre>
+  <p data-pid="74effa">Path-payoff technique: <b>a payoff of 1 above the strike is worth e^{−rT}Φ(d₂); a right that dies at a level is priced on the grid with an edge held at 0 there; a payoff on an average or an extreme of the path is priced by simulating paths under the copying weights; and an average, wobbling less than the last price, is worth less than the plain right.</b> A level watched only at month-ends is touched less often than one watched always, and is worth more.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·econ.7.1</span><span class="ph understand">understand</span>How is a right that dies at a level priced on a grid, and why does a payoff on the average of a path cost less than one on its last price?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33econ8">
+  <h2 class="sthead"><span class="stno">33econ8</span>A Rate Pulled Back, and Options on Rates</h2>
+  <p data-pid="4f4f6a">Evita models the bank’s short rate as a wanderer pulled toward a middle level b at a speed a, with a width σ in rate points: dr = a(b − r)dt + σdB. 30econ26 pulled a rate in its logs on a tree; this one is pulled in its own units and solved in closed form. The product technique with e^{at} clears the pull; the wandering chain adds nothing, since e^{at}r has no second slope in r.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the pulled rate">
+d\big(e^{at}r\big) = e^{at}\big(ab\,dt + \sigma\,dB\big) @@ 
+E\,r(t) = b + (r_0 - b)\,e^{-at} @@ 
+\text{spread} = \sigma^2\tfrac{1 - e^{-2at}}{2a} @@ the average square (33d1)
+a = 0.5,\ b = 5\%,\ r_0 = 2\%,\ \sigma = 2\% @@ 
+\text{a year on: } 3.18\%,\ \text{width } 1.59\% @@ 
+\htmlClass{new}{\text{long run: width } 2\%,\ P(r < 0) = 0.006} @@ below 0 is possible
+  </pre>
+  <p data-pid="213c58">Options on rates are mostly priced by footing 2’s reading. A right that pays the year’s rate less 5%, on 100, if positive, the rate fixed in a year and paid a year after, is the bell price on the forward rate, brought back with the price of a payment in two years. A row of them is a cap. A right to enter a swap (15econ3) at a fixed rate is the bell price on the forward swap rate, times the price of the row of fixed payments.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one year of a cap">
+F = K = 5\%,\ \sigma = 20\%,\ T = 1 @@ the forward rate
+0.05\,\big(\Phi(0.1) - \Phi(-0.1)\big) = 0.00398 @@ 
+\htmlClass{new}{100 \times 0.9048 \times 0.00398 = 0.360} @@ brought back two years
+  </pre>
+  <p data-pid="144ea1">Pulled-rate technique: <b>a short rate with dr = a(b − r)dt + σdB has average b + (r₀ − b)e^{−at} and spread σ²(1 − e^{−2at})/(2a), heading to σ²/(2a); it can go below 0, unlike a rate in logs; and a cap is a row of bell prices on forward rates, a right to enter a swap one bell price on the forward swap rate times the price of its fixed payments.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·econ.8.1</span><span class="ph understand">understand</span>How does the product technique solve a rate pulled toward its middle, and how is one year of a cap priced by the bell price?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33econ9">
+  <h2 class="sthead"><span class="stno">33econ9</span>A Width That Depends on the Price</h2>
+  <p data-pid="2d33f6">Claire reads the market’s prices for rights to buy one share at strikes 80, 100 and 120, and for each finds the one width that makes the bell price match. From here on, that is the <i>quoted width</i>. If the bell were the whole story the three would agree. They do not: lower strikes quote wider. A width that rises as the price falls does this.</p>
+  <p data-pid="62d808">Claire tries a width that grows as the price falls, σ(S) = 0.2 √(100/S), and prices on footing 6’s grid, the weights set at each node from that node’s width. Then she reads back the quoted widths.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the width at each price, and what it quotes">
+\sigma(81) = 22.2\%,\ \sigma(100) = 20\%,\ \sigma(121) = 18.2\% @@ 
+K = 80:\ 24.75,\ \text{quoted } 21.1\% @@ 
+K = 100:\ 10.44,\ \text{quoted } 20.0\% @@ 
+\htmlClass{new}{K = 120:\ 2.95,\ \text{quoted } 19.1\%} @@ a slope across strikes
+  </pre>
+  <p data-pid="674f53">A width set node by node, σ(S, t), can be fitted to match every quoted price at once; reading it from how quoted prices bend in the strike and grow with the date needs a forward form of the price statement, carried by the Infinity series. A width that wanders on its own, linked to the price, matches the slope across strikes and how it moves; it takes two wanderers and is simulated (30econ24).</p>
+  <p data-pid="1fd366">Price-width technique: <b>read each quoted price back to the one width the bell price needs; when those widths differ across strikes, let the width depend on the price and time and price on the grid with node-by-node weights, a width that grows as the price falls making lower strikes quote wider; or let the width wander as a second linked process and simulate.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·econ.9.1</span><span class="ph understand">understand</span>What does it mean when quoted widths differ across strikes, and how does a width that depends on the price produce that pattern?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33econ10">
+  <h2 class="sthead"><span class="stno">33econ10</span>Buying the Wobble Itself</h2>
+  <p data-pid="6bd593">Jean wants a contract that pays the share’s realised spread over a year, σ² added up along the path, less a fixed amount agreed today. She needs the fair fixed amount. The wandering chain (33d2) on the log of the price splits the realised spread into two traded pieces.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the log of the price">
+d\ln S = \tfrac{dS}{S} - \tfrac12\sigma^2\,dt @@ the wandering chain
+\textstyle\int_0^T \sigma^2\,dt = 2\int_0^T \tfrac{dS}{S} - 2\ln\tfrac{S_T}{S_0} @@ 
+\text{first part: hold } \tfrac{1}{S} \text{ shares, kept up} @@ a fair game: worth 0
+\text{second part: a payoff of } -2\ln S_T @@ built from options
+  </pre>
+  <p data-pid="ae514a">Any payoff with a second slope is a straight line plus rights to sell below F and rights to buy above, each strike K weighted by the payoff’s second slope there (23a’s remainder, written as an integral). For −ln the weight is 1/K². With the bank at 0, the fair amount is that strip of options, doubled and divided by T.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the strip, checked at a width of 20%">
+-\ln\tfrac{S_T}{F} = -\tfrac{S_T - F}{F} + \textstyle\int \tfrac{\text{option}_K}{K^2}\,dK @@ sells below F, buys above
+\tfrac{2}{T}\textstyle\sum \tfrac{\text{price}_K}{K^2}\,\Delta K @@ the fair amount
+\text{strikes every 5: } 0.0404 @@ 
+\htmlClass{new}{\text{strikes every 1: } 0.0400 = 0.2^2} @@ 
+  </pre>
+  <p data-pid="997075">Wobble-strip technique: <b>the realised spread of a share’s log is twice the gains from holding 1/S shares, kept up, less twice the log of the last price over the first; the log payoff is a strip of rights to sell below the forward and rights to buy above, each strike weighted by 1/K²; so the fair fixed amount is 2/T times the strip’s price, brought forward, whatever the width does along the way.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·econ.10.1</span><span class="ph understand">understand</span>Why is a contract on realised spread built from options weighted by one over the strike squared, and why does it need no model of how the width moves?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33econ11">
+  <h2 class="sthead"><span class="stno">33econ11</span>How Much to Keep in the Share</h2>
+  <p data-pid="0befc1">Terry keeps a fixed share w of his pot in a share with average return μ and width σ, and the rest in the bank at r, trading back to w after every move (23econ36). The pot’s return then has average r + w(μ − r) and width wσ, so its log grows at that less half the square of the width (33d3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: log worth">
+g(w) = r + w(\mu - r) - \tfrac12 w^2\sigma^2 @@ the pot’s log growth
+g^{\prime}(w) = 0 \Rightarrow w = \tfrac{\mu - r}{\sigma^2} @@ 23econ37 in continuous time
+\mu = 7\%,\ r = 3\%,\ \sigma = 20\%:\ w = 1 @@ all in the share
+  </pre>
+  <p data-pid="6b64c9">Most people bend more sharply than the log. From here on, a <i>bend-γ worth</i> is W^{1−γ}/(1 − γ), with γ = 1 meaning the log. The log of the pot at T is a bell, so the bell’s average-function (30j2) gives the average worth.</p>
+  <pre class="lines" data-k="ember" data-label="this page: bend-γ worth">
+E\,W_T^{1-\gamma} = W_0^{1-\gamma}e^{(1-\gamma)T\,[\,\ldots\,]} @@ 
+[\,\ldots\,] = r + w(\mu - r) - \tfrac12\gamma w^2\sigma^2 @@ 
+\htmlClass{new}{w = \tfrac{\mu - r}{\gamma\,\sigma^2}} @@ largest bracket
+\gamma = 2:\ 0.5,\ \ \gamma = 4:\ 0.25 @@ 
+  </pre>
+  <p data-pid="89b2fe">Fixed-share technique: <b>for a bend-γ worth of the pot at a far date, a share of wealth w in a wandering share and the rest in the bank gives the average worth through the bracket r + w(μ − r) − ½γw²σ², so the best fixed share is (μ − r)/(γσ²) at every instant: more for a higher excess return, less for a wider share or a sharper bend.</b> No timetable of changing shares beats it, since the bracket is largest at every instant. Rules that react to the path, and how much to spend each year (28econ53), need planning backward in continuous time, carried by the Infinity series.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·econ.11.1</span><span class="ph understand">understand</span>Why does the best share of a pot to hold in a wandering asset fall with the square of its width and with how sharply worth bends?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33econ12">
+  <h2 class="sthead"><span class="stno">33econ12</span>Moves to Watch Out For</h2>
+  <p data-pid="70685f">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\Delta = \Phi(d_2)\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the d-slope terms cancel and leave Φ(d₁) (33econ3)
+\text{foreign price paid at home: } F = Se^{r_fT}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the cross term tilts it: Se^{(r_f − c)T} (33econ2)
+\text{the default chance } \Phi(-d_2) \text{ is a forecast}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it is under the copying weights; put μ for r to forecast (33econ5)
+\text{longer ticks, same spacing, a faster grid}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a above 1 puts a weight below 0 and the zigzag grows (33econ6)
+\text{price the plain right, then zero it at the end}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the edge at the level must be held at 0 at every tick (33econ7)
+\text{every strike in the strip weighted alike}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the log’s second slope weights each strike by 1/K² (33econ10)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·econ.12.1</span><span class="ph understand">understand</span>Which move above treats a chance under the copying weights as a forecast, and what must change inside the distance to default?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">33·econ.13.1</span><span class="tagq">do</span>Price a right to sell on a share paying nothing with the bell price, check it by parity against the right to buy, and find its four slopes in closed form.</div>
+  <div class="chq"><span class="chid">33·econ.13.2</span><span class="tagq">make</span>Make up a payoff on a share’s path, price it on a grid or by simulating paths, and say which method suits it better and why.</div>
+  <div class="chq"><span class="chid">33·econ.13.3</span><span class="tagq">converse</span>The bell price satisfies the price statement. Decide whether every function that satisfies the price statement is the price of some payoff, and say what extra condition picks out one price.</div>
+  <div class="chq"><span class="chid">33·econ.13.4</span><span class="tagq">edge</span>Let the width of the forward shrink toward zero. Say what the bell price, its slope in price and the default chance of a firm each become.</div>
+  <div class="chq"><span class="chid">33·econ.13.5</span><span class="tagq">open</span>Quoted widths differ across strikes and dates. Say what you would measure to decide whether a width set by the price, or a width that wanders on its own, better describes a market, and over what data.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r33comp5.html">← 33·comp5 · how does software smooth and mend a photo?</a><a href="r33eng.html">33·eng · how do you draw a flow or a field by hand? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="74b07a">The bell price on a share is the <b>Black-Scholes formula</b>, and on a forward or future the <b>Black model</b> (Black-76); on a currency it is the <b>Garman-Kohlhagen</b> formula, and a payoff paid at a fixed exchange rate is a <b>quanto</b>, its tilt the <b>quanto adjustment</b>. The slopes are the <b>Greeks</b>: <b>delta</b>, <b>gamma</b>, <b>vega</b> and <b>theta</b>. The swap right is an <b>exchange option</b>, priced by <b>Margrabe’s formula</b>, and choosing a money unit is a <b>change of numéraire</b>. Shares as a right on the firm is the <b>Merton model</b>, with the <b>distance to default</b>; a chance under the copying weights is <b>risk-neutral</b>, a forecast <b>real-world</b>. The grid is a <b>finite difference method</b>, here the <b>explicit method</b>, and a three-way tree a <b>trinomial tree</b>; a right usable any day is an <b>American option</b>. A payoff of 1 is a <b>digital</b> or <b>binary option</b>, one that dies at a level a <b>barrier option</b> (here an <b>up-and-out call</b>), on an average an <b>Asian option</b>, on an extreme a <b>lookback option</b>. The pulled rate is the <b>Vasicek model</b>, an <b>Ornstein-Uhlenbeck process</b>; a right on one year’s rate is a <b>caplet</b>, a row of them an <b>interest rate cap</b>, a right to enter a swap a <b>swaption</b>, and its row of payments the <b>annuity</b>. The quoted width is <b>implied volatility</b>, its pattern across strikes the <b>volatility smile</b> or <b>skew</b>; a width set by the price is <b>local volatility</b>, the power form the <b>constant elasticity of variance</b> (CEV) model, and a width that wanders a <b>stochastic volatility</b> model such as <b>SABR</b>. The contract on realised spread is a <b>variance swap</b>, built by <b>static replication</b> with a <b>log contract</b>. How much to hold is <b>Merton’s portfolio problem</b>, the bend-γ worth <b>constant relative risk aversion</b> (CRRA) or <b>isoelastic utility</b>, and planning backward in continuous time the <b>Hamilton-Jacobi-Bellman equation</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="a839a9">Fischer Black and Myron Scholes, with Robert Merton, published the closed price in 1973; Black gave the version on futures in 1976; Mark Garman and Steven Kohlhagen the currency version in 1983. William Margrabe priced the exchange option in 1978, and Merton priced a firm’s shares and loans in 1974. Michael Brennan and Eduardo Schwartz priced options by finite differences in 1977, and Phelim Boyle used a trinomial tree in 1986. Oldřich Vasicek published his rate model in 1977. John Cox proposed the CEV model in 1975; Bruno Dupire, and Emanuel Derman with Iraj Kani, gave local volatility in 1994; Patrick Hagan and colleagues published SABR in 2002. Kresimir Demeterfi, Derman, Michael Kamal and Joseph Zou set out the replication of variance swaps in 1999. Merton solved the portfolio problem in continuous time in 1969, the year Paul Samuelson solved it in steps.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

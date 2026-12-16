@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>31·phys3 · How Do You Space Colours So Equal Steps Look Equal?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r31phys2.html">← 31·phys2 how do you twist the direction light shakes in?</a><a href="r31stat10.html">next: 31·stat10 how much of the wobble comes from each source? →</a></p>
+  <div class="tags"><span class="tag vcls">light and optics</span><span class="tag phys">31·phys3 · physics</span></div>
+  <h1>How Do You Space Colours So Equal Steps Look Equal?</h1>
+  <p data-pid="7ba51b">How do you space colours so equal steps look equal? A designer picks ten shades from a pale yellow to a deep blue for a chart, spaced evenly by the numbers a screen stores, and some neighbours look nearly the same while others jump. A sheet of paper looks white under a warm lamp and under the sky, though the light it sends back differs. 17meas113 built an even-step space from the three sums with cube roots, and 18math21 measured gaps in it. This page goes back to the eye’s three kinds of colour cell, rescales them for the light with rung 27’s grids, compresses and mixes them into a space whose steps look even, and then asks what any fixed space misses: hues that drift as white or brightness is added, and colours that look fuller in bright light.</p>
+  <p class="gesture" data-pid="7866d2">Start from what the eye’s three cells catch. Divide each by what it catches from white under the same light, so the light’s own colour drops out. Take cube roots, so equal ratios become nearly equal steps, and mix the three by a fixed grid into a lightness and two opposed pairs. Then add what no fixed space can: hue drifts as white or brightness is added, and colour looks fuller as the light grows.</p>
+</header>
+
+<section class="class step" data-step="31phys31">
+  <h2 class="sthead"><span class="stno">31phys31</span>Three Cells, From Three Sums</h2>
+  <p data-pid="c10d42">Evita reads a paint chip with the colorimeter of 17meas111 and gets its three sums X, Y and Z. The eye does not hold those sums. It has three kinds of colour cell; from here on, the <i>long, middle and short cells</i> are these three, most stirred by reddish, greenish and bluish light. Each sum is a fixed mix of the cells’ responses, so the cells’ responses are a fixed three by three grid times the sums (27).</p>
+  <pre class="lines" data-k="ember" data-label="this page: one published grid">
+\begin{pmatrix}l\\m\\s\end{pmatrix} = \begin{pmatrix}0.82&0.36&-0.13\\0.03&0.93&0.04\\0.05&0.26&0.63\end{pmatrix}\!\begin{pmatrix}X\\Y\\Z\end{pmatrix} @@ sums to cells
+\text{daylight white: } (0.95,\ 1.00,\ 1.09) \to (1.00,\ 1.00,\ 1.00) @@ the grid is scaled so
+\htmlClass{new}{\text{chip: } (0.424,\ 0.455,\ 0.094) \to (0.50,\ 0.44,\ 0.20)} @@ a yellow
+  </pre>
+  <p data-pid="99c7c0">The grid’s rows were fitted so that its outputs behave as the cells do, and other published grids differ a little in their numbers, never in the method. The middle sum Y alone weighs light as the eye weighs brightness. From here on, a surface’s <i>reflected-light number</i> is its Y as a share of a perfect white’s, times 100: the share of light it sends back, as the eye counts it. The chip’s is about 45.</p>
+  <p data-pid="584133">Cell-response technique: <b>the eye’s three cell responses are a fixed three by three grid times the three sums, scaled so that a chosen white gives three equal responses; the middle sum alone, as a share of a perfect white’s times 100, is a surface’s reflected-light number.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·phys3.1.1</span><span class="ph understand">understand</span>How are the eye’s three cell responses got from the three sums, and what does the middle sum alone measure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31phys32">
+  <h2 class="sthead"><span class="stno">31phys32</span>Rescaled for the Light</h2>
+  <p data-pid="7116d3">Evita carries the chip from the shop’s daylight into a room lit by a warm lamp. The chip now sends back more red and less blue, yet it looks much the same colour, and a white sheet beside it still looks white. The eye has turned down its long cells and turned up its short cells until the white sheet stirs them equally.</p>
+  <p data-pid="49c5d7">From here on, <i>rescaling</i> is dividing each cell response by the same cell’s response to white under the same light. It is a grid D with the three one-overs down its middle (27), so a whole change of light is the grid into cells, the rescaling, and the grid back.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the chip under a warm lamp, the numbers a model">
+\text{white under the lamp: } (1.10,\ 0.98,\ 0.60) @@ cell responses
+\text{chip under the lamp: } (0.55,\ 0.43,\ 0.12) @@ 
+\big(\tfrac{0.55}{1.10},\ \tfrac{0.43}{0.98},\ \tfrac{0.12}{0.60}\big) \approx (0.50,\ 0.44,\ 0.20) @@ each over white’s: the daylight look
+\htmlClass{new}{X_{\text{day}} = M^{-1} D\, M\, X_{\text{lamp}}} @@ into cells, rescale, back out
+  </pre>
+  <p data-pid="c396a6">The eye does not always rescale fully: in dim light or for a short look it goes part way, and the lamp’s colour still shows a little. Appearance models carry a share from none to all, set by the light’s level and the surroundings. An image model goes further and takes the white for each spot from a blurred copy of the picture round it, since the eye adapts to what is near.</p>
+  <p data-pid="9e921d">Rescaling technique: <b>to predict how a colour looks under another light, turn its three sums into cell responses, divide each by the same cell’s response to that light’s white, and turn back with the white of the light wanted; the whole change is one grid, M⁻¹DM, with the ratios down D’s middle; the eye goes only part way in dim light or a short look, which models carry as a share.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·phys3.2.1</span><span class="ph understand">understand</span>Why does a white surface still look white under lights of different colours, and how does rescaling the cell responses predict a colour under a new light?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31phys33">
+  <h2 class="sthead"><span class="stno">31phys33</span>Cube Roots, Then a Second Grid</h2>
+  <p data-pid="e64d3a">Twice the light does not look twice as light. 17meas113 took cube roots of the three sums to space lightness evenly. A grey card with a reflected-light number of 50 sends back half the light of a white one, yet looks about three quarters as light, not half.</p>
+  <pre class="lines" data-k="ember" data-label="this page: half the light">
+0.50^{1/3} \approx 0.79 @@ the cube root of the share
+116 \times 0.79 - 16 \approx 76 @@ 17meas113’s lightness, out of 100
+\htmlClass{new}{\text{reflected-light number } 50:\ \text{lightness } 76} @@ 
+  </pre>
+  <p data-pid="01c0b6">A newer space takes the cube roots of the rescaled cell responses instead of the sums, then mixes them by a second fixed grid into a lightness L, a red-to-green number a and a yellow-to-blue number b. The second grid was fitted by machine so that steps of one size look one size and lines of one hue keep looking one hue, against an older appearance model’s judgements. Mike carries Evita’s chip through it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the chip">
+(0.50,\ 0.44,\ 0.20)^{1/3} = (0.794,\ 0.761,\ 0.585) @@ rescaled responses, cube roots
+\begin{pmatrix}L\\a\\b\end{pmatrix} = \begin{pmatrix}0.21&0.79&0.00\\1.98&-2.43&0.45\\0.03&0.78&-0.81\end{pmatrix}\!\begin{pmatrix}0.794\\0.761\\0.585\end{pmatrix} @@ the second grid
+(L, a, b) \approx (0.77,\ -0.01,\ 0.14) @@ light, a touch green, yellow
+\htmlClass{new}{\text{fullness} \approx 0.14,\ \ \text{hue} \approx 95^\circ} @@ √(a² + b²), and the angle from +a
+  </pre>
+  <p data-pid="d049f7">White gives (1, 0, 0), and every grey gives no a or b at its own lightness, since a grey stirs the rescaled cells equally and the rows for a and b each add to zero. The gap between two colours is 18math21’s straight-line distance. The gain is in the blues: dull a blue toward grey with its hue angle held, and in this space it keeps looking blue, where in 17meas113’s space the same move drifts toward purple.</p>
+  <p data-pid="bfdf2f">Even-step technique: <b>take cube roots of the rescaled cell responses and mix them by a second fixed grid into a lightness and two opposed numbers, whose rows add to zero so that greys have neither; distance in this space is how different two colours look, the angle of (a, b) is the hue and its length the fullness; and since lightness follows a cube root, a reflected-light number of 50 looks about three quarters as light as white.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·phys3.3.1</span><span class="ph understand">understand</span>Why are cube roots taken before the second grid, and why do greys come out with no red-green or yellow-blue at all?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31phys34">
+  <h2 class="sthead"><span class="stno">31phys34</span>Hues That Drift</h2>
+  <p data-pid="96213e">Claire mixes white light into a lamp of one pure blue, step by step, in a viewing box. The mixture lies on a straight line in the three sums between the blue and the white, yet as it pales it looks first blue and then a little violet. From here on, the <i>pale drift</i> is this change of seen hue as white is added.</p>
+  <p data-pid="3e017c">Next she keeps the mix and turns the brightness up. A reddish orange looks yellower as it brightens, and a blue-green bluer: brighter light pulls most hues toward yellow or toward blue. From here on, the <i>bright drift</i> is that pull. A few hues do not move: a yellow, a green and a blue.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two drifts">
+\text{paler: blue} \to \text{violet} @@ the pale drift
+\text{brighter: orange} \to \text{yellow},\ \text{blue-green} \to \text{blue} @@ the bright drift
+\htmlClass{new}{\text{fixed: near } 478,\ 503,\ 578 \text{ nm}} @@ a blue, a green, a yellow
+  </pre>
+  <p data-pid="84ff36">A space of one fixed grid and cube roots gives a fixed hue to a fixed share of the cells, whatever the brightness, so it cannot see the bright drift. A space fitted to keep its lines of one hue looking one hue, as footing 3’s was, builds the pale drift in along those lines. The bright drift needs the light’s level as an input, which only an appearance model takes (footing 5).</p>
+  <p data-pid="911ff3">Hue-drift technique: <b>seen hue is not fixed by the mix of cell responses alone: adding white turns most hues, blue toward violet, and adding brightness pulls most hues toward yellow or blue, leaving a yellow, a green and a blue fixed; a colour space is checked by whether its lines of one hue look one hue as white or brightness is added.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·phys3.4.1</span><span class="ph understand">understand</span>How does adding white or adding brightness change the hue seen, and how is a colour space checked against those drifts?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31phys35">
+  <h2 class="sthead"><span class="stno">31phys35</span>Fuller in Bright Light</h2>
+  <p data-pid="4a08da">Terry photographs a red door at noon and prints the photo to hang in a dim hall. The print’s red, rescaled for its light, measures the same as the door’s, yet it looks duller. Colours look fuller as the light on them grows; from here on, that is the <i>bright-fullness rise</i>. So an appearance model takes, beside the sample and the white, the level L_A of the light the eye has adapted to, in candelas a square metre, and the surroundings: dark, dim or average.</p>
+  <p data-pid="4eb551">One widely used model compresses each rescaled cell response by a curve that rises and then flattens, and multiplies the fullness by a factor that grows with the light’s level. In bright light the factor goes as the cube root of the level, and the fullness as the fourth root of the factor.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the door and the print">
+F_L \approx 0.1\,(5L_A)^{1/3} @@ bright light; the full form adds a dim-light part
+L_A = 20:\ F_L \approx 0.46;\ \ L_A = 2000:\ F_L \approx 2.15 @@ a dim hall and daylight
+M = C\,F_L^{1/4} @@ fullness seen, from the chroma C
+\htmlClass{new}{(2.15/0.46)^{1/4} \approx 1.47} @@ the door looks half again as full outdoors
+  </pre>
+  <p data-pid="e08332">So the print must carry more chroma than the door to look the same in the hall. The model also gives lightness, hue and brightness apart from lightness, and it needs the surroundings because a dark surround makes a picture’s darks look lighter and its colours duller. An image model runs the same steps at every spot of a picture, with the adapting white and level taken from a blurred copy round the spot.</p>
+  <p data-pid="75f399">Appearance-model technique: <b>to predict how a colour looks, give the model the sample, the white, the level of the light the eye has adapted to and the surroundings; it rescales the cells, compresses them by a curve that rises and flattens, and scales the fullness by a factor that grows with the level, about as its twelfth root in bright light, so a colour looks fuller in brighter light and a picture moved to dimmer light needs more chroma to look the same.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·phys3.5.1</span><span class="ph understand">understand</span>What does an appearance model need besides the sample and the white, and why does a colour look fuller in brighter light?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31phys36">
+  <h2 class="sthead"><span class="stno">31phys36</span>Moves to Watch Out For</h2>
+  <p data-pid="a5cad0">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{equal steps in the sums look equal}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; twice the light looks far less than twice as light; take cube roots (31phys33)
+\text{reflected-light number } 50 \text{ looks half as light}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it looks about three quarters as light (31phys33)
+\text{rescale the three sums by white’s sums}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal and rough; rescale the cell responses, as the eye does (31phys32)
+\text{the second grid, then the cube roots}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; cube roots first, then the mixing grid; the order changes the answer (31phys33)
+\text{a fixed share of the cells, a fixed hue}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; added white and added brightness both drift the hue (31phys34)
+\text{same chroma, same look, in any light}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; fullness grows with the light’s level (31phys35)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·phys3.6.1</span><span class="ph understand">understand</span>Which move above puts the compression after the mixing, and why must it come first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">31·phys3.7.1</span><span class="tagq">do</span>Choose a white under a warm light and a colour under it, rescale the cell responses, and find the colour’s lightness, hue and fullness in the even-step space.</div>
+  <div class="chq"><span class="chid">31·phys3.7.2</span><span class="tagq">make</span>Make up a row of shades that are even in the even-step space, and check how uneven the same row is in the three sums.</div>
+  <div class="chq"><span class="chid">31·phys3.7.3</span><span class="tagq">converse</span>Greys come out with no red-green and no yellow-blue. Decide whether every colour with neither is a grey, and give a reason from the second grid.</div>
+  <div class="chq"><span class="chid">31·phys3.7.4</span><span class="tagq">edge</span>Say what rescaling does as the light’s white heads toward stirring the short cells not at all, and what that says about colours seen under such a light.</div>
+  <div class="chq"><span class="chid">31·phys3.7.5</span><span class="tagq">open</span>No fixed space makes steps of every size look equal at once. Say what you would measure to test whether a space is even for large steps as well as small, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r31phys2.html">← 31·phys2 · how do you twist the direction light shakes in?</a><a href="r31stat10.html">31·stat10 · how much of the wobble comes from each source? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="ea00a6">The long, middle and short cells are the <b>L, M and S cone cells</b>, and their responses an <b>LMS colour space</b>; the three sums are the <b>CIE XYZ</b> tristimulus values (17meas111). The reflected-light number is the <b>light reflectance value</b> (LRV). Rescaling is <b>chromatic adaptation</b>, the plain division the <b>von Kries transform</b>, and the grid M⁻¹DM a <b>chromatic adaptation transform</b> such as <b>Bradford</b> or <b>CAT02</b>; the share is the <b>degree of adaptation</b>. The cube-root space with a second grid is <b>Oklab</b>, with L, a, b, and its polar form, lightness, chroma and hue, <b>Oklch</b>; 17meas113’s space is <b>CIELAB</b>, whose drift of blue toward purple is its <b>hue nonlinearity</b> in the blues. The pale drift is the <b>Abney effect</b>, the bright drift the <b>Bezold-Brücke shift</b>, and the fixed hues its <b>invariant hues</b>. The bright-fullness rise is the <b>Hunt effect</b>. The appearance model is a <b>color appearance model</b>, the widely used one <b>CIECAM02</b> (followed by <b>CAM16</b>), its level the <b>adapting luminance</b> L_A, F_L the <b>luminance-level adaptation factor</b>, M the <b>colourfulness</b>, C the <b>chroma</b>, and the surroundings its <b>surround</b>; the image model is <b>iCAM</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="574ed3">Thomas Young proposed three kinds of colour sensor in the eye in 1802, and Hermann von Helmholtz took the idea up in the 1850s. Johannes von Kries set out the rescaling in 1902. Wilhelm von Bezold in 1873 and Ernst Brücke in 1878 described the bright drift, and William Abney the pale drift around 1910. Robert Hunt described the bright-fullness rise in 1952. The CIE published CIELAB in 1976 and CIECAM02 in 2002. Mark Fairchild and Garrett Johnson set out iCAM in 2002, and Björn Ottosson published Oklab in 2020.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

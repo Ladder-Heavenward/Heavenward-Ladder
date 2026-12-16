@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>32·elec5 · How Do You Predict and Cancel Distortion?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r32elec4.html">← 32·elec4 how big must an aerial be?</a><a href="r32elec6.html">next: 32·elec6 how do samples and pulses fit through a narrow band? →</a></p>
+  <div class="tags"><span class="tag vcls">electronics</span><span class="tag elec">32·elec5 · electrical engineering</span></div>
+  <h1>How Do You Predict and Cancel Distortion?</h1>
+  <p data-pid="a804a1">How do you predict and cancel distortion? 23elec found the new tones a slightly bent response makes: multiples of one tone, sums and differences of two, and a third-order intercept read from two slopes. That page fed in pure tones and looked at what came out. This page goes further: it finds where an amplifier starts to flatten and how a busy signal spills into its neighbours’ bands; it predicts the steady swing of a loop with a bent part, and the full steady state of a bent circuit, by matching harmonics; it describes a bent system that also remembers its past, and measures it with random input; and it cancels the bend, by bending the signal the other way first or by never asking the amplifier to vary its size. It uses 23elec4’s two tones, 32a’s coefficients, 32h’s square wave, 24elec43’s switched test, 24math2’s one-wave balance, 32d’s blending, 30g’s averages of independent parts and 21k3’s products into sums.</p>
+  <p class="gesture" data-pid="191924">A mild bend is a polynomial, and a polynomial fed a sum of sines gives back a sum of sines at new paces, so every question about distortion becomes bookkeeping of coefficients, one pace at a time. To predict, keep the paces that matter and match their coefficients; to measure, average products of the output with the input; to cancel, compose the bend with its opposite, or split the signal so the bend never sees a change of size.</p>
+</header>
+
+<section class="class step" data-step="32elec51">
+  <h2 class="sthead"><span class="stno">32elec51</span>Where an Amplifier Starts to Flatten</h2>
+  <p data-pid="d62db2">Jean tests a receiver’s first amplifier, which near its resting point acts as y = a₁x + a₃x³ with a₃ of the opposite sign to a₁: it flattens as the input grows. Fed one tone of size A, the cubed term adds ¾a₃A³ at the tone’s own pace (23elec1), so the gain falls as A grows. From here on, the <i>1 dB point</i> is the input size at which the gain has fallen by 1 dB.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the 1 dB point and the intercept, |a₁/a₃| = 20">
+\text{gain} = a_1\big(1 + \tfrac34 \tfrac{a_3}{a_1} A^2\big) @@ one tone
+1 - \tfrac34 \tfrac{A^2}{20} = 10^{-1/20} = 0.891:\ A^2 \approx 2.9 @@ 1 dB down
+\tfrac34 |a_3| A^3 = |a_1| A:\ A^2 = \tfrac43 \times 20 \approx 26.7 @@ two tones: the intercept (23elec4)
+\htmlClass{new}{10\log_{10}\tfrac{26.7}{2.9} \approx 9.6 \text{ dB}} @@ the intercept above the 1 dB point
+  </pre>
+  <p data-pid="74c52e">Both come from the one number a₃/a₁, so for a cubic bend the input intercept sits about 9.6 dB above the input 1 dB point, and a datasheet that gives one gives a rough value of the other. Real amplifiers stray from this by a few decibels, since higher terms join in near the 1 dB point.</p>
+  <p data-pid="267734">A busy signal fills a whole band B, not two tones. Every three of its paces make a cubed product at f₁ + f₂ − f₃, so the products fill a band 3B wide, spilling a band B onto each side, into the neighbours’ channels. The spill grows 3 dB per dB of drive, like 23elec4’s products, so backing the drive off by 1 dB lowers the spill against the wanted signal by 2 dB. Multiples at 2f and 3f fall far away and are filtered; any such tone outside the band is a stray sent where it should not be.</p>
+  <p data-pid="efa668">Flattening technique: <b>a response a₁x + a₃x³ whose cubed term opposes the first has its gain fall as 1 + ¾(a₃/a₁)A², reaching 1 dB down at A² ≈ 0.145|a₁/a₃|, about 9.6 dB below the input intercept of 23elec4; a signal filling a band B spreads its cubed products over 3B, spilling into each neighbouring band, and the spill against the wanted signal falls 2 dB for each dB of drive backed off.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec5.1.1</span><span class="ph understand">understand</span>Why does one number fix both the point where an amplifier flattens and its intercept, and why does backing off the drive cut the spill into neighbouring bands faster than it cuts the wanted signal?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32elec52">
+  <h2 class="sthead"><span class="stno">32elec52</span>One Harmonic Stands for the Bend</h2>
+  <p data-pid="8f5dbc">Mike’s oven is switched fully on or fully off by the sign of the gap, with a heater that pushes +d or −d about its middle, through three equal lags, G(s) = 1/(1 + s)³ with time in minutes. It never rests; it swings. 24elec43’s switched test used that swing and a 4/π. Here is where the 4/π comes from, and how far the idea goes.</p>
+  <p data-pid="bbdfd2">If the gap swings as A sin ωt, the switch gives a square wave of height d, whose first coefficient is 4d/π (32h1). The three lags pass that first harmonic far better than the third. So treat the switch as a gain that depends on the swing’s size, the first harmonic out over the swing in. From here on, this is the <i>swing gain</i> N(A). A steady swing needs a trip round the loop to return the same swing: the turn of G a half turn, and N(A)|G| = 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the oven’s swing, d = 1">
+N(A) = \tfrac{4d}{\pi A} @@ first coefficient over size (32a3)
+\text{half turn: } 3\arctan\omega = \pi,\ \omega = \sqrt3,\ |G| = \tfrac18 @@ 
+\tfrac{4}{\pi A} \times \tfrac18 = 1:\ A = \tfrac{1}{2\pi} \approx 0.16 @@ the swing’s size
+\text{period } \tfrac{2\pi}{\sqrt3} \approx 3.6 \text{ min} @@ 
+\htmlClass{new}{\text{third harmonic: } \tfrac13 \times \tfrac{|G(3\sqrt3 i)|}{|G(\sqrt3 i)|} \approx \tfrac13 \times \tfrac{8}{148} \approx 2\%} @@ small, so the guess holds
+  </pre>
+  <p data-pid="e08548">The swing is steady: if it grows, N falls, the trip returns less, and it shrinks back. Any bent part is treated the same way. A part straight with slope k up to a and flat beyond has N(A) = k for A ≤ a and below k after, falling toward 0; with a loop whose straight-gain limit is below k, it swings at the size where N(A) meets that limit. Drawn on the loop’s curve, the swing is where the curve G(iω) meets the line of points −1/N(A).</p>
+  <p data-pid="36aa83">Swing-gain technique: <b>replace a bent part by its swing gain N(A), the first harmonic of its output over the size A of a sine fed in, from 32a’s coefficient; the loop can hold a steady swing at a pace where the turn of G is a half turn and at a size where N(A)|G| = 1, where the curve G(iω) meets −1/N(A); the swing is steady when a larger size gives a smaller N; the answer is good when G passes the first harmonic far better than the higher ones.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec5.2.1</span><span class="ph understand">understand</span>Why can a bent part in a loop be replaced by a gain that depends on the swing’s size, and when does the higher-harmonic leftover make that guess unsafe?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32elec53">
+  <h2 class="sthead"><span class="stno">32elec53</span>Matching Each Harmonic</h2>
+  <p data-pid="14a145">Terry builds an oscillator: a tuned circuit kept ringing by a part whose slope falls below zero for small swings (23elec7) and recovers for large ones. Scaled, the voltage obeys v″ − ε(1 − v²)v′ + v = 0, with ε small. 24math2 balanced a single wave for a stiffening spring; the same works here, and a second harmonic of the guess sharpens it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the first harmonic balanced">
+v = A\cos\omega t:\ (1 - v^2)v^{\prime} = -A\omega\sin + \tfrac{A^3\omega}{4}(\sin + \sin 3) @@ 21k3
+\cos\omega t:\ (1 - \omega^2)A = 0,\ \ \omega = 1 @@ 
+\htmlClass{new}{\sin\omega t:\ \varepsilon A\big(1 - \tfrac{A^2}{4}\big) = 0,\ \ A = 2} @@ the swing settles at size 2
+  </pre>
+  <p data-pid="41faea">The guess throws off a term at three times the pace, −2ε sin 3t at A = 2. Add a term B sin 3t to the guess and balance that harmonic too.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the third harmonic balanced">
+(B\sin 3t)^{\prime\prime} + B\sin 3t = -8B\sin 3t @@ 
+-8B - 2\varepsilon = 0 @@ match the coefficient of sin 3t
+\htmlClass{new}{B = -\tfrac{\varepsilon}{4}:\ \text{a share } \tfrac{\varepsilon}{8} \text{ of the first}} @@ the oscillator’s third harmonic
+  </pre>
+  <p data-pid="52122f">A circuit program does the same with many harmonics at many points. The straight parts, coils, stores and lines, are each one division per harmonic (32j1); the bent parts are worked in time: sample one cycle of the guessed voltages, put them through each part’s curve, and take the coefficients back with 32k’s fast transform. The coefficients are adjusted, by 24math6’s straight chain, until the currents agree at every point and every harmonic kept.</p>
+  <p data-pid="cd9847">Harmonic-match technique: <b>to find the steady state of a bent circuit, guess each quantity as a sum of the first few harmonics, put the guess in, and require the coefficient of every harmonic kept to balance; straight parts are handled one harmonic at a time and bent parts by sampling a cycle and transforming back; a harmonic left out returns as a leftover whose size shows how good the answer is.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec5.3.1</span><span class="ph understand">understand</span>Why does matching the coefficient of each harmonic kept give the steady state, and what does the leftover at the first harmonic left out tell you?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32elec54">
+  <h2 class="sthead"><span class="stno">32elec54</span>A Bend That Remembers</h2>
+  <p data-pid="83e705">Claire models a small loudspeaker driven hard: its output depends not only on the input now but on the input a moment ago, and not quite straight. Sampled, her model is a straight blend of the input’s past (32i1) plus a blend of products of the past in pairs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a bent system with memory">
+y_k = \textstyle\sum_j h_1(j)\,x_{k-j} + \sum_{j,l} h_2(j, l)\,x_{k-j}x_{k-l} + \cdots @@ 
+y_k = x_k + 0.5\,x_{k-1} + 0.2\,x_k x_{k-1} @@ her model
+\htmlClass{new}{h_1 = (1,\ 0.5),\ \ h_2(0,1) = h_2(1,0) = 0.1} @@ the pair split evenly
+  </pre>
+  <p data-pid="7c11fd">From here on, h₁, h₂, … are the system’s <i>memory blends</i> of first, second and higher order. With no memory each is a single click and the sum is 23elec1’s polynomial; with no bend only h₁ is left and it is the click response (32elec21). Fed two tones, the second blend gives the sum and difference tones, each scaled by a number that now depends on both paces, the transform of h₂ in two directions.</p>
+  <p data-pid="c76534">To measure them, Claire drives the speaker with random input: each sample +1 or −1 by a fair coin, independent of the rest. An average of a product of independent coin values is 0 unless every value appears an even number of times (30g). So averaging the output times a past input picks out one entry of h₁, and the output times two past inputs picks out one entry of h₂.</p>
+  <pre class="lines" data-k="ember" data-label="this page: kernels by averaging, coin input">
+\text{avg } y_k x_k = 1,\ \ \text{avg } y_k x_{k-1} = 0.5 @@ h₁, entry by entry
+\text{avg } y_k x_k x_{k-1} = 0.2 = 2\,h_2(0,1) @@ both halves of the pair
+\htmlClass{new}{\text{every other product averages to } 0} @@ the coin values are independent
+  </pre>
+  <p data-pid="278812">Memory-blend technique: <b>a mildly bent system with memory is a sum of blends: a straight blend h₁ of the past input, a blend h₂ of products of past inputs in pairs, and so on; with no memory it is a polynomial and with no bend a click response; driven by independent random input of spread σ², the average of the output times the input j samples back is σ²h₁(j), and times the inputs j and l back, for j ≠ l, is 2σ⁴h₂(j, l).</b> The entries with one past input twice, h₂(j, j), are hidden by coin input, since x² = 1 is not random; with bell-shaped noise they are found after the average output is taken away, a rearrangement into terms that do not share averages, named in the cellar.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec5.4.1</span><span class="ph understand">understand</span>Why does averaging the output against products of past random inputs pick out one entry of a memory blend at a time?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32elec55">
+  <h2 class="sthead"><span class="stno">32elec55</span>Bend It Back First</h2>
+  <p data-pid="077c5a">Randy’s transmitter amplifier, scaled, gives y = x − 0.2x³: it flattens, and its cubed term sends products into the neighbours’ bands (footing 1). Before the amplifier he puts a small circuit, or a few lines of arithmetic in the signal chip, that bends the other way: p(u) = u + cu³. Compose the two and choose c to kill the cubed term.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bend and its opposite">
+y = p - 0.2p^3,\ \ p = u + c\,u^3 @@ 
+y = u + (c - 0.2)u^3 - 0.6c\,u^5 - \cdots @@ 23h’s products of sums
+c = 0.2:\ y = u - 0.12\,u^5 - \cdots @@ 
+\htmlClass{new}{\text{the cubed term gone, the fifth left}} @@ products 5 dB per dB
+  </pre>
+  <p data-pid="826b5d">In general c = −a₃/a₁ undoes the first bend. The fifth-order products remain, at 3f₁ − 2f₂ and the like, and grow 5 dB per dB of drive, so they take over near the top. No bend before the amplifier can lift its output past its ceiling, where the needed opposite grows without bound. A real amplifier also drifts with warmth and age, so the chip keeps listening to a sample of the output and nudges c; and an amplifier that remembers needs footing 4’s blends, not a plain curve, in front.</p>
+  <p data-pid="0ef431">Bend-back technique: <b>put before a bent amplifier a part whose bend is the opposite to first order, u − (a₃/a₁)u³ for an amplifier a₁x + a₃x³, so that the two compose to a straight line up to fifth-order terms; the cubed products vanish and the spill into neighbouring bands drops, but the fifth-order products and the amplifier’s ceiling remain, and the opposite must be kept in step with the real amplifier by feeding back a sample of its output.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec5.5.1</span><span class="ph understand">understand</span>Why does composing an amplifier’s bend with its opposite remove the third-order products but not every product, and what limits how far the method can go?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32elec56">
+  <h2 class="sthead"><span class="stno">32elec56</span>Two Steady Arrows Make a Varying One</h2>
+  <p data-pid="6d9f15">Evita runs a broadcast transmitter. An amplifier driven fully on and off, like a switch, wastes little power as heat, but it cannot give a varying size: it is as bent as footing 2’s switch. Her signal varies in size, A(t) cos(ωt + θ(t)). So she splits it into two signals of fixed size, turned apart by ±φ, amplifies each by a switching amplifier, and adds the outputs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two fixed sizes, one varying sum">
+\cos(\omega t + \theta + \varphi) + \cos(\omega t + \theta - \varphi) @@ 
+= 2\cos\varphi\,\cos(\omega t + \theta) @@ a sum into a product (21k3)
+\htmlClass{new}{A = 2\cos\varphi:\ \varphi = \arccos\tfrac{A}{2}} @@ A = 2: 0°, A = 1: 60°, A = 0: 90°
+  </pre>
+  <p data-pid="a7c6da">Neither amplifier ever sees a change of size, so neither bends the size. The cost is in the adding. Added with no loss, each amplifier feels the other pushing on its load, by an amount that changes with φ; small coils and stores at the joining point correct this near one size. Added through a joint with a resistor, the amplifiers stay apart but the resistor burns the difference of the two arrows, a share sin²φ of the power, so quiet stretches waste the most. And φ swings fast when A dips near 0, so each branch fills a wider band than the sum, and any mismatch between the branches spills.</p>
+  <p data-pid="4a003f">Split-arrow technique: <b>a signal of varying size A and turn θ is the sum of two signals of fixed size turned by θ ± φ, with A = 2 cos φ; each can be amplified by an efficient switching amplifier that never sees a change of size; the price is paid where they are added, as a load that changes with φ or as a share sin²φ burnt in a resistor, and as a wider band in each branch that a mismatch spills.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec5.6.1</span><span class="ph understand">understand</span>Why can two signals of fixed size add to one of any size up to their sum, and where does that method pay for its efficiency?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32elec57">
+  <h2 class="sthead"><span class="stno">32elec57</span>Moves to Watch Out For</h2>
+  <p data-pid="eb5c76">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{intercept} = \text{the largest safe input}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the intercept is a far-off meeting of two slopes; flattening starts some 9.6 dB below it (32elec51)
+\text{back off 1 dB, spill falls 1 dB against the signal}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the spill falls 3 dB per dB, so 2 dB against the signal (32elec51)
+N(A) \text{ used where } G \text{ passes the third harmonic}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the swing gain needs the higher harmonics filtered out (32elec52)
+\text{avg } y\,x_j x_j \text{ gives } h_2(j,j)\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; x² is not random under coin input; take the average output away first (32elec54)
+\text{bend back, so every product gone}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only the cubed term is cancelled; fifth-order products and the ceiling remain (32elec55)
+\text{two switches added, so nothing is lost}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the joint costs: a load that changes, or sin²φ burnt in a resistor (32elec56)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec5.7.1</span><span class="ph understand">understand</span>Which move above treats cancelling the first bend as cancelling all distortion, and what is still left?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">32·elec5.8.1</span><span class="tagq">do</span>Choose a cubic response of your own, find the input where its gain has fallen by one decibel and its intercept, and check that they stand about the gap this page found.</div>
+  <div class="chq"><span class="chid">32·elec5.8.2</span><span class="tagq">make</span>Make up a bent part of your own, find its swing gain from the first coefficient of its output, and find the swing it would hold in a loop of your own choosing.</div>
+  <div class="chq"><span class="chid">32·elec5.8.3</span><span class="tagq">converse</span>A straight system has no memory blends past the first. Decide whether a system whose average output against products of random inputs is always zero must be straight, and give a reason.</div>
+  <div class="chq"><span class="chid">32·elec5.8.4</span><span class="tagq">edge</span>Say what the swing gain predicts as the bend becomes a perfect switch, and as it becomes straight, and what happens to the steady swing in each case.</div>
+  <div class="chq"><span class="chid">32·elec5.8.5</span><span class="tagq">open</span>Bending the signal back works for a plain curve. Say how you would cancel the bend of an amplifier that also remembers its past, and what you would measure first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r32elec4.html">← 32·elec4 · how big must an aerial be?</a><a href="r32elec6.html">32·elec6 · how do samples and pulses fit through a narrow band? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="393aa4">The 1 dB point is the <b>1 dB compression point</b> (P1dB) and the falling gain <b>gain compression</b>; the intercept is the <b>third-order intercept point</b> (IP3), and the 9.6 dB its usual gap. The spill into neighbouring bands is <b>spectral regrowth</b>, measured as <b>adjacent channel power</b> or <b>adjacent channel leakage ratio</b>; tones sent outside the band are <b>spurious emissions</b>, and products of tones <b>intermodulation</b>. The swing gain is the <b>describing function</b>, the method <b>describing-function analysis</b>, and the steady self-made swing a <b>limit cycle</b>; the part straight then flat is a <b>saturation</b> nonlinearity, the switch a <b>relay</b>. Matching harmonics is <b>harmonic balance</b>, the oscillator’s statement the <b>Van der Pol oscillator</b>, and a circuit program that does it a <b>harmonic balance simulator</b>. The sum of memory blends is the <b>Volterra series</b>, its blends <b>Volterra kernels</b>, and the two-pace transform a <b>higher-order frequency response</b>; the rearrangement into terms that do not share averages under bell-shaped noise is the <b>Wiener series</b>, and measuring kernels by averaging products is the <b>cross-correlation method</b> of Lee and Schetzen. Bending back is <b>predistortion</b>, done in the signal chip <b>digital predistortion</b> (DPD), and the bent part before the amplifier a <b>predistorter</b>. Two fixed arrows are <b>outphasing</b> or <b>LINC</b>, linear amplification with nonlinear components; the corrected lossless joint is the <b>Chireix combiner</b>, a broadcast form <b>Ampliphase</b>, and the resistor joint a <b>Wilkinson combiner</b> with its isolation resistor.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="54b4a8">Balthasar van der Pol studied his oscillator in the 1920s. Nikolay Krylov and Nikolay Bogoliubov developed harmonic balance for bent swings in the 1930s, and Michel Nakhla and Jiri Vlach brought it to circuit programs in 1976. Describing functions were developed independently in the late 1940s, by Ralph Kochenburger in the United States among others. Vito Volterra introduced his series of functionals in 1887, and Norbert Wiener his rearrangement under random input in 1958; Y. W. Lee and Martin Schetzen measured kernels by averaging products in 1965. Henri Chireix described outphasing in 1935, and RCA built Ampliphase broadcast transmitters from the 1950s. Donald Cox named LINC in 1974.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

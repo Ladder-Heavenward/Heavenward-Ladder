@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>31·logic · Can You Reason About Change With Only Plus and Minus?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r31eng.html">← 31·eng how does a computer solve a structure or circuit?</a><a href="r31math.html">next: 31·math how do mirrors build solids in many dimensions? →</a></p>
+  <div class="tags"><span class="tag vcls">propositional logic</span><span class="tag logic">31·logic · logic</span></div>
+  <h1>Can You Reason About Change With Only Plus and Minus?</h1>
+  <p data-pid="7a5e9d">Can you reason about change with only plus and minus? Often the numbers are not known: how fast a drain empties, how stiff a spring is, how leaky a window. Yet a person can still say what a bath will do. This page keeps only the sign of each quantity and of its trend, adds and multiplies signs by tables, and lists every behaviour a filling bath and a swinging spring can show, as a tree of cases. It uses rung 12’s rule that a continuous quantity passes through every value between, rung 13’s slopes, and rung 24’s resting places, and it finds that signs alone can list behaviours no real system has.</p>
+  <p class="gesture" data-pid="0ad763">Write each quantity and each trend as +, 0, − or ?, and work the samenesses by sign tables. A quantity changes sign only by passing through 0, and a trend tells which way it is heading; so each state has only a few next states, and the whole future is a tree of them. Every real behaviour is a path in the tree, but not every path is real; a kept or falling quantity cuts the false ones.</p>
+</header>
+
+<section class="class step" data-step="31logic1">
+  <h2 class="sthead"><span class="stno">31logic1</span>Sums and Products of Signs</h2>
+  <p data-pid="7bad0b">Jean’s room has a heater and a window. Heat leaks out through the window at a rate equal to the window’s leakiness times the gap between inside and outside temperatures. She does not know the leakiness, but it is above 0; on a winter evening the gap is above 0 too. So the leak is above 0. Whether the room warms depends on the heater against the leak, and signs alone cannot say.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s room in signs">
+[\text{leak}] = [\text{leakiness}] \times [\text{gap}] = + \times + = + @@ a product: always known
+[T^{\prime}] = [\text{heater} - \text{leak}] = [+] + [-] = \,? @@ unlike signs: can’t tell
+\htmlClass{new}{\text{heater off: } [T^{\prime}] = 0 + [-] = -} @@ the room cools
+  </pre>
+  <p data-pid="a58460">From here on, the <i>sign</i> [x] of a quantity x is +, 0 or −, and ? when the signs given cannot tell. Sums and products of signs follow tables. A product of known signs is always known; a sum of like signs is known; a sum of unlike signs is ?.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>plus</th><th>+</th><th>0</th><th>−</th></tr>
+    <tr><th>+</th><td>+</td><td>+</td><td>?</td></tr>
+    <tr><th>0</th><td>+</td><td>0</td><td>−</td></tr>
+    <tr><th>−</th><td>?</td><td>−</td><td>−</td></tr>
+  </table></div>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>times</th><th>+</th><th>0</th><th>−</th></tr>
+    <tr><th>+</th><td>+</td><td>0</td><td>−</td></tr>
+    <tr><th>0</th><td>0</td><td>0</td><td>0</td></tr>
+    <tr><th>−</th><td>−</td><td>0</td><td>+</td></tr>
+  </table></div>
+  <p data-pid="a38e74">A sameness can be run any way round: if a = b + c, then c = a − b, so when the room is known to be warming and the leak is +, the heater must be +. Sign technique: <b>keep only the sign of each quantity, +, 0, − or ?; multiply signs by the rule of signs, add like signs to the same sign and unlike signs to ?, with ? times 0 still 0; and run each sameness any way round, so that two known signs often fix the third.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·logic.1.1</span><span class="ph understand">understand</span>Why is the sign of a product always known when its factors’ signs are, while the sign of a sum may not be, and how can a sameness be run backwards to fix a sign?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31logic2">
+  <h2 class="sthead"><span class="stno">31logic2</span>A Bath Told in Signs</h2>
+  <p data-pid="3725eb">Mike runs a bath with the plug out. The tap pours in at a steady rate. Water drains out faster the deeper it is, and not at all when the bath is empty. The level’s trend is inflow less outflow. Mike knows none of the rates, only these signs and one shape: the outflow rises when the level rises.</p>
+  <p data-pid="914f37">From here on, a <i>landmark</i> is a value where something changes: for the level, empty and the rim; for the net flow, 0. A <i>state</i> is where each quantity stands against its landmarks, with the sign of its trend. A continuous quantity cannot jump past a landmark: it passes through every value between (12a5), and while its trend is + it rises (13k7).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bath from empty">
+[L^{\prime}] = [\text{in} - \text{out}],\ \ \text{out rises with } L @@ the model
+L = 0:\ \text{out} = 0,\ [L^{\prime}] = + @@ start
+L \text{ rises} \Rightarrow \text{out rises} \Rightarrow [\text{net}^{\prime}] = - @@ the rule of signs
+\text{net} = 0 \Rightarrow [L^{\prime}] = 0 \Rightarrow [\text{net}^{\prime}] = 0 @@ a resting place (24m1)
+\htmlClass{new}{\text{the level never falls}} @@ net cannot pass 0
+  </pre>
+  <p data-pid="9f8e1a">So the net flow falls toward 0 while the level rises toward the rim, and the race has three endings. The net flow reaches 0 first: the level rests below the rim. Both reach their landmarks together: it rests at the rim. The level reaches the rim first: the bath overflows. Signs cannot choose; one comparison can, the outflow at the rim against the inflow.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>ending</th><th>level</th><th>net flow</th><th>what Mike sees</th></tr>
+    <tr><th>rest below</th><td>between empty and rim, steady</td><td>0</td><td>a steady bath</td></tr>
+    <tr><th>rest at the rim</th><td>at the rim, steady</td><td>0</td><td>just full</td></tr>
+    <tr><th>overflow</th><td>reaches the rim, still rising</td><td>+</td><td>water on the floor</td></tr>
+  </table></div>
+  <p data-pid="17ba11">Behaviour-tree technique: <b>list the landmarks of each quantity, describe the present state by where each quantity stands and the sign of its trend, and find the next states allowed by the sign tables and by passing through every value between; branch wherever signs cannot choose, and the tree of states lists every behaviour the system can show, each branch naming the comparison that would decide it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·logic.2.1</span><span class="ph understand">understand</span>How do landmarks and the signs of trends turn a system into a tree of possible behaviours, and what decides between the branches when signs cannot?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31logic3">
+  <h2 class="sthead"><span class="stno">31logic3</span>A Spring Told in Signs, and the False Branches</h2>
+  <p data-pid="a170ce">Joy’s weight hangs on a spring, pulled down and let go. Its place x from rest and its speed v obey x′ = v and v′ = −kx with k above 0, so [v′] = −[x]. In signs, the weight goes round eight states: below and still, rising, through rest, above and slowing, still at the top, and back.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>state</th><th>[x]</th><th>[v]</th><th>next</th></tr>
+    <tr><th>1</th><td>−</td><td>0</td><td>v turns +</td></tr>
+    <tr><th>2</th><td>−</td><td>+</td><td>x reaches 0</td></tr>
+    <tr><th>3</th><td>0</td><td>+</td><td>x turns +</td></tr>
+    <tr><th>4</th><td>+</td><td>+</td><td>v reaches 0</td></tr>
+    <tr><th>5</th><td>+</td><td>0</td><td>v turns −</td></tr>
+    <tr><th>6</th><td>+</td><td>−</td><td>x reaches 0</td></tr>
+    <tr><th>7</th><td>0</td><td>−</td><td>x turns −</td></tr>
+    <tr><th>8</th><td>−</td><td>−</td><td>v reaches 0, back to 1</td></tr>
+  </table></div>
+  <p data-pid="e6547d">Back at state 1, is the weight lower than at the start, as low, or not so low? Signs cannot tell, so the tree branches three ways: swings that grow, stay, or shrink. For a spring with no rubbing, two of these are false. A kept quantity cuts them: the slope of ½v² + ½kx² is 0 (13e), so every swing reaches the same depth.</p>
+  <pre class="lines" data-k="ember" data-label="any spring: the kept quantity">
+E = \tfrac12 v^2 + \tfrac12 k x^2 @@ 
+E^{\prime} = v\,v^{\prime} + kx\,x^{\prime} = -kxv + kxv = 0 @@ the chain technique (13e)
+\htmlClass{new}{\text{same depth each swing: only one branch}} @@ as 24h2 found
+  </pre>
+  <p data-pid="c569d3">With rubbing, v′ = −kx − bv with b above 0, E′ = −bv², never above 0, and only shrinking survives. From here on, a <i>false branch</i> is a path in the tree that no system obeying the model can follow. False-branch technique: <b>a tree built from signs holds every real behaviour but may hold false branches as well, because signs forget how much; cut them with a quantity known to be kept or known never to rise, such as an energy, before trusting any branch as something the system can do.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·logic.3.1</span><span class="ph understand">understand</span>Why can a tree built from signs hold behaviours that no real system shows, and how does a kept or falling quantity cut them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31logic4">
+  <h2 class="sthead"><span class="stno">31logic4</span>Moves to Watch Out For</h2>
+  <p data-pid="b84a69">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+[+] + [-] = 0\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; unlike signs add to ?, since either may be larger (31logic1)
+\,? \times 0 = \,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; anything times 0 is 0, whatever its sign (31logic1)
+\text{the level jumps from rising to falling}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a trend reaches 0 before it changes sign (31logic2)
+\text{signs can’t tell, so nothing can be said}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the tree still rules out every behaviour not on it (31logic2)
+\text{the tree lists it, so it can happen}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; signs forget how much, so a branch may be false; check a kept quantity (31logic3)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·logic.4.1</span><span class="ph understand">understand</span>Which move above treats a sum of unlike signs as if it were known, and what should it be instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">31·logic.5.1</span><span class="tagq">do</span>Build the sign tables for subtraction and division from those for addition and multiplication, and say where a division of signs is not defined.</div>
+  <div class="chq"><span class="chid">31·logic.5.2</span><span class="tagq">make</span>Make a model of your own with a tank that drains into a second tank, list its landmarks, and draw its tree of behaviours from empty.</div>
+  <div class="chq"><span class="chid">31·logic.5.3</span><span class="tagq">converse</span>Every real behaviour is a path in the tree. Must every path in the tree be the behaviour of some system with the same signs and shapes, even if not of a given one? Test it on the spring.</div>
+  <div class="chq"><span class="chid">31·logic.5.4</span><span class="tagq">edge</span>What happens to the tree when two quantities reach their landmarks at exactly the same moment, and why does that branch need its own state?</div>
+  <div class="chq"><span class="chid">31·logic.5.5</span><span class="tagq">open</span>Which extra facts, beyond kept and falling quantities, cut every false branch of a sign tree without bringing back the numbers? Say what you would try, and how far a rule can settle it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r31eng.html">← 31·eng · how does a computer solve a structure or circuit?</a><a href="r31math.html">31·math · how do mirrors build solids in many dimensions? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="5a35f5">Reasoning with signs only is <b>qualitative reasoning</b>, part of <b>qualitative physics</b>, and modelling everyday change this way began as <b>naive physics</b>. The sign tables are <b>sign algebra</b> or <b>qualitative arithmetic</b>, and running samenesses by signs is <b>constraint propagation</b>. A quantity’s landmarks form its <b>quantity space</b> of <b>landmark values</b>, a state is a <b>qualitative state</b>, the link “out rises with the level” is an <b>M+</b> or <b>monotonic function constraint</b>, and the model as a whole a <b>qualitative differential equation</b>. The tree of states is a <b>behaviour tree</b>; drawing all states and their links at once is an <b>envisionment</b>. A false branch is a <b>spurious behaviour</b>; the tree is <b>sound</b> but <b>incomplete</b>, and cutting by energy is an <b>energy filter</b> or <b>kinetic energy constraint</b>. In economics, signs-only reasoning is <b>qualitative economics</b> or <b>comparative statics</b> by sign.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="94cd63">Paul Samuelson asked in 1947 what can be said about an economy from the signs of its effects alone. Johan de Kleer built a program that listed the motions of a ball by states in 1977. Patrick Hayes called for a naive physics in a manifesto of 1978. In 1984 Johan de Kleer and John Seely Brown gave a qualitative physics of devices, and Kenneth Forbus gave qualitative process theory. Benjamin Kuipers published the QSIM method of simulating with signs and landmarks in 1986, proved that its trees hold every real behaviour, and showed that they can hold spurious ones; his book on qualitative reasoning followed in 1994.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

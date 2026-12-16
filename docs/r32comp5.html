@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>32·comp5 · How Are Chips Printed, Measured and Counted Good?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r32comp4.html">← 32·comp4 how do you make the most of a noisy line?</a><a href="r32elec3.html">next: 32·elec3 how do you prove a feedback loop stays calm? →</a></p>
+  <div class="tags"><span class="tag vcls">computer hardware and chips</span><span class="tag comp">32·comp5 · computing</span></div>
+  <h1>How Are Chips Printed, Measured and Counted Good?</h1>
+  <p data-pid="1bf170">How are chips printed, measured and counted good? 21chem9 carved a chip layer by layer and found the finest line light can print, a factor k times the wavelength over the lens’s reach, with k no lower than a quarter. Rung 32 says why: a pattern is a sum of turnings, and a lens passes only some of them. This page reads the quarter from the turnings a lens lets through and reaches it with tilted light and flipped openings, splits a pitch finer than one exposure prints, copies patterns with a rubber stamp and with a layer of packed spheres, grows an oxide whose rate slows as it thickens, measures a layer’s sheet resistance with four contacts on the edge of any shape, and counts the good chips on a wafer from the density of its defects.</p>
+  <p class="gesture" data-pid="c99029">A pattern on a mask is a sum of turnings, and the lens is a filter that passes the slow ones. Shift the turnings into the lens with tilted light, or remove the one at zero speed with flipped openings, and the pitch halves. Where light cannot go further, split the pitch, or copy by contact. Then measure: a layer’s growth by a rate in series, its resistance by a rule on four edge contacts, and its good chips by the chance that a rare count is zero.</p>
+</header>
+
+<section class="class step" data-step="32comp51">
+  <h2 class="sthead"><span class="stno">32comp51</span>Why a Quarter Is the Floor, and How to Reach It</h2>
+  <p data-pid="3cb455">Sarah prints rows of lines on a repeat of pitch p, with light of λ = 193 nm and a lens of reach 0.93 in air (21chem94). The row is a repeating pattern, so by 32a and 32h1 it is a sum of turnings of speeds n/p across the wafer. The lens passes only turnings with speed up to its reach over λ, and drops the rest. With nothing but the turning of speed 0, the image is a flat grey: a pattern prints only if at least two turnings pass.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s lines">
+\text{straight on: } 0,\ \pm\tfrac1p \text{ pass when } \tfrac1p \le \tfrac{0.93}{\lambda} @@ 
+\tfrac{p}{2} \ge 0.5 \cdot \tfrac{193}{0.93} \approx 104 \text{ nm} @@ half pitch, k = ½
+\text{tilted: } 0 \text{ and } \tfrac1p \text{ a reach apart: } \tfrac1p \le \tfrac{2 \cdot 0.93}{\lambda} @@ each speed shifted
+\htmlClass{new}{\tfrac{p}{2} \ge 0.25 \cdot \tfrac{193}{0.93} \approx 52 \text{ nm}} @@ k = ¼
+\text{water, reach } 1.35:\ \approx 36 \text{ nm} @@ 
+  </pre>
+  <p data-pid="4e5299">Tilting the light multiplies the pattern by a turning, which shifts every speed by the same amount (32h2, read with speed and place swapped). Tilt it so the speed 0 sits at one edge of what the lens passes and 1/p at the other. A second way flips the phase of every other opening: the row becomes +1, −1, +1, … on a repeat of 2p, a square wave with the odd speeds alone (32h1), so there is no speed 0, and ±1/(2p) are two turnings a reach apart. The brightness, the square of the size, repeats every p.</p>
+  <p data-pid="48ac1f">Because the lens drops fast turnings, corners print round and line ends print short, as 32c’s partial sums round off a jump. So the mask is drawn wrong on purpose: lines widened where they print thin, small squares added at corners, wide heads on line ends, chosen by running the lens’s filter on the drawing until what prints is the shape wanted. Pass-band technique: <b>a lens passes only the turnings of a mask’s pattern with speed up to its reach over λ, and a repeating pattern prints only if two or more of them pass; straight-on light needs speed 0 and both ±1, so the half pitch is at least half of λ over the reach, while tilted light or alternate openings with flipped phase need only two turnings a reach apart, bringing the factor down to a quarter; and the mask is drawn with biases and added squares so that what prints after the lens’s filter is the shape wanted.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·comp5.1.1</span><span class="ph understand">understand</span>Why must at least two turnings of a repeating pattern pass the lens, and how do tilted light and flipped openings bring the factor from a half to a quarter?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32comp52">
+  <h2 class="sthead"><span class="stno">32comp52</span>Halving the Pitch</h2>
+  <p data-pid="880eab">Randy needs lines on a pitch of 40 nm, and one exposure with water under the lens prints at best about 72 nm. He splits the job. One way prints every other line, etches it, then prints the lines between and etches again; any misplacement between the two printings moves every second line. A second way prints cores, coats them with a film of even thickness t, etches the film flat until only the walls on the cores’ sides are left, and removes the cores. From here on, those walls are <i>side walls</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s side walls">
+\text{cores } t \text{ wide on a pitch of } 4t @@ printed
+\text{walls on both sides: } [-t, 0],\ [t, 2t],\ [3t, 4t], \ldots @@ core at [0, t] removed
+\text{walls } t \text{ wide, gaps } t @@ 
+\htmlClass{new}{t = 20 \text{ nm}: \text{pitch } 40 \text{ from cores at } 80} @@ two walls per core
+  </pre>
+  <p data-pid="0fa0c6">Side walls set the line width by a film’s thickness, which is easy to hold even, and their placement by the cores, so no second printing must be lined up. Walls grown on walls halve the pitch again. Two beams of one light crossing at angles ±θ need no mask at all: the two turnings add to a brightness that repeats every λ over 2n sin θ, with n the medium’s slowing of light as in 21chem94.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two crossing beams of 193 nm">
+\text{period} = \tfrac{\lambda}{2n\sin\theta} @@ 
+\text{air, } \theta = 60^\circ: \tfrac{193}{2 \cdot 0.866} \approx 111 \text{ nm} @@ 
+\htmlClass{new}{\text{water}: \approx 77 \text{ nm}} @@ n = 1.44
+  </pre>
+  <p data-pid="9d1e11">Pitch-splitting technique: <b>print a pitch finer than one exposure allows by splitting it: two printings each make every other line, and their misplacement shifts alternate lines; or walls grown on the sides of printed cores give two lines per core, halving the pitch, each as wide as the film is thick, and walls on walls quarter it; two crossing beams print plain repeating lines on a period of λ over 2n sin θ with no mask.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·comp5.2.1</span><span class="ph understand">understand</span>How do walls grown on printed cores halve a pitch, and what sets the width of each line they leave?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32comp53">
+  <h2 class="sthead"><span class="stno">32comp53</span>Printing With a Rubber Stamp</h2>
+  <p data-pid="957d52">Claire’s lab makes tiny channels for chips that move drops of liquid, and has no light printer of its own. A master is printed once by light. She pours liquid silicone rubber over it, warms it until it sets, and peels it off: a soft stamp carrying the master’s relief, reversed. Sealed to a glass slide, the stamp’s grooves become channels.</p>
+  <pre class="lines" data-k="ember" data-label="this page: copies of copies">
+\text{master} \to \text{stamp} @@ relief reversed
+\text{stamp} \to \text{print} @@ reversed again
+\text{shrink on setting: about } 1 \text{ in } 100 @@ 
+\htmlClass{new}{20 \text{ mm} \to 0.2 \text{ mm short}} @@ four widths of a 50 μm line
+  </pre>
+  <p data-pid="fbf335">The same stamp can print. Ink it with molecules that stand on gold in a layer one molecule thick, and press: the layer lands only where the stamp touches, and shields the gold beneath from an etch. Two cast layers stacked, a channel above a channel, make a valve: pressure in the upper one bulges the soft wall and pinches the lower one shut. A hard mould pressed into a softened plastic film and lifted when cool copies a relief smaller still; metal laid through the holes of a thin sheet needs no coat or etch at all.</p>
+  <p data-pid="3dbb28">Stamp-copy technique: <b>make a master once by light printing, cast a soft rubber on it to take its relief, and copy the pattern by contact: ink the stamp with molecules that form a layer one molecule thick and print it, seal the stamp to glass to make channels, or press a hard mould into a softened film; every copy reverses the relief, and the shrink of a soft copy must be allowed for when layers are lined up.</b> Light sets the finest detail only once, in the master.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·comp5.3.1</span><span class="ph understand">understand</span>Why does copying by contact need light printing only once, and why does a soft stamp’s shrink matter when layers must line up?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32comp54">
+  <h2 class="sthead"><span class="stno">32comp54</span>A Mask of Packed Spheres</h2>
+  <p data-pid="df3aa8">Jean spreads tiny plastic spheres, all of diameter D = 400 nm, on water. They float together into a single layer, each touching six. She lifts the layer onto a wafer, lays metal from above through the gaps, and dissolves the spheres. What is left is a field of small metal triangles. Their size and spacing come from 18’s geometry of circles and triangles.</p>
+  <p data-pid="4c3852">The centres of three touching spheres make a triangle with every side D. Its centre, the middle of the gap, is D/√3 from each corner, since the centre of an even triangle lies two thirds of the way down its height, (√3/2)D. The largest circle that fits in the gap has radius D/√3 less a sphere’s radius. The metal fills roughly the even triangle whose inner circle is that circle, and an even triangle’s height is three times its inner radius.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s spheres, D = 400 nm">
+\tfrac{2}{3} \cdot \tfrac{\sqrt3}{2} D = \tfrac{D}{\sqrt3} \approx 0.577D @@ gap centre to sphere centre
+r = \tfrac{D}{\sqrt3} - \tfrac{D}{2} \approx 0.077D @@ largest circle in the gap
+a = 3r = (\sqrt3 - \tfrac32)D \approx 0.232D @@ height of the triangle
+\text{neighbours } \tfrac{D}{\sqrt3} \text{ apart, two per sphere} @@ gap centres either side of a pair
+\htmlClass{new}{a \approx 93 \text{ nm},\ \text{spacing} \approx 231 \text{ nm}} @@ 
+  </pre>
+  <p data-pid="f93370">Packed-sphere technique: <b>let spheres of one diameter D pack in a single layer, each touching six, and use the layer as a mask; metal laid through the gaps forms triangles at the gap centres, D/√3 apart and two for every sphere, each about (√3 − 3/2)D high; so the diameter alone sets both the size and the spacing.</b> Where the layer has a fault, a missing sphere or a slipped row, the pattern has one too, so the method suits fields that need not be perfect.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·comp5.4.1</span><span class="ph understand">understand</span>How does the diameter of the packed spheres alone fix both the size and the spacing of what is laid through the gaps?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32comp55">
+  <h2 class="sthead"><span class="stno">32comp55</span>Growing the Oxide Layer</h2>
+  <p data-pid="04fb49">Terry grows a layer of silicon oxide on a wafer in steam at 1000 °C. Oxygen must first cross the oxide already grown, then react with the silicon beneath. The crossing slows as the layer thickens, as heat crosses a thick wall more slowly; the reaction at the bottom has a fixed rate. The two act one after the other, so their times add, and the growth rate is B/(A + 2x), with A and B found for each temperature and gas.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s oxide, A = 0.226 μm, B = 0.287 μm²/h">
+(A + 2x)\,dx = B\,dt \Rightarrow x^2 + Ax = Bt @@ starting bare (16)
+x = \tfrac{A}{2}\big(\sqrt{1 + 4Bt/A^2} - 1\big) @@ the quadratic
+1 \text{ h}: \ x \approx 0.435\ \mu\text{m} @@ 
+\htmlClass{new}{4 \text{ h}: \ x \approx 0.96\ \mu\text{m},\ \text{not } 1.74} @@ the square root takes over
+  </pre>
+  <p data-pid="08a233">When x is much less than A, x² is small and x is about (B/A)t: the layer grows in proportion to the time, held back by the reaction. When x is much more than A, x is about √(Bt): the crossing holds it back, and four times the time only doubles the layer. A layer present at the start is counted by a time τ already served.</p>
+  <p data-pid="5a28c7">Oxide-growth technique: <b>when a layer grows by a gas that must cross the layer already grown to react beneath it, the rate is B/(A + 2x), so x² + Ax = B(t + τ); the layer grows first in proportion to the time, at B/A, and later as the square root of the time, as √(Bt); find x from the quadratic, with τ for any layer present at the start.</b> Dry oxygen grows a slower, denser oxide than steam, with its own A and B.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·comp5.5.1</span><span class="ph understand">understand</span>Why does a layer that must be crossed to grow first thicken in proportion to the time and later only as its square root?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32comp56">
+  <h2 class="sthead"><span class="stno">32comp56</span>Sheet Resistance From Four Edge Contacts</h2>
+  <p data-pid="2f90c9">Mike checks a doped layer on a test piece snapped from a wafer, an odd shape of even thickness. From here on, a layer’s <i>sheet resistance</i> R_s is the resistance of any square of it from one edge to the opposite edge; a square of any size gives the same, since a wider path is also longer. He puts four small contacts on the piece’s edge, A, B, C and D in order round it.</p>
+  <p data-pid="5b27e1">He passes a current in at A and out at B and reads the voltage from D to C: their ratio is R_A. Turning the roles one place round gives R_B. For any such sample, with no holes, e to the minus πR_A/R_s plus e to the minus πR_B/R_s is exactly 1; this rule is held in trust here. Its left side grows as R_s grows, so it is 1 at one R_s only, found by halving a bracket.</p>
+  <pre class="lines" data-k="ember" data-label="this page: R_A = 10 Ω, R_B = 20 Ω">
+R_s = 60:\ 0.943 \lt 1;\ \ 70:\ 1.046 \gt 1 @@ a bracket
+65:\ 0.997;\ \ 67.5:\ 1.022;\ \ \ldots @@ halve and keep the side with the change
+R_s \approx 65.3\ \Omega:\ 0.618 + 0.382 = 1 @@ 
+R_A = R_B = R:\ R_s = \tfrac{\pi R}{\ln 2} \approx 4.53R @@ equal readings
+\htmlClass{new}{\rho = R_s \times 0.5\ \mu\text{m} \approx 3.3 \times 10^{-5}\ \Omega\,\text{m}} @@ times the thickness
+  </pre>
+  <p data-pid="1eda21">Four-contact technique: <b>on a flat sample of even thickness and any shape without holes, put four small contacts on its edge; pass a current between two neighbours and read the voltage across the other two, then turn the roles one place round; the two resistances fix the sheet resistance by e^(−πR_A/R_s) + e^(−πR_B/R_s) = 1, solved by halving, and the resistivity is the sheet resistance times the thickness.</b> The contacts must be small and right on the edge; reversing the current and averaging cancels small offsets.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·comp5.6.1</span><span class="ph understand">understand</span>What must be true of a sample and its contacts for the four-contact rule to give its sheet resistance, and why does the rule have exactly one solution?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32comp57">
+  <h2 class="sthead"><span class="stno">32comp57</span>Counting Good Dies</h2>
+  <p data-pid="4c9a36">Evita’s works prints chips on wafers 300 mm across. Each chip, a <i>die</i> from here on, is 10 by 10 mm. Dies are counted as the wafer’s area over a die’s area, less those cut by the rim, about the rim’s length over a die’s diagonal. Specks that spoil a die fall at random, D = 0.5 per cm² on average, so the specks on a die of area A are a rare count with average DA, and none fall on it with chance e to the minus DA (30i, 30o).</p>
+  <pre class="lines" data-k="ember" data-label="this page: dies of 1 cm²">
+\tfrac{\pi \cdot 300^2}{4 \cdot 100} - \tfrac{\pi \cdot 300}{\sqrt{2 \cdot 100}} \approx 707 - 67 = 640 @@ dies on the wafer
+e^{-0.5 \cdot 1} \approx 0.61 @@ share with no speck
+\htmlClass{new}{640 \times 0.61 \approx 388 \text{ good}} @@ 
+  </pre>
+  <p data-pid="40a772">Specks are not spread evenly from wafer to wafer: some wafers are cleaner than others. If the density on a wafer lies anywhere from 0 to 2D, most often near D, in a triangle-shaped spread, the average of e to the minus xA over that spread is ((1 − e^(−DA))/(DA))², a little kinder to large dies.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>die area, cm²</th><th>dies</th><th>good, even density</th><th>good, spread density</th></tr>
+    <tr><th>1</th><td>640</td><td>388</td><td>396</td></tr>
+    <tr><th>2</th><td>306</td><td>113</td><td>122</td></tr>
+    <tr><th>4</th><td>143</td><td>19</td><td>27</td></tr>
+  </table></div>
+  <p data-pid="57c567">Good-die technique: <b>count the dies on a wafer as its area over a die’s area, less its rim over a die’s diagonal; with specks scattered at random at density D, a die of area A is free of them with chance e^(−DA), so good dies fall much faster than dies as A grows; if the density varies from wafer to wafer, average e^(−DA) over its spread, which is kinder to large dies.</b> So a large chip may be built from several small dies joined in one package.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·comp5.7.1</span><span class="ph understand">understand</span>Why do good dies fall much faster than dies as the die grows, and how does a spread of speck densities from wafer to wafer change the count?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32comp58">
+  <h2 class="sthead"><span class="stno">32comp58</span>Moves to Watch Out For</h2>
+  <p data-pid="71cec1">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{straight-on light reaches } k = \tfrac14\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; straight on, speed 0 and both ±1 must pass: a half, not a quarter (32comp51)
+\text{two printings halve the pitch, placement aside}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; misplacement between them shifts every second line (32comp52)
+\text{the stamp prints the master the same way up}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; each copy reverses the relief (32comp53)
+\text{oxide in proportion to time, however thick}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; once thick, it grows as the square root of the time (32comp55)
+\text{four contacts anywhere on the face}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the rule needs small contacts on the edge of a sample without holes (32comp56)
+\text{die twice the area: half as many good dies}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; also each is spoiled more often, by e^(−DA) (32comp57)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·comp5.8.1</span><span class="ph understand">understand</span>Which move above counts good dies as if a larger die were no more likely to be spoiled, and what factor is missing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">32·comp5.9.1</span><span class="tagq">do</span>Choose a wafer, a die size and a speck density; count the dies and the good dies, and repeat for a die of twice the area.</div>
+  <div class="chq"><span class="chid">32·comp5.9.2</span><span class="tagq">make</span>Plan walls on printed cores that leave equal lines and gaps at a quarter of the core pitch, using walls on walls, and give the core width and each film’s thickness.</div>
+  <div class="chq"><span class="chid">32·comp5.9.3</span><span class="tagq">converse</span>A layer that must be crossed to grow thickens as the square root of the time once it is thick. Decide whether a layer seen to grow as the square root of the time must be held back by crossing it, and give a reason.</div>
+  <div class="chq"><span class="chid">32·comp5.9.4</span><span class="tagq">edge</span>Say what the four-contact rule gives when the two resistances are equal, and what happens to the sheet resistance it gives when one reading is far larger than the other.</div>
+  <div class="chq"><span class="chid">32·comp5.9.5</span><span class="tagq">open</span>Nobody knows how far stamps, pressed moulds and packed spheres can take over from light for the finest layers of a chip. Say what each would have to achieve, and which limit you think binds first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r32comp4.html">← 32·comp4 · how do you make the most of a noisy line?</a><a href="r32elec3.html">32·elec3 · how do you prove a feedback loop stays calm? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="94b7dc">The turnings of a mask’s pattern are its <b>diffraction orders</b>, and the tricks that lower k₁ are <b>resolution enhancement technologies</b>: tilted light is <b>off-axis illumination</b>, in <b>dipole</b>, <b>quadrupole</b> or <b>annular</b> forms; flipped openings are an <b>alternating phase-shift mask</b>; drawing the mask wrong on purpose is <b>optical proximity correction</b> (OPC), with <b>biasing</b>, <b>serifs</b> and <b>hammerheads</b> against <b>corner rounding</b> and <b>line-end shortening</b>. Two printings are <b>multiple patterning</b> or <b>litho-etch-litho-etch</b>, their misplacement <b>overlay</b> error; side walls are <b>spacer patterning</b> or <b>self-aligned double patterning</b>, the cores <b>mandrels</b>, and walls on walls <b>self-aligned quadruple patterning</b>; water under the lens is <b>immersion lithography</b>, and crossing beams <b>interference lithography</b>. Copying with rubber is <b>soft lithography</b>, the rubber <b>PDMS</b> (polydimethylsiloxane), casting it <b>replica moulding</b>, the inked print <b>microcontact printing</b> of a <b>self-assembled monolayer</b> of thiols on gold, stacked channels <b>multilayer soft lithography</b> with its valves; the hard mould is <b>nanoimprint lithography</b> and the holed sheet <b>stencil lithography</b>. Packed spheres are <b>nanosphere lithography</b> or <b>colloidal lithography</b>, their layer a <b>hexagonally close-packed</b> monolayer. Growing oxide is <b>thermal oxidation</b>, wet or dry, its rule the <b>Deal-Grove model</b> with <b>linear</b> and <b>parabolic rate constants</b> B/A and B. Sheet resistance is quoted in <b>ohms per square</b>, the four edge contacts are the <b>van der Pauw method</b>, and four contacts in a row on a face the <b>four-point probe</b>. A die’s share free of specks is its <b>yield</b>, the speck density the <b>defect density</b>, e^(−DA) the <b>Poisson yield model</b>, the triangle-spread form <b>Murphy’s yield model</b>, and joining small dies in one package <b>chiplets</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="b852f5">Lord Rayleigh gave the limit on resolving two points in 1879. Marc Levenson and colleagues at IBM showed flipped-phase masks in 1982, and tilted light and drawn corrections came into chip printing around 1990. Burn Lin argued for water under the lens at 193 nm in the early 2000s, and it entered production about 2006. Amit Kumar and George Whitesides gave microcontact printing in 1993, and Younan Xia and George Whitesides named soft lithography in 1998; Marc Unger, Stephen Quake and colleagues stacked rubber channels into valves in 2000. Stephen Chou and colleagues gave nanoimprint lithography in 1995. Harry Deckman and John Dunsmuir used packed spheres as a mask in 1982, and John Hulteen and Richard Van Duyne gave nanosphere lithography its form in 1995. Bruce Deal and Andrew Grove gave the oxide rule in 1965. Leo van der Pauw gave the four-edge-contact rule in 1958. Barry Murphy gave the spread-density yield model in 1964.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

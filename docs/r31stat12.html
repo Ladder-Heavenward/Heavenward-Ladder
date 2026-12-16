@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>31·stat12 · How Can Two Things Be Linked Without a Straight Line?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r31stat11.html">← 31·stat11 can a few hidden axes explain a big table?</a><a href="r31stat13.html">next: 31·stat13 how do you sort cases when one kind is rare? →</a></p>
+  <div class="tags"><span class="tag vcls">regression and models</span><span class="tag stat">31·stat12 · statistics</span></div>
+  <h1>How Can Two Things Be Linked Without a Straight Line?</h1>
+  <p data-pid="0b70e4">How can two things be linked without a straight line? Wind and wave height rise together, but not along a line. Two pass-or-fail checks agree more than chance, though each has only two values. Soil and crop readings come in sets, not singly. A reading and its square are tied completely and yet have correlation zero. Columns of a protein family change together, some because they touch and some only through a third. This page ties two measures by their running totals alone, finds the correlation of hidden bells behind a two-by-two table, finds the best-matched pair of weighted sums from two sets, builds a correlation that is zero only when there is no link at all, and separates direct links from links passed along. It spends 15stat4’s running total, 30stat242’s running total run backwards, 30stat244’s even angle, 31n’s correlation as a cosine and taking out, 31f’s turn, stretch and turn, 30stat186’s distance tables and 30comp3’s shared information.</p>
+  <p class="gesture" data-pid="48fd34">Separate how each measure is spread from how the two are tied. Turn each measure into its own running-total share and study the tie on the unit square; or picture a hidden bell behind cut data; or compare whole tables of distances, which see bends a cosine cannot. And when many columns are linked, ask which links are direct: take the others out before scoring a pair.</p>
+</header>
+
+<section class="class step" data-step="31stat121">
+  <h2 class="sthead"><span class="stno">31stat121</span>Tying Two Measures by Their Running Totals</h2>
+  <p data-pid="ad08e7">Terry has five days of wind speed and wave height at a harbour. Their ordinary correlation depends on the units and bends of each scale: square the wave heights and it changes. But the order of the days does not change. So turn each measure into its own running-total share, the share of days at or below it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: five days, as shares">
+\text{wind } 4,9,6,12,7 \to \text{ranks } 1,4,2,5,3 @@ shares rank over 6
+\text{wave } 0.5,1.8,1.2,3.0,1.1 \to 1,4,3,5,2 @@ the same if squared
+\text{rank gaps } 0,0,-1,0,1:\ \textstyle\sum = 2 @@ 
+\htmlClass{new}{1 - \tfrac{6 \times 2}{5(5^2 - 1)} = 0.9} @@ the correlation of the shares
+  </pre>
+  <p data-pid="0e73d3">Why shares? If X has a smooth rising running total F (15stat4), then F(X) is spread evenly on 0 to 1, whatever X’s shape: F(X) is at most u exactly when X is at most the point where F reaches u, which has chance u. That is 30stat242 run the other way. So the pair of shares lives on the unit square, and the pattern of chance there holds the whole tie and nothing of either margin.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one tie, any margins">
+P\big(F(X) \le u\big) = P\big(X \le F^{-1}(u)\big) = u @@ even on 0 to 1
+Z_2 = \rho Z_1 + \sqrt{1 - \rho^2}\,Z @@ two tied bells
+U = \Phi(Z_1),\ \ V = \Phi(Z_2) @@ the bell’s running total: a bell tie
+\htmlClass{new}{X = F^{-1}(U),\ \ Y = G^{-1}(V)} @@ any margins, by 30stat242
+  </pre>
+  <p data-pid="349b1a">Tie technique: <b>to separate how two measures are tied from how each is spread, turn each into its own running-total share, which is spread evenly on 0 to 1; the chance pattern of the pair of shares on the unit square is the tie, unchanged by any rising change of either scale, and the correlation of the shares is a rank correlation; to simulate, draw a pair from a tie and turn each share back through the margin wanted.</b> Ties differ most in the corners: a bell tie makes joint extremes rare, while other ties bunch them, so a tie chosen for the middle can understate how often both measures run high together. Densities on the square use rung 28’s double integrals.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat12.1.1</span><span class="ph understand">understand</span>Why is a measure’s running-total share spread evenly whatever the measure’s shape, and what does the pattern of two such shares on the unit square hold?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat122">
+  <h2 class="sthead"><span class="stno">31stat122</span>A Hidden Bell Behind a Two-by-Two Table</h2>
+  <p data-pid="ead457">Jean’s castings each pass or fail two checks, each set so half pass. They agree on 80 in 100 castings. The ordinary correlation of the two pass marks is 0.6. But each check cuts a smooth hidden quality, so ask: if two hidden bells with correlation ρ were each cut at its middle, what ρ would make them agree 80 times in 100?</p>
+  <p data-pid="ffd374">Write the hidden pair as Z₁ and ρZ₁ + √(1 − ρ²)Z, a pair of independent bells read along two directions with angle θ, cos θ = ρ (31n1). Two independent bells point in an even direction (30stat244). Both readings are positive when that direction lies in two half-planes at once: a wedge of angle π − θ. Both negative: the opposite wedge.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the agreement, as an angle">
+P(\text{both above}) = \tfrac{\pi - \theta}{2\pi} @@ a wedge of an even direction
+P(\text{agree}) = a = \tfrac{\pi - \theta}{\pi} @@ both above or both below
+\rho = \cos\theta = \cos\big(\pi(1 - a)\big) @@ 
+\htmlClass{new}{a = 0.8:\ \rho = \cos 36^\circ \approx 0.81} @@ against 0.6 for the pass marks
+  </pre>
+  <p data-pid="1a59b4">Cut elsewhere than the middle, the wedge becomes a corner of a tilted bell, and a machine finds the ρ whose corner chance matches the table. With several ordered levels on each side, there are several cuts on each, and one ρ is fitted to all the cells.</p>
+  <p data-pid="7e5b59">Hidden-bell technique: <b>for a two-by-two or ordered table, suppose each side cuts a hidden bell at fixed levels, find the cuts from each side’s shares, and find the correlation ρ of the hidden pair that gives the cells’ shares; for two cuts at the middle, ρ = cos(π(1 − a)) with a the share that agree.</b> The hidden bells are an assumption a two-by-two table cannot check; with more levels the fit to the cells checks it in part.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat12.2.1</span><span class="ph understand">understand</span>Why does the share of agreement between two checks cut at the middle fix the angle between two hidden bell readings, and what does the method assume that the table cannot check?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat123">
+  <h2 class="sthead"><span class="stno">31stat123</span>The Best-Matched Pair of Weighted Sums</h2>
+  <p data-pid="58d283">Randy reads two things about each field’s soil and two about its crop. Every soil reading is correlated with every crop reading a little. He wants one weighted sum of the soil readings and one of the crop readings that are as correlated as any two such sums can be. In standard units, with the two soil readings happening to be uncorrelated and the two crop readings too, the cross grid of correlations is all that matters.</p>
+  <pre class="lines" data-k="ember" data-label="this page: soil by crop, one cross grid">
+C_{xy} = \begin{pmatrix} .5 & .3 \\ .3 & .5 \end{pmatrix} @@ soil rows, crop columns
+\operatorname{corr}(Xa, Yb) = a^{\mathsf T} C_{xy} b @@ for |a| = |b| = 1
+\text{stretch sizes } .8,\ .2 @@ turn, stretch, turn (31f2, 31f3)
+\htmlClass{new}{a = b = \tfrac{1}{\sqrt2}(1,\ 1):\ .8} @@ more than any single .5
+  </pre>
+  <p data-pid="51acd9">When readings within a set are correlated, first straighten each set: multiply by the root of its own correlation grid undone (31e7), so its readings become uncorrelated; then factor the straightened cross grid. Each further pair is uncorrelated with the earlier ones within each set, and its correlation is the next stretch size. With one crop reading only, the best match is the multiple correlation of the fit of 31stat1.</p>
+<div class="eqline c6" data-tex="K = C_{xx}^{-1/2}\,C_{xy}\,C_{yy}^{-1/2}"></div>
+  <p data-pid="02412d">Matched-sums technique: <b>to find the weighted sums, one from each of two sets, that are most correlated, straighten each set by the root of its own correlation grid undone, factor the straightened cross grid into turn, stretch and turn, and read the correlations of the matched pairs as its stretch sizes, the weights from its axes turned back.</b> With few rows and many readings the first stretch size is flattered, as 31stat2’s fit was; hold data back to check it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat12.3.1</span><span class="ph understand">understand</span>How does straightening each set and factoring the cross grid give the most correlated pair of weighted sums, and why does the first matched correlation never fall below any single cross correlation?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat124">
+  <h2 class="sthead"><span class="stno">31stat124</span>A Correlation That Sees Any Link</h2>
+  <p data-pid="5089d1">Sarah’s three readings x are −1, 0 and 1, and y is x squared: 1, 0, 1. y is fixed by x, yet their correlation is zero: the cosine of 31n1 sees only straight links. 30stat186 kept tables of distances between things. Do that for each measure separately, then compare the tables.</p>
+  <pre class="lines" data-k="ember" data-label="this page: distance tables, centred twice (nines)">
+9A = \begin{pmatrix} -10 & 2 & 8 \\ 2 & -4 & 2 \\ 8 & 2 & -10 \end{pmatrix} @@ |xᵢ − xⱼ|, rows and columns centred
+9B = \begin{pmatrix} -2 & 4 & -2 \\ 4 & -8 & 4 \\ -2 & 4 & -2 \end{pmatrix} @@ |yᵢ − yⱼ|, the same
+\textstyle\sum 81AB = 72,\ \sum 81A^2 = 360,\ \sum 81B^2 = 144 @@ entry by entry
+\htmlClass{new}{\tfrac{72}{\sqrt{360 \times 144}} \approx 0.32,\ \text{root} \approx 0.56} @@ not zero
+  </pre>
+  <p data-pid="d10f26">Centre each table twice, as for the distance map of 31stat111, multiply matching entries and average: that is the distance co-spread. Divide by the roots of each table’s own, and take the root: the distance correlation. It is never below zero, and in large samples it tends to zero only when the two measures are independent, whatever the bend of the link. The same tables compare two samples: twice the average distance across, less the average within each, is never below zero, and zero only when the two come from one shape.</p>
+<div class="eqline c6" data-tex="2\,\mathrm{E}|X - Y| - \mathrm{E}|X - X^{\prime}| - \mathrm{E}|Y - Y^{\prime}| \ge 0"></div>
+  <p data-pid="941fad">Distance-correlation technique: <b>to measure any link between two measures, build each one’s table of distances between readings, centre each table by rows and columns, average the products of matching entries, divide by the root of the product of each table’s own average square, and take the root; the result lies between zero and one, and is zero in the long run only for independence, unlike the ordinary correlation.</b> Its surprise chance is found by shuffling one measure against the other, as in 30stat186; the readings may be lists of any length, since only distances are used.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat12.4.1</span><span class="ph understand">understand</span>Why can the ordinary correlation be zero for a link that fixes one measure from the other, and how do centred distance tables see that link?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat125">
+  <h2 class="sthead"><span class="stno">31stat125</span>Columns That Change Together</h2>
+  <p data-pid="687399">Evita lines up the building-block strings of many related proteins, so each column is one place in the chain. Two places that touch in the folded protein tend to change together: when one swaps a block that carries a plus charge for a minus, the other swaps the other way. Score each pair of columns by their shared information (30comp3) from the two-way table of blocks.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two columns, one hundred proteins">
+(+,-)\ 45,\ (-,+)\ 45,\ (+,+)\ 5,\ (-,-)\ 5 @@ each side’s share one half
+.9 \log_2 1.8 + .1 \log_2 0.2 @@ the shared-information sum
+\htmlClass{new}{\approx 0.76 - 0.23 = 0.53 \text{ bits}} @@ the pair changes together
+  </pre>
+  <p data-pid="ac9b39">But if place A touches B and B touches C, A and C change together too, without touching. Take the others out before scoring, as 31n3 took out one measure; undoing the whole correlation grid takes out all of them at once, and a direct link shows as an entry of the undone grid.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a chain, A to B to C">
+r_{AB} = r_{BC} = .6,\ \ r_{AC} = .36 @@ A and C linked only through B
+P = R^{-1}:\ \ P_{AC} = 0,\ \ P_{AB} = -.94 @@ the grid undone
+\htmlClass{new}{-\tfrac{P_{AB}}{\sqrt{P_{AA}P_{BB}}} \approx .51,\ \text{AC} \to 0} @@ agrees with 31n3
+  </pre>
+  <p data-pid="8b5e36">Direct-link technique: <b>to find which columns are linked directly, score each pair by its shared information or correlation, then undo the grid of correlations among all the columns and read each pair’s link with all others taken out as minus its entry over the root of the two middle entries; links passed along a chain vanish there, and the pairs left strongest are the best guesses of direct contact.</b> Related strings repeat each other, so they are down-weighted first; and genes that are present or absent together across many kinds of living thing are scored the same way to guess which work together.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat12.5.1</span><span class="ph understand">understand</span>Why do two columns change together without touching when each touches a third, and how does undoing the correlation grid separate direct links from links passed along?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat126">
+  <h2 class="sthead"><span class="stno">31stat126</span>Moves to Watch Out For</h2>
+  <p data-pid="0dac40">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{squaring one scale changes the tie}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the tie lives on the running-total shares, unchanged by any rising change (31stat121)
+\text{a bell tie, so joint extremes are well covered}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the bell tie makes joint extremes rare; other ties bunch them (31stat121)
+\text{two pass marks agree 80 in 100, so } \rho = 0.6\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; that is the pass marks’ correlation; the hidden bells’ is cos 36°, about 0.81 (31stat122)
+\text{best pair of sums from the raw cross grid}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; straighten each set first when its readings are correlated (31stat123)
+\text{correlation zero, so independent}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the cosine sees only straight links; distance correlation is zero only for independence (31stat124)
+\text{the most shared information marks a contact}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; links pass along chains; take the others out by undoing the grid (31stat125)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat12.6.1</span><span class="ph understand">understand</span>Which move above reads a correlation of zero as independence, and what measure is zero only when the two are independent?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">31·stat12.7.1</span><span class="tagq">do</span>Take two measures of your own, turn each into running-total shares, plot the shares on the unit square, and compare their correlation with the ordinary one.</div>
+  <div class="chq"><span class="chid">31·stat12.7.2</span><span class="tagq">make</span>Make up a tie and two margins, simulate many pairs on a computer, cut each at its middle, and check the agreement against the cosine rule for hidden bells.</div>
+  <div class="chq"><span class="chid">31·stat12.7.3</span><span class="tagq">converse</span>Independence makes the distance correlation zero in the long run. Decide whether a small distance correlation in a small sample shows independence, and give a reason.</div>
+  <div class="chq"><span class="chid">31·stat12.7.4</span><span class="tagq">edge</span>Say what the hidden-bell correlation becomes as the share that agree goes to one and to one half, and what happens when one side’s cut leaves every reading above it.</div>
+  <div class="chq"><span class="chid">31·stat12.7.5</span><span class="tagq">open</span>Undoing the correlation grid separates direct from passed-along links when the columns are bell-like. Say what could still pose as a direct link among columns of related strings, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r31stat11.html">← 31·stat11 · can a few hidden axes explain a big table?</a><a href="r31stat13.html">31·stat13 · how do you sort cases when one kind is rare? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="36561d">The tie is a <b>copula</b>, and the result that every joint law splits into margins and a copula is <b>Sklar’s result</b>; turning a measure into its running-total share is the <b>probability integral transform</b>; the correlation of the shares is <b>Spearman’s rank correlation</b>; the bell tie is the <b>Gaussian copula</b>, ties that bunch joint extremes include the <b>Clayton</b> and <b>Gumbel copulas</b>, and the bunching is <b>tail dependence</b>. The hidden-bell correlation for a two-by-two table is the <b>tetrachoric correlation</b>, for ordered tables the <b>polychoric correlation</b>, and the ordinary correlation of two pass marks the <b>phi coefficient</b>; the wedge rule for the bell’s quarter is <b>Sheppard’s formula</b>, and ρ = cos(π(1 − a)) is the <b>cosine-pi</b> form. The best-matched weighted sums are <b>canonical variates</b> and their correlations <b>canonical correlations</b>, found by <b>canonical correlation analysis</b>. The distance co-spread is <b>distance covariance</b>, the root ratio <b>distance correlation</b>, and the two-sample number the <b>energy distance</b>. Columns that change together are <b>coevolving</b> or <b>correlated mutations</b>; the undone grid is the <b>precision matrix</b>, its scaled entries <b>partial correlations</b>; separating direct links is <b>direct coupling analysis</b>, a related grid of conservation-weighted co-change is <b>statistical coupling analysis</b>, and presence or absence across kinds is <b>phylogenetic profiling</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="7f27e1">Abe Sklar named copulas and proved the splitting in 1959, building on work by Wassily Hoeffding in the 1940s; Charles Spearman gave his rank correlation in 1904. Karl Pearson introduced the tetrachoric correlation in 1900, and William Sheppard the quarter rule around 1899. Harold Hotelling introduced canonical correlation in 1936, and Camille Jordan had studied the angles between two flat pieces in 1875. Gábor Székely, Maria Rizzo and Nail Bakirov introduced distance correlation in 2007, after Székely’s energy distance from the 1980s. Steve Lockless and Rama Ranganathan proposed statistical coupling analysis in 1999, Matteo Pellegrini and coworkers phylogenetic profiling in the same year, and Martin Weigt and coworkers direct coupling analysis in 2009; it went on to guide the prediction of protein folds from strings alone.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

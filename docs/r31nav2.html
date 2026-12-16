@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>31·nav2 · How Do You Find Where You Are by Matching a Picture?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r31mech.html">← 31·mech why does a fast shaft shake?</a><a href="r31nav3.html">next: 31·nav3 how does satellite positioning get to the centimetre? →</a></p>
+  <div class="tags"><span class="tag vcls">position fixing</span><span class="tag nav">31·nav2 · navigation</span></div>
+  <h1>How Do You Find Where You Are by Matching a Picture?</h1>
+  <p data-pid="7992a9">How do you find where you are by matching a picture? Measure a pattern, of stars, of ground heights, of laser points or of flipped and present magnetic layers, and slide and turn it until it fits a map best. The slide and turn that fit are where you are and which way you face. This page fixes a turn from two directions, finds the best turn for many by rung 31’s turn, stretch and turn, names a patch of sky from triangles’ shapes, places a camera from three mapped points, lays a new laser scan on an old one, fixes a craft by sliding a strip of sea-floor depths over a chart, and dates rock layers and a fired hearth by matching their frozen field to a dated record.</p>
+  <p class="gesture" data-pid="55c9a9">A fit is a sum of squared misses made least, and rung 31 makes each piece of it: the best slide carries centre to centre, the best turn is the turn part of one grid, and the best shift is the one whose misses are smallest. A match is trusted only when the best stands well clear of the second best.</p>
+</header>
+
+<section class="class step" data-step="31nav21">
+  <h2 class="sthead"><span class="stno">31nav21</span>Two Directions Fix the Turn</h2>
+  <p data-pid="245558">Evita’s small satellite carries a sun sensor (21space51) and a field sensor of three crossed coils, one more than 21nav16’s two. Tables give the sun’s direction from the date, and a model of the earth’s field gives the field’s direction at the craft’s place, both in a frame fixed to the stars. The sensors give the same two directions in the craft’s own frame. The turn between the frames is what Evita wants.</p>
+  <p data-pid="2b3107">Two directions are not yet a frame. Build three arrows at right angles from them: the first direction itself, then the cross product of the two scaled to length 1 (27k3), then the cross product of those two. Do it in both frames. The turn sends each built arrow to its partner, so its grid is the sum of each body arrow times its sky arrow laid on its side (27k2, 28nav3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s two directions">
+r_1 = (1, 0, 0),\ \ r_2 = (0.6,\ 0.8,\ 0) @@ sun, field: star frame
+b_1 = (0, 1, 0),\ \ b_2 = (-0.8,\ 0.6,\ 0) @@ the same, craft frame
+\text{star: } (1,0,0),\ (0,0,1),\ (0,-1,0) @@ r₁, unit r₁ × r₂, their cross
+\text{craft: } (0,1,0),\ (0,0,1),\ (1,0,0) @@ the same from b₁, b₂
+R = \textstyle\sum t_k^{b}\, (t_k^{r})^{\mathsf T} @@ each pair, then added
+\htmlClass{new}{R:\ \text{rows } (0,-1,0),\ (1,0,0),\ (0,0,1)} @@ a quarter turn about the third axis
+  </pre>
+  <p data-pid="98d270">Two-direction technique: <b>two directions known in a fixed frame and read in a craft’s frame fix the turn between the frames: in each frame build the first direction, the unit cross product of the two, and the cross product of those; the turn is the sum of each craft arrow times its partner laid on its side.</b> The first direction is trusted fully; the second only sets the plane, so the better sensor goes first. When the two directions are nearly in line the cross product is tiny and the turn about them is lost.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·nav2.1.1</span><span class="ph understand">understand</span>How do two directions, known in one frame and read in another, fix the turn between the frames, and why does the order of the two matter?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31nav22">
+  <h2 class="sthead"><span class="stno">31nav22</span>The Best Turn for Many Directions</h2>
+  <p data-pid="7c70c9">A star camera names a dozen stars at once (21space52), each reading a little off. The two-direction technique would use two and waste the rest. From here on, the best turn is the turn R that makes the weighted sum of squared misses, |b − R r|² for each pair, least.</p>
+  <p data-pid="7e453e">Since a turn keeps lengths (27o1), each miss squared is |b|² + |r|² less twice bᵀRr, so the best turn makes Σ w bᵀRr greatest. In the plane, a turn by θ gives bᵀRr = cos θ (r · b) + sin θ (r × b), with r × b the upright part of the cross product, and the greatest comes at one angle.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three stars in the plane">
+r: (1,0),\ (0,1),\ (0.6,\ 0.8) @@ catalogue
+b: (0.995,\ 0.10),\ (-0.09,\ 0.996),\ (0.52,\ 0.85) @@ read, equal weights
+\textstyle\sum r \cdot b \approx 2.983,\ \ \sum r \times b \approx 0.284 @@ 
+\htmlClass{new}{\tan\theta = \tfrac{0.284}{2.983},\ \ \theta \approx 5.4^\circ} @@ the best turn
+  </pre>
+  <p data-pid="44581f">In space, gather the pairs into one grid B = Σ w b rᵀ, so that Σ w bᵀRr is the middle sum of RᵀB (27n4). Split B as a turn, a stretch and a turn, UΣVᵀ (31f2). Then the middle sum is Σ σₖ zₖₖ, where Z = UᵀRV is itself a turn, so each zₖₖ is at most 1, and all equal 1 exactly when R = UVᵀ: the turn part of B (31e8).</p>
+<div class="eqline c6" data-tex="R = U\,V^{\mathsf T},\quad B = \textstyle\sum w\, b\, r^{\mathsf T} = U \Sigma V^{\mathsf T}"></div>
+  <p data-pid="2f8700">Best-turn technique: <b>to find the turn that best carries weighted directions r onto their readings b, form B = Σ w b rᵀ, split it as UΣVᵀ, and take R = UVᵀ, flipping U’s last column if that would make a mirror; in the plane, tan θ = Σ w (r × b) ÷ Σ w (r · b). For matched points, not directions, first move each set’s weighted centre to the origin: the best slide carries one centre onto the other.</b> The slide comes first because, for any fixed turn, the best slide is the average of the misses, as fitting one number to readings gives their average (31m3).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·nav2.2.1</span><span class="ph understand">understand</span>Why is the best turn for many matched directions the turn part of one grid built from them, and how are matched points handled differently from directions?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31nav23">
+  <h2 class="sthead"><span class="stno">31nav23</span>Naming a Patch of Sky by Triangle Shapes</h2>
+  <p data-pid="bb2c8b">Sarah photographs a patch of night sky with a lens of unknown length and does not know where she pointed it. 21space52 matched stars by the angles between them, which needs the lens length; 21meas134 fitted the picture rule, which needs the stars named first. She has neither.</p>
+  <p data-pid="bc72d3">A slide, a turn and a stretch keep a triangle’s shape (20j4), so the ratios of its sides do not change. Order a triangle’s sides from longest to shortest; the two ratios, middle over longest and shortest over longest, are a key that the unknown pointing, turn and scale cannot alter. From here on, a shape index is a list of the catalogue’s small star triangles sorted by that key, so a key is looked up as a word is in a dictionary.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s brightest three">
+\text{picture: } 250,\ 200,\ 120 \text{ cells} @@ sides, longest first
+\text{key: } 0.80,\ 0.48 @@ middle ÷ longest, shortest ÷ longest
+\text{index: } 62.5^\prime,\ 50^\prime,\ 30^\prime \text{ has key } 0.80,\ 0.48 @@ a candidate
+\htmlClass{new}{\text{scale } \tfrac{250}{62.5} = 4 \text{ cells a minute: } 15^{\prime\prime} \text{ a cell}} @@ and the turn from one side
+  </pre>
+  <p data-pid="6381f0">Many catalogue triangles share a key to within the reading error, so each candidate is only a guess. A guess fixes the slide, turn and scale, and so predicts where every other catalogue star in the field should appear. Count how many land on a star in the picture: a true match puts dozens on stars, a false one a few by chance. Then fit the picture rule through all the named stars (21meas134). Mirror pictures keep the key too; the order in which the corners go round tells them apart.</p>
+  <p data-pid="044ca8">Shape-key technique: <b>to name an unknown patch of sky, take triangles of picture stars, key each by its two side ratios, which no slide, turn or scale changes, look the key up in an index of catalogue triangles, and test each candidate by the share of other catalogue stars its slide, turn and scale put onto picture stars; accept the one far ahead of the rest, then fit the picture rule.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·nav2.3.1</span><span class="ph understand">understand</span>Why do side ratios let an unknown picture of the sky be looked up, and how is a candidate match tested before it is accepted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31nav24">
+  <h2 class="sthead"><span class="stno">31nav24</span>A Camera Placed From Three Mapped Points</h2>
+  <p data-pid="431731">Terry flies a small camera aircraft over a field with three surveyed pegs A, B and C. AB is 10 m, and AC and BC are each about 11.18 m. One photo shows all three. Where was the camera, and which way did it face?</p>
+  <p data-pid="330e27">Each peg’s place in the photo, (x, y, f) with f the lens length, is its direction from the camera (21space52), so the photo gives the angle between each pair of pegs as seen from the camera. The unknowns are the three distances a, b, c to the pegs. Each pair gives the triangle rule of 27k1: three equations in three unknowns, with up to four answers; a fourth peg picks the true one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s photo, distances in metres">
+\cos\theta_{AB} = 0.6,\ \ \cos\theta_{AC} = \cos\theta_{BC} \approx 0.632 @@ from the photo
+a^2 + b^2 - 2ab\,(0.6) = 100 @@ AB squared
+a^2 + c^2 - 2ac\,(0.632) = 125 @@ AC squared
+b^2 + c^2 - 2bc\,(0.632) = 125 @@ BC squared
+\htmlClass{new}{a = b \approx 11.18,\ \ c \approx 14.14} @@ the answer the fourth peg keeps
+  </pre>
+  <p data-pid="98e2b2">Each distance times its direction gives the peg’s place in the camera’s frame. Now the same three points are known in two frames, so the best slide and turn of 31nav22 carry the camera’s frame onto the map’s, and carry the camera itself, the origin of its frame, to its place on the map. With many pegs the same best fit uses them all. As in 21cvl7, a camera standing near the upright cylinder on the circle through three pegs gets a weak fix.</p>
+  <p data-pid="354c10">Three-peg technique: <b>turn each mapped point’s place in the picture into a direction, read the angles between pairs, solve the three triangle rules for the distances, keeping the answer a fourth point agrees with, and then fit the best slide and turn between the points in the camera’s frame and on the map; the slide places the camera and the turn faces it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·nav2.4.1</span><span class="ph understand">understand</span>How do the angles between mapped points in one picture give the camera’s distances to them, and how are its place and facing then found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31nav25">
+  <h2 class="sthead"><span class="stno">31nav25</span>A New Scan Laid on the Old</h2>
+  <p data-pid="e7ad64">Randy’s floor-cleaning robot sweeps a laser round and gets a scan: a few hundred points on the walls and furniture, in its own frame. It moves a little and scans again. Laying the new scan on the old tells it how far it moved and turned. But no point says which old point it hit, so the pairs are unknown.</p>
+  <p data-pid="457d3e">Guess the pairs, fit, and guess again. Pair each new point with the nearest old point. For those pairs find the best slide and turn (31nav22). Move the new scan by them, pair again, fit again, until the pairs stop changing.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one round">
+q_k \mapsto p_{j(k)} \text{ nearest} @@ pair
+\bar q,\ \bar p:\ \text{centres of the pairs} @@ 
+\tan\theta = \tfrac{\sum (q - \bar q) \times (p - \bar p)}{\sum (q - \bar q) \cdot (p - \bar p)} @@ best turn (31nav22)
+\text{slide } = \bar p - R\bar q @@ centre onto centre
+\htmlClass{new}{q \mapsto Rq + \text{slide};\ \text{pair again}} @@ until the pairs hold
+  </pre>
+  <p data-pid="5b1482">Each half of a round lowers the sum of squared misses: re-pairing gives each new point a partner no farther than before, and the fit is the least for those pairs. A sum that only falls and cannot go below zero settles (22a2). It may settle at a wrong fit, a nearby valley (28q3), if the start is far off, so the robot starts from its wheels’ count of the move (21nav15).</p>
+  <p data-pid="f0ff99">Nearest-pair technique: <b>to lay one scan on another, pair each point with its nearest in the other, find the best slide and turn for those pairs, move the scan, and repeat until the pairs stop changing; every round lowers the sum of squared misses, so it settles, but only at the right fit when the start is near it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·nav2.5.1</span><span class="ph understand">understand</span>Why does pairing each point with its nearest and refitting always lower the sum of squared misses, and why does the method still need a good starting guess?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31nav26">
+  <h2 class="sthead"><span class="stno">31nav26</span>A Strip of Depths Slid Over the Chart</h2>
+  <p data-pid="60582a">Mike’s underwater survey robot cannot hear satellites. Its pressure gauge gives its own depth and an echo sounder its height above the floor, so it records the depth of the sea floor every 50 m along its track. The chart stores the floor’s depth on a grid. Slide the strip along the chart and find where it fits.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four depths against the chart, in m">
+\text{chart: } 40,\ 43,\ 46,\ 52,\ 47,\ 43,\ 41,\ 44 @@ every 50 m
+\text{strip: } 46,\ 52,\ 48,\ 42 @@ measured
+\text{shifts } 0, 1, 2, 3, 4:\ 221,\ 86,\ 2,\ 87,\ 135 @@ sum of squared misses
+\htmlClass{new}{\text{shift } 2:\ \text{the strip began } 100 \text{ m along}} @@ far below the second best
+  </pre>
+  <p data-pid="9ccc5d">This is 17nav45’s pattern map with a strip for a pattern. If the robot’s depth gauge may be off by an unknown fixed amount, fit that amount too: for each shift, the best offset is the average miss (31m3), and the sum of squared misses about it is what is compared. In the plane the strip is slid both east and north over the chart’s grid, and turned if the heading is in doubt.</p>
+  <p data-pid="22a5ca">Strip-fit technique: <b>record a strip of ground heights or depths along a track whose shape is known from dead reckoning, slide it over the stored map, with any unknown offset fitted as the average miss, and take the place where the sum of squared misses is least; trust it only when that sum stands well below every other.</b> Flat or evenly sloping ground gives nearly equal sums at many places, the same weakness as bunched satellites (27nav4), so the fix is good only over rough ground, and between fixes the craft carries its place by dead reckoning.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·nav2.6.1</span><span class="ph understand">understand</span>How is a strip of measured heights fitted to a stored map, and over what kind of ground does the fit fail?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31nav27">
+  <h2 class="sthead"><span class="stno">31nav27</span>Dated by the Field’s Flips and Wander</h2>
+  <p data-pid="9815e3">Evita samples a 30 m cliff of mud layers every half metre and reads each sample’s frozen field: present, like today’s, or flipped. From the top: present to 6 m, flipped to 9, present to 10, flipped to 19, present to 21, flipped to 25, present below. A dated list of the field’s flips, built from dated lava, gives about 0.78, 0.99, 1.07, 1.78, 1.95 and 2.58 million years ago.</p>
+  <p data-pid="6fea17">21phys62 matched sea-floor stripes by one stretch everywhere, because the floor spreads at a steady rate. Mud piles up at a rate that changes, so here the order of the bars is matched, not their widths alone: each matched boundary is a tie point of known age, and ages between ties are read along straight lines, a different stretch in each piece.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s cliff">
+6\text{ m} \leftrightarrow 0.78,\ \ 9 \leftrightarrow 0.99,\ \ 10 \leftrightarrow 1.07 @@ ties, million years
+19 \leftrightarrow 1.78,\ \ 21 \leftrightarrow 1.95,\ \ 25 \leftrightarrow 2.58 @@ 
+\tfrac{6}{0.78} \approx 7.7,\ \ \tfrac{9}{0.71} \approx 12.7 \text{ m per million} @@ the rate changes
+\htmlClass{new}{15 \text{ m}:\ 1.07 + \tfrac{5}{9} \times 0.71 \approx 1.46} @@ a fossil, between ties
+  </pre>
+  <p data-pid="bdcd23">A dated ash layer anywhere in the cliff pins which part of the list it is, since the pattern alone could fit more than one stretch of it. A short flipped bar found in one cliff and not in others may be a brief swing of the field that never became a full flip, or a gap where layers are missing.</p>
+  <p data-pid="bd5b7b">A fired hearth works the other way. Claire’s kiln floor froze the field’s full direction, east of north and dip, when it last cooled. A regional curve, from fired sites dated by other means, gives the field’s direction century by century. The date is where the curve passes nearest, by the angle between the two directions (27k1).</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>century</th><th>east of north</th><th>dip</th><th>angle off the kiln’s 8°, 66°</th></tr>
+    <tr><th>1200</th><td>2°</td><td>67°</td><td>2.6°</td></tr>
+    <tr><th>1300</th><td>9°</td><td>65°</td><td>1.1°</td></tr>
+    <tr><th>1400</th><td>14°</td><td>63°</td><td>4.0°</td></tr>
+    <tr><th>1500</th><td>10°</td><td>67°</td><td>1.3°</td></tr>
+  </table></div>
+  <p data-pid="b580e1">Frozen-field technique: <b>date layers by matching the order of their present and flipped bars to the dated list of flips, taking each matched boundary as a tie point and reading ages between ties along straight lines; date a fired surface by the place where the regional curve of field directions passes nearest its frozen direction.</b> Claire’s kiln sits within its own scatter of two curve points a century apart, because the curve loops back; the dig’s other evidence must choose.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·nav2.7.1</span><span class="ph understand">understand</span>Why are layers matched to the list of flips by the order of their bars and tie points rather than by one stretch, and why can a fired surface fit a regional curve at two dates?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31nav28">
+  <h2 class="sthead"><span class="stno">31nav28</span>Moves to Watch Out For</h2>
+  <p data-pid="e7815a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{put the weaker sensor first: it gets corrected}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the first direction is trusted fully; the better sensor goes first (31nav21)
+\text{fit the turn first, then slide the centres}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; move both centres to the origin first; the best slide carries centre to centre (31nav22)
+\text{one triangle’s key matched, so the sky is named}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; many triangles share a key; test the guess by the other stars it predicts (31nav23)
+\text{the misses stopped falling, so the scans fit}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; nearest pairing settles, but at a wrong fit if the start was far off (31nav25)
+\text{the least sum wins, however close the next}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; over flat ground many shifts fit nearly as well; trust only a clear winner (31nav26)
+\text{one stretch carries the cliff onto the flips}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the rate of piling changes; tie each boundary and read between ties (31nav27)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·nav2.8.1</span><span class="ph understand">understand</span>Which moves above accept a best fit without asking how far it stands from the second best, and what check would each need?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">31·nav2.9.1</span><span class="tagq">do</span>Given two directions in a fixed frame and the same two read in a turned frame, build both sets of three arrows and the turn, and check that it carries each direction onto its reading.</div>
+  <div class="chq"><span class="chid">31·nav2.9.2</span><span class="tagq">make</span>Make a small shape index of triangles from a handful of points of your own, and show that a slid, turned and scaled copy of one triangle finds its entry.</div>
+  <div class="chq"><span class="chid">31·nav2.9.3</span><span class="tagq">converse</span>The best slide carries one centre onto the other. Say whether two sets with the same centre and the same best turn must be the same set, and why not.</div>
+  <div class="chq"><span class="chid">31·nav2.9.4</span><span class="tagq">edge</span>Find an arrangement of mapped points for which a camera’s place from three of them is not fixed, and say what the fourth point must avoid.</div>
+  <div class="chq"><span class="chid">31·nav2.9.5</span><span class="tagq">open</span>Matching a pattern can find a place that fits well and is wrong. Say how you would decide how far ahead of the second best a match must be before it is trusted, and why no one margin suits every map.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r31mech.html">← 31·mech · why does a fast shaft shake?</a><a href="r31nav3.html">31·nav3 · how does satellite positioning get to the centimetre? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="858248">Finding a craft’s turn is <b>attitude determination</b>; the two-direction technique is the <b>TRIAD method</b>, and the best turn for many directions is <b>Wahba’s problem</b>, solved by the <b>SVD method</b>, <b>Davenport’s q-method</b> or <b>QUEST</b>; for points it is the <b>orthogonal Procrustes problem</b> or the <b>Kabsch algorithm</b>. Naming a patch of sky is <b>plate solving</b> or <b>astrometric solving</b>, with no prior guess <b>blind solving</b>, and a key from four stars a <b>quad</b> or <b>geometric hash code</b>. The three-peg technique is <b>Perspective-n-Point</b>, with three points <b>P3P</b>, and testing guesses by the share that agree is <b>RANSAC</b>; the weak cylinder is the <b>danger cylinder</b>. The nearest-pair technique is <b>iterative closest point</b> (ICP), a form of <b>scan matching</b>. The strip fit is <b>terrain-referenced navigation</b> or <b>map-matching</b>, under water <b>bathymetric navigation</b>. Dating by flips is <b>magnetostratigraphy</b>; a stretch of one polarity is a <b>polarity chron</b>, the dated list the <b>geomagnetic polarity time scale</b>, the latest flip the <b>Brunhes-Matuyama reversal</b>, and a brief swing a <b>geomagnetic excursion</b>. Dating a fired surface is <b>archaeomagnetic dating</b>, along a <b>secular variation curve</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="13ebc5">Harold Black published the two-direction method in 1964, and Grace Wahba posed the best-turn problem in 1965; Paul Davenport’s q-method followed in 1968 and Malcolm Shuster’s QUEST about 1981. Peter Schönemann solved the points problem in 1966 and Wolfgang Kabsch in 1976. Johann Grunert solved the three-point camera problem in 1841, and Martin Fischler and Robert Bolles gave the test by agreeing share in 1981. Dustin Lang, David Hogg and colleagues built a blind solver of the sky on four-star keys, published in 2010. Paul Besl and Neil McKay, and Yang Chen and Gérard Medioni, published nearest-pair fitting in 1991 and 1992. Bernard Brunhes found flipped lava in 1906 and Motonori Matuyama dated the flip in 1929; Allan Cox, Richard Doell and Brent Dalrymple built the first dated list of flips in 1963 and 1964. Émile and Odette Thellier founded the measurement of fired clay from the 1930s (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

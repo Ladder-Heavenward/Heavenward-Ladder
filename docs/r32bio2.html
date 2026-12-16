@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>32·bio2 · How Do You Pull a Signal Out of Wiggles?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r32now.html">← 32·now can a signal be rebuilt from fewer samples?</a><a href="r32chem2.html">next: 32·chem2 how does a computer build and fit a molecule? →</a></p>
+  <div class="tags"><span class="tag vcls">lab and field methods</span><span class="tag bio">32·bio2 · biology</span></div>
+  <h1>How Do You Pull a Signal Out of Wiggles?</h1>
+  <p data-pid="5f1f81">How do you pull a signal out of wiggles? An animal’s eye must find edges and motion in a flicker of light; a plant’s DNA hides its genes among long stretches that code for nothing; a field recording carries the faint hum of the power grid under the birdsong; a measured spectrum of shattered protein pieces must be matched to one protein among thousands. This page sharpens edges with a centre-minus-surround weight, reads direction with a delay and a product, finds coding DNA by a beat at one in three, dates a recording by its hum, and names a peptide by a shifted overlap whose false hits are counted with decoys. It reads each with 32i’s blends and gains, 32e2’s bell that is its own transform, 21k3’s products into sums, 32k’s stepped transform, 31n1’s correlation as a cosine and 5chem43’s front and back pieces.</p>
+  <p class="gesture" data-pid="92a0af">Decide what the signal looks like, then build a weighting that answers to that shape and to little else: a centre less its surround for an edge, a delayed product for motion, one frequency for a beat, a slid track for a wandering hum, a predicted peak list for a peptide. Then ask how often noise alone would answer as strongly, by shuffling, by sliding, or by a decoy that can only match by chance.</p>
+</header>
+
+<section class="class step" data-step="32bio21">
+  <h2 class="sthead"><span class="stno">32bio21</span>Edges Sharpened by Neighbours</h2>
+  <p data-pid="289587">In the eye of a horseshoe crab, each small eye unit fires at a rate set by its own light, held back by a share of what its neighbours receive. Shine a step of light across a row of units, dim on the left and bright on the right, and take the share as 0.2 from each of the two neighbours.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a step of light">
+x:\ 1,\ 1,\ 1,\ 1,\ 3,\ 3,\ 3,\ 3 @@ light on each unit
+y_k = x_k - 0.2(x_{k-1} + x_{k+1}) @@ each held back by its two neighbours
+y:\ \ldots,\ 0.6,\ 0.6,\ 0.2,\ 2.2,\ 1.8,\ 1.8,\ \ldots @@ 
+\htmlClass{new}{\text{a dip on the dim side, a peak on the bright}} @@ the edge is drawn twice
+  </pre>
+  <p data-pid="db2090">The plain levels come out lower, but the edge comes out sharper, with a dark band beside it on the dim side and a bright band on the bright side. We see such bands ourselves beside a smooth ramp of grey, where the page holds none. From here on, a <i>centre-minus-surround weight</i> is a weight with a positive middle and negative sides; the output is the blend of the light with it (32i1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the weight as a difference of bells">
+g(x) = \tfrac1a e^{-\pi x^2/a^2} - \tfrac1b e^{-\pi x^2/b^2},\ \ a < b @@ a narrow centre less a wide surround
+\hat g(\xi) = e^{-\pi a^2\xi^2} - e^{-\pi b^2\xi^2} @@ each bell its own transform (32e2), stretched (28k)
+\htmlClass{new}{\hat g(0) = 0,\ \ \hat g \to 0 \text{ for large } \xi} @@ steady light and fine grain both lost
+  </pre>
+  <p data-pid="a5dc92">Centre-surround technique: <b>a unit that adds its own input and subtracts a share of its neighbours’ blends the input with a centre-minus-surround weight, which leaves a steady level weak and an edge strong, with an undershoot on the dark side and an overshoot on the bright; written as a narrow bell less a wide bell of equal total, its gain (32i2) is 0 for a steady input and for very fine detail, and largest for detail of a middle size.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·bio2.1.1</span><span class="ph understand">understand</span>Why does subtracting a share of the neighbours’ input sharpen an edge and draw a band on each side of it, and which sizes of detail does a centre-minus-surround weight pass best?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32bio22">
+  <h2 class="sthead"><span class="stno">32bio22</span>Direction From a Delay and a Product</h2>
+  <p data-pid="3e9e3b">A beetle walking on a ball turns to follow stripes moving past its eye. Two neighbouring eye units, A and B, see the same stripes a moment apart. Delay A’s signal by τ and multiply it by B’s signal now: if the stripes move from A to B taking about τ, the delayed A matches B and the product is large. Do the same from B to A, and subtract.</p>
+  <pre class="lines" data-k="ember" data-label="this page: stripes moving from A to B">
+A(t) = \cos\omega t,\ \ B(t) = \cos(\omega t - \varphi) @@ φ: the stripes reach B later
+\overline{A(t - \tau)B(t)} = \tfrac12\cos(\varphi - \omega\tau) @@ a product into a sum (21k3), averaged
+\overline{B(t - \tau)A(t)} = \tfrac12\cos(\varphi + \omega\tau) @@ the mirror arm
+\htmlClass{new}{\text{difference} = \sin\varphi\,\sin\omega\tau} @@ its sign flips with φ
+  </pre>
+  <p data-pid="9acc50">Reverse the stripes and φ changes sign, and so does the output: the sign gives the direction. But the size depends on ω, how often a stripe passes a unit, and not on the speed alone: wide stripes moving fast and narrow ones moving slowly give the same output when they pass each unit equally often. Beetles and flies show the same in how strongly they turn. From here on, a <i>delay-and-multiply detector</i> is this pair of arms.</p>
+  <p data-pid="a17401">Delay-and-multiply technique: <b>to sense the direction of motion from two neighbouring units, multiply one unit’s delayed signal by the other’s present one, do the same the other way round, and subtract; for moving stripes the average output is sin φ sin ωτ, whose sign gives the direction and whose size depends on how often stripes pass rather than on speed alone.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·bio2.2.1</span><span class="ph understand">understand</span>How does multiplying one unit’s delayed signal by its neighbour’s, less the mirror product, give the direction of motion, and why does its output not measure speed alone?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32bio23">
+  <h2 class="sthead"><span class="stno">32bio23</span>Coding DNA Beats in Threes</h2>
+  <p data-pid="82f41e">Claire has a long stretch of DNA from a bean plant and wants to know where its genes are. A gene’s coding part is read in threes from a fixed start (4bio5), and the letters are not shared evenly among the three places of each three. So in a coding stretch each letter tends to come back every third place: a beat of period 3. From here on, a <i>letter list</i> is a list of 1s where one letter stands and 0s elsewhere; a string has four.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the beat at one in three">
+U(\tfrac N3) = \textstyle\sum_n u_n\omega^{-nN/3} = n_0 + n_1\bar w + n_2\bar w^2 @@ w = e^(2πi/3); n_r: the letter’s count at places r, r + 3, …
+|U|^2 = n_0^2 + n_1^2 + n_2^2 - n_0n_1 - n_1n_2 - n_2n_0 @@ since w + w̄ = −1
+\text{GCAGCTGAAGGC: } 13 + 3 + 3 + 1 = 20 @@ G at places (4, 1, 0) gives 13
+\text{AGCGTGACGGCA: } 8 @@ the same letters, shuffled
+\text{average over } k \ne 0\text{: } \tfrac{144 - 44}{11} \approx 9.1 @@ energy kept (32k1); 44 = 5² + 3² + 3² + 1²
+\htmlClass{new}{\text{ratios } 2.2 \text{ against } 0.88} @@ the three-letter string beats
+  </pre>
+  <p data-pid="1b0a13">Why the average: by 32k1’s right angles, a letter list’s squared transform sizes add over every k to N times its count; take away the k = 0 term, the count squared, add over the four letters, and share among the other N − 1 frequencies. Slide a window of a few hundred letters along the stretch and compute the ratio at each place: windows inside coding parts stand clearly above 1, and windows that code for nothing stay near it. The beat marks coding without knowing a single gene in advance, though short genes, and genes with weak letter preferences, slip through.</p>
+  <p data-pid="4db574">Third-beat technique: <b>to find coding stretches in DNA, turn the string into four letter lists, take each list’s stepped transform at the frequency of one in three over a sliding window, and add the four squared sizes; a window whose total stands well above the average over the other frequencies holds a period-three beat, the mark of letters read in threes with uneven preferences.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·bio2.3.1</span><span class="ph understand">understand</span>Why does a stretch read in threes show a peak at the frequency of one in three, and what is that peak compared against to judge it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32bio24">
+  <h2 class="sthead"><span class="stno">32bio24</span>The Mains Hum as a Clock</h2>
+  <p data-pid="d2419e">Terry finds an old recording of a dawn chorus, made beside a farmhouse, with no date on it. Under the birds lies a faint hum from the house’s wiring at about 50 cycles a second. The grid’s frequency is not quite steady: it wanders by a few hundredths of a cycle a second as demand rises and falls, the same at every socket on the grid, and the grid’s keepers log it every second.</p>
+  <p data-pid="c3998b">So the hum is a clock with a fingerprint. In each short window of the recording Terry finds the hum’s frequency. A window of T seconds has frequency steps of 1/T (32k), but the middle of one lone peak can be placed far finer than a step by fitting a sine near it (31m). That gives a hum track, one reading a minute, as gaps from 50 in thousandths of a cycle a second.</p>
+  <pre class="lines" data-k="ember" data-label="this page: sliding the track along the log">
+\text{track: } 11,\ 8,\ 1,\ -7,\ -10,\ -6 @@ six minutes of the recording
+\text{log: } 5,\ 9,\ 14,\ 10,\ 2,\ -6,\ -11,\ -7,\ 1,\ 6,\ 3,\ -2 @@ twelve minutes of the grid
+r \text{ at shifts } 0, 1, 2, 3\text{: } 0.34,\ 0.81,\ 0.997,\ 0.78 @@ the cosine of 31n1
+\htmlClass{new}{\text{best at a shift of } 2 \text{ minutes}} @@ the recording began then
+  </pre>
+  <p data-pid="eb3ec5">Hum-clock technique: <b>to date a recording that carries mains hum, read the hum’s frequency in short windows to make a track, slide the track along the grid’s log of its frequency, and take the shift at which their correlation is greatest; a long track with large wanderings gives a sharp match, while a short or quiet one may match several places almost equally well.</b> A recorder run from a battery far from any wiring picks up no hum, and then there is nothing to match.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·bio2.4.1</span><span class="ph understand">understand</span>How does a wandering hum in a recording give the time it was made, and when can the match be trusted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32bio25">
+  <h2 class="sthead"><span class="stno">32bio25</span>Scoring a Spectrum Against Every Candidate</h2>
+  <p data-pid="5d3f7d">Randy cuts a pea protein into peptides and weighs them; the machine picks one ion, breaks it at one join, and weighs the front and back pieces (5chem43): a front piece weighs its units and 1, a back piece its units, 18 and 1. 6bio24 named a protein by the masses of its whole pieces. Here one shattered peptide is named against every candidate in a list of the pea’s proteins whose mass is right.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two candidates of the same mass">
+\text{GASK and AGSK: both } 361 @@ the same units in another order
+\text{GASK: } 58,\ 129,\ 216;\ \ 147,\ 234,\ 305 @@ front pieces; back pieces
+\text{AGSK: } 72,\ 129,\ 216;\ \ 147,\ 234,\ 291 @@ 
+\text{peaks: } 58,\ 129,\ 147,\ 200,\ 216,\ 234,\ 305 @@ measured
+\htmlClass{new}{\text{overlaps: GASK } 6,\ \ \text{AGSK } 4} @@ GASK matches better
+  </pre>
+  <p data-pid="5f01c0">A candidate with many predicted peaks overlaps something by luck, and a crowded spectrum overlaps anything. So the overlap at no slide is compared with the overlaps when the predicted peaks are slid by every amount from a few dozen units below to a few dozen above. From here on, the <i>shifted-overlap score</i> is the overlap at no slide less the average overlap over those slides. It is a correlation of two lists at every slide, 32i1’s blend with one list turned back to front, read at the middle against its sides.</p>
+  <p data-pid="1074af">Shifted-overlap technique: <b>to name a measured fragment spectrum, list every candidate of the right whole mass, predict its front and back fragment masses, and score each by its overlap with the measured peaks less its average overlap at slides around 0; the top score names the best candidate, but whether it is right is judged by footing 6.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·bio2.5.1</span><span class="ph understand">understand</span>Why is a candidate’s overlap with a measured spectrum compared with its overlaps at small slides, and what does that remove?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32bio26">
+  <h2 class="sthead"><span class="stno">32bio26</span>Decoys Count the False Hits</h2>
+  <p data-pid="ea3766">Randy scores 2000 spectra this way, and each has a top candidate. Some tops are right; others are merely the best of many wrong ones. To count the wrong ones he adds a decoy list: every protein written backwards, which no pea makes but which has the same units and masses. Each spectrum is scored against both lists at once.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one cutoff">
+\text{above a score of } 3.0\text{: } 1200 \text{ real},\ 12 \text{ decoy} @@ the tops kept
+\text{wrong real tops} \approx \text{decoy tops} = 12 @@ a chance top falls on either list alike
+\htmlClass{new}{\text{false share} \approx \tfrac{12}{1200} = 1\%} @@ raise the cutoff for less
+  </pre>
+  <p data-pid="31e42c">A wrong top is the best of chance matches, and chance does not care whether a list is real or reversed, so above any cutoff about as many wrong tops fall on the real list as on the decoy list. From here on, the <i>false share</i> is the share of the kept tops that are wrong. Raising the cutoff lowers the false share and the number kept together; the cutoff is set for a share one can live with, often one in a hundred.</p>
+  <p data-pid="360a78">Decoy technique: <b>to estimate how many accepted matches are wrong, search alongside the real list a decoy list built to match by chance as often but never truly, and take the decoy tops above a cutoff as the count of wrong real tops above it; their ratio to the real tops kept is the false share, and the cutoff is raised until that share is small enough.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·bio2.6.1</span><span class="ph understand">understand</span>How does a decoy list that can only match by chance count the wrong matches among the real ones, and what does raising the cutoff trade?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32bio27">
+  <h2 class="sthead"><span class="stno">32bio27</span>Moves to Watch Out For</h2>
+  <p data-pid="8ad130">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the bright band beside an edge is extra light}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the units there are held back less by dimmer neighbours (32bio21)
+\text{a centre-minus-surround weight passes steady light}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with equal totals its gain at 0 is 0 (32bio21)
+\text{the detector’s output is the speed}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it depends on how often stripes pass; wide fast and narrow slow stripes can give the same (32bio22)
+\text{one letter list is enough for the beat}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal, but each letter carries part of the beat; add all four (32bio23)
+\text{a short hum track matched at its best shift}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a short or quiet track may match several shifts almost as well; check the margin (32bio24)
+\text{the top candidate is the peptide}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; first count the false share with decoys, then keep tops above the cutoff (32bio26)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·bio2.7.1</span><span class="ph understand">understand</span>Which move above takes the best-scoring candidate as right without asking how often wrong candidates score as well, and how is that rate found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">32·bio2.8.1</span><span class="tagq">do</span>Choose a step of light and a share by which each unit holds back its neighbours, work out the row of outputs, and find the sizes of the dip and the peak beside the edge.</div>
+  <div class="chq"><span class="chid">32·bio2.8.2</span><span class="tagq">make</span>Make up a coding-like string by stringing together threes with uneven letter preferences, shuffle it, and compare the beat at one in three before and after the shuffle.</div>
+  <div class="chq"><span class="chid">32·bio2.8.3</span><span class="tagq">converse</span>Stripes moving one way give the delay-and-multiply detector an output of one sign. Turn it round: does an output of that sign always mean motion that way? Find stripes and a spacing of units that give the wrong sign.</div>
+  <div class="chq"><span class="chid">32·bio2.8.4</span><span class="tagq">edge</span>Say what happens to the shifted-overlap score as the measured spectrum fills with more and more noise peaks, and what the decoy count then shows.</div>
+  <div class="chq"><span class="chid">32·bio2.8.5</span><span class="tagq">open</span>Not every gene shows a beat at one in three. Say what other marks of a coding stretch could be combined with the beat, and how to judge which combination finds genes best.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r32now.html">← 32·now · can a signal be rebuilt from fewer samples?</a><a href="r32chem2.html">32·chem2 · how does a computer build and fit a molecule? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="e4089c">Holding back by neighbours is <b>lateral inhibition</b>; the patch of light that drives a unit is its <b>receptive field</b>, here a <b>centre-surround</b> field, and the narrow bell less the wide one is a <b>difference of Gaussians</b>, a <b>band-pass filter</b>. The bands beside a grey ramp are <b>Mach bands</b>; the eye units of the horseshoe crab, <i>Limulus</i>, are <b>ommatidia</b>. The delay-and-multiply detector is the <b>Hassenstein-Reichardt detector</b>, an <b>elementary motion detector</b>; its dependence on how often stripes pass is <b>temporal frequency tuning</b>, the turning it drives the <b>optomotor response</b>, and the wrong sign for fine stripes <b>spatial aliasing</b>. The beat at one in three is the <b>3-base periodicity property</b>, arising from <b>codon usage bias</b>; the four letter lists are the <b>Voss indicator sequences</b>, the transform the <b>discrete Fourier transform</b>, and the ratio a <b>signal-to-noise ratio</b>. Dating by the hum is <b>electrical network frequency analysis</b> (ENF); the grid’s frequency is the <b>utility frequency</b>, the windowed peaks a <b>short-time Fourier transform</b>, and the sliding comparison a <b>cross-correlation</b>. Breaking a chosen ion is <b>tandem mass spectrometry</b>, the chosen ion the <b>precursor</b>, and the front and back pieces <b>b ions</b> and <b>y ions</b>. Scoring every candidate this way is the <b>SEQUEST</b> search, the shifted-overlap score its <b>XCorr</b>, and each named spectrum a <b>peptide-spectrum match</b>; public stores of such matches include <b>PeptideAtlas</b> and the <b>Global Proteome Machine</b>. The decoy count is the <b>target-decoy approach</b>, and the false share the <b>false discovery rate</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="5ed06f">Ernst Mach described his bands in 1865. Keffer Hartline and Floyd Ratliff measured lateral inhibition in the horseshoe crab’s eye in the 1950s, and Stephen Kuffler found centre-surround fields in 1953; Robert Rodieck described them as a difference of two bells in 1965. Bernhard Hassenstein and Werner Reichardt set out the delay-and-multiply detector in 1956 from the turning of a beetle on a ball. James Fickett used the unevenness of letters among the three places to find genes in 1982, and Shrish Tiwari and colleagues read it as a Fourier peak at one in three in 1997. Catalin Grigoras set out dating recordings by the grid’s hum in the mid-2000s. Jimmy Eng, Ashley McCormack and John Yates published SEQUEST in 1994, and Joshua Elias and Steven Gygi set out the target-decoy approach in 2007.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>33·phys4 · When Does a Smooth Flow Break Up, and How Does It Churn?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r33phys3.html">← 33·phys3 how do fronts and waves travel?</a><a href="r33phys5.html">next: 33·phys5 how is gravity written in the shape of space? →</a></p>
+  <div class="tags"><span class="tag vcls">fluids</span><span class="tag phys">33·phys4 · physics</span></div>
+  <h1>When Does a Smooth Flow Break Up, and How Does It Churn?</h1>
+  <p data-pid="c72f89">When does a smooth flow break up, and how does it churn? Water falls out of an upturned glass although the air below could hold it up, a thin stream from a tap beads into drops, oil warmed from below rolls into cells, and a turning disc of stars and gas either stays smooth or clumps. Once a flow swirls and churns, a few model swirls describe its eddies, a turning earth limits how far a bump of water spreads, and the churning itself is handled by averaging. This page puts a small ripple into each flow and reads its growth rate, as 33nav35 did for storms, then builds model swirls with 33b’s spreading bell and closes the averaged statement of 33now1 with 17nav26’s carry distance.</p>
+  <p class="gesture" data-pid="e23b66">Ask the flow about one ripple. Write a small wave e^(ikx + σt) on top of the steady flow, keep the statements to first order in its size, and find σ for each k: where σ is positive the ripple grows, and the fastest-growing k sets the size of what appears. Once the flow churns, do not follow every eddy. Use model swirls for single eddies, and split the speed into a mean and a flutter, average, and close the leftover product of flutters with a guess.</p>
+</header>
+
+<section class="class step" data-step="33phys41">
+  <h2 class="sthead"><span class="stno">33phys41</span>Heavy Over Light: a Ripple That Grows</h2>
+  <p data-pid="fa7760">Claire turns a full glass of water upside down over a sink. The air below pushes up hard enough to hold ten metres of water, yet the water falls out at once. With a fine mesh stretched over the mouth, it stays. The pressures balance only for a perfectly flat surface; the question is whether a small ripple on it grows.</p>
+  <pre class="lines" data-k="ember" data-label="heavy ρ₁ above light ρ₂, surface pull γ">
+\eta = \varepsilon\,e^{ikx + \sigma t} @@ a ripple on the line
+\varphi = B\,e^{ikx - k|z| + \sigma t} @@ balanced, fading away (33f)
+\text{the line rides with the water; pressures match} @@ 
+\htmlClass{new}{\sigma^2 = \tfrac{(\rho_1 - \rho_2)\,gk - \gamma k^3}{\rho_1 + \rho_2}} @@ 
+  </pre>
+  <p data-pid="fddd9d">From here on, σ(k) is the <i>growth rate</i> of the ripple with wavenumber k. Here σ² is positive for every k below a cutoff k_c = √((ρ₁ − ρ₂)g/γ): those ripples grow as e^(σt). Shorter ripples are held flat by the surface pull, which is why the mesh works.</p>
+  <pre class="lines" data-k="ember" data-label="this page: water over air">
+\lambda_c = 2\pi\sqrt{\tfrac{0.072}{999 \times 9.81}} \approx 1.7 \text{ cm} @@ shorter ripples are held
+\text{fastest: } k = \tfrac{k_c}{\sqrt3},\ \lambda \approx 3 \text{ cm} @@ dσ²/dk = 0
+\htmlClass{new}{\sigma \approx 37 \text{ a second}} @@ grows by e in 0.03 s
+  </pre>
+  <p data-pid="d5b496">Sliding layers add a term: with the two layers moving past each other at ΔU, σ² gains ρ₁ρ₂k²ΔU²/(ρ₁ + ρ₂)², which feeds every ripple, the shortest most, unless weight or surface pull holds it. That is the rolling of 24nav34’s billows, whose quarter rule is the layered form. Growth-rate technique: <b>to test a steady flow, add a small ripple e^(ikx + σt), keep the statements to first order in its size, and find σ for each k; ripples with σ² > 0 grow, and the fastest sets the size seen; heavy fluid over light gives σ² = ((ρ₁ − ρ₂)gk − γk³)/(ρ₁ + ρ₂), so ripples longer than 2π√(γ/((ρ₁ − ρ₂)g)) grow and shorter ones are held.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·phys4.1.1</span><span class="ph understand">understand</span>How does a ripple’s growth rate decide whether a heavy fluid resting on a light one stays put, and what holds the shortest ripples back?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33phys42">
+  <h2 class="sthead"><span class="stno">33phys42</span>A Thin Stream That Beads Into Drops</h2>
+  <p data-pid="0a8144">Randy opens a tap a little. The thin smooth stream breaks, a few centimetres down, into a row of drops. Nothing pushes it apart: the surface pull alone does it, because some ripples on a round stream lower its surface area. Ripple the radius and keep the water’s volume fixed.</p>
+  <pre class="lines" data-k="ember" data-label="a stream of radius R, rippled">
+r = a + \varepsilon\cos kz @@ 
+\text{volume kept}:\ a = R - \tfrac{\varepsilon^2}{4R} @@ average of r² is R²
+\tfrac{\text{area}}{2\pi \text{ per length}} = a + \tfrac{R\varepsilon^2k^2}{4} @@ average of r√(1 + r′²)
+\htmlClass{new}{= R + \tfrac{\varepsilon^2}{4R}\,(k^2R^2 - 1)} @@ less when kR < 1
+  </pre>
+  <p data-pid="e1481e">So every ripple longer than the stream’s rim, 2πR, lowers the area and grows; shorter ones raise it and die. Solving the stream’s flow in full, with 33i’s round functions, gives the growth rate for each k: the fastest is at kR ≈ 0.70, a wavelength of about 9 radii, growing at about 0.34√(γ/(ρR³)).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s stream, R = 1 mm">
+\lambda \approx 9.0 \text{ mm} @@ the fastest ripple
+\sigma \approx 0.34\sqrt{\tfrac{0.072}{1000 \times 10^{-9}}} \approx 92 \text{ a second} @@ 
+\htmlClass{new}{\text{drop radius} \approx \big(\tfrac34 R^2\lambda\big)^{1/3} \approx 1.9 \text{ mm}} @@ one wavelength’s water
+  </pre>
+  <p data-pid="d21990">Bead technique: <b>a round stream of radius R held by surface pull γ lowers its area under every ripple longer than 2πR, so those ripples grow; the fastest has wavelength about 9R and grows at about 0.34√(γ/(ρR³)), so the stream breaks into drops a little under twice its radius, one per fastest wavelength.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·phys4.2.1</span><span class="ph understand">understand</span>Why does surface pull alone break a round stream into drops, and which ripples can do it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33phys43">
+  <h2 class="sthead"><span class="stno">33phys43</span>A Layer Warmed From Below Rolls Into Cells</h2>
+  <p data-pid="80ca3f">Evita fills the 5 mm gap between two flat glass plates with a thick silicone oil and warms the lower plate slowly. Nothing moves until the difference reaches about 14 °C; then the oil rolls into long cells, rising in one, sinking in the next. Warm oil below is light oil below, as in footing 1, but now stickiness slows every motion and the warmth leaks away by spreading. One number weighs the lift against both.</p>
+  <pre class="lines" data-k="ember" data-label="any layer, depth d">
+\text{Ra} = \tfrac{g\beta\,\Delta T\,d^3}{\nu\kappa} @@ lift over stickiness and leak
+w = \sin\tfrac{\pi z}{d}\,e^{ikx},\ \ \sigma = 0:\ \text{Ra} = \tfrac{(\pi^2 + q)^3}{q} @@ q = k²d², free walls
+\tfrac{d}{dq}:\ 3q = \pi^2 + q,\ q = \tfrac{\pi^2}{2} @@ the least Ra
+\htmlClass{new}{\text{Ra}_c = \tfrac{27\pi^4}{4} \approx 658} @@ firm plates: about 1708
+  </pre>
+  <p data-pid="b2612b">From here on, Ra is the <i>stirring number</i>. Below its threshold every ripple dies; at the threshold the first to grow has a fixed wavelength, about twice the depth between firm plates, a pair of rolls each about as wide as the layer is deep, so the cells come at one size. For Evita’s oil, β ≈ 10⁻³ per °C, ν ≈ 10⁻⁴ and κ ≈ 10⁻⁷ m²/s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s oil">
+\text{Ra} = \tfrac{9.81 \times 10^{-3} \times 1.25 \times 10^{-7}}{10^{-11}}\,\Delta T @@ d³ for 5 mm
+\approx 123\,\Delta T @@ 
+\htmlClass{new}{\Delta T \approx \tfrac{1708}{123} \approx 14\ ^\circ\text{C}} @@ 
+  </pre>
+  <p data-pid="5e6dcf">In an open pan, cells often come from the surface pull, which changes with warmth (21phys102), more than from the lift. Stirring-number technique: <b>a layer of depth d warmed from below by ΔT stirs only when Ra = gβΔT d³/(νκ) passes a threshold, about 1708 between firm plates and 27π⁴/4 ≈ 658 between free surfaces, found as the least Ra over all k at which a ripple neither grows nor dies; the first cells to appear have a width fixed by the depth.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·phys4.3.1</span><span class="ph understand">understand</span>What does the stirring number weigh against what, and why do the first cells in a layer warmed from below come at one width?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33phys44">
+  <h2 class="sthead"><span class="stno">33phys44</span>When a Turning Disc Clumps</h2>
+  <p data-pid="6df1f7">Terry asks whether the disc of stars near the Sun is about to clump. 16phys22 found that a still cloud falls in when its pull beats its warmth. A thin turning disc has a third guard: a star nudged out swings back at 29phys96’s in-and-out rate κ. Put a ripple in the disc’s surface density Σ, of wavenumber k, and find its σ.</p>
+  <pre class="lines" data-k="ember" data-label="a thin disc: random speed s, density Σ">
+\Phi_1 = -\tfrac{2\pi G\Sigma_1}{|k|}\,e^{ikx - |k||z|} @@ balanced above and below (33l)
+-\sigma^2 = \kappa^2 - 2\pi G\Sigma|k| + s^2k^2 @@ turning, pull, scatter
+\text{least at } |k| = \tfrac{\pi G\Sigma}{s^2}:\ \kappa^2 - \tfrac{(\pi G\Sigma)^2}{s^2} @@ 
+\htmlClass{new}{Q = \tfrac{s\,\kappa}{\pi G\Sigma} > 1:\ \text{no ripple grows}} @@ stars: 3.36 for π
+  </pre>
+  <p data-pid="20eea7">From here on, Q is the disc’s <i>clump number</i>. Scatter holds short ripples, turning holds long ones, and the pull wins only in between, if Q is below 1. With no turning, κ = 0, long ripples always grow: 16phys22’s fall-in.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the disc near the Sun">
+s \approx 35 \text{ km/s},\ \kappa \approx 37 \text{ km/s per kpc} @@ 
+\Sigma \approx 50 \text{ Suns per pc}^2 @@ G = 4.3 × 10⁻³ in these units
+\htmlClass{new}{Q = \tfrac{35 \times 0.037}{3.36 \times 4.3 \times 10^{-3} \times 50} \approx 1.8} @@ steady, not by much
+  </pre>
+  <p data-pid="d9f326">Clump-number technique: <b>a thin turning disc with random speed s, in-and-out rate κ and surface density Σ is safe from every ripple that runs round it when Q = sκ/(πGΣ) > 1 (3.36 in place of π for stars); scatter guards short ripples, turning guards long ones, and the pull wins in between only when Q falls below 1.</b> Discs near Q of 1 to 2 grow spiral patterns instead of clumps.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·phys4.4.1</span><span class="ph understand">understand</span>What three effects decide whether a ripple in a thin turning disc grows, and which ripples does each guard against?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33phys45">
+  <h2 class="sthead"><span class="stno">33phys45</span>Model Swirls</h2>
+  <p data-pid="da7743">Mike watches a dust devil cross a dry field: a spinning column of air a few metres across, its fastest wind about 15 m/s at the edge of its core. Inside, the core turns as a solid, v = Ωr; outside, it is 28phys3’s free swirl, with no swirl in the air itself, v = Γ/(2πr). The pull round the curve needs a pressure slope, dp/dr = ρv²/r (29nav83).</p>
+  <pre class="lines" data-k="ember" data-label="a solid core of radius a in a free swirl">
+v = \Omega r \ (r < a),\ \ v = \tfrac{\Omega a^2}{r}\ (r > a) @@ 
+\text{outside: } \tfrac12\rho v_{\max}^2;\ \ \text{core: } \tfrac12\rho v_{\max}^2 @@ total of ρv²/r
+\htmlClass{new}{\text{dip at the middle} = \rho\,v_{\max}^2 \approx 1.2 \times 225 = 270 \text{ Pa}} @@ 
+  </pre>
+  <p data-pid="c4f17a">The corner at r = a cannot last: stickiness smooths it. For a round flat flow, carrying moves nothing in, and the swirl ω obeys 33a’s heat statement in the plane, so a swirl started at a point spreads as 33b3’s bell. Pulled out along its axis by an up flow, a swirl is squeezed inward while it spreads, and the two balance at a fixed core.</p>
+  <pre class="lines" data-k="ember" data-label="swirls that stickiness spreads">
+\omega = \tfrac{\Gamma}{4\pi\nu t}\,e^{-r^2/4\nu t} @@ the spreading bell, in the plane
+v = \tfrac{\Gamma}{2\pi r}\big(1 - e^{-r^2/4\nu t}\big) @@ core about 2√(νt)
+\text{still air, a minute}:\ 2\sqrt{1.5 \times 10^{-5} \times 60} \approx 6 \text{ cm} @@ not metres
+\htmlClass{new}{\text{stretched: } v = \tfrac{\Gamma}{2\pi r}\big(1 - e^{-\alpha r^2/2\nu}\big)} @@ inflow −αr, upflow 2αz
+  </pre>
+  <p data-pid="e26216">A dust devil’s metres-wide core is set by churning, not by the stickiness of still air (footing 8). A grid of square cells turning alternately, sin x cos y and its partner, keeps its shape and fades as e^(−2νt): a test flow for every computer model. Model-swirl technique: <b>model an eddy as a core turning as a solid joined to a free swirl Γ/(2πr), with a pressure dip of ρv_max² at the middle; let stickiness spread the swirl as the heat statement does, giving v = (Γ/2πr)(1 − e^(−r²/4νt)) with a core growing as √(νt); and where an up flow stretches it at rate 2α, the core holds steady at about √(2ν/α).</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·phys4.5.1</span><span class="ph understand">understand</span>What does a model swirl join together, what sets the pressure dip at its middle, and what makes its core grow or hold steady?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33phys46">
+  <h2 class="sthead"><span class="stno">33phys46</span>How Far a Turning Earth Lets a Bump Spread</h2>
+  <p data-pid="c230b7">Sarah sets a tank of water 2 cm deep turning at f = 2 a second, with a thin wall across the middle holding one side 2 mm higher. She lifts the wall. Without turning, the step would run away as two waves and leave the water flat. With turning it stops short: a sloping front stays, with a current along it. 33nav22 met c/f, the turning reach, for a wave along a coast. Here it is the width of the front.</p>
+  <pre class="lines" data-k="ember" data-label="the step, depth H, turning f">
+u_t - fv = -g\eta_x,\ \ v_t + fu = 0,\ \ \eta_t + Hu_x = 0 @@ 
+\big(v_x - \tfrac fH\,\eta\big)_t = -fu_x + fu_x = 0 @@ kept at each place
+\text{end, balanced}:\ fv = g\eta_x @@ 29nav23
+\eta_{xx} - \tfrac{\eta}{R^2} = -\tfrac{\eta_0}{R^2}\,\text{sign}(x),\ \ R = \tfrac{\sqrt{gH}}{f} @@ 
+\htmlClass{new}{\eta = \eta_0\,\text{sign}(x)\big(1 - e^{-|x|/R}\big)} @@ 24h’s tools
+  </pre>
+  <p data-pid="93c2e0">From here on, R = √(gH)/f is the <i>turning reach</i> of the depth. The kept quantity stops the step flattening: water cannot shift without changing its swirl, and the balance holds the slope. The energy tells the rest. Of the height energy the step gives up, one third stays in the current along the front, and two thirds leave as waves.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s tank and two seas">
+R = \tfrac{\sqrt{9.81 \times 0.02}}{2} \approx 22 \text{ cm} @@ the tank
+\text{released}: \tfrac32 g\eta_0^2R;\ \ \text{current}: \tfrac12 g\eta_0^2R @@ per length of front
+\htmlClass{new}{\text{ocean } 4 \text{ km deep}: 2000 \text{ km};\ \ 50 \text{ m}: 220 \text{ km}} @@ f = 10⁻⁴
+  </pre>
+  <p data-pid="416ef2">Turning-reach technique: <b>on a layer of depth H turning at f, a change of height spreads by waves until it is about R = √(gH)/f wide and then stops, balanced, with a current along it; the kept quantity v_x − fη/H fixes the final shape, a step settling to η₀(1 − e^(−|x|/R)) on each side, with one third of the released height energy left in the current; features much wider than R feel the turning, much narrower ones do not.</b> For a layered sea or air the depth’s reach is replaced by 33nav35’s NH/f.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·phys4.6.1</span><span class="ph understand">understand</span>Why does a step in a turning layer stop spreading, how wide is what is left, and where does the released energy go?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33phys47">
+  <h2 class="sthead"><span class="stno">33phys47</span>The Extra Push of the Flutter</h2>
+  <p data-pid="df9ac9">Jean mounts a fast wind meter on a mast over a field. Ten times a second it reads the wind along the ground, u, and up, w. Each wanders round its average. From here on, a reading’s <i>flutter</i> is its value less its average: u = U + u′, and the average of u′ is 0. Averaging a product is another matter.</p>
+  <pre class="lines" data-k="ember" data-label="any flow split into mean and flutter">
+\overline{uw} = UW + \overline{u^{\prime}w^{\prime}} @@ the mixed terms average to 0
+(u\cdot\nabla)u = \nabla\cdot(u\,u) @@ since ∇·u = 0 (33now1)
+\htmlClass{new}{\text{averaged: } \rho(U\cdot\nabla)U = -\nabla P + \mu\Delta U - \rho\,\nabla\cdot\overline{u^{\prime}u^{\prime}}} @@ 
+  </pre>
+  <p data-pid="144b2e">So the mean flow feels an extra push per area, −ρ times the average of each product of two flutters. It is a grid of six numbers, the averages of u′u′, u′v′, u′w′ and so on, which acts as a stress though it comes from motion. Near the ground the one that matters is −ρ times the average of u′w′: gusts that come down carry fast air down, so u′ and w′ tend to have opposite signs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s mast">
+\overline{u^{\prime}w^{\prime}} = -0.09 \text{ m}^2/\text{s}^2 @@ from the readings
+\tau = 1.2 \times 0.09 \approx 0.11 \text{ Pa} @@ the push on each square metre
+\htmlClass{new}{u_* = \sqrt{0.09} = 0.3 \text{ m/s}} @@ 17nav25’s drag speed
+  </pre>
+  <p data-pid="ba609a">17nav26’s carry distance was a guess at exactly this push, ρ(ℓ dU/dz)². Flutter-push technique: <b>split each speed into its average and its flutter; the average of a product of two flutters is not 0, so averaging the statement of flowing water leaves an extra push per area −ρ times the average of u′ᵢu′ⱼ on the mean flow; near a surface −ρ times the average of u′w′ is the drag carried down, read straight from fast wind readings.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·phys4.7.1</span><span class="ph understand">understand</span>Why does averaging the statement of a churning flow leave an extra push, and how is it read from fast readings of the flow?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33phys48">
+  <h2 class="sthead"><span class="stno">33phys48</span>Closing the Averaged Statement</h2>
+  <p data-pid="cf3bad">Mike sets up a computer model of the wind round a block of buildings. It cannot follow every eddy, so it solves the averaged statement of footing 7. That statement holds the averages of flutter products, which are new unknowns; their own statement holds averages of three flutters, and so on, as 30phys67’s chain of crowds. Every model closes the chain with a guess.</p>
+  <pre class="lines" data-k="ember" data-label="guesses that close the chain">
+-\overline{u^{\prime}w^{\prime}} = \nu_t\,\tfrac{dU}{dz} @@ an eddy stickiness
+\nu_t = \ell^2\big|\tfrac{dU}{dz}\big| @@ the carry distance (17nav26)
+k = \tfrac12\overline{(u^{\prime 2} + v^{\prime 2} + w^{\prime 2})}:\ \nu_t = C\,\ell\sqrt k @@ one more statement, for k
+\htmlClass{new}{\nu_t = 0.09\,\tfrac{k^2}{\varepsilon}} @@ two more: k and its loss rate ε
+  </pre>
+  <p data-pid="efaa73">From here on, ν_t is the <i>eddy stickiness</i> and k the <i>flutter energy</i> per mass. The first guess needs ℓ chosen by hand; the second carries k along the flow with its own riding statement (33phys31); the third also carries ε, the rate at which flutter energy is spent in heat, so that no length need be chosen.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one cell of Mike’s model">
+k = 0.5 \text{ m}^2/\text{s}^2,\ \ \varepsilon = 0.05 \text{ m}^2/\text{s}^3 @@ 
+\nu_t = 0.09 \times \tfrac{0.25}{0.05} = 0.45 \text{ m}^2/\text{s} @@ 
+\htmlClass{new}{\tfrac{0.45}{1.5 \times 10^{-5}} = 30\,000 \text{ times air’s}} @@ 
+  </pre>
+  <p data-pid="b6a1ac">Averaged models are cheap but poor where large eddies come off a sharp corner. A blended model keeps the averaged guess near walls and, away from them, follows the large eddies on the grid (33nav1), switching where the grid spacing is smaller than the eddy size the guess implies. Closing technique: <b>average the statement of flowing water, then close the leftover averages of flutter products with an eddy stickiness ν_t times the mean flow’s slopes; ν_t comes from a carry distance, ℓ²|dU/dz|, or from carried statements for the flutter energy k and its loss rate ε, ν_t = 0.09 k²/ε; near walls use the averaged guess, and where the grid can follow the large eddies, follow them.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·phys4.8.1</span><span class="ph understand">understand</span>Why must an averaged statement of churning flow be closed by a guess, and what do the common guesses carry along the flow?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33phys49">
+  <h2 class="sthead"><span class="stno">33phys49</span>Moves to Watch Out For</h2>
+  <p data-pid="e1ffca">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the air holds the water up, so it stays}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; pressures balance only for a flat surface; ripples longer than the cutoff grow (33phys41)
+\text{a stream breaks into drops one radius apart}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only ripples longer than 2πR grow; the fastest is about 9 radii (33phys42)
+\text{a turning disc is held by its turning alone}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; Q needs scatter and turning together against the pull (33phys44)
+\text{a released step flattens out at last}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; on a turning layer it stops at a front about √(gH)/f wide (33phys46)
+\text{flutters average to 0, so they push nothing}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the average of a product of flutters is not 0 (33phys47)
+\text{choose the eddy stickiness, then average}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; average first; the eddy stickiness closes what the average leaves (33phys48)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·phys4.9.1</span><span class="ph understand">understand</span>Which move above takes a balance that holds for a perfectly smooth state as proof that the state will last, and what test settles it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">33·phys4.10.1</span><span class="tagq">do</span>Choose two liquids of different densities and a surface pull between them, the heavier on top, and find the longest ripple the surface pull holds and the growth rate of the fastest ripple.</div>
+  <div class="chq"><span class="chid">33·phys4.10.2</span><span class="tagq">make</span>Make up a thin turning disc whose clump number is just below one, and find the wavelength of the first ripple to grow and how fast it grows.</div>
+  <div class="chq"><span class="chid">33·phys4.10.3</span><span class="tagq">converse</span>A stream lowers its surface area under long ripples and breaks. Decide whether every ripple that lowers a surface’s area must grow, and give a reason.</div>
+  <div class="chq"><span class="chid">33·phys4.10.4</span><span class="tagq">edge</span>Say what becomes of the turning reach near the equator, where the turning rate falls to nothing, and what that means for how far a bump of water spreads there.</div>
+  <div class="chq"><span class="chid">33·phys4.10.5</span><span class="tagq">open</span>Every averaged model of churning flow closes the chain of flutter averages with a guess. Say what a guess would need to capture to work near a sharp corner, and how you would test it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r33phys3.html">← 33·phys3 · how do fronts and waves travel?</a><a href="r33phys5.html">33·phys5 · how is gravity written in the shape of space? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="9dc044">Putting in a small ripple is <b>linear stability analysis</b>, σ(k) a <b>dispersion relation</b> and its positive part a <b>growth rate</b>. Heavy over light is the <b>Rayleigh-Taylor instability</b>, (ρ₁ − ρ₂)/(ρ₁ + ρ₂) the <b>Atwood number</b>, √(γ/(Δρ g)) the <b>capillary length</b>, and sliding layers the <b>Kelvin-Helmholtz instability</b>. The beading stream is the <b>Plateau-Rayleigh instability</b>. The layer warmed from below is <b>Rayleigh-Bénard convection</b>, the stirring number the <b>Rayleigh number</b>, 1708 its <b>critical value</b> between rigid plates, and the open pan’s cells <b>Bénard-Marangoni convection</b>. The clump number is <b>Toomre’s Q</b> in <b>Toomre’s stability criterion</b>, κ the <b>epicyclic frequency</b>, and the ripple’s relation the tight-winding <b>Lin-Shu dispersion relation</b>. The solid core in a free swirl is the <b>Rankine vortex</b>, the spreading one the <b>Lamb-Oseen vortex</b>, the stretched one the <b>Burgers vortex</b> showing <b>vortex stretching</b>, and the grid of cells the <b>Taylor-Green vortex</b>; ω is the <b>vorticity</b>. The turning reach is the <b>Rossby radius of deformation</b>, the settling step <b>geostrophic adjustment</b> (the <b>Rossby adjustment problem</b>), and v_x − fη/H the linear <b>potential vorticity</b>. Mean and flutter are the <b>Reynolds decomposition</b>, the extra push the <b>Reynolds stress</b>, and reading it from fast meters <b>eddy covariance</b>; the averaged statement is <b>Reynolds-averaged Navier-Stokes</b> (RANS), the chain the <b>closure problem</b>, the eddy stickiness <b>eddy viscosity</b> (the <b>Boussinesq hypothesis</b>), k the <b>turbulence kinetic energy</b>, the guesses the <b>mixing-length model</b>, the <b>one-equation model</b> and the <b>k-epsilon model</b> with C_μ = 0.09, and the blend <b>detached eddy simulation</b>, which follows large eddies as <b>large eddy simulation</b> does.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="8a41e2">Lord Rayleigh found the heavy-over-light growth in 1883, and Geoffrey Ingram Taylor extended it to accelerated layers in 1950; Hermann von Helmholtz (1868) and Lord Kelvin (1871) studied sliding layers. Joseph Plateau measured beading streams in 1873 and Rayleigh explained them in 1878. Henri Bénard saw the cells in 1900, and Rayleigh gave the stirring number in 1916; Harold Jeffreys and others found the threshold between firm plates by 1928 (not yet revisited). Victor Safronov (1960) and Alar Toomre (1964) gave the disc’s criterion. William Rankine described the solid core in a free swirl in the 1850s (not yet revisited); Carl Wilhelm Oseen (1911) and Horace Lamb gave the spreading swirl, Jan Burgers the stretched one in 1948, and Taylor and Albert Green the grid of cells in 1937. Carl-Gustaf Rossby solved the settling step in 1937 and 1938. Osborne Reynolds split speed into mean and flutter in 1895, Joseph Boussinesq proposed the eddy stickiness in 1877, Ludwig Prandtl the carry distance in 1925 and the flutter-energy model in 1945, Brian Launder and Brian Spalding set out the two-statement model in 1974, and Philippe Spalart the blend in 1997.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

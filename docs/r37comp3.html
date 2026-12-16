@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>37·comp3 · How Is Sound Packed, Mixed and Spread Across Speakers?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r37comp2.html">← 37·comp2 how does a machine squeeze and hear a voice?</a><a href="r37phys3.html">next: 37·phys3 how does a scanner make water show flow and activity? →</a></p>
+  <div class="tags"><span class="tag vcls">graphics and signals</span><span class="tag comp">37·comp3 · computing</span></div>
+  <h1>How Is Sound Packed, Mixed and Spread Across Speakers?</h1>
+  <p data-pid="bc6544">How is sound packed, mixed and spread across speakers? 37comp held a sound as a list of rounded samples and shrank it by dropping what the ear would hide. This page packs a sound with nothing dropped, by guessing each sample from the last few and sending only the miss; codes left and right as a middle and a side that come back exactly; rounds a short run of samples to a point on a pyramid of whole numbers and sends its place in a list; rebuilds the top of a sound’s spectrum from its bottom; writes every mixing desk as a table of gains, with one that shares a fixed total gain among its microphones; and folds four channels into two and back.</p>
+  <p class="gesture" data-pid="e2196a">Send what the receiver cannot work out for itself, and nothing more. A guess both ends can make costs nothing, so send the miss. A band that looks like a band below it costs only its outline. And every mix, fold and spread is a weighted sum of channels: write the weights in a table, and the table says what comes out and what leaks.</p>
+</header>
+
+<section class="class step" data-step="37comp31">
+  <h2 class="sthead"><span class="stno">37comp31</span>Guess Each Sample, Send the Miss</h2>
+  <p data-pid="33c56a">Randy records a guitar note at 44 100 samples a second. Over a few samples the wave is nearly a straight line, so he guesses each sample by carrying on the line through the two before it, and sends the miss.</p>
+  <pre class="lines" data-k="ember" data-label="this page: six samples, guessed">
+100,\ 104,\ 109,\ 113,\ 118,\ 122 @@ the samples
+\text{guess} = 2x_{k-1} - x_{k-2} @@ carry the line on
+108,\ 114,\ 117,\ 123 @@ guesses for the last four
+\htmlClass{new}{\text{misses } 1,\ -1,\ 1,\ -1} @@ small numbers to send
+  </pre>
+  <p data-pid="33e1c2">30comp43 sent misses for a picture; here the guess is fitted to the sound. For each block of a few thousand samples the coder finds the weights a₁ to aₚ that make the misses smallest in the sum of squares, which is 31m’s least squares, rounds the weights to a few bits and sends them first. The receiver makes the same guess from samples it already has, adds the miss back and gets every sample exactly.</p>
+<div class="eqline c6" data-tex="\hat x_k = a_1x_{k-1} + a_2x_{k-2} + \cdots + a_px_{k-p}"></div>
+  <p data-pid="cbece9">The misses are signed and mostly small. Fold them onto whole numbers, 0, −1, 1, −2, 2 to 0, 1, 2, 3, 4, and send each with 30comp23’s fourth kind of code: fix a step 2ᵏ, send how many steps fit as that many ones and a zero, then the rest in k bits. The coder picks k for each stretch of the block so that a step is about the average folded miss.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one miss, coded">
+\text{miss } -5 \to 9 @@ folded: negative n goes to −2n − 1
+k = 2:\ 9 = 2 \times 4 + 1 @@ two steps of four, rest one
+\htmlClass{new}{110\ 01:\ 5 \text{ bits, not } 16} @@ ones for the steps, then k bits
+  </pre>
+  <p data-pid="68356b">Guess-and-miss technique: <b>a lossless sound coder fits, block by block, the weights of a guess from the last few samples by least squares and sends them; it then sends each sample’s miss from that guess, folded to a whole number and coded with a step size chosen to suit the misses’ average, and the receiver, making the same guess, rebuilds every sample exactly.</b> A quiet or smooth stretch has tiny misses and costs a few bits a sample; noise cannot be guessed and costs nearly its full width, so such coders shrink music to about half to two thirds of its size, never by a fixed amount.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">37·comp3.1.1</span><span class="ph understand">understand</span>Why can a receiver rebuild every sample exactly when it is sent only the misses of a guess, and what decides how many bits each miss costs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="37comp32">
+  <h2 class="sthead"><span class="stno">37comp32</span>Middle and Side, Exactly</h2>
+  <p data-pid="288c47">In most music left and right are nearly the same, so their difference is small. 21phys78 sent a sum and a difference over the radio; in whole numbers the halving that recovers each channel would leave a fraction, unless one bit is saved for it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one pair of samples">
+L = 7,\ R = 4 @@ 
+\text{side} = L - R = 3 @@ 
+\text{middle} = \lfloor (L + R)/2 \rfloor = 5 @@ the half is dropped
+2 \times 5 + 1 = 11 = L + R @@ side is odd, so L + R is odd
+\htmlClass{new}{L = \tfrac{11 + 3}{2} = 7,\ R = \tfrac{11 - 3}{2} = 4} @@ back exactly
+  </pre>
+  <p data-pid="ed7bdf">The dropped half is not lost: L + R and L − R are both even or both odd, so the side’s last bit says which. From here on, the <i>middle</i> is the rounded-down half of L + R and the <i>side</i> is L − R.</p>
+  <p data-pid="1c73ee">Middle-side technique: <b>code a stereo pair as the middle, the rounded-down half of the sum, and the side, the difference; the side’s last bit restores the dropped half, so both channels come back exactly, and when the two channels are alike the side is small and its misses cost few bits.</b> A coder tries four pairings in each block, left and right, left and side, side and right, middle and side, and keeps the cheapest.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">37·comp3.2.1</span><span class="ph understand">understand</span>How does a middle and a side in whole numbers give back both channels exactly, and when does coding them save bits?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="37comp33">
+  <h2 class="sthead"><span class="stno">37comp33</span>Points on a Pyramid</h2>
+  <p data-pid="b6a16f">Jean’s phone call is coded in short bands. In each band the coder sends the loudness on its own, so what is left is a shape: a short list of numbers, here three, that says how the loudness is shared. 37comp1 rounded each sample on its own; here the list is rounded as a whole.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one shape, rounded">
+x = (0.55,\ -0.3,\ 0.15) @@ sizes add to 1
+K = 4:\ 4x = (2.2,\ -1.2,\ 0.6) @@ scale so the sizes add to K
+\htmlClass{new}{y = (2,\ -1,\ 1)} @@ round; sizes add to 4
+  </pre>
+  <p data-pid="ec89d6">From here on, the <i>pyramid</i> with N places and K pulses is the set of lists of N whole numbers whose sizes add to exactly K. If rounding leaves the sizes adding to more or less than K, the coder adds or takes away one pulse at a time where the rounding moved least. The receiver needs only which point of the pyramid was chosen, so both ends agree an order for its points and the coder sends the point’s place in that order.</p>
+  <p data-pid="73db58">The count comes from a recurrence in two indices, like 4k20’s and Pascal’s. Look at the first place. If it is 0, the rest is a point with N − 1 places and K pulses. If not, take one pulse off its size. When its size was 2 or more, what is left is a point with K − 1 pulses whose first place is still nonzero; when it was 1, the place is now 0 and the rest is a point with N − 1 places and K − 1 pulses, met twice, once for each sign. The points with N places and K − 1 pulses are the first kind plus one copy of the second, so the second copy is the last term.</p>
+  <pre class="lines" data-k="ember" data-label="this page: counting the pyramid">
+V(N, K) = V(N - 1, K) + V(N, K - 1) + V(N - 1, K - 1) @@ 
+V(N, 0) = 1,\ \ V(0, K) = 0 \text{ for } K \ge 1 @@ 
+V(2, 2) = 2 + 4 + 2 = 8 @@ ±2 in one place, or ±1 in both
+\htmlClass{new}{V(3, 4) = 66:\ \text{about } 6 \text{ bits}} @@ Jean’s band
+  </pre>
+  <p data-pid="1b4a2a">Pyramid technique: <b>round a list of N samples, scaled so their sizes add to K, to the nearest list of whole numbers whose sizes add to exactly K; count such lists by V(N, K) = V(N − 1, K) + V(N, K − 1) + V(N − 1, K − 1), and send the chosen list’s place in an agreed order, which costs log₂ V(N, K) bits and needs no table of points.</b> The place is found by the same counts: lists whose first number is smaller come first, and V says how many of them there are, so the place is built one number at a time.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">37·comp3.3.1</span><span class="ph understand">understand</span>Why does sending a point’s place among all whole-number lists with a fixed total of sizes need no stored table, and how is the number of such lists counted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="37comp34">
+  <h2 class="sthead"><span class="stno">37comp34</span>The Top Band Copied From the Bottom</h2>
+  <p data-pid="b0e96f">Sarah streams a radio station at a low bit rate. The coder spends its bits on the sound up to 8 kHz only. The receiver rebuilds the band from 8 to 16 kHz without any samples of it: it copies the band below upward and shapes the copy with a few numbers sent beside.</p>
+  <p data-pid="f0ee58">This works because of 37f’s spectral view of real sounds. Above a few kilohertz the ear hears a band mostly as how loud it is and whether it is tone or hiss, not as its exact turnings, and in most instruments and voices the top band is made of the same kind of stuff as the band below it: overtones of the same notes, the same breath and scrape.</p>
+  <pre class="lines" data-k="ember" data-label="this page: rebuilding one band">
+4\text{ to }8 \text{ kHz} \to 8\text{ to }12 \text{ kHz} @@ copied up
+\text{copy: } -22 \text{ dB},\ \text{sent outline: } -30 \text{ dB} @@ measured at the coder
+\htmlClass{new}{\text{gain } -8 \text{ dB on the copy}} @@ one number for the band
+  </pre>
+  <p data-pid="8e9da8">From here on, a band’s <i>outline</i> is its power in each of a few slices of frequency and time (37c2’s decibels). The coder sends, for each slice of the top band, its outline, and a flag where the copy would have a tone the original lacks, or lack one it has; the receiver then adds hiss or a tone there. Shaping costs a few kilobits a second, far less than coding the band.</p>
+  <p data-pid="47d53c">Copy-up technique: <b>code only the lower part of a sound’s spectrum, copy it upward at the receiver into the missing top, and scale each slice of the copy to an outline of power sent beside, with flags for added hiss or tones; the top band then has the right loudness in every slice, though not its exact turnings.</b> It saves bits where the ear checks only loudness and texture, and fails on a sound whose top band is unlike its bottom, such as a lone high bell over a low drone.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">37·comp3.4.1</span><span class="ph understand">understand</span>Why can the top band of a sound be rebuilt from its bottom band and an outline, and for which sounds does that fail?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="37comp35">
+  <h2 class="sthead"><span class="stno">37comp35</span>Gains in a Table</h2>
+  <p data-pid="3b5a84">Mike runs the sound for a panel of three speakers, each with a microphone. Every mixing desk does the same thing: each output is each input times a gain, added. Write the gains as a table with a row for each output and a column for each input, and the outputs are the table times the column of inputs, the linear map of 27c.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three microphones, two outputs">
+\begin{pmatrix} h \\ r \end{pmatrix} = \begin{pmatrix} 1 & 1 & 1 \\ 0.5 & 1 & 0 \end{pmatrix}\begin{pmatrix} m_1 \\ m_2 \\ m_3 \end{pmatrix} @@ hall, recorder
+\htmlClass{new}{r = 0.5m_1 + m_2} @@ one row, one output
+  </pre>
+  <p data-pid="98cca4">From here on, a <i>gain table</i> is the table of gains from inputs to outputs. Gain-table technique: <b>any routing of N inputs to M outputs is a table of M rows and N columns, the outputs are the table times the inputs, a zero is a route not taken, and one routing after another is the product of their tables.</b></p>
+  <p data-pid="615405">Three open microphones pick up three times the room’s hiss and bring the loudspeakers closer to howling. Mike’s automatic mixer sets each microphone’s gain to its share of the total level, so the gains always add to 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: gains shared by level">
+g_i = \frac{\ell_i}{\ell_1 + \ell_2 + \cdots + \ell_N} @@ 
+\ell = (8, 1, 1):\ g = (0.8, 0.1, 0.1) @@ one person talking
+\ell = (5, 5, 1):\ g \approx (0.45, 0.45, 0.09) @@ two at once
+\htmlClass{new}{\ell = (1, 1, 1):\ g = (\tfrac13, \tfrac13, \tfrac13)} @@ nobody: one microphone’s worth
+  </pre>
+  <p data-pid="6d0b6d">Shared-gain technique: <b>give each microphone the gain ℓᵢ divided by the sum of all levels; the gains add to 1 whatever happens, so the room’s hiss and the risk of howling stay those of one open microphone, a talker’s microphone rises toward full gain, and a silent one falls by the share its level has of the total.</b> It is the gain table with the gains on the diagonal and the rest zero, the diagonal recomputed many times a second from the levels.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">37·comp3.5.1</span><span class="ph understand">understand</span>How does a table of gains describe any mix, and why does sharing a fixed total gain among the microphones keep hiss and howling steady?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="37comp36">
+  <h2 class="sthead"><span class="stno">37comp36</span>Four Channels Folded Into Two</h2>
+  <p data-pid="6b925b">A film’s sound has left, centre, right and a surround channel behind the seats. It must fit on two tracks and still sound right on a plain stereo set. 21phys78 found that two sums cannot hold four unknowns; this footing finds how much leaks.</p>
+  <p data-pid="d342b3">Give the centre to both tracks at 0.71, which is −3 dB (37c2), so its power is shared. Give the surround to both at 0.71, turned a quarter turn forward in one track and back in the other: as a turning (26a3), times i in one and −i in the other. The two copies of the surround are then opposite, and its quarter turn against the front keeps a sound in both front and surround from cancelling in a track.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the fold">
+T_l = L + 0.71C + 0.71iS @@ 
+T_r = R + 0.71C - 0.71iS @@ 
+T_l + T_r = L + R + 1.41C @@ no surround
+\htmlClass{new}{T_l - T_r = L - R + 1.41iS} @@ no centre
+  </pre>
+  <p data-pid="b6b790">From here on, <i>leakage</i> is the size at which a channel comes out of a speaker meant for another, against the size it has in its own. A plain decoder plays T_l at left, T_r at right, their sum at centre and their difference behind. Scale centre and surround by 0.71 so a lone channel comes out at full size, and read off each channel’s size at each speaker.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>in \ out</th><th>left</th><th>right</th><th>centre</th><th>surround</th></tr>
+    <tr><th>left</th><td>1</td><td>0</td><td>0.71</td><td>0.71</td></tr>
+    <tr><th>right</th><td>0</td><td>1</td><td>0.71</td><td>0.71</td></tr>
+    <tr><th>centre</th><td>0.71</td><td>0.71</td><td>1</td><td>0</td></tr>
+    <tr><th>surround</th><td>0.71</td><td>0.71</td><td>0</td><td>1</td></tr>
+  </table></div>
+  <p data-pid="931b84">Fold-four technique: <b>fold left, centre, right and surround into two tracks by adding the centre to both at −3 dB and the surround to both at −3 dB with opposite quarter turns; the sum of the tracks then carries no surround and their difference no centre, so opposite channels are kept apart completely, but each channel leaks into the two beside it at only 3 dB below its own size.</b> A steering decoder watches which of sum, difference, left and right is loudest and turns down the speakers that would only carry leakage; it cannot undo the fold, and two sounds from different sides at once confuse it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">37·comp3.6.1</span><span class="ph understand">understand</span>Why do the sum and the difference of two folded tracks keep opposite channels apart while neighbouring channels leak, and what can a steering decoder do about it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="37comp37">
+  <h2 class="sthead"><span class="stno">37comp37</span>Moves to Watch Out For</h2>
+  <p data-pid="6a0532">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{lossless, so always half the size}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the saving depends on how well the guess works; hiss cannot be guessed (37comp31)
+\text{middle} = (L + R)/2 \text{ rounded, so a bit is lost}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the side’s last bit restores the dropped half (37comp32)
+\text{round each sample, then send the list}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but rounding the whole list onto the pyramid keeps the total and costs fewer bits (37comp33)
+\text{copy up the bottom band, no outline needed}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the copy must be scaled to the outline sent for each slice (37comp34)
+\text{three open microphones, three times as loud a hiss}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; shared gains add to 1, so the hiss stays one microphone’s worth (37comp35)
+\text{two tracks give back four channels cleanly}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; only opposite channels are kept apart; neighbours leak at −3 dB (37comp36)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">37·comp3.7.1</span><span class="ph understand">understand</span>Which move above expects a fixed saving from a lossless coder, and what does the saving really depend on?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">37·comp3.8.1</span><span class="tagq">do</span>Take a short list of samples of your own, guess each one from the two before by carrying on the line, fold the misses to whole numbers and code them with a step size you choose, and count the bits against sending the samples plainly.</div>
+  <div class="chq"><span class="chid">37·comp3.8.2</span><span class="tagq">make</span>Make a gain table that sends several inputs to several outputs, each with its own mix, then write the table of a second routing after it and multiply the two.</div>
+  <div class="chq"><span class="chid">37·comp3.8.3</span><span class="tagq">converse</span>The fold of four channels into two can be undone exactly for opposite channels. Say which pairs of channels can be told apart from the two tracks and which cannot, and why no table of gains applied to two tracks can bring back four channels in general.</div>
+  <div class="chq"><span class="chid">37·comp3.8.4</span><span class="tagq">edge</span>Find what the shared-gain mixer does when every microphone hears only the same room hiss, and when one level is far louder than all the others together.</div>
+  <div class="chq"><span class="chid">37·comp3.8.5</span><span class="tagq">open</span>How few bits a second can carry speech that listeners cannot tell from the original is not known. Say what a coder would have to know about hearing to reach that floor, and how you would test a claim that a coder had.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r37comp2.html">← 37·comp2 · how does a machine squeeze and hear a voice?</a><a href="r37phys3.html">37·phys3 · how does a scanner make water show flow and activity? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="f4dbce">Guessing and sending the miss is <b>linear predictive coding</b>; the misses are the <b>residual</b>, the weights the <b>predictor coefficients</b>, and the guess that carries the line on is a <b>fixed predictor</b> of order two. Folding signed misses is <b>zigzag</b> mapping, and the step code is a <b>Rice code</b>, a case of the <b>Golomb code</b>, its k the <b>Rice parameter</b>. The scheme is <b>lossless audio coding</b>, as in <b>FLAC</b>, <b>Apple Lossless</b>, <b>MPEG-4 ALS</b>, <b>WavPack</b>, <b>Monkey’s Audio</b> and <b>OptimFROG</b>. Middle and side are <b>mid-side</b> (M/S) <b>stereo</b>, in FLAC’s <b>inter-channel decorrelation</b>. The pyramid is the <b>pyramid vector quantizer</b> (PVQ), its points <b>lattice points</b> of a cross-polytope surface, and the place an <b>enumeration index</b>; it codes the band shapes in the <b>Opus</b> codec’s CELT layer, the loudness sent apart being the <b>gain-shape</b> split. Copying the top band up is <b>spectral band replication</b> (SBR), its outline the <b>spectral envelope</b>, as in <b>HE-AAC</b>. The gain table is a <b>matrix mixer</b>; the shared-gain mixer is a <b>gain-sharing automatic mixer</b> or <b>automixer</b>, and the rule that hiss stays one microphone’s worth keeps the <b>number of open microphones</b> (NOM) at one. Folding four channels into two is <b>matrix surround</b>, as in <b>Dolby Stereo</b> and <b>Dolby Surround</b>; the tracks are <b>Lt</b> and <b>Rt</b>, the quarter turn a <b>90° phase shift</b>, the leakage <b>crosstalk</b> or channel separation, and the steering decoder <b>Dolby Pro Logic</b>; playing the fold on two speakers as if from more is <b>virtual surround</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="c539fd">Bishnu Atal and Manfred Schroeder worked out linear prediction of speech at Bell Labs around 1967 to 1970, and Fumitada Itakura and Shuzo Saito in Japan at the same time. Solomon Golomb published his code in 1966 and Robert Rice his special case in 1979. Josh Coalson released FLAC in 2001. Thomas Fischer described the pyramid vector quantizer in 1986; Opus was standardized in 2012. Spectral band replication came from Coding Technologies in Sweden around 1997 to 2001 and entered HE-AAC in 2003. Dan Dugan patented the gain-sharing automatic mixer in 1975. Dolby Stereo for film appeared in 1975 to 1976, Dolby Surround for the home in 1982 and Pro Logic in 1987; Peter Scheiber patented matrix folding of four channels in the late 1960s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

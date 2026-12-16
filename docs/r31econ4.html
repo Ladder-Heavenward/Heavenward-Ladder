@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>31·econ4 · What Can a Fitted Line Say About an Economy?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r31econ3.html">← 31·econ3 did the policy cause the change?</a><a href="r31econ5.html">next: 31·econ5 can a contract make someone try hard when you cannot watch? →</a></p>
+  <div class="tags"><span class="tag vcls">growth and development</span><span class="tag econ">31·econ4 · economics</span></div>
+  <h1>What Can a Fitted Line Say About an Economy?</h1>
+  <p data-pid="dbc49d">What can a fitted line say about an economy? 31b4 showed that the best line is a shadow, and 31stat1 gave it many columns. 18econ1 read a flinch as the slope of a line in logs, and 17econ4 fitted years of life against the log of income. This page fits lines to the logs of trade, prices, incomes, shares and sizes, so that each slope is a number an economist can use: how fast trade falls with distance, how hard buyers flinch, what a feature is worth to choosers, how house prices moved, whether poor regions catch up, how much of a parent’s income a child keeps, and how growth rates fix each other. Each footing also says what the line cannot say.</p>
+  <p class="gesture" data-pid="865399">Take logs first, so that products become sums and growth factors become steps. Then fit the line, and read the slope as a flinch, a rate or a share kept. Before trusting the slope, ask what else moved the points: a line through a cloud measures a cause only when something moved one side and nothing else.</p>
+</header>
+
+<section class="class step" data-step="31econ41">
+  <h2 class="sthead"><span class="stno">31econ41</span>Trade That Falls With Distance</h2>
+  <p data-pid="87a032">Sarah studies the trade between pairs of island towns. Big towns trade more, and far apart towns trade less. 22logi23 fitted the same shape to trips between places: a constant times the two sizes multiplied, over the distance to a power. Taken in logs, the product becomes a sum (17c1), and the shape becomes a straight line.</p>
+<div class="eqline c6" data-tex="\ln T = c + \ln(Y_i Y_j) - b \ln D"></div>
+  <p data-pid="7af64a">Sarah moves the sizes to the left side and fits the rest against the log of distance by 13stat2’s best line. Four pairs give these logs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s four pairs">
+\ln D:\ 4,\ 5,\ 6,\ 7 @@ mean 5.5
+\ln \tfrac{T}{Y_i Y_j}:\ 1.0,\ 0.1,\ -1.1,\ -2.0 @@ mean −0.5
+S_{xy} = -5.1,\ \ S_{xx} = 5 @@ deviations multiplied
+\htmlClass{new}{-b = -1.02} @@ trade about halves as distance doubles
+  </pre>
+  <p data-pid="0b2c46">From here on, a line that pulls trade from sizes and pushes it with distance is a <i>pull line</i>. Pull-line technique: <b>take logs of trade, of the two sizes and of distance, and fit trade on the others by least squares; each slope is a flinch (18econ1), the share by which trade changes for a one-share change in that input, and a column of 0s and 1s, such as sharing a border, multiplies trade by e to its slope.</b> Letting the size slope be fitted too, not fixed at 1, is 31stat1’s many columns. The line describes; a pair that trades less than its line says only that something the columns leave out is at work.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·econ4.1.1</span><span class="ph understand">understand</span>How does taking logs turn the pull of sizes and the push of distance into a straight line, and how is each slope read as a flinch?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31econ42">
+  <h2 class="sthead"><span class="stno">31econ42</span>A Cloud of Prices Shows Neither Curve</h2>
+  <p data-pid="5d8e3f">Joy records the price and the amount sold at her fish stall each week. The points make a cloud. Every point is where that week’s demand met that week’s supply (11econ2), and both curves moved from week to week. A line through the cloud is a blend of the two curves, and it is neither.</p>
+  <p data-pid="e68eb6">Storms cut the catch but leave buyers’ wishes alone. So the move from calm weeks to stormy weeks slides supply along a fixed demand curve, and traces demand. Joy averages the logs in each kind of week.</p>
+  <pre class="lines" data-k="ember" data-label="this page: calm against stormy weeks">
+\text{calm: } \ln p = 1.00,\ \ln q = 3.00 @@ 
+\text{stormy: } \ln p = 1.30,\ \ln q = 2.82 @@ 
+\tfrac{\Delta \ln q}{\Delta \ln p} = \tfrac{-0.18}{0.30} @@ both moves caused by the storms
+\htmlClass{new}{= -0.6} @@ the flinch of demand (18econ1)
+  </pre>
+  <p data-pid="3b414c">From here on, a <i>shifter</i> is something that moves one curve and leaves the other where it was. Shifter technique: <b>a cloud of price and amount points traces neither curve; a shifter that moves only supply traces demand, and one that moves only demand traces supply, and the slope traced is the shifter’s effect on the log amount over its effect on the log price.</b> With a shifter that takes many values, the same ratio is the co-spread of amount with the shifter over the co-spread of price with the shifter (30g2).</p>
+  <p data-pid="17b808">The shifter must touch the traced curve not at all. If stormy weeks also keep buyers at home, the ratio mixes the two curves again, and no amount of data repairs it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·econ4.2.1</span><span class="ph understand">understand</span>Why does a line through a cloud of price and amount points give neither curve, and what must a shifter do to trace one of them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31econ43">
+  <h2 class="sthead"><span class="stno">31econ43</span>Shares From Exponentials of Worths</h2>
+  <p data-pid="e2d6c1">30econ67 chose each option with chance its weight over the sum of the weights. Give each option a worth V, and let its weight be e to the worth. Then the log of the ratio of two shares is the difference of their worths, a straight line in the worths.</p>
+  <pre class="lines" data-k="ember" data-label="this page: car and bus">
+V_{\text{car}} = 1,\ \ V_{\text{bus}} = 0 @@ 
+P_{\text{car}} = \tfrac{e}{e + 1} = 0.731 @@ weight over sum
+\ln \tfrac{P_{\text{car}}}{P_{\text{bus}}} = 1 @@ the worth gap
+\text{twin bus: } \tfrac{e}{e + 2} = 0.576 @@ the car loses share it should keep
+  </pre>
+  <p data-pid="71072a">A twin bus of another colour should split the bus riders and leave the car alone; the weight-share rule takes share from the car too, as 30econ67 warned. The repair puts near copies in one <i>nest</i>: the nest’s weight is the sum of its members’ weights, each raised to 1/λ, and the sum raised to λ. λ = 1 is no nest; λ near 0 makes twins count once. The two buses’ nest weight is 2 to the λ; at λ = 0.1 that is 1.07, and the car’s share is e/(e + 1.07) = 0.717, near the old 0.731.</p>
+  <p data-pid="dc32a9">Evita asks shoppers to choose among four bicycles: light or heavy, with gears or without. The log share of each over the heavy plain one is its worth gap, and she fits each worth as a sum of a <i>part-worth</i> for each feature, by least squares (31stat1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s part-worths">
+\text{log share gaps: } 0,\ 0.8,\ 0.5,\ 1.4 @@ plain, light, gears, both
+\text{light: } \tfrac12\big((0.8 - 0) + (1.4 - 0.5)\big) = 0.85 @@ 
+\htmlClass{new}{\text{gears: } \tfrac12\big((0.5 - 0) + (1.4 - 0.8)\big) = 0.55} @@ 
+  </pre>
+  <p data-pid="d6af99">Worth-share technique: <b>give each option the weight e to its worth, so that each option’s share is its weight over the sum and the log of any two shares’ ratio is their worth gap; fit worths as sums of part-worths for features by least squares on log share gaps, and group near copies in a nest so that they share one weight.</b> 31stat4’s yes-or-no fit is the case of two options.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·econ4.3.1</span><span class="ph understand">understand</span>How do exponentials turn worths into shares, what goes wrong when a near copy is added, and how does a nest repair it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31econ44">
+  <h2 class="sthead"><span class="stno">31econ44</span>A Price Index From Houses Sold Twice</h2>
+  <p data-pid="e81a10">Houses differ, so an average of this year’s sale prices against last year’s mixes price change with a change in which houses sold. Claire uses only houses sold twice: the same house, two prices. The log of the ratio of its two prices is the index’s log at the second sale less its log at the first.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four houses, periods 0, 1, 2">
+\text{A, D: sold at 0 and 1: } 0.10,\ 0.08 @@ log price ratios
+\text{B: sold at 1 and 2: } 0.06 @@ 
+\text{C: sold at 0 and 2: } 0.18 @@ 
+a = \text{log index at 1},\ \ b = \text{at 2} @@ log index at 0 is 0
+  </pre>
+  <p data-pid="652ecc">Each house gives one row: a column for each period, −1 in the column of the first sale and +1 in the column of the second. Least squares (31b3) makes the misses add to 0 against each column.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s index">
+3a - b = 0.18 - 0.06 = 0.12 @@ slope in a is 0
+2b - a = 0.06 + 0.18 = 0.24 @@ slope in b is 0
+a = 0.096,\ \ b = 0.168 @@ 
+\htmlClass{new}{\text{index: } 100,\ 110.1,\ 118.3} @@ e to each log, times 100
+  </pre>
+  <p data-pid="45b3a0">Twice-sold technique: <b>for every item sold twice, set the log of its price ratio equal to the log index at the second sale less the log index at the first, fix the first period at 0, and solve for the logs by least squares; e to each log is the index.</b> It holds quality fixed by using the same houses, but houses that sell twice may not be typical, and a house mended between its sales shows the mending as a price rise.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·econ4.4.1</span><span class="ph understand">understand</span>How do pairs of sales of the same item give a price index, and what does the method hold fixed that a plain average of prices does not?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31econ45">
+  <h2 class="sthead"><span class="stno">31econ45</span>Do Poor Regions Catch Up?</h2>
+  <p data-pid="f2d969">Mike has the log income per head of five regions at the start of a span and their growth in logs over it. He fits growth on starting log income (13stat2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s five regions">
+\text{start: } 1,\ 2,\ 3,\ 4,\ 5 @@ log income
+\text{growth: } 0.8,\ 0.6,\ 0.6,\ 0.3,\ 0.2 @@ 
+S_{xy} = -1.5,\ \ S_{xx} = 10 @@ 
+\htmlClass{new}{\text{slope} = -0.15} @@ the poor grow faster
+  </pre>
+  <p data-pid="d22ef7">A falling slope is <i>catching up by slope</i>. Narrowing of the spread of log incomes is <i>catching up by spread</i>. They are not the same. Each end income is its start plus its growth, so the line from start to end has slope 1 − 0.15 = 0.85; luck in each region’s growth adds spread back. 13stat8 showed that a lucky start drifts back with no real change; catching up by slope can be that drift alone.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the spread itself">
+\text{end: } 1.8,\ 2.6,\ 3.6,\ 4.3,\ 5.2 @@ start plus growth
+\text{width at start} = \sqrt{2} = 1.41 @@ spread over n
+\htmlClass{new}{\text{width at end} = \sqrt{1.448} = 1.20} @@ here it shrank too
+  </pre>
+  <p data-pid="a2d889">Catch-up technique: <b>fit growth on starting log income and read a falling slope as catching up by slope, then check separately whether the spread of log incomes shrinks, since the first can hold while luck keeps the second from shrinking; where regions fall into groups, fit a line within each group, and each group’s line reaches zero growth at its own resting level.</b> Two groups with lines 0.9 − 0.3x and 1.5 − 0.3x rest at log incomes 3 and 5: each catches up within itself, and the gap between them stays.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·econ4.5.1</span><span class="ph understand">understand</span>Why can poorer regions grow faster on a fitted line while the spread of incomes does not shrink, and how are groups that settle at different levels found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31econ46">
+  <h2 class="sthead"><span class="stno">31econ46</span>How Much of a Parent’s Income a Child Keeps</h2>
+  <p data-pid="7530f5">Terry sorts households into three income bands and asks, for each band of the parents, what share of their children end in each band. Each row is a list of given chances (30f2).</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>parents’ band</th><th>child bottom</th><th>child middle</th><th>child top</th></tr>
+    <tr><th>bottom</th><td>0.5</td><td>0.3</td><td>0.2</td></tr>
+    <tr><th>middle</th><td>0.3</td><td>0.4</td><td>0.3</td></tr>
+    <tr><th>top</th><td>0.2</td><td>0.3</td><td>0.5</td></tr>
+  </table></div>
+  <p data-pid="e19dea">The chance that a child of the bottom band reaches the top is 0.2. For grandchildren, add over the child’s band (30f3): each path’s chance is the two steps’ chances multiplied.</p>
+  <pre class="lines" data-k="ember" data-label="this page: from the bottom, two steps on">
+\text{bottom: } .25 + .09 + .04 = .38 @@ 
+\text{middle: } .15 + .12 + .06 = .33 @@ 
+\htmlClass{new}{\text{top: } .10 + .09 + .10 = .29} @@ nearer a third each
+  </pre>
+  <p data-pid="3efef7">One number sums the table up: fit the log income of children on the log income of parents. A slope of 0.4 says a gap of 1 in parents’ log incomes becomes 0.4 in their children’s, and 0.16 in their grandchildren’s. By 13stat2 the slope is r times the children’s width over the parents’ width, so where incomes have grown more unequal the slope exceeds the correlation.</p>
+  <p data-pid="859deb">Kept-share technique: <b>read movement between generations from a table of given chances, stepped generation to generation by adding over the middle band; and sum it up by the slope of children’s log income on parents’ log income, the share of a gap that is kept, with one less the slope the share that is lost.</b> The slope says how much is passed on, not why.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·econ4.6.1</span><span class="ph understand">understand</span>How does a table of given chances show movement between generations, and what does the slope of children’s log income on parents’ measure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31econ47">
+  <h2 class="sthead"><span class="stno">31econ47</span>Growth Rates That Fix Each Other</h2>
+  <p data-pid="576eb6">A country that cannot borrow must pay for its imports with its exports. Imports rise with income: their flinch with income is π (18econ21). In growth rates, a ratio rule in levels becomes a line, since the log of a product is a sum (17c1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s island">
+X = M,\ \ M = k\,Y^{\pi} @@ prices held fixed
+x = m = \pi\,y @@ growth rates of logs
+\htmlClass{new}{y = \tfrac{x}{\pi} = \tfrac{4\%}{2} = 2\%} @@ exports grow 4%, π = 2
+  </pre>
+  <p data-pid="1f331b">Making more raises how much each worker makes, through learning and scale. Randy fits the growth of output per worker on the growth of output over four years.</p>
+  <pre class="lines" data-k="ember" data-label="this page: output per worker against output">
+q:\ 1,\ 2,\ 3,\ 4 @@ output growth, %
+p:\ 1.0,\ 1.4,\ 2.1,\ 2.5 @@ output per worker, %
+\htmlClass{new}{\text{slope} = \tfrac{2.6}{5} = 0.52} @@ half of extra growth is per worker
+  </pre>
+  <p data-pid="b8b243">Growth-line technique: <b>write a rule linking levels as a product of powers, take logs and step through time, and it becomes a line between growth rates; so growth is capped at export growth over the flinch of imports with income, and the growth of output per worker, fitted on the growth of output, has a slope that says how much faster growth raises each worker’s output.</b> Both are fitted lines and hold only while the conditions behind them hold.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·econ4.7.1</span><span class="ph understand">understand</span>How does a rule between levels become a line between growth rates, and what caps a country’s growth when it must pay for its imports with its exports?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31econ48">
+  <h2 class="sthead"><span class="stno">31econ48</span>Growth Blind to Size</h2>
+  <p data-pid="6ba95e">Jean watches workshops grow. Each year each workshop’s size is multiplied by 1.2 or by 0.9, each with chance ½, whatever its size. So the log of its size is a sum of independent steps, and by 30j3 the logs spread into a bell.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one year, then twenty-five">
+\ln 1.2 = 0.182,\ \ \ln 0.9 = -0.105 @@ 
+\text{mean step } 0.0385,\ \text{spread } 0.0207 @@ 30g2
+25\text{ years: mean } 0.96,\ \text{width } 0.72 @@ spreads add (30g3)
+\htmlClass{new}{\text{typical } e^{0.96} = 2.6 < 1.05^{25} = 3.4} @@ middle against average
+  </pre>
+  <p data-pid="a17981">The middle workshop grows 2.6 times, but the average grows 1.05 a year, 3.4 times, pulled up by the few lucky ones. Sizes come out lopsided: many small, a long tail of large, with a bell in their logs. To test the rule, fit each workshop’s growth on its starting log size: a slope near 0 says growth is blind to size.</p>
+  <p data-pid="3a4a2c">Size-blind technique: <b>if each unit grows by a random factor whose chances do not depend on its size, its log size is a sum of independent steps, so log sizes spread into a bell whose width grows like the root of time, and the fitted slope of growth on log size is 0.</b> A falling slope says small units grow faster; a lopsided spread alone does not prove the rule.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·econ4.8.1</span><span class="ph understand">understand</span>Why does growth that ignores size make sizes spread into a bell in their logs, and how would a fitted line test whether growth ignores size?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31econ49">
+  <h2 class="sthead"><span class="stno">31econ49</span>Moves to Watch Out For</h2>
+  <p data-pid="63d88d">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{line through the price cloud} = \text{demand}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; both curves moved; only a shifter of supply traces demand (31econ42)
+\text{poor grow faster, so the gap shrinks}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; luck can keep the spread from shrinking; check it separately (31econ45)
+\text{add a twin bus, the car keeps its ratio}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the plain share rule takes share from the car; nest the twins (31econ43)
+\text{average sale price} = \text{price index}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; which houses sold changed too; use houses sold twice (31econ44)
+\text{slope of child on parent} = r\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the slope is r times the ratio of the widths (31econ46)
+\text{lopsided sizes prove growth is size-blind}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; test it by the slope of growth on log size (31econ48)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·econ4.9.1</span><span class="ph understand">understand</span>Which move above reads a line through a cloud of market points as one curve, and what would trace the curve instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">31·econ4.10.1</span><span class="tagq">do</span>Take logs of the trade, sizes and distances of a handful of pairs of places, fit the pull line, and read its distance slope as a flinch.</div>
+  <div class="chq"><span class="chid">31·econ4.10.2</span><span class="tagq">make</span>Make a small set of items each sold twice over three periods and build the index from them by least squares.</div>
+  <div class="chq"><span class="chid">31·econ4.10.3</span><span class="tagq">converse</span>A shifter that moves only supply traces demand. Decide whether a shifter that moves both curves can still trace one of them, and say what more would be needed.</div>
+  <div class="chq"><span class="chid">31·econ4.10.4</span><span class="tagq">edge</span>In a nest, let the nest’s power fall toward zero and rise to one. Say what happens to the shares of an option outside the nest at each end.</div>
+  <div class="chq"><span class="chid">31·econ4.10.5</span><span class="tagq">open</span>Whether poor regions catch up in general, and why some groups settle at lower levels, is not settled. Say what records you would collect, and what fitted lines you would compare, to tell catching up from drift back toward the mean.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r31econ3.html">← 31·econ3 · did the policy cause the change?</a><a href="r31econ5.html">31·econ5 · can a contract make someone try hard when you cannot watch? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="839ef9">The pull line is the <b>gravity model of trade</b>, and the border column a <b>dummy variable</b>. The cloud problem is <b>simultaneity</b> or the <b>identification problem</b> of a <b>simultaneous equations model</b>; a shifter is an <b>instrumental variable</b>, and the ratio of its two effects the <b>Wald estimator</b>. Shares from exponentials of worths are the <b>multinomial logit</b> model; the twin bus is the <b>red bus, blue bus</b> problem of <b>independence of irrelevant alternatives</b>, the nest is <b>nested logit</b>, its power the <b>dissimilarity</b> or <b>log-sum</b> parameter, and part-worths come from <b>conjoint analysis</b>. The twice-sold index is the <b>repeat-sales</b> method of a <b>house price index</b>. Catching up by slope is <b>beta convergence</b>, by spread <b>sigma convergence</b>, groups with their own levels are <b>convergence clubs</b>, and reading drift back as catching up is <b>Galton’s fallacy</b>. The table is a <b>mobility table</b> or <b>transition matrix</b> of <b>social mobility</b>, and the kept share the <b>intergenerational income elasticity</b>. Growth capped by exports is <b>Thirlwall’s law</b>, the per-worker line <b>Verdoorn’s law</b>, and size-blind growth <b>Gibrat’s law</b>, giving a <b>log-normal</b> spread.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="78d492">Jan Tinbergen fitted the gravity model of trade in 1962. Elmer Working showed in 1927 why a price cloud traces neither curve, Philip Wright used shifters in 1928, and Trygve Haavelmo set out simultaneous equations in 1943. Daniel McFadden built the multinomial logit for travel choice in the 1970s, and the red bus, blue bus problem was put by Gérard Debreu in 1960; nested logit grew from work by Moshe Ben-Akiva and others in the 1970s, and Paul Green and V. Srinivasan set out conjoint analysis in marketing in 1978. Martin Bailey, Richard Muth and Hugh Nourse proposed the repeat-sales index in 1963, and Karl Case and Robert Shiller extended it in 1987. Robert Barro and Xavier Sala-i-Martin fitted beta and sigma convergence around 1991 to 1992; Danny Quah described Galton’s fallacy in growth in 1993, and William Baumol and Quah wrote of convergence clubs. Gary Solon and Miles Corak measured the income elasticity between generations in the 1990s and 2000s. Anthony Thirlwall stated his law in 1979, Petrus Verdoorn his in 1949, and Robert Gibrat his in 1931.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>31·nav3 · How Does Satellite Positioning Get to the Centimetre?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r31nav2.html">← 31·nav2 how do you find where you are by matching a picture?</a><a href="r31nav4.html">next: 31·nav4 how does sound map the sea? →</a></p>
+  <div class="tags"><span class="tag vcls">radio and satellite navigation</span><span class="tag nav">31·nav3 · navigation</span></div>
+  <h1>How Does Satellite Positioning Get to the Centimetre?</h1>
+  <p data-pid="b9b5d5">How does satellite positioning get to the centimetre? 27nav fixed a place from four ranges to a few metres. Three ideas take it further. Errors that two receivers share cancel in a difference between them; the radio wave itself is counted, about 19 cm a wave, once the whole number of waves is found; and the misfits of a least-squares fix show when one signal is lying. This page corrects a receiver from a base on a known mark, weighs the electrons in the upper air from two frequencies, searches the whole wave counts, catches a faulty satellite, reaches centimetres with one receiver, and turns the same signals round to measure the air’s warmth and the sea’s height.</p>
+  <p class="gesture" data-pid="a2ecbe">An error is either shared, so a difference cancels it; known in form, so a second reading measures it; or left over, so it is fitted as one more unknown. Whole numbers are found as the nearest grid point in the size set by the readings’ spread, and a fix is trusted only when its misfits are no larger than chance allows.</p>
+</header>
+
+<section class="class step" data-step="31nav31">
+  <h2 class="sthead"><span class="stno">31nav31</span>A Base on a Known Mark</h2>
+  <p data-pid="73d9b2">Joy sets a receiver on a surveyed mark at the harbour. She knows its place, and the satellites broadcast theirs, so she knows each true range. Each measured range is longer or shorter by that satellite’s clock and orbit error and the air’s delay, which a receiver nearby suffers almost equally. She broadcasts the difference for each satellite, and a survey boat a few kilometres off subtracts it from its own.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s corrections, in m">
+\text{measured} - \text{true}:\ {+4.2},\ {-1.7},\ {+2.9},\ {+0.8} @@ four satellites
+\text{boat: its range} - \text{correction} @@ satellite by satellite
+\text{Joy’s own clock: the same in all four} @@ 
+\htmlClass{new}{\text{absorbed by the boat’s clock unknown}} @@ 27nav3
+  </pre>
+  <p data-pid="66c7a6">The corrections grow stale in seconds and differ more the farther the boat goes, as the air above it differs. To cover a continent, the error is split by kind. A satellite’s clock and orbit errors are the same everywhere, so they are sent as numbers per satellite. The upper air’s delay changes from place to place, so it is sent as a grid of upright delays, every few degrees of latitude and longitude, read between grid points where each signal pierces the layer, and slanted by the path’s angle. The grid’s values are fitted, by weighted least squares (31m3), to the delays measured by many base stations; geostationary satellites broadcast the lot, with a bound on each value and a flag that says “do not use”.</p>
+  <p data-pid="4c3f96">Base-mark technique: <b>a receiver on a surveyed mark knows each satellite’s true range, so its measured range less the true range is that satellite’s shared error; a nearby receiver subtracts it, and its own clock unknown takes up the base’s clock; over a wide area the error is split into parts per satellite, the same everywhere, and a grid of upper-air delays fitted from many stations and read between grid points.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·nav3.1.1</span><span class="ph understand">understand</span>Why can a receiver on a known mark correct a nearby receiver, and why does a wide-area service send its corrections split by kind?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31nav32">
+  <h2 class="sthead"><span class="stno">31nav32</span>Two Frequencies Weigh the Electrons</h2>
+  <p data-pid="60b467">The upper air holds free electrons, and they delay the coded signal by an amount in proportion to their number along the path over the frequency squared (27nav6). 27nav6 measured twice to cancel that delay. Sarah, a researcher on the upper air, keeps it instead: it counts the electrons. From here on, the electron count of a path is the number of free electrons in a column one square metre across along it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one satellite, two frequencies">
+P_1 = \rho + I_1,\ \ P_2 = \rho + \gamma I_1 @@ ranges at the two
+\gamma = (1575.42 \div 1227.60)^2 \approx 1.647 @@ 
+I_1 = \tfrac{P_2 - P_1}{\gamma - 1} = \tfrac{3.25}{0.647} \approx 5.02 \text{ m} @@ the delay itself
+I_1 = \tfrac{40.3\,T}{f_1^2} \Rightarrow T \approx 3.09 \times 10^{17} @@ electrons per m²
+\htmlClass{new}{\rho = \tfrac{\gamma P_1 - P_2}{\gamma - 1}} @@ the delay-free range of 27nav6
+  </pre>
+  <p data-pid="ed77a9">The wave itself runs early by the same amount the code runs late, so the two carriers’ phases give the same difference much more finely, though with an unknown whole number of waves; the fine difference is slid to agree on average with the coarse one. Each receiver’s and satellite’s hardware delays one frequency a little more than the other, and these are calibrated out. Divide each path’s count by its slant to get the upright count, and many receivers map it over the globe.</p>
+  <p data-pid="9b8018">Electron-count technique: <b>the upper air delays a signal by 40.3 times the electron count over the frequency squared, so the difference between the ranges at two frequencies is a known multiple of the delay: divide it by γ − 1 for the delay at the first frequency, and multiply by its frequency squared over 40.3 for the count; the fine phase difference, slid to agree with the coarse code difference, sharpens it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·nav3.2.1</span><span class="ph understand">understand</span>How does the difference between ranges at two frequencies give the upper-air delay itself and the count of electrons along the path?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31nav33">
+  <h2 class="sthead"><span class="stno">31nav33</span>Searching the Whole Wave Counts</h2>
+  <p data-pid="a60cd1">21meas65 counted waves between two receivers by double differences, and found the whole number of waves as the satellites moved over an hour. Randy’s surveying pole must fix in seconds. A least-squares fix (31m) of the double differences gives the place and the wave counts as real numbers, with a spread grid that says how they err together.</p>
+  <p data-pid="f81d70">Rounding each count alone ignores that the errors lean together. The size that matters is the one the spread grid sets: d ᵀWd, with W the spread grid undone, a product’s grid (31a6). From here on, the whole-number fix is the grid of whole numbers nearest the real counts in that size.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two counts, size d ᵀWd">
+\hat N = (3.3,\ -1.6),\ \ W = \begin{pmatrix} 5 & 4 \\ 4 & 5 \end{pmatrix} @@ the float fix
+\text{rounded } (3, -2):\ 2.21 @@ not the nearest
+(3, -1):\ 0.81,\ \ (4, -2):\ 1.01 @@ the two nearest
+\htmlClass{new}{1.01 \div 0.81 \approx 1.25:\ \text{too close; wait}} @@ the ratio check
+  </pre>
+  <p data-pid="839cb3">A search over a box of whole numbers is long when the counts lean hard together. Changing to whole-number mixtures of the counts, by a grid of whole numbers whose undoing is also whole, can make the spread grid nearly upright, and the search short. The difference of the two carriers helps first: its wave is c over the difference of the frequencies, about 0.86 m, the beat unit of 26nav45 for a one-way signal, and its count is fixed first because it is four and a half times the wave.</p>
+  <p data-pid="08a945">Whole-count technique: <b>solve the double differences by least squares for the place and real wave counts, then take as the whole counts the grid point nearest them in the size set by their spread grid, not each count rounded alone; accept it only when the second nearest is several times as far, and fix the count of the two carriers’ difference, with its long wave, first.</b> Once fixed, the counts are kept as long as no signal is lost, and every reading is then a range to millimetres.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·nav3.3.1</span><span class="ph understand">understand</span>Why is rounding each real wave count to the nearest whole number not the right fix, and what check decides whether a whole-number fix can be trusted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31nav34">
+  <h2 class="sthead"><span class="stno">31nav34</span>Misfits Catch a Faulty Satellite</h2>
+  <p data-pid="4f6498">Joy flies a light aircraft down an approach guided by satellites. A satellite whose clock has jumped would lead her off with no warning, unless the receiver checks itself. With n satellites and four unknowns, the least-squares fix (30nav6) leaves misfits: the miss of the readings from the space the four columns reach, which leaves n − 4 directions free (31b2).</p>
+  <p data-pid="f96b23">If every reading errs by an independent bell of spread σ, the sum of squared misfits over σ² is a sum of n − 4 squared standard bells, the sum whose table 30s4’s cells test uses. With six satellites there are two, and the chance that the sum passes x is e^(−x/2), a wait that forgets (30m2). Set the level that a fault-free sum passes once in a hundred thousand.</p>
+  <pre class="lines" data-k="ember" data-label="this page: six satellites, σ = 1 m">
+e^{-x/2} = 10^{-5} \Rightarrow x = 10 \ln 10 \approx 23.0 @@ the alarm level
+\textstyle\sum e_k^2 \div \sigma^2 = 35.8 > 23.0 @@ alarm
+\text{leave out each in turn: refit with five} @@ one free direction each
+\htmlClass{new}{\text{without the sixth: } 0.9;\ \text{others still large}} @@ the sixth is faulty
+  </pre>
+  <p data-pid="cdcf77">Five satellites leave one free direction: enough to see that something is wrong, not which. Six leave two: enough to leave each out in turn and find the one whose absence makes the misfits small. A fault that points along the space the four columns reach leaves no misfit at all, and a satellite whose column the others nearly repeat can hide a large one. So the receiver also works out the largest place error a fault could cause unseen, and warns when that passes the limit the approach allows.</p>
+  <p data-pid="aafebc">Misfit-check technique: <b>with more satellites than unknowns, add the squared misfits of the least-squares fix over the reading spread; with no fault the sum behaves as a sum of n − 4 squared standard bells, so a sum above the level it passes only once in a chosen many signals a fault; with one more satellite, refit leaving each out in turn, and the one whose absence makes the misfits small is the faulty one.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·nav3.4.1</span><span class="ph understand">understand</span>Why do the misfits of a least-squares fix show a faulty signal, how many spare satellites does it take to find which one, and what kind of fault can hide?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31nav35">
+  <h2 class="sthead"><span class="stno">31nav35</span>One Receiver to the Centimetre</h2>
+  <p data-pid="c85e10">Sarah’s receiver rides a buoy far out at sea, too far from any base. A worldwide network of stations works out each satellite’s orbit and clock far better than the satellites broadcast them, and publishes them, some a day later and some within seconds. With those in hand, each remaining error is either removed by its own technique or added as one more unknown.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>error</th><th>size, roughly</th><th>how it is handled</th></tr>
+    <tr><th>orbit</th><td>about 1 m broadcast</td><td>published orbits, a few cm</td></tr>
+    <tr><th>satellite clock</th><td>about 1 to 2 m</td><td>published clocks, a few cm</td></tr>
+    <tr><th>upper air</th><td>up to tens of m</td><td>two frequencies (31nav32), mm</td></tr>
+    <tr><th>lower air, dry</th><td>about 2.3 m upright</td><td>model from pressure, mm</td></tr>
+    <tr><th>lower air, wet</th><td>up to about 0.4 m upright</td><td>an unknown, slanted</td></tr>
+    <tr><th>earth tides</th><td>up to about 0.3 m</td><td>model</td></tr>
+    <tr><th>wave counts</th><td>whole waves</td><td>unknowns, settle in time</td></tr>
+  </table></div>
+  <p data-pid="8d78d1">The wet air’s delay is one more unknown, the upright delay Z, and a path at height angle e meets about Z over sin e of it. Each wave count is a further unknown, kept as a real number since there is no second receiver to difference against. The fix uses many minutes of readings: as the satellites move, the slants change, and the unknowns pull apart. Independent errors add by their squares (30g3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: what is left">
+\text{wet delay along a path} \approx Z \div \sin e @@ twice Z at 30°
+\sqrt{2.5^2 + 3^2 + 1^2 + 1^2} \approx 4.2 \text{ cm} @@ orbit, clock, two small ones
+\htmlClass{new}{\text{many readings, half an hour: a few cm}} @@ the place settles
+  </pre>
+  <p data-pid="9a4b16">Lone-receiver technique: <b>with published precise orbits and clocks, one two-frequency receiver removes the upper air by its two frequencies, models the dry air, the tides and the antenna, and solves for the wet air’s upright delay and the wave counts as extra unknowns, so its place settles to centimetres over tens of minutes as the satellites move.</b> A base and its difference do the same in seconds, but only near the base.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·nav3.5.1</span><span class="ph understand">understand</span>How does a single receiver with no base reach centimetres, and why does it take many minutes of readings to do it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31nav36">
+  <h2 class="sthead"><span class="stno">31nav36</span>Bending as a Satellite Sets</h2>
+  <p data-pid="cb30a8">Randy’s weather satellite flies low and listens to a navigation satellite as it sets behind the earth. The signal skims through ever deeper air, and the air bends it, as it lifts starlight (21phys310). The bend changes the pitch it arrives at beyond what the two craft’s known motions give (26nav3), and from that extra shift the bending angle is read at each height the path skims.</p>
+  <p data-pid="89cca3">Treat the air as shells. A spread of bending angles from the top down is undone into the bending power of each shell by a quoted formula of rung 28’s integrals. From here on, the bending number is a million times the bending power less 1: in dry air it is 77.6 times the pressure over the temperature, pressure in hectopascals. The bending number gives the density, the weight of the air above gives the pressure, and the two give the temperature.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one setting at 10 km">
+\ln n(a) = \tfrac{1}{\pi}\int_a^\infty \tfrac{\alpha(x)}{\sqrt{x^2 - a^2}}\,dx @@ shells undone, quoted
+N = 10^6\,(n - 1) = 77.6\,\tfrac{p}{T} @@ dry air
+N \approx 93,\ \ p \approx 265 \text{ hPa} @@ at 10 km
+\htmlClass{new}{T = 77.6 \times 265 \div 93 \approx 221 \text{ K}} @@ about −52 °C
+  </pre>
+  <p data-pid="308e75">Setting-signal technique: <b>time a navigation signal’s pitch as its path sinks through the air behind the earth, take off the two craft’s motions to read the bending angle at each height, undo the angles shell by shell into the air’s bending power, and turn that into density, pressure and temperature by the dry-air rule and the weight of the air above.</b> It rests on timing, so it needs no calibration and does not drift; low down, water vapour adds its own term and a model must share it out. Hundreds of settings a day spread over the globe.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·nav3.6.1</span><span class="ph understand">understand</span>How does the bending of a setting signal give the temperature of the air at each height, and why does the method need no calibration?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31nav37">
+  <h2 class="sthead"><span class="stno">31nav37</span>The Sea’s Height From a Reflected Signal</h2>
+  <p data-pid="2ecbb3">Mike’s antenna stands on a harbour wall and hears each satellite twice: straight, and bounced off the sea below. The bounced path is longer by 2h sin e, with h the antenna’s height above the water and e the satellite’s height angle, as in 18nav63’s echo. The two add in step and out of step as e changes, so the received strength ripples.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one satellite rising, λ = 0.1903 m">
+\text{extra path} = 2h \sin e @@ 
+\text{one ripple each time } 2h \sin e \text{ grows by } \lambda @@ 
+\sin e:\ 0.1 \to 0.3,\ \ 21 \text{ ripples} @@ counted
+2h \times 0.2 = 21 \times 0.1903 @@ 
+\htmlClass{new}{h \approx 9.99 \text{ m}} @@ antenna above the water
+  </pre>
+  <p data-pid="eb87e2">The antenna’s own height is surveyed, so the sea’s height is that less h, and each satellite pass adds a reading: the antenna is a tide gauge that never touches the water. From orbit the same idea works over open sea: the delay between direct and reflected signals gives the sea’s height, and the spreading of the reflected signal shows how rough the sea is, and so the wind.</p>
+  <p data-pid="54ba57">Reflected-signal technique: <b>a reflected signal travels 2h sin e farther than the direct one, so count the ripples in received strength as the satellite’s height angle changes, one for each wavelength the extra path grows, and h is the wavelength times the ripples over twice the change in sin e; from orbit, the delay of the reflection gives the surface’s height and its spreading the roughness.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·nav3.7.1</span><span class="ph understand">understand</span>How do ripples in the strength of a satellite signal give the height of an antenna above a reflecting surface?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31nav38">
+  <h2 class="sthead"><span class="stno">31nav38</span>Moves to Watch Out For</h2>
+  <p data-pid="9dd9b1">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the base’s own clock spoils every correction}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it is the same in all of them, and the rover’s clock unknown takes it up (31nav31)
+\text{two frequencies cancel the upper air, so its size is lost}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the difference of the two ranges gives the delay itself (31nav32)
+(3.3,\ -1.6) \to (3,\ -2)\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; counts that lean together need the nearest grid point in the spread’s size (31nav33)
+\text{the misfits are small, so every satellite is honest}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a fault along the space the columns reach leaves no misfit (31nav34)
+\text{one receiver can never beat a metre}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; precise orbits and clocks and extra unknowns reach centimetres, at the cost of time to settle (31nav35)
+\text{the pitch shift is all the craft’s motion}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; what is left after the known motions is the bend (31nav36)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·nav3.8.1</span><span class="ph understand">understand</span>Which move above treats an error as lost when a second reading would have measured it, and which treats a small misfit as proof of honesty?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">31·nav3.9.1</span><span class="tagq">do</span>Given ranges to one satellite at two frequencies, find the upper-air delay at each frequency, the delay-free range, and the electron count along the path.</div>
+  <div class="chq"><span class="chid">31·nav3.9.2</span><span class="tagq">make</span>Make a pair of real wave counts and a spread grid that leans of your own, find the nearest whole-number pair in the spread’s size, and show that rounding each count alone gives a different pair.</div>
+  <div class="chq"><span class="chid">31·nav3.9.3</span><span class="tagq">converse</span>A large sum of squared misfits signals a fault. Say whether a small sum proves there is none, and describe a fault that a small sum would not reveal.</div>
+  <div class="chq"><span class="chid">31·nav3.9.4</span><span class="tagq">edge</span>Say what happens to a reflected-signal height when the satellite is high overhead, and why the ripples are counted with the satellite low.</div>
+  <div class="chq"><span class="chid">31·nav3.9.5</span><span class="tagq">open</span>How far apart may a base and a rover be before shared errors stop cancelling well enough to fix the whole wave counts quickly? Say what you would measure to decide for a given sky.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r31nav2.html">← 31·nav2 · how do you find where you are by matching a picture?</a><a href="r31nav4.html">31·nav4 · how does sound map the sea? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="9fcb67">Correcting from a base is <b>differential GPS</b> (DGPS), the base a <b>reference station</b>; the wide-area service is a <b>satellite-based augmentation system</b> (SBAS), such as <b>WAAS</b> or <b>EGNOS</b>, its grid points <b>ionospheric grid points</b> and where a signal crosses the layer its <b>pierce point</b>. The upper air is the <b>ionosphere</b>, the electron count its <b>total electron content</b> (TEC), in units of 10¹⁶ electrons a square metre; the delay-free range is the <b>ionosphere-free combination</b> and the difference the <b>geometry-free combination</b>, the code late and the phase early by the same amount the <b>code-carrier divergence</b>, and sliding the phase onto the code <b>levelling</b>; the hardware delays are <b>differential code biases</b>. Counting waves at speed is <b>real-time kinematic positioning</b> (RTK); the real counts are the <b>float solution</b>, the whole ones the <b>fixed solution</b>, finding them <b>integer ambiguity resolution</b> by <b>integer least squares</b>, the change of counts the <b>LAMBDA method</b>, the check the <b>ratio test</b>, and the difference of carriers the <b>wide lane</b>. The misfit check is <b>receiver autonomous integrity monitoring</b> (RAIM), finding the faulty one <b>fault detection and exclusion</b>, the largest unseen error the <b>protection level</b> and its limit the <b>alert limit</b>. One receiver to centimetres is <b>precise point positioning</b> (PPP); the published orbits and clocks are <b>precise ephemerides</b>, the wet air’s upright delay the <b>zenith wet delay</b>, and its slant rule a <b>mapping function</b>. Sounding the air by a setting signal is <b>radio occultation</b>, its angle the <b>bending angle</b>, its skim height the <b>impact parameter</b>, the shell undoing the <b>Abel inversion</b>, and the bending number <b>refractivity</b>. Reflected signals are <b>GNSS reflectometry</b>, and the ripple count <b>GNSS interferometric reflectometry</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="2a4732">Base-station corrections came into survey and coastal use in the 1980s and 1990s; the American wide-area service entered use in 2003 and the European one in 2009 (not yet revisited). Peter Teunissen published the LAMBDA method in 1993. Integrity checks by misfits were developed for aircraft in the late 1980s (not yet revisited). James Zumberge and colleagues at the Jet Propulsion Laboratory published precise point positioning in 1997. Mariner 4 sounded the air of Mars by its own setting signal in 1965; the GPS/MET experiment of 1995 did it for the earth, and the COSMIC satellites from 2006 made it routine. Manuel Martín-Neira proposed sea height from reflected navigation signals in 1993, and Kristine Larson and colleagues made the ground antenna a tide gauge in the 2010s (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

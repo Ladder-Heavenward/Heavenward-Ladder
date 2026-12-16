@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>31·comp7 · Where Should a Machine Draw the Line?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r31comp6.html">← 31·comp6 how does a machine find groups no one labelled?</a><a href="r31comp8.html">next: 31·comp8 how does a machine match one photo to another? →</a></p>
+  <div class="tags"><span class="tag vcls">machine learning and AI</span><span class="tag comp">31·comp7 · computing</span></div>
+  <h1>Where Should a Machine Draw the Line?</h1>
+  <p data-pid="8aeef7">Where should a machine draw the line? A flat cut through labelled points is the simplest sorter there is, and the oldest question about it is which labellings it can make at all. Counting them shows why lifting points into more readings helps. Among all cuts that sort the points, the one with the widest empty margin on both sides is chosen by 28g’s prices, and it depends on the points only through their products (31a). Swap the product for another, and the same method bends the cut, learns a distance in which neighbours agree, or ranks pages from pairs of judgements. Last, a share between nothing and all is fitted by a curve whose scatter narrows near the ends, as the bell’s does not.</p>
+  <p class="gesture" data-pid="b8591a">Count first: how many labellings can a cut make? Then choose among the cuts that work the one that leaves most room. Everything the choice needs is a table of products, so change the product and the same choice draws a curve, stretches a ruler or orders a list.</p>
+</header>
+
+<section class="class step" data-step="31comp71">
+  <h2 class="sthead"><span class="stno">31comp71</span>How Many Labellings a Flat Cut Can Make</h2>
+  <p data-pid="d167f7">Joy’s hall lamp has two switches, one at each end, wired so that the lamp is lit when exactly one switch is up. Write each setting as a point with two readings, 0 or 1. The lit points are (0, 1) and (1, 0); the dark ones (0, 0) and (1, 1). No straight line puts both lit points on one side and both dark points on the other.</p>
+  <p data-pid="143576">From here on, a <i>flat cut</i> in d readings is the set where w · x + b = 0, labelling each point by the side it falls on. Adding a reading that is always 1 turns b into one more weight, so cuts with an offset in d − 1 readings are cuts through 0 in d. For N points in general position, the count C(N, d) of labellings cuts through 0 can make grows by a simple step: a labelling of N points either can be cut by a plane through the new point, giving it both labels, or cannot, giving it one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: counting cuttable labellings">
+C(N + 1, d) = C(N, d) + C(N, d - 1) @@ the step
+C(N, d) = 2\textstyle\sum_{k=0}^{d-1}\binom{N-1}{k} @@ solves it, with C(1, d) = 2
+\text{lines in the plane, } d = 3:\ N^2 - N + 2 @@ 
+N = 4:\ 14 \text{ of } 16 @@ the two missing: the lamp’s
+\htmlClass{new}{N = 2d = 6:\ 32 \text{ of } 64} @@ exactly half
+  </pre>
+  <p data-pid="120331">Below N = 2d nearly every labelling can be cut; above it almost none can. So lifting each point into many more readings, such as products of its readings, moves the points below the jump: a labelling hopeless in the plane becomes a flat cut in the lifted space.</p>
+  <p data-pid="34d650">Cut-count technique: <b>of the 2ᴺ labellings of N points in general position in d readings, flat cuts through 0 make exactly C(N, d) = 2 Σ_{k<d} binom(N − 1, k); every labelling while N ≤ d, exactly half at N = 2d, and a vanishing share beyond; so lifting points into more readings makes a cut far more likely to exist.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp7.1.1</span><span class="ph understand">understand</span>Why does the share of labellings a flat cut can make fall from nearly all to nearly none as the points outnumber twice the readings?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp72">
+  <h2 class="sthead"><span class="stno">31comp72</span>The Widest Gap</h2>
+  <p data-pid="5564a2">Mike sorts tomatoes by two readings, colour and softness. Ripe ones read (3, 2), (4, 4) and (5, 1); unripe ones (0, 0), (1, 2) and (0, 3). Many lines sort them. He wants the one with the widest empty strip on both sides, so a new tomato near the border is least likely to fall on the wrong side.</p>
+  <p data-pid="ff988e">Label ripe +1 and unripe −1. Scale w and b so that the nearest points satisfy y(w · x + b) = 1. The strip between w · x + b = ±1 has width 2/|w| (18c4), so the widest strip makes |w|² least under the conditions y(w · x + b) ≥ 1, conditions that are inequalities (30eng4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the prices of the conditions">
+w = \textstyle\sum_i \alpha_i y_i x_i,\ \ \sum_i \alpha_i y_i = 0 @@ the prices, α ≥ 0 (28g2, 28h2)
+\alpha_i > 0 \text{ only where } y_i(w \cdot x_i + b) = 1 @@ only the points on the strip’s edge
+w = \tfrac12(3, 2) - \tfrac12(1, 2) = (1, 0) @@ α = ½ at (3, 2) and (1, 2)
+\htmlClass{new}{x_1 = 2,\ \text{strip width } 2} @@ b = −2, from 3 + b = 1
+  </pre>
+  <p data-pid="99b5f5">From here on, the points with a price above 0 are the <i>edge points</i>: here (3, 2) and (1, 2). The others could move anywhere outside the strip and the line would not change. The line is also halfway across the shortest bridge between the two fences of 21comp21 drawn round each kind (31b1). When no line sorts every point, each point may cross its edge by ξ at a charge c ξ, and c sets the trade.</p>
+  <p data-pid="90e099">Widest-gap technique: <b>among flat cuts that sort labelled points, take the one making |w|² least with y(w · x + b) ≥ 1 for every point; then w = Σ αᵢyᵢxᵢ with prices αᵢ ≥ 0 above 0 only for the edge points, so the cut depends on the edge points alone and on the data only through products xᵢ · xⱼ; with overlap, allow crossings at a charge.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp7.2.1</span><span class="ph understand">understand</span>Why does the widest cut depend only on the points at the edge of its strip, and how does the strip width come from the size of w?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp73">
+  <h2 class="sthead"><span class="stno">31comp73</span>Bending the Cut by Swapping the Product</h2>
+  <p data-pid="32bb34">Randy’s fern thrives when the soil is neither too dry nor too wet. On a scale centred on the best wetness, it thrived at −1, 0 and 1 and failed at −3 and 3. No single cut on the line separates them. Lift each reading x to (x, x²): the failures sit at x² = 9, the thriving at 0 and 1, and the cut x² = 5 sorts them.</p>
+  <p data-pid="45d382">The widest gap needs only products. The product of two lifted readings is xy + x²y², worked out from x and y without ever forming the lift. From here on, a <i>product swap</i> is a function k(x, y) used in place of x · y. In two readings, one swap is the product of a lift into six readings:</p>
+  <pre class="lines" data-k="ember" data-label="this page: a swap that is a lifted product">
+(1 + x \cdot y)^2 = 1 + 2x_1y_1 + 2x_2y_2 @@ 
+\quad + x_1^2y_1^2 + x_2^2y_2^2 + 2x_1x_2\,y_1y_2 @@ 
+\htmlClass{new}{= \phi(x) \cdot \phi(y)} @@ φ: (1, √2x₁, √2x₂, x₁², x₂², √2x₁x₂)
+  </pre>
+  <p data-pid="1d447c">The bell swap e^(−|x − y|²/2s²) is the product of a lift into endlessly many readings, a space of the kind 31h1 built. A function k is a lifted product exactly when, for every list of points, the grid of values k(xᵢ, xⱼ) is symmetric and never negative (31e3), so the widest-gap working still has one best answer.</p>
+  <p data-pid="f96acf">Product-swap technique: <b>run the widest gap with k(xᵢ, xⱼ) in place of xᵢ · xⱼ and label a new x by the sign of Σ αᵢyᵢ k(xᵢ, x) + b; when every grid of k values is symmetric and never negative, this is a flat cut in a lifted space, bent when seen in the readings, found without forming the lift.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp7.3.1</span><span class="ph understand">understand</span>How can the products of lifted points be found without lifting them, and what must a swapped product satisfy?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp74">
+  <h2 class="sthead"><span class="stno">31comp74</span>Stretching the Ruler So Neighbours Agree</h2>
+  <p data-pid="d17dd9">Sarah sorts recorded bird songs of two kinds by two readings: how far the pitch slides, and how loud the song is. Loudness mostly says how near the bird was. One song of kind A reads (0, 0); another of kind A reads (0, 3); a song of kind B reads (1, 0). In plain distance the B song is nearer, and the nearest vote (31comp51) errs.</p>
+  <p data-pid="d86144">She stretches the readings by a grid L, so distance becomes |L(x − y)|², a quadratic form with grid M = LᵀL, never negative (31e6). From here on, the A song’s <i>target</i> is its same-kind neighbour, and an <i>intruder</i> is an other-kind song not at least one unit of squared distance farther than the target.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the stretched ruler">
+\text{plain}: d^2(\text{target}) = 9,\ d^2(\text{B}) = 1 @@ B intrudes
+L = \begin{pmatrix}2 & 0\\ 0 & \tfrac13\end{pmatrix}:\ (0, 3) \to (0, 1),\ (1, 0) \to (2, 0) @@ 
+d^2(\text{target}) = 1,\ d^2(\text{B}) = 4 @@ 
+\htmlClass{new}{4 \ge 1 + 1} @@ B pushed out with a unit to spare
+  </pre>
+  <p data-pid="31a91d">Over many points, the charge to make least is the sum of target distances plus, for each intruder, how far it falls short of a unit beyond the target. The charge is a bowl in M (28h1), so downhill steps (28q1) find its bottom; after each, any stretch of M below 0 is set to 0 along its axis (31d3).</p>
+  <p data-pid="36625c">Stretched-ruler technique: <b>learn a never-negative grid M = LᵀL so that, in the distance (x − y)ᵀM(x − y), each point’s targets are near and every other-kind point lies at least one unit farther than its targets; make least the sum of target distances plus each intruder’s shortfall, by downhill steps that keep M never negative; then sort by nearest vote in the stretched ruler.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp7.4.1</span><span class="ph understand">understand</span>What does stretching the ruler aim to achieve for each point and its neighbours, and why must the stretching grid stay never negative?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp75">
+  <h2 class="sthead"><span class="stno">31comp75</span>Ranking From Pairs</h2>
+  <p data-pid="5d583c">Evita runs her library’s search box. Each book in a list has two readings: words of the search in its title, and times borrowed. Books 1, 2 and 3 read (1, 3), (3, 1) and (2, 4). Readers who skip a listed book and open one below it say that the lower book is better than the skipped one, and nothing more. From the clicks she has: 3 above 1, 3 above 2, 2 above 1.</p>
+  <p data-pid="cd1c36">She wants weights w so that the score w · x orders every judged pair. “3 above 1” says w · (x₃ − x₁) > 0: a difference of readings labelled +1. So she takes the widest gap through 0 for the differences.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the widest gap on differences">
+(1, 1),\ (-1, 3),\ (2, -2) @@ the three differences
+-a + 3b = 1,\ 2a - 2b = 1 @@ the two on the edge
+w = (\tfrac54, \tfrac34);\ (1, 1) \cdot w = 2 \ge 1 @@ 
+\htmlClass{new}{\text{scores } 3.5,\ 4.5,\ 5.5} @@ order 3, 2, 1
+  </pre>
+  <p data-pid="ea8b21">Pair-rank technique: <b>turn each judgement that one item should rank above another into the difference of their readings, labelled +1, and fit the widest gap through 0 to the differences; then score every item by w · x and sort by score; judgements from clicks compare a clicked item only with the items shown above it and skipped.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp7.5.1</span><span class="ph understand">understand</span>How does a judgement about a pair of items become a point for the widest gap, and what may a click be taken to say?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp76">
+  <h2 class="sthead"><span class="stno">31comp76</span>A Share Between Nothing and All</h2>
+  <p data-pid="50fdb2">Claire keeps bees and records, at the end of each season, the share of honey frames filled, against the weeks of flowering. Shares lie between 0 and 1, and near the top they bunch: a hive at 0.9 cannot scatter by 0.2 upward. A bell of fixed spread would put chance above 1 and get the spread wrong at both ends.</p>
+  <p data-pid="0d1370">So the average share μ is tied to the readings through the log odds (31stat4), and the scatter is a beta shape (30u2) with average μ and a sureness φ. From here on, φ is the <i>sureness</i>: the larger it is, the tighter the scatter round μ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: average and scatter, by weeks">
+\ln\tfrac{\mu}{1 - \mu} = -2 + 0.5x,\ \ \phi = 20 @@ the fitted curve
+\text{beta}(\mu\phi,\ (1 - \mu)\phi):\ \text{spread } \tfrac{\mu(1 - \mu)}{1 + \phi} @@ 30u2’s beta
+x = 4:\ \mu = 0.5,\ \text{width} \approx 0.11 @@ beta(10, 10)
+\htmlClass{new}{x = 8:\ \mu \approx 0.88,\ \text{width} \approx 0.07} @@ beta(17.6, 2.4): tighter near the top
+  </pre>
+  <p data-pid="4da32b">The numbers are found as the most likely (30r1), by downhill steps on the log of the beta likelihood (28q1). A share of exactly 0 or 1 has no beta chance; such records are squeezed slightly inward first, or given a separate yes-or-no model.</p>
+  <p data-pid="64be8d">Share-curve technique: <b>model a share between 0 and 1 by a beta scatter with average μ and sureness φ, so its spread is μ(1 − μ)/(1 + φ) and narrows near the ends, with the log odds of μ a straight function of the readings; fit all the numbers by most likelihood, and treat exact 0s and 1s apart.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp7.6.1</span><span class="ph understand">understand</span>Why does a fixed bell misfit shares near the ends, and how does the beta scatter’s spread change as the average share nears one end?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp77">
+  <h2 class="sthead"><span class="stno">31comp77</span>Moves to Watch Out For</h2>
+  <p data-pid="0c9d31">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{no line sorts them, so no flat cut will}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; lift the points into more readings: below twice the readings, most labellings cut (31comp71)
+\text{every point moves the widest line}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only the edge points have prices above 0 (31comp72)
+k(x, y) \text{ any function of two points}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; every grid of its values must be symmetric and never negative (31comp73)
+\text{a learned grid with a negative stretch}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; then some distance is below 0: set negative stretches to 0 (31comp74)
+\text{a clicked item beats every other item}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only those shown above it and skipped (31comp75)
+\text{shares fitted with a bell of one spread}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the spread must narrow near the ends: a beta scatter (31comp76)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp7.7.1</span><span class="ph understand">understand</span>Which move above lets any function of two points stand in for their product, and what must be checked first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">31·comp7.8.1</span><span class="tagq">do</span>Take a few labelled points in the plane that one line can sort, find the widest line by finding the edge points and their prices, and check that the prices of the two kinds balance.</div>
+  <div class="chq"><span class="chid">31·comp7.8.2</span><span class="tagq">make</span>Make a product swap for points on a line that is the product of a lift into three readings, and write the lift.</div>
+  <div class="chq"><span class="chid">31·comp7.8.3</span><span class="tagq">converse</span>A swapped product that is a lifted product gives symmetric, never-negative grids. Decide whether every function that is symmetric in its two points gives never-negative grids, and give a reason.</div>
+  <div class="chq"><span class="chid">31·comp7.8.4</span><span class="tagq">edge</span>Say what the count of cuttable labellings gives when the points are not in general position, as when several lie on one line in the plane.</div>
+  <div class="chq"><span class="chid">31·comp7.8.5</span><span class="tagq">open</span>A swapped product into endlessly many readings can sort any labelling of distinct points. Say what then stops the widest gap from simply memorising its examples, and how you would test it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r31comp6.html">← 31·comp6 · how does a machine find groups no one labelled?</a><a href="r31comp8.html">31·comp8 · how does a machine match one photo to another? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="1831c7">The count of cuttable labellings is <b>Cover’s function counting</b>, its jump at N = 2d the <b>capacity</b> of a flat cut, and general position the usual assumption; the lifted readings are a <b>feature space</b>. The widest gap is a <b>support vector machine</b> (SVM), its strip the <b>margin</b>, the edge points <b>support vectors</b>, the prices <b>Lagrange multipliers</b> of the <b>dual problem</b> under the <b>Karush-Kuhn-Tucker conditions</b>, and crossings at a charge the <b>soft margin</b> with <b>slack variables</b> and the <b>hinge loss</b>. The product swap is the <b>kernel trick</b>, k a <b>kernel</b>, (1 + x · y)² the <b>polynomial kernel</b>, the bell swap the <b>radial basis function kernel</b>, the never-negative grid the <b>Gram matrix</b>, and the condition <b>Mercer’s condition</b>. The stretched ruler is <b>large margin nearest neighbor</b> (LMNN), a case of <b>metric learning</b> with a learned <b>Mahalanobis distance</b>; targets are <b>target neighbours</b> and intruders <b>impostors</b>, and the bowl is a <b>semidefinite program</b>. Ranking from pairs is the <b>Ranking SVM</b>, a <b>pairwise</b> method of <b>learning to rank</b> from <b>clickthrough data</b>. The share curve is <b>beta regression</b> with a <b>logit link</b> and <b>precision parameter</b> φ.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="f09b40">Ludwig Schläfli counted the pieces into which flat cuts divide space in the 1850s, and Thomas Cover counted the labellings flat cuts can make in 1965. Vladimir Vapnik and Alexey Chervonenkis described the widest gap for sortable points in 1963. Mark Aizerman, Emmanuel Braverman and Lev Rozonoer used swapped products in 1964, and James Mercer gave the condition in 1909. Bernhard Boser, Isabelle Guyon and Vapnik joined the widest gap to product swaps in 1992, and Corinna Cortes and Vapnik added the soft margin in 1995. Kilian Weinberger, John Blitzer and Lawrence Saul gave large margin nearest neighbor in 2005. Ralf Herbrich, Thore Graepel and Klaus Obermayer ranked from pairs by the widest gap in 1999, and Thorsten Joachims trained it on search clicks in 2002. Silvia Ferrari and Francisco Cribari-Neto gave beta regression in 2004.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

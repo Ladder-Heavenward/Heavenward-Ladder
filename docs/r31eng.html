@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>31·eng · How Does a Computer Solve a Structure or Circuit?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r31elec.html">← 31·elec how do you pull a pattern out of noisy records?</a><a href="r31logic.html">next: 31·logic can you reason about change with only plus and minus? →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">31·eng · engineering</span></div>
+  <h1>How Does a Computer Solve a Structure or Circuit?</h1>
+  <p data-pid="2f4a3c">How does a computer solve a structure or circuit? No program finds the exact sag of a loaded beam or the exact voltages of a grid. It picks a few trial shapes, marches through time in steps, or guesses and corrects, and it cuts big problems into pieces it can afford. Rung 31’s products of functions and closest points make the first of these exact in its own way. This page fits trial shapes by making the miss stand at right angles to them, tests a new element on a patch whose answer is known, shrinks a stiffness grid by solving out the unloaded freedoms, solves a network piece by piece, steps a vibrating structure and a circuit through time, and iterates the voltages of a power grid until they settle.</p>
+  <p class="gesture" data-pid="dfdc9d">Turn the unknown function into a few numbers, by trial shapes or by time steps, and the numbers solve a grid sameness of rung 27. Ask every new piece of code to get a case with a known answer exactly right. When the grid is large, solve out what no one asked about, or tear it along a few ties and patch the pieces with a small correction; when the equations bend, guess, correct, and watch the misses fall.</p>
+</header>
+
+<section class="class step" data-step="31eng1">
+  <h2 class="sthead"><span class="stno">31eng1</span>Trial Shapes and a Miss at Right Angles</h2>
+  <p data-pid="18cfce">Claire’s washing line hangs between two posts, with the wet sheets bunched toward one end. Taking the span and the line’s pull as units, the sag u obeys −u″ = x on [0, 1], with u = 0 at both posts: the load grows in proportion to the distance from the first post. Try one shape that is 0 at both posts, u ≈ c x(1 − x), and choose c so that the miss, the amount by which the line fails its equation, stands at right angles to the trial shape in 31a1’s product of functions.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one trial shape">
+u \approx c\,\varphi,\ \ \varphi = x(1 - x),\ \ u^{\prime\prime} = -2c @@ 
+\text{miss } = x + u^{\prime\prime} = x - 2c @@ 
+\textstyle\int_0^1 (x - 2c)\,x(1 - x)\,dx = \tfrac{1}{12} - \tfrac{c}{3} @@ 
+\htmlClass{new}{c = \tfrac14:\ \text{sag at the middle } \tfrac{1}{16}} @@ the miss at right angles to φ
+  </pre>
+  <p data-pid="2cc7c4">The exact sag is (x − x³)/6. It also sags 1/16 at the middle; at a quarter of the span it sags 0.039 against the trial’s 0.047. With several trial shapes φ₁, …, φₙ, each 0 at the ends, ask the miss to stand at right angles to every one. Moving the slope across by parts (16e1) turns each demand into a row of a grid sameness.</p>
+  <pre class="lines" data-k="ember" data-label="any trial shapes, 0 at the held ends">
+\langle f + u^{\prime\prime},\ \varphi_i\rangle = 0 @@ 
+\iff \langle u^{\prime}, \varphi_i^{\prime}\rangle = \langle f, \varphi_i\rangle @@ by parts (16e1)
+\textstyle K_{ij} = \int \varphi_i^{\prime}\varphi_j^{\prime},\ \ b_i = \int f\varphi_i @@ 
+\htmlClass{new}{Kc = b} @@ the grid sameness of 31b3
+  </pre>
+  <p data-pid="6a70c6">K is the grid of the product ⟨u′, v′⟩, which measures stored energy, so by 31b3 the trial sum is the closest point to the true sag in that product, and it makes the energy least among all trial sums. Trial-shape technique: <b>to solve a held-end problem approximately, choose trial shapes that meet the held ends, write the answer as a sum of multiples of them, and choose the multiples so that the miss stands at right angles to every trial shape; this is a small grid sameness Kc = b, its answer is the closest trial sum to the true one in the energy product, and more or better shapes can only bring it closer.</b> With shapes like small tents, each nonzero over a few short pieces, it is the method behind every structures program, and rung 33 assembles the grid piece by piece.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·eng.1.1</span><span class="ph understand">understand</span>Why does asking the miss to stand at right angles to the trial shapes give the closest trial sum to the true answer, and in which product is it closest?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31eng2">
+  <h2 class="sthead"><span class="stno">31eng2</span>A Patch With a Known Answer</h2>
+  <p data-pid="e566fe">Jean has written a program that builds a bar from pieces, each with stiffness its pull stiffness over its length. To test it, she joins two pieces, of lengths 1 and 2, holds the left end still and pulls the right end, at 3, to move it by 3: the stretch is the same everywhere, so the true middle node, at 1, moves by exactly 1. A bug in one version gives every piece the average length.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the inner node of the patch, pull stiffness 1">
+\tfrac{1}{1}u_1 + \tfrac{1}{2}(u_1 - 3) = 0 \Rightarrow u_1 = 1 @@ each piece its own length
+\tfrac{2}{3}u_1 + \tfrac{2}{3}(u_1 - 3) = 0 \Rightarrow u_1 = 1.5 @@ average length
+\htmlClass{new}{\text{the bug passes on equal pieces, fails here}} @@ 
+  </pre>
+  <p data-pid="9b8894">From here on, a <i>patch</i> is a small group of pieces of unequal and skewed shapes with at least one inner node. In the plane, set every edge node of the patch to a movement that is a straight function of x and y, a + bx + cy in each direction, so that the stretch is the same everywhere; solve for the inner nodes; and check that they land on the same straight function, and that every piece reports the same stretch.</p>
+  <p data-pid="66b5c4">Pieces that fail cannot settle on the right answer as they are made smaller, because a smooth answer looks more and more like a constant stretch over each small patch. Patch technique: <b>to test a new kind of piece, build a patch of skewed pieces, set its edge nodes to a movement of constant stretch, solve for the inner nodes, and require the inner nodes and every piece’s stretch to come out exactly right; a piece that fails on a skewed patch cannot be trusted to settle as the pieces shrink, even if it passes on regular ones.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·eng.2.1</span><span class="ph understand">understand</span>Why must a new kind of piece reproduce a constant stretch exactly on a patch of skewed pieces, and why is a test on regular pieces not enough?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31eng3">
+  <h2 class="sthead"><span class="stno">31eng3</span>Solving Out the Unloaded Freedoms</h2>
+  <p data-pid="fb19ab">Joy models a hanging chain of three equal springs, stiffness 1, from a hook, with a load only at the bottom. Its stiffness grid has a row for each joint. She wants a grid for the bottom alone, to join to a larger model. The two upper joints carry no load, so their rows of Ku = F read 0, and they fix the upper movements in terms of the bottom one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: keep the bottom joint, drop the two above">
+K = \begin{pmatrix} 2 & -1 & 0 \\ -1 & 2 & -1 \\ 0 & -1 & 1 \end{pmatrix} @@ joints from the top
+K_{dd}u_d + K_{dk}u_k = 0 @@ the dropped rows: no load
+u_d = -K_{dd}^{-1}K_{dk}\,u_k = (\tfrac13, \tfrac23)\,u_k @@ 
+\htmlClass{new}{K_{kk} - K_{kd}K_{dd}^{-1}K_{dk} = 1 - \tfrac23 = \tfrac13} @@ three springs in a row
+  </pre>
+  <p data-pid="3c9848">The shrunken grid is 27m4’s four-blocks grid, D − CA⁻¹B, with the dropped freedoms in A. For a still load it is exact. For shaking, carry the masses by the same map, u = Tu_k with T stacking I over −K_dd⁻¹K_dk, so the shrunken mass grid is TᵀMT; that is exact only for slow shaking, and close for 31strc1’s slow ways when the dropped freedoms carry little mass.</p>
+  <p data-pid="4ad51c">From here on, the <i>kept freedoms</i> are those someone asks about or loads, and the <i>dropped freedoms</i> the rest. Solve-out technique: <b>to shrink a stiffness grid, split its freedoms into kept and dropped, solve the dropped rows, which carry no load, for the dropped movements in terms of the kept ones, and keep K_kk − K_kd K_dd⁻¹ K_dk; for still loads this is exact, and for shaking the masses carried by the same map give the slow ways closely when the dropped freedoms are light.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·eng.3.1</span><span class="ph understand">understand</span>When is a stiffness grid shrunk by solving out the unloaded freedoms exact, and why is it only close for shaking?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31eng4">
+  <h2 class="sthead"><span class="stno">31eng4</span>Tearing a Network Along Its Ties</h2>
+  <p data-pid="d598c2">Randy solves two resistor networks joined by one tie of 6 Ω. Network A is a node a fed 3 A and held to ground by 2 Ω; network B is a node b held to ground by 4 Ω. Cut the tie, solve each piece alone, then put back the one current t that flows in the tie. Each piece sees the tie current as a load at one node.</p>
+  <pre class="lines" data-k="ember" data-label="this page: torn, solved, patched">
+\text{torn: } v_a^0 = 6,\ \ v_b^0 = 0 @@ each piece alone
+\text{pieces seen from the tie: } 2,\ 4\ \Omega @@ 
+t = \tfrac{6 - 0}{6 + 2 + 4} = 0.5 \text{ A} @@ the one small sameness
+\htmlClass{new}{v_a = 6 - 2t = 5,\ \ v_b = 0 + 4t = 2} @@ check: (5 − 2)/6 = 0.5
+  </pre>
+  <p data-pid="59cd38">In grid form the network’s grid is the pieces’ grids down the middle, G₀, plus the tie. With c the column that is +1 at a and −1 at b, the patch is a sameness with one unknown for each tie, whose coefficient cᵀG₀⁻¹c is read from the pieces already solved. Its cost is the point: k pieces of n/k nodes each cost k(n/k)³/3 by 27l3, a share 1/k² of the whole, plus a small sameness of the size of the number of ties.</p>
+  <pre class="lines" data-k="ember" data-label="any network torn along ties of resistance r">
+v = v^0 - G_0^{-1}c\,t @@ the pieces, patched
+\htmlClass{new}{t = \frac{c^{\mathsf T}v^0}{r + c^{\mathsf T}G_0^{-1}c}} @@ one tie; several give a small grid
+  </pre>
+  <p data-pid="643246">Tear technique: <b>to solve a large network, cut it along a few ties, solve each piece alone, find the tie currents from a small sameness whose size is the number of ties and whose coefficients come from the solved pieces, and patch each piece’s answer with the tie currents; the work falls by about the square of the number of pieces, and the pieces can be solved at the same time.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·eng.4.1</span><span class="ph understand">understand</span>How does a network cut along a few ties get solved piece by piece, and why does the work fall when there are many pieces?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31eng5">
+  <h2 class="sthead"><span class="stno">31eng5</span>Stepping a Shaking Structure Through Time</h2>
+  <p data-pid="2bad25">Sarah steps a model of a footbridge through time, Mx″ + Cx′ + Kx = f. Its slow way of shaking, the one walkers feel, has pace ω = 5 per second; a stiff stub of the deck gives a fast way at ω = 100. Along each way the bridge is one spring, x″ = −ω²x (31strc1), so a step rule is tested on one spring. The plain rule uses the bend between three ticks h apart.</p>
+  <pre class="lines" data-k="ember" data-label="any spring: the three-tick rule">
+x_{n+1} - 2x_n + x_{n-1} = -h^2\omega^2 x_n @@ 
+\lambda^2 - (2 - h^2\omega^2)\lambda + 1 = 0 @@ the step grid (27n3)
+\text{roots multiply to } 1 @@ both of size 1, or one grows
+\htmlClass{new}{\text{no growth} \iff h\omega \le 2} @@ |2 − h²ω²| ≤ 2
+  </pre>
+  <p data-pid="c0dd02">So the fastest way sets the step, here h ≤ 0.02 s, even though nobody cares about it. The other rule averages the old and new accelerations, and the old and new speeds, over each step: a trapezoid on the pair of place and speed, with the new end taken at the unknown new point, as in 24k4’s backward step. Along each way it multiplies by a turning number of size 1 for every h, so nothing grows; but a long step gets the fast way’s pace wrong.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the averaging rule with h = 0.05 s">
+\text{factor } \tfrac{1 + i\omega h/2}{1 - i\omega h/2},\ \text{size } 1 @@ every h
+\text{slow: } 2\arctan 0.125 = 14.25^\circ \text{ a step} @@ true 14.32°
+\htmlClass{new}{\text{fast: } 2\arctan 2.5 = 136^\circ} @@ true 286°, but bounded
+  </pre>
+  <p data-pid="39eb1a">The trade is in the work. With M diagonal, the three-tick rule needs no solving, only many short steps; the averaging rule solves a grid sameness in K + 2C/h + 4M/h² every step, the same grid each time, undone once (27l3). Step-rule technique: <b>to march Mx″ + Cx′ + Kx = f through time, either use the three-tick rule, which needs no solving but grows without bound unless hω ≤ 2 for the fastest way of shaking, or the averaging rule, which solves one grid sameness a step and never grows for any step, at the price of a wrong pace in the ways too fast for the step; choose by whether the fast ways matter.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·eng.5.1</span><span class="ph understand">understand</span>Why does the fastest way of shaking set the step of the rule that needs no solving, and what does the averaging rule give up to allow any step?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31eng6">
+  <h2 class="sthead"><span class="stno">31eng6</span>Stepping a Circuit by Stand-In Parts</h2>
+  <p data-pid="79c665">Evita’s circuit program fills a 1 µF capacitor from 5 V through 1 kΩ, so RC = 1 ms (24elec22), in steps of h = 0.1 ms. Over one step it replaces the capacitor by a stand-in: the backward step of 24k4 writes its current from the new voltage, and that current is a resistor of conductance C/h beside a source carrying the old voltage.</p>
+  <pre class="lines" data-k="ember" data-label="any capacitor, over one backward step">
+i = C\,\tfrac{v_{n+1} - v_n}{h} = \tfrac{C}{h}v_{n+1} - \tfrac{C}{h}v_n @@ 
+\htmlClass{new}{\text{conductance } \tfrac{C}{h}\ \text{beside a source } \tfrac{C}{h}v_n} @@ a stand-in for one step
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: C/h = 0.01 S">
+\tfrac{v - 5}{1000} + 0.01\,(v - v_n) = 0 @@ the node law
+v_{n+1} = (5 + 10\,v_n)/11 @@ 
+0.455,\ 0.868,\ 1.243 \text{ V} @@ three steps
+\htmlClass{new}{\text{true: } 0.476,\ 0.906,\ 1.296 \text{ V}} @@ 5(1 − e^(−t/RC)) (24elec22)
+  </pre>
+  <p data-pid="c60072">A coil gets the same treatment: conductance h/L beside a source carrying the old current. With every capacitor and coil replaced, the circuit is resistors and sources, and its node laws are a grid sameness Gv = i: the same G every step, undone once, and only i changes. A diode or transistor bends its line, so each step is solved by the guess-and-correct of 31eng7. The backward step never grows (24k4), which matters because circuits mix very fast and very slow parts, as 29elec10 found.</p>
+  <p data-pid="b1819f">Stand-in technique: <b>to step a circuit through time, replace each capacitor for one step by a conductance C/h beside a source of (C/h) times its old voltage, and each coil by a conductance h/L beside a source of its old current; solve the node laws of the resulting resistor circuit, update the sources, and repeat; the backward step stays bounded for any step, and the error of each step shrinks with h.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·eng.6.1</span><span class="ph understand">understand</span>How does a capacitor become a resistor and a source for one time step, and why is the backward step chosen for circuits?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31eng7">
+  <h2 class="sthead"><span class="stno">31eng7</span>Iterating the Voltages of a Grid</h2>
+  <p data-pid="e1a030">Terry studies a grid of two buses in 27elec1’s shares of normal values. Bus 1, the big station, holds its voltage at 1. Bus 2 is a town drawing 0.5 of real power and 0.2 of sloshing power (26elec3) through a line of complex resistance 0.1i (26elec2). The town gives powers, not voltages, and power is voltage times current, so the samenesses bend: no single elimination solves them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one bus at a time, Y = 1/(0.1i) = −10i">
+V_2 \leftarrow \tfrac{1}{Y_{22}}\Big(\tfrac{-0.5 + 0.2i}{\bar V_2} - Y_{21}V_1\Big) @@ power over voltage
+1 \to 0.98 - 0.05i \to 0.9770 - 0.0498i @@ from V₂ = 1
+\to 0.9770 - 0.0500i @@ settled to four places
+\htmlClass{new}{|V_2| = 0.978,\ \text{angle} -2.93^\circ} @@ 
+  </pre>
+  <p data-pid="3ab41a">On a grid of many buses, each bus’s new voltage is used at once for the next. That is a repeated map in the spirit of 24c3: it settles when it shrinks, and on big grids it settles slowly. The guess-and-correct of 13m1, with 28b’s grid of slopes, settles faster: write the two powers of bus 2 in its voltage size V and angle δ, and step by the best flat map.</p>
+  <pre class="lines" data-k="ember" data-label="this page: guess and correct in V and δ">
+f = \big(10V\sin\delta + 0.5,\ 10V\cos\delta - 10V^2 - 0.2\big) @@ power misses
+(\delta, V) = (0, 1),\ \ J = \begin{pmatrix} 10 & 0 \\ 0 & -10\end{pmatrix} @@ flat start (28b)
+(0, 1) - J^{-1}(0.5, -0.2) = (-0.05,\ 0.98) @@ one step
+\htmlClass{new}{\text{misses: } 10^{-2},\ 10^{-5},\ 10^{-10}} @@ places double (13m3)
+  </pre>
+  <p data-pid="27da4a">Past 26elec55’s nose there is no answer, and both iterations wander instead of settling: a study that will not settle is a warning that the load is too heavy. Grid-voltage technique: <b>to find the voltages of a power grid from its loads, write each bus’s power as its voltage times the conjugate of its current, hold one bus’s voltage fixed, and iterate: either solve each bus’s sameness for its own voltage in turn, using the newest values, which is simple and slow, or step all sizes and angles together by the grid of slopes of the power misses, which doubles the correct places each round from a start near the answer; a study that will not settle signals a load past the nose.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·eng.7.1</span><span class="ph understand">understand</span>Why must the voltages of a power grid be found by iterating rather than by one elimination, and what does it mean when the iteration will not settle?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31eng8">
+  <h2 class="sthead"><span class="stno">31eng8</span>Moves to Watch Out For</h2>
+  <p data-pid="762697">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a trial shape not } 0 \text{ at the held ends}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; moving the slope across by parts needs shapes that meet the held ends (31eng1)
+\text{passes on equal pieces, so it is right}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a bug can cancel on regular pieces; test a skewed patch (31eng2)
+\text{drop a freedom that carries a load}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the shrunken grid is exact only when the dropped rows carry no load (31eng3)
+\text{solve the torn pieces, then stop}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the tie currents come from the small sameness, then patch each piece (31eng4)
+\text{step set by the slow way only}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the rule with no solving grows unless hω ≤ 2 for the fastest way (31eng5)
+\text{the iteration will settle from any start}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it needs a start near the answer and a load short of the nose (31eng7)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·eng.8.1</span><span class="ph understand">understand</span>Which move above trusts a step size chosen for the motion of interest, and what limits the step instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">31·eng.9.1</span><span class="tagq">do</span>Fit a single trial shape to a held-end problem by asking the miss to stand at right angles to it, and compare the result with the exact answer at the middle.</div>
+  <div class="chq"><span class="chid">31·eng.9.2</span><span class="tagq">make</span>Make a patch of your own, with an inner node and pieces of unequal sizes, and show that a piece built with the wrong length fails it.</div>
+  <div class="chq"><span class="chid">31·eng.9.3</span><span class="tagq">converse</span>Solving out unloaded freedoms gives the four-blocks grid. Is every four-blocks grid of a stiffness grid what some structure looks like from its kept freedoms? Say what the kept part must satisfy.</div>
+  <div class="chq"><span class="chid">31·eng.9.4</span><span class="tagq">edge</span>What does the three-tick rule do at exactly the border step for the fastest way of shaking, and why is the border no safe place to run?</div>
+  <div class="chq"><span class="chid">31·eng.9.5</span><span class="tagq">open</span>How should a large network be torn so that the pieces are equal and the ties few? Say what you would count, and how far a rule can settle the best tearing.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r31elec.html">← 31·elec · how do you pull a pattern out of noisy records?</a><a href="r31logic.html">31·logic · can you reason about change with only plus and minus? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="f7d5cc">Asking the miss to stand at right angles to the trial shapes is the <b>Galerkin method</b>, one of the <b>weighted residual methods</b>; the miss is the <b>residual</b>, the trial shapes are <b>basis</b> or <b>shape functions</b>, the form after moving the slope across is the <b>weak form</b>, K is the <b>stiffness matrix</b> and b the <b>load vector</b>; making the energy least is the <b>Rayleigh-Ritz method</b>, and with tent-shaped pieces it is the <b>finite element method</b>. The patch is the <b>patch test</b>, and the constant stretch a state of <b>constant strain</b>. Solving out the unloaded freedoms is <b>Guyan reduction</b> or <b>static condensation</b>; the kept and dropped freedoms are <b>retained</b> and <b>condensed degrees of freedom</b>, and the shrunken grid is a <b>Schur complement</b>. Tearing is <b>diakoptics</b>, and its modern forms are <b>domain decomposition</b>. The three-tick rule is the <b>central difference method</b>, an <b>explicit</b> method that is <b>conditionally stable</b>; the averaging rule is the <b>Newmark-beta method</b> with β = 1/4 and γ = 1/2, the <b>average acceleration method</b>, which is <b>implicit</b> and <b>unconditionally stable</b>, its wrong pace being <b>period elongation</b>. The stand-in is a <b>companion model</b> of the <b>backward Euler method</b>, the node laws <b>nodal analysis</b> (in programs, <b>modified nodal analysis</b>), and stepping a circuit <b>transient analysis</b>. Finding a grid’s voltages is a <b>power-flow</b> or <b>load-flow study</b>; the fixed bus is the <b>slack bus</b>, a town a <b>PQ bus</b>, the grid of the Y’s the <b>bus admittance matrix</b>, the two iterations the <b>Gauss-Seidel</b> and <b>Newton-Raphson</b> methods, and the start (0, 1) a <b>flat start</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="dd956d">Lord Rayleigh used trial shapes for the paces of vibrating bodies in the 1870s, and Walther Ritz made the energy method general in 1908 to 1909. Boris Galerkin published the method of the miss at right angles in 1915. Richard Courant used tent-shaped pieces in 1943; M. J. Turner, Ray Clough, H. C. Martin and L. J. Topp built structures this way in 1956, and Clough named the finite element method in 1960. Bruce Irons introduced the patch test in the 1960s. Robert Guyan published his reduction in 1965, and Irons gave the same idea that year. Gabriel Kron developed diakoptics in the 1950s. Nathan Newmark published his step rules in 1959. Laurence Nagel and Donald Pederson released the circuit program SPICE at Berkeley in 1973. J. B. Ward and H. W. Hale solved load flow by digital computer in 1956, and William Tinney and Clifford Hart made Newton’s method practical for it in 1967. Carl Friedrich Gauss described the one-at-a-time iteration in a letter of 1823, and Philipp Ludwig von Seidel published it in 1874.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

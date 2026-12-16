@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>31·stat10 · How Much of the Wobble Comes From Each Source?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r31phys3.html">← 31·phys3 how do you space colours so equal steps look equal?</a><a href="r31stat11.html">next: 31·stat11 can a few hidden axes explain a big table? →</a></p>
+  <div class="tags"><span class="tag vcls">quality control</span><span class="tag stat">31·stat10 · statistics</span></div>
+  <h1>How Much of the Wobble Comes From Each Source?</h1>
+  <p data-pid="fe0d09">How much of the wobble comes from each source? A row of shafts measured on a gauge scatters because the shafts differ, because the gauge does not repeat, because two inspectors hold it differently, and because nobody can say why. A filling line scatters because its heads differ and because each head wobbles from bottle to bottle. Before blaming the process, split the scatter into a share for each source. This page starts with the plainest split, the left and right sides of one animal, then writes what each line of a squares split averages when its levels were drawn at random, uses that to judge a gauge, gives readings that come in clusters their own random shift, and checks the one assumption that repeated readings on the same machine quietly lean on. It spends 30stat1’s squares split, 30stat2’s line averages, 30stat193’s spread parts, 10meas6’s repeat-and-reproduce study, 30stat264’s lending strength and 31d’s square axes.</p>
+  <p class="gesture" data-pid="a1642d">Name every source that can move a reading. Lay the readings out so each source is crossed with the others, split the squares, and write what each line averages: the noise, plus each source’s own spread times how many readings share one level of it. Solve those averages for the parts, test each source against the line that holds everything except it, and only then say which source to fix.</p>
+</header>
+
+<section class="class step" data-step="31stat101">
+  <h2 class="sthead"><span class="stno">31stat101</span>Left Less Right</h2>
+  <p data-pid="22f428">Evita measures the left and right wings of six flies reared in one jar, in hundredths of a millimetre. A fly built from one plan should have equal wings; the gap between them is what went astray while it grew. So she studies the signed difference, left less right, for each fly.</p>
+  <pre class="lines" data-k="ember" data-label="this page: six flies, left less right">
+d:\ \ 3,\ -2,\ 1,\ -4,\ 2,\ 0 @@ hundredths of a mm
+\bar d = 0 @@ no side wins on average
+\textstyle\sum d^2 = 9 + 4 + 1 + 16 + 4 + 0 = 34 @@ 
+\htmlClass{new}{s_d^2 = 34/5 = 6.8} @@ the spread of the differences
+  </pre>
+  <p data-pid="970c0f">Three shapes are told apart by the differences. Centred on zero and bell-shaped: random wobble, and its spread measures how unsteadily the animals grew. Centred off zero: one side is built larger in the whole kind, which says nothing about wobble, so measure the spread about the mean, not about zero. Two humps, one each side of zero: each animal picks a side, as some crabs grow one big claw, and the spread then measures the humps, not the wobble.</p>
+  <p data-pid="d6902d">A wing’s reading also carries the ruler’s own scatter. Evita measures every wing twice; the two readings of one wing give a measuring spread of 1.0. Each difference holds two such errors, one from each side, and independent spreads add (30g3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the ruler’s part taken out">
+s_d^2 = \text{true wobble} + 2 \times 1.0 @@ left error plus right error
+\htmlClass{new}{\text{true wobble} = 6.8 - 2.0 = 4.8} @@ the ruler was 2.0 of the 6.8
+  </pre>
+  <p data-pid="bea934">Left-less-right technique: <b>to measure wobble in growth, take the signed difference between the two sides of each animal; check that the differences centre on zero and have one hump, then use their spread as the measure, after taking away twice the measuring spread found from repeated readings of one side; a mean off zero is a built-in lean and two humps a choice of side, and neither is wobble.</b> Larger animals show larger gaps, so the difference is often divided by the animal’s size first.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat10.1.1</span><span class="ph understand">understand</span>Why are the signed differences between two sides checked for their centre and their humps before their spread is read as wobble, and why is twice the measuring spread taken away?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat102">
+  <h2 class="sthead"><span class="stno">31stat102</span>What Each Line Averages When Levels Are Drawn</h2>
+  <p data-pid="4aeaa3">Claire runs three moulding machines, the only three the plant has, on four batches of raw stock taken at random from the many the supplier sends, two parts per machine and batch. The machines are fixed: she cares about these three. The batches are drawn: she cares about batches in general, so each batch adds a random shift with its own spread, and a batch may suit one machine better than another, a random crossing shift.</p>
+  <p data-pid="4a4c9e">30stat2 wrote the average of each line when every effect is fixed; 30stat193 did the same for persons and markers. The same expanding gives a rule: each line averages the noise, plus every random part whose label the line carries, each times the number of readings that share one level of it, plus, for a fixed line, its squared effects.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four lines and their averages">
+60:\ \sigma^2 + 2\sigma^2_{mb} + 8\,\text{fixed} @@ machines, 2 directions
+24:\ \sigma^2 + 2\sigma^2_{mb} + 6\sigma^2_b @@ batches, 3 directions
+10:\ \sigma^2 + 2\sigma^2_{mb} @@ crossing, 6 directions
+2:\ \sigma^2 @@ repeats, 12 directions
+  </pre>
+  <p data-pid="26c30a">Test each line against the line whose average holds everything it holds except the part being tested. For machines that is the crossing line, not the repeats: a batch that suits one machine moves the machine averages too, and only the crossing line measures that. Dividing by the repeats makes the machines look far surer than they are.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the right bottom line, and the parts">
+\text{machines over repeats}: 30 \ (2, 12) @@ wrong: surprise chance 0.00002
+\htmlClass{new}{\text{machines over crossing}: 6 \ (2, 6)} @@ right: surprise chance about 0.04
+\sigma^2 = 2,\ \ \sigma^2_{mb} = \tfrac{10 - 2}{2} = 4 @@ 
+\htmlClass{new}{\sigma^2_b = \tfrac{24 - 10}{6} \approx 2.3} @@ batch to batch
+  </pre>
+  <p data-pid="5fb05a">Line-average technique: <b>write what each line of a squares split averages: the noise, plus each random part the line carries times the readings that share one of its levels, plus any fixed effects; test a line against the line that holds all of that except the part in question, and solve the averages, bottom up, for each part’s spread.</b> A solved spread can come out below zero; it is then reported as zero, with a note that the data are thin. When cells hold unequal counts the line averages lose their tidy form, and the parts are found by a machine that picks, among sums of squares of the readings, the ones whose averages are the parts and whose own scatter is least.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat10.2.1</span><span class="ph understand">understand</span>Why is a fixed source tested against the crossing line rather than the repeats when the other source was drawn at random, and what is done with a part whose solved spread comes out below zero?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat103">
+  <h2 class="sthead"><span class="stno">31stat103</span>Parts, Gauge and Inspectors</h2>
+  <p data-pid="fdda61">10meas6 judged a gauge from the spread of each inspector’s repeats and the spread between inspectors. The line-average technique does the same job more fully. Jean’s plant has five shafts, drawn to span the range, measured twice each by three inspectors in a hidden order, in micrometres. Parts and inspectors are both drawn, so every part is random, and the split has four lines.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the gauge study, solved">
+\text{repeats}: \sigma^2_e = 0.6 @@ the gauge itself
+\text{part by inspector}: \tfrac{1.0 - 0.6}{2} = 0.2 @@ an inspector who reads some shafts oddly
+\text{inspectors}: \tfrac{7 - 1.0}{5 \times 2} = 0.6 @@ tested over the crossing line
+\text{parts}: \tfrac{40 - 1.0}{3 \times 2} = 6.5 @@ the shafts really differ
+\htmlClass{new}{\text{gauge in all}: 0.6 + 0.2 + 0.6 = 1.4} @@ repeat plus reproduce
+  </pre>
+  <p data-pid="850d3d">Judge the gauge against what it must tell apart. Of the whole spread, 1.4 + 6.5 = 7.9, the gauge holds 1.4; as widths that is √(1.4/7.9), about 42 hundredths. And how many bands of shafts can it sort with confidence? About 1.41 times the shafts’ width over the gauge’s width.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the gauge can tell apart">
+\sqrt{1.4/7.9} \approx 0.42 @@ gauge width over whole width
+\htmlClass{new}{1.41\sqrt{6.5/1.4} \approx 3} @@ about three bands of shafts
+  </pre>
+  <p data-pid="1591b0">Gauge-split technique: <b>to judge a measuring system, cross drawn parts with drawn inspectors, with repeats, split the squares into parts, inspectors, their crossing and repeats, and solve the line averages for each spread; the gauge’s spread is the repeats plus the inspectors plus the crossing, judged as a width against the whole width and by the number of bands of parts it can tell apart; the largest of its pieces says what to fix.</b> Here the inspectors and the gauge matter equally, so training or a fixture is worth as much as a better gauge. Shop custom takes under a tenth of the width as good, over three tenths as poor, and asks for at least five bands.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat10.3.1</span><span class="ph understand">understand</span>Why is a gauge judged by its width against the whole width and by the bands of parts it can tell apart, and how does the split show whether the inspectors or the gauge itself should be fixed first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat104">
+  <h2 class="sthead"><span class="stno">31stat104</span>Readings That Come in Clusters</h2>
+  <p data-pid="f8ed35">Randy weighs six bottles from each of five filling heads. Bottles from one head share whatever that head does, so they are not six separate readings. Give each head its own random shift, with its own spread, and every bottle its own wobble on top.</p>
+<div class="eqline c6" data-tex="y_{ij} = \mu + u_i + e_{ij},\ \ \operatorname{Var} u = \sigma^2_u,\ \operatorname{Var} e = \sigma^2_e"></div>
+  <p data-pid="5b30b3">The one-way split gives between heads 36 with four directions and within heads 12 with twenty-five. The between line averages σ²_e + 6σ²_u, so the parts come out at once, and with them the share of the spread that lies between heads. That share says how far a cluster’s readings repeat each other.</p>
+  <pre class="lines" data-k="ember" data-label="this page: five heads, six bottles each">
+\sigma^2_e = 12,\ \ \sigma^2_u = \tfrac{36 - 12}{6} = 4 @@ grams squared
+\text{between share} = \tfrac{4}{4 + 12} = 0.25 @@ bottles of one head alike
+1 + (6 - 1)(0.25) = 2.25 @@ how much the clusters inflate
+\htmlClass{new}{30 \text{ bottles count as } 30/2.25 \approx 13} @@ separate bottles, for an average
+  </pre>
+  <p data-pid="2bbed4">Each head’s own average is a poor guess of its shift: six bottles carry noise. 30stat264 pulled group averages toward the others by a share set from the data; here the share is fixed by the two spreads. A head whose bottles average 506 g, against 500 g for all heads, is put at 500 + (6 × 4)/(6 × 4 + 12) × 6 = 504 g; a head with only two bottles would be pulled harder, by its weight 8/20.</p>
+  <p data-pid="d1c1d0">Random-shift technique: <b>when readings come in clusters, give each cluster a random shift with its own spread and each reading its own wobble; split the squares into between and within to find both spreads, count n readings in clusters of m as n over 1 + (m − 1) times the between share, and estimate each cluster’s shift by its own average pulled toward the overall average by the weight m times the between spread over m times the between spread plus the within spread.</b> Repeated readings of one machine over time are a cluster too, and each cluster can be given its own random slope as well as its own shift. With unequal clusters the fit is found by a machine.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat10.4.1</span><span class="ph understand">understand</span>Why do readings in clusters count as fewer separate readings than there are, and why is a small cluster’s own average pulled harder toward the overall average?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat105">
+  <h2 class="sthead"><span class="stno">31stat105</span>Do All the Differences Wobble Alike?</h2>
+  <p data-pid="f3e34d">Mike runs each of six presses at three speeds and records the cycle count, so each press gives three readings, a cluster. The split of presses by speeds, one reading per cell as in 30stat173, tests the speeds against the leftover. That F leans on one thing: the difference between any two speeds must have the same spread from press to press.</p>
+  <pre class="lines" data-k="ember" data-label="this page: spreads of the three differences">
+\text{slow less middle}: 3 @@ 
+\text{slow less fast}: 8 @@ 
+\text{middle less fast}: 5 @@ 
+\htmlClass{new}{\text{not alike}} @@ presses that differ at slow speed differ less at fast
+  </pre>
+  <p data-pid="28bc7f">Measure how far from alike. Take two right-angled differences of the speeds, find their spread grid, and its two stretches (31d3). If every difference wobbled alike the stretches would be equal. Their spread is gauged by one number, the sum of the stretches squared over the number of differences times the sum of their squares.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the shrink factor">
+\text{stretches: } 1.21,\ \ 4.12 @@ from the 2 by 2 spread grid
+\varepsilon = \tfrac{(1.21 + 4.12)^2}{2\,(1.21^2 + 4.12^2)} \approx 0.77 @@ one if equal
+F = 5 \text{ on } (2,\ 10):\ 0.031 @@ as if alike
+\htmlClass{new}{F = 5 \text{ on } (1.54,\ 7.7):\ 0.047} @@ directions shrunk by ε
+  </pre>
+  <p data-pid="582c78">Equal-wobble technique: <b>for repeated readings on each unit, the usual F for the conditions assumes every difference between two conditions has the same spread over units; measure the failure by the stretches of the spread grid of right-angled differences, the factor ε being their sum squared over the number of differences times the sum of their squares, which lies between one over the number of differences and one, and multiply both direction counts of F by ε before reading its table.</b> A test of equal stretches compares their product with their average raised to their number; its table is held in trust, and with few units it misses often, so many workers shrink the directions whether or not it fires.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat10.5.1</span><span class="ph understand">understand</span>What must hold among the differences between conditions for the usual ratio on repeated readings to be trusted, and how do the stretches of their spread grid say how far to shrink its directions?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat106">
+  <h2 class="sthead"><span class="stno">31stat106</span>Moves to Watch Out For</h2>
+  <p data-pid="74211b">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the mean of left less right is large, so much wobble}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a mean off zero is a built-in lean; wobble is the spread about the mean (31stat101)
+\text{spread of the differences, ruler and all}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; take away twice the measuring spread found from repeats (31stat101)
+\text{fixed machines over the repeats line}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; with drawn batches, divide by the crossing line, which holds the batch-by-machine part (31stat102)
+\sigma^2_b = \tfrac{24 - 10}{6} < 0 \text{, kept as it is}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a part below zero is reported as zero, with a note that the data are thin (31stat102)
+\text{thirty bottles from five heads, thirty separate readings}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; clusters count as fewer: divide by one plus the cluster size less one, times the between share (31stat104)
+\text{repeated readings, } F \text{ read on the full directions}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; unless every difference wobbles alike, shrink the directions by ε (31stat105)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat10.6.1</span><span class="ph understand">understand</span>Which move above divides a fixed source by the repeats when the other source was drawn, and what line should it be divided by?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">31·stat10.7.1</span><span class="tagq">do</span>Lay out a crossed study of drawn parts and drawn inspectors with repeats, write the average of each line of its squares split, and solve for each part.</div>
+  <div class="chq"><span class="chid">31·stat10.7.2</span><span class="tagq">make</span>Make up cluster shifts and wobbles of your own, simulate many clustered samples on a computer, and check that the plain width of the overall average is too narrow by the root of the inflation factor.</div>
+  <div class="chq"><span class="chid">31·stat10.7.3</span><span class="tagq">converse</span>Equal spreads for all differences between conditions make the usual ratio exact. Decide whether equal spreads for each condition’s own readings are enough, and give a reason.</div>
+  <div class="chq"><span class="chid">31·stat10.7.4</span><span class="tagq">edge</span>Say what becomes of the line-average technique when every cell holds one reading, and which parts can no longer be told apart.</div>
+  <div class="chq"><span class="chid">31·stat10.7.5</span><span class="tagq">open</span>Spread of the differences between two sides is used as a sign that growth was disturbed. Say what evidence would show whether it really tracks hard conditions in a kind of animal, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r31phys3.html">← 31·phys3 · how do you space colours so equal steps look equal?</a><a href="r31stat11.html">31·stat11 · can a few hidden axes explain a big table? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="a1b2cc">Left less right is <b>fluctuating asymmetry</b>; a mean off zero is <b>directional asymmetry</b>, and two humps <b>antisymmetry</b>; the wobble is read as <b>developmental instability</b>, and the ruler’s part is removed by a two-way <b>sides by individuals analysis of variance</b> with repeats. What each line averages is its <b>expected mean square</b>; the spreads solved from them are <b>variance components</b>, found by the <b>ANOVA method</b> (in unequal designs <b>Henderson’s methods</b>); drawn levels are <b>random effects</b>, the others <b>fixed effects</b>, and a design with both a <b>mixed model</b>. The right bottom line is the <b>error term</b> of the <b>F test</b>; the machine methods for unequal cells are <b>MINQUE</b> (minimum norm quadratic unbiased estimation) and <b>restricted maximum likelihood</b> (REML). The gauge study is <b>ANOVA gauge R&amp;R</b>, part of <b>measurement systems analysis</b>; the repeats are <b>repeatability</b> or equipment variation, the inspectors <b>reproducibility</b> or appraiser variation, their crossing the <b>operator by part interaction</b>, the width share <b>%GRR</b> or percent study variation, and the bands the <b>number of distinct categories</b>. Clustered readings are <b>multilevel</b> or <b>hierarchical</b> data; the between share is the <b>intraclass correlation coefficient</b>, the inflation the <b>design effect</b>, the pulled estimate the <b>best linear unbiased predictor</b> (BLUP), a shift a <b>random intercept</b> and a slope a <b>random slope</b>; readings over time on one unit are <b>repeated measures</b>. Equal spread of all differences is <b>sphericity</b>; the test of it is <b>Mauchly’s test</b>; the factor ε is the <b>Greenhouse-Geisser correction</b>, with the <b>Huynh-Feldt correction</b> a less shrunk version and 1/(k − 1) the <b>lower-bound correction</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="b6f537">Ronald Fisher split a spread into parts in 1918, and Fisher and later writers gave the line averages for drawn effects; Jerome Cornfield and John Tukey set general rules for writing them in 1956. Charles Henderson gave methods for unequal designs in 1953 and the pulled estimates for breeding stock in the 1950s. C. R. Rao introduced MINQUE around 1970 to 1972, and H. D. Patterson and Robin Thompson restricted maximum likelihood in 1971. Leigh Van Valen drew attention to fluctuating asymmetry in 1962, and Richard Palmer and Curtis Strobeck set out its measurement in 1986. The gauge study with its limits was fixed by the Automotive Industry Action Group’s measurement systems analysis manual from about 1990. John Mauchly published his test in 1940, Samuel Greenhouse and Seymour Geisser their correction in 1959, building on George Box’s factor of 1954, and Huynh Huynh and Leonard Feldt theirs in 1976.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

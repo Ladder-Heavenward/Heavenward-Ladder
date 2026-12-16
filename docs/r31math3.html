@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>31·math3 · How Do You Certify That Something Is Never Negative?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r31math2.html">← 31·math2 how do you bound an operator?</a><a href="r31math4.html">next: 31·math4 how do you draw a smooth curve through points? →</a></p>
+  <div class="tags"><span class="tag vcls">linear algebra</span><span class="tag math">31·math3 · mathematics</span></div>
+  <h1>How Do You Certify That Something Is Never Negative?</h1>
+  <p data-pid="e5d166">How do you certify that something is never negative? 31e3 tests a quadratic form by its grid: xᵀAx is above 0 for every x exactly when the grid is positive definite, and 31e6 writes such a grid as PᵀP, so the form is a sum of squares. That one test carries far beyond quadratic forms. This page tests a rule of two points by its grids and fits readings with bumps, splits such a rule along its axes, proves a polynomial never negative by finding a never-negative grid, writes a demand for steadiness as a grid that must stay positive, and tests a fading function by the signs of its slopes.</p>
+  <p class="gesture" data-pid="24d57b">To show a thing is never negative, write it as xᵀQx with Q never negative, then split Q as PᵀP and read off the squares. The search for Q is straight in its entries, and the never-negative grids form a bowl-shaped set, so the search can be run by machine and its answer checked by hand.</p>
+</header>
+
+<section class="class step" data-step="31math31">
+  <h2 class="sthead"><span class="stno">31math31</span>A Bump at Every Reading</h2>
+  <p data-pid="43a6e4">Evita measures the depth of snow at three stakes along a path, 1 m apart: 30 cm, 50 cm and 40 cm. She wants a smooth curve through the three readings, and chooses to build it from three bell-shaped bumps, one centred at each stake, k(x, y) = e^(−(x − y)²).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s stakes at 0, 1, 2">
+G = \begin{pmatrix} 1 & 0.368 & 0.018 \\ 0.368 & 1 & 0.368 \\ 0.018 & 0.368 & 1 \end{pmatrix} @@ Gᵢⱼ = k(xᵢ, xⱼ)
+Gc = (30, 50, 40):\ c \approx (17.1,\ 33.7,\ 27.3) @@ row moves (27l)
+f(x) = \textstyle\sum c_i\, e^{-(x - x_i)^2} @@ through all three
+\htmlClass{new}{f(0.5) \approx 42.4,\ \ f(1.5) \approx 49.3} @@ between the stakes
+  </pre>
+  <p data-pid="d8013e">From here on, a <i>bump rule</i> is a symmetric function k(x, y) of two points such that every grid of its values at finitely many points, Gᵢⱼ = k(xᵢ, xⱼ), is never negative (31e3). Evita’s bump is one: e^(−(x − y)²) = e^(−x²) e^(−y²) e^(2xy), and the power sum of e^(2xy) is a sum of terms g(x)g(y) with weights above 0, each giving a grid vvᵀ, which is never negative.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the bell bump passes">
+\textstyle e^{-(x-y)^2} = \sum_n \frac{2^n}{n!}\, g_n(x)\, g_n(y) @@ gₙ(x) = xⁿe^(−x²)
+\textstyle c^{\mathsf T} G c = \sum_n \frac{2^n}{n!} \bigl(\sum_i c_i g_n(x_i)\bigr)^2 @@ 
+\htmlClass{new}{c^{\mathsf T} G c \ge 0} @@ a sum of squares
+  </pre>
+  <p data-pid="6af30a">A bump rule builds its own product space. Its members are the sums Σ cᵢ k(·, xᵢ) and their limits, and the product is set by ⟨k(·, x), k(·, y)⟩ = k(x, y). Then ⟨f, k(·, x)⟩ = f(x): reading a value is taking a product, as in 31i3. The size of Evita’s f is √(cᵀGc), about 57, and by 31h4 no function of the space through the three readings is smaller.</p>
+  <p data-pid="5d8bcf">Bump-space technique: <b>a symmetric k(x, y) is a bump rule exactly when every grid of its values at finitely many points is never negative; it then builds a complete product space of functions in which reading the value at x is the product with k(·, x); and among the functions of that space through readings yᵢ at points xᵢ, the one of least size is Σ cᵢ k(·, xᵢ) with Gc = y.</b> With noisy readings, (G + λI)c = y trades a close fit against a small size. Far from every stake the bumps die away and the fit falls back to 0: f(3) is about 10.7, which says more about the bump than about the snow.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·math3.1.1</span><span class="ph understand">understand</span>How is a rule of two points tested by the grids of its values, and why is the fit built from one bump at each reading the smallest function through the readings?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31math32">
+  <h2 class="sthead"><span class="stno">31math32</span>A Bump Rule Split Along Its Axes</h2>
+  <p data-pid="6b071c">Randy watches a speck of dust wander in a sunbeam and models its sideways drift as 30n’s walk with tiny steps, started at 0. The average product of its positions at times s and t is the smaller of s and t: the steps up to the earlier time are shared, and the later ones average out.</p>
+  <p data-pid="63e1df">So k(s, t) = min(s, t) on [0, 1] is a bump rule: each grid of it is a grid of average products, and cᵀGc is the average square of Σ cᵢXᵢ. The map Kf(s) = ∫₀¹ min(s, t) f(t) dt is symmetric and compact, so 31k2 splits it along square axes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the axes of min(s, t)">
+(Kf)^{\prime\prime} = -f,\ \ Kf(0) = 0,\ \ (Kf)^{\prime}(1) = 0 @@ differentiate twice
+e_n(s) = \sqrt2 \sin\bigl((n - \tfrac12)\pi s\bigr) @@ the axes
+\lambda_n = \tfrac{1}{(n - \frac12)^2 \pi^2} @@ the stretches
+\textstyle\sum \lambda_n = \tfrac{4}{\pi^2} \sum \tfrac{1}{(2n - 1)^2} = \tfrac12 @@ the odd squares give π²/8
+\htmlClass{new}{\textstyle\int_0^1 \min(s, s)\, ds = \tfrac12} @@ the same
+  </pre>
+  <p data-pid="dbfd57">Bump-axes technique: <b>if k is a continuous bump rule on [u, v], the map Kf(s) = ∫ k(s, t) f(t) dt is compact and symmetric with stretches λ₁ ≥ λ₂ ≥ ⋯ ≥ 0, and k(s, t) = Σ λₙ eₙ(s) eₙ(t), the sum settling at every pair at once; so the stretches add to the total of k along the diagonal.</b> The stretches are never negative because Riemann sums of ∫∫ f(s) k(s, t) f(t) are cᵀGc. 31k2 gives the split as a settling of sizes; that it settles at every pair at once is reported here.</p>
+  <p data-pid="3fc4f9">Read along the axes, the bump space is the functions Σ aₙ eₙ with Σ aₙ²/λₙ finite: small stretches make wiggly axes costly. And the walk itself is Σ √λₙ Zₙ eₙ(s), with Zₙ independent bells of spread 1; keeping the first few terms is 31q’s principal pieces for a whole curve.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·math3.2.1</span><span class="ph understand">understand</span>How does a continuous bump rule split along the axes of the map it defines, and why are its stretches never negative?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31math33">
+  <h2 class="sthead"><span class="stno">31math33</span>A Polynomial Written as Squares</h2>
+  <p data-pid="7a0a54">Claire lays a garden path over a drain pipe and models the path’s height above the pipe as p(x) = x⁴ + 2x³ + 3x² + 2x + 2. She must show it is never negative at any x, not only at the points she checked.</p>
+  <p data-pid="7c31b9">Write the list z = (1, x, x²). Every grid Q with zᵀQz = p must match p’s five coefficients, and those matches are straight conditions on Q’s entries; one entry stays free. If some choice makes Q never negative, then 31e6 splits it and p is a sum of squares.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s path">
+Q = \begin{pmatrix} 2 & 1 & q \\ 1 & 3 - 2q & 1 \\ q & 1 & 1 \end{pmatrix} @@ zᵀQz = p for every q
+q = 0:\ \ 2,\ \ 5,\ \ 3 @@ corner determinants (31e5)
+p = 2(1 + \tfrac x2)^2 + \tfrac52 (x + \tfrac25 x^2)^2 + \tfrac35 x^4 @@ the staircase split (31e6)
+\htmlClass{new}{p(x) \ge 0 \text{ for every } x} @@ three squares
+  </pre>
+  <p data-pid="35b84d">Square-sum technique: <b>a polynomial p of degree 2d in any number of letters is a sum of squares exactly when p = zᵀQz for some never-negative symmetric grid Q, where z lists the products of the letters of degree at most d; matching coefficients puts straight conditions on Q, so finding Q is a search over never-negative grids cut by flat conditions; and every Q found, split as PᵀP, writes p as the sum of the squares of the entries of Pz.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: two letters, z = (x², xy, y²)">
+p = 2x^4 + 2x^3y - x^2y^2 + 5y^4 @@ 
+= \tfrac12 (2x^2 - 3y^2 + xy)^2 + \tfrac12 (y^2 + 3xy)^2 @@ found by such a search
+\htmlClass{new}{x^2y^2:\ \tfrac12(-11 + 9) = -1} @@ one coefficient checked
+  </pre>
+  <p data-pid="bf1cda">The search is a <i>grid search</i>, from here on: make a straight cost least over never-negative grids cut by flat conditions. In one letter, every never-negative polynomial is a sum of two squares, since its roots off the line come in conjugate pairs (25). In more letters it is not: x⁴y² + x²y⁴ − 3x²y² + 1 is never negative, because the average of x⁴y², x²y⁴ and 1 is at least their cube root x²y², yet it is no sum of squares, which is reported here.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·math3.3.1</span><span class="ph understand">understand</span>How does a never-negative grid certify that a polynomial is never negative, and why is the search for such a grid a straight search over grids?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31math34">
+  <h2 class="sthead"><span class="stno">31math34</span>A Demand Written as a Positive Grid</h2>
+  <p data-pid="8c9bec">Joy heats two rooms. Their gaps from the set warmth obey x′ = Ax with A of rows (−1, 2) and (0, −3): the first room loses its gap at rate 1 and is pushed by the second, which loses its own at rate 3. She wants a certificate that both gaps die away from every start.</p>
+  <p data-pid="7bf78c">Look for a measure V = xᵀPx with P positive definite that falls along every path: V′ = xᵀ(AᵀP + PA)x, so the demand is that AᵀP + PA be negative definite. That is 28math34’s draining measure, now found by solving for P.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s rooms, AᵀP + PA = −I">
+-2a = -1,\ \ 2a - 4b = 0,\ \ 4b - 6c = -1 @@ P has rows (a, b), (b, c)
+P = \begin{pmatrix} \frac12 & \frac14 \\ \frac14 & \frac13 \end{pmatrix} @@ 
+\tfrac12 > 0,\ \ \tfrac16 - \tfrac1{16} = \tfrac5{48} > 0 @@ corner determinants
+\htmlClass{new}{V^{\prime} = -|x|^2 < 0} @@ both gaps die away
+  </pre>
+  <p data-pid="ce6280">From here on, a <i>grid demand</i> on unknowns u₁, …, uₘ is F(u) = F₀ + u₁F₁ + ⋯ + uₘFₘ positive definite, with every Fₖ symmetric. Joy’s demand is two of them at once in the three entries of P. If F(u) and F(w) are positive definite, so is F(tu + (1 − t)w) = tF(u) + (1 − t)F(w) for t between 0 and 1: the answers make a convex set.</p>
+  <p data-pid="4ff280">Grid-demand technique: <b>write a demand of steadiness or design as one or more grid demands, symmetric grids that depend straight on the unknowns and must be positive definite; the set of answers is convex, so a grid search finds one or shows there is none; and a curved demand R − SC⁻¹Sᵀ positive definite, with C positive definite, is the same as the block grid with rows (R, S) and (Sᵀ, C) being positive definite.</b> The block step is 27m4’s four blocks made positive: in a new basis the block grid is the two diagonal blocks C and R − SC⁻¹Sᵀ (31e9).</p>
+  <p data-pid="e03c73">For design, look for a push u = −Kx that steadies x′ = Ax + Bu, as 29elec5 placed rates by hand. The demand on P and K is curved, but in the letters Q = P⁻¹ and Y = KQ it becomes the grid demand AQ + QAᵀ − BY − YᵀBᵀ negative definite with Q positive definite; then K = YQ⁻¹. The answers stay convex, so limits on the push can be added as further grid demands.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·math3.4.1</span><span class="ph understand">understand</span>How is a demand that a system settle written as a symmetric grid that must be positive, and why does the set of answers form a convex set?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31math35">
+  <h2 class="sthead"><span class="stno">31math35</span>Slopes That Alternate for Ever</h2>
+  <p data-pid="20fd2c">Sarah switches off the light and records how a glow-in-the-dark sticker fades. She fits the glow by a mix of fading exponentials, w₁e^(−λ₁t) + w₂e^(−λ₂t) + ⋯, with every weight above 0, one for each kind of glowing grain. What shapes can such a mix take?</p>
+  <p data-pid="3a27fa">Each term has slopes (−λ)ⁿ w e^(−λt), so its value is above 0, its slope below 0, its second slope above 0, and so on, alternating. A mix with weights above 0 does the same. From here on, a function f on (0, ∞) is <i>ever-alternating</i> when (−1)ⁿ f⁽ⁿ⁾(t) ≥ 0 for every n and every t.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two fades, one test">
+\tfrac{1}{1 + t} = \textstyle\int_0^\infty e^{-s t}\, e^{-s}\, ds @@ rates s, weight e^(−s)
+(-1)^n \bigl(\tfrac{1}{1 + t}\bigr)^{(n)} = \tfrac{n!}{(1 + t)^{n+1}} \ge 0 @@ ever-alternating
+\bigl(e^{-t^2}\bigr)^{\prime\prime} = (4t^2 - 2)e^{-t^2} < 0 \text{ near } 0 @@ the bell fails
+\htmlClass{new}{e^{-t^2} \text{ is no mix of fading exponentials}} @@ 
+  </pre>
+  <p data-pid="8561ca">Ever-alternating technique: <b>a mix of fading exponentials Σ wₖ e^(−λₖt) with weights wₖ ≥ 0 and rates λₖ ≥ 0 is ever-alternating, and so is any limit of such mixes; every ever-alternating f is such a limit, a mix over all rates with a weight that is never negative; and for such f every grid f(tᵢ + tⱼ) is never negative.</b> For a finite mix the grid test is a sum of squares; that every ever-alternating function is a mix needs the transform of a weight, which rung 33 carries, and is reported here.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the grid of a mix">
+\textstyle\sum_{i,j} c_i c_j \sum_k w_k e^{-\lambda_k (t_i + t_j)} @@ 
+\textstyle = \sum_k w_k \bigl(\sum_i c_i e^{-\lambda_k t_i}\bigr)^2 @@ 
+\tfrac1{1+t},\ t = 0, 1:\ \ \det\begin{pmatrix} 1 & \frac12 \\ \frac12 & \frac13 \end{pmatrix} = \tfrac1{12} @@ 
+\htmlClass{new}{\ge 0} @@ never negative
+  </pre>
+  <p data-pid="fe5d5f">The test feeds back into 31math31: if f is ever-alternating, k(x, y) = f((x − y)²) is a bump rule in any number of dimensions, which is reported here; with f(t) = e^(−t) it is Evita’s bell bump.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·math3.5.1</span><span class="ph understand">understand</span>What does it mean for a function’s slopes to alternate in sign for ever, and how does a mix of fading exponentials with weights that are never negative give a grid that is never negative?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31math36">
+  <h2 class="sthead"><span class="stno">31math36</span>Moves to Watch Out For</h2>
+  <p data-pid="8346bb">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{every symmetric } k(x, y) \text{ is a bump rule}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; every grid of its values must be never negative, and many symmetric rules fail (31math31)
+\text{the bump fit is good far from the readings}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; far from every reading the bumps die away and the fit falls back to 0 (31math31)
+p \ge 0 \Rightarrow p \text{ is a sum of squares}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; true in one letter, false in two or more (31math33)
+\text{a } Q \text{ with } z^{\mathsf T}Qz = p \text{ proves } p \ge 0\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only a Q that is never negative certifies; others with the same p may not be (31math33)
+\text{any } P \text{ above } 0 \text{ certifies a steady } A\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; P is solved for from the demand that AᵀP + PA be negative definite; a P chosen first may fail it (31math34)
+\text{falling and bending up, so a mix of exponentials}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; every slope must alternate in sign, for ever, not only the first two (31math35)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·math3.6.1</span><span class="ph understand">understand</span>Which move above takes a check made on a few cases for a certificate about every case, and what would the full certificate need?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">31·math3.7.1</span><span class="tagq">do</span>Choose a polynomial in one letter that you suspect is never negative, write its grid with its free entries, find values that makes the grid never negative, and split it into squares.</div>
+  <div class="chq"><span class="chid">31·math3.7.2</span><span class="tagq">make</span>Make a bump rule of your own from a function of one point times the same function of the other, plus a sum of such terms with weights, and fit a few readings with it.</div>
+  <div class="chq"><span class="chid">31·math3.7.3</span><span class="tagq">converse</span>A never-negative grid certifies that a polynomial is never negative. Say when a polynomial that is never negative has no such certificate, and what weaker certificate might still exist.</div>
+  <div class="chq"><span class="chid">31·math3.7.4</span><span class="tagq">edge</span>Find what the bump fit becomes when the bumps are made very narrow, and what it becomes when they are made very wide.</div>
+  <div class="chq"><span class="chid">31·math3.7.5</span><span class="tagq">open</span>How fast a grid search can be run as the number of letters and the degree grow is not settled for every case. Choose a family of polynomials, count the unknowns of its grid, and say what would have to be shown for the search to stay fast.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r31math2.html">← 31·math2 · how do you bound an operator?</a><a href="r31math4.html">31·math4 · how do you draw a smooth curve through points? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="2d48d9">A bump rule is a <b>positive-definite kernel</b> (or positive-semidefinite kernel), its grid the <b>Gram matrix</b> or <b>kernel matrix</b>, and its product space the <b>reproducing kernel Hilbert space</b>, with reading a value as a product the <b>reproducing property</b>; Evita’s bump is the <b>Gaussian</b> or <b>radial basis function kernel</b>, the least-size fit is what the <b>representer</b> result promises, and the noisy fit <b>kernel ridge regression</b>; the same fit read as a guess under chance is <b>kriging</b> or a <b>Gaussian process</b> mean. The split along axes is <b>Mercer’s</b> result; min(s, t) is the covariance of <b>Brownian motion</b>, and the walk written along the axes is its <b>Karhunen-Loève expansion</b>. A polynomial written as squares has a <b>sum-of-squares (SOS) certificate</b>, its grid the <b>Gram matrix</b> of the polynomial, the search <b>sum-of-squares optimisation</b>, and the grid search a <b>semidefinite programme</b> (SDP); the counterexample in two letters is the <b>Motzkin polynomial</b>, and the question of ratios of squares <b>Hilbert’s seventeenth problem</b>. A grid demand is a <b>linear matrix inequality</b> (LMI); Joy’s certificate is a <b>Lyapunov function</b> and AᵀP + PA = −I the <b>Lyapunov equation</b>; the block step is the <b>Schur complement</b>, and the change of letters for design is standard <b>state feedback synthesis</b>. An ever-alternating function is <b>completely monotone</b>, the mix over all rates is <b>Bernstein’s</b> representation as the <b>Laplace transform</b> of a positive measure, and the bump rule from f((x − y)²) is <b>Schoenberg’s</b> result.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="580f9e">James Mercer gave the split along axes in 1909. Stanisław Zaremba used reading by a product in 1907, and Nachman Aronszajn set out the general product space of a bump rule in 1950. Isaac Schoenberg linked ever-alternating functions to bump rules in 1938, and Grace Wahba developed the fit with bumps for smoothing in the 1970s and 1990. Kari Karhunen and Michel Loève wrote a random curve along its axes in the 1940s. David Hilbert showed in 1888 that some never-negative polynomials are no sums of squares, posed his seventeenth problem in 1900, and Emil Artin settled it in 1927; Theodore Motzkin gave his example in 1967. Naum Shor in the 1980s and Pablo Parrilo in 2000 turned the search for squares into a grid search. Aleksandr Lyapunov gave his measure in 1892. The block step is named for Issai Schur, from work of 1917. Stephen Boyd, Laurent El Ghaoui, Eric Feron and Venkataramanan Balakrishnan collected the grid demands of control in a book of 1994. Sergei Bernstein proved the mix of exponentials in 1928.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

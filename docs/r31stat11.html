@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>31·stat11 · Can a Few Hidden Axes Explain a Big Table?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r31stat10.html">← 31·stat10 how much of the wobble comes from each source?</a><a href="r31stat12.html">next: 31·stat12 how can two things be linked without a straight line? →</a></p>
+  <div class="tags"><span class="tag vcls">regression and models</span><span class="tag stat">31·stat11 · statistics</span></div>
+  <h1>Can a Few Hidden Axes Explain a Big Table?</h1>
+  <p data-pid="3f623c">Can a few hidden axes explain a big table? A table of road distances between farms, a table of counts of beetles by field, a sheet of quiz marks, a grid of who agrees with whom, a panel’s scores beside a laboratory’s, sales measured twice a year: each is big, and each can often be rebuilt from a few hidden scores per row. This page draws a map from distances alone, places the rows and columns of a count table on one picture, checks whether one hidden score explains a sheet of correlations, finds an answer key nobody was told from agreement alone, balances groups of columns, picks directions for how well they foretell an answer, and follows two measures and each unit’s own path over time. It spends 31q’s principal components, 31f’s turn, stretch and turn, 31a4’s cosine, 31n’s correlation, 31stat1’s many columns and 31stat6’s folds.</p>
+  <p class="gesture" data-pid="18ff3f">Look for a grid of products underneath the table. Distances hide the products of positions; correlations hide the products of loadings; agreement hides the products of competences. Find the products, take their largest axes, and keep only the axes that carry the table. Then check that the few axes chosen rebuild what was seen.</p>
+</header>
+
+<section class="class step" data-step="31stat111">
+  <h2 class="sthead"><span class="stno">31stat111</span>A Map From Distances Alone</h2>
+  <p data-pid="569aa1">Sarah has only the table of straight-line distances between four farms, in kilometres, and wants their map. Distances do not change if the map is slid or turned, so put the middle of the map at the average of the farms. Then the grid of products of the farms’ positions, each with each, can be rebuilt from the squared distances alone.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four farms, squared distances">
+d^2:\ \ 16,\ 9,\ 25 \text{ for the sides and the diagonal} @@ a 4 by 3 rectangle
+\text{each row of } d^2 \text{ averages } 12.5 @@ so does the whole
+b_{ij} = -\tfrac12\big(d^2_{ij} - \text{row}_i - \text{col}_j + \text{all}\big) @@ centre twice, halve, flip sign
+b_{11} = 6.25,\ \ b_{12} = -\tfrac12(16 - 12.5) = -1.75 @@ and so on
+\htmlClass{new}{\text{stretches } 16 \text{ and } 9,\ \text{the rest } 0} @@ a flat map in two directions
+  </pre>
+  <p data-pid="a24fb6">The square axes of this grid (31d3), each scaled by the root of its stretch, are the map’s coordinates: the farms come back at two either way along one axis and one and a half either way along the other, the rectangle as it was, perhaps turned or mirrored. Distances measured over hills or roads give a grid with some stretches below zero; keep the largest positive ones, as 31q3 kept the flat piece the cloud lies nearest.</p>
+<div class="eqline c6" data-tex="b_{ij} = x_i \cdot x_j,\ \ \text{coordinates} = \sqrt{\lambda_k}\,e_k"></div>
+  <p data-pid="52318f">Distance-map technique: <b>to rebuild positions from a table of distances alone, square the distances, take away each row’s average and each column’s average, add back the overall average, and halve with the sign flipped; the result is the grid of products of positions measured from their average, and its square axes scaled by the roots of their stretches are the coordinates, the number of large stretches saying how many directions the map needs.</b> When only the order of the distances is trusted, a machine moves the points until their distances fall in that order.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat11.1.1</span><span class="ph understand">understand</span>Why can the products of positions be rebuilt from distances alone, and what does a stretch below zero in that grid say about the distances?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat112">
+  <h2 class="sthead"><span class="stno">31stat112</span>Rows and Columns on One Picture</h2>
+  <p data-pid="35a959">Jean counts three kinds of beetle in three kinds of field. The misfit sum of 11stat22 and 30s4 says whether kind and field are linked; it does not say how. Divide each cell’s gap from its no-link count by the root of that count and of the grand total, and the squares of the grid add to the misfit sum over the total.</p>
+  <pre class="lines" data-k="ember" data-label="this page: beetles by field">
+\text{meadow } 30,10,10;\ \text{hedge } 10,25,15;\ \text{ploughed } 5,10,35 @@ 150 beetles
+\text{misfit sum} = 50.8,\ \ 50.8/150 = 0.339 @@ the whole link
+\text{stretch sizes squared}: 0.244,\ 0.095 @@ turn, stretch, turn (31f2)
+\htmlClass{new}{0.244/0.339 \approx 72\%} @@ on the first axis
+  </pre>
+  <p data-pid="42f9c8">Turn, stretch and turn the grid. The first axis runs from meadow to ploughed field, and the beetle kinds sit along it beside the fields they favour; a field and a kind placed far out on the same side go together more than chance gives. Placing rows by their turn times the stretches and columns as arrows by the other turn gives one picture in which each row point’s product with a column arrow rebuilds that cell, as nearly as the axes kept allow (31f4).</p>
+  <p data-pid="428f14">Count-map technique: <b>to see how the rows and columns of a count table are linked, scale each cell’s gap from its no-link count by the root of that count and of the total, factor that grid into turn, stretch and turn, and place rows and columns on the first axes; the squared stretch sizes add to the misfit sum over the total, so each axis’s share of the link is known, and nearness of a row to a column says they go together.</b> The same picture for any table of readings, rows as points and columns as arrows whose products rebuild the table, is a two-way plot of the table’s largest pieces.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat11.2.1</span><span class="ph understand">understand</span>How does turning, stretching and turning the scaled gaps of a count table show which rows go with which columns, and what does each axis’s squared stretch size measure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat113">
+  <h2 class="sthead"><span class="stno">31stat113</span>One Hidden Score Behind Many Columns</h2>
+  <p data-pid="d73152">Claire has four quizzes taken by many pupils, with correlations between each pair. Suppose one hidden skill drives all four, each quiz tied to it by its own loading and otherwise its own noise. Then every correlation is the product of two loadings, and that makes a check: the cross-products of any two pairs that use all four quizzes must be equal.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four quizzes, one hidden skill">
+r_{12} = .72,\ r_{13} = .63,\ r_{14} = .54,\ r_{23} = .56,\ r_{24} = .48,\ r_{34} = .42 @@ 
+r_{12}r_{34} = .302,\ \ r_{13}r_{24} = .302,\ \ r_{14}r_{23} = .302 @@ all equal: one score fits
+\lambda_1 = \sqrt{r_{12}r_{13}/r_{23}} = \sqrt{.81} = .9 @@ three quizzes give one loading
+\htmlClass{new}{\lambda = .9,\ .8,\ .7,\ .6} @@ each quiz’s tie to the skill
+  </pre>
+  <p data-pid="02e2f0">Here the pattern was fixed before the data were looked at: which quizzes load on which hidden score, and which loadings are zero. Then it is checked. With several hidden scores, a machine fits the free loadings and compares the correlations they rebuild with the ones seen; the table for that misfit is held in trust. Finding the scores without a pattern fixed first, by most likely values, is carried by rung 38 (38stat5).</p>
+  <p data-pid="ea14ce">Fixed-pattern technique: <b>to check that a few hidden scores explain a table of correlations, fix beforehand which columns load on which score, write each correlation as the product of loadings the pattern allows, and compare: with one score, the cross-products of pairs covering four columns must agree, and any three columns give one loading as the root of two correlations through it over the third.</b> Principal components (31q) take the axes of the whole spread; this check asks only for the shared part, leaving each column its own noise.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat11.3.1</span><span class="ph understand">understand</span>Why does one hidden score make the cross-products of correlations over four columns agree, and why is the pattern fixed before the data are seen?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat114">
+  <h2 class="sthead"><span class="stno">31stat114</span>The Answer Key Nobody Was Told</h2>
+  <p data-pid="323d8e">Twenty gardeners mark a long list of plants as weed or not, and no one has the answer key. Terry wants both the key and how far to trust each gardener. Suppose each gardener knows a plant’s answer with chance d, their competence, and otherwise tosses a coin. Two gardeners agree when both know, or by luck.</p>
+  <pre class="lines" data-k="ember" data-label="this page: agreement from competence">
+P(\text{agree}) = d_id_j + \tfrac12(1 - d_id_j) @@ both know, or luck
+m_{ij} = 2P(\text{agree}) - 1 = d_i d_j @@ agreement beyond chance
+m_{12} = .72,\ m_{13} = .45,\ m_{23} = .40 @@ three of the gardeners
+\htmlClass{new}{d_1 = \sqrt{.72 \times .45/.40} = .9} @@ and d₂ = .8, d₃ = .5
+  </pre>
+  <p data-pid="c99d4e">The grid of agreement beyond chance is a product of competences, so it is the last footing’s one hidden score: its first axis (31q2, by 31p1’s repeated multiplying) gives every competence at once. A first stretch far above the second says the group shares one key. Then each plant is decided by a weighted vote, each gardener’s word counting by the log odds that they are right.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one plant, a weighted vote">
+P(\text{right}) = \tfrac{1 + d}{2}:\ \ \ln 19,\ \ln 9,\ \ln 3 @@ 2.94, 2.20, 1.10
+\text{gardener 1 says weed; 2 and 3 say not} @@ 
+\htmlClass{new}{2.94 < 2.20 + 1.10:\ \text{not a weed}} @@ though the best one disagrees
+  </pre>
+  <p data-pid="248440">Agreement-key technique: <b>when many people answer the same questions and no key is known, take each pair’s agreement beyond chance, which is the product of their competences; the first axis of that grid gives each person’s competence, a first stretch far above the second says they share one key, and the key is found by weighting each answer by the log odds of that person being right.</b> It finds what the group shares, which is not proof that the shared answer is true.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat11.4.1</span><span class="ph understand">understand</span>Why does agreement beyond chance between two people come out as the product of their competences, and how does that let a key be found that nobody was told?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat115">
+  <h2 class="sthead"><span class="stno">31stat115</span>Groups of Columns Given Equal Say</h2>
+  <p data-pid="8dbd6c">Joy has five cheeses scored by a tasting panel on many columns and measured by a laboratory on a few. Put all the columns into one principal-components fit and the panel, with more columns and wider scores, sets the axes alone. So scale each group first: divide every group by its own largest stretch size (31f3), so that each group’s strongest direction counts one, then join them and take the axes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two groups, balanced">
+\text{panel: } \sigma_1 = 6;\ \ \text{laboratory: } \sigma_1 = 2 @@ largest stretch sizes
+\text{panel} \div 6,\ \ \text{laboratory} \div 2 @@ each group’s strongest axis now 1
+\htmlClass{new}{\text{common axes of the joined table}} @@ neither group can take over
+  </pre>
+  <p data-pid="432e35">A column of kinds, such as rind washed or not, enters as a yes-or-no column for each kind, each divided by the root of its share, so that rare kinds are not drowned and the misfit sum of the count-map is respected. To ask whether two studies found the same axis, set their loadings side by side and take the cosine between the two lists (31a4), without centring them first.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two studies, one axis?">
+(.8,\ .7,\ .6) \cdot (.7,\ .8,\ .5) = 1.42 @@ 
+|a|^2 = 1.49,\ \ |b|^2 = 1.38 @@ 
+\htmlClass{new}{\cos = 1.42/\sqrt{1.49 \times 1.38} \approx .99} @@ the same axis
+  </pre>
+  <p data-pid="833eb0">Balanced-groups technique: <b>when columns come in groups, divide each group by its own largest stretch size before taking common axes, so no group dominates by its size or count; enter a column of kinds as yes-or-no columns divided by the roots of their shares; and judge whether two sets of loadings show the same axis by the cosine between them, near one meaning the same.</b> Custom takes about 0.95 as the same and below about 0.85 as different.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat11.5.1</span><span class="ph understand">understand</span>Why is each group of columns divided by its own largest stretch size before common axes are taken, and what does the cosine between two lists of loadings measure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat116">
+  <h2 class="sthead"><span class="stno">31stat116</span>Directions Chosen for the Answer</h2>
+  <p data-pid="be63f7">Evita foretells the water in wheat from light readings at hundreds of colours, many more columns than samples, and the columns move together. 31stat3 charged large weights. Another way is to fit on a few new columns. Principal components choose them by their own spread; but the widest direction among the readings may have nothing to do with the water.</p>
+  <pre class="lines" data-k="ember" data-label="this page: wide is not useful">
+x_1 = (3,\ 3,\ -3,\ -3),\ \ x_2 = (1,\ -1,\ 1,\ -1) @@ centred readings
+y = (2,\ -2,\ 2,\ -2) @@ the answer
+\text{most spread: along } x_1,\ \text{at right angles to } y @@ 31q2 picks a useless axis
+\htmlClass{new}{X^{\mathsf T}y = (0,\ 8):\ \text{along } x_2} @@ the answer’s own direction
+  </pre>
+  <p data-pid="52420b">So take the direction w in proportion to Xᵀy, the co-spreads of the columns with the answer, form the new column t = Xw, and fit y on t. Then take away from every column its shadow on t (31b1) and repeat, as many times as the folds of 31stat6 say helps. Each new column is chosen for how strongly it moves with the answer, not for its own spread alone.</p>
+  <p data-pid="0bbfcd">Answer-led technique: <b>with many tangled columns, build new columns one at a time, each along the co-spreads of the remaining columns with the answer, fit the answer on each, and take each new column’s shadow out of the columns before the next; stop at the number the folds favour.</b> It sits between principal components, which ignore the answer, and the plain fit, which uses every direction. The same idea links blocks of columns in a chain, each block reduced to a score chosen to move with the next.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat11.6.1</span><span class="ph understand">understand</span>Why can the direction of most spread among the columns be useless for foretelling an answer, and how does building each new column along the co-spreads with the answer avoid that?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat117">
+  <h2 class="sthead"><span class="stno">31stat117</span>Who Leads Whom Over Time</h2>
+  <p data-pid="1c8d44">Mike follows many shops for two years and records two things each year: shelf space given to a range, and its sales. They are correlated. Does space drive sales, or do selling ranges win space? Fit each second-year measure on both first-year measures (31stat1), in standard units, and compare the two crossing paths.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two years, two measures">
+r(S_1, D_1) = .5,\ r(S_2, S_1) = .6,\ r(S_2, D_1) = .45 @@ S sales, D space
+\text{path } D_1 \to S_2 = \tfrac{.45 - .6 \times .5}{1 - .5^2} = .20 @@ the 2 by 2 fit (31b3)
+r(D_2, D_1) = .7,\ r(D_2, S_1) = .3 @@ 
+\htmlClass{new}{\text{path } S_1 \to D_2 = \tfrac{.3 - .7 \times .5}{.75} \approx -.07} @@ space leads, sales do not
+  </pre>
+  <p data-pid="67159c">The paths hold earlier values fixed, so they are not the plain correlations. But they are read across shops. A shop that is always large has much space and many sales in both years, and that steady difference can pose as a crossing path. Giving each shop its own steady level and fitting the paths to each shop’s swings about it asks the question within a shop.</p>
+  <p data-pid="b05cbe">Crossing-path technique: <b>with two measures taken at two or more times, fit each later measure on both earlier ones and compare the paths that cross from one measure to the other; give each unit its own steady level when the question is about swings within a unit, since steady differences between units can pose as crossing paths.</b> A crossing path is a timing pattern, not proof of a cause: 30v1’s seeing against doing still holds.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat11.7.1</span><span class="ph understand">understand</span>Why are later measures fitted on both earlier ones before the crossing paths are compared, and how can steady differences between units pose as a crossing path?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat118">
+  <h2 class="sthead"><span class="stno">31stat118</span>Each Unit Its Own Start and Slope</h2>
+  <p data-pid="1d1718">Randy follows shops over four quarters. Each shop has its own starting level and its own rate of rise. Write each reading as start plus slope times the quarter plus noise, with starts and slopes drawn with their own spreads. That is a fixed pattern of loadings: one for the start in every quarter, and 0, 1, 2, 3 for the slope.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four quarters, a line per shop">
+y_{t} = a + b\,t + e_t,\ \ t = 0,\ 1,\ 2,\ 3 @@ loadings fixed
+\textstyle\sum (t - 1.5)^2 = 5 @@ 
+\text{spread of fitted slopes} = 1.4,\ \ \sigma^2_e = 2 @@ each shop’s line (31m)
+\htmlClass{new}{\text{true slope spread} = 1.4 - 2/5 = 1.0} @@ the noise in a fitted slope taken out
+  </pre>
+  <p data-pid="87e4e3">Fitted lines carry noise, so their spread overstates the spread of true slopes by the noise over the sum of squared times. The co-spread of starts and slopes says whether shops that start high rise faster. This is 31stat104’s random shift with a random slope beside it, written as a pattern of loadings.</p>
+  <p data-pid="5159c5">Own-path technique: <b>to describe growth across units, give each unit its own start and slope as hidden scores with loadings fixed at one and at the times, and estimate the spreads and co-spread of starts and slopes; from fitted lines, the spread of slopes less the noise over the sum of squared times from their average is the true spread.</b> Curved paths add a hidden score with loadings at the squared times.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat11.8.1</span><span class="ph understand">understand</span>Why does the spread of slopes fitted unit by unit overstate the spread of the true slopes, and what pattern of loadings writes growth as hidden scores?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat119">
+  <h2 class="sthead"><span class="stno">31stat119</span>Moves to Watch Out For</h2>
+  <p data-pid="b9113a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{products grid from raw squared distances, uncentred}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; centre the squared distances twice before halving, or the grid depends on where the origin sits (31stat111)
+\text{one hidden score, since all correlations are high}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; check that the cross-products over four columns agree (31stat113)
+\text{the key is the majority answer}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; weight each answer by the log odds of that person being right (31stat114)
+\text{panel and laboratory columns pooled as they are}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; divide each group by its own largest stretch size first (31stat115)
+\text{first principal component as the predictor}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the widest direction may be at right angles to the answer; choose along the co-spreads with the answer (31stat116)
+\text{a crossing path, so a cause}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; steady differences between units and unmeasured causes can pose as paths (31stat117)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat11.9.1</span><span class="ph understand">understand</span>Which move above takes the direction of most spread among the columns to foretell an answer, and what should choose the direction instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">31·stat11.10.1</span><span class="tagq">do</span>Take a table of distances between a few places you know, rebuild the products grid by centring twice, and read the map from its axes.</div>
+  <div class="chq"><span class="chid">31·stat11.10.2</span><span class="tagq">make</span>Make up competences for a handful of people, simulate their answers to many yes-or-no questions on a computer, and check that the agreement grid gives back the competences and the key.</div>
+  <div class="chq"><span class="chid">31·stat11.10.3</span><span class="tagq">converse</span>One hidden score makes the cross-products over four columns agree. Decide whether agreeing cross-products prove that one hidden score is there, and give a reason.</div>
+  <div class="chq"><span class="chid">31·stat11.10.4</span><span class="tagq">edge</span>Say what becomes of the distance-map technique when the distances come from a tree of branches rather than a flat map, and how its stretches show it.</div>
+  <div class="chq"><span class="chid">31·stat11.10.5</span><span class="tagq">open</span>Crossing paths between two measures over time are read as who leads whom. Say what design would show a lead to be a cause, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r31stat10.html">← 31·stat10 · how much of the wobble comes from each source?</a><a href="r31stat12.html">31·stat12 · how can two things be linked without a straight line? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="91522f">The distance map is <b>multidimensional scaling</b>, the centring-twice method <b>classical</b> or <b>Torgerson scaling</b> (principal coordinates analysis), and the version that keeps only order <b>non-metric multidimensional scaling</b>. The count map is <b>correspondence analysis</b>; the misfit sum over the total is the <b>total inertia</b>, and rows and columns on one picture a <b>biplot</b>. A fixed pattern of loadings checked against the correlations is <b>confirmatory factor analysis</b>, a part of <b>structural equation modelling</b>; the agreeing cross-products are <b>vanishing tetrad differences</b>, and the hidden scores <b>latent variables</b> or <b>factors</b>. The answer key from agreement is <b>cultural consensus theory</b>, its competence the <b>cultural competence</b>, and the weighted vote its <b>answer key estimate</b>. Balanced groups are <b>multiple factor analysis</b>; columns of kinds mixed with readings are handled by <b>factor analysis of mixed data</b>; the cosine between loadings is <b>Tucker’s congruence coefficient</b>. The answer-led columns are <b>partial least squares regression</b> (projection to latent structures), its directions <b>weights</b>, its new columns <b>scores</b>, and the chain of blocks <b>PLS path modelling</b>. Crossing paths are a <b>cross-lagged panel model</b>, and with each unit’s steady level a <b>random intercept cross-lagged panel model</b>. Each unit’s own start and slope is <b>latent growth modelling</b> or a growth curve model, the start the <b>intercept factor</b> and the slope the <b>slope factor</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="8ebce2">Gale Young and Alston Householder showed in 1938 that centred squared distances give the products grid, and Warren Torgerson made it a method in 1952; Roger Shepard and Joseph Kruskal gave the order-only version in 1962 and 1964. Hermann Hirschfeld found the count-map axes in 1935 and Jean-Paul Benzécri built correspondence analysis in France in the 1960s and 1970s; Ruben Gabriel introduced the biplot in 1971. Charles Spearman used the tetrad differences in the early twentieth century, and Karl Jöreskog made confirmatory factor analysis practical in 1969. A. Kimball Romney, Susan Weller and William Batchelder set out cultural consensus theory in 1986. Cyril Burt in 1948 and Ledyard Tucker in 1951 proposed the congruence coefficient; Brigitte Escofier and Jérôme Pagès developed multiple factor analysis in the 1980s. Herman Wold devised partial least squares from the 1960s and 1970s, and his son Svante Wold carried it into chemistry in the 1980s. Donald Campbell proposed cross-lagged comparisons in 1963, and Ellen Hamaker and coworkers added each unit’s steady level in 2015. William Meredith and John Tisak set out latent growth curves in 1990.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

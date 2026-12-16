@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>33·phys3 · How Do Fronts and Waves Travel?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r33phys2.html">← 33·phys2 which coordinates and transforms crack a field equation?</a><a href="r33phys4.html">next: 33·phys4 when does a smooth flow break up, and how does it churn? →</a></p>
+  <div class="tags"><span class="tag vcls">waves and sound</span><span class="tag phys">33·phys3 · physics</span></div>
+  <h1>How Do Fronts and Waves Travel?</h1>
+  <p data-pid="dfc41d">How do fronts and waves travel? A balloon feels the air warm or cool as it drifts, a lake let out by a broken dam drains in a fan of waves, fast air turned round a corner speeds up, and a pulse runs down a cable and comes back from its end. A melting line creeps into ice, a burst of radio rides through the high air at a speed of its own, a single hump runs along a canal without spreading, and a row of springs started in one shape gives its energy away and then takes it back. This page follows each along the paths it rides on, with 33g’s riding paths, 33e’s two waves, 33b’s spreading bell and 27f’s stretched vectors.</p>
+  <p class="gesture" data-pid="d42c02">Ride along. Write the rate of change that a moving thing feels, and find the combinations that stay fixed along the paths where news travels: then a front, a fan or an echo is read off those paths. Where a wave is fast inside and slow outside, follow only its outline. Where steepening and spreading pull against each other, look for the shape they balance, and ask whether a weakly bent system really shares its energy.</p>
+</header>
+
+<section class="class step" data-step="33phys31">
+  <h2 class="sthead"><span class="stno">33phys31</span>The Rate a Drifting Thing Feels</h2>
+  <p data-pid="86b864">Jean lets go a small balloon carrying a thermometer. It drifts with the wind at 10 m/s toward cooler air, where the temperature falls 1 °C for every 100 km. Meanwhile the sun warms the air at every fixed place by 0.5 °C an hour. What rate does the balloon’s thermometer read? The chain technique (28c) along its path, x′ = u, gives two terms.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s balloon">
+\tfrac{d}{dt}T(x(t), t) = T_t + u\cdot\nabla T @@ the chain technique (28c)
+u\cdot\nabla T = 10 \times (-10^{-5}) \text{ K/s} @@ −0.36 K an hour
+\htmlClass{new}{+0.5 - 0.36 = +0.14 \text{ K an hour}} @@ what the balloon reads
+  </pre>
+  <p data-pid="5a55eb">From here on, the <i>riding rate</i> of a quantity, written Df/Dt = f_t + u·∇f, is the rate felt by something carried by the flow. 33g’s carried-along statement u_t + cu_x = 0 says its riding rate is 0. Now follow a whole region V(t) whose every point is carried by the flow. Its total of f changes by f’s change inside and by f carried across the moving skin, and 28l3 turns the skin total into a spread.</p>
+  <pre class="lines" data-k="ember" data-label="any region carried by the flow">
+\tfrac{d}{dt}\textstyle\int_{V(t)} f = \int_V f_t + \oint f\,u\cdot n @@ inside, and across the skin
+= \textstyle\int_V \big(f_t + \nabla\cdot(f u)\big) @@ the spread technique (28l3)
+f = \rho,\ \text{mass kept}:\ \rho_t + \nabla\cdot(\rho u) = 0 @@ any region, so everywhere
+\htmlClass{new}{\tfrac{d}{dt}\textstyle\int_{V(t)} \rho g = \int_V \rho\,\tfrac{Dg}{Dt}} @@ per mass: ride along
+  </pre>
+  <p data-pid="14375f">Carried-region technique: <b>a quantity f carried past by a flow u changes, for something riding with the flow, at the riding rate Df/Dt = f_t + u·∇f; and the total of f over a region whose points ride with the flow changes at the total of f_t + ∇·(fu); so mass kept in every carried region gives ρ_t + ∇·(ρu) = 0, and the total of ρ times any g over a carried region changes at the total of ρ Dg/Dt.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·phys3.1.1</span><span class="ph understand">understand</span>What is the difference between the rate of change at a fixed place and the rate felt by something carried by a flow, and how does a total over a carried region change?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33phys32">
+  <h2 class="sthead"><span class="stno">33phys32</span>Two Combinations That Ride: the Dam Break</h2>
+  <p data-pid="2d3a87">Joy holds water 20 cm deep behind a board at one end of a long dry flume and lifts the board out at once. 20cvl24 quoted the result: the front runs at 2√(gh) and the water at the board stands at four ninths of the depth. Shallow water obeys two coupled statements, one keeping the water and one pushing it downhill. With c = √(gh), the speed of small waves, they become two riding statements.</p>
+  <pre class="lines" data-k="ember" data-label="shallow water, depth h and speed u">
+h_t + (hu)_x = 0,\ \ u_t + uu_x + g h_x = 0 @@ water kept, pushed downhill
+c = \sqrt{gh}:\ \ 2c_t + 2uc_x + cu_x = 0 @@ since gh = c²
+u_t + uu_x + 2cc_x = 0 @@ 
+\htmlClass{new}{\big(\partial_t + (u \pm c)\partial_x\big)(u \pm 2c) = 0} @@ add, and subtract
+  </pre>
+  <p data-pid="624c79">From here on, u + 2c and u − 2c are the <i>riding pair</i>: each stays fixed along its own family of riding paths, dx/dt = u + c and dx/dt = u − c. The two speeds are the stretches of the statement’s two-by-two grid (27f), and the pair are found by asking which combination each speed carries. Every forward path in Joy’s flume starts in the still lake, so u + 2c = 2c₀ everywhere; in the fan the backward paths are straight lines from the board’s place at t = 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the fan, c₀ = √(gh₀)">
+u + 2c = 2c_0,\ \ u - c = \tfrac xt @@ 
+u = \tfrac23\big(c_0 + \tfrac xt\big),\ \ c = \tfrac13\big(2c_0 - \tfrac xt\big) @@ 
+\text{front, } c = 0:\ \tfrac xt = 2c_0 @@ 
+\htmlClass{new}{\text{at the board, } x = 0:\ c = \tfrac23 c_0,\ h = \tfrac49 h_0} @@ 
+  </pre>
+  <p data-pid="2be338">For Joy, c₀ = √(9.81 × 0.2) ≈ 1.4 m/s, so the front runs at about 2.8 m/s, a little slower on a real bed with friction, and the fan reaches back into the lake at c₀. A gas pushed by a piston obeys the same kind of pair, with 2a/(γ − 1) in place of 2c. Riding-pair technique: <b>for two coupled first-order wave statements, find the two speeds as the stretches of their grid and the two combinations that each carries unchanged along its riding paths; then where one family of paths all start in a still region, its combination is known everywhere, and the other family alone fixes a fan; for shallow water the pair is u ± 2√(gh) on dx/dt = u ± √(gh).</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·phys3.2.1</span><span class="ph understand">understand</span>How do two combinations that stay fixed along two families of paths solve a pair of coupled wave statements, and what fixes the fan when one family starts in still water?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33phys33">
+  <h2 class="sthead"><span class="stno">33phys33</span>Fast Air Turned Round a Corner</h2>
+  <p data-pid="2f95e4">Mike runs a wind tunnel with air at twice the speed of sound along a flat wall that bends away by 10°. 23aero4 found that air turned into itself slows through a shock. Turned away from itself it does the opposite, smoothly: it spreads through a fan of weak waves, each at 23aero5’s cone angle μ, sin μ = 1/M. Across each weak wave the speed along the wave is unchanged, so a small turn and a small gain in speed are tied.</p>
+  <pre class="lines" data-k="ember" data-label="any air, γ = 1.4, turning away by small steps">
+d\theta = \sqrt{M^2 - 1}\,\tfrac{dV}{V} @@ one weak wave
+\tfrac{dV}{V} = \tfrac{dM}{M\,(1 + M^2/5)} @@ energy kept along the stream
+\nu(M) = \textstyle\int_1^M \tfrac{\sqrt{M^2 - 1}}{1 + M^2/5}\,\tfrac{dM}{M} @@ 
+\htmlClass{new}{\nu = \sqrt6\,\arctan\sqrt{\tfrac{M^2 - 1}{6}} - \arctan\sqrt{M^2 - 1}} @@ 
+  </pre>
+  <p data-pid="54e3bc">From here on, ν(M) is the <i>turning angle</i> of the Mach number M: the turn that takes air from the speed of sound up to M. Turning away by θ raises ν by θ, so ν − θ rides unchanged through the fan, as the riding pair did in footing 2. Read the new Mach number from the new ν.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s corner">
+\nu(2) = 86.4^\circ - 60^\circ = 26.4^\circ @@ 
+\nu = 26.4^\circ + 10^\circ = 36.4^\circ @@ 
+\htmlClass{new}{M \approx 2.38} @@ found by trial
+\mu: 30^\circ \to 24.8^\circ @@ the fan’s two edges
+  </pre>
+  <p data-pid="1f7edb">The pressure and the warmth fall through the fan, by the stream’s kept energy. There is a largest turn, ν at very large M, 90°(√6 − 1) ≈ 130°, beyond which the air leaves the wall altogether. Turning-fan technique: <b>air faster than sound turned away from itself by an angle θ spreads smoothly through a fan of weak waves at the Mach angle, and its turning angle ν(M) = √6 arctan√((M² − 1)/6) − arctan√(M² − 1), for γ = 1.4, rises by exactly θ; so the new Mach number is read from ν, and the fan’s edges lie at the Mach angles before and after.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·phys3.3.1</span><span class="ph understand">understand</span>Why does fast air turned away from itself speed up smoothly instead of through a shock, and how is the new speed read from the turn?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33phys34">
+  <h2 class="sthead"><span class="stno">33phys34</span>A Pulse Down a Cable, and Its Echo</h2>
+  <p data-pid="c1bae6">Evita sends a short step of voltage into 20 m of coaxial cable whose far end is open, and watches the near end on a fast screen. The step arrives, and 200 ns later its echo comes back the same way up. 26elec53 gave the line a coil L and a capacitance C per metre, at one frequency. Taken at every instant, with the small losses dropped, they give two coupled rate statements.</p>
+  <pre class="lines" data-k="ember" data-label="any line, L and C per metre">
+V_x = -L\,I_t,\ \ I_x = -C\,V_t @@ drop along the coil; leak through C
+V_{tt} = \tfrac{1}{LC}\,V_{xx} @@ the string’s statement (33e1)
+V = F(x - vt) + G(x + vt),\ \ v = \tfrac{1}{\sqrt{LC}} @@ 33e2
+\htmlClass{new}{I = \tfrac{F - G}{Z_0},\ \ Z_0 = \sqrt{L/C}} @@ the line’s own resistance
+  </pre>
+  <p data-pid="8707f3">From here on, Z₀ is the line’s <i>own resistance</i>: a wave running one way carries current V/Z₀. So V + Z₀I rides forward and V − Z₀I rides back, the riding pair of footing 2 for a cable. At the far end a resistor R demands V = RI, and that fixes the share sent back.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s cable">
+L = 250 \text{ nH},\ C = 100 \text{ pF per metre} @@ 
+v = \tfrac{1}{\sqrt{2.5 \times 10^{-17}}} = 2 \times 10^8 \text{ m/s} @@ 40 m in 200 ns
+Z_0 = \sqrt{2500} = 50\ \Omega @@ 
+\htmlClass{new}{\tfrac{G}{F} = \tfrac{R - Z_0}{R + Z_0}} @@ open +1, shorted −1, matched 0
+  </pre>
+  <p data-pid="6a39b5">With the losses kept, a resistance R and a leak G per metre, a pulse fades and spreads, unless R/L = G/C, when it only fades. Line-pulse technique: <b>a line with coil L and capacitance C per metre obeys V_x = −L I_t and I_x = −C V_t, so voltage runs both ways at v = 1/√(LC), each wave carrying current ±V/Z₀ with Z₀ = √(L/C); at an end loaded by R the echo is (R − Z₀)/(R + Z₀) times the arriving wave, the same sign at an open end, the opposite at a short, and none when R = Z₀.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·phys3.4.1</span><span class="ph understand">understand</span>What do the coil and capacitance per length of a line fix about a pulse on it, and how does the load at the end decide the echo?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33phys35">
+  <h2 class="sthead"><span class="stno">33phys35</span>A Melting Line That Slows as the Root of Time</h2>
+  <p data-pid="84e9f6">Sarah presses a plate held at 10 °C against one face of a block of ice at 0 °C. A layer of water forms between them and grows. Heat runs down the warmth slope through the water (33a1), and on reaching the ice it is spent on melting, at L per kilogram. 24nav42 grew ice by the same balance, taking the layer as steady. Here the layer’s warmth is found exactly.</p>
+  <p data-pid="616297">From here on, the <i>bell share</i> E(z) is (2/√π) times the total of e^(−s²) from 0 to z, which is 2Φ(z√2) − 1 in 30m3’s running total. E(x/(2√(αt))) is a total of 33b3’s spreading bell, and so solves the heat statement. Try a layer of width s = 2λ√(αt), with λ to be found.</p>
+  <pre class="lines" data-k="ember" data-label="any melting face, plate warmer by ΔT">
+T = \Delta T\Big(1 - \tfrac{E(x/2\sqrt{\alpha t})}{E(\lambda)}\Big) @@ 0 at x = s
+\rho L\,s^{\prime} = -k\,T_x(s) @@ heat in melts the ice
+\htmlClass{new}{\lambda\,e^{\lambda^2}E(\lambda) = \tfrac{\text{St}}{\sqrt\pi},\ \ \text{St} = \tfrac{c\,\Delta T}{L}} @@ k/(ρα) = c
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s ice">
+\text{St} = \tfrac{4.19 \times 10}{334} \approx 0.125 @@ 
+\lambda \approx 0.245 @@ by trial
+s = 2 \times 0.245\sqrt{1.4 \times 10^{-7}\,t} @@ α of water
+\htmlClass{new}{1 \text{ h}: 1.1 \text{ cm};\ \ 1 \text{ day}: 5.4 \text{ cm}} @@ 
+  </pre>
+  <p data-pid="069c75">When St is small, λ² ≈ St/2, and s² ≈ 2kΔT t/(ρL), 24nav42’s rule: the steady layer was the first step of this. Melting-line technique: <b>a melting or freezing line fed through a layer that is warmed from a face held at a fixed warmth moves as s = 2λ√(αt), with λ fixed by λe^(λ²)E(λ) = St/√π, St = cΔT/L; so four times the time gives twice the melt, and for a small St the rule falls back to s² = 2kΔT t/(ρL).</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·phys3.5.1</span><span class="ph understand">understand</span>Why does a melting line fed by heat through its own melted layer move as the square root of time, and what single number fixes how fast?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33phys36">
+  <h2 class="sthead"><span class="stno">33phys36</span>Following Only the Outline</h2>
+  <p data-pid="c55285">Mike sends a short burst of a shortwave tone up into the thin charged air high above the earth. Inside the burst the wave swings millions of times a second; its outline, the burst itself, changes over many swings. In a charged gas the wave obeys the string’s statement with a pull back to rest at the ringing rate ω_p of 24phys71, so ω² = c²k² + ω_p². Write the wave as a slow outline A times a fast turning.</p>
+  <pre class="lines" data-k="ember" data-label="any wave with u_tt = c²u_xx − ω_p²u">
+u = A(x, t)\,e^{i(kx - \omega t)} @@ 
+A_{tt} - 2i\omega A_t = c^2(A_{xx} + 2ikA_x) @@ the ω² terms cancel
+-2i\omega A_t \approx 2ic^2k\,A_x @@ drop A_tt and A_xx
+\htmlClass{new}{A_t + \tfrac{c^2k}{\omega}\,A_x = 0} @@ carried along (33g1)
+  </pre>
+  <p data-pid="ac61c1">From here on, dropping an outline’s second slopes is <i>following the outline</i>. It is fair when A changes little over one wavelength and one swing, so A_tt is small against ωA_t and A_xx against kA_x. What is left is a first-order riding statement: the outline is carried at c²k/ω, which is dω/dk, 32phys4’s speed of a bunch of waves. Here it is below c, while the crests run faster than c.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s burst">
+v_{\text{crest}}\,v_{\text{outline}} = \tfrac{\omega}{k}\cdot\tfrac{c^2k}{\omega} = c^2 @@ 
+\htmlClass{new}{\omega = 2\omega_p:\ v_{\text{outline}} = \tfrac{\sqrt3}{2}c \approx 0.87c} @@ 
+  </pre>
+  <p data-pid="ec7af4">Keeping the next terms makes the outline spread slowly as it goes; that is carried by the infinity series. Outline technique: <b>write a fast wave as a slowly changing outline A times e^(i(kx − ωt)); where A changes little over a wavelength and a swing, drop its second slopes; the wave statement then becomes a first-order statement that carries the outline unchanged at the bunch speed dω/dk.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·phys3.6.1</span><span class="ph understand">understand</span>When may the second slopes of a wave’s outline be dropped, and what speed does the outline then travel at?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33phys37">
+  <h2 class="sthead"><span class="stno">33phys37</span>A Hump That Keeps Its Shape</h2>
+  <p data-pid="193627">Joy sees a narrow boat stop sharply on a canal. A single smooth hump of water rolls on ahead, and keeps its shape for a long way. 33g3 showed that a hump whose top moves faster than its foot steepens and breaks. In shallow water, short ripples also run at a different speed from long ones, so a hump also tends to spread. A scaled statement keeps just these two effects.</p>
+  <pre class="lines" data-k="ember" data-label="the scaled statement, and a shape that rides">
+u_t + 6uu_x + u_{xxx} = 0 @@ steepening; spreading
+u = f(x - ct):\ -cf^{\prime} + 6ff^{\prime} + f^{\prime\prime\prime} = 0 @@ 
+-cf + 3f^2 + f^{\prime\prime} = 0 @@ undo once; f fades far off
+f^{\prime\,2} = cf^2 - 2f^3 @@ times f′, undo again
+\htmlClass{new}{f = \tfrac c2\,\text{sech}^2\big(\tfrac{\sqrt c}{2}(x - ct)\big)} @@ sech = 1/cosh
+  </pre>
+  <p data-pid="fd705b">From here on, this is a <i>lasting hump</i>. Its height is c/2 and its width about 2/√c: a taller hump is narrower and runs faster, at twice its height in these units. In water of depth d a hump of height a runs at about √(gd)(1 + a/(2d)), faster than small waves.</p>
+  <pre class="lines" data-k="ember" data-label="check by putting it back">
+f^{\prime} = -\tfrac{c^{3/2}}{2}\,\text{sech}^2\theta\tanh\theta,\ \ \theta = \tfrac{\sqrt c}{2}(x - ct) @@ 
+f^{\prime\,2} = \tfrac{c^3}{4}\,\text{sech}^4\theta\,(1 - \text{sech}^2\theta) @@ tanh² = 1 − sech²
+\htmlClass{new}{= cf^2 - 2f^3} @@ 
+  </pre>
+  <p data-pid="17b1a8">When a taller lasting hump catches a shorter one, they pass through each other and come out with their old shapes and speeds, only shifted a little. Lasting-hump technique: <b>where a wave’s steepening, which grows with its height, is balanced by spreading, which separates its short ripples from its long ones, a hump can ride unchanged; try a shape moving at a fixed speed, undo the statement twice, and for u_t + 6uu_x + u_xxx = 0 the hump is (c/2)sech²(√c(x − ct)/2), taller ones narrower and faster.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·phys3.7.1</span><span class="ph understand">understand</span>What two effects must balance for a single hump to keep its shape, and how are a lasting hump’s height, width and speed tied together?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33phys38">
+  <h2 class="sthead"><span class="stno">33phys38</span>Energy That Comes Back</h2>
+  <p data-pid="7771ca">Mike programs a computer to follow a row of beads joined by springs, the ends held fixed, with the springs’ pull given a small extra term that grows as the stretch squared. He starts it in the slowest shape of the row and records how much energy each shape holds. 31strc1 split the plain row into shapes that go on their own; 30phys4 expected that energy shared among many shapes ends evenly spread among them.</p>
+  <pre class="lines" data-k="ember" data-label="a row of N beads, mass m, springs K">
+mx_j^{\prime\prime} = K(x_{j+1} - 2x_j + x_{j-1}) + \text{a small square term} @@ 
+\text{shape } n:\ \sin\tfrac{jn\pi}{N + 1} @@ from 31strc1
+\omega_n = 2\sqrt{K/m}\,\sin\tfrac{n\pi}{2(N + 1)} @@ 
+\htmlClass{new}{E_n = \tfrac12\big(A_n^{\prime\,2} + \omega_n^2A_n^2\big)} @@ the energy of shape n
+  </pre>
+  <p data-pid="45387c">The square term passes energy from the first shape to the second, third and fourth, as expected. Then, against expectation, the energy flows back, and after some hundreds of swings of the slowest shape nearly all of it is in the first shape again. The row does not spread its energy evenly, at least not for a very long time.</p>
+  <p data-pid="fb8881">Long waves on the row obey a statement like footing 7’s, in which steepening and spreading balance. The start breaks into a few lasting humps, which run, pass through each other, and come back together near the start’s shape, so the energy returns. Returning-energy technique: <b>to test whether a weakly bent system of many swings shares its energy, start it in one of its plain shapes and follow each shape’s energy E_n = ½(A_n′² + ω_n²A_n²); a row of springs with a small square term does not spread its energy evenly as expected, but returns it nearly whole to the starting shape, because its long waves form lasting humps.</b> Whether, and how slowly, the sharing finally happens for very long times is still being studied.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·phys3.8.1</span><span class="ph understand">understand</span>How is it tested whether a weakly bent row of swings shares its energy evenly, and what did the test show?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33phys39">
+  <h2 class="sthead"><span class="stno">33phys39</span>Moves to Watch Out For</h2>
+  <p data-pid="c4eb73">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the balloon reads } T_t \text{ alone}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; add u·∇T: the riding rate is what a carried thing feels (33phys31)
+\text{the dam-break front runs at } \sqrt{gh}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; u + 2c rides from the still lake, so the front runs at 2√(gh) (33phys32)
+\text{fast air turned away: a shock}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; turned away it fans out smoothly; turned into itself it shocks (33phys33)
+\text{an open cable end sends no echo}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; an open end returns the wave with the same sign (33phys34)
+\text{the melted layer grows steadily in time}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it grows as the root of time, s = 2λ√(αt) (33phys35)
+\text{a taller lasting hump runs slower}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; taller is narrower and faster, at twice its height in scaled units (33phys37)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·phys3.9.1</span><span class="ph understand">understand</span>Which move above treats the rate of change at a fixed place as the rate felt by something carried along, and what must be added?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">33·phys3.10.1</span><span class="tagq">do</span>Choose a depth of still water behind a gate, and find the speed of the front, the depth at the gate and how far back into the water the fan has reached after a chosen time.</div>
+  <div class="chq"><span class="chid">33·phys3.10.2</span><span class="tagq">make</span>Make up a cable with its coil and capacitance per length and a resistor at its end, and work out the echo’s size and sign and how long it takes to return.</div>
+  <div class="chq"><span class="chid">33·phys3.10.3</span><span class="tagq">converse</span>A lasting hump keeps its shape. Decide whether every wave that keeps its shape needs steepening balanced by spreading, and give an example either way.</div>
+  <div class="chq"><span class="chid">33·phys3.10.4</span><span class="tagq">edge</span>Say what becomes of the melting-line rule when the plate is only a little warmer than the ice, and what when it is very much warmer.</div>
+  <div class="chq"><span class="chid">33·phys3.10.5</span><span class="tagq">open</span>A row of springs with a small square term returned its energy instead of sharing it. Say what you would change about the row to make it share, and how you would tell sharing from a very slow return.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r33phys2.html">← 33·phys2 · which coordinates and transforms crack a field equation?</a><a href="r33phys4.html">33·phys4 · when does a smooth flow break up, and how does it churn? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="00870a">The riding rate is the <b>material derivative</b> (also <b>convective</b> or <b>substantial derivative</b>), the carried-region rule the <b>Reynolds transport</b> rule, and ρ_t + ∇·(ρu) = 0 the <b>continuity equation</b>. The riding pair are <b>Riemann invariants</b>, their paths <b>characteristics</b>, the two statements the <b>shallow water equations</b> (Saint-Venant), the fan a <b>centred rarefaction wave</b>, and the result the <b>Ritter solution</b> of the <b>dam break</b>. The turning fan is the <b>Prandtl-Meyer expansion fan</b>, ν the <b>Prandtl-Meyer function</b>, μ the <b>Mach angle</b>, and the largest turn about 130.45°. The cable’s statements are the <b>telegrapher’s equations</b>, Z₀ the <b>characteristic impedance</b>, the echo share the <b>reflection coefficient</b>, R/L = G/C the <b>Heaviside condition</b> for a <b>distortionless line</b>, and sending a step to read echoes <b>time-domain reflectometry</b>. The melting line is the <b>Stefan problem</b>, s = 2λ√(αt) its <b>similarity solution</b> (the Neumann solution), St the <b>Stefan number</b>, and E the <b>error function</b>, erf. Following the outline is the <b>slowly varying envelope approximation</b>, the outline’s speed the <b>group velocity</b>, the crest speed the <b>phase velocity</b>, and the charged air the <b>ionosphere</b>, a <b>plasma</b>. The lasting hump is a <b>solitary wave</b> or <b>soliton</b>, the statement the <b>Korteweg-de Vries equation</b>, and sech the <b>hyperbolic secant</b>. The row of springs is the <b>Fermi-Pasta-Ulam-Tsingou problem</b>, the return <b>FPUT recurrence</b>, and even sharing <b>equipartition</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="116d80">Bernhard Riemann found the riding pair for sound in 1860, and August Ritter solved the dam break in 1892. Ludwig Prandtl and Theodor Meyer described the turning fan in 1907 and 1908. Oliver Heaviside wrote the cable statements and the distortionless condition in the 1870s and 1880s. Josef Stefan studied ice growth in 1889 to 1891, and Franz Neumann had the similarity solution earlier, in the 1860s (not yet revisited). John Scott Russell followed a lasting hump on a canal on horseback in 1834, and Diederik Korteweg and Gustav de Vries wrote its statement in 1895. Enrico Fermi, John Pasta, Stanislaw Ulam and Mary Tsingou ran the row of springs on an early computer in 1953 to 1955, and Norman Zabusky and Martin Kruskal explained the return by lasting humps in 1965, naming them solitons.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

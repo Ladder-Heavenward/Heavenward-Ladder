@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>34·math4 · What Must Every Continuous Map Do?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r34math3.html">← 34·math3 how strange can a space or a knot be?</a><a href="r34phys3.html">next: 34·phys3 how do charges push and radiate? →</a></p>
+  <div class="tags"><span class="tag vcls">topology</span><span class="tag math">34·math4 · mathematics</span></div>
+  <h1>What Must Every Continuous Map Do?</h1>
+  <p data-pid="21c792">What must every continuous map do? Rung 12 found that a continuous map on a stretch takes every value between, and 34h found that a continuous map of the disc keeps a point. This page finds more things continuity forces. Somewhere on the earth, two opposite points have the same temperature and the same pressure, and a fine net of labelled weather stations finds them. A route that ends as high as it starts has a level stretch of every whole fraction of its length, and of no other length for sure. A drawing can be right at every corner and still be no solid, and the proof is a total round a loop. And overlapping counts from light meters give the exact number of lanterns, if the counting is done with the characteristic of 34f.</p>
+  <p class="gesture" data-pid="5d28ef">To show a continuous map must do something, suppose it does not and build what cannot exist: a loop that winds an odd number of times and also slides to a point, a sum of signs that are all one sign and add to 0, or depth steps that total something round a loop that should close.</p>
+</header>
+
+<section class="class step" data-step="34math41">
+  <h2 class="sthead"><span class="stno">34math41</span>Opposite Points Share a Value</h2>
+  <p data-pid="facb46">Joy reads the weather map of the whole earth. Temperature varies without jumps from place to place. Go round the equator and compare each place with the one exactly opposite it: the difference starts at some value and, half way round, is the same difference turned over. By 12a it is 0 somewhere, so two opposite points on the equator share a temperature.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one reading, on a circle">
+g(x) = T(x) - T(-x) @@ x on the equator, −x opposite
+g(-x) = -g(x) @@ the difference turns over
+\htmlClass{new}{g = 0 \text{ somewhere}} @@ in-between value (12a)
+  </pre>
+  <p data-pid="5f6cb7">Two readings, temperature and pressure, need the whole sphere. Opposite-points technique: <b>every continuous map f from the sphere to the plane sends some pair of opposite points to the same point.</b> Suppose not. Then g(x) = f(x) − f(−x) is never 0 and g(−x) = −g(x). On the equator, u = g/|g| is a loop on the circle with u(−x) = −u(x).</p>
+  <pre class="lines" data-k="ember" data-label="this page: an odd winding that must be 0">
+\alpha(\theta) \text{ a lift of } u \text{ round the equator} @@ path-lift (34g3)
+\alpha(\theta + \pi) - \alpha(\theta) \in \{\pm\pi, \pm 3\pi, \dots\} @@ u(−x) = −u(x): half a turn, odd
+\text{continuous, in a set with gaps} \Rightarrow \text{constant} @@ in one piece (34c2)
+w(u) = \tfrac{2(2m+1)\pi}{2\pi} = 2m + 1 \ne 0 @@ once round is twice half round
+u \text{ extends over the upper half, a disc} \Rightarrow w(u) = 0 @@ the disc’s loops slide to a point (34g1, 34g4)
+\htmlClass{new}{\text{false: some } g(x) = 0} @@ 
+  </pre>
+  <p data-pid="c68694">Somewhere, now, two places on opposite sides of the earth have the same temperature and the same pressure, if both vary continuously. The same turning over every direction at once halves three solids by one flat cut, the bread and ham that 12math4 sent to this rung.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">34·math4.1.1</span><span class="ph understand">understand</span>What does the opposite-points technique say, and why must a map that broke it give a loop that winds an odd number of times and also not at all?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="34math42">
+  <h2 class="sthead"><span class="stno">34math42</span>Labels That Find the Pair</h2>
+  <p data-pid="61494a">Joy’s weather comes from stations on a fine net of triangles over the northern half of the earth, flattened to a disc, with each station on the equator paired with the one opposite it. At each station she writes a label: 1 or −1 when the temperature difference g₁ is larger in size than the pressure difference g₂, by its sign; 2 or −2 when g₂ is larger, by its sign. Opposite stations on the equator get opposite labels, since g turns over.</p>
+  <p data-pid="32815a">From here on, an edge of the net is a door when its two ends carry opposite labels, such as 2 and −2. Labelled-pair technique: <b>if a net of triangles over a disc is labelled from 1, −1, 2, −2 with opposite labels at opposite points of the rim, some edge is a door.</b> On a stretch it is a count of doors, done below; on the disc the door count is held in trust, and the technique also follows from the opposite-points technique.</p>
+  <pre class="lines" data-k="ember" data-label="this page: doors on a stretch">
+\text{labels } \pm1 \text{ along } [-1, 1],\ \ \ell(-1) = -\ell(1) @@ ends opposite
+\text{each door changes the sign once} @@ a door is an edge from 1 to −1
+\text{start and end signs differ} \Rightarrow \text{doors odd} @@ 
+\htmlClass{new}{\text{at least one door}} @@ an odd count is not 0
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: doors give the pair">
+\text{door at size } \tfrac1n:\ \ g_1 \ge |g_2| \text{ at one end},\ -g_1 \ge |g_2| \text{ at the other} @@ labels 1 and −1, say
+\text{a thread of doors settles at } x @@ covered thread (34d4)
+g_1(x) \ge |g_2(x)|,\ \ -g_1(x) \ge |g_2(x)| @@ continuity at the limit
+\htmlClass{new}{g(x) = 0} @@ only 0 meets both
+  </pre>
+  <p data-pid="6a25fb">So the labels turn the opposite-points technique into a search: walk the net from door to door, and a door is within one triangle of a pair of opposite points that share both readings. The finer the net, the nearer.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">34·math4.2.1</span><span class="ph understand">understand</span>What is a door in a labelled net, and how do doors in finer and finer nets close in on two opposite points with the same readings?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="34math43">
+  <h2 class="sthead"><span class="stno">34math43</span>A Level Stretch of Every Whole Fraction</h2>
+  <p data-pid="5c319f">Claire cycles a loop route that ends where it started, at the same height. Is there a stretch of exactly half the route whose two ends are equally high? A third? A fifth? Yes, for every whole fraction. From here on, a level chord of length ℓ is a pair of points ℓ apart along the route at the same height.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a level chord of length one n-th">
+f \text{ continuous on } [0, 1],\ \ f(0) = f(1) @@ the height along the route
+g(x) = f(x + \tfrac1n) - f(x),\ \ 0 \le x \le 1 - \tfrac1n @@ the rise over one n-th
+g(0) + g(\tfrac1n) + \cdots + g(\tfrac{n-1}{n}) = f(1) - f(0) = 0 @@ the sum telescopes
+\text{the } g\text{’s are not all one sign} @@ or they are all 0
+\htmlClass{new}{g = 0 \text{ somewhere}} @@ in-between value (12a)
+  </pre>
+  <p data-pid="880c69">Level-chord technique: <b>a continuous height on a route that ends as high as it starts has a level chord of length one n-th of the route for every whole n; for every length that is not a whole fraction there is a route with no level chord of that length.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: no chord of length ℓ">
+f(x) = \sin^2\!\tfrac{\pi x}{\ell} - x\sin^2\!\tfrac{\pi}{\ell} @@ 1/ℓ not whole
+f(0) = 0 = f(1) @@ sin 0 = 0
+f(x + \ell) - f(x) = -\ell\sin^2\!\tfrac{\pi}{\ell} \ne 0 @@ sin² repeats each ℓ (21i2)
+\htmlClass{new}{\text{no level chord of length } \ell} @@ π/ℓ is not a whole multiple of π
+  </pre>
+  <p data-pid="a3f139">So on a ride with level ends there is always a level stretch of a half, a third or a quarter of the way, and there may be none of two fifths.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">34·math4.3.1</span><span class="ph understand">understand</span>Why does a route that ends as high as it starts always have a level chord of each whole fraction of its length, and why not of every length?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="34math44">
+  <h2 class="sthead"><span class="stno">34math44</span>Right at Every Corner, Wrong Round the Loop</h2>
+  <p data-pid="3a9098">Randy draws three square bars, each joined to the next at a right angle, closing into a triangle. Cover any one corner and the rest is a fine picture of a bent bar. Each corner alone is a fine picture of a solid joint. Yet the whole cannot be built.</p>
+  <p data-pid="db2e18">Seen straight on, a piece of the drawing can be slid toward or away from the eye without changing the picture, so each piece fixes its depth only up to an added amount. Where two pieces overlap, the picture fixes the step of depth from one to the other. From here on, a depth step is that difference, read on an overlap.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the three-bar triangle">
+\text{bars along } e_x,\ e_y,\ e_z,\ \text{length } L @@ each joint square
+\text{eye along } (1,1,1)/\sqrt3 @@ the three bars drawn 120° apart
+L e_x + L e_y + L e_z \text{ seen: } 0 @@ the drawing closes
+\text{depth steps}: \tfrac{L}{\sqrt3} \text{ each} @@ the share along the eye
+\htmlClass{new}{\text{total round the loop} = \sqrt3\,L \ne 0} @@ a solid needs 0
+  </pre>
+  <p data-pid="23b470">Depth-step technique: <b>a drawing assembled from overlapping pieces, each a true picture of a solid, shows one solid only if one depth for each piece gives every depth step on the overlaps; then round every loop of overlapping pieces the steps total 0, and a loop whose steps do not total 0 proves the drawing impossible.</b> It is 34l1’s count of forms that are not slopes: the steps are a form on the loop of pieces, and a depth would be what it is the slope of.</p>
+  <p data-pid="5a74ee">A staircase drawn as four flights round a square, each flight rising, fails the same way: its rises total more than 0 round a loop that should close. In a drawing with perspective, a piece can also be grown or shrunk, and the steps become ratios whose product round the loop must be 1.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">34·math4.4.1</span><span class="ph understand">understand</span>What is a depth step between two pieces of a drawing, and why does a nonzero total round a loop prove no solid fits the drawing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="34math45">
+  <h2 class="sthead"><span class="stno">34math45</span>Counting by Overlaps</h2>
+  <p data-pid="25b4b6">Three lanterns hang over a park, each lighting a patch of ground that is one piece with no hole in it. Light meters spread over the park each report how many lanterns reach them, and nothing else. How many lanterns are there? The three patches overlap in a ring with a dark hole in the middle, so the lit ground is one piece: counting pieces of light gives 1, and is wrong.</p>
+  <p data-pid="24ce4f">Cut the park into corners, open edges and open faces fine enough that the reading h is the same on each. From here on, the overlap total of h is the sum over these cells of h times +1 for a corner, −1 for an edge, +1 for a face. For a patch, the cells inside it give V − E + F, its characteristic (34f1, 34j3), and a patch in one piece with no hole has 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the three lanterns">
+\{h \ge 1\}:\ \text{a ring},\ \ \chi = 0 @@ one piece, one hole (34f)
+\{h \ge 2\}:\ \text{three lenses},\ \ \chi = 3 @@ where two patches overlap
+\{h \ge 3\}:\ \text{empty},\ \ \chi = 0 @@ no point under all three
+\htmlClass{new}{0 + 3 + 0 = 3 \text{ lanterns}} @@ the overlap total
+  </pre>
+  <p data-pid="78bd45">Overlap-count technique: <b>if N patches each have characteristic 1, and h counts the patches over each point, then N is the overlap total of h, which is χ{h ≥ 1} + χ{h ≥ 2} + ⋯; for patches of any shape the total is the sum of their characteristics.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: why it counts">
+h = \mathbf 1_{U_1} + \cdots + \mathbf 1_{U_N} @@ each patch adds 1 where it lies
+\textstyle\sum_{\text{cells}} (\pm1)\,h = \sum_i \sum_{\text{cells in } U_i} (\pm1) @@ the total adds
+= \chi(U_1) + \cdots + \chi(U_N) = N @@ each patch is 1
+\htmlClass{new}{h(\text{cell}) = \textstyle\sum_{k \ge 1} [h \ge k]} @@ so the total is Σ χ{h ≥ k}
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">34·math4.5.1</span><span class="ph understand">understand</span>How does the overlap total count patches from a reading that only says how many patches cover each point, and what must each patch be like?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="34math46">
+  <h2 class="sthead"><span class="stno">34math46</span>Moves to Watch Out For</h2>
+  <p data-pid="ba3245">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a map of the sphere to the plane can keep opposite points apart}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; g would wind an odd number of times and also slide to a point (34math41)
+\text{a map of the circle to the plane must join opposite points}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the circle drawn in the plane keeps them apart; one reading needs 12a, two need the sphere (34math41)
+\text{a fine net’s door is the opposite pair}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; it is within one triangle of it; the pair is the limit of doors (34math42)
+\text{a level chord of every length}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only whole fractions are sure; the sin² route has none of two fifths (34math43)
+\text{every corner is right, so the figure can be built}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the depth steps must also total 0 round every loop (34math44)
+\text{count the lit pieces to count the lanterns}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; overlaps join patches; the overlap total counts them (34math45)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">34·math4.6.1</span><span class="ph understand">understand</span>Which move above trusts each corner of a drawing on its own, and what total round a loop catches it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">34·math4.7.1</span><span class="tagq">do</span>Choose a height profile that ends as high as it starts and find a level chord of each of the first few whole fractions of its length.</div>
+  <div class="chq"><span class="chid">34·math4.7.2</span><span class="tagq">make</span>Make a drawing of your own that is right at every corner and impossible as a whole, and find the total of its depth steps round the loop.</div>
+  <div class="chq"><span class="chid">34·math4.7.3</span><span class="tagq">converse</span>If the depth steps of a drawing total zero round every loop, must the drawing show a solid? Say what else the pieces must avoid.</div>
+  <div class="chq"><span class="chid">34·math4.7.4</span><span class="tagq">edge</span>Find what the overlap total gives when one patch is a ring with a hole, and how a count of patches must be corrected for it.</div>
+  <div class="chq"><span class="chid">34·math4.7.5</span><span class="tagq">open</span>Nobody knows whether every closed curve in the plane that does not cross itself has four points that are the corners of a square. Test it on curves of your own, and say what a proof would have to handle that smooth curves do not.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r34math3.html">← 34·math3 · how strange can a space or a knot be?</a><a href="r34phys3.html">34·phys3 · how do charges push and radiate? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="7ed586">The opposite-points technique is the case for the sphere of the <b>Borsuk-Ulam</b> result, and its weather form is a standard example; the turning over of g is an <b>odd map</b>, or an <b>antipodal</b> one, and the halved bread and ham is the <b>ham sandwich</b> result. The labelled-pair technique is <b>Tucker’s</b> labelling result, a door a <b>complementary edge</b>, and the more general one <b>Ky Fan’s</b>. The level-chord technique is the <b>universal chord</b> result, and the sin² route its counterexample. The three-bar drawing is the <b>Penrose triangle</b>, or <b>tribar</b>, and the staircase the <b>Penrose stairs</b>; these are <b>impossible objects</b>, and the depth-step count is their <b>cohomology</b>. The overlap total is the <b>integral against the Euler characteristic</b>, and the field of whole-number readings a <b>constructible function</b>; the subject is <b>Euler calculus</b>. The square on a curve is the <b>inscribed square problem</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="9723ee">Stanislaw Ulam posed the opposite-points question and Karol Borsuk proved it in 1933. Albert Tucker gave the labelled form in 1946, and Ky Fan the general one in 1952; Robert Freund and Michael Todd gave a door-to-door proof of Tucker’s form in 1981. Arthur Stone and John Tukey proved the general ham sandwich result in 1942. Paul Lévy gave the route with no level chord of a given length in 1934, and Heinz Hopf described every set of lengths that can be forced in 1937. Oscar Reutersvärd drew the three-bar triangle in 1934; Lionel and Roger Penrose published it and the staircase in 1958, and Roger Penrose read the depth steps as cohomology in 1992. Oleg Viro and Pierre Schapira set up the overlap total in the late 1980s, and Yuliy Baryshnikov and Robert Ghrist used it to count from overlapping counts in 2009. Otto Toeplitz asked the square question in 1911.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

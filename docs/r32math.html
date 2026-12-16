@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>32·math · What Can Frequencies Prove About Shapes?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r32elec9.html">← 32·elec9 how can you see a sound change over time?</a><a href="r32meas.html">next: 32·meas how do instruments pull signals from waves? →</a></p>
+  <div class="tags"><span class="tag vcls">analysis and calculus</span><span class="tag math">32·math · mathematics</span></div>
+  <h1>What Can Frequencies Prove About Shapes?</h1>
+  <p data-pid="6d446d">What can frequencies prove about shapes? Join the midpoints of a polygon’s sides, then the midpoints of the new one, again and again, and the shapes settle into a squashed regular polygon. A loop of rope encloses the most ground as a circle. A total of sin x over x comes out as π/2, and so do longer products of the same kind, until one day the pattern breaks. Each of these is a fact about a shape or a total, and each is proved by splitting something into turnings (32a) and reading the coefficients. The same move gives the side tones of a wobbling pitch, a signal’s quarter-turn partner, and a way to turn a signal part of the way toward its own transform.</p>
+  <p class="gesture" data-pid="cc729a">Write the thing as a sum of turnings. An operation that treats every turning on its own multiplies each coefficient by a number, so it is read speed by speed: what grows, what shrinks, what is killed. An inequality between two totals becomes an inequality between two sums of coefficients, one speed at a time (32b3); a total of a product becomes a blend of transforms read at zero (32d1, 32e3).</p>
+</header>
+
+<section class="class step" data-step="32math1">
+  <h2 class="sthead"><span class="stno">32math1</span>Midpoints of Midpoints</h2>
+  <p data-pid="180369">Jean pegs out a five-sided flower bed with uneven sides. She runs a string round the midpoints of its sides to mark an inner bed, then does the same to the inner bed, and again. After five or six rounds the beds are tiny, and each looks like a regular five-sided figure squashed in one direction: the corners sit on an ellipse at equal steps of angle.</p>
+  <p data-pid="cfb6ec">Write the corners as complex numbers z₀, …, z₄, and read the indices round the loop. The midpoint step sends z_k to (z_k + z_(k+1))/2. 18g3’s midpoints are averages; here the average is taken all round the loop at once, so it is a blend of the list with the pair ½, ½ (32i1), and a blend acts on each stepped turning of 32k1 by multiplying it by one number.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s five corners">
+z_k = \textstyle\sum_{m=0}^{4} Z_m\,\omega^{mk},\ \ \omega = e^{2\pi i/5} @@ the stepped transform (32k1)
+\omega^{m(k+1)} = \omega^m\,\omega^{mk} @@ one step round the loop
+Z_m \mapsto \tfrac{1 + \omega^m}{2} Z_m @@ each turning on its own
+|\tfrac{1 + \omega^m}{2}| = |\cos\tfrac{\pi m}{5}| @@ half of 1 + ω^m, by 26b
+m = 1, 4:\ 0.809;\ \ m = 2, 3:\ 0.309 @@ 
+\htmlClass{new}{0.309 / 0.809 \approx 0.38 \text{ a round}} @@ the rest dies against m = 1, 4
+  </pre>
+  <p data-pid="c59410">Z₀ is the average corner and is kept, so the beds shrink toward it. Of the rest, m = 1 and m = 4 shrink slowest, by the same factor, so after rescaling only Z₁ω^k + Z₄ω^(−k) is left: a point turning one way plus a point turning the other, which draws an ellipse with corners at equal steps of angle. From here on, such a polygon is a <i>squashed regular</i> polygon. With four corners the factor for m = 2 is 0, so one round already leaves Z₁ and Z₃ alone: 18g3’s midpoint parallelogram.</p>
+  <p data-pid="67933a">Midpoint-polygon technique: <b>the midpoint step on an n-cornered polygon multiplies its mth stepped coefficient by (1 + ω^m)/2, of size |cos(πm/n)|; the average corner stays, the two slowest turnings m = 1 and m = n − 1 win, and the polygons, rescaled about the average corner, head to a squashed regular polygon, unless both those coefficients are 0.</b> Any operation that treats every corner alike under a step round the loop splits the same way, one turning at a time.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·math.1.1</span><span class="ph understand">understand</span>Why does the midpoint step multiply each stepped coefficient of the corner list by its own number, and which two turnings decide the shape the polygons settle toward?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32math2">
+  <h2 class="sthead"><span class="stno">32math2</span>A Wave With No Average Moves at Least as Much as It Rises</h2>
+  <p data-pid="310560">Terry plots how far a lamp post sways from upright over one repeat of a gusty breeze that comes round every 2π seconds. The sway averages to zero. He wants to know: if the sway has a given energy, how small can the energy of its speed be?</p>
+  <p data-pid="3003d7">Split the sway f into turnings. A slope multiplies the nth coefficient by in (32h3), and energy is the sum of the coefficients’ energies (32b3). The zero average means c₀ = 0, so every turning left has |n| at least 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: sway against speed">
+\tfrac1{2\pi}\int |f|^2 = \textstyle\sum_{n \ne 0} |c_n|^2 @@ energy kept (32b3), c₀ = 0
+\tfrac1{2\pi}\int |f\,\prime|^2 = \textstyle\sum_{n \ne 0} n^2 |c_n|^2 @@ c_n(f′) = in c_n (32h3)
+n^2 \ge 1 \text{ for every } n \ne 0 @@ 
+\htmlClass{new}{\int_0^{2\pi} |f|^2 \le \int_0^{2\pi} |f\,\prime|^2} @@ equal only for n = ±1
+  </pre>
+  <p data-pid="70079c">Equality needs every coefficient beyond n = ±1 to be 0, so f = a cos t + b sin t: the plain sway at the breeze’s own speed. Any sway with faster parts costs more speed for the same energy.</p>
+  <p data-pid="b735ad">Sway-bound technique: <b>for f that repeats every 2π, has average 0 and a slope of finite energy, the energy of f is at most the energy of f′, with equality exactly for a cos t + b sin t; for a repeat of length L the bound is the energy of f′ times (L/2π)².</b> The proof compares two sums of coefficients term by term, and needs nothing else.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·math.2.1</span><span class="ph understand">understand</span>Why is a wave with no average never more energetic than its slope over one repeat, and for which waves are the two equal?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32math3">
+  <h2 class="sthead"><span class="stno">32math3</span>The Most Ground Inside a Rope</h2>
+  <p data-pid="177711">Sarah has a rope of length L to pen Gomez and Finn on a lawn. A square pen holds L²/16; a circle holds L²/(4π), about a quarter more. 17logi24 stated that the circle wins over every shape; the sway bound proves it.</p>
+  <p data-pid="660f79">Walk round the rope at an even pace, once round in time 2π, and write the place as a complex number z(t). Then |z′| = L/2π throughout. The area inside is the shoelace of 18g5 taken over endlessly many tiny sides, ½ of the total of the cross product of z and z′, and both totals read off the coefficients.</p>
+  <pre class="lines" data-k="ember" data-label="this page: rope and area as coefficients">
+\tfrac1{2\pi}\int |z\,\prime|^2 = \textstyle\sum n^2 |c_n|^2 = \tfrac{L^2}{4\pi^2} @@ even pace; 32b3 and 32h3
+A = \tfrac12 \int_0^{2\pi} \text{Im}(\bar z\, z\,\prime)\,dt @@ the shoelace (18g5), sides shrunk
+A = \pi \textstyle\sum n\,|c_n|^2 @@ the turnings at right angles (32a1)
+\tfrac{L^2}{4\pi} - A = \pi\textstyle\sum (n^2 - n)|c_n|^2 @@ 
+\htmlClass{new}{n^2 - n \ge 0 \text{ for every whole } n} @@ so L² ≥ 4πA
+  </pre>
+  <p data-pid="837829">n² − n is 0 only at n = 0 and n = 1, so equality needs z = c₀ + c₁e^(it): a circle. For Sarah’s rope of 20 metres, the circle holds 20²/(4π), about 31.8 square metres, and the square 25.</p>
+  <p data-pid="43ca00">Rope-and-area technique: <b>a closed curve of length L encloses area A with L² ≥ 4πA, and equality holds only for the circle; the proof walks the curve at an even pace, writes length and area as sums of coefficients, and compares them term by term, as the sway bound does.</b> Every other shape wastes rope on turnings faster than once round.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·math.3.1</span><span class="ph understand">understand</span>How do the length and the enclosed area of a closed curve become sums over the same coefficients, and why does comparing them term by term single out the circle?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32math4">
+  <h2 class="sthead"><span class="stno">32math4</span>A Total Folded Into a Quarter Turn</h2>
+  <p data-pid="b37160">Claire’s sound meter reads a clap through a filter whose reply to a click is sin x / x. The total of that reply over the positive line tells how much of a steady level gets through, and the total has no formula found by slopes. A Fourier series finds it.</p>
+  <p data-pid="615c5c">Split the line into lengths of π and fold every length back onto the first. Each fold brings sin x / x back as sin x times a sum of ±1/(x + kπ), and that sum is a known function: the series of cos(αx) on [−π, π] (32a3), read at x = 0, where it returns the function (32c2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the fold">
+\cos\alpha x = \tfrac{\sin\pi\alpha}{\pi}\big(\tfrac1\alpha + \textstyle\sum_{n \ge 1} \tfrac{(-1)^n 2\alpha\cos nx}{\alpha^2 - n^2}\big) @@ its coefficients (32a3)
+x = 0:\ \tfrac{\pi}{\sin\pi\alpha} = \textstyle\sum_{k} \tfrac{(-1)^k}{\alpha + k} @@ returns at x = 0 (32c2)
+\tfrac1{\sin x} = \textstyle\sum_k \tfrac{(-1)^k}{x + k\pi} @@ α = x/π
+\int_{-\infty}^{\infty} \tfrac{\sin x}{x} f\,dx = \int_0^\pi \sin x \, f \textstyle\sum_k \tfrac{(-1)^k}{x + k\pi} @@ f repeats every π
+\htmlClass{new}{\int_0^\infty \tfrac{\sin x}{x} f(x)\,dx = \int_0^{\pi/2} f(x)\,dx} @@ f even about π/2 too
+  </pre>
+  <p data-pid="46cd94">With f = 1, the total of sin x / x over the positive line is π/2, and the same fold with the weight sin²x / x² gives π/2 for that total too. The totals of sin x / x out to forever settle only by cancelling, so the folding needs the fenced-limit care of 30d on each finite stretch.</p>
+  <p data-pid="166dc6">Fold technique: <b>if f repeats every π and f(π − x) = f(x), then the total of (sin x / x) f(x) over the positive line equals the total of f over [0, π/2], and the same holds with sin²x / x² in place of sin x / x; the proof folds the line onto one repeat, where the sum of the folded weights is 1/sin x, read off the series of cos αx at 0.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·math.4.1</span><span class="ph understand">understand</span>How does folding the line onto one repeat turn a total over the whole positive line into a total over a quarter turn, and which series supplies the sum of the folded weights?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32math5">
+  <h2 class="sthead"><span class="stno">32math5</span>The Pattern That Breaks at Fifteen</h2>
+  <p data-pid="e7d89e">Evita chains Claire’s filters. Each passes a click as sin(x/c)/(x/c), with c = 1, 3, 5, …, and the total of the chain’s reply over the positive line comes out π/2 for one filter, for two, for three, and so on up to c = 13. With c = 15 added it is less than π/2, by about 2.3 × 10⁻¹¹. Why then, and why at all?</p>
+  <p data-pid="fc5179">Use the transform of 32e. The box of height c on [−1/(2c), 1/(2c)] has total 1 and transform sinc(x/c), where sinc(u) = sin(πu)/(πu) (32g2). A product of signals has as its transform the blend of their transforms (32d1, carried from coefficients to the transform in the same lines), and a signal’s total over the line is its transform at 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the chain as blended boxes">
+\int \textstyle\prod_c \text{sinc}(x/c)\,dx = (B_1 * B_3 * \cdots)(0) @@ total = transform at 0
+B_1 = 1 \text{ on } [-\tfrac12, \tfrac12] @@ the first box
+B_3 * B_5 * \cdots \text{ lives on } [-s, s],\ s = \textstyle\sum_{c \ge 3} \tfrac{1}{2c} @@ each box widens it, total 1
+s \le \tfrac12:\ \text{the blend at 0 averages } B_1 \text{ where it is 1} @@ 
+\tfrac13 + \tfrac15 + \cdots + \tfrac1{13} \approx 0.955 @@ below 1: s below ½
+\htmlClass{new}{+\tfrac1{15}:\ 1.022 > 1,\ \text{spills past}} @@ the total drops
+  </pre>
+  <p data-pid="cf895b">While the later boxes’ combined half-width stays inside the first box, the blend at 0 sees only the flat top, and the total is exactly 1, that of sinc alone; put x = y/π and it is the π/2 of the fold technique, in the form sin y / y. The fifteen is where the harmonic-like sum first passes 1. The loss is tiny because only a sliver of the spread crosses the edge.</p>
+  <p data-pid="d45081">Blended-boxes technique: <b>the total over the line of a product of stretched sincs equals the blend of their boxes read at 0; it equals the first factor’s total exactly while the other boxes’ half-widths add to no more than the first box’s half-width, and falls below it from the first factor that pushes them past.</b> A pattern seen in many cases is not a proof; the boxes show where it must end.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·math.5.1</span><span class="ph understand">understand</span>Why is the total of a product of stretched sincs read off a blend of boxes at zero, and what decides the first factor at which the total falls below the pattern?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32math6">
+  <h2 class="sthead"><span class="stno">32math6</span>Side Tones of a Wobbling Pitch</h2>
+  <p data-pid="5d63ca">Terry’s keyboard makes a tone by wobbling its pitch: the phase is ω_c t + β sin(ω_m t), a carrier at ω_c whose phase swings by β either way at the slow speed ω_m. He hears not one tone but a family, spaced ω_m apart. The question is how loud each is.</p>
+  <p data-pid="4922b8">e^(iβ sin t) repeats every 2π in t, so it is a sum of turnings (32a), and its coefficients are totals of the kind 32l3 met as the drum’s function. From here on, the nth <i>drum function</i> J_n(β) is the nth coefficient.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the wobble as turnings">
+e^{i\beta\sin t} = \textstyle\sum_n J_n(\beta)\, e^{int} @@ a repeating function (32a)
+J_n(\beta) = \tfrac1{2\pi}\int_{-\pi}^{\pi} e^{i(\beta\sin t - nt)}\,dt @@ its coefficients
+J_{-n}(\beta) = (-1)^n J_n(\beta),\ \ \textstyle\sum_n J_n(\beta)^2 = 1 @@ t to π − t; 32b3
+\beta = 1:\ J_0 = 0.765,\ J_1 = 0.440,\ J_2 = 0.115 @@ 
+\htmlClass{new}{0.585 + 2(0.194 + 0.013 + 0.0004) \approx 1} @@ the energy is all there
+  </pre>
+  <p data-pid="ee2361">So the tone is a carrier of size J₀(β) with side tones at ω_c ± nω_m of size |J_n(β)|. J₀ is 24n3’s drum shape, and it is 0 at β = 2.405, the drum’s rim: wobble that far and the carrier itself vanishes, all its energy in the side tones. Putting t + π/2 in place of t gives the cosine form below.</p>
+<div class="eqline c6" data-tex="e^{i\beta\cos\theta} = \textstyle\sum_n i^n J_n(\beta)\,e^{in\theta}"></div>
+  <p data-pid="c6aa02">Side-tone technique: <b>e^(iβ sin t) is the sum over every whole n of J_n(β)e^(int), with J_n(β) its coefficients, the drum functions; so a carrier whose phase wobbles by β at speed ω_m splits into tones at ω_c + nω_m of sizes |J_n(β)|, whose squares add to 1.</b> The sizes fall fast once |n| passes β + 1, which is why the family is finite to the ear.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·math.6.1</span><span class="ph understand">understand</span>Why does a carrier whose phase wobbles split into side tones spaced by the wobble’s speed, and what fixes the size of each?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32math7">
+  <h2 class="sthead"><span class="stno">32math7</span>Every Frequency Turned a Quarter Turn</h2>
+  <p data-pid="160b38">Mike strikes a tuning fork and records it. The record is a(t) cos(2πf₀t), with a(t) dying slowly. He wants a(t) itself, the outline, at every instant, not just at the peaks. A cosine alone hides it; a cosine with its sine partner does not.</p>
+  <p data-pid="f478c0">From here on, the <i>quarter-turn partner</i> of a real signal f is the signal whose transform is −i sign(ξ) times f̂: every positive frequency turned back a quarter turn, every negative one forward. Cosines become sines, and sines become minus cosines.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the fork and its partner">
+\cos 2\pi f_0 t \mapsto \sin 2\pi f_0 t @@ the quarter turn on ±f₀
+f + i\,\tilde f:\ \hat f\,(1 + \text{sign}\,\xi) @@ negatives killed, positives doubled
+a(t)\cos 2\pi f_0 t \mapsto a(t)\,e^{2\pi i f_0 t} @@ if a has no frequency above f₀
+\htmlClass{new}{|f + i\tilde f\,| = a(t),\ \ \arg = 2\pi f_0 t} @@ outline and phase
+  </pre>
+  <p data-pid="29a3ac">The third line needs the outline slow: if a’s frequencies lie below f₀, every frequency of the product is positive and the partner simply turns the cosine into a sine. As a blend, the partner is f blended with 1/(πt), a total that settles only by cancelling at t = 0; in practice it is computed with the stepped transform: zero the upper half of the list, double the lower, transform back.</p>
+  <p data-pid="0c539d">Quarter-turn technique: <b>the quarter-turn partner of f multiplies each frequency by −i sign(ξ); f + i times its partner holds only positive frequencies, and its size is the outline and its angle the phase of f; for a slow outline times a fast carrier it returns the outline exactly.</b> The slope of the phase, over 2π, is the pitch at each instant.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·math.7.1</span><span class="ph understand">understand</span>What does turning every frequency a quarter turn do to a cosine, and why does a signal plus i times its partner give the outline and the phase?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32math8">
+  <h2 class="sthead"><span class="stno">32math8</span>Turning Time Toward Frequency</h2>
+  <p data-pid="4ac2b1">Randy sweeps a tone from low to high at a steady rate, a chirp e^(iπct²), the sweeping tone of 26nav33. Its pitch at time t is ct, so in a picture with time across and frequency up it is a slanted line. Its transform, by the turning bell of 32l2 with the square completed, is again a chirp, with slope −1/c: the line has turned a quarter turn.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a chirp and its transform">
+\int e^{i\pi c x^2} e^{-2\pi i x\xi}\,dx @@ 
+= e^{-i\pi\xi^2/c}\int e^{i\pi c(x - \xi/c)^2}\,dx @@ complete the square
+= \tfrac{1}{\sqrt{-ic}}\,e^{-i\pi\xi^2/c} @@ the turning bell (32l2)
+\htmlClass{new}{\text{line } f = ct \to f = -t/c} @@ (t, f) to (f, −t): a quarter turn
+  </pre>
+  <p data-pid="a350bf">So the transform turns the time-frequency picture by a quarter turn. Done twice it sends f(x) to f(−x), a half turn, and four times it is the identity. The bell of 32e2, round in that picture, is unchanged. Any angle α can be had: multiply by a chirp, transform with a stretch, multiply by a chirp again.</p>
+<div class="eqline c6" data-tex="F_\alpha f(u) \propto e^{i\pi u^2\cot\alpha}\int e^{-2\pi i u x\csc\alpha} e^{i\pi x^2\cot\alpha} f(x)\,dx"></div>
+  <p data-pid="a0c565">Turned at the right angle, Randy’s slanted line stands upright: the chirp becomes a single click, which stands far above noise. That two turns add, F_α F_β = F_(α+β), is held in trust here; at α = π/2 the formula is the transform.</p>
+  <p data-pid="64f5d6">Part-turn technique: <b>the transform turns a signal’s time-frequency picture by a quarter turn, sending a chirp to a chirp; multiplying by a chirp, transforming with a stretch and multiplying by a chirp turns it by any angle α, and every chain of chirp multiplications, stretches and transforms moves the picture by a map of the plane that keeps area.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·math.8.1</span><span class="ph understand">understand</span>Why does the transform send a chirp to a chirp, and how do chirp multiplications and a stretched transform turn a signal by any angle in the time and frequency picture?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32math9">
+  <h2 class="sthead"><span class="stno">32math9</span>Moves to Watch Out For</h2>
+  <p data-pid="19b2c7">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{midpoint polygons head to a point, so to no shape}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; rescale about the average corner: the two slowest turnings leave a squashed regular polygon (32math1)
+\int |f|^2 \le \int |f\,\prime|^2 \text{ for every repeating } f\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only with average 0; a constant breaks it (32math2)
+\text{true up to } 13, \text{ so true for every } c\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the boxes’ half-widths pass the first box at 15 (32math5)
+\text{wobble } \beta, \text{ so side tones only at } \pm\omega_m\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; tones at every nω_m, sized |J_n(β)| (32math6)
+|f + i\tilde f\,| = \text{outline, for any outline}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only if the outline is slower than the carrier (32math7)
+\text{the transform turns the picture a half turn}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a quarter turn; twice gives f(−x) (32math8)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·math.9.1</span><span class="ph understand">understand</span>Which move above trusts a pattern because it held in many cases, and what shows where it must stop?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">32·math.10.1</span><span class="tagq">do</span>Take a quadrilateral of your choosing, find its stepped coefficients, and show that one midpoint step kills the middle one, leaving a parallelogram.</div>
+  <div class="chq"><span class="chid">32·math.10.2</span><span class="tagq">make</span>Make a repeating function with average zero, find the energies of it and of its slope from its coefficients, and check the sway bound, saying how far from equality you are and why.</div>
+  <div class="chq"><span class="chid">32·math.10.3</span><span class="tagq">converse</span>The circle encloses the most area for its length. Say whether a curve that encloses the most area for its length must be a circle, and which line of the proof decides it.</div>
+  <div class="chq"><span class="chid">32·math.10.4</span><span class="tagq">edge</span>Find where the quarter-turn partner of an outline times a carrier fails to return the outline when the outline holds frequencies above the carrier’s, and describe what the size then shows.</div>
+  <div class="chq"><span class="chid">32·math.10.5</span><span class="tagq">open</span>For many products of stretched sincs, the exact amount by which the total falls short is known only by long computation. Choose a family of stretches and say what you would need to find the shortfall in closed form.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r32elec9.html">← 32·elec9 · how can you see a sound change over time?</a><a href="r32meas.html">32·meas · how do instruments pull signals from waves? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="236e90">The midpoint step gives the <b>midpoint polygon</b>; for four corners it is the <b>Varignon parallelogram</b>, and the squashed regular polygon is an <b>affinely regular polygon</b>, inscribed in an ellipse. The stepped coefficients are the <b>discrete Fourier transform</b> of the corners, the eigenvectors of the cyclic <b>shift matrix</b>. The sway bound is <b>Wirtinger’s inequality for functions</b>, a case of the <b>Poincaré inequality</b>; the rope-and-area result is the <b>isoperimetric inequality</b>, and its question <b>Dido’s problem</b>. The fold technique is <b>Lobachevsky’s integral formula</b>, the sum for 1/sin x the <b>partial fraction expansion</b> of the cosecant, and the total of sin x / x the <b>Dirichlet integral</b>. The pattern that breaks is the <b>Borwein integrals</b>. The drum functions are the <b>Bessel functions of the first kind</b>, and the side-tone sum the <b>Jacobi-Anger expansion</b>; the wobbling pitch is <b>frequency modulation</b> (FM), β the <b>modulation index</b>, and the rule that the family runs to about β + 1 on each side is <b>Carson’s bandwidth rule</b>. The quarter-turn partner is the <b>Hilbert transform</b>, f plus i times it the <b>analytic signal</b>, its size the <b>envelope</b> and the phase’s slope the <b>instantaneous frequency</b>; that it returns a slow outline is <b>Bedrosian’s product rule</b>. The part-turn is the <b>fractional Fourier transform</b>, the time-frequency picture the <b>time-frequency plane</b>, a chirp a <b>linear chirp</b>, and the area-keeping chains the <b>linear canonical transforms</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="fdfe51">Pierre Varignon’s parallelogram was printed in 1731, after his death. Jean Gaston Darboux studied repeated midpoint polygons in 1878, Isaac Schoenberg read them with finite Fourier series in 1950, and Elwyn Berlekamp, Edgar Gilbert and Frank Sinden settled their limiting shape in 1965. Wilhelm Wirtinger’s inequality appeared in Wilhelm Blaschke’s book of 1916. Adolf Hurwitz proved the isoperimetric inequality by Fourier series in 1901; Jakob Steiner had argued for the circle in the 1830s. Nikolai Lobachevsky gave the fold formula in the 1800s. David and Jonathan Borwein published the integrals that break at fifteen in 2001. Friedrich Bessel studied his functions in 1824; Carl Gustav Jacobi gave the expansion in 1836 and Carl Theodor Anger in 1855. John Carson analysed frequency modulation in 1922, and Edwin Armstrong showed its use in radio in the 1930s; John Chowning made tones by it in the late 1960s. David Hilbert used the transform named for him in 1905; Dennis Gabor defined the analytic signal in 1946. Norbert Wiener met the fractional transform in 1929, Victor Namias named it in 1980, and Luís Almeida read it as a turn of the time-frequency plane in 1994.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

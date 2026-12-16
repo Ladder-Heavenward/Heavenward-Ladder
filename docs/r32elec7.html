@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>32·elec7 · How Do You Design a Filter From the Response You Want?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r32elec6.html">← 32·elec6 how do samples and pulses fit through a narrow band?</a><a href="r32elec8.html">next: 32·elec8 how are notes and voices found in a sound? →</a></p>
+  <div class="tags"><span class="tag vcls">signals and control</span><span class="tag elec">32·elec7 · electrical engineering</span></div>
+  <h1>How Do You Design a Filter From the Response You Want?</h1>
+  <p data-pid="3701e1">How do you design a filter from the response you want? 32·elec2 built one-line filters and wrote them as fractions in z, and 26elec85 carried a design from rate statements to samples. Here the wish comes first: a hum to remove, a band to keep, a delay to even out, a spike to kill. This page reads a filter’s gain straight off its poles and zeros, tapers a block of samples so one tone stays in its own bins, builds the taps of a filter from the gain it should have, carries an analogue design to samples pole by pole, shapes the turn of a filter while leaving its size alone, smooths with the middle value or a sliding fit, and computes the sines all this needs with shifts and adds.</p>
+  <p class="gesture" data-pid="a4a286">Work on the circle |z| = 1, where each point is a frequency (32elec27). A zero near the circle digs a hole there, a pole near it raises a hill, and a pole paired with a zero mirrored across the circle changes the turn alone. Taps are coefficients of the wanted gain, so whatever is done to the taps, cutting or tapering, is a blend done to the gain, and the blend decides the ripples.</p>
+</header>
+
+<section class="class step" data-step="32elec71">
+  <h2 class="sthead"><span class="stno">32elec71</span>Reading a Response Off the Poles and Zeros</h2>
+  <p data-pid="a52597">Evita’s recorder samples at 1000 a second and picks up mains hum at 50 Hz. The hum sits at the angle θ₀ = 2π × 50/1000 = 0.1π on the circle (32elec27). She puts zeros on the circle at that angle and its mirror, and poles just inside them at size 0.95, so that away from the hum each pole nearly cancels its zero.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the hum filter">
+H(z) = K\,\dfrac{(z - q)(z - \bar q)}{(z - p)(z - \bar p)} @@ q = e^(0.1πi), p = 0.95 e^(0.1πi)
+|H(e^{i\theta})| = K\,\dfrac{|e^{i\theta} - q|\,|e^{i\theta} - \bar q|}{|e^{i\theta} - p|\,|e^{i\theta} - \bar p|} @@ sizes of products (25c)
+\theta = \theta_0:\ |e^{i\theta} - q| = 0 @@ the hum is silenced
+\theta = \theta_0 \pm 0.05:\ \tfrac{0.05}{\sqrt{0.05^2 + 0.05^2}} \approx 0.71 @@ 3 dB down
+\htmlClass{new}{\text{width} \approx 2(1 - 0.95)\tfrac{1000}{2\pi} \approx 16 \text{ Hz}} @@ from about 42 to 58 Hz
+  </pre>
+  <p data-pid="54bac1">Far from the hum each zero and its pole lie at nearly the same distance, so the gain is near K, a little above 1 with K = 1, and K is set to bring it to 1. Moving the poles closer to the circle narrows the notch, at the price of a longer ring after a sudden change, since a pole of size r rings as rⁿ (26elec85).</p>
+  <p data-pid="a1d8ca">Distance technique: <b>at the frequency f, put z = e^(2πif/fₛ) on the circle; the filter’s gain is its constant times the product of the distances from z to the zeros over the product of the distances to the poles, and its turn is the sum of the angles seen from the zeros less the sum seen from the poles; a zero on the circle silences that frequency, and a pole at size r just inside it shapes a notch or a hill about 2(1 − r) wide in angle.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec7.1.1</span><span class="ph understand">understand</span>How are a filter’s gain and turn at any frequency read off the distances and angles to its poles and zeros, and what does a pole close to the circle do?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32elec72">
+  <h2 class="sthead"><span class="stno">32elec72</span>A Block Tapered at Its Ends</h2>
+  <p data-pid="dc3820">Sarah takes the stepped transform (32k1) of 64 samples of a pure tone. The tone does not fit a whole number of cycles into the block: it lies at 10.5 bins. Instead of one line, every bin lights up. From here on, this spread is <i>smear across bins</i>.</p>
+  <p data-pid="1cf51d">The block is the endless tone times a box 64 samples long, so its transform is the tone’s line blended with the box’s transform (32d1), a sinc that falls only as one over the distance in bins. Tapering the block to 0 at both ends, by multiplying it by a hump, blends with the hump’s transform instead. The plainest hump, half of 1 − cos(2πn/N), has a transform of just three bins.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a tone at 10.5 bins, 64 samples">
+\tfrac12 - \tfrac12\cos\tfrac{2\pi n}{N} \to \big(-\tfrac14,\ \tfrac12,\ -\tfrac14\big) @@ bins −1, 0, 1 (32k1)
+\text{plain}:\ \text{nearest bins } -3.9 \text{ dB},\ \text{bin } 20:\ -29 \text{ dB} @@ falls as one over the distance
+\text{tapered}:\ \text{nearest bins } -1.4 \text{ dB},\ \text{bin } 20:\ -69 \text{ dB} @@ the neighbours’ smears cancel
+\htmlClass{new}{\text{price: the peak is } 4 \text{ bins wide, not } 2} @@ two close tones blur together
+  </pre>
+  <p data-pid="67241b">Other humps trade differently. One that stops just short of 0 at the ends, 0.54 − 0.46 cos, pushes the nearest side lobes down to about −43 dB, but its far smear falls slowly again; one with a second cosine, 0.42 − 0.5 cos + 0.08 cos 2, reaches about −58 dB with a peak 6 bins wide. A narrow peak and low far smear cannot both be had, for the reason of 32f2: a hump short in time is wide in frequency.</p>
+  <p data-pid="0a1322">Taper technique: <b>a block of N samples is the signal times a box, so its transform is the true spectrum blended with the box’s, which falls only as one over the distance in bins and smears any tone that does not fit a whole number of cycles across every bin; tapering the block to 0 at its ends with a hump whose transform is a few bins wide cancels the far smear, at the price of a wider peak; the hump is chosen between telling two close tones apart and seeing a faint tone beside a loud one.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec7.2.1</span><span class="ph understand">understand</span>Why does a tone that does not fit the block smear across every bin, and what does tapering the block buy and cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32elec73">
+  <h2 class="sthead"><span class="stno">32elec73</span>Taps From the Response You Want</h2>
+  <p data-pid="23e8e0">Joy samples at 8000 a second and wants a filter that passes everything below 1000 Hz and nothing above. Its gain, as a function of frequency, repeats every 8000 Hz (32g3), so its taps are that gain’s coefficients (32a), read as in 32g1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the taps of an ideal cut">
+h_n = \tfrac{1}{f_s}\textstyle\int_{-f_s/2}^{f_s/2} G(f)\,e^{2\pi i f n/f_s}\,df @@ coefficients of the gain
+G = 1 \text{ below } 1000:\ h_n = \tfrac14\,\text{sinc}\big(\tfrac{n}{4}\big) @@ the box’s transform (32e1)
+h_0, h_{\pm1}, h_{\pm2}, h_{\pm3}, h_{\pm4} = 0.25, 0.225, 0.159, 0.075, 0 @@ 
+\htmlClass{new}{\text{endless both ways: cut to } 21,\ \text{slide } 10 \text{ late}} @@ a filter must not need the future
+  </pre>
+  <p data-pid="6af0b4">Cutting the taps is multiplying them by a box, so the gain is blended with a sinc and keeps 32c’s overshoot near the edge: with 21 taps the pass band ripples by about 7 per cent and the stop band reaches only about −26 dB, and more taps narrow the ripples but never shrink them below 9 per cent. Tapering the taps with 0.54 + 0.46 cos(πn/10) instead (footing 2) brings the stop band below about −50 dB from 2000 Hz up and the pass band flat within 1 per cent to about 390 Hz; the edge widens.</p>
+  <p data-pid="6eecec">Two other routes start from the same wish. One fixes the wanted gain only at N evenly spaced frequencies and undoes the stepped transform (32k1): the gain is exact at those frequencies and ripples between them. The other asks for the taps that make the largest miss from the wish, over the pass and stop bands, as small as possible; the best such filter misses by equal amounts, alternately above and below, at more frequencies than it has free taps, and is found by guessing those frequencies, solving for taps that miss equally there, and moving the guesses to the new worst places until they stop moving. From here on, that is an <i>equal-ripple</i> filter.</p>
+  <p data-pid="f276fa">Taps-from-gain technique: <b>the taps of a filter with a wanted gain are the coefficients of that gain, read as repeating every sample rate; for an ideal cut they are a sinc, endless both ways, so cut them to 2M + 1 taps, taper them with a hump and slide them M samples late; the taper turns the plain cut’s lasting overshoot into small ripples at the price of a wider edge, and symmetric taps delay every frequency by the same M samples.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec7.3.1</span><span class="ph understand">understand</span>How are a filter’s taps found from the gain it should have, and why does tapering the taps beat simply cutting them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32elec74">
+  <h2 class="sthead"><span class="stno">32elec74</span>Carrying Each Pole and Zero Across</h2>
+  <p data-pid="484e2e">Randy has an analogue low-pass, a resistor and capacitor with its corner at 1000 Hz, so a pole at s = −2π × 1000 (24i). He wants the same filter in samples at 8000 a second. 26elec85 showed that a growth e^(st) sampled every T is the list (e^(sT))ⁿ. So he sends the pole to z = e^(sT), and fixes the constant so the gain at 0 stays 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one pole carried across">
+z = e^{-2\pi \times 1000/8000} \approx 0.456 @@ the pole in samples
+H(z) = \dfrac{1 - 0.456}{1 - 0.456\,z^{-1}} @@ gain 1 at z = 1
+y_n = 0.456\,y_{n-1} + 0.544\,x_n @@ 32elec25’s rule, with a = e^{−T/τ}
+1000 \text{ Hz}:\ 0.725 \text{ against } 0.707 @@ close
+\htmlClass{new}{4000 \text{ Hz}:\ 0.374 \text{ against } 0.243} @@ too much near half the rate
+  </pre>
+  <p data-pid="6af61d">Near half the rate the copies of the analogue response fold back in (32g3), so the sampled filter passes too much there. A common fix adds a zero at z = −1, which is half the rate: the gain there falls to 0, and 1000 Hz reads 0.67. Zeros are carried the same way: an analogue notch with zeros at s = ±iω₀ lands at e^(±iω₀T), exactly on the circle at the right frequency, which is footing 1’s notch. The map z = (1 + sT/2)/(1 − sT/2) of 26elec85 never folds, but squeezes frequencies near half the rate, so its poles and zeros land at the wrong frequencies unless they are moved first.</p>
+  <p data-pid="53f231">Pole-carrying technique: <b>to carry an analogue filter to samples every T, send each pole and each zero s to e^(sT), put any surplus zeros at z = −1 or z = 0, and set the constant so the gain matches at one frequency, usually 0; each ring and each notch then lands at its true rate and frequency, but the gain near half the rate is spoiled by folding, so the method suits filters whose action lies well below half the rate.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec7.4.1</span><span class="ph understand">understand</span>How is an analogue filter carried to samples by sending each pole and zero to an exponential, and where does the result go wrong?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32elec75">
+  <h2 class="sthead"><span class="stno">32elec75</span>Turning Without Changing Size</h2>
+  <p data-pid="73a7f6">Mike’s speaker crossover of 26elec72 summed to B(−x)/B(x): size 1 at every frequency, only a turn. From here on, an <i>all-turn section</i> is a filter whose gain is 1 everywhere. In samples, put a pole at a and a zero at 1/ā, its mirror across the circle.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the mirror keeps the size">
+H(z) = \dfrac{z^{-1} - \bar a}{1 - a z^{-1}} = \dfrac{1 - \bar a z}{z - a} @@ pole a, zero 1/ā
+|1 - \bar a e^{i\theta}| = |e^{-i\theta} - \bar a| = |e^{i\theta} - a| @@ a number and its flip have one size (25c)
+\htmlClass{new}{|H(e^{i\theta})| = 1} @@ at every frequency
+  </pre>
+  <p data-pid="4d8dba">Its turn still changes with frequency. 21meas114 read a delay off the slope of the lag against frequency. From here on, the <i>bunch delay</i> at f is minus the slope of the turn against 2πf: how late a short burst near f comes out. A pure delay of M samples has the same bunch delay at every frequency; so does any filter with symmetric taps, since it is a pure delay times a real number.</p>
+  <pre class="lines" data-k="ember" data-label="this page: delays">
+a + b z^{-1} + a z^{-2} = e^{-i\omega}(b + 2a\cos\omega) @@ symmetric taps: one sample, every ω
+\text{all-turn, real } a:\ \tfrac{1 - a^2}{1 - 2a\cos\omega + a^2} @@ its bunch delay in samples
+\htmlClass{new}{a = 0.5:\ 3 \text{ at } \omega = 0,\ \tfrac13 \text{ at half the rate}} @@ late for lows, early for highs
+  </pre>
+  <p data-pid="be7aac">A steep filter with poles delays bursts near its corner most, which smears a sharp edge. Put all-turn sections after it, with poles placed so their delay is large where the filter’s is small, and the total delay is nearly level while the gain is untouched. Bridges of coils and capacitors do the same in analogue lines.</p>
+  <p data-pid="eb2502">All-turn technique: <b>a pole at a with a zero at its mirror 1/ā gives gain 1 at every frequency and changes only the turn; the bunch delay, minus the slope of the turn against 2πf, says how late each band comes out; symmetric taps give the same delay at every frequency and so keep a pulse’s shape, and all-turn sections placed after an uneven filter level its delay without touching its gain.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec7.5.1</span><span class="ph understand">understand</span>How does pairing a pole with its mirror across the circle change the turn and not the size, and why do symmetric taps keep a pulse’s shape?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32elec76">
+  <h2 class="sthead"><span class="stno">32elec76</span>Smoothing That Keeps Peaks or Kills Spikes</h2>
+  <p data-pid="e8921f">Claire logs the level in a water tank every second. A loose plug now and then throws in a single wild reading, and the level sometimes steps when a valve opens. An average of five spreads each spike over five readings and rounds off the step.</p>
+  <p data-pid="6c9ca3">From here on, the <i>running middle</i> of a window is its middle value after sorting. A running middle of five ignores any spike of one or two readings, since they sort to the ends, and keeps a step sharp, since the middle of a window across a step is on one side of it. It is not straight: the middle of a sum is not the sum of the middles, so it has no gain per turning (32i2).</p>
+  <p data-pid="91f997">For readings without spikes, 31stat89’s sliding fit of a parabola gives fixed weights (−3, 12, 17, 12, −3)/35. A fixed weighting is a straight filter, and rung 32 reads it one turning at a time.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>speed ω</th><th>sliding fit</th><th>plain average of five</th></tr>
+    <tr><th>0</th><td>1</td><td>1</td></tr>
+    <tr><th>π/4</th><td>0.97</td><td>0.48</td></tr>
+    <tr><th>π/2</th><td>0.66</td><td>−0.20</td></tr>
+    <tr><th>π, half the rate</th><td>−0.37</td><td>0.20</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: the two gains">
+\text{fit}:\ \tfrac{1}{35}(17 + 24\cos\omega - 6\cos 2\omega) @@ the weights’ gain (32i2)
+\text{average}:\ \tfrac15(1 + 2\cos\omega + 2\cos 2\omega) @@ 
+\htmlClass{new}{\text{fit} = 1 - (\text{a multiple of } \omega^4) \text{ near } 0} @@ it passes every parabola whole
+  </pre>
+  <p data-pid="734b04">Middle-and-fit technique: <b>to remove spikes and keep steps, take the running middle of a window, which is not a straight filter and has no gain per turning; to smooth jitter and keep peaks, slide a fixed least-squares fit, whose gain stays flat to higher speeds than a plain average because it passes low polynomials whole, at the price of letting more of the fastest jitter through.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec7.6.1</span><span class="ph understand">understand</span>When should a running middle be used rather than a fixed weighting, and why does a sliding polynomial fit keep peaks that a plain average flattens?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32elec77">
+  <h2 class="sthead"><span class="stno">32elec77</span>Sines From Shifts and Adds</h2>
+  <p data-pid="d7ee01">Every filter on this page needs cosines and sines. Terry’s small chip has no multiplier, only adders and shifts, and a shift of a binary number halves it. A turn by the angle whose tangent is 2⁻ⁱ needs only those, once its stretch is set aside.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a turn by halves">
+(x, y) \to (x - 2^{-i}y,\ y + 2^{-i}x) @@ turn by atan 2⁻ⁱ, stretched
+\text{stretch } \sqrt{1 + 2^{-2i}} \text{ each step} @@ the same whatever the sign
+K = \textstyle\prod_i 1/\sqrt{1 + 2^{-2i}} \approx 0.6073 @@ set aside once, at the start
+\text{angles}: 0.7854, 0.4636, 0.2450, 0.1244, 0.0624, \ldots @@ each about half the last
+  </pre>
+  <p data-pid="51d8bb">To find the cosine and sine of 0.6, start at (0.6073, 0) and an angle left of 0.6. At each step turn forward if the angle left is above 0 and back if below, and take that step’s angle off.</p>
+  <pre class="lines" data-k="ember" data-label="this page: θ = 0.6">
++,\ -,\ +,\ +,\ -,\ -:\ \text{left } 0.0026 @@ six steps
+(x, y) \approx (0.8267,\ 0.5624) @@ 
+\htmlClass{new}{\cos 0.6 = 0.8253,\ \sin 0.6 = 0.5646} @@ about one more bit each step
+  </pre>
+  <p data-pid="f0f512">Turn-by-halves technique: <b>turn a point by angles whose tangents are 1, 1/2, 1/4 and so on, forward or back to drive the angle left to 0; each turn is two shifts and two adds, every turn stretches by a fixed amount whose product is set aside by starting at 0.6073, and each step gains about one bit, so the point arrives at the cosine and sine.</b> Run with the target reversed, driving y to 0, the same steps give a point’s size and angle.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec7.7.1</span><span class="ph understand">understand</span>How are a cosine and a sine found with only shifts and adds, and why can the stretch of each turn be set aside?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32elec78">
+  <h2 class="sthead"><span class="stno">32elec78</span>Moves to Watch Out For</h2>
+  <p data-pid="2a057f">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a pole on the circle makes a sharper notch}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a pole on the circle never stops ringing; keep poles inside it (32elec71)
+\text{more taps shrink the edge overshoot}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; they narrow it but it stays near 9 per cent; taper the taps (32elec73)
+\text{a longer block alone stops the smear}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a tone that does not fit still smears as one over the distance; taper the block (32elec72)
+\text{carry the poles, keep the gain near half the rate}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; folding spoils the gain there; the method suits filters acting well below it (32elec74)
+\text{gain 1 everywhere, so the filter does nothing}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; an all-turn section still delays each band by its own amount (32elec75)
+\text{a running middle has a gain per turning}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; it is not straight, so turnings do not pass through it one at a time (32elec76)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec7.8.1</span><span class="ph understand">understand</span>Which move above expects more taps to remove the overshoot at a filter’s edge, and what does instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">32·elec7.9.1</span><span class="tagq">do</span>Place the poles and zeros of a filter that passes one narrow band and blocks the rest, and read its gain at the band and far from it by distances.</div>
+  <div class="chq"><span class="chid">32·elec7.9.2</span><span class="tagq">make</span>Make the taps of a filter that passes only a middle band, from the coefficients of its wanted gain, and say how a hump changes its ripples.</div>
+  <div class="chq"><span class="chid">32·elec7.9.3</span><span class="tagq">converse</span>Symmetric taps give the same delay at every frequency. Must a filter with the same delay at every frequency have symmetric taps? Consider filters with poles.</div>
+  <div class="chq"><span class="chid">32·elec7.9.4</span><span class="tagq">edge</span>What happens to the turn-by-halves steps for an angle larger than the sum of all the step angles, and how is that handled?</div>
+  <div class="chq"><span class="chid">32·elec7.9.5</span><span class="tagq">open</span>Which hump is best for telling a faint tone from a loud one a few bins away, when the block length is fixed? Say what you would measure, and why no single hump wins every case.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r32elec6.html">← 32·elec6 · how do samples and pulses fit through a narrow band?</a><a href="r32elec8.html">32·elec8 · how are notes and voices found in a sound? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="f181f4">Reading gain and turn off the plot is the <b>geometric evaluation</b> of a <b>pole-zero plot</b> in the <b>z-plane</b>; the hum filter is a <b>notch filter</b>. Smear across bins is <b>spectral leakage</b>, the humps are <b>window functions</b>: the three-bin one is the <b>Hann</b> (or hanning) window, 0.54 − 0.46 cos the <b>Hamming</b> window, the two-cosine one the <b>Blackman</b> window; the plain block is the <b>rectangular</b> window, the peak the <b>main lobe</b>, the smear the <b>side lobes</b>, and the dip for a tone between bins <b>scalloping loss</b>. Filters with taps alone are <b>finite impulse response (FIR)</b> filters; the taps-from-gain technique is the <b>window method</b> or <b>windowed-sinc</b> design, the ripple of the plain cut the <b>Gibbs phenomenon</b>, fixing the gain at N frequencies the <b>frequency sampling method</b>, and the equal-ripple filter the <b>Parks-McClellan</b> design, found by the <b>Remez exchange algorithm</b> on the <b>Chebyshev alternation</b> condition. Pole carrying is the <b>matched Z-transform</b> or <b>pole-zero mapping</b>; the map of 26elec85 is the <b>bilinear transform</b>, whose squeeze is <b>frequency warping</b>, and the folding error <b>aliasing</b>. The all-turn section is an <b>all-pass filter</b>; the bunch delay is the <b>group delay</b>, as against the <b>phase delay</b>; symmetric taps give <b>linear phase</b>; sections that level a delay are a <b>phase equalizer</b> or <b>delay equalizer</b>, and the analogue bridge a <b>lattice phase equaliser</b>. The running middle is a <b>median filter</b>, the sliding fit a <b>Savitzky-Golay filter</b>, the plain average a <b>moving average</b>; turning by halves is <b>CORDIC</b> (coordinate rotation digital computer), the fixed stretch the <b>CORDIC gain</b>, and driving y to 0 its <b>vectoring mode</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="856b91">Julius von Hann gave his name to the averaging that the Hann window carries; Richard Hamming and Ralph Blackman set out windows for spectra in the late 1950s, and Fredric Harris’s survey of 1978 compared them. Thomas Parks and James McClellan published the equal-ripple design in 1972, using an exchange of Evgeny Remez from 1934. Otto Zobel designed lattice and bridged networks for telephone lines at Bell Labs in the 1920s. John Tukey proposed the running median in the 1970s. Abraham Savitzky and Marcel Golay published the sliding fit in 1959. Jack Volder devised CORDIC in 1956 for a navigation computer, and John Walther extended it in 1971; early pocket calculators computed sines this way.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

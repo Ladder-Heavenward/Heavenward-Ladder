@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>32·comp2 · How Is a Fast Transform Built for Any Length?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r32chem3.html">← 32·chem3 how do you read a crystal from its x-ray pattern?</a><a href="r32comp3.html">next: 32·comp3 how is a learning network built and fed? →</a></p>
+  <div class="tags"><span class="tag vcls">graphics and signals</span><span class="tag comp">32·comp2 · computing</span></div>
+  <h1>How Is a Fast Transform Built for Any Length?</h1>
+  <p data-pid="cfec95">How is a fast transform built for any length? 32k2 halved a list of 2ᵖ samples again and again, and the cost fell from N² to about N log₂ N. But a recording is not always a power of two long, a crystal’s cell is cut into sixty parts, not sixty-four, and a prime length cannot be halved at all. This page first puts the halving to work in one list with no spare room, then splits lengths with other factors, turns a prime length and then any length into a blend that a power-of-two transform can do, passes a sum of turnings through the samples, samples a picture on a slanted grid, and sums a crystal’s two-way series by hand from printed strips. It uses 4comp2’s bits, 32k’s stepped transform, 32i1’s blends, 32g’s samples and disguises and 32chem’s turnings in space.</p>
+  <p class="gesture" data-pid="b2b0bb">Renumber the samples so that the hard sum becomes an easy one: a list in reversed bit order, a grid of rows and columns, a blend round a clock, a blend against a sweep. Each renumbering is exact, so the answer is the same as the plain sum; only the cost changes.</p>
+</header>
+
+<section class="class step" data-step="32comp21">
+  <h2 class="sthead"><span class="stno">32comp21</span>Putting the Samples in Their Final Places</h2>
+  <p data-pid="71b780">Terry runs 32k2’s halving on eight samples, in a machine with room for eight numbers and no more. Each split sends the even places to the front half and the odd places to the back, and the halves are split the same way. After three splits the samples stand in the order 0, 4, 2, 6, 1, 5, 3, 7, and from there every join reads two places and writes its two answers back into the same two places.</p>
+  <pre class="lines" data-k="ember" data-label="the order after three splits, in three bits (4comp21)">
+\text{index: } 000,\ 001,\ 010,\ 011,\ 100,\ 101,\ 110,\ 111 @@ 0 to 7
+\text{reversed: } 000,\ 100,\ 010,\ 110,\ 001,\ 101,\ 011,\ 111 @@ read each one backwards
+\htmlClass{new}{0,\ 4,\ 2,\ 6,\ 1,\ 5,\ 3,\ 7} @@ the order the splits made
+  </pre>
+  <p data-pid="4126da">Each split looks at one bit. The first asks whether the index is even, its last bit, and puts that bit first in the place; the next split asks about the bit before it, and so on. So the place a sample ends in is its index with its bits written backwards. From here on, that renumbering is the <i>bit-flip order</i>.</p>
+  <p data-pid="3faeea">Reversing twice gives the index back, so the shuffle is its own undo: Terry swaps each index with its reverse once, only when the index is the smaller of the two, and leaves those that read the same both ways. Then the joins run in place, pairs one apart, then two apart, then four.</p>
+  <p data-pid="77a01f">Bit-flip technique: <b>on 2ᵏ samples the halving transform, run in one list, needs the sample of index j at the place whose k bits are those of j reversed; the shuffle is made by swapping each index with its reverse once, and then every join of 32k2 writes its two answers over its two inputs, so no second list is needed.</b> Run the joins from the far end instead, and the input stays in order and the output comes out in bit-flip order.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·comp2.1.1</span><span class="ph understand">understand</span>Why does repeated even and odd splitting leave each sample at the place given by its bits reversed, and why can that shuffle be done by single swaps?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32comp22">
+  <h2 class="sthead"><span class="stno">32comp22</span>Lengths With Other Factors</h2>
+  <p data-pid="d65922">Joy has six samples. 32k2’s split works for any factor, not only two: she splits by the remainder of the place on division by three into three lists of two, (x₀, x₃), (x₁, x₄), (x₂, x₅), transforms each, turns each answer by its own power of ω, and joins in threes.</p>
+  <pre class="lines" data-k="ember" data-label="a length N = N₁N₂, split by remainders of N₁">
+X_k = \textstyle\sum_{r=0}^{N_1-1}\omega^{-rk}\,Y^{(r)}_{k} @@ Y⁽ʳ⁾: transform of the places r, r + N₁, …
+Y^{(r)}_{k + N_2} = Y^{(r)}_{k} @@ each short transform repeats
+\text{cost} \approx N\,(N_1 + N_2) @@ short transforms, then the joins
+\htmlClass{new}{N = p_1 p_2\cdots p_m:\ \text{cost} \approx N(p_1 + \cdots + p_m)} @@ split again and again
+  </pre>
+  <p data-pid="602671">The turns between the two stages can be dropped when the two factors share no divisor above 1. Joy takes fifteen places as three by five. She puts sample j at the row and column (j’s remainder by three, j’s remainder by five); no two places of the fifteen get the same pair, since two with the same pair differ by a multiple of three and of five, so of fifteen. Then she reads the samples into the grid by the sum 5j₁ + 3j₂, less fifteen as often as it goes, and the answers out of it by their two remainders.</p>
+  <pre class="lines" data-k="ember" data-label="fifteen as three by five, no turns between">
+j = (5 j_1 + 3 j_2) \text{ less a multiple of } 15 @@ inputs: row j₁, column j₂
+k \text{ leaves } k_1 \text{ by } 3,\ k_2 \text{ by } 5 @@ outputs
+\omega_{15}^{-jk} = \omega_{3}^{-j_1 k_1}\,\omega_{5}^{-j_2 k_2} @@ ω₁₅⁵ = ω₃, ω₁₅³ = ω₅
+\htmlClass{new}{\text{a true grid: rows of 5, then columns of 3}} @@ 
+  </pre>
+  <p data-pid="d4212e">Factor technique: <b>a transform of length N₁N₂ is N₁ transforms of length N₂ on the places with each remainder, each turned by ω^(−rk), then joined by transforms of length N₁; a length of many small factors costs about N times the sum of its factors; and when N₁ and N₂ share no divisor above 1, placing input j₁, j₂ at N₂j₁ + N₁j₂ less a multiple of N, and reading output k at its remainders by N₁ and by N₂, makes it a true two-way grid with no turns between.</b> That any two such factors give a matching of places with pairs is 43c1’s; here it is checked by listing. For powers of two, splitting into one half and two quarters at each stage saves about a fifth of the real arithmetic of 32k2.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·comp2.2.1</span><span class="ph understand">understand</span>How is a transform of a length with two factors split, and what lets the turns between the two stages be dropped?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32comp23">
+  <h2 class="sthead"><span class="stno">32comp23</span>A Prime Length as a Blend Round a Clock</h2>
+  <p data-pid="08757b">Sarah has five samples, and five is prime: no split. She notices that the powers of 2, each reduced by its remainder on division by five, are 1, 2, 4, 3, then 1 again: every place but 0 once (4comp7 met such numbers). She renumbers the places 1 to 4 by those powers, both for the samples and for the answers.</p>
+  <pre class="lines" data-k="ember" data-label="five places, renumbered by powers of 2">
+2^{0},2^{1},2^{2},2^{3}:\ 1,\ 2,\ 4,\ 3 @@ remainders by 5
+u_a = x_{2^{-a}}:\ (x_1, x_3, x_4, x_2) @@ 2⁻¹ leaves 3, since 2 × 3 leaves 1
+v_m = \omega^{-2^{m}}:\ (\omega^{-1}, \omega^{-2}, \omega^{-4}, \omega^{-3}) @@ 
+X_{2^b} = x_0 + \textstyle\sum_{a} u_a\,v_{b-a} @@ b − a read round a clock of 4
+\htmlClass{new}{X_0 = x_0 + x_1 + x_2 + x_3 + x_4} @@ the place 0 apart
+  </pre>
+  <p data-pid="ce06ed">From here on, a <i>clock blend</i> of two lists of length n is the list whose entry b is the sum of u_a v_(b−a), the place b − a read round a clock of n. It is 32i1’s blend with the ends joined, and the stepped transform turns it into n products, as 32d1 did for waves. So a prime length p becomes a clock blend of length p − 1, which has factors; for 17 or 257 it is a power of two.</p>
+  <p data-pid="be4ddb">Prime-clock technique: <b>for a prime length p, choose g whose powers reach every place from 1 to p − 1; number samples by g^(−a) and answers by g^b, and every answer but X₀ is x₀ plus the clock blend of (x at g^(−a)) with (ω^(−g^m)), of length p − 1, done by three fast transforms of that length.</b> Every prime has such a g; that is 43e’s, and here g is found by listing powers.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·comp2.3.1</span><span class="ph understand">understand</span>How does renumbering by the powers of a well-chosen number turn a transform of prime length into a blend, and why does that help?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32comp24">
+  <h2 class="sthead"><span class="stno">32comp24</span>Any Length Through a Longer One</h2>
+  <p data-pid="c68d79">Mike has seven samples and a machine that only does lengths that are powers of two. He writes the product jk another way, as half of j² + k² − (k − j)², and the transform becomes a blend against a sweep.</p>
+  <pre class="lines" data-k="ember" data-label="a transform of length N as a blend">
+jk = \tfrac12\big(j^2 + k^2 - (k - j)^2\big) @@ 
+c_m = e^{i\pi m^2/N} @@ the sweep
+X_k = \overline{c_k}\,\textstyle\sum_j \big(x_j\,\overline{c_j}\big)\,c_{k-j} @@ a blend, then a turn
+k - j \text{ runs from } -(N-1) \text{ to } N - 1 @@ not round a clock of N
+N = 7:\ \text{pad to } 16 \ge 2 \times 7 - 1 @@ a clock blend of length 16
+  </pre>
+  <p data-pid="734c25">From here on, the list c_m, a turning whose speed grows steadily with m, is a <i>sweep</i>. The blend is of the straight kind, with k − j running both ways, so Mike pads it: the list x_j c̄_j with zeros up to 16, the sweep at m = −6 to 6 laid round a clock of 16, the rest zeros. A clock blend of 16 then gives every straight-blend entry he needs, by three transforms of length 16.</p>
+  <p data-pid="1d5362">Sweep technique: <b>for any length N, write jk = ½(j² + k² − (k − j)²), so the transform is the straight blend of x_j c̄_j with the sweep c_m = e^(iπm²/N), turned by c̄_k; pad both to a power of two M at least 2N − 1 and do it as a clock blend, at a cost of three transforms of length M.</b> It works for every N, prime or not, and for frequencies not equally spaced round the circle.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·comp2.4.1</span><span class="ph understand">understand</span>How does a sweep turn a transform of any length into a blend, and why must the blend be padded to nearly twice the length?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32comp25">
+  <h2 class="sthead"><span class="stno">32comp25</span>A Sum of Turnings Through the Samples</h2>
+  <p data-pid="81fb6f">Claire reads the warmth of the greenhouse four times a day, at midnight, six, noon and six, and gets 8, 12, 16 and 14 °C. The day repeats, so she wants a sum of turnings through all four readings, with t running once round the circle in a day.</p>
+  <pre class="lines" data-k="ember" data-label="coefficients from the stepped transform, divided by N">
+c_0 = \tfrac14(8 + 12 + 16 + 14) = 12.5 @@ 
+c_1 = \tfrac14(8 - 12i - 16 + 14i) = -2 + 0.5i @@ ω = i (32k1)
+c_2 = \tfrac14(8 - 12 + 16 - 14) = -0.5,\ \ c_{-1} = \overline{c_1} @@ 
+p(t) = 12.5 - 4\cos t - \sin t - 0.5\cos 2t @@ speeds −1, 0, 1, and 2 shared
+\htmlClass{new}{p(0) = 8,\ p(\tfrac{\pi}{2}) = 12,\ p(\pi) = 16,\ p(\tfrac{3\pi}{2}) = 14} @@ through every reading
+  </pre>
+  <p data-pid="bf2e6d">Any speeds that leave the same samples would pass through the readings (32g3’s disguise): speeds 0 to 3 do too, but swing wildly between them. Claire takes the speeds nearest 0. Speed 2 and speed −2 leave the same four samples, so she gives each half of c₂, and the pair makes the real term c₂ cos 2t. For an odd number of samples no speed is shared.</p>
+  <p data-pid="e48dde">Turnings-through technique: <b>through N equally spaced samples of one repeat passes exactly one sum of turnings with speeds from −N/2 to N/2, whose coefficients are the stepped transform divided by N; for even N the top speed’s coefficient is split equally between N/2 and −N/2; the curve is real when the samples are, and to read it at finer spacing, pad its transform with zeros in the middle and transform back.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·comp2.5.1</span><span class="ph understand">understand</span>Which speeds should a sum of turnings through equally spaced samples use, and why is the top speed shared when the count is even?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32comp26">
+  <h2 class="sthead"><span class="stno">32comp26</span>Sampling a Picture on a Slanted Grid</h2>
+  <p data-pid="bd0dcf">Evita designs the dots of a camera’s sensor. The lens passes no detail finer than B cycles per millimetre in any direction, so the picture’s transform lives inside a disc of radius B. A square grid of spacing 1/(2B) follows 32g1 along each axis. But the grid’s disguises are a lattice of frequencies too: q and q + Q give the same samples whenever Q·r is whole for every grid point r, the reciprocal lattice of 32chem2.</p>
+  <pre class="lines" data-k="ember" data-label="square against slanted, for a disc of radius B">
+\text{square: } Q \text{ a square lattice of side } 2B @@ discs of radius B just touch
+\text{samples per mm}^2 = (2B)^2 = 4B^2 @@ 
+\text{slanted: } Q \text{ a lattice of triangles of side } 2B @@ discs packed as tightly as can be
+\text{samples per mm}^2 = \tfrac{\sqrt3}{2}(2B)^2 \approx 3.46B^2 @@ area of the reciprocal cell
+\htmlClass{new}{1 - \tfrac{\sqrt3}{2} \approx 0.134} @@ about 13% fewer dots
+  </pre>
+  <p data-pid="17d586">The number of samples per square millimetre equals the area of one cell of the reciprocal lattice: if a₁, a₂ build the grid and b₁, b₂ the reciprocal, with aᵢ·bⱼ 1 or 0, the two cells’ areas are determinants whose product is 1 (27e). From here on, the set of frequencies nearer 0 than any other reciprocal point is the <i>home cell</i>: a frequency inside it is read true, and the copies of the picture’s disc must not overlap. For a disc, triangles pack the copies closest, so the slanted grid wastes least.</p>
+  <p data-pid="7a4293">Lattice-sampling technique: <b>a picture sampled on a lattice has its transform repeated on the reciprocal lattice; it is caught without disguise when the copies of its frequency region do not overlap, and the samples per unit area equal the area of the reciprocal cell; for detail limited to a disc, the slanted grid whose reciprocal is a lattice of triangles needs √3/2 of a square grid’s samples, about 13% fewer.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·comp2.6.1</span><span class="ph understand">understand</span>How does the reciprocal lattice of a sampling grid decide which pictures it catches without disguise, and why does a slanted grid need fewer samples for detail limited to a disc?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32comp27">
+  <h2 class="sthead"><span class="stno">32comp27</span>Two-Way Sums From Printed Strips</h2>
+  <p data-pid="f1e007">Jean sums a crystal’s density on a flat projection, by hand, at 60 by 60 places of the cell, from 100 coefficients F_hk with h and k from 0 to 9 (32chem3); the crystal is the same turned half round, so only cosines appear. Done plainly, each place needs all 100 terms.</p>
+  <pre class="lines" data-k="ember" data-label="one row, then one column">
+\cos 2\pi(hx + ky) = \cos 2\pi hx\cos 2\pi ky - \sin 2\pi hx\sin 2\pi ky @@ 21d
+A_h(y) = \textstyle\sum_k F_{hk}\cos 2\pi ky,\ \ B_h(y) = \sum_k F_{hk}\sin 2\pi ky @@ first stage
+\rho(x, y) = \textstyle\sum_h \big(A_h(y)\cos 2\pi hx - B_h(y)\sin 2\pi hx\big) @@ second stage
+\text{plain: } 60^2 \times 100 = 360\,000 \text{ terms} @@ 
+\htmlClass{new}{60 \times 10 \times 10 \times 2 + 60^2 \times 10 \times 2 = 84\,000} @@ separated
+  </pre>
+  <p data-pid="f93297">From here on, a <i>strip</i> is a printed card for one size A and one speed h, holding A cos(2πhm/60), rounded, for m from 0 to 15; the rest of the turn follows by symmetry. Jean lays the strips for one row side by side and adds down the columns: no multiplying at all. A fast transform does the same separation by machine, rows first and then columns.</p>
+  <p data-pid="4828b0">Strip technique: <b>a two-way sum of turnings separates into one-way sums: first over k for each h and each y, then over h for each place (x, y); on an n by n grid with m by m terms that is about nm(n + m) terms instead of n²m², and with each term read from a printed strip of a size times a sampled cosine or sine, the whole is done by adding.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·comp2.7.1</span><span class="ph understand">understand</span>How does splitting a two-way sum of turnings into a row stage and a column stage cut the work, and what did printed strips add?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32comp28">
+  <h2 class="sthead"><span class="stno">32comp28</span>Moves to Watch Out For</h2>
+  <p data-pid="017413">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{bit-flip: reverse the decimal digits}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; reverse the k bits of the index, all k of them (32comp21)
+\text{a length of six must be padded to eight}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it splits as two by three directly; padding changes the frequencies (32comp22)
+\text{for a prime, any } g \text{ will do}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the powers of g must reach every place but 0 (32comp23)
+\text{a clock blend of length } N \text{ gives the sweep form}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the blend is straight; pad to at least 2N − 1 first (32comp24)
+\text{through } N \text{ samples, speeds } 0 \text{ to } N - 1\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it passes the samples but swings between them; take speeds nearest 0 (32comp25)
+\text{a square grid is the thinnest safe grid}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; for a disc of detail a slanted grid needs about 13% fewer (32comp26)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·comp2.8.1</span><span class="ph understand">understand</span>Which move above takes any number to renumber a prime length, and what must its powers do?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">32·comp2.9.1</span><span class="tagq">do</span>Write out the bit-flip order for a list whose length is a larger power of two, swap it into place by single swaps, and check against repeated even and odd splitting.</div>
+  <div class="chq"><span class="chid">32·comp2.9.2</span><span class="tagq">make</span>Make the renumbering for a slightly larger prime: find by listing a number whose powers reach every nonzero place, and set out the two lists whose clock blend gives the transform.</div>
+  <div class="chq"><span class="chid">32·comp2.9.3</span><span class="tagq">converse</span>A sum of turnings with speeds nearest zero passes through equally spaced samples. Decide whether every smooth repeating curve through the same samples with no speed above half the count must be that sum, and give a reason.</div>
+  <div class="chq"><span class="chid">32·comp2.9.4</span><span class="tagq">edge</span>Say what happens to the best sampling grid when a picture’s detail fills a square of frequencies rather than a disc, and which grid then wastes least.</div>
+  <div class="chq"><span class="chid">32·comp2.9.5</span><span class="tagq">open</span>Nobody knows the least number of additions and multiplications a transform of a power-of-two length needs. Say what a proof that some count cannot be beaten would have to rule out.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r32chem3.html">← 32·chem3 · how do you read a crystal from its x-ray pattern?</a><a href="r32comp3.html">32·comp3 · how is a learning network built and fed? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="6ce8d9">The bit-flip order is the <b>bit-reversal permutation</b>, and the transform run in one list an <b>in-place</b> FFT; inputs in bit-reversed order give a <b>decimation-in-time</b> transform, outputs in that order <b>decimation-in-frequency</b>. Splitting by any factor is the <b>mixed-radix Cooley-Tukey</b> algorithm and the turns between stages are <b>twiddle factors</b>; the grid with no turns between is the <b>prime-factor algorithm</b> (<b>Good-Thomas</b>), its input numbering the <b>Ruritanian map</b> and its output numbering the <b>Chinese remainder</b> map; one half and two quarters is the <b>split-radix FFT</b>. The prime-clock technique is <b>Rader’s FFT algorithm</b>, g a <b>primitive root</b> modulo p, and the clock blend a <b>cyclic convolution</b>. The sweep technique is <b>Bluestein’s FFT algorithm</b>, also the <b>chirp z-transform</b>, and the sweep a <b>chirp</b>. The sum of turnings through the samples is <b>trigonometric interpolation</b>, the shared top speed the <b>Nyquist</b> term, and padding the transform with zeros <b>Fourier resampling</b>. Sampling on a lattice is <b>multidimensional sampling</b>, the home cell the <b>Voronoi cell</b> of the reciprocal lattice (in crystals the first <b>Brillouin zone</b>), and the slanted grid <b>hexagonal sampling</b>. The strips are <b>Beevers-Lipson strips</b>, and the sum a <b>Fourier synthesis</b> of the <b>electron density</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="97e1c8">Carl Friedrich Gauss split transforms by factors around 1805. James Cooley and John Tukey published the fast transform in 1965, with the in-place shuffle. Irving John Good gave the grid with no turns in 1958, and Llewellyn Thomas in 1963. Charles Rader found the prime renumbering in 1968; Leo Bluestein found the sweep form in 1968, and Lawrence Rabiner, Ronald Schafer and Rader developed it as the chirp z-transform in 1969. R. Yavne split by half and quarters in 1968, rediscovered by Pierre Duhamel and Henk Hollmann in 1984. Alexis Clairaut and Joseph-Louis Lagrange passed sums of turnings through samples in the 1750s. Daniel Petersen and David Middleton set out sampling on lattices in 1962. Arnold Beevers and Henry Lipson published their strips in 1934.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

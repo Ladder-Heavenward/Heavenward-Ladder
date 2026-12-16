@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>32·stat5 · How Close Is the Bell Approximation?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r32stat4.html">← 32·stat4 how do you pull a pattern out of a noisy signal?</a><a href="r32concl.html">next: 32·∎ a periodic function is the sum of its shadows →</a></p>
+  <div class="tags"><span class="tag vcls">probability</span><span class="tag stat">32·stat5 · statistics</span></div>
+  <h1>How Close Is the Bell Approximation?</h1>
+  <p data-pid="78174b">How close is the bell approximation? 30j3 and 32stat4 proved that a rescaled sum heads to the bell, and 22stat proved that a count of many rare chances heads to the rare count. Neither said how far off the approximation is for the sum in hand, with its own n. This page measures the gap. A half step and a tangent carry the bell to counts and to curves of averages; the logs of the average-function, which add over independent parts, show how fast skew fades; a skew term corrects the bell and its percentiles; a third-moment bound caps the error outright; one move of a slope gives every average of products of bell readings; and the rare count, and the count of clumps, come with errors bounded by sums of pairwise chances. It reads each with 30j2’s average-function, 32stat2’s turning average, 32f1’s slopes into multiples, 30m1’s averages against a density, 31q1’s spread grid and 22stat’s rare count.</p>
+  <p class="gesture" data-pid="abc077">Take the log of the turning average. It adds over independent parts, and its pieces, scaled to a sum of n, fade as powers of one over √n: the bell keeps the first two, and the third is the leading error. Keep that term and the bell is corrected; bound it and the error is capped. For a count of rare events, couple each event with a rare count of its own, or pay for each pair of events that lean on one another, and the bill is the error.</p>
+</header>
+
+<section class="class step" data-step="32stat51">
+  <h2 class="sthead"><span class="stno">32stat51</span>The Half Step, Measured</h2>
+  <p data-pid="60a010">Joy tosses a fair coin 100 times and wants the chance of at most 45 heads. The count has average 50 and spread width 5. 6stat41 read “nine or more” from a bell by starting half a step early. Here are the three answers side by side.</p>
+  <pre class="lines" data-k="ember" data-label="this page: at most 45 heads in 100 tosses">
+\text{exact: } \textstyle\sum_{k \le 45} \binom{100}{k} 2^{-100} = 0.1841 @@ choosing counts
+\text{bell at } 45:\ \Phi(-1) = 0.1587 @@ off by 0.025
+\htmlClass{new}{\text{bell at } 45.5:\ \Phi(-0.9) = 0.1841} @@ off by less than 0.001
+  </pre>
+  <p data-pid="de722f">Each count k is a bar from k − ½ to k + ½, and the bell spreads each bar’s chance over that width. Read the bell at 45 and half of bar 45 is lost, about half its height, 0.048/2. That loss is of the size of one over the spread width, so without the half step the error falls only as 1/√n. With it, the lost and gained halves cancel to the first order, and for a symmetric count the error falls as 1/n.</p>
+<div class="eqline c6" data-tex="P(S \le k) \approx \Phi\big(\tfrac{k + \frac12 - \mu}{\sigma}\big),\quad P(S &lt; k) = P(S \le k - 1)"></div>
+  <p data-pid="687f4b">Half-step technique: <b>for a count S of whole numbers with average μ and spread width σ, read P(S ≤ k) from the bell at k + ½ and P(S ≥ k) at k − ½, turning every “fewer than” into “at most one fewer” first; without the half step the error is about half a bar, of order 1/σ, and with it the error falls a whole order faster for a count that is nearly symmetric.</b> For a skewed count the half step still helps, but footing 4’s skew term is left.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·stat5.1.1</span><span class="ph understand">understand</span>Why does reading a bell at a whole number lose about half a bar of chance, and how does the half step change how fast the error shrinks?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32stat52">
+  <h2 class="sthead"><span class="stno">32stat52</span>A Spread Carried Through a Curve</h2>
+  <p data-pid="db3167">Jean paces the side of a square plot 25 times. The readings average 20.0 m, with spread width 0.2 m for a single reading. She wants the area, the square of the average, and how sure it is. 31stat83 took a reading’s spread through a curve by its tangent. The same tangent, put on the bell of 30j3, gives the area’s bell.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the plot’s area">
+g(\bar X) \approx g(\mu) + g^{\prime}(\mu)(\bar X - \mu) @@ the tangent at μ
+g(x) = x^2:\ g^{\prime}(20) = 40 @@ 
+\text{width} \approx 40 \times \tfrac{0.2}{\sqrt{25}} = 1.6\ \text{m}^2 @@ 
+\htmlClass{new}{\text{area} = 400 \pm 1.96 \times 1.6 \approx 400 \pm 3.1} @@ a bell cover (30q3)
+  </pre>
+  <p data-pid="4543de">Her neighbour’s plot is a rectangle, length about 30 m and width about 20 m, each paced 25 times with spread width 0.2 m. The same tape stretches both ways, so the two readings in a pair lean together, with co-spread 0.02. The tangent now has two slopes, the gradient (W, L), and the spread grid of 31q1 carries them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the rectangle">
+\operatorname{Var} \approx \tfrac{1}{n}\,\nabla g^{\mathsf T} C\, \nabla g @@ C: the spread grid of one pair
+= \tfrac{20^2(0.04) + 30^2(0.04) + 2(20)(30)(0.02)}{25} @@ 
+\htmlClass{new}{= \tfrac{76}{25} = 3.04,\ \text{width} \approx 1.74\ \text{m}^2} @@ 
+  </pre>
+  <p data-pid="18b937">Tangent-bell technique: <b>if √n(X̄ − μ) heads to a bell with spread grid C, and g has a continuous slope with gradient not 0 at μ, then √n(g(X̄) − g(μ)) heads to a bell with spread ∇g(μ)ᵀC∇g(μ); for one input, g′(μ)²σ².</b> Where the slope is 0 the tangent is flat, the bell fails, and the spread of g(X̄) falls as 1/n², carried by the second slope.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·stat5.2.1</span><span class="ph understand">understand</span>How does a tangent carry the bell of an average to the bell of a smooth function of it, and what goes wrong where the slope is flat?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32stat53">
+  <h2 class="sthead"><span class="stno">32stat53</span>Pieces of the Log That Add</h2>
+  <p data-pid="83c116">Randy waits for buses whose gaps are exponential with average 1 minute (30m2). The total of 10 gaps is not quite a bell: it has a long right tail. To say how far from a bell, he needs a number for lopsidedness that adds over independent waits, as spreads do. The average-function of 30j2 multiplies over independent parts, so its log adds (17).</p>
+  <pre class="lines" data-k="ember" data-label="this page: logs of average-functions">
+K(t) = \ln M(t) = \kappa_1 t + \kappa_2 \tfrac{t^2}{2} + \kappa_3 \tfrac{t^3}{6} + \cdots @@ 
+K_{X+Y} = K_X + K_Y @@ independent parts
+\text{one gap: } K = -\ln(1 - t),\ \kappa_r = (r - 1)! @@ 
+\htmlClass{new}{\text{ten gaps: } \kappa_2 = 10,\ \kappa_3 = 20} @@ each adds
+  </pre>
+  <p data-pid="1ec721">From here on, the <i>log pieces</i> of X are the κ_r, the coefficients of the log of its average-function. The first is the average and the second the spread; the third is E(X − μ)³ and the fourth E(X − μ)⁴ − 3σ⁴. Divide by powers of the spread width to get pure numbers: the lopsidedness γ = κ₃/σ³ and the excess κ₄/σ⁴. The bell’s log is μt + σ²t²/2, so every bell piece past the second is 0; a rare count’s log is λ(eᵗ − 1), so every piece is λ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a sum of n, rescaled">
+\kappa_r(Z_n) = \tfrac{n\,\kappa_r}{(\sqrt{n}\,\sigma)^r} @@ 
+\gamma(Z_n) = \tfrac{\gamma}{\sqrt n},\quad \text{excess} = \tfrac{\kappa_4}{n\sigma^4} @@ 
+\htmlClass{new}{\text{ten gaps: } \gamma = \tfrac{2}{\sqrt{10}} \approx 0.63} @@ one gap’s is 2
+  </pre>
+  <p data-pid="b47d5e">Log-piece technique: <b>the log pieces of a sum of independent parts are the sums of their pieces; so in the rescaled sum of n alike parts the rth piece shrinks as n to the power 1 − r/2, the lopsidedness as 1/√n and the excess as 1/n, which is why the sum heads to the bell, whose pieces past the second are all 0.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·stat5.3.1</span><span class="ph understand">understand</span>Why do the pieces of the log of the average-function add over independent parts, and how fast do the lopsidedness and the excess of a rescaled sum fade?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32stat54">
+  <h2 class="sthead"><span class="stno">32stat54</span>A Skew Term for the Bell</h2>
+  <p data-pid="1cab0b">Randy wants the chance that 10 gaps total at most 6 minutes. The rescaled total is z = (6 − 10)/√10 ≈ −1.26. The bell says 0.103; the true chance is 0.084. The lopsidedness of footing 3 should fix most of the gap.</p>
+  <p data-pid="c0cec3">Take the turning average of Z_n (32stat2) and keep the log pieces to the third. The third piece leaves a factor 1 + γ(it)³/(6√n) on the bell’s e^(−t²/2). Each factor of it, by 32f1, turns into a slope of the density with a minus sign; so the density gains minus γ/(6√n) times the bell’s third slope, and the chance, its total, gains minus that times the bell’s second slope.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the corrected chance">
+P(Z_n \le x) \approx \Phi(x) - \tfrac{\gamma}{6\sqrt n}\,(x^2 - 1)\,\varphi(x) @@ since φ″ = (x² − 1)φ
+x = -1.26:\ 0.103 - 0.632 \times \tfrac{0.60 \times 0.179}{6} @@ 
+\htmlClass{new}{\approx 0.092,\ \text{true } 0.084} @@ error cut from 0.019 to 0.008
+  </pre>
+  <p data-pid="52c048">The term is 0 at x = ±1, where x² − 1 changes sign, and it shifts chance from the near side of the average toward the long tail. The next terms bring the excess and γ², with 1/n in front. The series is not a settling one: adding terms helps for a given n only so far.</p>
+  <p data-pid="dbf6cd">Skew-term technique: <b>for the rescaled sum of n independent alike parts with lopsidedness γ and a density, P(Z_n ≤ x) is Φ(x) − (γ/(6√n))(x² − 1)φ(x) with an error of order 1/n; the term moves chance toward the long tail, and for a count of whole numbers it is used with the half step of footing 1.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·stat5.4.1</span><span class="ph understand">understand</span>Where does the lopsidedness term in the corrected bell come from, and on which side of the average does it move chance?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32stat55">
+  <h2 class="sthead"><span class="stno">32stat55</span>A Cap on the Error</h2>
+  <p data-pid="2360d3">Footing 4 says how big the error is likely to be, to the next order. Sarah wants a number the error can never pass, whatever x. A given, held in trust, supplies it: the error is capped by the third absolute moment over the cube of the spread width, over √n, times a fixed number.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cap">
+\sup_x \big|P(Z_n \le x) - \Phi(x)\big| \le \tfrac{C\,\rho}{\sigma^3 \sqrt n} @@ ρ = E|X − μ|³
+C \le 0.4748 @@ the best proven value so far
+\text{fair coin: } \rho = \sigma^3 = \tfrac18,\ n = 100:\ \le 0.047 @@ 
+  </pre>
+  <p data-pid="a8aa73">The coin shows the 1/√n cannot be beaten. At n = 100 the count jumps by its middle bar, 0.080, at 50, and the smooth bell cannot be within less than half a jump on both sides of it, 0.040. For the bus gaps, ρ ≈ 2.41, and the cap at n = 10 is 0.36: safe, but far above the 0.019 seen. The cap is a guarantee, not an estimate.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cap against the truth">
+\text{coin}, n = 100:\ \text{cap } 0.047,\ \text{worst } 0.040 @@ nearly tight
+\htmlClass{new}{\text{gaps}, n = 10:\ \text{cap } 0.36,\ \text{seen } 0.019} @@ safe and loose
+  </pre>
+  <p data-pid="6978bb">Third-moment-cap technique: <b>for the rescaled sum of n independent alike parts with spread σ² and finite ρ = E|X − μ|³, the bell is within Cρ/(σ³√n) of the true chance at every x at once, with C below one half; the order 1/√n cannot be improved for counts, whose jumps alone are that large.</b> The proof, by the smoothing of 32d and the transform of 32e, is held in trust.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·stat5.5.1</span><span class="ph understand">understand</span>What does the third-moment cap guarantee that the skew term does not, and why can its order in the number of parts not be improved?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32stat56">
+  <h2 class="sthead"><span class="stno">32stat56</span>Percentiles Corrected for Skew</h2>
+  <p data-pid="7aebec">Randy wants the time that the total of 10 gaps stays under 95 times in 100: the 95th percentile of the total. The bell says 10 + 1.645 √10 ≈ 15.20 minutes; the long tail should push it later. Turn footing 4 round: instead of correcting the chance at a point, correct the point for a chance.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the corrected percentile">
+w \approx z + \tfrac{\gamma}{6}(z^2 - 1) @@ skew
+\quad + \tfrac{e}{24}(z^3 - 3z) - \tfrac{\gamma^2}{36}(2z^3 - 5z) @@ excess e, and skew again
+z = 1.645,\ \gamma = 0.632,\ e = 0.6 @@ for the rescaled total
+w \approx 1.825 \to 1.805 @@ one term, then three
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: the 95th percentile of ten gaps">
+\text{bell: } 10 + 1.645\sqrt{10} = 15.20 @@ 
+\text{skew: } 10 + 1.825\sqrt{10} = 15.77 @@ 
+\htmlClass{new}{\text{all three: } 15.71,\ \text{true } 15.705} @@ 
+  </pre>
+  <p data-pid="f6c660">Skew-percentile technique: <b>the p-th percentile of a nearly bell-shaped total with average μ, spread width σ, lopsidedness γ and excess e is μ + σw, with w = z + γ(z² − 1)/6 + e(z³ − 3z)/24 − γ²(2z³ − 5z)/36 and z the bell’s percentile; the skew term moves high percentiles out along the long tail and low ones in.</b> It is worst far out in the tail, where the terms stop shrinking.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·stat5.6.1</span><span class="ph understand">understand</span>How is a bell percentile corrected for lopsidedness, and which way does a long right tail move a high percentile?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32stat57">
+  <h2 class="sthead"><span class="stno">32stat57</span>Moving the Slope Across</h2>
+  <p data-pid="277f91">Claire feeds a bell-shaped noise X, average 0 and spread σ², into an amplifier that bends slightly, giving g(X). She wants to know how much of the output follows the input: the average of X g(X). The bell’s density φ has the slope −xφ/σ², so an x beside φ is a slope in disguise, and parts (16) move it onto g.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the slope moved across">
+E[X g(X)] = \int x\,g(x)\,\varphi(x)\,dx @@ 30m1
+= -\sigma^2 \int g(x)\,\varphi^{\prime}(x)\,dx @@ xφ = −σ²φ′
+\htmlClass{new}{= \sigma^2 \int g^{\prime}(x)\,\varphi(x)\,dx = \sigma^2\,E\,g^{\prime}(X)} @@ by parts, ends at 0
+  </pre>
+  <p data-pid="d3cf01">So the output follows the input as a plain gain E g′(X), the slope averaged over the noise. For a slight cube bend, g(x) = x + ax³, that gain is 1 + 3aσ². Put g(x) = x³ and the same line gives E X⁴ = 3σ⁴; again with x⁵, E X⁶ = 15σ⁶.</p>
+  <pre class="lines" data-k="ember" data-label="this page: moments, one move at a time">
+E X^4 = \sigma^2 \cdot 3\,E X^2 = 3\sigma^4 @@ 
+E X^6 = \sigma^2 \cdot 5\,E X^4 = 15\sigma^6 @@ 
+  </pre>
+  <p data-pid="0874ef">Slope-across technique: <b>if X is a bell with average μ and spread σ², then E[(X − μ)g(X)] = σ² E g′(X) for every g with a slope whose averages are finite; and only the bell has this for every such g, so how far E[Xg(X)] − E g′(X) is from 0 measures how far a standardized X is from the bell.</b> That second half is the start of a method that measures distance to the bell, and to the rare count in footing 9.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·stat5.7.1</span><span class="ph understand">understand</span>How does the bell’s own slope let an input be moved across onto a function of the input, and what does it say about how much of a bent function of a bell follows the bell itself?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32stat58">
+  <h2 class="sthead"><span class="stno">32stat58</span>Averages of Products by Pairing</h2>
+  <p data-pid="efdfbe">Claire now multiplies two noises X and Y and keeps the product, as a detector does. Both are bells with average 0 and spread σ², and they lean together with co-spread c. From here on, readings are <i>jointly bell-shaped</i> when each is a straight sum of the same independent standard bells; their spread grid C (31q1) then says everything. She needs the average of X²Y² for the spread of the product.</p>
+  <p data-pid="662ba9">Footing 7 works for several readings too: E[X₁ g] is the sum over j of C₁ⱼ times the average of g’s slope in the jth input. Apply it to a product of readings and each slope strikes out one partner, leaving a co-spread times the average of the rest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four readings">
+E[X_1X_2X_3X_4] = C_{12}E[X_3X_4] + C_{13}E[X_2X_4] + C_{14}E[X_2X_3] @@ 
+= C_{12}C_{34} + C_{13}C_{24} + C_{14}C_{23} @@ three pairings
+X_1 = X_2 = X,\ X_3 = X_4 = Y:\ E X^2Y^2 = \sigma^4 + 2c^2 @@ 
+\htmlClass{new}{\operatorname{Var}(XY) = \sigma^4 + 2c^2 - c^2 = \sigma^4 + c^2} @@ 
+  </pre>
+  <p data-pid="a9ad77">With 2k readings, the first is paired with each other one in turn and the rest paired the same way, so there are 1 · 3 · 5 ⋯ (2k − 1) pairings; with an odd number the last reading is left alone and the average is 0.</p>
+  <p data-pid="c01d06">Pairing technique: <b>for jointly bell-shaped readings with average 0, the average of a product of an even number of them is the sum, over every way to split them into pairs, of the product of the co-spreads of the pairs, and the average of a product of an odd number is 0.</b> It is footing 7 applied once per reading.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·stat5.8.1</span><span class="ph understand">understand</span>How does moving a slope across give the average of a product of bell readings as a sum over pairings, and why is a product of an odd number of them zero on average?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32stat59">
+  <h2 class="sthead"><span class="stno">32stat59</span>A Rare Count With a Bill for Leaning</h2>
+  <p data-pid="90b836">Twenty-three people meet, and Evita asks how many pairs share a birthday. There are 253 pairs, each matching with chance 1/365, so the expected count is λ ≈ 0.693, and 22stat would call the count a rare count: no match with chance e^(−0.693) ≈ 0.500. The true chance is 0.493. But the pairs lean on one another: two pairs that share a person are not independent. How large can the error be?</p>
+  <p data-pid="13d567">If the events were independent, a coupling would settle it. Make each event and a rare count of the same average from one draw, so that they differ only when the rare count is 2 or more, or is 0 when the event happens; that has chance p(1 − e^(−p)), below p². The sums then differ with chance at most the total of the p², and so does every chance read from them. A method that measures distance to the rare count, as footing 7 measures distance to the bell, adds a factor and pays for the leaning.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bill for the birthday pairs">
+b_1 = \textstyle\sum_i \sum_{j \in B_i} p_i\,p_j \approx 0.082 @@ 253 × 43/365²; B_i: pairs sharing a person with i
+b_2 = \textstyle\sum_i \sum_{j \in B_i,\, j \ne i} E[I_iI_j] \approx 0.080 @@ 253 × 42/365²: three on one day
+\tfrac{1 - e^{-\lambda}}{\lambda}(b_1 + b_2) \approx 0.72 \times 0.162 \approx 0.117 @@ 
+\htmlClass{new}{|0.493 - 0.500| = 0.007 \le 0.117} @@ safe, if loose
+  </pre>
+  <p data-pid="25d000">Rare-count-bill technique: <b>for a count W of events I_i with chances p_i and λ the sum of the p_i, if each I_i is independent of the whole set of events outside a neighbourhood B_i, then every chance about W is within (1 − e^(−λ))/λ times (b₁ + b₂) of the rare count’s, where b₁ adds p_ip_j and b₂ adds E[I_iI_j] over neighbours; for independent events b₂ is 0 and b₁ is the sum of the p_i², so the error is at most that sum, and smaller by the factor when λ is large.</b> The factor and the neighbourhood bound are held in trust; the coupling is proved above.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·stat5.9.1</span><span class="ph understand">understand</span>How does a coupling bound the error of the rare count for independent events, and what extra bill do events that lean on their neighbours add?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32stat510">
+  <h2 class="sthead"><span class="stno">32stat510</span>Counting Clumps, Not Hits</h2>
+  <p data-pid="b1a9f2">Mike tosses a coin 1000 times and asks the chance of no run of 10 heads. There are 991 windows of 10, each all heads with chance 1/1024, so 0.968 are expected, and a rare count says none with chance e^(−0.968) ≈ 0.38. The true chance is 0.615. The windows clump: once 10 heads have come, the next window is all heads with chance one half, so all-head windows come in bunches.</p>
+  <p data-pid="521b32">Count bunches instead. A bunch starts at a window that is all heads and is preceded by a tail, with chance ½ · (1/2)¹⁰. Bunches are rare and far apart, so they lean little on one another and footing 9’s bill is small. The bunch count is a rare count; and since the windows per bunch average 2, its average is the window average over 2.</p>
+  <pre class="lines" data-k="ember" data-label="this page: runs of ten heads">
+\lambda_{\text{bunch}} = \tfrac{1 + 990 \times \frac12}{1024} \approx 0.484 @@ the very first window needs no tail
+= \tfrac{0.968}{2} @@ windows over windows per bunch
+\htmlClass{new}{P(\text{none}) \approx e^{-0.484} \approx 0.616} @@ true 0.615
+  </pre>
+  <p data-pid="57fd7a">From here on, a <i>bunch</i> is a run of hits that lean on one another, counted once. Bunch technique: <b>when rare hits come in bunches, the number of bunches, not hits, is close to a rare count; its average is the expected number of hits over the average bunch size, and the chance of no hit is e to the minus that; counting hits as a rare count instead overstates the chance of at least one.</b> The first window counts as a start on its own, a small edge term.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·stat5.10.1</span><span class="ph understand">understand</span>Why does counting overlapping hits as a rare count overstate the chance of at least one, and how does counting bunches repair it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32stat511">
+  <h2 class="sthead"><span class="stno">32stat511</span>Moves to Watch Out For</h2>
+  <p data-pid="d732e5">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+P(S \le 45) \approx \Phi\big(\tfrac{45 - 50}{5}\big)\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; half of the bar at 45 is lost; read the bell at 45½ (32stat51)
+\text{lopsided parts, so a lopsided sum for ever}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the third log piece of the rescaled sum shrinks as one over √n (32stat53)
+\text{bell at } 15.20 \text{ for the 95th percentile}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a long right tail moves a high percentile out; correct for skew (32stat56)
+E X^4 = (E X^2)^2 = \sigma^4\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; three pairings, so 3σ⁴ for a bell (32stat58)
+\text{all-head windows as a rare count}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the windows bunch; count bunches, average hits over bunch size (32stat510)
+\text{the cap is the error to expect}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the cap holds at every x and can be far above the error seen (32stat55)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·stat5.11.1</span><span class="ph understand">understand</span>Which move above treats overlapping hits as if they came one at a time, and how is the count repaired?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">32·stat5.12.1</span><span class="tagq">do</span>Choose a lopsided part, find its first three log pieces, and correct the bell’s chance and its upper percentile for a sum of several of them.</div>
+  <div class="chq"><span class="chid">32·stat5.12.2</span><span class="tagq">make</span>Make up a count of events that lean on their neighbours, choose the neighbourhoods, and work out the bill that bounds the rare count’s error.</div>
+  <div class="chq"><span class="chid">32·stat5.12.3</span><span class="tagq">converse</span>Every bell has all log pieces past the second equal to zero. Decide whether a variable whose third and fourth pieces are zero must be a bell, and give a reason.</div>
+  <div class="chq"><span class="chid">32·stat5.12.4</span><span class="tagq">edge</span>Say what the third-moment cap gives when the third absolute moment is endless, and what still holds of the sum.</div>
+  <div class="chq"><span class="chid">32·stat5.12.5</span><span class="tagq">open</span>The best fixed number in the third-moment cap is known only to lie between two values. Say how you would hunt for a sum that pushes the error toward the upper value.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r32stat4.html">← 32·stat4 · how do you pull a pattern out of a noisy signal?</a><a href="r32concl.html">32·∎ · a periodic function is the sum of its shadows →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="3f6a95">The half step is the <b>continuity correction</b>, and the bell for a count the <b>normal approximation</b> (to the binomial). The tangent-bell is the <b>delta method</b>, with the <b>multivariate delta method</b> for several inputs and the <b>second-order delta method</b> where the slope is 0. The log of the average-function is the <b>cumulant generating function</b> and the log pieces are <b>cumulants</b>; the lopsidedness is <b>skewness</b> and the excess the <b>excess kurtosis</b>. The skew term is the first term of the <b>Edgeworth expansion</b>, an <b>asymptotic series</b>. The cap is the <b>Berry-Esseen</b> bound. The corrected percentile is the <b>Cornish-Fisher expansion</b>. Moving the slope across is <b>Stein’s identity</b>, and in signal work <b>Bussgang’s result</b>; the measure of distance it starts is <b>Stein’s method</b>. Jointly bell-shaped readings are <b>multivariate normal</b>, and the pairing rule is <b>Isserlis’s rule</b>, called <b>Wick’s rule</b> in physics; 1 · 3 · 5 ⋯ is the <b>double factorial</b>. The rare count is the <b>Poisson distribution</b>; the coupling bound is <b>Le Cam’s inequality</b>, the method with the factor the <b>Chen-Stein method</b>, and the bill b₁, b₂ the bound of <b>Arratia, Goldstein and Gordon</b>, in <b>total variation distance</b>. Counting bunches is the <b>Poisson clumping heuristic</b>, and the birthday count the <b>birthday problem</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="3e6d10">Abraham de Moivre read coin counts from the bell in 1733; the half step was in use for the binomial by the early twentieth century and named for tables by Frank Yates in 1934. The tangent rule for spreads goes back to the error books of the nineteenth century and was set out as the delta method by Joseph Doob in 1935. Thorvald Thiele introduced cumulants, as half-invariants, in 1889; Pafnuty Chebyshev and Francis Edgeworth gave the skew correction in the 1880s to 1900s; Andrew Berry in 1941 and Carl-Gustav Esseen in 1942 proved the cap, and Irina Shevtsova brought the number below 0.4748 in 2011. Edmund Cornish and Ronald Fisher corrected percentiles in 1937. Leon Isserlis gave the pairing rule in 1918, and Gian-Carlo Wick its physics form in 1950. Julian Bussgang published his result in 1952, and Charles Stein his method in 1972. Lucien Le Cam bounded the rare count in 1960, Louis Chen carried Stein’s method to it in 1975, and Richard Arratia, Larry Goldstein and Louis Gordon gave the neighbourhood bill in 1989. David Aldous set out the clumping heuristic in his book of 1989.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

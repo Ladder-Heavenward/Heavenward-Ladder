@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>31·stat14 · Are the Dots Clumped, or Just Random?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r31stat13.html">← 31·stat13 how do you sort cases when one kind is rare?</a><a href="r31stat15.html">next: 31·stat15 how do you fit a model you can only simulate? →</a></p>
+  <div class="tags"><span class="tag vcls">testing</span><span class="tag stat">31·stat14 · statistics</span></div>
+  <h1>Are the Dots Clumped, or Just Random?</h1>
+  <p data-pid="9df5df">Are the dots clumped, or just random? 22bio3 answered with counts in squares (22bio31) and the gap to the nearest neighbour (22bio32). This page asks what random scatter does at every distance and in every arrangement. It counts how many straight rows of three dots chance alone makes on a map; it counts neighbours within every distance and sets the count against the area of a circle; it builds a clumped pattern from random parents with litters round them; it finds how much ground random discs cover; and, when each dot carries a reading, it measures how fast likeness falls with distance and uses that to guess the reading at a spot nobody measured, with 31b’s closest point.</p>
+  <p class="gesture" data-pid="3f8a07">Before calling a pattern real, ask what random scatter would have drawn: how many rows, how many neighbours, how much cover. Compare the map with that number, never with zero. Then, when the pattern is real, build it from a simple random recipe whose knobs can be fitted, and let the way likeness fades with distance set the weights of every guess.</p>
+</header>
+
+<section class="class step" data-step="31stat141">
+  <h2 class="sthead"><span class="stno">31stat141</span>Three in a Row by Chance</h2>
+  <p data-pid="b5d956">Evita marks 100 old standing stones on a map of a square 50 km across and finds dozens of rows of three that line up within a pencil line 50 m wide. Is that a plan, or chance? Take any three stones. They lie in a row when one of them, the middle one, falls in the strip of width w along the segment joining the other two. That strip covers a share w d over S of the map, d the length of the segment and S the map’s area.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one triple, then all of them">
+P(\text{row}) \approx \tfrac{3\,w\,\bar d}{S} @@ three choices of middle
+\bar d \approx 0.52 \times 50 \text{ km} @@ the mean gap (30stat44)
+\tfrac{3 \times 0.05 \times 26}{2500} \approx 0.0016 @@ w = 0.05 km
+\binom{100}{3} = 161\,700 \text{ triples} @@ 
+\htmlClass{new}{161\,700 \times 0.0016 \approx 250 \text{ rows}} @@ by chance alone
+  </pre>
+  <p data-pid="2c1eb9">Chance alone gives about 250 rows of three, so dozens are fewer than random scatter makes. Rows of four need two stones in the strip, a chance of order (w over the map’s width) squared, yet there are far more sets of four; here chance gives about 8.</p>
+<div class="eqline c6" data-tex="\binom{100}{4} \times 2\big(\tfrac{w}{50}\big)^2 \approx 3.9 \times 10^6 \times 2 \times 10^{-6} \approx 8"></div>
+  <p data-pid="07fda9">Chance-row technique: <b>among n dots scattered at random over a region of area S, a given triple lies in a row of width w with chance about 3w d̄/S, d̄ the mean gap between two dots, so chance alone makes about C(n, 3) times that many rows of three, a number that grows like the cube of n; a map’s count of rows means something only when set against that number.</b> Rows of four, and rows that also point at something, are rarer and are counted the same way.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat14.1.1</span><span class="ph understand">understand</span>Why does the number of rows that chance alone makes grow so fast with the number of dots, and what should a count of rows on a map be compared with?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat142">
+  <h2 class="sthead"><span class="stno">31stat142</span>Neighbours Within Every Distance</h2>
+  <p data-pid="9d9529">Joy maps 60 trees in a square wood 100 m across. 22bio31’s counts in squares depend on the size of square chosen, and 22bio32’s nearest neighbour sees only the closest tree. So she counts, for every distance r, the pairs of trees closer than r. From here on, <i>random scatter</i> at density λ means the count of dots in any patch of area A is a rare count of average λA, independent over patches that do not overlap, as 30o’s stream in time. Under it, the average number of other dots within r of a dot is λπr².</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s trees at two distances">
+K(r) = \tfrac{S}{n(n - 1)} \times \text{ordered pairs within } r @@ S = 10 000 m², n = 60
+r = 5:\ 72 \text{ pairs},\ K \approx 203 @@ random: 28 pairs, πr² ≈ 79
+r = 20:\ 530 \text{ pairs},\ K \approx 1497 @@ random: 445 pairs, πr² ≈ 1257
+\htmlClass{new}{L(r) = \sqrt{K/\pi} - r:\ 3.0,\ 1.8} @@ 0 for random scatter
+  </pre>
+  <p data-pid="1bb7f9">From here on, K(r) is the <i>neighbour area</i>: the average count of others within r of a dot, over the density. It is πr² for random scatter, above for clumps and below for spacing, at each distance separately; so Joy’s trees are strongly clumped at 5 m and less so at 20 m. A tree near the edge has part of its circle outside the wood, so each pair is counted with weight one over the share of its circle inside.</p>
+  <p data-pid="9d5bfe">To judge the gap, she scatters 60 dots at random in the square 99 times, works out K each time, and calls the clumping real at a distance only when her K is above all 99, a chance of one in a hundred under random scatter, as 30stat3’s shuffles did.</p>
+  <p data-pid="84c636">Neighbour-area technique: <b>for dots in a region of area S, the neighbour area K(r) is S over n(n − 1) times the ordered pairs closer than r, each weighted for the edge; random scatter gives πr², clumping more and spacing less, distance by distance, and the gap is judged against K from many random scatters of the same number of dots in the same region.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat14.2.1</span><span class="ph understand">understand</span>Why does counting neighbours at every distance tell more than counts in squares or the nearest neighbour alone, and how is a gap from random scatter judged?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat143">
+  <h2 class="sthead"><span class="stno">31stat143</span>Litters Round Random Parents</h2>
+  <p data-pid="c20190">Joy’s trees grew from seed dropped near parent trees long gone. So she builds a recipe: parents scattered at random at density κ, each with a rare count of offspring of average μ, each offspring placed at a bell-shaped offset from its parent, spread σ² across and σ² along. The offspring are the trees, at density λ = κμ.</p>
+  <p data-pid="379bcc">A tree’s extra neighbours are its siblings: on average μ of them. The gap between two siblings is the difference of two bell offsets, a bell of spread 2σ² each way, so by 30stat244 a sibling is within r with chance 1 − e^(−r²/4σ²). Divide the extra count by λ and add random scatter’s share.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the recipe’s neighbour area">
+K(r) = \pi r^2 + \tfrac{\mu}{\lambda}\big(1 - e^{-r^2/4\sigma^2}\big) @@ 
+= \pi r^2 + \tfrac{1}{\kappa}\big(1 - e^{-r^2/4\sigma^2}\big) @@ since λ = κμ
+\kappa = 0.004,\ \sigma = 3:\ K(5) \approx 79 + 125 = 204 @@ Joy’s 203
+\htmlClass{new}{K(20) \approx 1257 + 250 = 1507} @@ Joy’s 1497
+  </pre>
+  <p data-pid="4e6054">So about 40 parents with a litter of one and a half each, spread a few metres, match her wood. The knobs are fitted by making the recipe’s K close to the map’s at many distances, by least squares (31m). Letting the density itself be random over the ground, high on rich soil and low on poor, gives a wider family; its counts in squares have 22stat24’s extra spread, and litters round parents are one case of it.</p>
+  <p data-pid="3aaa5c">Litter technique: <b>to model clumped dots, scatter parents at random at density κ, give each a rare count of offspring, and place the offspring at random offsets of spread σ² each way; the neighbour area is πr² plus (1/κ)(1 − e^(−r²/4σ²)), so the clumps’ number and size are fitted by matching K at many distances.</b> Different recipes can give the same K, so a fit by K alone does not prove the recipe.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat14.3.1</span><span class="ph understand">understand</span>Why does hanging random litters round random parents raise the neighbour area above that of random scatter, and why can a good match of the neighbour area not prove the recipe?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat144">
+  <h2 class="sthead"><span class="stno">31stat144</span>How Much Ground Do Random Discs Cover?</h2>
+  <p data-pid="5bcc47">Joy now looks up from the same wood: each crown is roughly a disc of radius 3 m, centred on its trunk, and the trunks of the big trees are scattered at random, 0.02 to the square metre. What share of the ground is shaded? Adding the crowns’ areas gives more than half, but crowns overlap.</p>
+  <p data-pid="8bd444">A spot is unshaded exactly when no trunk lies within 3 m of it, the empty circle of 22bio32. Under random scatter the count of trunks in that circle is a rare count, so the chance of none is e to the minus its average.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the share in shade">
+\lambda \pi \rho^2 = 0.02 \times \pi \times 9 \approx 0.565 @@ crown area per m²
+P(\text{unshaded}) = e^{-0.565} \approx 0.568 @@ 
+\htmlClass{new}{P(\text{shaded}) \approx 0.43} @@ not 0.565
+  </pre>
+  <p data-pid="bbb627">Turned round, a measured share in shade gives the density of crowns: λ = −ln(1 − share) over πρ². The same holds for discs of random size, with the average area in place of πρ².</p>
+  <p data-pid="78727b">Random-disc technique: <b>discs of area a centred on dots scattered at random at density λ leave a spot uncovered with chance e^(−λa), so they cover a share 1 − e^(−λa), less than λa because of overlaps; turned round, a measured cover gives λa = −ln(1 − cover).</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat14.4.1</span><span class="ph understand">understand</span>Why do discs dropped at random cover less ground than their areas add to, and how does a measured cover give back their density?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat145">
+  <h2 class="sthead"><span class="stno">31stat145</span>How Likeness Falls With Distance</h2>
+  <p data-pid="478275">Randy digs to measure the depth of topsoil at spots across a field. Spots close together have similar depths; far apart, they are no more alike than any two. He measures how fast likeness falls: for each distance h, half the average squared difference between readings h apart. From here on that is the <i>unlikeness curve</i> γ(h).</p>
+  <pre class="lines" data-k="ember" data-label="this page: five spots 10 m apart in a row">
+30,\ 33,\ 31,\ 36,\ 38 \text{ cm} @@ 
+\gamma(10) = \tfrac{3^2 + 2^2 + 5^2 + 2^2}{2 \times 4} = 5.25 @@ 
+\gamma(20) = \tfrac{1^2 + 3^2 + 7^2}{2 \times 3} \approx 9.8 @@ 
+\htmlClass{new}{\text{all his pairs:}\ \gamma(h) \approx 16(1 - e^{-h/20})} @@ a fitted curve
+  </pre>
+  <p data-pid="1bf3d3">When the depths have a steady average and spread σ² everywhere, γ(h) = σ² less the co-spread of readings h apart, so it rises from near 0 to σ², here 16 cm², as the co-spread fades. One number for the whole field also helps: Moran’s check multiplies each reading’s gap from the average by its neighbours’ and scales by the spread, as 31n’s correlation does.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four spots in a row, neighbours next to each other">
+I = \tfrac{n}{W}\,\tfrac{\sum w_{ij}(z_i - \bar z)(z_j - \bar z)}{\sum (z_i - \bar z)^2} @@ W the sum of weights
+2, 4, 6, 8:\ I = \tfrac{4}{6} \times \tfrac{10}{20} \approx 0.33 @@ neighbours alike
+2, 8, 2, 8:\ I = \tfrac{4}{6} \times \tfrac{-54}{36} = -1 @@ neighbours unlike
+\htmlClass{new}{\text{no pattern: about } -\tfrac{1}{n - 1}} @@ 
+  </pre>
+  <p data-pid="3c6a6b">Unlikeness technique: <b>for readings at places, half the average squared difference of readings h apart is the unlikeness curve γ(h); with a steady average and spread it equals the spread less the co-spread at distance h, rising from near 0 to the spread as likeness fades; a single neighbour score multiplies each reading’s gap from the average by its neighbours’, scaled by the spread, near −1/(n − 1) when there is no pattern and above it when neighbours are alike.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat14.5.1</span><span class="ph understand">understand</span>What does the unlikeness curve rise to at large distances, and why does it equal the spread less the co-spread when the readings have a steady average?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat146">
+  <h2 class="sthead"><span class="stno">31stat146</span>A Guess at a Spot Nobody Measured</h2>
+  <p data-pid="89de7a">Randy wants the depth at a spot P on a line between two dug spots: A, 10 m away, read 38 cm, and B, 30 m away, read 30 cm; A and B are 40 m apart, and the field’s average is 34 cm. A plain rule weights each reading by one over its distance squared. A better one uses footing 5’s curve: the co-spread is 16 e^(−h/20), and the guess is the average plus the weighted gaps whose weights make the squared miss least.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two weighting rules">
+\text{distance rule: } \tfrac{1/100}{1/100 + 1/900} = 0.9,\ 0.1 @@ 37.2 cm
+\begin{pmatrix} 16 & 2.17 \\ 2.17 & 16 \end{pmatrix} w = \begin{pmatrix} 9.70 \\ 3.57 \end{pmatrix} @@ co-spreads
+w_A \approx 0.59,\ w_B \approx 0.14 @@ 
+34 + 0.59 \times 4 + 0.14 \times (-4) \approx 35.8 \text{ cm} @@ 
+\htmlClass{new}{\text{miss spread } 16 - w \cdot c \approx 9.8} @@ width about 3.1 cm
+  </pre>
+  <p data-pid="a19730">The weights are the closest-point solution of 31b and 31m, with co-spread as the product: the guess is the shadow of the unknown depth on the readings. They add to less than one, so the rest of the weight goes to the field’s average; and the guess comes with its own miss spread, which the distance rule never gives. When the average is not known, the weights are made to add to one, a constraint priced as in 28h.</p>
+  <p data-pid="9199ed">Best-guess-in-place technique: <b>to guess a reading at an unmeasured place, weight the measured readings so that the expected squared miss is least, given the co-spread between every pair of places from the unlikeness curve; the weights solve the grid of co-spreads among the measured places times w equals the co-spreads to the target, the miss spread is the spread less w times those co-spreads, and a rule by distance alone ignores both the clustering of the readings and the width of the guess.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat14.6.1</span><span class="ph understand">understand</span>Why do the best weights for a guess at an unmeasured place come from the co-spreads rather than from distance alone, and what does the guess give that a distance rule cannot?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat147">
+  <h2 class="sthead"><span class="stno">31stat147</span>Moves to Watch Out For</h2>
+  <p data-pid="044b70">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{dozens of rows of three, so a plan}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; set the count against the rows chance alone makes (31stat141)
+\text{clumped at one distance, so at all}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the neighbour area is judged distance by distance (31stat142)
+\text{edge trees counted like the rest}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; part of an edge circle is outside the map; weight for it (31stat142)
+\text{the recipe fits } K, \text{ so it is the cause}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; other recipes give the same neighbour area (31stat143)
+\text{shaded share} = \lambda \pi \rho^2\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; crowns overlap: the share is 1 − e^(−λπρ²) (31stat144)
+\text{weights by distance, so a width too}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only weights from the co-spreads give the miss spread (31stat146)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat14.7.1</span><span class="ph understand">understand</span>Which move above compares a count of patterns on a map with zero instead of with what chance alone gives, and what should it be compared with?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">31·stat14.8.1</span><span class="tagq">do</span>Make up a square map, a number of dots and a strip width, and estimate how many rows of three chance alone gives; then scatter that many dots by drawing even fractions and count the rows.</div>
+  <div class="chq"><span class="chid">31·stat14.8.2</span><span class="tagq">make</span>Make up a recipe of parents and litters and work out its neighbour area at a few distances; then say what map would come from it.</div>
+  <div class="chq"><span class="chid">31·stat14.8.3</span><span class="tagq">converse</span>Random scatter gives a neighbour area equal to the area of a circle. Decide whether dots whose neighbour area equals the area of a circle at every distance must be scattered at random, and give a reason.</div>
+  <div class="chq"><span class="chid">31·stat14.8.4</span><span class="tagq">edge</span>Say what the best-guess weights do as the place to be guessed moves onto a measured place, and as it moves far from every measured place.</div>
+  <div class="chq"><span class="chid">31·stat14.8.5</span><span class="tagq">open</span>Real maps of dots often mix clumping at small distances with spacing at large ones. Say how you would build a recipe that does both and what you would fit first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r31stat13.html">← 31·stat13 · how do you sort cases when one kind is rare?</a><a href="r31stat15.html">31·stat15 · how do you fit a model you can only simulate? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="d14ec3">Rows of old sites are <b>ley lines</b>, and counting rows that arise by chance is <b>chance alignment</b>. Random scatter is <b>complete spatial randomness</b> (CSR), a <b>Poisson point process</b> in the plane. Counts in squares are <b>quadrat counts</b>, the neighbour ratio the <b>Clark and Evans aggregation index</b>, the neighbour area <b>Ripley’s K function</b>, L its <b>Besag L function</b>, the edge weighting <b>Ripley’s edge correction</b>, and the 99 scatters a <b>Monte Carlo envelope test</b>. Litters round random parents are a <b>Neyman-Scott process</b>; with bell offsets it is a <b>Thomas process</b>, and with offspring even in a disc a <b>Matérn cluster process</b>; fitting by K is <b>minimum contrast estimation</b>. A random density makes a <b>Cox process</b> (doubly stochastic Poisson process). Random discs are a <b>Boolean model</b>, and the cover the <b>volume fraction</b> or <b>coverage</b>. The unlikeness curve is the <b>semivariogram</b> (variogram), its height at 0 the <b>nugget</b>, its top the <b>sill</b>, and the distance where it levels the <b>range</b>; the neighbour score is <b>Moran’s I</b>; the distance rule is <b>inverse distance weighting</b>, and the best guess in place <b>kriging</b>: <b>simple kriging</b> with a known average, <b>ordinary kriging</b> with weights adding to one, its miss spread the <b>kriging variance</b>. The whole field is <b>spatial statistics</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="bb54cf">Alfred Watkins proposed in 1921 that old sites in Britain lay on straight tracks; statisticians, among them Simon Broadbent around 1980, showed that random dots give many such rows. Philip Clark and Francis Evans gave their index in 1954. Brian Ripley gave the K function in 1976 and 1977, and Julian Besag the L form in 1977. Jerzy Neyman and Elizabeth Scott built litters round parents for the clustering of galaxies in 1952, the bell form carries the name of M. Thomas, from 1949, and Bertil Matérn the disc form in 1960; David Cox gave the random-rate process in 1955. Patrick Moran gave his index in 1950. Danie Krige worked on guessing ore grades in South African gold mines from 1951, and Georges Matheron set out the theory and named it kriging in the early 1960s. Donald Shepard gave the distance rule in 1968.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

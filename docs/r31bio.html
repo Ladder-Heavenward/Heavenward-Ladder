@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>31·bio · How Do You Lay One Shape on Another?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r31comp.html">← 31·comp how does a machine guess the next word?</a><a href="r31chem2.html">next: 31·chem2 how do chemists read a mechanism from rates? →</a></p>
+  <div class="tags"><span class="tag vcls">lab and field methods</span><span class="tag bio">31·bio · biology</span></div>
+  <h1>How Do You Lay One Shape on Another?</h1>
+  <p data-pid="9df9bf">How do you lay one shape on another? Two leaves of one kind differ in size and lie at different slants on the page; two photos of one field are taken from different heights and headings; two models of one folded protein chain sit in different places in space. Before the shapes can be compared, the shift, the turn and sometimes the size must be taken away, and what is left over scores how alike they are. This page lays leaf on leaf in the plane, brings two photos into line by marker points and says how far off a point between the markers may be, finds the best turn of a chain in space from one turn, stretch and turn (31f2), reads a fold from a table of which links lie near which, and rebuilds the places of the links from a table of their distances. It reads each with 13·stat’s least squares, 31m’s shadows, 27o’s length-keepers and 31d’s square axes.</p>
+  <p class="gesture" data-pid="f4bf22">Centre both sets of points on their averages, so the shift is gone. Then write the summed squared gaps as a fixed part less a part that depends on the turn, and make that part as large as it can be: in the plane by an angle, in space by the grid of products of matching points. The least summed squared gap that is left is the score. When only distances are known, turn the table of distances into a grid of products and read the places off its axes.</p>
+</header>
+
+<section class="class step" data-step="31bio1">
+  <h2 class="sthead"><span class="stno">31bio1</span>Laying Leaf on Leaf</h2>
+  <p data-pid="df7317">Joy presses two ivy leaves. On each she marks three points that can be found on every ivy leaf: the left lobe point, the right lobe point and the tip. From here on, a <i>landmark</i> is a point that can be found again on every specimen of a kind. The second leaf is larger and lies at a slant. Its place, size and slant are not its shape, so she takes them away before she compares.</p>
+  <p data-pid="26d0a8">First the shift. A sum of squared gaps about a point is least at the average (13stat2), so the best shift lays the average of one set of landmarks on the average of the other. She measures every landmark from its own leaf’s average. Then she seeks the angle θ and the scale s that make the summed squared gaps between s times the turned first leaf and the second least.</p>
+  <pre class="lines" data-k="ember" data-label="the best turn and scale in the plane">
+\textstyle\sum |s R_\theta p_i - q_i|^2 @@ the summed squared gaps
+= s^2 P - 2s(C\cos\theta + S\sin\theta) + Q @@ P, Q the summed squared sizes
+C = \textstyle\sum (x_i x_i^\prime + y_i y_i^\prime) @@ 
+S = \textstyle\sum (x_i y_i^\prime - y_i x_i^\prime) @@ 
+\max_\theta (C\cos\theta + S\sin\theta) = \sqrt{C^2 + S^2} = L @@ at tan θ = S/C (21d3)
+\htmlClass{new}{s = \tfrac{L}{P},\ \ \text{left over} = Q - \tfrac{L^2}{P}} @@ slope zero in s
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s two leaves, centred, in cm">
+p:\ (-2, -1),\ (2, -1),\ (0, 2) @@ first leaf, P = 14
+q:\ (3, -4),\ (1, 4),\ (-4, 0) @@ second leaf, Q = 58
+C = -4,\ \ S = 28,\ \ L = \sqrt{800} \approx 28.3 @@ 
+\theta \approx 98^\circ,\ \ s \approx 2.02 @@ turned, and twice the size
+\htmlClass{new}{\text{left over} \approx 58 - 57.1 = 0.86} @@ a share of 0.015 of Q
+  </pre>
+  <p data-pid="5412e6">The share left over, 1 − L²/(PQ), does not depend on which leaf was larger, and L over √(PQ) is a cosine between the two centred lists of landmarks, as 31n1’s correlation was. A share near 0 says the two leaves have nearly one shape.</p>
+  <p data-pid="951426">Landmark-fit technique: <b>to compare the shapes of two sets of matching landmarks, lay their averages together, then turn and scale one so that the summed squared gaps are least; in the plane the best angle has tan θ = S/C and the best scale is L/P with L = √(C² + S²), and the share left over, 1 − L²/(PQ), scores how far the shapes differ once place, size and slant are taken away.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·bio.1.1</span><span class="ph understand">understand</span>Why are the landmarks first measured from their own average, and what does the share left over after the best turn and scale say about two shapes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31bio2">
+  <h2 class="sthead"><span class="stno">31bio2</span>Two Photos Brought Into Line</h2>
+  <p data-pid="5b3301">Randy photographs a field from a camera on a kite in June and again in August. The kite flew at another height and heading, and the camera leaned, so one photo is the other shifted, turned and a little stretched and skewed. He pegged four white boards at the corners of a square before June. From here on, a <i>marker</i> is a point placed on purpose so it can be found in every picture.</p>
+  <p data-pid="256e85">He wants the straight map, plus a shift, that sends each June place (x, y) to its August place. Each August reading is a fit of the form c + ax + by, one for the left and right reading and one for the up and down, so each is a least-squares fit with the columns 1, x and y (31m2). He measures June places from the middle of the square, in tens of metres.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the August places of the four boards">
+\text{June: } (\pm1, \pm1),\ \ X^{\mathsf T}X = 4I @@ centred and square
+x^\prime:\ 9.0,\ 11.0,\ 10.1,\ 11.9 @@ 
+x^\prime \approx 10.5 + 0.95x + 0.5y @@ c, a, b each a sum over 4
+y^\prime \approx 5.2 + 0.3x + 0.9y @@ from 4.0, 4.6, 5.8, 6.4
+\htmlClass{new}{\text{misses at the boards: } \pm 0.05} @@ in x′; none in y′
+  </pre>
+  <p data-pid="7919eb">The determinant of the grid with rows (0.95, 0.5) and (0.3, 0.9) is about 0.71, above 0, so the map does not flip the field over (27e4); a flip would mean one photo was printed back to front. Small misses at the boards do not promise a small error elsewhere. Each fitted number is a sum of four readings, each read with spread σ², weighted by a quarter (30g2), and the three are independent here, so their spreads add (30g3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: how well a tree is placed">
+\text{spread of } c,\ a,\ b:\ \tfrac{\sigma^2}{4} \text{ each} @@ X^T X = 4I
+\text{at } (x, y):\ \tfrac{\sigma^2}{4}(1 + x^2 + y^2) @@ spreads add
+\text{middle of the boards: } \tfrac{\sigma}{2} @@ 
+\htmlClass{new}{\text{a tree at } (5, 0):\ \tfrac{\sigma}{2}\sqrt{26} \approx 2.5\sigma} @@ five times worse
+  </pre>
+  <p data-pid="a775ce">Marker-fit technique: <b>to bring two pictures into line, find each marker in both, and fit each new reading as a shift plus a straight map of the old by least squares, which needs at least three markers not on one line; the determinant must be above 0, or one picture is flipped; and the misses at the markers understate the error at a target away from them, which grows with its squared distance from the markers’ middle, so markers should surround what is to be placed.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·bio.2.1</span><span class="ph understand">understand</span>Why can a fit that misses every marker by very little still place a point far from the markers badly, and where should markers be put?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31bio3">
+  <h2 class="sthead"><span class="stno">31bio3</span>The Best Turn of a Chain in Space</h2>
+  <p data-pid="2ddd09">Evita has two models of the same small protein: one measured from a crystal, one computed. Each gives the places of the same atoms along the chain, in ångströms, but in its own frame. She centres both on their averages, as in footing 1, and seeks the turn R of space that makes the summed squared gaps least. A turn keeps lengths, so its grid is a length-keeper with determinant 1 (27o1); no scale is wanted, since both models are true to size.</p>
+  <pre class="lines" data-k="ember" data-label="the best turn in space">
+\textstyle\sum |Rp_i - q_i|^2 = P + Q - 2\,\mathrm{tr}(RA) @@ tr the middle sum (27n)
+A = \textstyle\sum p_i\,q_i^{\mathsf T} = U\Sigma V^{\mathsf T} @@ turn, stretch, turn (31f2)
+\mathrm{tr}(RA) = \mathrm{tr}(W\Sigma),\ \ W = V^{\mathsf T}RU @@ W a length-keeper
+\mathrm{tr}(W\Sigma) \le \sigma_1 + \sigma_2 + \sigma_3 @@ no entry of W above 1
+\htmlClass{new}{W = I:\ R = VU^{\mathsf T}} @@ the best length-keeper
+  </pre>
+  <p data-pid="1d4f71">But VUᵀ may have determinant −1: a mirror, which no real chain can be turned into. Then the best true turn puts −1 in the last place, against the smallest stretch, and loses twice it. From here on, the <i>root gap</i> is the square root of the least summed squared gap over the number of points: the typical distance between matching atoms.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four atoms, turned and mirrored">
+p:\ (1,1,1),\ (1,\!-1,\!-1),\ (-1,1,\!-1),\ (-1,\!-1,1) @@ P = 12
+q = \text{turn of } p:\ A = 4R_0^{\mathsf T},\ R = R_0 @@ root gap 0
+q = \text{mirror of } p:\ A = 4M,\ \det VU^{\mathsf T} = -1 @@ M flips the third reading
+R = V\,\mathrm{diag}(1, 1, -1)\,U^{\mathsf T} = I @@ 
+\htmlClass{new}{12 + 12 - 2(4 + 4 - 4) = 16,\ \ \sqrt{16/4} = 2} @@ root gap 2 Å
+  </pre>
+  <p data-pid="94ca49">Best-turn technique: <b>centre both sets of matching points, form the grid A = Σ pᵢqᵢᵀ and write it as UΣVᵀ; the best length-keeper is VUᵀ, and if its determinant is −1 the best turn is V diag(1, 1, −1) Uᵀ, losing twice the smallest stretch; the least summed squared gap is P + Q − 2(σ₁ + σ₂ ± σ₃), and the root gap, its square root over the number of points, scores the fit.</b> The same best turn is worked out again and again inside searches that try one protein against another.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·bio.3.1</span><span class="ph understand">understand</span>Why does the best length-keeper sometimes have to be changed before it is used, and what does the change cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31bio4">
+  <h2 class="sthead"><span class="stno">31bio4</span>Reading a Fold From a Table of Contacts</h2>
+  <p data-pid="4a5746">Claire has the places of every link of a protein chain, one carbon per link, numbered along the chain. She draws a square table with the links along both sides and shades the box in row i and column j when links i and j lie within 8 Å. From here on, this is the chain’s <i>contact table</i>. Distance is the same both ways, so the table is symmetric, and neighbours along the chain, 3.8 Å apart, shade the boxes beside the diagonal.</p>
+  <p data-pid="134195">A coil of the chain winds with about 3.6 links to a turn and rises 1.5 Å for each link, so each link lies near the links three and four along: a thick band beside the diagonal. A stretched stretch of chain gains about 3.3 Å a link, so it shades only next to the diagonal. Two stretched stretches lying side by side about 4.8 Å apart shade a line off the diagonal.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>links</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr>
+    <tr><th>1</th><td>■</td><td>■</td><td>·</td><td>·</td><td>·</td><td>·</td><td>■</td><td>■</td></tr>
+    <tr><th>2</th><td>■</td><td>■</td><td>■</td><td>·</td><td>·</td><td>■</td><td>■</td><td>■</td></tr>
+    <tr><th>3</th><td>·</td><td>■</td><td>■</td><td>■</td><td>■</td><td>■</td><td>■</td><td>·</td></tr>
+    <tr><th>4</th><td>·</td><td>·</td><td>■</td><td>■</td><td>■</td><td>■</td><td>·</td><td>·</td></tr>
+    <tr><th>5</th><td>·</td><td>·</td><td>■</td><td>■</td><td>■</td><td>■</td><td>·</td><td>·</td></tr>
+    <tr><th>6</th><td>·</td><td>■</td><td>■</td><td>■</td><td>■</td><td>■</td><td>■</td><td>·</td></tr>
+    <tr><th>7</th><td>■</td><td>■</td><td>■</td><td>·</td><td>·</td><td>■</td><td>■</td><td>■</td></tr>
+    <tr><th>8</th><td>■</td><td>■</td><td>·</td><td>·</td><td>·</td><td>·</td><td>■</td><td>■</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s hairpin, made up">
+(1, 8),\ (2, 7),\ (3, 6):\ i + j = 9 @@ at right angles to the diagonal
+\text{the two stretches run opposite ways} @@ a turn at links 4 and 5
+\text{same way: } j - i \text{ fixed} @@ a line beside the diagonal
+\htmlClass{new}{\text{coil: a band, } |i - j| \le 4} @@ 
+  </pre>
+  <p data-pid="c1f967">Contact-table technique: <b>shade box (i, j) when links i and j lie within a set distance; the table is symmetric and always shaded beside its diagonal; a coil shows as a thick band along the diagonal, two stretches running opposite ways as a line at right angles to it, where i + j is fixed, and two running the same way as a line beside it, where j − i is fixed.</b> A table of near and far is far smaller than the places, and it is the same whichever way the protein is turned.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·bio.4.1</span><span class="ph understand">understand</span>How does a table of which links lie near which show a coil, and how does it tell two stretches running opposite ways from two running the same way?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31bio5">
+  <h2 class="sthead"><span class="stno">31bio5</span>Places From a Table of Distances</h2>
+  <p data-pid="546d98">Sarah is handed only a table of the distances between every two of four points, as a contact table refined into distances would give. She wants places for them. If the places pᵢ were measured from their average, the grid G of their products pᵢ · pⱼ would be symmetric and never negative, and its square axes and stretches (31d3) would give the places back. G can be found from the squared distances alone.</p>
+  <pre class="lines" data-k="ember" data-label="from squared distances to products">
+d_{ij}^2 = G_{ii} + G_{jj} - 2G_{ij} @@ a square of a difference
+G_{ij} = -\tfrac12\big(d_{ij}^2 - \bar d_{i\cdot}^2 - \bar d_{\cdot j}^2 + \bar d^2\big) @@ averages of rows, columns, all
+G = \lambda_1 e_1 e_1^{\mathsf T} + \lambda_2 e_2 e_2^{\mathsf T} + \cdots @@ square axes (31d3)
+\htmlClass{new}{\text{point } i:\ (\sqrt{\lambda_1}\,e_{1i},\ \sqrt{\lambda_2}\,e_{2i},\ \ldots)} @@ places along the axes
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: four points, sides 1, diagonals √2">
+d^2:\ 1 \text{ for sides},\ 2 \text{ across} @@ every row averages 1
+G_{ii} = \tfrac12,\ \ G_{\text{side}} = 0,\ \ G_{\text{across}} = -\tfrac12 @@ 
+\lambda = 1,\ 1,\ 0,\ 0 @@ two stretches: a flat shape
+\htmlClass{new}{(\tfrac{1}{\sqrt2}, 0),\ (0, \tfrac{1}{\sqrt2}),\ (-\tfrac{1}{\sqrt2}, 0),\ (0, -\tfrac{1}{\sqrt2})} @@ a square of side 1
+  </pre>
+  <p data-pid="72f184">The count of stretches above 0 is the number of directions the points need. Distances that are a little off give small stretches below 0, or small extra ones, and keeping only the largest three gives the closest shape in space (31f4). Distances never tell a shape from its mirror, since a length-keeper with determinant −1 keeps them all (27o1). So the hand must be chosen from something known: the coils of proteins wind one way. To score a rebuilt chain against a known one, footing 3’s best turn is tried on both hands.</p>
+  <p data-pid="910caa">Distances-to-places technique: <b>from a table of squared distances, form the grid of products of places measured from their average by G = −½(d² less its row average, less its column average, plus its overall average); its square axes, each scaled by the square root of its stretch, give the places, as many directions as stretches above 0, true up to a turn, a shift and a mirror.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·bio.5.1</span><span class="ph understand">understand</span>Why can a table of distances give places only up to a turn, a shift and a mirror, and how is the number of directions the points need read from it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31bio6">
+  <h2 class="sthead"><span class="stno">31bio6</span>Moves to Watch Out For</h2>
+  <p data-pid="73b264">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{compare the landmarks as measured}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; place, size and slant must be taken away first: centre, scale, turn (31bio1)
+\text{turn so the first landmarks match}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the best turn makes the summed squared gaps of all landmarks least (31bio1)
+\text{tiny misses at the markers, so all is placed well}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; error grows with distance from the markers’ middle (31bio2)
+R = VU^{\mathsf T} \text{ always}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; if its determinant is −1 it is a mirror; flip the last place (31bio3)
+\text{a line beside the diagonal, so opposite ways}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; opposite ways fix i + j: a line at right angles to the diagonal (31bio4)
+\text{places from distances, so the hand too}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; distances are the same for a shape and its mirror (31bio5)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·bio.6.1</span><span class="ph understand">understand</span>Which move above trusts the misses at the marker points to say how well a point far from them is placed, and what does the error there grow with?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">31·bio.7.1</span><span class="tagq">do</span>Choose three landmarks on one shape and their partners on a second, centre both, and find the best angle, the best scale and the share left over.</div>
+  <div class="chq"><span class="chid">31·bio.7.2</span><span class="tagq">make</span>Make up a set of points in space and its mirror image, form the grid of products of matching points, and check that the best length-keeper has determinant below zero and that the best true turn leaves the gap the method predicts.</div>
+  <div class="chq"><span class="chid">31·bio.7.3</span><span class="tagq">converse</span>Two shapes laid on each other with nothing left over have the same shape. Decide whether two sets of points with the same table of distances can always be laid on each other with nothing left over, and give a reason.</div>
+  <div class="chq"><span class="chid">31·bio.7.4</span><span class="tagq">edge</span>Say what happens to the best turn in space when all the points lie on one line, and what the stretches of the grid of products show then.</div>
+  <div class="chq"><span class="chid">31·bio.7.5</span><span class="tagq">open</span>A contact table holds only near and far. Say how you would turn it into a table of rough distances good enough to rebuild a fold, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r31comp.html">← 31·comp · how does a machine guess the next word?</a><a href="r31chem2.html">31·chem2 · how do chemists read a mechanism from rates? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="3f585b">Laying landmarks on landmarks by shift, turn and scale is <b>Procrustes analysis</b> (<b>Procrustes superimposition</b>), the turn alone the <b>orthogonal Procrustes problem</b>, and the share left over the squared <b>Procrustes distance</b>; the size used to scale shapes is the <b>centroid size</b>, and the study of shape by landmarks <b>geometric morphometrics</b>. Bringing pictures into line is <b>image registration</b>, the placed points <b>fiducial markers</b>, a shift plus a straight map an <b>affine transformation</b>, the misses at the markers the <b>fiducial registration error</b> and the error at a target the <b>target registration error</b>. The best turn in space from the singular value decomposition is the <b>Kabsch algorithm</b>, the grid A the <b>cross-covariance matrix</b>, and the root gap the <b>root-mean-square deviation</b> (RMSD) of atomic positions; the same superposition runs inside <b>protein docking</b> searches. The contact table is a <b>protein contact map</b>, the coil an <b>alpha helix</b>, the stretched stretches <b>beta strands</b> forming an <b>antiparallel</b> or <b>parallel beta sheet</b>, and the hairpin a <b>beta hairpin</b>; the carbon per link is the <b>alpha carbon</b> of each <b>residue</b>. Rebuilding places from distances is <b>classical multidimensional scaling</b> (<b>principal coordinates analysis</b>), G the <b>Gram matrix</b> got by <b>double centring</b>, and its use for proteins <b>distance geometry</b> and <b>protein structure reconstruction</b>; the mirror choice is <b>chirality</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="224792">Gale Young and Alston Householder showed in 1938 how to find places from distances, and Warren Torgerson made it a working method in 1952; John Gower named principal coordinates in 1966. John Hurley and Raymond Cattell named the Procrustes problem in 1962, Peter Schönemann solved the best turn in 1966, and Gower laid many shapes together in 1975. Wolfgang Kabsch gave the best turn of atoms in space in 1976, with the mirror correction in 1978. Linus Pauling, Robert Corey and Herman Branson described the alpha helix in 1951. Fred Bookstein set out shape by landmarks in 1991. J. Michael Fitzpatrick, Jay West and Calvin Maurer worked out how the error at a target grows away from the markers in 1998.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

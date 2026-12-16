@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>31·nav4 · How Does Sound Map the Sea?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r31nav3.html">← 31·nav3 how does satellite positioning get to the centimetre?</a><a href="r31phys2.html">next: 31·phys2 how do you twist the direction light shakes in? →</a></p>
+  <div class="tags"><span class="tag vcls">sea navigation</span><span class="tag nav">31·nav4 · navigation</span></div>
+  <h1>How Does Sound Map the Sea?</h1>
+  <p data-pid="037134">How does sound map the sea? Light and radio die within metres of the surface, yet a low tone sent from a loudspeaker moored off one coast can be heard across an ocean, and a robot near the seabed can be placed to a metre by the times its calls take to come back. 17marine3 timed calls to seabed beacons, and 21nav3 turned echo times into ranges. This page asks why sound in the sea does not run straight, why it carries so far at one depth, and what many timings together tell. It reads the bend with 23phys1’s kept sine, fixes a robot from more beacons than it needs with 27nav2’s sphere differences and 31b3’s shadow, and turns the delays of many paths across a basin into the warmth of the water between.</p>
+  <p class="gesture" data-pid="38cffc">Sound bends toward slower water, so it is held near the depth where the water is slowest and spreads in a sheet, not a ball. Every timing is a sum of small times along a path. One path gives a range; more ranges than unknowns give a fix by least squares; many paths across a basin give, by the same least squares, how much faster or slower the water is in each piece between.</p>
+</header>
+
+<section class="class step" data-step="31nav41">
+  <h2 class="sthead"><span class="stno">31nav41</span>Sound Bends Toward Slow Water</h2>
+  <p data-pid="a5f14e">Sarah lowers a probe from a research ship in mid-ocean and records the speed of sound every few metres down. At the warm surface it is about 1520 m/s. Lower, the water cools and sound slows, to about 1480 m/s near a kilometre down. Deeper still the cold hardly changes, but the weight of water above keeps rising, and that speeds sound again, back to 1520 m/s near four kilometres; the numbers are a model. From here on, the <i>speed list</i> is the speed of sound at each depth, and the <i>slow axis</i> is the depth where it is least.</p>
+  <p data-pid="d8cf5a">Take the sea as many thin flat layers, each of one speed. At every face the bend technique (20phys3) holds, so the sine of the ray’s angle from upright over the speed is the same on both sides (23phys1), and so the same in every layer the ray passes. A ray running into faster water swings toward level; where its sine would pass 1 it cannot go on, and turns back, as light that cannot leave glass does (20phys4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: a ray leaving the slow axis at 80° from upright">
+\tfrac{\sin\varphi}{c} \text{ kept along the ray} @@ the kept sine, layer by layer (23phys1)
+\tfrac{\sin 80^\circ}{1480} = \tfrac{1}{c_{\text{turn}}} @@ it turns where it runs level
+c_{\text{turn}} = \tfrac{1480}{0.985} \approx 1503 \text{ m/s} @@ above and below the axis
+\htmlClass{new}{\sin\varphi_{\max} = \tfrac{1480}{1520}:\ \varphi \approx 77^\circ} @@ every ray within 13° of level is held
+  </pre>
+  <p data-pid="84cff4">So the ray swings up and down about the slow axis, never touching the surface or the seabed, where most sound is lost. From here on, the <i>sound channel</i> is the band of depths that holds such rays. Sound held in it spreads over a band of fixed thickness, not over a growing sphere, so beyond about that thickness it loses only 10 log₁₀ r decibels, not 17nav41’s 20 log₁₀ r.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 1000 km along the channel, r in metres">
+\text{open water: } 20\log_{10} 10^{6} = 120 \text{ dB} @@ over a sphere all the way
+\text{channel: } 20\log_{10}10^{3} + 10\log_{10}10^{3} = 90 @@ a sphere to 1 km, then a band
+\htmlClass{new}{30 \text{ dB less: a thousand times the power}} @@ and low tones soak away little
+  </pre>
+  <p data-pid="f91a86">Sound-channel technique: <b>in water whose speed of sound changes with depth, the sine of a ray’s angle from upright over the speed is kept along the ray, so rays bend toward slower water and turn back where the speed reaches the starting speed over the starting sine; about a depth of least speed every ray close enough to level is held, spreads over a band and not a sphere, and loses only 10 log₁₀ r decibels beyond the band’s thickness.</b> In polar seas the coldest water lies at the top, the slow axis is the surface, and the held rays graze the ice.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·nav4.1.1</span><span class="ph understand">understand</span>Why does sound in the sea bend toward the depth where it runs slowest, and why does that let it carry so far?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31nav42">
+  <h2 class="sthead"><span class="stno">31nav42</span>A Fix From More Beacons Than Needed</h2>
+  <p data-pid="314641">Randy steers a survey robot a few metres above a flat seabed. Four beacons stand on the seabed at the corners of a square a kilometre across. As in 17marine32, each call’s round trip gives a slant range, and the depth gauge gives the robot’s height above the seabed, so each slant range becomes a level range. Three beacons would be enough; the fourth disagrees a little with the others, because every range carries an error.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four beacons, four level ranges">
+B_1 = (0, 0),\ \ B_2 = (1000, 0) @@ metres along the seabed
+B_3 = (0, 1000),\ \ B_4 = (1000, 1000) @@ 
+r_1, r_2, r_3, r_4 = 500,\ 806,\ 671,\ 922 @@ read to the metre
+  </pre>
+  <p data-pid="1f0b21">Take the first circle from each of the others, as 27nav2 took spheres. The squares of x and y cancel, and three straight lines are left in two unknowns. No one point lies on all three, so the fix is the point that misses them least in the sum of squares: the shadow of 31b3.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three straight lines, two unknowns">
+2\,B_i \cdot X = |B_i|^2 - r_i^2 + r_1^2 @@ circle i less circle 1, with B₁ at 0 (27nav2)
+x = 300.18,\ \ y = 399.88,\ \ x + y = 699.96 @@ each divided by 2000
+\begin{pmatrix}2&1\\1&2\end{pmatrix}\!\begin{pmatrix}x\\y\end{pmatrix} = \begin{pmatrix}1000.14\\1099.84\end{pmatrix} @@ XᵀX and Xᵀd (31b3)
+\htmlClass{new}{(x, y) \approx (300.15,\ 399.85)} @@ the fix, within a fifth of a metre of the truth
+  </pre>
+  <p data-pid="9d4eae">The misses left over are a check. If one beacon’s range misses far more than the others, its call took a longer path or bounced, and it is dropped. Each range here was turned from a time by one speed of sound; a beacon far to the side is heard along a ray bent by footing 1, longer than the straight line, so for far beacons the time is first walked along the bent ray through the speed list.</p>
+  <p data-pid="c05702">More-beacons technique: <b>with more beacon ranges than unknowns, take one beacon’s circle or sphere from each of the others to get straight lines in the craft’s place, and take as the fix the shadow that misses them least in the sum of squares; the misses that remain test each beacon, and a range much longer than the fit says marks a bent or bounced path.</b> The same fit carries any number of beacons, and ranges that are not equally good are weighted as in 31m3.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·nav4.2.1</span><span class="ph understand">understand</span>Why do more beacons than unknowns give a better fix, and what do the misses left after the fit tell?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31nav43">
+  <h2 class="sthead"><span class="stno">31nav43</span>The Warmth Between, From Many Paths</h2>
+  <p data-pid="d677a2">Joy’s team moors loudspeakers and listeners round a patch of ocean several hundred kilometres across, each near the slow axis. Every few days each loudspeaker sends a coded tone, and each listener times its arrival to a thousandth of a second. Warmer water carries sound faster, so a path that has warmed brings the tone a little early. From here on, a <i>slowness</i> is one over the speed, the time taken for each metre. Split the patch into boxes: a change in each box’s slowness changes each path’s time by the length the path runs in that box times the change.</p>
+<div class="eqline c6" data-tex="\delta t_i = \textstyle\sum_j L_{ij}\,\delta s_j"></div>
+  <p data-pid="4fbee8">So the changes in time are a grid of lengths times the changes in slowness. Take two boxes A and B, each 100 km across, and three paths: one through A, one through B, one through both. From here on, u is the change in a box’s time over its 100 km. Three early arrivals, in thousandths of a second, are more than the two unknowns and do not quite agree, so the fit is again the shadow (31b3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: three paths, two boxes">
+u_A = -40,\ \ u_B = -20,\ \ u_A + u_B = -50 @@ early arrivals, in ms
+\begin{pmatrix}2&1\\1&2\end{pmatrix}\!\begin{pmatrix}u_A\\u_B\end{pmatrix} = \begin{pmatrix}-90\\-70\end{pmatrix} @@ XᵀX and Xᵀd
+u_A \approx -36.7,\ \ u_B \approx -16.7 @@ misses −3.3, −3.3, +3.3: at right angles to both columns
+\tfrac{36.7 \text{ ms}}{66.7 \text{ s}} \times 1500 \approx 0.83 \text{ m/s} @@ a share of the time is the same share of the speed
+\htmlClass{new}{\text{box A warmer by about } 0.2\,^\circ\text{C}} @@ at about 4 m/s a degree
+  </pre>
+  <p data-pid="9ba966">That is a mean warmth over a hundred kilometres of water, to a fifth of a degree. The grid is the same as the beacons’: one least squares, with the unknowns now in the water. A real patch has hundreds of boxes, some crossed by few paths; their values are least sure, and the fit is steadied by asking neighbouring boxes to differ little. Depth comes too: footing 1’s steep rays dip into fast deep water and climb into fast shallow water and arrive first, the ray along the axis last, so the separate arrivals give the warmth layer by layer.</p>
+  <p data-pid="acd1a1">Delay-map technique: <b>a path’s travel time is the sum along it of length times slowness, so the changes in the times of many paths are a grid of lengths times the changes in slowness of the boxes they cross; with more paths than boxes, the boxes’ changes are the shadow that misses the timings least, and each box’s change in slowness, as a share, is the same share of change in speed, read as a change in warmth.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·nav4.3.1</span><span class="ph understand">understand</span>How do the timings of many crossing paths give the warmth of each piece of water between, and why is the fit a least squares one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31nav44">
+  <h2 class="sthead"><span class="stno">31nav44</span>Moves to Watch Out For</h2>
+  <p data-pid="fd7316">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{sound in the sea runs straight}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it bends toward slower water; the sine over the speed is kept (31nav41)
+\text{loss } 20\log_{10} r \text{ across the ocean}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; held in the channel it spreads over a band: 10 log₁₀ r beyond its thickness (31nav41)
+\text{four ranges: keep the best three}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal, but one range is thrown away; fit all four by least squares (31nav42)
+\text{the fix lies on every line}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; every range carries an error; the fix is the shadow that misses least (31nav42)
+\text{arrived early, so the water cooled}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; early means faster, and faster means warmer (31nav43)
+\text{the ray along the axis arrives first}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; steep rays run through faster water and arrive first; the axial ray last (31nav43)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·nav4.4.1</span><span class="ph understand">understand</span>Which move above reads an early arrival the wrong way round, and what does an early arrival say about the water?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">31·nav4.5.1</span><span class="tagq">do</span>Choose a speed list with a slow axis, and find the steepest angle from level at which a ray leaving the axis is still held, and where a less steep ray turns back above and below.</div>
+  <div class="chq"><span class="chid">31·nav4.5.2</span><span class="tagq">make</span>Make up a patch of boxes and a set of paths, choose changes in the boxes, work out the timings, spoil them a little, and check how well the least squares fit brings the changes back.</div>
+  <div class="chq"><span class="chid">31·nav4.5.3</span><span class="tagq">converse</span>Sound held in a channel loses less than sound spreading freely. Decide whether a tone heard unusually loud far away must have travelled along a channel, and give a reason.</div>
+  <div class="chq"><span class="chid">31·nav4.5.4</span><span class="tagq">edge</span>Say what happens to a fix from seabed beacons as all the beacons come to stand nearly on one line, and what the least squares grid shows as they do.</div>
+  <div class="chq"><span class="chid">31·nav4.5.5</span><span class="tagq">open</span>The timings across a basin fix the mean warmth along each path, but some boxes are crossed by few paths. Say how you would choose where to moor more loudspeakers and listeners to learn the most, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r31nav3.html">← 31·nav3 · how does satellite positioning get to the centimetre?</a><a href="r31phys2.html">31·phys2 · how do you twist the direction light shakes in? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="5afd3c">The speed list is the <b>sound speed profile</b>, the slow axis the <b>sound channel axis</b>, and the sound channel the <b>SOFAR channel</b> (sound fixing and ranging) or <b>deep sound channel</b>; the kept sine is <b>Snell’s law</b>, and the depth where a ray turns its <b>turning point</b>. Spreading over a band is <b>cylindrical spreading</b>, against <b>spherical spreading</b>, and the decibels lost are the <b>transmission loss</b>. The polar channel at the top is a <b>surface duct</b> or <b>Arctic half-channel</b>. Fixing a craft from timed calls to seabed transponders is <b>long baseline acoustic positioning</b>, part of <b>underwater acoustic positioning</b>, with <b>short baseline</b> and <b>ultra-short baseline</b> heads beside it (17marine33); the least squares fix is <b>multilateration</b> by <b>least squares</b>, the misses its <b>residuals</b>, dropping a bad range <b>outlier rejection</b>, and walking a time along a bent ray <b>ray tracing</b>. The delay map is <b>ocean acoustic tomography</b>, and its use for the warmth of whole basins <b>acoustic thermometry</b>; the slowness is <b>slowness</b>, the grid of lengths the <b>path-length matrix</b> or <b>kernel</b>, steadying the fit <b>regularization</b> or <b>damped least squares</b>, and the separate arrivals the <b>ray arrival pattern</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="8a4a59">Maurice Ewing and J. Lamar Worzel found the deep sound channel in 1944, and Leonid Brekhovskikh found it independently in 1946. Walter Munk and Carl Wunsch proposed ocean acoustic tomography in 1979. In 1991 the Heard Island Feasibility Test sent low tones from the southern Indian Ocean that were heard at listening stations around the world.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

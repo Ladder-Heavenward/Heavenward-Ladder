@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>33·phys6 · Which Slow Flows Can Be Solved Exactly?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r33phys5.html">← 33·phys5 how is gravity written in the shape of space?</a><a href="r33phys7.html">next: 33·phys7 why are magnetic field lines frozen into hot gas? →</a></p>
+  <div class="tags"><span class="tag vcls">fluids</span><span class="tag phys">33·phys6 · physics</span></div>
+  <h1>Which Slow Flows Can Be Solved Exactly?</h1>
+  <p data-pid="35e7e8">Which slow flows can be solved exactly? 33l4 found the parabola of water in a round pipe from the slow-flow law Δw = −G/μ, held in trust, and 21phys111 found the drag on a small ball. When a flow is slow and sticky its law is straight, so answers add, and many simple shapes give up their flow in full. This page balances thin slices of a film and of the fluid between turning cylinders, spreads speed from a jerked plate as 33a spreads warmth, drives discs by stickiness alone, explains why tea leaves gather in the middle, flattens a flow between two plates into 33f’s balanced functions, spreads a dye slug by shear, finds where the slow law must fail, and asks whether a small grain keeps up with the flow round it.</p>
+  <p class="gesture" data-pid="83137d">Balance the forces on a thin slice of fluid; or notice that stickiness spreads speed sideways as heat spreads warmth. Then ask what slowness leaves out: whether the flow far away can still be matched, and whether a grain riding in the flow follows it.</p>
+</header>
+
+<section class="class step" data-step="33phys61">
+  <h2 class="sthead"><span class="stno">33phys61</span>Balancing a Thin Slice</h2>
+  <p data-pid="ebbb67">Mike pours honey on a board tilted at 30° and waits until a steady film 2 mm thick runs down it. Take the slice of film from height y above the board to the top. Its weight along the slope is held by the drag of the layer just below, which is the stickiness μ times the rate the speed changes with height.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the honey film">
+\mu\,u^{\prime}(y) = \rho g \sin\alpha\,(h - y) @@ the slice’s weight along the slope
+u = \tfrac{\rho g\sin\alpha}{\mu}\big(hy - \tfrac{y^2}{2}\big) @@ u = 0 on the board
+u(h) = \tfrac{1400 \times 9.81 \times 0.5 \times (0.002)^2}{2 \times 10} \approx 1.4 \text{ mm/s} @@ μ = 10 Pa s
+\htmlClass{new}{q = \textstyle\int_0^h u\,dy = \tfrac{\rho g \sin\alpha\,h^3}{3\mu}} @@ flow per width
+  </pre>
+  <p data-pid="96221a">The film’s flow grows as the cube of its thickness: a film twice as thick runs eight times as much honey. The top of the film feels no drag, so the speed has no slope there. From here on, a <i>slice balance</i> is this way of finding a slow flow: cut a thin slice where the flow is the same along it, and set its drags against its weight or its pressure push.</p>
+  <p data-pid="70d343">Slice-balance technique: <b>where a slow flow is the same all along one direction, cut a thin slice across the other and set the drag μ du/dy on its faces against the weight or pressure push it carries; one rate statement follows, solved with no slip at a wall and no drag at a free top; between a still plate and one dragged at U a gap d apart it gives the straight profile u = Uy/d, and a film of thickness h on a slope α carries ρg sin α h³/(3μ) per width.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·phys6.1.1</span><span class="ph understand">understand</span>How does balancing the drags on a thin slice give a slow flow’s profile, and what fixes it at a wall and at a free top?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33phys62">
+  <h2 class="sthead"><span class="stno">33phys62</span>Fluid Between Two Turning Cylinders</h2>
+  <p data-pid="8cc290">Sarah reads an oil’s stickiness with a bob of radius a = 20 mm turning at Ω inside a still cup of radius b = 21 mm, the oil between. Here the slices are thin cylinders. Every cylinder of oil turns steadily, so the twist passed inward through it equals the twist passed outward: the twist per length, 2πr² times the drag, is the same M at every r. The drag in a turning flow is μr times the slope of v/r, since turning as a solid body rubs nothing.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cup and bob">
+2\pi r^2 \cdot \mu r\,\big(\tfrac{v}{r}\big)^{\prime} = -M @@ one twist at every r
+v = Ar + \tfrac{B}{r} @@ same slopes (14e)
+v(a) = \Omega a,\ v(b) = 0 @@ no slip on either wall
+\htmlClass{new}{M = \tfrac{4\pi\mu\,\Omega\,a^2 b^2}{b^2 - a^2}} @@ twist per length on the bob
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: oil of μ = 0.1 Pa s, Ω = 10 rad/s">
+M = \tfrac{4\pi \times 0.1 \times 10 \times 0.02^2 \times 0.021^2}{0.021^2 - 0.02^2} @@ 
+\approx 0.054 \text{ N m per metre} @@ 
+\htmlClass{new}{\text{a bob } 60 \text{ mm long: } 3.2\times10^{-3} \text{ N m}} @@ read, then μ found
+  </pre>
+  <p data-pid="aedd62">When the gap b − a is narrow beside a, M is close to 2πμΩa³/(b − a), footing 1’s dragged plate bent round. Turned fast enough, the inner cylinder flings the oil outward and the flow breaks into stacked rolls; when that happens is carried by later physics.</p>
+  <p data-pid="f89d7a">Cylinder-gap technique: <b>in slow flow between two cylinders turning about one axis, the twist passed through every cylinder of fluid is the same, and the drag there is μr times the slope of v/r, so v = Ar + B/r with A and B fixed by no slip on both walls; the twist per length on the inner cylinder, 4πμΩa²b²/(b² − a²), reads the stickiness, and for a narrow gap the flow is a dragged plate bent round.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·phys6.2.1</span><span class="ph understand">understand</span>Why is the twist passed through every cylinder of fluid the same in a steady turning flow, and what does that fix about the speed across the gap?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33phys63">
+  <h2 class="sthead"><span class="stno">33phys63</span>A Plate Jerked, a Plate Shaken</h2>
+  <p data-pid="2bad14">Jean jerks a long plate lying under still water to a speed U and holds it there. At first only the water touching it moves. Footing 1’s slice balance, with the slice now speeding up, says the drag difference across it equals its mass times its rate of gain: speed spreads sideways as warmth does in 33a1, with ν = μ/ρ in place of κ. From here on, ν is the <i>speed-spreading number</i>, 1.0 × 10⁻⁶ m²/s for water.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the jerked plate">
+u_t = \nu\,u_{yy},\quad u = U \text{ at } y = 0 @@ 33a1, ν = μ/ρ
+\tfrac{u}{U} = 2 \times \text{bell’s total beyond } y @@ bell of spread 2νt (33b3)
+\sqrt{\nu t}:\ 1 \text{ mm at } 1 \text{ s},\ 1 \text{ cm at } 100 \text{ s} @@ the layer’s thickness
+\htmlClass{new}{\text{shaken at } \omega:\ u = U e^{-y/\delta}\cos(\omega t - y/\delta)} @@ δ = √(2ν/ω)
+  </pre>
+  <p data-pid="3e3eb2">Then Jean shakes the plate to and fro at one cycle a second. The water above follows in a wave that shrinks by e and lags a radian every δ = √(2ν/ω), the same layer as 27phys66’s stirred layer: about 0.56 mm. Where a stream strikes the plate head on and parts at a rate a, the layer holds steady at a thickness near √(ν/a). Its exact profile, and the flow in a wedge between two plates, come from statements that are not straight, carried by later physics.</p>
+  <p data-pid="328c6a">Jerked-plate technique: <b>stickiness spreads speed as heat spreads warmth, u<sub>t</sub> = νu<sub>yy</sub> with ν = μ/ρ; a plate jerked to U drags a layer in which u/U is twice the total of a bell of spread 2νt beyond y, so the layer grows as √(νt); a plate shaken at ω drags a wave that shrinks by e and lags a radian each √(2ν/ω); and a stream parting against a wall at rate a keeps a layer about √(ν/a) thick.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·phys6.3.1</span><span class="ph understand">understand</span>Why does the layer dragged by a suddenly moved plate thicken as the square root of the time, and what sets its thickness when the plate is shaken?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33phys64">
+  <h2 class="sthead"><span class="stno">33phys64</span>Discs Driven by Stickiness Alone</h2>
+  <p data-pid="44a6a4">Randy builds a turbine with no blades: a stack of smooth discs a small gap apart on one shaft, in a case. Air enters at the rim, spirals inward between the discs and leaves through holes near the shaft. Each disc drags only a layer of air of thickness about √(ν/ω), footing 3’s layer with the disc’s turning in place of the shaking.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s gap">
+\nu = 1.5\times10^{-5} \text{ m}^2/\text{s},\ \omega = 1047 \text{ rad/s} @@ air; 10 000 turns a minute
+\sqrt{\nu/\omega} = \sqrt{1.43\times10^{-8}} \approx 0.12 \text{ mm} @@ the layer on each disc
+\htmlClass{new}{\text{gap} \approx 2 \times 0.12 = 0.24 \text{ mm}} @@ one layer from each side
+  </pre>
+  <p data-pid="95c249">With a wider gap the middle of it carries air through without dragging either disc; with a narrower one the air is choked. The twist the air gives the shaft is the turning momentum it loses between rim and hole per second, as for any turbine, and the stickiness is only the means of handing it over.</p>
+  <p data-pid="68e921">Disc-drag technique: <b>a fluid spiralling inward between close smooth discs drives them by stickiness alone, each disc dragging a layer about √(ν/ω) thick; a gap near twice that thickness lets all the fluid drag on a disc, a wider gap lets the middle pass unused and a narrower one chokes the flow; the twist on the shaft is the fluid’s loss of turning momentum per second between entry and exit.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·phys6.4.1</span><span class="ph understand">understand</span>Why should the gap between the discs of a bladeless turbine be close to twice the dragged layer, and what is lost if it is wider?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33phys65">
+  <h2 class="sthead"><span class="stno">33phys65</span>Why Tea Leaves Gather in the Middle</h2>
+  <p data-pid="6f36bd">Terry stirs a cup of tea and stops. The leaves on the bottom drift not outward but to the middle, and heap there. Water going round at speed v on a circle of radius r needs a pull v²/r per unit mass toward the centre (21phys3). The pressure provides it, rising outward; the surface stands higher at the rim.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the push on each level">
+\tfrac{\partial p}{\partial r} = \rho\,\tfrac{v^2}{r} @@ set by the main stream above
+\text{same push near the floor, but } v_{\text{floor}} < v @@ the floor drags the water (footing 3)
+\htmlClass{new}{\rho\,\tfrac{v_{\text{floor}}^2}{r} < \tfrac{\partial p}{\partial r}:\ \text{drifts inward}} @@ 
+  </pre>
+  <p data-pid="0773bd">So the slowed water along the floor slides inward, rises in the middle and returns outward near the top: a slow circulation laid over the main turning. The leaves are too heavy to rise with it and stay heaped in the middle. A river bend does the same: water along the bed drifts toward the inner bank and leaves sand there.</p>
+  <p data-pid="5b486d">Floor-drift technique: <b>in a turning flow the pressure rises outward just enough to hold the main stream on its circles, ∂p/∂r = ρv²/r; where a floor slows the stream the same push is too strong, so the slowed layer drifts inward along the floor, rises in the middle and returns outward above, carrying heavy grains to the middle of the floor or to the inner bank of a bend.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·phys6.5.1</span><span class="ph understand">understand</span>Why does the slowed layer at the floor of a turning flow drift inward, when the main stream above does not?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33phys66">
+  <h2 class="sthead"><span class="stno">33phys66</span>A Flow Squeezed Between Two Plates</h2>
+  <p data-pid="72810b">Claire fills the gap of b = 0.5 mm between two glass plates with glycerine and pushes it past a shape. Across the gap each column of liquid is 33l4’s flow between plates instead of in a pipe: a slice balance (footing 1) gives a parabola, and its mean speed is set by the pressure slope.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the flow averaged across the gap">
+\mu\,u_{zz} = \partial_x p:\ u = \tfrac{-\partial_x p}{2\mu}\,z(b - z) @@ no slip on both plates
+\bar{\mathbf{u}} = -\tfrac{b^2}{12\mu}\,\nabla p @@ averaged across b
+\htmlClass{new}{\nabla\cdot\bar{\mathbf{u}} = 0 \Rightarrow \Delta p = 0} @@ a balanced pressure (33f)
+  </pre>
+  <p data-pid="897b2e">So the stream lines round her shape are the swirl-free flow of 28phys6, made visible. Then Claire blows air into the gap to push the glycerine out. The front between them does not stay straight; it breaks into fingers. A bulge of air pushed forward meets less drag ahead, so it runs faster; the skin’s pull, γ times the bend of the front (21phys114, 29e1), trims the narrow bulges. Write the front as ε e<sup>st</sup> cos ky, solve Δp = 0 on each side with 33j3’s fading shapes, and ask that the front move with both liquids.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the front’s growth">
+p_{1,2} = -\tfrac{12\mu_{1,2}U}{b^2}\,x + a_{1,2}\,e^{\pm kx}\cos ky @@ each side balanced
+p_1 - p_2 = \gamma k^2 \varepsilon\cos ky @@ the skin’s pull at the front
+s = \tfrac{kU(\mu_2 - \mu_1) - b^2\gamma k^3/12}{\mu_1 + \mu_2} @@ growth rate
+\htmlClass{new}{\text{fastest: } \lambda = \pi b\sqrt{\gamma/(U\,\Delta\mu)} \approx 1 \text{ cm}} @@ U = 1 mm/s, γ = 0.063 N/m, Δμ = 1.4 Pa s
+  </pre>
+  <p data-pid="31ca41">Thin-gap technique: <b>slow flow between plates a gap b apart, averaged across the gap, moves at −(b²/12μ)∇p, so its pressure is balanced and its stream lines are those of a swirl-free flow; when a thinner fluid pushes a thicker one at U, a wobble of the front of wave number k grows at s = (kUΔμ − b²γk³/12)/(μ₁ + μ₂), so the thicker fluid’s drag makes fingers and the skin’s pull trims the short ones, the fastest growing at λ = πb√(γ/(UΔμ)); a thicker fluid pushing a thinner one keeps its front straight.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·phys6.6.1</span><span class="ph understand">understand</span>Why does a thin fluid pushing a thick one between close plates break into fingers, and what keeps the fingers from being as narrow as they like?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33phys67">
+  <h2 class="sthead"><span class="stno">33phys67</span>A Dye Slug Spread by Shear</h2>
+  <p data-pid="5f9001">Evita sends a short slug of dye down a tube of radius a = 0.25 mm at a mean speed U = 1 mm/s. The flow is 33l4’s parabola, so dye in the middle runs ahead and dye at the wall lags; meanwhile each dye molecule wanders across the tube, with wandering number D = 10⁻⁹ m²/s (33c). After a time well past a²/D, about a minute, every molecule has sampled every speed, and the slug spreads about the mean speed as if by wandering alone, but much faster.</p>
+  <p data-pid="33ef34">Ride with the mean speed. The dye’s amount is its average c̄ across the tube plus a small part c′ that depends on r. The speed less its mean carries dye along; the sideways wandering evens it out; the two balance across the tube (33i1’s round rate), and the leftover carrying, averaged, is the spread.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the shear spread">
+u^{\prime} = U\big(1 - \tfrac{2r^2}{a^2}\big) @@ speed less the mean (33l4)
+\tfrac{D}{r}\big(r\,c^{\prime}_r\big)_r = u^{\prime}\,\bar{c}_x @@ wandering across balances shear
+c^{\prime} = \tfrac{U a^2 \bar{c}_x}{4D}\big(\tfrac{r^2}{a^2} - \tfrac{r^4}{2a^4}\big) @@ same slopes twice
+\overline{u^{\prime} c^{\prime}} = -\tfrac{a^2 U^2}{48D}\,\bar{c}_x @@ averaged over the section
+\htmlClass{new}{D_{\text{eff}} = 10^{-9} + \tfrac{6.25\times10^{-8} \times 10^{-6}}{48 \times 10^{-9}} \approx 1.3\times10^{-6}} @@ m²/s: 1300 times D
+  </pre>
+  <p data-pid="7aeacc">Shear-spread technique: <b>a slug carried down a round tube by a parabola of mean speed U and wandered across with D spreads, once its age is well past a²/D, about the mean speed as if by wandering alone with D + a²U²/(48D); faster flow or a wider tube spreads it more, and faster sideways wandering spreads it less, because it evens out the speeds each molecule samples.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·phys6.7.1</span><span class="ph understand">understand</span>Why does faster sideways wandering make a slug carried by a sheared flow spread less along the tube?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33phys68">
+  <h2 class="sthead"><span class="stno">33phys68</span>Where the Slow Law Must Fail</h2>
+  <p data-pid="8f02dc">Jean draws a thin fibre 10 μm across slowly through water at 1 mm/s, and asks its drag per length. For a ball, 21phys111 gave 3πμdU. For a long fibre, units alone (13phys2) fix much: drag per length is a force over a length, and μU is already a force over a length, so a slow-law drag could only be a pure number times μU, whatever the fibre’s width.</p>
+  <p data-pid="49a566">Worse, the disturbance of a line pushed through a slow flow grows as the log of distance, as 33l3’s kick does in a plane, so it never fades into the stream far away. No slow answer matches both the fibre and the far stream. The slow law leaves out the stream carrying its own speed along, ρU u<sub>x</sub>, beside the drag μΔu; the two are equal at a distance ν/U. Keeping the carrying term there cuts the log off.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s fibre">
+Re = \tfrac{Ud}{\nu} = \tfrac{10^{-3} \times 10^{-5}}{10^{-6}} = 0.01 @@ 
+\tfrac{\nu}{U} = 1 \text{ mm} @@ where carrying catches up
+F^{\prime} = \tfrac{4\pi\mu U}{\ln(7.4/Re)} = \tfrac{4\pi \times 10^{-6}}{\ln 740} @@ 
+\htmlClass{new}{\approx 1.9\times10^{-6} \text{ N/m}} @@ width enters only through the log
+  </pre>
+  <p data-pid="26c35a">Far-stream technique: <b>slow flow past a long body has no answer, because its drag per length could only be a pure number times μU and the disturbance of a line push grows as the log of distance, so it never fades into the stream; the slow law fails at the distance ν/U, where the stream’s carrying of its own speed catches up with stickiness, and keeping that term gives a round wire a drag per length 4πμU/ln(7.4/Re), with Re = Ud/ν; a ball’s disturbance fades as one over distance, so its slow answer stands.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·phys6.8.1</span><span class="ph understand">understand</span>Why has slow flow past a long body no answer, when slow flow past a ball has one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33phys69">
+  <h2 class="sthead"><span class="stno">33phys69</span>Does a Grain Follow the Flow?</h2>
+  <p data-pid="aaf90c">Mike seeds the air in a wind tunnel with oil droplets 1 μm across, to film the flow by them. 21phys113 gave a grain’s settling time τ = ρ<sub>p</sub>d²/(18μ), the time it takes to take up a change of air speed. The flow changes over a size L at speed U, in a time L/U. From here on, the <i>keep-up ratio</i> is τU/L.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s droplets">
+\tau = \tfrac{900 \times (10^{-6})^2}{18 \times 1.8\times10^{-5}} \approx 2.8\times10^{-6} \text{ s} @@ 
+\tfrac{L}{U} = \tfrac{0.01}{10} = 10^{-3} \text{ s} @@ a swirl 1 cm across at 10 m/s
+\htmlClass{new}{\tfrac{\tau U}{L} \approx 2.8\times10^{-3} \ll 1:\ \text{they follow}} @@ 
+  </pre>
+  <p data-pid="2b4394">In full, a grain feels besides its drag the pressure push that speeds the fluid round it, the push to speed half its own volume of fluid along with it, and a memory: each past change of slip still drags, weighted by one over the square root of its age, because footing 3’s layer round the grain took that long to grow. The drag reads the flow at the grain’s centre plus d²/24 times its Δu there.</p>
+  <pre class="lines" data-k="ember" data-label="this page: droplets near the free path">
+Kn = \tfrac{2\lambda}{d} = \tfrac{2 \times 66}{100} = 1.32 @@ d = 0.1 μm, λ from 30phys61
+C = 1 + Kn\,(1.257 + 0.4\,e^{-1.1/Kn}) @@ 
+\htmlClass{new}{C \approx 2.9:\ \text{drag a third, } \tau \text{ three times}} @@ 
+  </pre>
+  <p data-pid="e596d9">Follow-the-flow technique: <b>a grain follows a flow when its settling time τ = ρ<sub>p</sub>d²/(18μ) is short beside the flow’s time L/U, a keep-up ratio τU/L well below 1; in full its drag is joined by the pressure push of the speeding fluid, the push to carry half its volume of fluid, and a memory of past slips weighted by one over the square root of their age; the drag reads the flow at the centre plus d²/24 times its Δu, and for a grain near the gas’s free path λ it is divided by C = 1 + Kn(1.257 + 0.4e<sup>−1.1/Kn</sup>), Kn = 2λ/d.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·phys6.9.1</span><span class="ph understand">understand</span>What ratio decides whether a small grain follows a flow, and why does a grain near the size of a gas’s free path slip through it more easily?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33phys610">
+  <h2 class="sthead"><span class="stno">33phys610</span>Moves to Watch Out For</h2>
+  <p data-pid="b5d385">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{film twice as thick, twice the flow}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the flow per width goes as h³: eight times (33phys61)
+\text{dragged layer grows in step with time}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it grows as √(νt): four times the time for twice the depth (33phys63)
+\text{wider gap, more drag on the discs}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; beyond twice the layer thickness the middle of the gap passes unused (33phys64)
+\text{leaves flung outward by the turning}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the slowed floor layer drifts inward and carries them to the middle (33phys65)
+\text{faster wandering, faster spread of the slug}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the shear spread goes as 1/D: faster mixing across evens out the speeds (33phys67)
+\text{fibre drag} = 3\pi\mu d U \text{ per length}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a long body has no slow answer; its drag goes as one over a log (33phys68)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·phys6.10.1</span><span class="ph understand">understand</span>Which move above treats faster sideways mixing as more spreading, and why does it in fact spread a sheared slug less?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">33·phys6.11.1</span><span class="tagq">do</span>Choose a liquid, a slope and a film thickness, find the film’s speed at its top and its flow per width, and say how both change when the film thickens.</div>
+  <div class="chq"><span class="chid">33·phys6.11.2</span><span class="tagq">make</span>Make up two fluids, a gap between plates and a pushing speed, and find whether the front between them makes fingers, and how far apart they start.</div>
+  <div class="chq"><span class="chid">33·phys6.11.3</span><span class="tagq">converse</span>A grain whose settling time is short beside the flow’s time follows the flow. Decide whether a grain that follows a flow closely must have a short settling time, and give a reason.</div>
+  <div class="chq"><span class="chid">33·phys6.11.4</span><span class="tagq">edge</span>Say what the shear-spread rule gives as the tube narrows toward nothing, and when the rule stops holding as the slug ages less and less.</div>
+  <div class="chq"><span class="chid">33·phys6.11.5</span><span class="tagq">open</span>The branching patterns that fingers make long after their first growth are still studied. Say what you would vary first to learn what sets their spacing, and why.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r33phys5.html">← 33·phys5 · how is gravity written in the shape of space?</a><a href="r33phys7.html">33·phys7 · why are magnetic field lines frozen into hot gas? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="0b6e5b">The slice balance is a <b>shell balance</b> (shell momentum balance); the dragged plate gives <b>plane Couette flow</b>, the film a <b>falling film</b> (Nusselt film), and stickiness is <b>viscosity</b>, μ the <b>dynamic viscosity</b>. Flow between turning cylinders is <b>Taylor-Couette flow</b>, the cup and bob a <b>rotational viscometer</b> (Couette viscometer), and the stacked rolls <b>Taylor vortices</b>. The speed-spreading number ν is the <b>kinematic viscosity</b> (momentum diffusivity); the jerked plate is <b>Stokes’ first problem</b> (the Rayleigh problem), its profile the <b>complementary error function</b>; the shaken plate is <b>Stokes’ second problem</b> and its layer the <b>Stokes boundary layer</b>; the stream striking a wall is <b>stagnation point flow</b> (Hiemenz flow), and the wedge flow <b>Jeffery-Hamel flow</b>. The bladeless turbine is the <b>Tesla turbine</b> (boundary-layer turbine), and the twist rule the <b>Euler turbine equation</b>. The leaves’ drift is the <b>tea leaf paradox</b>, the slow circulation a <b>secondary flow</b>, the floor layer a <b>boundary layer</b> (here a <b>Bödewadt layer</b>), and the river’s inner-bank sand a <b>point bar</b>. Flow between close plates is <b>Hele-Shaw flow</b> in a <b>Hele-Shaw cell</b>, the averaged law the same form as <b>Darcy’s law</b>, and the fingers <b>viscous fingering</b>, the <b>Saffman-Taylor instability</b>. The shear spread is <b>Taylor dispersion</b> (Taylor-Aris dispersion) and D + a²U²/(48D) the <b>effective diffusivity</b>. The missing slow answer is <b>Stokes’ paradox</b>, the kept carrying term the <b>Oseen equations</b>, the wire’s drag <b>Lamb’s formula</b>, and Ud/ν the <b>Reynolds number</b>. The keep-up ratio is the <b>Stokes number</b> and τ the <b>relaxation time</b>; the full statement is the <b>Basset-Boussinesq-Oseen equation</b>, with the <b>added mass</b> and the <b>Basset history force</b>; the d²/24 correction is <b>Faxén’s law</b>; C is the <b>Cunningham correction factor</b> and Kn the <b>Knudsen number</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="5ac47a">Isaac Newton set drag in proportion to the rate of shear in 1687. Maurice Couette built the cup and bob in 1890, and G. I. Taylor found the stacked rolls in 1923. George Stokes solved the jerked and shaken plate, and found the missing answer past a cylinder, in his 1851 paper on pendulums; Lord Rayleigh treated the jerked plate again in 1911, the year Karl Hiemenz solved the stream striking a wall. George Jeffery (1915) and Georg Hamel (1917) solved the wedge. Nikola Tesla patented the bladeless turbine in 1913. Albert Einstein explained the tea leaves and river bends in 1926. Henry Selby Hele-Shaw showed stream lines between plates in 1898, and Philip Saffman and G. I. Taylor worked out the fingers in 1958. Taylor found the shear spread in 1953 and Rutherford Aris extended it in 1956. Carl Wilhelm Oseen kept the carrying term in 1910 and Horace Lamb found the wire’s drag in 1911. Alfred Basset (1888), Joseph Boussinesq (1885) and Oseen (1927) built the full statement for a grain, Hilding Faxén the centre correction in 1922, and Ebenezer Cunningham the free-path correction in 1910.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

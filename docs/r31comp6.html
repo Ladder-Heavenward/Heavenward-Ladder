@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>31·comp6 · How Does a Machine Find Groups No One Labelled?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r31comp5.html">← 31·comp5 how does a machine sort things into kinds?</a><a href="r31comp7.html">next: 31·comp7 where should a machine draw the line? →</a></p>
+  <div class="tags"><span class="tag vcls">machine learning and AI</span><span class="tag comp">31·comp6 · computing</span></div>
+  <h1>How Does a Machine Find Groups No One Labelled?</h1>
+  <p data-pid="0725a0">How does a machine find groups no one labelled? 18·stat2 already sorts points by taking turns: send each point to its nearest centre, move each centre to its group’s mean (18stat22); it gives shares in every group (18stat24) and joins the nearest groups into a tree (18stat25). 30·stat27 fitted bumps of their own spread by guessing and refitting (30stat271). This page adds what rungs 27 to 31 make possible: starting centres spread by chance, groups grown from crowded points, groups read from the axes of a grid of links (31d), points that climb to the densest spot, a cloud made round by the root of its spread grid (31e7), hidden groups behind yes-or-no answers, and two ways to flag a point that belongs to no group.</p>
+  <p class="gesture" data-pid="d030a6">Say what a group is before searching for one: points near a centre, points in a crowd, points well linked to each other, or a hump in the density. Then the search is a few turns of a simple step, and a point that fits no group is itself a finding.</p>
+</header>
+
+<section class="class step" data-step="31comp61">
+  <h2 class="sthead"><span class="stno">31comp61</span>Spreading the Starting Centres</h2>
+  <p data-pid="4d2355">Jean has six readings on a line, 0, 1, 10, 11, 20 and 21, and wants three groups. The taking-turns method of 18stat22 stops wherever it settles, and two starting centres at 0 and 1 leave one group holding four points far apart. So she picks the first centre at random, here 0, and each later one with chance in proportion to the squared distance from the nearest centre chosen so far.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the chance of each second centre">
+\text{squared distances}: 1,\ 100,\ 121,\ 400,\ 441 @@ total 1063
+\text{at } 1: \tfrac{1}{1063} \approx 0.001 @@ a wasted start, rarely
+\text{at } 10 \text{ or } 11: \tfrac{221}{1063} \approx 0.21 @@ 
+\htmlClass{new}{\text{at } 20 \text{ or } 21: \tfrac{841}{1063} \approx 0.79} @@ the far pair, mostly
+  </pre>
+  <p data-pid="4b770a">A point near a chosen centre is almost never chosen again, and far points are likely, yet a single far stray is not certain to win, since a crowd of moderately far points shares more of the total. From here on, this is <i>spread seeding</i>.</p>
+  <p data-pid="40fa45">Spread-seeding technique: <b>choose the first centre at random among the points and each next one with chance in proportion to its squared distance from the nearest centre already chosen, then take turns as in 18stat22; the average total of squared distances at the start is then within a factor of about 8(ln k + 2) of the best possible for k groups.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp6.1.1</span><span class="ph understand">understand</span>Why are starting centres drawn with chance in proportion to squared distance, rather than all at random or all at the farthest points?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp62">
+  <h2 class="sthead"><span class="stno">31comp62</span>Groups Grown From Crowded Points</h2>
+  <p data-pid="502826">Mike marks where walkers stop along a ten-kilometre path: at 1, 2, 3 and 4 km, once at 10, and at 20, 21 and 22. He calls a stop <i>crowded</i>, from here on, when at least three stops, itself included, lie within 1.5 km of it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: crowded, edge and alone">
+2: \{1, 2, 3\},\ 3: \{2, 3, 4\} @@ crowded
+1: \{1, 2\},\ 4: \{3, 4\} @@ edge: near a crowded stop
+21: \{20, 21, 22\};\ 20, 22 \text{ edge} @@ 
+\htmlClass{new}{10: \{10\}} @@ alone: no group
+  </pre>
+  <p data-pid="8a0cc3">A group is a chain of crowded stops, each within reach of the next, with the edge stops that touch them. No number of groups was given; the groups may wind in any shape; and the stop at 10 is left out rather than forced into a group. The radius and the count must be chosen, and one pair cannot suit groups of very different crowding.</p>
+  <p data-pid="f3bd8c">Crowd-chain technique: <b>call a point crowded when at least m points lie within ε of it; join crowded points that lie within ε of each other into groups, add each point within ε of a group’s crowded point as its edge, and leave every other point as alone; the number of groups follows from ε and m, and the groups may take any shape.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp6.2.1</span><span class="ph understand">understand</span>How does growing groups from crowded points avoid fixing the number of groups in advance, and what does it do with a point in no crowd?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp63">
+  <h2 class="sthead"><span class="stno">31comp63</span>Groups Read From the Axes of a Link Grid</h2>
+  <p data-pid="a8173d">Six friends message each other. Joy, Evita and Sarah message each other often, as do Claire, Randy and Terry; Sarah and Claire sometimes. Write each pair’s link as a weight w, 1 within each trio, 0.5 between Sarah and Claire. Put a number xᵢ on each friend. From here on, the <i>link strain</i> is the sum over linked pairs of w(xᵢ − xⱼ)²: small when linked friends get near numbers.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the link strain is a quadratic form">
+\textstyle\sum_{\text{links}} w_{ij}(x_i - x_j)^2 = x^{\mathsf T} L x @@ a quadratic form (31e1)
+L = D - W @@ D: each friend’s total weight
+L\mathbf 1 = 0 @@ equal numbers cost nothing
+\htmlClass{new}{\text{next axis: } \lambda_2 \approx 0.27} @@ −0.44, −0.44, −0.33, 0.33, 0.44, 0.44
+  </pre>
+  <p data-pid="f403ee">L is symmetric, so it has square axes (31d3). Its smallest stretch is 0, along equal numbers. Among number lists at right angles to that, with size 1, the least strain lies along the next axis (31q2’s reasoning, turned to the smallest). Its signs split the trios.</p>
+  <p data-pid="48b077">A ring of points round a central blob cannot be split by nearest centres, whose borders are straight; linking each point only to its near neighbours and reading the axes splits ring from blob. For k groups, give each point its readings along the k smallest axes and take turns on those (18stat22).</p>
+  <p data-pid="3cc00e">Link-axes technique: <b>link nearby points with weights, form L = D − W, whose quadratic form is the strain Σ w(xᵢ − xⱼ)²; its axis of smallest nonzero stretch splits the points into two well-linked parts by sign, and the k smallest axes give each point k readings that nearest centres can sort.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp6.3.1</span><span class="ph understand">understand</span>Why does the axis of the second-smallest stretch of the link grid split the points into well-linked parts?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp64">
+  <h2 class="sthead"><span class="stno">31comp64</span>Climbing to the Densest Spot</h2>
+  <p data-pid="e888ea">Randy has readings on a line at 1, 2, 3, 7, 8 and 12. He puts a window of half-width 2 round a reading, moves to the average of the readings inside, and repeats until the move is zero. Every reading that ends at the same spot belongs to the same group.</p>
+  <pre class="lines" data-k="ember" data-label="this page: each reading climbs">
+3 \to \tfrac{1 + 2 + 3}{3} = 2 \to 2 @@ settles
+1 \to \tfrac{1 + 2 + 3}{3} = 2 @@ 
+7 \to \tfrac{7 + 8}{2} = 7.5 \to 7.5 @@ settles
+\htmlClass{new}{\text{groups: } \{1, 2, 3\},\ \{7, 8\},\ \{12\}} @@ three peaks
+  </pre>
+  <p data-pid="17e07d">With a bell-shaped window of spread s² in place of a flat one, the averages are weighted (5stat6), and the move from a spot equals s² times the slope of the smoothed density over its height there. So each step goes uphill on the density, as 28q1’s steps went downhill, and stops at a peak.</p>
+<div class="eqline c6" data-tex="m(x) - x = s^2\,\tfrac{f'(x)}{f(x)}"></div>
+  <p data-pid="78b6db">Window-average technique: <b>move each point to the weighted average of the points within its window, and repeat until it stops; the move is uphill on the smoothed density, so each point settles at a peak, and points sharing a peak form a group; the number of groups is set by the window width, not chosen in advance.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp6.4.1</span><span class="ph understand">understand</span>Why does moving a point to the average of its window carry it uphill on the density, and what decides how many groups appear?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp65">
+  <h2 class="sthead"><span class="stno">31comp65</span>Making a Cloud Round</h2>
+  <p data-pid="e3532d">Claire has two thermometers a metre apart in her garden. Each day’s readings, less their averages, have spread 5 each, and they move together: their shared spread is 4. Two days stand off the averages by (3, 3) and by (3, −3). Plain distance calls them equally odd. The second is far odder: the thermometers seldom disagree.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the root of the spread grid">
+C = \begin{pmatrix}5 & 4\\ 4 & 5\end{pmatrix},\ \sqrt C = \begin{pmatrix}2 & 1\\ 1 & 2\end{pmatrix} @@ stretches 9 and 1, roots 3 and 1 (31e7)
+W = C^{-1/2} = \tfrac13\begin{pmatrix}2 & -1\\ -1 & 2\end{pmatrix} @@ 
+W(3, 3) = (1, 1),\ \text{size } \sqrt2 @@ 
+\htmlClass{new}{W(3, -3) = (3, -3),\ \text{size } \sqrt{18}} @@ three times as far out
+  </pre>
+  <p data-pid="1293cb">After z = W(x − average), the spread grid of z is WCWᵀ = I: every direction has spread 1 and no two move together. From here on this is <i>making round</i>. Any W with WCWᵀ = I does it, and any two differ by a turn (27o1); the symmetric root keeps z nearest to the readings, and the principal axes (31q2) give another.</p>
+  <p data-pid="5252bb">Round-making technique: <b>replace each reading x by C^(−1/2)(x − average), with C the spread grid and its root as in 31e7; then every direction has spread 1 and none are correlated, plain distance becomes distance in units of the cloud’s own spread in every direction, and nearest centres, crowds and window averages can be run on the result.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp6.5.1</span><span class="ph understand">understand</span>What does multiplying by the inverse root of the spread grid do to the cloud, and why does it change which points look far out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp66">
+  <h2 class="sthead"><span class="stno">31comp66</span>Hidden Groups Behind Yes-or-No Answers</h2>
+  <p data-pid="2ec210">Evita’s walking club ticks, after each walk, whether they saw a heron, a gull and an owl. She suspects two hidden kinds of walk, shore and wood, each with its own chances, and inside each kind the three ticks independent. She guesses: half the walks shore; on the shore 0.9, 0.8 and 0.1, in the wood 0.2, 0.1 and 0.7.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the guess half, for two walks">
+\text{yes, yes, no}: 0.648 \text{ shore},\ 0.006 \text{ wood} @@ products of the chances
+\Rightarrow P(\text{shore}) \approx 0.99 @@ the turn-around technique (30f3)
+\text{no, yes, yes}: 0.008 \text{ shore},\ 0.056 \text{ wood} @@ 
+\htmlClass{new}{\Rightarrow P(\text{shore}) = 0.125} @@ 
+  </pre>
+  <p data-pid="b47ee0">The refit half counts: the new shore chance of a heron is the shore shares of the walks with a heron over the total shore share. These are 30stat271’s two halves, with yes-or-no ticks in place of bells.</p>
+  <p data-pid="b6707b">From J ticks there are 2ᴶ − 1 free shares in the table of answers, and K kinds use K − 1 + KJ numbers. Three ticks and two kinds use seven of seven, just enough; two ticks cannot tell two kinds apart.</p>
+  <p data-pid="d09dcb">Hidden-kind technique: <b>explain a table of yes-or-no answers by a few hidden kinds, inside each of which the answers are independent; alternate giving each record its chance of each kind by the turn-around technique, and refitting each kind’s share and chances by counts weighted by those chances; the kinds can be pinned only when 2ᴶ − 1 ≥ K − 1 + KJ.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp6.6.1</span><span class="ph understand">understand</span>What is assumed inside each hidden kind, and how do the guess and refit halves use it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp67">
+  <h2 class="sthead"><span class="stno">31comp67</span>Odd Ones Out in Few Cuts</h2>
+  <p data-pid="e44e92">Terry logs a machine’s warmth: 10, 11, 12, 13, 14 and 30. He cuts the readings at a random point between the least and the greatest, keeps the side holding a given reading, and cuts again, until that reading stands alone. The first cut isolates 30 whenever it falls between 14 and 30.</p>
+  <pre class="lines" data-k="ember" data-label="this page: cuts needed to stand alone">
+P(30 \text{ alone at once}) = \tfrac{16}{20} = 0.8 @@ 
+30: \text{about } 1.2 \text{ cuts on average} @@ over many runs
+12: \text{about } 3.9 \text{ cuts} @@ 
+\htmlClass{new}{\text{score } 2^{-1.2/2.9} \approx 0.75 \text{ against } 0.39} @@ above ½: odd
+  </pre>
+  <p data-pid="1e350a">From here on, a reading’s <i>cut depth</i> is the average number of random cuts that isolate it. It is divided by 2.9, the average depth expected for six readings, so scores mean the same for any count. Many random trees, each cutting a random column at a random point, give the average. Odd points are few and far, so they fall off early.</p>
+  <p data-pid="43d858">Few-cuts technique: <b>isolate each point by random cuts on random columns, many times over, and score it by 2 to the minus its average cut depth over the average depth expected for that many points; scores near 1 mark points that are few and far, scores well below ½ mark crowded ones.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp6.7.1</span><span class="ph understand">understand</span>Why are odd points isolated in fewer random cuts, and why is the depth divided by an expected depth?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp68">
+  <h2 class="sthead"><span class="stno">31comp68</span>Thin Beside Its Neighbours</h2>
+  <p data-pid="fd3a9f">Sarah maps nests: one colony with nests about 1 m apart, a scattered stretch with nests about 10 m apart, and one nest 5 m from the colony’s edge. A single distance cut either calls the whole scattered stretch odd or misses the lone nest.</p>
+  <p data-pid="95c8cd">So she compares each nest with its own neighbours. From here on, a point’s <i>thinness</i> is the average distance to its k nearest, and its <i>thinness ratio</i> is its thinness over the average thinness of those neighbours.</p>
+  <pre class="lines" data-k="ember" data-label="this page: thinness ratios, k = 2">
+\text{lone nest}: \tfrac{\text{about } 5}{\text{about } 1} \approx 5 @@ odd
+\text{scattered nest}: \tfrac{\text{about } 10}{\text{about } 10} \approx 1 @@ ordinary for its place
+\htmlClass{new}{\text{colony nest}: \tfrac{1}{1} \approx 1} @@ 
+  </pre>
+  <p data-pid="116d22">Thinness-ratio technique: <b>score each point by its average distance to its k nearest over the same average for each of them; a ratio near 1 means the point is as crowded as its neighbourhood, and a ratio well above 1 marks a point thin beside its neighbours, however crowded or scattered its part of the data is.</b> The accepted method smooths the distances a little so that ties inside a tight clump do not swing the score.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp6.8.1</span><span class="ph understand">understand</span>Why does comparing a point’s spacing with its neighbours’ spacing find odd points that a single distance cut would miss?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp69">
+  <h2 class="sthead"><span class="stno">31comp69</span>Moves to Watch Out For</h2>
+  <p data-pid="82be66">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{starting centres all at random}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; two may land in one group: draw by squared distance (31comp61)
+\text{nearest centres split a ring from its middle}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; centre borders are straight: read the link grid’s axes (31comp63)
+\text{the number of groups chosen first, always}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; crowds and window averages find it from ε, m or the width (31comp62)
+\text{plain distance on readings that move together}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; make the cloud round first, by C^(−1/2) (31comp65)
+\text{two yes-or-no ticks, two hidden kinds}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; seven numbers need three ticks: two cannot pin the kinds (31comp66)
+\text{one distance cut for every odd point}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; compare each point with its own neighbours (31comp68)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp6.9.1</span><span class="ph understand">understand</span>Which move above judges how far out a point is without regard to the way the readings move together, and what fixes it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">31·comp6.10.1</span><span class="tagq">do</span>Choose a few points on a line and a window width, and carry each point by window averages to its peak; then halve the width and say how the groups change.</div>
+  <div class="chq"><span class="chid">31·comp6.10.2</span><span class="tagq">make</span>Make a small link grid of two well-linked parts joined by one weak link, write L, and check which numbers on the points give the least strain at right angles to equal numbers.</div>
+  <div class="chq"><span class="chid">31·comp6.10.3</span><span class="tagq">converse</span>Points in one group by crowd chains lie within reach of each other through crowded points. Decide whether points within reach of each other through any points must be in one group, and give a reason.</div>
+  <div class="chq"><span class="chid">31·comp6.10.4</span><span class="tagq">edge</span>Say what spread seeding does when every point is equally far from every other, and what the crowd chains do when every point is crowded.</div>
+  <div class="chq"><span class="chid">31·comp6.10.5</span><span class="tagq">open</span>No single sorting into groups is right for every purpose. Say how you would decide, for data of your own, which meaning of a group to search for.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r31comp5.html">← 31·comp5 · how does a machine sort things into kinds?</a><a href="r31comp7.html">31·comp7 · where should a machine draw the line? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="56c45b">Taking turns is <b>k-means clustering</b> by <b>Lloyd’s algorithm</b>, and spread seeding is <b>k-means++</b>. Groups grown from crowded points are <b>DBSCAN</b> (density-based spatial clustering of applications with noise), with crowded points its <b>core points</b>, edge points its <b>border points</b>, and alone points <b>noise</b>; ε is <b>eps</b> and m <b>minPts</b>. Reading the link grid is <b>spectral clustering</b>; L is the <b>graph Laplacian</b>, its second axis the <b>Fiedler vector</b>, and its stretch the <b>algebraic connectivity</b>. Climbing by window averages is <b>mean shift</b>, the window a <b>kernel</b> and its width the <b>bandwidth</b>. Making round is <b>whitening</b> or <b>sphering</b>, the symmetric root <b>ZCA whitening</b> (Mahalanobis whitening), the axes form <b>PCA whitening</b>, and distance in the whitened cloud the <b>Mahalanobis distance</b>. Hidden kinds behind answers are a <b>latent class model</b>, fitted by the <b>expectation-maximisation algorithm</b>, and the count check is <b>identifiability</b>. Bumps of their own spread are a <b>Gaussian mixture model</b>. Few cuts are an <b>isolation forest</b>, with cut depth its <b>path length</b> and 2.9 the <b>average path length of an unsuccessful search</b> in a binary search tree. The thinness ratio is the <b>local outlier factor</b>, with its smoothed distance the <b>reachability distance</b> and one over the thinness the <b>local reachability density</b>; both are <b>anomaly detection</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="ccd1ea">Stuart Lloyd wrote the taking-turns method in 1957, published in 1982, and James MacQueen named k-means in 1967. David Arthur and Sergei Vassilvitskii gave k-means++ in 2007. Martin Ester, Hans-Peter Kriegel, Jörg Sander and Xiaowei Xu gave DBSCAN in 1996. Miroslav Fiedler studied the second axis of the Laplacian in 1973; Jianbo Shi and Jitendra Malik (2000) and Andrew Ng, Michael Jordan and Yair Weiss (2001) made spectral clustering popular. Keinosuke Fukunaga and Larry Hostetler described mean shift in 1975, and Yizong Cheng (1995) and Dorin Comaniciu and Peter Meer (2002) took it up for pictures. Prasanta Chandra Mahalanobis gave his distance in 1936. Paul Lazarsfeld introduced latent class models around 1950, and Leo Goodman fitted them by the guess-and-refit rounds in 1974. Arthur Dempster, Nan Laird and Donald Rubin named the expectation-maximisation algorithm in 1977. Fei Tony Liu, Kai Ming Ting and Zhi-Hua Zhou gave the isolation forest in 2008, and Markus Breunig, Hans-Peter Kriegel, Raymond Ng and Jörg Sander the local outlier factor in 2000.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

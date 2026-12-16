@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>31·stat15 · How Do You Fit a Model You Can Only Simulate?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r31stat14.html">← 31·stat14 are the dots clumped, or just random?</a><a href="r31stat5.html">next: 31·stat5 is there really a pattern in the record? →</a></p>
+  <div class="tags"><span class="tag vcls">regression and models</span><span class="tag stat">31·stat15 · statistics</span></div>
+  <h1>How Do You Fit a Model You Can Only Simulate?</h1>
+  <p data-pid="21b739">How do you fit a model you can only simulate? 30r fitted a model by the most likely setting and 30u by the belief after, but both need a likelihood written down, and 30stat25’s chains need its heights. Many models are only programs: give them settings and they run, noisily, and out comes something like data. This page first eases the written case: a bell at the peak of a belief, with 30r4’s top-bend, and the nearest belief from an easy family, by 30stat66’s information gap. Then it fits by running: keep the settings whose runs look like the real data; step toward a target or a best setting from noisy runs with steps that shrink; get a slope for many knobs from two runs; choose the next costly trial where a fitted belief promises most gain; and find which inputs matter by 30stat’s squares-split.</p>
+  <p class="gesture" data-pid="52d903">When the exact answer is out of reach, replace the belief by one you can handle, or replace the formula by the program itself. Run it, compare its output with the world, and let the noise average out by taking steps that shrink. Spend runs where they teach most, and before trusting the model, ask which of its inputs carry its spread.</p>
+</header>
+
+<section class="class step" data-step="31stat151">
+  <h2 class="sthead"><span class="stno">31stat151</span>A Bell at the Peak</h2>
+  <p data-pid="01bfac">Claire tested ten seeds with an even belief before about the sprouting share θ, and seven sprouted. Her belief after is in proportion to θ⁷(1 − θ)³ (30u1). She replaces it by the bell that sits at its peak with the same bend there: 30r4’s top-bend, now taken on the log of the belief after.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bell at the peak">
+g(\theta) = 7\ln\theta + 3\ln(1 - \theta) @@ log belief, up to its total
+\hat\theta = 0.7,\ \ -g^{\prime\prime}(0.7) = \tfrac{7}{0.49} + \tfrac{3}{0.09} \approx 47.6 @@ 
+\text{bell: average } 0.7,\ \text{width } \tfrac{1}{\sqrt{47.6}} \approx 0.145 @@ 
+\htmlClass{new}{\text{exact beta}(8, 4):\ 0.667,\ 0.131} @@ 30u2
+  </pre>
+  <p data-pid="3d4b91">The bell also gives the belief’s total, which 30stat257 worked hard to find: the integral of e^g is about the height at the peak times the area of a bell of that bend.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the total">
+\textstyle\int e^{g} \approx e^{g(\hat\theta)}\sqrt{2\pi / (-g^{\prime\prime}(\hat\theta))} @@ 
+0.7^7\, 0.3^3 \times \sqrt{2\pi / 47.6} \approx 8.08 \times 10^{-4} @@ 
+\htmlClass{new}{\text{exact } \tfrac{7!\,3!}{11!} \approx 7.58 \times 10^{-4}} @@ 6% high
+  </pre>
+  <p data-pid="200020">Peak-bell technique: <b>replace a belief by the bell centred at its peak whose spread is one over minus the second slope of its log there; with many knobs the grid of second slopes (28) plays that part and the bell’s spread grid is its inverse; the same bell gives the total as the peak height times √(2π/(−g″)), one such factor for each knob.</b> It is good when the belief is one smooth hump, as with many readings, and leans to the peak when the belief leans.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat15.1.1</span><span class="ph understand">understand</span>Why does the bell at a belief’s peak need only the peak and the bend of the log there, and when does it miss the belief’s average?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat152">
+  <h2 class="sthead"><span class="stno">31stat152</span>The Nearest Easy Belief</h2>
+  <p data-pid="59a62d">Jean fits a line to cooling readings taken far from time zero, and her belief after about its height and slope is a two-knob bell whose knobs lean hard on each other, a correlation of 0.8, each with spread 1. With many knobs she wants an easy stand-in: independent bells, one per knob. She chooses the pair with least information gap from the stand-in q to the belief p, the average under q of ln q − ln p (30stat66).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the best independent bells">
+-\ln p = \tfrac12 x^{\mathsf T} A x + \text{const},\ \ A = \tfrac{1}{0.36}\begin{pmatrix} 1 & -0.8 \\ -0.8 & 1 \end{pmatrix} @@ 
+\text{gap} = \tfrac12(A_{11}s_1^2 + A_{22}s_2^2) - \ln s_1 - \ln s_2 + \text{const} @@ bell surprise (30stat282)
+\text{slope } 0:\ s_1^2 = \tfrac{1}{A_{11}} = 0.36 @@ 
+\htmlClass{new}{\text{width } 0.6, \text{ not } 1} @@ too narrow
+  </pre>
+  <p data-pid="edf31a">The total of p only adds a constant to the gap, so it is never needed: the search uses ln p up to its total, like footing 1. And the search is a bowl problem (28h), solved by stepping, not by averaging. But a stand-in that treats leaning knobs as independent takes each knob’s spread given the other, which is narrower than its spread alone.</p>
+  <p data-pid="72b1f2">Nearest-easy technique: <b>choose, from an easy family, the stand-in q with least information gap from q to the belief, the average under q of ln q − ln p; the belief’s total adds only a constant, so it is never needed, and the choice is a least-value problem; when the family treats knobs as independent, each knob’s spread comes out as one over its own entry of the curvature grid, too narrow whenever the knobs lean on each other.</b> Taking the gap the other way round matches the belief’s spreads instead, at the cost of averages under p.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat15.2.1</span><span class="ph understand">understand</span>Why does the nearest easy belief never need the true belief’s total, and why is it too narrow when the knobs lean on each other?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat153">
+  <h2 class="sthead"><span class="stno">31stat153</span>Keep the Settings Whose Runs Look Real</h2>
+  <p data-pid="664851">Claire checks a method that needs no likelihood at all on her seeds. Draw a θ from the belief before, run ten seeds on the computer with that sprouting chance, and keep θ only if exactly seven sprout. Then reject and repeat. A kept θ has passed exactly the test that the likelihood weighs, so the kept θs are draws from the belief after.</p>
+  <pre class="lines" data-k="ember" data-label="this page: keeping by matching">
+P(\text{kept} \mid \theta) = \binom{10}{7}\theta^7(1 - \theta)^3 @@ the likelihood itself
+\text{kept } \theta \sim \text{beta}(8, 4) @@ exactly
+P(\text{kept}) = \tfrac{1}{11} @@ every count alike under an even belief
+\htmlClass{new}{100 \text{ seeds}:\ \tfrac{1}{101};\ \text{within } 3:\ \text{about } \tfrac{7}{101}} @@ a tolerance
+  </pre>
+  <p data-pid="16b5a0">Her real model is a tray in which each sprout shades its neighbours, with no formula for the chance of any count. The same keeping works: run the tray program at a drawn θ, boil both trays down to a few numbers, such as the count and the number of bare patches, and keep θ when the simulated numbers are within a tolerance of the real ones. Exact matches grow rare as the data grow, so the tolerance and the few numbers are the price, and the belief kept is widened by both.</p>
+  <p data-pid="1a07ca">Keep-if-close technique: <b>to get a belief after from a model that can only be run, draw a setting from the belief before, run the model, and keep the setting when a few summary numbers of the run lie within a tolerance of the real data’s; with an exact match on numbers that carry all the data say, the kept settings are draws from the belief after, and a looser tolerance or thinner summaries give a wider belief than the data justify.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat15.3.1</span><span class="ph understand">understand</span>Why are settings kept by an exact match of simulated to real data draws from the belief after, and what do a tolerance and a few summary numbers cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat154">
+  <h2 class="sthead"><span class="stno">31stat154</span>Steps That Shrink, From Noisy Readings</h2>
+  <p data-pid="34200e">Terry sets a coffee grinder so that a shot pours in 28 seconds on average. Coarser grind, quicker shot; every shot varies anyway. He cannot see the average for any setting, only one noisy shot. So after each shot he moves the setting by a step in proportion to its miss, with steps that shrink: a/n after the nth shot.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three shots, a = 0.5">
+x_{n+1} = x_n + \tfrac{a}{n}(Y_n - 28) @@ coarser when slow
+x_1 = 10,\ Y_1 = 34:\ x_2 = 10 + 0.5 \times 6 = 13 @@ 
+Y_2 = 25:\ x_3 = 13 + 0.25 \times (-3) = 12.25 @@ 
+\htmlClass{new}{Y_3 = 29:\ x_4 = 12.25 + \tfrac{0.5}{3} \approx 12.42} @@ 
+  </pre>
+  <p data-pid="ff0702">Why a/n? The steps’ sizes have an endless sum (22), so the setting can travel as far as it must from any start. Their squares have a finite sum, so the noise each step carries forms a random sum that settles (30stat67), and the setting stops at the root rather than dancing round it. Fixed steps never stop dancing. The best a is about one over the slope of the average shot time against the setting; averaging the settings visited also works well.</p>
+  <p data-pid="a08a26">Shrinking-step technique: <b>to find the setting at which a noisy output averages a target, move the setting after each reading by a/n times the miss, toward the target; the step sizes have an endless sum and their squares a finite one, so the setting reaches the root from any start while the noise settles; a near one over the slope at the root gives the narrowest final spread.</b> Finding a least value works the same way, with the slope in place of the miss.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat15.4.1</span><span class="ph understand">understand</span>Why must the steps toward a target found from noisy readings shrink, and why must their sum still be endless?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat155">
+  <h2 class="sthead"><span class="stno">31stat155</span>A Slope From Two Nudges</h2>
+  <p data-pid="d90e7c">Mike tunes the green times of three traffic lights in a simulator; one run gives the average wait over an hour, noisily. For the slope of the wait he could nudge each light in turn, two runs per light. Instead he nudges all three at once by c in random directions Δ, each +1 or −1, runs the simulator at x + cΔ and at x − cΔ, and divides one difference by each sign.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one step">
+x = (30, 40, 35),\ c = 2,\ \Delta = (+1, -1, +1) @@ seconds
+y_+ = 52.0,\ \ y_- = 49.6 @@ two runs
+\hat g_i = \tfrac{y_+ - y_-}{2c\,\Delta_i} = \tfrac{2.4}{4\,\Delta_i} @@ 
+\htmlClass{new}{\hat g = (0.6,\ -0.6,\ 0.6)} @@ then x − (a/n) ĝ
+  </pre>
+  <p data-pid="1bd83a">Near x the difference is about 2c times the sum of Δⱼ times the jth slope (28b). Divided by 2cΔᵢ, it is the ith slope plus the other slopes times Δⱼ/Δᵢ, and those ratios average to 0, since the signs are independent and even. So ĝ is the slope on average, however many knobs, for two runs. Running both with the same random numbers cancels much of the noise (30stat2410).</p>
+<div class="eqline c6" data-tex="\hat g_i \approx \partial_i f + \textstyle\sum_{j \ne i} \tfrac{\Delta_j}{\Delta_i}\,\partial_j f,\ \ E\tfrac{\Delta_j}{\Delta_i} = 0"></div>
+  <p data-pid="b103bf">Two-nudge technique: <b>to step toward the least value of a noisy model with many knobs, nudge all knobs at once by c times independent random signs, run at x + cΔ and x − cΔ, and take the difference over 2cΔᵢ as the ith slope; it is right on average for every knob from two runs, and is used in footing 4’s shrinking steps, with c shrinking more slowly.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat15.5.1</span><span class="ph understand">understand</span>Why does one difference of two runs, nudged in random directions, give every knob’s slope on average?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat156">
+  <h2 class="sthead"><span class="stno">31stat156</span>Where to Try Next When Each Trial Is Dear</h2>
+  <p data-pid="8e6bb9">Sarah fires a glaze in a kiln to find the temperature that gives the best gloss score, and each firing takes a day. She holds a bell belief about the score at every temperature, average 6 and spread 4, with co-spread 4e^(−(x − x′)²/800) between temperatures, so near ones lean together. One firing at 1200 °C scored 8. Her belief at another temperature is the bell given that reading, 31n’s line of one on the other.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the belief at 1220 °C after one firing">
+k = 4e^{-400/800} \approx 2.43 @@ co-spread with 1200
+m = 6 + \tfrac{2.43}{4}(8 - 6) \approx 7.21 @@ 
+\htmlClass{new}{s^2 = 4 - \tfrac{2.43^2}{4} \approx 2.53,\ s \approx 1.59} @@ 
+  </pre>
+  <p data-pid="83c2ae">Where to fire next? Not simply where the average is highest, nor where the width is largest. Ask how much a firing there is expected to beat the best so far, f*: the average of the gain above f*, or 0. By 30stat64’s average of a bell beyond a line, that is a sum of two parts, one for a good average, one for a wide belief.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two candidates, best so far 8.0">
+\text{gain} = (m - f^*)\,\Phi(z) + s\,\varphi(z),\ \ z = \tfrac{m - f^*}{s} @@ 
+m = 7.8,\ s = 0.2:\ \text{gain} \approx 0.017 @@ safe and near
+\htmlClass{new}{m = 7.0,\ s = 1.0:\ \text{gain} \approx 0.083} @@ worse average, wider
+  </pre>
+  <p data-pid="1a16e9">Expected-gain technique: <b>for a costly function, hold a bell belief about its value at every input with a co-spread that fades with distance, update it on every trial, and try next where the expected gain over the best so far, (m − f*)Φ(z) + sφ(z), is largest; it weighs a good average against a wide belief, so trials go both near the best and into the unknown.</b> Each choice costs only sums on the computer, worth it when a trial costs a day.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat15.6.1</span><span class="ph understand">understand</span>Why does the expected gain over the best so far sometimes choose a place with a worse average, and what does each of its two parts reward?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat157">
+  <h2 class="sthead"><span class="stno">31stat157</span>Which Inputs Matter</h2>
+  <p data-pid="c12e21">Evita’s orchard model turns three inputs, rain, sun and soil, each set low or high and coded −1 or +1 as in 28stat1, into a yield score: rain plus twice sun plus rain times soil. Each input is low or high with even chance, independently. First she moves one input at a time from the middle and draws the swings as bars, longest on top.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one at a time from the middle">
+Y = X_1 + 2X_2 + X_1X_3 @@ rain, sun, soil
+\text{swings: sun } 4,\ \text{rain } 2,\ \text{soil } 0 @@ 
+\htmlClass{new}{\text{soil looks useless}} @@ from the middle, X₁ = 0
+  </pre>
+  <p data-pid="0862a1">Now she splits the spread of Y, as 30stat did for treatments. The three columns are at right angles (28stat1), so their spreads add. An input’s own share is the spread of the average of Y given that input, over the whole spread; its total share adds every product it appears in.</p>
+  <pre class="lines" data-k="ember" data-label="this page: shares of the spread">
+\operatorname{Var} Y = 1 + 4 + 1 = 6 @@ 
+E[Y \mid X_1] = X_1,\ E[Y \mid X_2] = 2X_2,\ E[Y \mid X_3] = 0 @@ 
+\text{own shares: } \tfrac16,\ \tfrac46,\ 0 @@ add to 5/6
+\htmlClass{new}{\text{soil’s total share: } \tfrac16} @@ all through rain times soil
+  </pre>
+  <p data-pid="c29beb">Shares come from runs: two runs that share input i and redraw the rest have co-spread equal to the spread of the average given input i. Cheaper screening steps each input from many random starts: soil’s step effect is X₁, +1 or −1, so its average is 0 but its average size is 1, which flags it. Changing weights to see whether places swap, as in 9stat47, is the one-at-a-time check.</p>
+  <p data-pid="6c3895">Spread-share technique: <b>rank a model’s inputs by shares of its output’s spread: an input’s own share is the spread of the average output given that input over the whole spread, its total share adds the interactions it joins, and own shares add to at most one, the shortfall being interactions; swings one at a time from a single base miss interactions, and screening by steps from many random bases flags them by the size and scatter of each input’s effects.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat15.7.1</span><span class="ph understand">understand</span>Why can an input show no swing when moved alone yet carry a share of the output’s spread, and how do the own and total shares reveal it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat158">
+  <h2 class="sthead"><span class="stno">31stat158</span>Moves to Watch Out For</h2>
+  <p data-pid="4ae772">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{peak bell’s average is the belief’s}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the bell sits at the peak; a leaning belief’s average lies elsewhere (31stat151)
+\text{independent stand-ins, honest widths}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; they take each knob’s spread given the others: too narrow (31stat152)
+\text{fixed steps, so the setting settles}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; fixed steps keep dancing with the noise; shrink them like a/n (31stat154)
+\text{each knob nudged in turn}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; right, but two runs per knob; nudge all at once (31stat155)
+\text{fire next where the average is highest}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; that ignores the width; take the largest expected gain (31stat156)
+\text{no swing alone, so it does not matter}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; its share may lie in interactions; look at the total share (31stat157)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat15.8.1</span><span class="ph understand">understand</span>Which move above judges an input by its swing from one base alone, and what share should be looked at instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">31·stat15.9.1</span><span class="tagq">do</span>Choose a belief with one hump on a few-number scale, find its peak bell and the total it gives, and compare both with the exact answer.</div>
+  <div class="chq"><span class="chid">31·stat15.9.2</span><span class="tagq">make</span>Make up a model with three coded inputs and a product of two of them, and work out each input’s own and total share of the output’s spread.</div>
+  <div class="chq"><span class="chid">31·stat15.9.3</span><span class="tagq">converse</span>Exact matching on numbers that carry all the data says gives draws from the belief after. Decide whether a match on some summary numbers that does give the right belief after must use numbers that carry all the data says, and give a reason.</div>
+  <div class="chq"><span class="chid">31·stat15.9.4</span><span class="tagq">edge</span>Say what happens to the expected gain at an input where the belief has no width, and at one where the width is very large, and what that says about where trials go.</div>
+  <div class="chq"><span class="chid">31·stat15.9.5</span><span class="tagq">open</span>Keeping settings whose runs look real depends on the summary numbers chosen. Say how you would choose them for a model with many outputs, and how you would check the choice.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r31stat14.html">← 31·stat14 · are the dots clumped, or just random?</a><a href="r31stat5.html">31·stat5 · is there really a pattern in the record? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="b26c18">The bell at the peak is <b>Laplace’s approximation</b> (the <b>Laplace method</b> for integrals), the grid of second slopes the <b>Hessian</b>, and the total the <b>marginal likelihood</b> or <b>evidence</b>. The nearest easy belief is <b>variational inference</b> (variational Bayes); independent stand-ins are the <b>mean-field approximation</b>, minus the gap less the constant the <b>evidence lower bound</b> (ELBO), and the reverse gap’s matching <b>expectation propagation</b>. Keeping settings whose runs look real is <b>approximate Bayesian computation</b> (ABC), its few numbers <b>summary statistics</b>, numbers that carry all the data say <b>sufficient statistics</b>, and the model a <b>simulator</b> or <b>implicit model</b> with an intractable likelihood. Shrinking steps are <b>stochastic approximation</b>, the root-finding rule the <b>Robbins-Monro algorithm</b>, the least-value rule with slopes from differences the <b>Kiefer-Wolfowitz algorithm</b>, and averaging the settings <b>Polyak-Ruppert averaging</b>. Two nudges are <b>simultaneous perturbation stochastic approximation</b> (SPSA), and shared random numbers <b>common random numbers</b>. Trying where expected gain is largest is <b>Bayesian optimization</b>: the belief over the function is a <b>Gaussian process</b> or <b>surrogate model</b>, its co-spread the <b>kernel</b> (here the <b>squared exponential kernel</b>), and the rule the <b>expected improvement</b> <b>acquisition function</b>. Ranking inputs is <b>sensitivity analysis</b>: swings one at a time <b>one-at-a-time analysis</b> drawn as a <b>tornado diagram</b>, screening from random bases the <b>Morris method</b> of <b>elementary effects</b>, and the shares <b>Sobol indices</b>, own share the <b>first-order index</b>, total share the <b>total-effect index</b>, the paired runs the <b>pick-freeze</b> estimate, all a <b>variance-based sensitivity analysis</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="372b2d">Pierre-Simon Laplace used the bell at the peak for integrals in 1774, and Luke Tierney and Joseph Kadane studied it for beliefs after in 1986. Variational methods for beliefs were developed by Michael Jordan, Zoubin Ghahramani and others in the 1990s. Donald Rubin described keeping settings by simulation in 1984, and Simon Tavaré and coworkers in 1997 and Jonathan Pritchard and coworkers in 1999 brought ABC into use in population genetics. Herbert Robbins and Sutton Monro published shrinking steps in 1951, and Jack Kiefer and Jacob Wolfowitz the least-value form in 1952; Boris Polyak and David Ruppert gave averaging around 1988 to 1990. James Spall gave two-nudge steps in 1992. Jonas Mockus proposed expected improvement in the 1970s, and Donald Jones, Matthias Schonlau and William Welch made it widely used in 1998. Max Morris gave his screening in 1991, and Ilya Sobol his shares in 1990 and 1993.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

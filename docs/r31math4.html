@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>31·math4 · How Do You Draw a Smooth Curve Through Points?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r31math3.html">← 31·math3 how do you certify that something is never negative?</a><a href="r31math5.html">next: 31·math5 how fast can polynomials catch a function? →</a></p>
+  <div class="tags"><span class="tag vcls">analysis and calculus</span><span class="tag math">31·math4 · mathematics</span></div>
+  <h1>How Do You Draw a Smooth Curve Through Points?</h1>
+  <p data-pid="bf29d2">How do you draw a smooth curve through points? A log of readings, a hull’s lines, the letters on a screen and a map of heights are all stored as values at a few places and a rule that fills in the rest. 31o1 gave the one polynomial through the points, and 13comp2 blended steering points into curves, joined pieces with one slope and bent a strip through three nails by hand. This page builds the polynomial one point at a time in a triangle of differences, lets a point count twice to carry a slope, solves the bent strip through many points in one sweep, picks slopes that do not overshoot, steers curves whose bends never jump and traces exact circles, and then fills surfaces: a grid square, a four-sided hole, and readings scattered anywhere.</p>
+  <p class="gesture" data-pid="709ff1">Work outward from what is fixed. A new point adds one new term; a slope is a point counted twice; a joint is fixed by matching value, slope and bend with its neighbours, and only its neighbours. A surface is filled by blending along one direction, then along the other, and correcting for what was counted twice.</p>
+</header>
+
+<section class="class step" data-step="31math41">
+  <h2 class="sthead"><span class="stno">31math41</span>Building the Curve One Point at a Time</h2>
+  <p data-pid="98111d">Jean logs the depth of water in a rain barrel: 1, 3 and 7 cm at hours 0, 1 and 2. 31o1 gives the one parabola through them, 1 + x + x². At hour 4 she reads 29 cm. In 31o1’s form every Lⱼ changes when a point is added, and the work starts again. From here on, the <i>divided difference</i> of one point is its value, f[xᵢ] = yᵢ, and of a run of points it is the difference of the two shorter runs over the gap between the end inputs: f[xᵢ, …, xⱼ] = (f[xᵢ₊₁, …, xⱼ] − f[xᵢ, …, xⱼ₋₁])/(xⱼ − xᵢ).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s triangle of differences">
+x:\ 0,\ 1,\ 2,\ 4 \qquad y:\ 1,\ 3,\ 7,\ 29 @@ the log
+\text{first: } 2,\ 4,\ \tfrac{29 - 7}{4 - 2} = 11 @@ chords
+\text{second: } \tfrac{4 - 2}{2 - 0} = 1,\ \ \tfrac{11 - 4}{4 - 1} = \tfrac73 @@ 
+\htmlClass{new}{\text{third: } \tfrac{7/3 - 1}{4 - 0} = \tfrac13} @@ the top edge: 1, 2, 1, ⅓
+  </pre>
+  <p data-pid="f5d0c5">The top edge gives the polynomial, each term carrying one more factor (x − xₖ). The first three terms are the old parabola, and the fourth point adds a term that is 0 at the first three.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the polynomial from the top edge">
+p = 1 + 2x + 1\cdot x(x - 1) + \tfrac13 x(x - 1)(x - 2) @@ 
+1 + 2x + x(x - 1) = 1 + x + x^2 @@ 31o1’s parabola, kept
+\htmlClass{new}{p(4) = 21 + \tfrac13 \cdot 24 = 29} @@ the new point
+  </pre>
+  <p data-pid="31f515">Why it works: if q passes through x₁, …, xₖ and r through x₀, …, xₖ₋₁, then ((x − x₀)q − (x − xₖ)r)/(xₖ − x₀) passes through all of x₀, …, xₖ, and its leading number is the difference of theirs over xₖ − x₀. So f[x₀, …, xₖ] is the leading number of the polynomial through the first k + 1 points, and that polynomial less the one through the first k is a multiple of (x − x₀)⋯(x − xₖ₋₁). For evenly spaced points the triangle is 23math’s difference table with each row divided by k! hᵏ (23math2).</p>
+  <p data-pid="2c67ab">Divided-difference technique: <b>the polynomial of degree at most n through n + 1 points with different inputs is p = Σₖ f[x₀, …, xₖ](x − x₀)⋯(x − xₖ₋₁), read from the top edge of the triangle of divided differences; adding a point adds one row and one term and changes none before it; and if f has n slopes, f[x₀, …, xₙ] = f⁽ⁿ⁾(ξ)/n! for some ξ among the inputs.</b> The last part is 31o2’s miss read at the new point xₙ.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·math4.1.1</span><span class="ph understand">understand</span>Why does adding a point to a triangle of divided differences add one term to the polynomial and leave the earlier terms alone?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31math42">
+  <h2 class="sthead"><span class="stno">31math42</span>A Triangle That Reads One Value, and Points Counted Twice</h2>
+  <p data-pid="5a87c6">Jean wants only the depth at hour 3, not the polynomial. The same triangle can hold values in place of leading numbers. Each entry is the blend (13comp2 footing 1) of the two below it, at the share s = (x − xᵢ)/(xⱼ − xᵢ) from the left one: P for a run is (1 − s) times P of the run without its last point plus s times P of the run without its first.</p>
+  <pre class="lines" data-k="ember" data-label="this page: blending to hour 3">
+P_{01} = 3\cdot 3 - 2\cdot 1 = 7,\ \ P_{12} = 11,\ \ P_{23} = 18 @@ pairs
+P_{012} = \tfrac{3\cdot 11 - 7}{2} = 13,\ \ P_{123} = \tfrac{47}{3} @@ triples
+\htmlClass{new}{P_{0123} = \tfrac{3\cdot 47/3 + 13}{4} = 15} @@ the cubic of footing 1 at 3
+  </pre>
+  <p data-pid="bd696b">Randy logs a train between two stations: at minute 0 it is at 0 km moving 2 km a minute, and at minute 1 it is at 1 km moving 1 km a minute. A slope is the limit of a chord (13a), so as two inputs come together, f[x, x] = f′(x). List each input twice and put the slope where the chord would go.</p>
+  <pre class="lines" data-k="ember" data-label="this page: values and slopes in one triangle">
+z:\ 0,\ 0,\ 1,\ 1 \qquad f[z_0, z_1] = 2,\ f[z_1, z_2] = 1,\ f[z_2, z_3] = 1 @@ slopes on the repeats
+\text{second: } -1,\ 0 \qquad \text{third: } 1 @@ 
+\htmlClass{new}{p = 2t - t^2 + t^2(t - 1) = 2t - 2t^2 + t^3} @@ p(1) = 1, p′(1) = 1
+  </pre>
+  <p data-pid="d94267">Neville-blend technique: <b>the value at x of the polynomial through a run of points is the blend, at share (x − xᵢ)/(xⱼ − xᵢ), of the values of the two runs one point shorter; and a point listed m times, with f[x, …, x] = f⁽ᵏ⁾(x)/k! for a run of k + 1 copies, makes the polynomial match the value and the first m − 1 slopes there.</b> 13comp2 footing 3 built such a piece from steering points; the repeated triangle gives it directly, and for any number of slopes.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·math4.2.1</span><span class="ph understand">understand</span>How does a triangle of blends give one value of the polynomial through the points, and how does listing a point more than once bring in slopes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31math43">
+  <h2 class="sthead"><span class="stno">31math43</span>The Bent Strip Through Many Points</h2>
+  <p data-pid="2655dd">Sarah lofts a long hull line through many battens. 13comp2 footing 4 bent a strip through three points by hand. Call the bend at the inner points Mᵢ = s″(xᵢ). On each piece s″ is straight between Mᵢ and Mᵢ₊₁, so two integrations and the two end values fix the piece; asking that the slopes agree at every inner point then gives one equation for each, touching only its neighbours.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the chain, for even gaps h">
+M_{i-1} + 4M_i + M_{i+1} = \tfrac{6}{h^2}(y_{i-1} - 2y_i + y_{i+1}) @@ one per inner point
+M_0 = M_n = 0 @@ free ends, straight there
+\htmlClass{new}{\text{leads in the sweep stay above } 3.7} @@ 4, then 4 − ¼, …: none is 0
+  </pre>
+  <p data-pid="8d5e33">Elimination (27l) clears down the stairs, but here each row has only one entry below its lead, so one sweep down and one back up cost about n steps, not n³/3. Take the heights 0, 0, 0, 1, 1, 1 at x = 0, …, 5.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a step, through a strip">
+M_1, \ldots, M_4 = -\tfrac{6}{11},\ \tfrac{24}{11},\ -\tfrac{24}{11},\ \tfrac{6}{11} @@ the chain solved
+\text{middle of a piece: } \tfrac{y_i + y_{i+1}}{2} - \tfrac{M_i + M_{i+1}}{16} @@ h = 1
+\htmlClass{new}{s(1.5) = 0 - \tfrac{18/11}{16} = -\tfrac{9}{88}} @@ dips below the flat readings
+  </pre>
+  <p data-pid="9ab60a">The strip is the least bent of all curves through the points. If g also passes through them, with a continuous g″, put e = g − s, which is 0 at every point. By parts (16e) on each piece, ∫ s″e″ is a sum of s‴ times the rise of e, which is 0, plus end terms where s″ = 0. So e″ is at right angles to s″ under the product ∫ f″g″, and 31a1’s square sum gives ∫ g″² = ∫ s″² + ∫ e″².</p>
+  <p data-pid="c87287">Strip-chain technique: <b>the cubic pieces through the points that agree in value, slope and bend at every inner point, with bend 0 at the free ends, have their bends fixed by a chain in which each equation touches only its neighbours, solved in one sweep down and one up; and of all curves through the points with a continuous second slope, this one has the least ∫ g″².</b> Each value moves every bend a little, so a jump in the readings sets the whole strip rippling.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·math4.3.1</span><span class="ph understand">understand</span>Why can the chain of a bent strip through many points be solved so cheaply, and in what sense is the strip the least bent curve through them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31math44">
+  <h2 class="sthead"><span class="stno">31math44</span>Slopes That Do Not Overshoot</h2>
+  <p data-pid="96fb55">Claire’s logger reads the flow through a valve that opens suddenly: flat, then a step, then flat. Footing 3’s strip dips below the flat readings before the step and rises above them after, and no valve flows backwards. The strip cannot help it, since each value reaches every bend through the chain.</p>
+  <p data-pid="777c99">Instead give each point its own slope from the chords near it, then build each piece from its two end values and end slopes (footing 2). Let mᵢ be the chord slope from xᵢ to xᵢ₊₁. Weight the chord on each side of a point by how much the chords on the far side differ.</p>
+<div class="eqline c6" data-tex="t_i = \frac{|m_{i+1} - m_i|\,m_{i-1} + |m_{i-1} - m_{i-2}|\,m_i}{|m_{i+1} - m_i| + |m_{i-1} - m_{i-2}|}"></div>
+  <pre class="lines" data-k="ember" data-label="this page: the step again">
+m:\ 0,\ 0,\ 1,\ 0,\ 0 @@ chords of 0, 0, 0, 1, 1, 1
+t_2 = \tfrac{1\cdot 0 + 0\cdot 1}{1 + 0} = 0,\ \ t_3 = \tfrac{0\cdot 1 + 1\cdot 0}{0 + 1} = 0 @@ both sides of the step
+\htmlClass{new}{\text{rise: } 3u^2 - 2u^3;\ \text{flats stay flat}} @@ 13comp2 footing 6’s ease
+  </pre>
+  <p data-pid="4274f9">Local-slope technique: <b>choose each point’s slope as the mean of the chord slopes on its two sides, each weighted by how much the two chords beyond the other side differ, taking the plain average when both weights are 0; then build each piece from its end values and end slopes.</b> A flat run stays flat and a step makes no ripple, and moving one point changes only the pieces within two points of it. The price: the bends jump at the points, so the curve is smooth in slope only. At the two ends the chords are continued straight on to supply the missing ones.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·math4.4.1</span><span class="ph understand">understand</span>How does choosing each point’s slope from nearby chords stop a curve from overshooting, and what smoothness does it give up?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31math45">
+  <h2 class="sthead"><span class="stno">31math45</span>Steering Points That Never Kink, and Exact Circles</h2>
+  <p data-pid="4ac6cd">Mike draws a long smooth outline from many steering points. 13comp2 footing 5 cut corners and got three-point curves meeting with one slope, but their bends jump at the joints. Instead, from here on, a <i>bell blend</i> gives each piece four neighbouring steering points with cubic weights; the next piece drops the first and takes one more.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one piece of a bell-blended curve">
+P(t) = \tfrac{(1-t)^3}{6}P_0 + \tfrac{3t^3 - 6t^2 + 4}{6}P_1 @@ 
+\qquad + \tfrac{-3t^3 + 3t^2 + 3t + 1}{6}P_2 + \tfrac{t^3}{6}P_3 @@ weights add to 1
+P(1) = \tfrac{P_1 + 4P_2 + P_3}{6},\ \ P\,\prime(1) = \tfrac{P_3 - P_1}{2} @@ 
+\htmlClass{new}{P\,\prime\prime(1) = P_1 - 2P_2 + P_3} @@ the next piece starts the same
+  </pre>
+  <p data-pid="be9f81">The next piece, on P₁ to P₄, starts with the same value, slope and bend, whatever the steering points (13d’s power technique on its weights). Moving one steering point moves only the four pieces that use it. The curve passes near its steering points, not through them.</p>
+  <p data-pid="45e561">No polynomial curve traces an arc of a circle: if x(t)² + y(t)² = 1 on an interval it holds for every t (9g), and (x + iy)(x − iy) = 1 forces both factors to be constants, since degrees add for 25’s complex polynomials as for 9g’s. So give each steering point a weight, blend the weighted points, and divide by the blended weights.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a quarter circle">
+(1, 0),\ (1, 1),\ (0, 1) \text{ with weights } 1,\ \tfrac{\sqrt2}{2},\ 1 @@ three-point blend
+t = \tfrac12:\ \tfrac{(\frac14 + \frac{\sqrt2}{4},\ \frac14 + \frac{\sqrt2}{4})}{\frac12 + \frac{\sqrt2}{4}} @@ 
+\htmlClass{new}{= (\tfrac{\sqrt2}{2},\ \tfrac{\sqrt2}{2}):\ x^2 + y^2 = 1} @@ on the circle, as at every t
+  </pre>
+  <p data-pid="a072c0">Bell-blend technique: <b>each piece of a bell-blended curve weights four neighbouring steering points by cubic weights that add to 1, and neighbouring pieces meet with the same value, slope and bend whatever the steering points, each point moving only the pieces near it; giving the steering points weights and dividing by the blended weight gives curves no polynomial curve can, among them exact arcs of circles.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·math4.5.1</span><span class="ph understand">understand</span>Why do neighbouring pieces of a bell-blended curve always agree in value, slope and bend, and why are weights needed to trace a circle?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31math46">
+  <h2 class="sthead"><span class="stno">31math46</span>Filling a Grid Square</h2>
+  <p data-pid="320778">Sarah’s map gives heights at the corners of every square of a grid, and she wants the height inside one square. Blend along the bottom edge and along the top edge at the share x, then blend the two results at the share y: the blend of the blends of 13comp2 footing 1, now in two directions.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one square, corners 10, 14 below and 12, 20 above">
+f = 10(1-x)(1-y) + 14x(1-y) @@ 
+\qquad + 12(1-x)y + 20xy @@ 
+x = \tfrac14:\ \text{below } 11,\ \text{above } 14 @@ blend each edge
+\htmlClass{new}{y = \tfrac12:\ f = 12.5} @@ then blend those
+  </pre>
+  <p data-pid="3ff95e">Along every grid line the height runs straight, and it agrees with the next square along their shared edge. Inside, the xy term twists the square like 28n’s saddle. The slopes jump as one crosses an edge, so the map shows creases along the grid.</p>
+  <p data-pid="b9b14b">To remove the creases, keep at each corner the height, both partial slopes and the cross slope f_xy (28d). Sixteen numbers per square fix one cubic in x times a cubic in y, summed; each edge then carries its value and the slope across it from its two corners alone, so neighbours agree in both. Grid-blend technique: <b>inside a grid square, blend along x on two opposite edges and then along y; the result matches the corners, runs straight along the edges and agrees with its neighbours, with creases at the edges; keeping height, both slopes and the cross slope at every corner gives sums of cubics in x times cubics in y that meet their neighbours without creases.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·math4.6.1</span><span class="ph understand">understand</span>What does blending along one direction and then the other give inside a grid square, and what must be kept at the corners to remove the creases between squares?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31math47">
+  <h2 class="sthead"><span class="stno">31math47</span>Filling a Four-Sided Hole From Its Edges</h2>
+  <p data-pid="1ee479">Joy builds a landscape for a game, and a four-sided hole is left whose four edges are already set as curves, not just corners. Blending the bottom and top edges along y fills the hole and matches those two edges, but not the sides. Blending the two sides along x matches the sides, but not the bottom and top.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two blends less the corners">
+S = (1-v)\,c_0(u) + v\,c_1(u) @@ bottom and top
+\qquad + (1-u)\,d_0(v) + u\,d_1(v) @@ left and right
+\qquad - \text{grid blend of the four corners} @@ footing 6, counted twice
+\htmlClass{new}{v = 0:\ c_0(u) + \text{corner line} - \text{corner line}} @@ the bottom edge, exactly
+  </pre>
+  <p data-pid="ab5f0c">Each blend of two opposite edges, read along one of the other edges, gives only the straight line between that edge’s corners, and the corner blend takes exactly that line away again. Take the bottom edge an arch 4u(1 − u), the left edge an arch 4v(1 − v), and the other two edges flat, with all corners at 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two arches meeting">
+S = 4u(1-u)(1-v) + 4v(1-v)(1-u) @@ the corner blend is 0
+\htmlClass{new}{S(\tfrac12, \tfrac12) = \tfrac12 + \tfrac12 = 1} @@ the two arches add in the middle
+  </pre>
+  <p data-pid="f5fb35">Edge-patch technique: <b>to fill a four-sided hole with given edge curves, add the blend of the bottom and top edges along one direction to the blend of the two sides along the other, and subtract the grid blend of the four corners; the patch matches all four edges exactly.</b> It matches the edges in value only; matching slopes across them needs slopes along the edges too, blended with ease-shaped weights in place of straight shares.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·math4.7.1</span><span class="ph understand">understand</span>Why does a four-sided patch add two edge blends and subtract a corner blend, and what does it match along its edges?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31math48">
+  <h2 class="sthead"><span class="stno">31math48</span>Readings Scattered Anywhere</h2>
+  <p data-pid="d27877">Claire wants the rain at her house from three gauges, 1, 2 and 4 km away, which read 10, 14 and 20 mm. The gauges are on no grid. Average them, weighting each by one over its distance squared, so the nearest counts most.</p>
+  <pre class="lines" data-k="ember" data-label="this page: weights by distance">
+\text{weights } 1,\ \tfrac14,\ \tfrac1{16}:\ \text{total } \tfrac{21}{16} @@ 
+10 + 3.5 + 1.25 = 14.75 @@ 
+\htmlClass{new}{14.75 \div \tfrac{21}{16} \approx 11.2 \text{ mm}} @@ pulled toward the nearest
+  </pre>
+  <p data-pid="4ca24a">Such an average passes through every gauge, but it is flat at each gauge and never goes above the highest reading or below the lowest. Another way: a sum of bumps, one centred on each gauge, s(x) = Σ cⱼ φ(|x − xⱼ|), with the heights cⱼ chosen so that s passes through every reading. That asks Gc = y, where G has φ(|xᵢ − xⱼ|) in row i and column j.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two gauges 1 km apart, bumps e^(−r²)">
+G = \begin{bmatrix} 1 & e^{-1} \\ e^{-1} & 1 \end{bmatrix} @@ corner determinants 1 and 1 − e⁻² (31e5)
+y = (10,\ 14):\ c \approx (5.61,\ 11.94) @@ G is undoable
+\htmlClass{new}{s(\tfrac12) \approx 17.55\,e^{-1/4} \approx 13.7} @@ and s heads to 0 far away
+  </pre>
+  <p data-pid="e64954">Scattered-readings technique: <b>readings at scattered places can be filled in by an average weighted by a power of one over the distance, which passes through every reading but stays between the least and the greatest, or by a sum of bumps centred on the readings, whose heights solve one grid equation; for the bump e^(−r²) that grid is positive definite for any different places, so the heights always exist.</b> That last fact is held in trust here; for two places it is 31e5’s corner test.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·math4.8.1</span><span class="ph understand">understand</span>How do a distance-weighted average and a sum of bumps each fill in scattered readings, and what does each do near and far from the readings?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31math49">
+  <h2 class="sthead"><span class="stno">31math49</span>Moves to Watch Out For</h2>
+  <p data-pid="8b8e72">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a new reading: rebuild the polynomial}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but the divided-difference triangle adds one row and one term (31math41)
+f[x, x] = \tfrac{0}{0}, \text{ so no slope can enter}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the chord’s limit is f′(x): list the point twice (31math42)
+\text{the bent strip never overshoots}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a step in the readings sets the strip rippling below the flat part (31math43)
+\text{local slopes give a curve with no jump in bend}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only the slopes agree at the points; the bends jump (31math44)
+\text{weights need not be divided out}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; without dividing by the blended weight the curve leaves the circle (31math45)
+\text{patch} = \text{bottom-top blend} + \text{side blend}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the corner lines are then counted twice: subtract the corner blend (31math47)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·math4.9.1</span><span class="ph understand">understand</span>Which move above adds two edge blends without taking anything away, and what goes wrong along the edges?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">31·math4.10.1</span><span class="tagq">do</span>Choose four readings at uneven inputs, build their triangle of divided differences and the polynomial, then read one value by the triangle of blends and check that the two agree.</div>
+  <div class="chq"><span class="chid">31·math4.10.2</span><span class="tagq">make</span>Make up five readings that are flat, then rise, then flat, and compare the bent strip through them with the curve from locally chosen slopes, piece by piece.</div>
+  <div class="chq"><span class="chid">31·math4.10.3</span><span class="tagq">converse</span>The bent strip has the least total bend among curves through the points. Decide whether a curve through the points with that least total bend must be the bent strip, and give a reason.</div>
+  <div class="chq"><span class="chid">31·math4.10.4</span><span class="tagq">edge</span>Say what the triangle of divided differences does as two inputs come closer and closer, and what happens to the polynomial when they meet.</div>
+  <div class="chq"><span class="chid">31·math4.10.5</span><span class="tagq">open</span>Readings scattered in space can be filled in many ways. Say what you would want of a fill for a map of heights that a fill weighted by distance does not give, and how you would test a choice.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r31math3.html">← 31·math3 · how do you certify that something is never negative?</a><a href="r31math5.html">31·math5 · how fast can polynomials catch a function? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="d86776">The triangle is a table of <b>divided differences</b>, and the polynomial read from its top edge is <b>Newton’s form of the interpolating polynomial</b>; the triangle of blends is <b>Neville’s algorithm</b>, closely related to <b>Aitken’s scheme</b>. Matching slopes by listing points more than once is <b>Hermite interpolation</b>, and the cubic from two values and two slopes is the <b>cubic Hermite spline</b>. The bent strip is the <b>natural cubic spline</b>, its bends the <b>moments</b>, its chain a <b>tridiagonal system</b> solved by the <b>tridiagonal matrix algorithm</b> (the <b>Thomas algorithm</b>), and its least ∫ g″² the <b>minimum curvature property</b> of splines. Slopes from weighted chords give the <b>Akima spline</b>; such curves are <b>shape-preserving</b> or <b>local</b> interpolants. The bell blend is the <b>uniform cubic B-spline</b>, its bell the <b>B-spline basis function</b>; with weights it is a <b>rational B-spline</b>, and on uneven knots a <b>NURBS</b> (non-uniform rational B-spline). The blend of two steering points from 13comp2 is <b>de Casteljau’s algorithm</b> for <b>Bézier curves</b>. The grid blend is <b>bilinear interpolation</b>, the sixteen-number version <b>bicubic interpolation</b>, and the four-sided patch a <b>Coons patch</b>. The distance-weighted average is <b>inverse distance weighting</b> (<b>Shepard’s method</b>), and the sum of bumps <b>radial basis function interpolation</b>, here with a <b>Gaussian</b> bump.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="05bbfa">Isaac Newton set out interpolation by divided differences, in the Principia of 1687 and in notes from the 1670s. Alexander Aitken (1932) and Eric Neville (1934) gave the triangles of values. Charles Hermite matched slopes as well as values in 1878. Isaac Schoenberg named and studied splines in 1946, and J. C. Holladay proved their least-bending property in 1957. Hiroshi Akima published his slopes in 1970. Paul de Casteljau at Citroën and Pierre Bézier at Renault built curves from steering points around 1959 to 1962; Carl de Boor and Maurice Cox gave the B-spline recursion in 1972, and Ken Versprille described NURBS in 1975. Steven Coons published his patch in 1967, Donald Shepard his weighted average in 1968, and Rolland Hardy fitted heights by sums of bumps in 1971.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>31·econ6 · How Much Risk Is in a Share, and Is It Paid For?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r31econ5.html">← 31·econ5 can a contract make someone try hard when you cannot watch?</a><a href="r31elec.html">next: 31·elec how do you pull a pattern out of noisy records? →</a></p>
+  <div class="tags"><span class="tag vcls">accounting and finance</span><span class="tag econ">31·econ6 · economics</span></div>
+  <h1>How Much Risk Is in a Share, and Is It Paid For?</h1>
+  <p data-pid="718039">How much risk is in a share, and is it paid for? 30econ7 mixed two investments and found that independent wobbles partly cancel, and 31econ3 found that wobbles shared by all do not cancel however many are held. This page fits each share’s return against the market’s, so that the slope measures the shared part. It reads the fair return off one line, scores a manager against that line and sizes the manager’s bets, takes the borrowing out of a firm’s slope and puts another firm’s back in, tests whether the slope is paid at all, measures risk by falls below a floor, blends the market’s guess of returns with one’s own view, and chooses and tests a hedge.</p>
+  <p class="gesture" data-pid="1624d2">Split each return into the part that moves with the market and the part that is its own. The own parts cancel in a large mix; the shared part does not, and only it can be paid for. Almost every number on this page is the slope or the miss of a fitted line: read which line, fitted on what, before trusting it.</p>
+</header>
+
+<section class="class step" data-step="31econ61">
+  <h2 class="sthead"><span class="stno">31econ61</span>The Share’s Line Against the Market</h2>
+  <p data-pid="9bbe67">Joy holds shares in a bakery chain. Over five months she sets its return beside the return of the whole market, in percent, and fits the best line of the share on the market (13stat2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s five months">
+\text{market: } -2,\ 0,\ 1,\ 3,\ 3 @@ mean 1
+\text{bakery: } -3.5,\ 1.5,\ -2,\ 5,\ 4 @@ mean 1
+S_{xy} = 27,\ \ S_{xx} = 18 @@ 
+\htmlClass{new}{\beta = 1.5,\ \ \alpha = 1 - 1.5 = -0.5} @@ slope and start
+  </pre>
+  <p data-pid="2fcf80">From here on, a share’s <i>market slope</i> β is the slope of its return on the market’s, and its <i>own wobble</i> is the miss from that line. The misses here are 0, 2, −3, 1, 0, with total square 14, so the own wobble’s spread is about 14/3 (31stat2).</p>
+  <p data-pid="31e4e4">If every share’s own wobble is independent of every other’s, two shares move together only through the market: their co-spread is β times β times the market’s spread. For n shares that needs n slopes, n own spreads and the market’s spread, instead of a whole table.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a hundred shares">
+\text{Cov}(i, j) = \beta_i \beta_j \sigma_m^2 @@ i different from j
+\text{Var}(i) = \beta_i^2 \sigma_m^2 + \sigma_{e,i}^2 @@ 
+\htmlClass{new}{201 \text{ numbers, not } 5050} @@ 
+  </pre>
+  <p data-pid="78e7c5">Market-slope technique: <b>fit each share’s return on the market’s return; the slope is its market slope, the start its α, and the misses its own wobble; if own wobbles are independent, every co-spread is the two slopes times the market’s spread.</b> The last step is an assumption, and shares in one trade often break it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·econ6.1.1</span><span class="ph understand">understand</span>How does fitting a share’s return on the market’s split its risk into two parts, and what assumption lets the slopes alone give every co-spread?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31econ62">
+  <h2 class="sthead"><span class="stno">31econ62</span>Only the Risk That Cannot Be Spread Is Paid</h2>
+  <p data-pid="c8a004">Spread money over many shares, and their own wobbles, independent, shrink in the mix like one over the count (30g3, 31econ3). The market part stays. So a holder of a wide mix cares how much a share adds to the mix’s spread, and that is its co-spread with the mix.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a little more of one share">
+\tfrac{d}{dx}\text{Var}(m + x\,i) \Big|_{x = 0} = 2\,\text{Cov}(i, m) @@ spread added (30g2)
+\text{return added: } E r_i - r_f @@ paid for by borrowing at the safe rate
+\tfrac{E r_i - r_f}{\text{Cov}(i, m)}\ \text{the same for every share} @@ or money moves
+\htmlClass{new}{E r_i = r_f + \beta_i\,(E r_m - r_f)} @@ the market itself has β = 1
+  </pre>
+  <p data-pid="369817">If the extra return per unit of spread added differed between two shares, every holder would move money from one to the other until it did not. So with a safe rate of 3% and a market that pays 8%, Joy’s bakery, with β = 1.5, should pay 3 + 1.5 × 5 = 10.5%.</p>
+  <p data-pid="cabe16">From here on, the <i>pricing line</i> sets fair return against market slope. Pricing-line technique: <b>when everyone holds wide mixes, a share’s own wobble is not paid for, and its fair return is the safe rate plus its market slope times the market’s extra return over the safe rate.</b> It rests on holders who agree on chances and can borrow at the safe rate; whether it fits is tested in 31econ65.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·econ6.2.1</span><span class="ph understand">understand</span>Why is only the part of a share’s risk that moves with the market paid for, and how does that give a straight line between fair return and market slope?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31econ63">
+  <h2 class="sthead"><span class="stno">31econ63</span>Scoring a Manager Off the Line</h2>
+  <p data-pid="241ec9">Sarah compares two funds over the same years. Returns are counted above the safe rate. The market’s extra return was 5 with width 10.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two funds">
+\text{A: extra } 6,\ \text{width } 12,\ \beta = 1.2 @@ 
+\text{B: extra } 4,\ \text{width } 6,\ \beta = 0.5 @@ 
+\text{per width: A } 0.50,\ \text{B } 0.67,\ \text{market } 0.50 @@ 
+\text{per } \beta:\ \text{A } 5,\ \text{B } 8,\ \text{market } 5 @@ 
+\htmlClass{new}{\text{above the line: A } 0,\ \text{B } 4 - 2.5 = 1.5} @@ 
+  </pre>
+  <p data-pid="33a3ad">Extra per width suits a fund that is all a person holds; extra per β suits one fund among many; the gap above the pricing line, α, is the manager’s own addition. B’s own wobble has spread 36 − 0.25 × 100 = 11, so its α per width of own wobble is 1.5/3.3 = 0.45.</p>
+  <p data-pid="18ef54">The same ratio sizes a manager’s bets. Each pick’s own wobble is risk taken for its α, so each pick is weighted by its α over its own spread. A pick with α 2 and own spread 100 gets weight 0.02; one with α 1 and own spread 25 gets 0.04, twice as much.</p>
+  <p data-pid="a69867">Scoring technique: <b>score a fund by its extra return per width when it is held alone, per market slope when it is one of many, and by its α, the gap above the pricing line, per width of own wobble for the manager’s skill; and weight each active pick by its α over its own spread, which makes the squared ratios of the picks add.</b> Every α is a fitted number with a width, and 30econ4 warned that among many funds some score well by luck.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·econ6.3.1</span><span class="ph understand">understand</span>Which score suits a fund held alone, which suits one fund among many, and how does a manager’s gap above the pricing line size the active bets?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31econ64">
+  <h2 class="sthead"><span class="stno">31econ64</span>A Market Slope Without the Borrowing</h2>
+  <p data-pid="9558cd">Claire is valuing a firm whose shares do not trade. She borrows the market slope of a similar firm that trades. But borrowing makes owners’ returns swing harder: the same business, partly funded by loans, leaves the owners a smaller stake that carries all the swings.</p>
+  <pre class="lines" data-k="ember" data-label="this page: strip, then refit">
+\beta_L = \beta_U\big(1 + (1 - t)\tfrac{B}{E}\big) @@ B: borrowed, E: owners’ value, t: tax
+\text{similar firm: } \beta_U = \tfrac{1.2}{1 + 0.75 \cdot 0.5} = 0.873 @@ 
+\text{Claire’s firm, } \tfrac BE = 1:\ 0.873 \cdot 1.75 = 1.53 @@ 
+\htmlClass{new}{\text{fair return} = 3 + 1.53 \cdot 5 = 10.6\%} @@ the pricing line
+  </pre>
+  <p data-pid="6e7d74">The formula takes the loans as safe and the tax saving on interest as lasting. An owner who holds nothing else bears the own wobble too; for that owner the slope is divided by the correlation with the market, which gives the share’s width over the market’s. Valuers often add further amounts for small size or one-firm risk, built up on top of the line.</p>
+  <p data-pid="43fcd6">Unborrowing technique: <b>to use another firm’s market slope, divide it by one plus one less the tax rate times that firm’s borrowing over owners’ value, then multiply by the same expression for your own firm; read the fair return off the pricing line.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·econ6.4.1</span><span class="ph understand">understand</span>Why does borrowing raise the market slope of the owners’ shares, and how is a similar firm’s slope moved to a firm that borrows a different amount?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31econ65">
+  <h2 class="sthead"><span class="stno">31econ65</span>Is the Market Slope Paid? Two Passes</h2>
+  <p data-pid="624b24">The pricing line says shares with higher market slopes earn more on average. Randy tests it on three shares. First pass: fit each share’s market slope from its own past months. Second pass: each month, fit that month’s returns across the shares on their slopes, and keep the slope of that fit.</p>
+  <pre class="lines" data-k="ember" data-label="this page: slopes 0.5, 1.0, 1.5">
+\text{month 1: } 1.4,\ 1.8,\ 2.2\ \Rightarrow 0.8 @@ returns, then slope
+\text{month 2: } 2.1,\ 2.0,\ 1.9\ \Rightarrow -0.2 @@ 
+\text{month 3: } 0.7,\ 1.0,\ 1.3\ \Rightarrow 0.6 @@ 
+\text{mean } 0.4,\ \text{spread } 0.28,\ \text{width } \tfrac{0.53}{\sqrt3} = 0.31 @@ 30q2, 30q1
+\htmlClass{new}{\tfrac{0.4}{0.31} = 1.3} @@ too few months to tell
+  </pre>
+  <p data-pid="fc1c3f">Each month’s slope is the reward that month for one unit of market slope. Their average is the estimate, and their own month-to-month wobble gives its width, so shares that move together in one month do not make the answer look surer than it is. The first-pass slopes carry errors, which pull the second-pass slopes toward 0; grouping shares into mixes sorted by slope reduces the errors.</p>
+  <p data-pid="405665">Two-pass technique: <b>fit each share’s market slope over time; then, period by period, fit the returns across shares on those slopes; report the average of the period slopes as the reward for market slope, with width the spread of the period slopes over the root of their number.</b> Further columns, such as firm size, go into the second pass in the same way (31stat1).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·econ6.5.1</span><span class="ph understand">understand</span>How do two passes of fitted lines test whether market slope is rewarded, and why is the width taken from the period-by-period slopes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31econ66">
+  <h2 class="sthead"><span class="stno">31econ66</span>Falls Below a Floor</h2>
+  <p data-pid="245534">Mike cares about falling below a floor more than about swings above it. 30econ68 found the chance of reaching a need as Φ of the average less the need over the width. Fall below a floor of 0: fund A has average 8 and width 10, fund B average 6 and width 5.</p>
+  <pre class="lines" data-k="ember" data-label="this page: average less floor, over width">
+\text{A: } \tfrac{8}{10} = 0.8,\ \ \Phi(-0.8) = 0.21 @@ 
+\text{B: } \tfrac{6}{5} = 1.2,\ \ \Phi(-1.2) = 0.12 @@ B is safer, by the bell
+  </pre>
+  <p data-pid="c17079">Without the bell, measure only the shortfalls. Mike’s monthly returns are 4, −2, 3, −4, 5, 0, average 1. Count only the months below 0, square their shortfalls, average over all months and take the root. And follow the value from its highest point to its lowest after it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s six months">
+\text{down width} = \sqrt{\tfrac{2^2 + 4^2}{6}} = 1.83 @@ 
+\tfrac{1}{1.83} = 0.55 \ \text{against}\ \tfrac{1}{3.27} = 0.31 @@ down width against full width
+100,\ 104,\ 101.9,\ 105.0,\ 100.8,\ 105.8 @@ value after each month
+\htmlClass{new}{\text{worst fall} = \tfrac{105.0 - 100.8}{105.0} = 4.0\%} @@ 
+  </pre>
+  <p data-pid="8535bf">Floor technique: <b>rank holdings by how they fall short: by average less floor over width when returns are bell-shaped, by average over the root mean square of shortfalls below a target, by the yearly return over the worst fall from a peak, or by a market slope fitted on falling months only.</b> Each answers a different fear, and the worst fall over a short record is a sample of one (15econ97).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·econ6.6.1</span><span class="ph understand">understand</span>How do measures that count only shortfalls differ from the full width, and what fear does each one answer?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31econ67">
+  <h2 class="sthead"><span class="stno">31econ67</span>Blending the Market’s Guess With Your Own</h2>
+  <p data-pid="1ffb75">Evita runs a fund of two kinds of holding. She does not trust her own forecasts of their returns, so she starts from the returns that would make the market’s own weights the best mix. A mix w with grid of co-spreads Σ is best for a holder who trades average against δ/2 times spread when the slope in w is 0, so the returns that fit the market weights are δ Σ w.</p>
+  <pre class="lines" data-k="ember" data-label="this page: market weights 0.6, 0.4">
+\Sigma = \begin{pmatrix} 0.04 & 0.01 \\ 0.01 & 0.09 \end{pmatrix} @@ 
+\Sigma w = (0.028,\ 0.042) @@ 
+\htmlClass{new}{\pi = 2.5\,\Sigma w = (7\%,\ 10.5\%)} @@ the market’s guess
+  </pre>
+  <p data-pid="4b72d5">Evita’s view: the first kind will return 9%, with the same spread of doubt as the market’s guess, 0.002. 30u3 blends two bell-shaped guesses by weighting each by one over its spread. The second kind moves too, by its co-spread of doubt over the first’s total doubt, times the surprise, as a fitted slope would.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the blend">
+\text{first: } 7 + \tfrac{0.002}{0.004}(9 - 7) = 8\% @@ equal doubt, halfway
+\htmlClass{new}{\text{second: } 10.5 + \tfrac{0.0005}{0.004}(9 - 7) = 10.75\%} @@ doubt co-spread 0.05 × 0.01
+  </pre>
+  <p data-pid="54870a">Blending technique: <b>back out the returns that make the market’s weights the best mix, δ times the grid of co-spreads times the weights; blend them with your views by weighting each by one over its spread of doubt, and move every other return by its co-spread of doubt with the view over the view’s total doubt, times the surprise; then find the best mix for the blended returns.</b> Undoing the grid (27d3) solves for the mix; with no views, the market weights come back.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·econ6.7.1</span><span class="ph understand">understand</span>Why start from the returns that the market’s own weights imply, and how are one’s own views blended in by their doubt?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31econ68">
+  <h2 class="sthead"><span class="stno">31econ68</span>How Many Futures to Hold</h2>
+  <p data-pid="b98df4">Jean runs an air freight line that must buy jet fuel each month. No futures trade on jet fuel, so she sells short futures on heating oil, whose price moves with it. Monthly changes: jet fuel width 0.04, heating oil width 0.05, correlation 0.9.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the hedge for each unit of fuel">
+\text{Var}(S - hF) = \sigma_S^2 - 2h\rho\sigma_S\sigma_F + h^2\sigma_F^2 @@ 30g2
+h = \tfrac{\rho\,\sigma_S}{\sigma_F} = \tfrac{0.9 \cdot 0.04}{0.05} = 0.72 @@ slope 0
+\text{left: } \sigma_S\sqrt{1 - \rho^2} = 0.017 @@ from 0.04
+\htmlClass{new}{0.72 \cdot \tfrac{1\,000\,000}{42\,000} = 17 \text{ contracts}} @@ a million gallons
+  </pre>
+  <p data-pid="13ecc4">The best number is the slope of the line of fuel changes on futures changes (13stat2), and what is left is the miss from that line: the risk that the two prices drift apart. It shrinks only as the correlation nears 1.</p>
+  <p data-pid="7dd52f">Hedge-ratio technique: <b>hold the slope of the hedged price’s changes on the hedging price’s changes, the correlation times the ratio of their widths, in hedges for each unit; the width left is the hedged width times the root of one less the squared correlation, the risk that the two prices part.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·econ6.8.1</span><span class="ph understand">understand</span>Why is the best number of hedges a fitted slope, and what risk is left however well it is chosen?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31econ69">
+  <h2 class="sthead"><span class="stno">31econ69</span>Is the Hedge Close Enough?</h2>
+  <p data-pid="6c3119">Jean’s accounts may show a hedge as one with the fuel it covers only if the hedge has worked closely. The test divides the change in the hedge’s value by the change in the covered item’s value.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three quarters">
+\text{fuel } -100,\ \text{hedge } +90:\ 0.90 @@ passes
+\text{fuel } -100,\ \text{hedge } +130:\ 1.30 @@ fails
+\htmlClass{new}{\text{fuel } -2,\ \text{hedge } +3:\ 1.50} @@ fails, though both are tiny
+  </pre>
+  <p data-pid="6b1954">Small changes make the ratio jump, so the test is often run as a fitted line instead: the slope of hedge changes on item changes over many periods must lie between −0.8 and −1.25, with a high share of spread explained (31n1).</p>
+  <p data-pid="e8536f">Close-enough technique: <b>divide the change in the hedge by the change in what it covers and accept the hedge when the ratio, ignoring sign, lies between 0.8 and 1.25; with small changes, fit the line of one on the other over many periods and test its slope and its share of spread explained.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·econ6.9.1</span><span class="ph understand">understand</span>How does the ratio test judge a hedge, why does it fail for small changes, and how does a fitted line repair it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31econ610">
+  <h2 class="sthead"><span class="stno">31econ610</span>Moves to Watch Out For</h2>
+  <p data-pid="e9b3d2">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a share that swings more must pay more}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; own wobble cancels in a mix; only the market slope is paid (31econ62)
+\text{highest return per width} = \text{best manager}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; for one fund among many, use the gap above the line (31econ63)
+\text{use a similar firm’s slope as it is}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; take its borrowing out and put yours in (31econ64)
+\text{pool every month, then fit once}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; fit each period apart and use the spread of their slopes (31econ65)
+\text{hedge one for one}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the best number is the fitted slope (31econ68)
+\text{the ratio failed, so the hedge failed}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; with tiny changes the ratio jumps; fit the line (31econ69)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·econ6.10.1</span><span class="ph understand">understand</span>Which move above expects a share’s whole swing to be paid for, and which part of the swing does a holder of a wide mix bear?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">31·econ6.11.1</span><span class="tagq">do</span>Fit a share’s returns on a market’s over several periods, and read its market slope, its α and the spread of its own wobble.</div>
+  <div class="chq"><span class="chid">31·econ6.11.2</span><span class="tagq">make</span>Make two funds that rank one way by extra return per width and the other way by extra return per market slope, and say who should prefer each.</div>
+  <div class="chq"><span class="chid">31·econ6.11.3</span><span class="tagq">converse</span>If the pricing line holds, every share’s gap above the line vanishes. Decide whether a set of shares with no gap above the line of some mix proves that the mix is the whole market, and give a reason.</div>
+  <div class="chq"><span class="chid">31·econ6.11.4</span><span class="tagq">edge</span>Let the correlation between a hedged price and a hedging price fall away to nothing. Say what happens to the best number of hedges and to the risk left.</div>
+  <div class="chq"><span class="chid">31·econ6.11.5</span><span class="tagq">open</span>Whether market slope alone explains average returns is still argued, and other columns have been proposed. Say how you would add a column to the second pass, and what result would convince you it matters.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r31econ5.html">← 31·econ5 · can a contract make someone try hard when you cannot watch?</a><a href="r31elec.html">31·elec · how do you pull a pattern out of noisy records? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="541ed7">The line of a share on the market is the <b>characteristic line</b> of the <b>single-index model</b> or <b>market model</b>; the market slope is <b>beta</b>, the start <b>alpha</b>, and own wobble <b>idiosyncratic</b> or <b>diversifiable risk</b>, as against <b>systematic risk</b>. The pricing line is the <b>security market line</b> of the <b>capital asset pricing model</b>, CAPM. Extra per width is the <b>Sharpe ratio</b>, extra per beta the <b>Treynor ratio</b>, the gap above the line <b>Jensen’s alpha</b>, and alpha per width of own wobble the <b>appraisal ratio</b> or <b>information ratio</b>; weighting picks by alpha over own spread is the <b>Treynor-Black model</b>. Unborrowing is <b>unlevering</b> by <b>Hamada’s equation</b>, the slope over correlation is <b>total beta</b>, and the added amounts a <b>build-up method</b> for the <b>cost of equity</b>. The two passes are <b>Fama-MacBeth regression</b>. Average less floor over width is <b>Roy’s safety-first criterion</b>; the down width is <b>downside deviation</b> from <b>semi-variance</b>, average over it the <b>Sortino ratio</b>, the worst fall the <b>maximum drawdown</b>, return over it the <b>Calmar</b> or <b>Sterling ratio</b>, and the slope on falling months <b>downside beta</b>. Blending is the <b>Black-Litterman model</b>, its first step <b>reverse optimization</b> to <b>implied returns</b>. The best number of hedges is the <b>minimum-variance hedge ratio</b>, the risk left <b>basis risk</b>, hedging with a related good <b>cross-hedging</b>, and the ratio test the <b>80-125 rule</b> or <b>dollar-offset</b> test of <b>hedge effectiveness</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="828b33">Andrew Roy set out safety first in 1952, the year Harry Markowitz published his mixes. William Sharpe gave the single-index model in 1963 and CAPM in 1964, with John Lintner and Jan Mossin at about the same time and Jack Treynor before them. Sharpe proposed his ratio in 1966, Treynor his in 1965, and Michael Jensen his alpha in 1968; Treynor and Fischer Black proposed sizing picks in 1973. Robert Hamada published his equation in 1972. Eugene Fama and James MacBeth ran the two passes in 1973. Frank Sortino developed his ratio in the 1980s, and Terry Young named the Calmar ratio in 1991. Fischer Black and Robert Litterman published their blend in 1990 and 1992. Leland Johnson in 1960 and Jerome Stein in 1961 gave the hedge ratio; the ratio test of hedges came with accounting rules of the 1990s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

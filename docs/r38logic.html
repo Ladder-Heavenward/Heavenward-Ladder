@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>38·logic · Which Theories Can a Machine Decide?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r38chem4.html">← 38·chem4 where does colour come from when there is no dye?</a><a href="r38logic2.html">next: 38·logic2 can a game decide what is true? →</a></p>
+  <div class="tags"><span class="tag vcls">computability and limits</span><span class="tag logic">38·logic · logic</span></div>
+  <h1>Which Theories Can a Machine Decide?</h1>
+  <p data-pid="af8984">Which theories can a machine decide? Rung 38 found that no recipe settles every truth of arithmetic (38k3). Yet some collections of statements can be settled, every statement of them, by a recipe that always stops. This page clears every and some out of statements about order and about adding, settles a family of statements by searching small worlds, tests rules about tables by adding the rows they force, meets an identity of plus, times and powers that the school rules cannot reach, compares three ways of writing down the plane, and asks which axiom a result truly needs.</p>
+  <p class="gesture" data-pid="d5f574">A statement with no every and no some, and no free placeholders, is worked out by 1e’s tables. So a theory is decided when each every and some can be traded for something with none, or when a search over small worlds must stop. Where neither works, the next question is how strong an axiom the result needs, and that is found by proving the axiom back from the result.</p>
+</header>
+
+<section class="class step" data-step="38logic1">
+  <h2 class="sthead"><span class="stno">38logic1</span>Clearing Out Every and Some</h2>
+  <p data-pid="a9a25a">Sarah plans a day by moments on a time line, ordered only by “before”. Between any two different moments there is another, and there is no first moment and no last. She asks: is there a moment after the bell and before lunch? With the bell at x₁ and lunch at x₂, that is a some, and it says no more than that the bell comes before lunch.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a some cleared">
+\exists x_0\,(x_1 < x_0 \land x_0 < x_2) @@ a moment between
+\iff x_1 < x_2 @@ dense: the gap is never empty (38f1)
+\exists x_0\,(x_1 < x_0) \iff x_1 = x_1 @@ no last moment
+\forall x_1\,\exists x_0\,(x_1 < x_0) \iff \forall x_1\,(x_1 = x_1) @@ the inner some cleared first
+\htmlClass{new}{\iff \lnot\exists x_1\,\lnot(x_1 = x_1) \iff \top} @@ cleared again: true
+  </pre>
+  <p data-pid="071d09">The general step clears one some whose body has no every or some inside. Write the body as an or of ands of marks and their denials (1e16), and pass the some through each or. Swap each denial: ¬(s < t) becomes s = t or t < s. If some x = a stands in an and, put a for x. Otherwise the and says x is above each aᵢ and below each bⱼ, and in a dense order with no ends that holds for some x exactly when every aᵢ is below every bⱼ.</p>
+<div class="eqline c6" data-tex="\exists x\,\big(\textstyle\bigwedge_i a_i &lt; x \land \bigwedge_j x &lt; b_j\big) \iff \bigwedge_{i,j} a_i &lt; b_j"></div>
+  <p data-pid="a25354">From here on, a <i>theory</i> is the collection of statements reached from a collection of axioms, and a theory is <i>decided</i> when a recipe that always stops says of each statement whether it is in the theory (38b3). Clearing technique: <b>if every formula of the form “some x, with a body that has no every or some” can be traded, by a recipe, for a formula with no every or some that the theory reaches as the same, then every formula can be cleared from the inside out, and if the theory also settles each statement with no every or some, it is decided.</b></p>
+  <p data-pid="2625a5">For the dense orders with no ends, a statement has no names to compare, so clearing leaves only x = x and its denial: true or false, read off. This is 38f2’s one-shape technique again, with a recipe in place of a matching: it says each statement or its denial is reached, and clearing says which.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">38·logic.1.1</span><span class="ph understand">understand</span>What does it take to trade a some for a formula with no every or some, and why does doing so for every such formula decide a theory?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="38logic2">
+  <h2 class="sthead"><span class="stno">38logic2</span>Adding-Only Arithmetic</h2>
+  <p data-pid="34f0ba">Mike has stamps worth 3 and worth 5. Can every postage from 8 up be made from them? The question uses only adding and order on the whole numbers. Clearing it needs one new kind of mark: “5 divides”, since there is no formula without every or some that says “n is a multiple of 5” in adding and order alone.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s stamps">
+\exists a\,\exists b\,(3a + 5b = n) @@ some count of each
+\iff \exists a\,(3a \le n \land 5 \mid n - 3a) @@ b cleared: 5 divides
+\iff \textstyle\bigvee_{k=0}^{4}\,(3k \le n \land 5 \mid n - 3k) @@ a cleared: one period of 5 tried
+n = 7:\ \text{no } k \text{ works} @@ 7, 4 and 1 are no multiples of 5
+\htmlClass{new}{n \ge 8:\ \text{some } k \text{ works}} @@ one k for each remainder by 5
+  </pre>
+  <p data-pid="1f6532">If a works, so does the remainder of a on division by 5: a smaller a keeps 3a at most n, and the same remainder keeps 5 dividing. That is the move in general: a some over x, with x bounded below by some terms and held to remainders by “k divides” marks, is tried only at the finitely many places past each bound that one period of the remainders allows.</p>
+  <p data-pid="8a210a">Adding-only technique: <b>in the whole numbers with 0, 1, adding and order, with a mark “k divides” added for each k, every formula can be cleared of every and some by trying each some at finitely many places past its bounds; so the adding-only theory of the whole numbers is decided.</b> Add multiplying and the recipe is gone: no recipe settles the truths of arithmetic (38k3).</p>
+  <p data-pid="3456bd">A second road runs through 12comp5’s machines with no memory. Write numbers in twos, low digit first, and read three numbers side by side. A machine with two states, carry and no carry, checks that the third is the sum of the first two. And, or and not keep machines finite, and so does some, by letting the machine guess a row and then tracking the set of states it might be in. A statement becomes a machine, and whether it accepts is settled by searching its states.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">38·logic.2.1</span><span class="ph understand">understand</span>Why does clearing a some over the whole numbers need marks for divisibility, and why can the some be tried at only finitely many places?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="38logic3">
+  <h2 class="sthead"><span class="stno">38logic3</span>A World Small Enough to Search</h2>
+  <p data-pid="9bc649">Joy writes rules for her pets: there is a pet that every pet follows, and a pet that no pet chases. She asks whether the rules can all hold at once. They are somes first, then everys, with no function marks. If some world makes them true, keep only the two pets the somes name. The everys held for every pet, so they still hold among those two.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s rules">
+\exists x\,\exists y\,\forall z\,\varphi(x, y, z) @@ somes, then everys
+M \models \ldots:\ \text{witnesses } u, v @@ the pets the somes name
+M_0 = \{u, v\},\ \text{relations as in } M @@ the part they make
+\forall z \text{ over } M_0:\ \text{fewer cases} @@ an every survives on a part
+\htmlClass{new}{\text{at most two members to try}} @@ a search settles it
+  </pre>
+  <p data-pid="9752f0">From here on, a family of statements has <i>small worlds</i> when each of its statements that has a world has a finite one. Small-world technique: <b>if a family has small worlds, then whether a statement of it has a world is decided: list the proofs of its denial (38b3) and the finite worlds side by side, and one of the two searches must stop; and when a bound on the size can be read from the statement, the search of worlds alone suffices.</b></p>
+  <p data-pid="e81483">Why one search stops: if the statement has no world, its denial is true in every world and so is reached (38d3); if it has a world, it has a finite one. Somes first, then everys, with no function marks, gives a bound: the number of somes, or 1 if there are none.</p>
+  <pre class="lines" data-k="ember" data-label="where small worlds fail">
+\forall x\,\exists y\,(x < y) @@ every member has one above
+\forall x\,\lnot(x < x),\ \ < \text{ passes on} @@ no loops
+\htmlClass{new}{\text{every world is endless}} @@ an every before a some needs a chooser (38a6)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">38·logic.3.1</span><span class="ph understand">understand</span>Why does a family whose statements, when they have worlds, have finite ones get a deciding recipe, and what goes wrong once an every stands before a some?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="38logic4">
+  <h2 class="sthead"><span class="stno">38logic4</span>Rows Forced Into a Table</h2>
+  <p data-pid="0361be">Terry keeps a library table with three columns: book, shelf, room. Two rules hold: a book stands on one shelf, and a shelf stands in one room. Does it follow that a book is in one room? Write two rows for the same book with values not yet known, and let the rules force what they must.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s table">
+(b, s_1, r_1),\ (b, s_2, r_2) @@ one book, two rows
+s_1 = s_2 @@ one shelf per book: merge
+(b, s_1, r_1),\ (b, s_1, r_2) @@ 
+r_1 = r_2 @@ one room per shelf: merge
+\htmlClass{new}{\text{one room per book follows}} @@ the rows now agree on room
+  </pre>
+  <p data-pid="e93f03">Some rules add rows instead. In a table of loans, “every borrower holds a card at some branch” is an every with a some inside: a loan to p with no card for p forces a new row, a card for p at a branch not yet known. From here on, a <i>merge rule</i> forces two values to be one, and an <i>add rule</i> forces a row, with new values for its somes.</p>
+  <p data-pid="7706e9">Forced-row technique: <b>to test whether a rule follows from merge rules and add rules, write the rule’s if-part as rows of unknown values; then keep merging what the merge rules force and adding what the add rules force, until nothing changes; the rule follows exactly when its then-part is found in the finished table.</b> The finished table is a world of the rules made of names, as in 38d3, and it fits into every world of them.</p>
+  <p data-pid="9a9b3c">If an add rule’s new values feed another add rule that feeds it back, the table may grow for ever. With merge rules alone, or add rules that never feed themselves, nothing new is invented past a point, and the test always stops.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">38·logic.4.1</span><span class="ph understand">understand</span>How does adding forced rows and merging forced values test whether a rule about a table follows from others, and when might the test never stop?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="38logic5">
+  <h2 class="sthead"><span class="stno">38logic5</span>Rules for Plus, Times and Powers</h2>
+  <p data-pid="b9a3ca">Randy writes a program that rewrites sums, products and powers of positive whole numbers using only the rules taught at school: adding and multiplying swap and regroup, times spreads over plus, times 1 changes nothing, and powers obey the power rules (4g12, 4g13). Can it reach every identity true for every choice of positive whole numbers?</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>kind</th><th>the rules</th></tr>
+    <tr><th>plus</th><td>x + y = y + x, (x + y) + z = x + (y + z)</td></tr>
+    <tr><th>times</th><td>x · 1 = x, x y = y x, (x y) z = x (y z)</td></tr>
+    <tr><th>spread</th><td>x (y + z) = x y + x z</td></tr>
+    <tr><th>powers</th><td>1ˣ = 1, x¹ = x, xʸ⁺ᶻ = xʸ xᶻ, (x y)ᶻ = xᶻ yᶻ, (xʸ)ᶻ = xʸᶻ</td></tr>
+  </table></div>
+  <p data-pid="8a3173">No. Here is an identity that is true and cannot be reached from the eleven. Name four expressions: P is 1 + x, Q is 1 + x + x², R is 1 + x³, S is 1 + x² + x⁴. Its proof passes through C = 1 − x + x², which has a minus, and the rules have no minus.</p>
+  <pre class="lines" data-k="ember" data-label="this page: an identity past the rules">
+(P^y + Q^y)^x (R^x + S^x)^y @@ the left side
+\quad = (P^x + Q^x)^y (R^y + S^y)^x\,? @@ the right side
+R = P\,C,\ \ S = Q\,C @@ multiply out: (1 + x)(1 − x + x²) = 1 + x³
+(R^x + S^x)^y = C^{xy}(P^x + Q^x)^y @@ the power rules
+\htmlClass{new}{\text{both} = C^{xy}(P^x + Q^x)^y (P^y + Q^y)^x} @@ true for every x, y
+  </pre>
+  <p data-pid="c4fd49">Missing-rule technique: <b>an identity true in the intended world may still not be reached from a list of rules; to show it is not, find a world where every rule holds and the identity fails, since what is reached holds in every world of the rules (38c2).</b> For these rules such a world exists, and adding finitely many more rules never closes the gap.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">38·logic.5.1</span><span class="ph understand">understand</span>How can an identity be true for every choice of positive whole numbers and still not be reached from a list of rules, and what shows that it is not reached?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="38logic6">
+  <h2 class="sthead"><span class="stno">38logic6</span>Three Ways to Write Down the Plane</h2>
+  <p data-pid="cb2df7">Evita writes the rules of the plane for a drawing program three ways. First, with points, lines, “between” and “same length”, plus a rule that a line has no holes, said of every set of points. Second, with a ruler and a protractor: exactly one line through two points, each line matched with the reals by distance, the turns at each point matched with the angles up to a full turn, and a rule for similar triangles. Third, with points only, “between” and “same length”, and the no-holes rule written once for each formula, as PA writes induction.</p>
+  <p data-pid="c96e6e">The first two speak of every set, or take the reals as given, so like PA₂ (38n2) each has one world up to matching: the plane of rung 18. The ruler and protractor make the second short, four rules, because the reals do the work. The third is first-order, so it has many worlds, and yet they all agree: its statements about points turn into statements about coordinates with plus, times and order, and those can be cleared.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a clearing over the line">
+\exists x\,(x^2 + b x + c = 0) @@ a circle meets a line
+\htmlClass{new}{\iff b^2 - 4c \ge 0} @@ the quadratic formula (8i4)
+  </pre>
+  <p data-pid="2edbcc">Plane-rules technique: <b>the same geometry written with rules that speak of every set, or that take the reals as given, has one world but no recipe for its truths; written in first-order marks with points only and a no-holes rule for each formula, it keeps many worlds that all agree, and a recipe that clears every and some over plus, times and order decides it.</b> The first-order way cannot say “a whole number of steps”; that is the price, and why it escapes 38k3.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">38·logic.6.1</span><span class="ph understand">understand</span>What does each way of writing down the plane gain and lose, and why can the first-order way be decided while arithmetic cannot?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="38logic7">
+  <h2 class="sthead"><span class="stno">38logic7</span>Which Axiom a Result Needs</h2>
+  <p data-pid="9f3156">Claire proves that every rising list of fractions with a bound has a limit (8c). Her proof uses the least upper bound. Is that much needed? Over a weak base, she proves the strong axiom back from the result. Then the result and the axiom are equal over the base, and nothing weaker proves the result.</p>
+  <p data-pid="624e25">From here on, the <i>weak base</i> is second-order arithmetic (38n1) with a set of numbers allowed only when a recipe that always stops settles its members, and induction only for the simplest formulas. The <i>outputs axiom</i> says: for every function from numbers to numbers, the set of its outputs exists.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the axiom back from the result">
+f \text{ one-to-one};\ q_n = \textstyle\sum_{i<n} 2^{-f(i)} @@ a rising list, bounded by 2
+q_n \to L @@ the result, used once
+n_k:\ \text{the first } n \text{ with } L - q_n < 2^{-k} @@ found by a recipe from L
+f(i) = k \text{ with } i \ge n_k \text{ adds } 2^{-k} @@ too much: the tail is smaller
+\htmlClass{new}{k \text{ an output} \iff k \in f(\{0, \ldots, n_k - 1\})} @@ a recipe settles it: the set exists
+  </pre>
+  <p data-pid="c65678">Axiom-back technique: <b>to find which axiom a result needs, prove the result from the axiom over a weak base, then prove the axiom from the result over the same base; the two are then equal over the base, and no axiom weaker than it proves the result.</b> Done for hundreds of results, the answer comes out as one of a few strengths again and again.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">38·logic.7.1</span><span class="ph understand">understand</span>How does proving an axiom back from a result show that the result needs that axiom, and why must both directions use the same weak base?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="38logic8">
+  <h2 class="sthead"><span class="stno">38logic8</span>Moves to Watch Out For</h2>
+  <p data-pid="be106f">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{every and some cleared, so the statement is true}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; what is left is atoms worked by 1e’s tables, and may be false (38logic1)
+\text{adding is decided, so arithmetic is}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; add multiplying and no recipe settles the truths (38logic2)
+\text{it has a world, so it has a small one}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; an every before a some can force an endless world (38logic3)
+\text{chasing a table always stops}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; add rules that feed each other can grow the table for ever (38logic4)
+\text{true for every whole number, so the rules reach it}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a world of the rules where it fails shows it is not reached (38logic5)
+\text{one world up to matching, so decided}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; one world bought with every-set rules comes with no recipe (38logic6)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">38·logic.8.1</span><span class="ph understand">understand</span>Which move above takes a theory that has only one world to be decided, and what in its rules stands in the way?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">38·logic.9.1</span><span class="tagq">do</span>Clear the some from a formula saying that a point lies strictly between two others and below a third, in a dense order with no ends, and say which atoms are left.</div>
+  <div class="chq"><span class="chid">38·logic.9.2</span><span class="tagq">make</span>Make a set of merge rules for a table of your own choosing, and test by forced rows whether a rule of your choosing follows.</div>
+  <div class="chq"><span class="chid">38·logic.9.3</span><span class="tagq">converse</span>A decided theory that reaches every statement or its denial is settled by listing proofs. Decide whether a theory that is decided must reach every statement or its denial, using the dense orders with ends allowed.</div>
+  <div class="chq"><span class="chid">38·logic.9.4</span><span class="tagq">edge</span>Find a family of statements, somes first and then everys, where the bound on world size is reached exactly, and say why a smaller world cannot do.</div>
+  <div class="chq"><span class="chid">38·logic.9.5</span><span class="tagq">open</span>For many small additions to adding-only arithmetic, such as one new function of the whole numbers, whether the larger theory stays decided is not known. Choose one such addition, and say what a clearing recipe would have to handle and where it might fail.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r38chem4.html">← 38·chem4 · where does colour come from when there is no dye?</a><a href="r38logic2.html">38·logic2 · can a game decide what is true? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="bb1db3">Clearing every and some is <b>quantifier elimination</b>; a theory decided by a recipe is a <b>decidable theory</b>, and the dense orders with no ends are <b>DLO</b>. Adding-only arithmetic is <b>Presburger arithmetic</b>; the “k divides” marks make the language of Presburger’s elimination, the machine route uses <b>finite automata</b> and <b>automatic structures</b>, and tracking the set of states is the <b>powerset construction</b>. Small worlds are the <b>finite model property</b>; somes then everys with no function marks is the <b>Bernays-Schönfinkel class</b>. Forced rows are <b>the chase</b>; merge rules are <b>equality-generating dependencies</b>, add rules <b>tuple-generating dependencies</b>, and one shelf per book a <b>functional dependency</b>. The school rules are <b>Tarski’s high school algebra problem</b>, and the identity is <b>Wilkie’s identity</b>. The three ways of writing the plane are <b>Hilbert’s axioms</b>, <b>Birkhoff’s axioms</b> and <b>Tarski’s axioms</b>; clearing over plus, times and order is quantifier elimination for <b>real closed fields</b>. Proving the axiom back is <b>reverse mathematics</b>; the weak base is <b>RCA₀</b>, the outputs axiom <b>arithmetical comprehension</b>, giving <b>ACA₀</b>, and the few strengths the <b>Big Five</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="3687e1">Mojżesz Presburger decided adding-only arithmetic in 1929; J. Richard Büchi gave the machine route about 1960. Paul Bernays and Moses Schönfinkel found the small-world family in 1928. The chase for table rules was set out by David Maier, Alberto Mendelzon and Yehoshua Sagiv in 1979, and by Catriel Beeri and Moshe Vardi in the early 1980s. Alfred Tarski asked about the school rules, and Alex Wilkie gave his identity in 1981; R. Gurevič showed in 1985 that no finite list of rules suffices. David Hilbert gave his axioms for geometry in 1899, George Birkhoff his four in 1932, and Tarski his first-order axioms and the deciding recipe for plus, times and order in work of 1926 to 1959, published on deciding in 1948 and 1951. Harvey Friedman began reverse mathematics in 1975, and Stephen Simpson set it out in his book of 1999.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

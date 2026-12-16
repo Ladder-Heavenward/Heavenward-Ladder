@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>31·crypt · Can You Tell a Picture Is Hiding Something?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r31comp8.html">← 31·comp8 how does a machine match one photo to another?</a><a href="r31econ3.html">next: 31·econ3 did the policy cause the change? →</a></p>
+  <div class="tags"><span class="tag vcls">steganography</span><span class="tag crypt">31·crypt · cryptography</span></div>
+  <h1>Can You Tell a Picture Is Hiding Something?</h1>
+  <p data-pid="01a36f">Can you tell a picture is hiding something? 4·crypt2 hid a message in ordinary words; a photo offers millions of greys, each of which can carry a bit with a change no eye can see. But a change no eye can see can still be counted. Hiding shifts the statistics of a picture, a sound or a stream of packets a little, and rung 30’s χ² test (30s4) and rung 31’s products (31a) are fine enough to notice. This page plants messages and marks with those measures, and finds them with the same measures: evened-out counts, a correlation with a keyed pattern, letter tallies, tags and gaps.</p>
+  <p class="gesture" data-pid="da28e7">Ask what the hiding does to a count, an average or a product, and compare that with what an untouched picture or stream gives. The hider’s answer is always to make the hidden part follow the same statistics as the cover.</p>
+</header>
+
+<section class="class step" data-step="31crypt1">
+  <h2 class="sthead"><span class="stno">31crypt1</span>Hiding in the Last Bit</h2>
+  <p data-pid="c5989b">Jean hides a message in a photo. Each grey is a whole number from 0 to 255, written in 8 bits. She replaces the last bit of each grey with one bit of her message, enciphered first so its bits look like fair coins. No grey moves by more than 1, which no eye can see.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four greys, message bits 1, 1, 0, 1">
+100, 101, 57, 58 @@ the photo
+\htmlClass{new}{101, 101, 56, 59} @@ each last bit set to the message
+  </pre>
+  <p data-pid="498a03">From here on, a <i>value pair</i> is two greys that differ only in the last bit, 2k and 2k + 1. Hiding never moves a dot out of its pair; it lands each used dot on either member with chance one half. So inside each pair the two counts are pulled toward their average. If a share q of the dots carry message bits:</p>
+  <pre class="lines" data-k="ember" data-label="this page: counts a and b of one value pair">
+a\prime = (1 - q)\,a + q\,\tfrac{a + b}{2} @@ used dots split evenly
+b\prime = (1 - q)\,b + q\,\tfrac{a + b}{2} @@ 
+\htmlClass{new}{a\prime - b\prime = (1 - q)(a - b)} @@ the gap shrinks
+  </pre>
+  <p data-pid="3f3bea">Evening technique: <b>last-bit hiding in a share q of the dots keeps every value pair’s total and shrinks the gap between its two counts by the factor 1 − q; hiding in every dot makes the two counts of every pair nearly equal.</b> An untouched photo has no reason for 100 and 101 to be equally common; a photo full of message has every reason.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·crypt.1.1</span><span class="ph understand">understand</span>What does last-bit hiding do to the counts of two greys that differ only in the last bit, and why does it never change their total?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31crypt2">
+  <h2 class="sthead"><span class="stno">31crypt2</span>A χ² Test on the Value Pairs</h2>
+  <p data-pid="9f36e2">Mike suspects a photo. He counts the greys in three value pairs, and asks whether the two counts of each pair are as even as full hiding would make them. The claim to test is “each pair splits evenly”, so the expected count of each grey is half its pair’s total, and 30s4’s χ² gathers the misses.</p>
+  <pre class="lines" data-k="ember" data-label="this page: an untouched photo and a full one">
+(40, 10), (30, 20), (25, 15) @@ untouched
+\chi^2 = 18 + 2 + 2.5 = 22.5 @@ expected 25, 25, 20
+(26, 24), (24, 26), (21, 19) @@ every dot used
+\htmlClass{new}{\chi^2 = 0.08 + 0.08 + 0.1 = 0.26} @@ far below 7.815
+  </pre>
+  <p data-pid="47ab7b">Each pair’s total comes from the data, so each pair adds one degree: three degrees here, with the 0.05 value 7.815 (30s4). The untouched photo throws the claim out. The full one fits it far better than chance would often allow, and that close fit is the sign of hiding.</p>
+  <p data-pid="50d332">Even-pairs technique: <b>count each value pair, take half its total as each member’s expected count, and form χ²; a χ² well above the table value says the pairs are uneven, as untouched pictures are, and a small χ² says they are even, as hiding makes them; run on the first part of the picture, then more and more of it, the test shows where a message laid from the start ends.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·crypt.2.1</span><span class="ph understand">understand</span>In the χ² test on value pairs, which result points to hiding, a large χ² or a small one, and why is the test run on growing parts of the picture?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31crypt3">
+  <h2 class="sthead"><span class="stno">31crypt3</span>Neighbours That Keep Count</h2>
+  <p data-pid="d9491a">Hiding in a scattered few percent of the dots hardly evens the pairs, and footing 2 misses it. Footing 1’s gap formula would give q at once if the untouched gap were known: a gap that should be 20 and reads 8 means 1 − q = 0.4.</p>
+  <pre class="lines" data-k="ember" data-label="this page: toy numbers">
+8 = (1 - q) \times 20 @@ the gap formula
+\htmlClass{new}{q = 0.6} @@ the share used
+  </pre>
+  <p data-pid="c8c6fa">The untouched gap is not known, but neighbouring dots supply a balance that natural pictures keep. Take every pair of dots side by side. Whether the second dot is darker or brighter than the first has nothing to do with whether its grey is even or odd, so two kinds of neighbour pair, sorted by that order and that evenness, come in about equal numbers. Last-bit hiding moves pairs between the kinds by amounts fixed by q.</p>
+  <p data-pid="2a3c1c">Neighbour-balance technique: <b>sort pairs of neighbouring dots by order and evenness into kinds that an untouched picture holds in balance; last-bit hiding in a share q of the dots upsets the balance by amounts that are known in terms of q, so setting the measured counts against them gives an equation in q, and its root estimates the share used, and so the length of the message.</b> The equation has a q² term; its working is long and the page uses its result.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·crypt.3.1</span><span class="ph understand">understand</span>Why does the gap formula alone not give the share of dots used, and what does a balance between kinds of neighbour pairs supply in its place?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31crypt4">
+  <h2 class="sthead"><span class="stno">31crypt4</span>A Faint Pattern Spread Everywhere</h2>
+  <p data-pid="7f92be">A photo library wants to mark its pictures so that a copy can be recognised later, even after it has been squeezed for the web. It adds to every dot a faint pattern: from here on, the <i>key pattern</i> w is a list of +1s and −1s, one per dot, drawn by fair coins from a secret key, and the marked picture is y = x + a w with a small strength a.</p>
+  <p data-pid="75f2cb">To test a picture, the library takes its greys with their average off and scores the product with w, divided by n (31a). The picture’s own greys have nothing to do with the coins, so their part averages 0 with a spread width that shrinks like one over the root of n (30q1); the mark adds a exactly, since w · w = n.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a million dots, greys of spread width 50, a = 1">
+s = \tfrac{1}{n}\, y \cdot w = \tfrac{1}{n}\, x \cdot w + a @@ the score
+\text{width of } \tfrac{1}{n}\, x\cdot w = \tfrac{50}{\sqrt{10^6}} = 0.05 @@ 30q1
+\text{unmarked: } 0 \pm 0.05,\ \ \text{marked: } 1 \pm 0.05 @@ 
+\htmlClass{new}{\text{cut at } 0.5:\ 10 \text{ widths each side}} @@ at most 1 in 100 (30h1)
+  </pre>
+  <p data-pid="73bcb4">Spread-mark technique: <b>add to every dot a faint keyed pattern of ±1s, and detect it by the product of the picture with the pattern over the number of dots; the picture’s own part shrinks like one over the root of the number of dots while the mark’s part stays at its strength, so a mark far too faint to see stands many widths clear.</b></p>
+  <p data-pid="ddb703">Squeezing a picture for the web moves each dot a little, in ways that have nothing to do with the coins, so it weakens the score without removing it. A sound can be marked the same way, sample by sample.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·crypt.4.1</span><span class="ph understand">understand</span>Why does the score of an unmarked picture shrink as the number of dots grows while a marked picture’s score does not, and why does that let a faint mark be found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31crypt5">
+  <h2 class="sthead"><span class="stno">31crypt5</span>Copying a Mark Without the Key</h2>
+  <p data-pid="08a08a">Randy has one marked picture and no key. He wants a picture of his own to pass the library’s test. The mark is fine-grained, changing sign from dot to dot, while the picture beneath is mostly smooth. So the picture minus a smoothed copy of itself is mostly mark.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one row, flat grey 100 marked +1, −1, +1, −1, +1">
+101,\ 99,\ 101,\ 99,\ 101 @@ the marked row
+99 - \tfrac{101 + 101}{2} = -2,\ \ 101 - \tfrac{99 + 99}{2} = +2 @@ dot less its neighbours’ average
+\text{signs: } +, -, +, -, + @@ the key pattern, found
+\htmlClass{new}{\text{add to another picture: } s \approx 1} @@ it passes the test
+  </pre>
+  <p data-pid="be58f5">Copy technique: <b>estimate a spread mark as the picture minus a smoothed copy of itself, and add that estimate to another picture; the product with the key pattern then gives the other picture a score near the mark’s strength, so a detector that only looks for the pattern will pass it.</b></p>
+  <p data-pid="e96659">So a mark found shows the pattern is present, not where the picture came from. The cure ties the pattern to the picture: draw the key pattern from a fingerprint (22·crypt3) of the picture’s coarse content, so a mark copied onto a different picture is the wrong pattern for it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·crypt.5.1</span><span class="ph understand">understand</span>How can a spread mark be lifted from one picture without the key, and what does that show about what a found mark proves?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31crypt6">
+  <h2 class="sthead"><span class="stno">31crypt6</span>Letters That Read Like the Language</h2>
+  <p data-pid="c6c6ae">Sarah sends hidden bits as text, so they must read like English to a counter of letters (30crypt2). She takes a code built from English letter tallies by merging the two rarest (30comp24), and runs it backwards: her enciphered bits walk down the code’s tree, and each leaf reached writes a letter.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a four-letter tree, E 0, T 10, A 110, O 111">
+0\ |\ 10\ |\ 0\ |\ 111\ |\ 110 @@ the secret bits
+\htmlClass{new}{E\ T\ E\ O\ A} @@ the text sent
+P(E) = \tfrac12,\ P(T) = \tfrac14,\ P(A) = P(O) = \tfrac18 @@ fair bits: 2 to the minus length
+  </pre>
+  <p data-pid="7ec49e">The receiver codes each letter with the same tree and reads the bits back. Since the bits are fair coins, a letter with a code of length L turns up with chance one over 2<sup>L</sup>, and the merging made those chances close to the tallies the tree was built from.</p>
+  <p data-pid="4297f6">Mimic technique: <b>to make bits look like text, decode fair bits with a prefix code built from the text’s tallies; the letters come out with nearly those tallies, and coding them again returns the bits; a tree for each previous letter (30crypt4) copies the pairs too, and a tree for each slot of a sentence pattern writes whole sentences.</b> A letter counter is fooled; a reader looking for sense is not.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·crypt.6.1</span><span class="ph understand">understand</span>How does running a prefix code backwards turn fair bits into letters with the tallies of a language, and why must the bits be enciphered first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31crypt7">
+  <h2 class="sthead"><span class="stno">31crypt7</span>Wheat and Chaff</h2>
+  <p data-pid="e3db95">Evita sends Claire a message one bit at a time, in the open. For each bit she sends two packets: serial number, bit 0, tag; and serial number, bit 1, tag. Only the true bit carries a right tag (27crypt22), made with secrets Evita and Claire share and never reuse (27crypt25). The other carries a tag of random numbers.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two serial numbers">
+(1, 0, \text{right}),\ (1, 1, \text{random}) @@ the first bit is 0
+(2, 0, \text{random}),\ (2, 1, \text{right}) @@ the second bit is 1
+\htmlClass{new}{\text{Claire keeps: } 0, 1} @@ she checks every tag
+  </pre>
+  <p data-pid="dd6d7a">From here on, the packets with right tags are the <i>wheat</i> and the others the <i>chaff</i>. An outsider sees both bits at every serial number. To tell wheat from chaff he must tell a right tag from a random one, and without the secrets his chance is the forger’s chance of 27crypt23.</p>
+  <p data-pid="ae7b29">Wheat-and-chaff technique: <b>send every bit both ways, the true one with a right tag and the false one with a random tag; the receiver keeps the packets whose tags check, while an outsider who cannot tell a right tag from a random one learns nothing, so secrecy comes from tags alone and nothing is scrambled.</b> Chaff needs no secret, so anyone along the way can add it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·crypt.7.1</span><span class="ph understand">understand</span>How do tags alone keep a message secret when every bit is sent openly both ways, and why can chaff be added by someone who holds no secret?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31crypt8">
+  <h2 class="sthead"><span class="stno">31crypt8</span>Signals in the Gaps Between Packets</h2>
+  <p data-pid="596c98">Terry’s program may not send messages out, but it may send ordinary packets. It signals by timing: a short gap before a packet means 0, a long gap 1. An observer sorts the gaps into short, middle and long; ordinary traffic falls in them with shares 0.25, 0.5 and 0.25.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 100 gaps against ordinary shares">
+\text{seen } 48, 4, 48;\ \ \text{expected } 25, 50, 25 @@ two humps, no middle
+\chi^2 = \tfrac{23^2}{25} + \tfrac{46^2}{50} + \tfrac{23^2}{25} @@ 30s4
+\htmlClass{new}{\chi^2 \approx 84.6 > 5.991} @@ 2 degrees: not ordinary
+  </pre>
+  <p data-pid="648122">Gap technique: <b>bits can be sent in the gaps between packets, and a crude choice of gaps shows up as counts that a χ² test against ordinary traffic throws out; the sender’s answer is to draw each gap from the ordinary spread, from the longer half for 1 and the shorter half for 0, which keeps the counts ordinary; the watcher’s answer is to hold every packet a random extra time, which blurs every gap.</b></p>
+  <p data-pid="f7a49e">The sender’s answer is footing 6’s again: make the hidden bits follow the statistics of the cover. Each blurring delay costs every honest packet a little time, so the watcher trades speed for a narrower hidden channel.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·crypt.8.1</span><span class="ph understand">understand</span>How does a χ² test catch bits sent crudely in the gaps between packets, and how can a sender make the gaps pass it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31crypt9">
+  <h2 class="sthead"><span class="stno">31crypt9</span>Moves to Watch Out For</h2>
+  <p data-pid="d8d133">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a change of } 1 \text{ cannot be found}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; no eye sees it, but it evens the counts of every value pair (31crypt1)
+\text{large } \chi^2 \text{ on the pairs: hidden data}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; hiding evens the pairs, so a small χ² is the sign (31crypt2)
+\text{a mark must be stronger than the picture}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the picture’s part shrinks like one over the root of the number of dots (31crypt4)
+\text{a found mark proves where it came from}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a mark can be estimated and copied onto another picture (31crypt5)
+\text{feed the message bits straight to the tree}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; unless they are enciphered to fair coins first, the letter tallies come out wrong (31crypt6)
+\text{adding chaff needs the shared secrets}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; chaff carries random tags, so anyone can add it (31crypt7)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·crypt.9.1</span><span class="ph understand">understand</span>Which move above reads the χ² test on value pairs the wrong way round, and which result really points to hiding?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">31·crypt.10.1</span><span class="tagq">do</span>Make counts for a few value pairs of a picture of your own, then work out the counts after hiding in half the dots, and form χ² for both.</div>
+  <div class="chq"><span class="chid">31·crypt.10.2</span><span class="tagq">make</span>Make a prefix code for five letters from a tally of your own, and write the text it gives for a string of fair bits.</div>
+  <div class="chq"><span class="chid">31·crypt.10.3</span><span class="tagq">converse</span>Hiding evens the value pairs. Decide whether a picture whose value pairs are all even must be hiding something, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">31·crypt.10.4</span><span class="tagq">edge</span>Say what the spread mark’s score does when the picture is a single flat grey, and what that tells about where marks are easiest to lift.</div>
+  <div class="chq"><span class="chid">31·crypt.10.5</span><span class="tagq">open</span>A hider who makes every statistic match the cover could not be caught. Say which statistics you would check first, and why no list of them can be known to be complete.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r31comp8.html">← 31·comp8 · how does a machine match one photo to another?</a><a href="r31econ3.html">31·econ3 · did the policy cause the change? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="649e01">Hiding the fact of a message is <b>steganography</b>, and finding it <b>steganalysis</b>. Hiding in the last bit is <b>least significant bit</b> (LSB) embedding, a value pair is a <b>pair of values</b>, and the χ² test on them is the <b>chi-square attack</b>; the neighbour balance is <b>sample pair analysis</b>, a cousin of <b>RS steganalysis</b>. A faint keyed pattern is a <b>digital watermark</b> by <b>spread spectrum</b>, detected by <b>correlation</b>; lifting it by smoothing is the <b>copy attack</b>. The backwards prefix code is a <b>mimic function</b>, built on <b>Huffman coding</b>. Wheat and chaff is <b>chaffing and winnowing</b>, the tags are <b>message authentication codes</b>; signalling by gaps is a <b>covert timing channel</b>, one kind of <b>covert channel</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="ed4927">Andreas Westfeld and Andreas Pfitzmann published the chi-square attack in 1999; Jessica Fridrich and colleagues RS steganalysis in 2001; Sorina Dumitrescu, Xiaolin Wu and Zhe Wang sample pair analysis in 2002 and 2003. Ingemar Cox, Joe Kilian, Tom Leighton and Talal Shamoon set out spread-spectrum watermarking in 1997, and Martin Kutter, Sviatoslav Voloshynovskiy and Alexander Herrigel the copy attack in 2000. Peter Wayner described mimic functions in 1992. Ron Rivest proposed chaffing and winnowing in 1998. Butler Lampson named covert channels in 1973, in his note on confining a program.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

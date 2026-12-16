@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>34·math3 · How Strange Can a Space or a Knot Be?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r34math2.html">← 34·math2 how do you glue and cut spaces?</a><a href="r34math4.html">next: 34·math4 what must every continuous map do? →</a></p>
+  <div class="tags"><span class="tag vcls">topology</span><span class="tag math">34·math3 · mathematics</span></div>
+  <h1>How Strange Can a Space or a Knot Be?</h1>
+  <p data-pid="a38cc3">How strange can a space or a knot be? Rung 34 gave open sets, closures, covers, loops and knots, and used them on spaces that behave. This page uses the same tools on spaces built to misbehave and on knots built to deceive. Closure and leftover, taken in turn, stop after fourteen sets. Open sets laid on the whole numbers prove the primes never run out. Three lakes can share every point of their shore. A copier of shrunken copies has one fixed picture, and that picture has dimension 0 by covers. The 3-sphere falls into circles, any two of them linked. Then knots: when a string can be freed from a frame, when a drawing has the fewest crossings, and two counts read off a surface spanning the knot.</p>
+  <p class="gesture" data-pid="09d263">Before trusting a picture of a space, ask its open sets. Before trusting a knot drawing, count something no move changes. A count that is not 0 proves a loop is caught; a count of 0 proves nothing until a finer count agrees.</p>
+</header>
+
+<section class="class step" data-step="34math31">
+  <h2 class="sthead"><span class="stno">34math31</span>Closure and Leftover, Fourteen at Most</h2>
+  <p data-pid="391052">Randy sows a row of a garden bed marked from 0 to 5. He sows the stretch from 0 to 2 but leaves the peg at 1 bare, puts one seed at 3, and between 4 and 5 sows a seed at every fraction. Call the sown set A. From here on, on this page, k takes a set to its closure (34m2) and c takes it to its leftover in the line. Applied to A in turn, how many different sets do they make?</p>
+  <pre class="lines" data-k="ember" data-label="this page: starting with k">
+A = (0,1) \cup (1,2) \cup \{3\} \cup (\mathbb Q \cap (4,5)) @@ the sown set
+kA = [0,2] \cup \{3\} \cup [4,5] @@ the fractions crowd [4, 5]
+kckA = (-\infty,0] \cup [2,4] \cup [5,\infty) @@ the lone seed is lost
+kckckA = [0,2] \cup [4,5] @@ 
+kckckckA = (-\infty,0] \cup [2,4] \cup [5,\infty) @@ = kckA: the chain stops
+\htmlClass{new}{A,\ kA,\ ckA,\ \dots,\ ckckckA:\ 7 \text{ sets}} @@ the same from cA gives 7 more
+  </pre>
+  <p data-pid="a3c54f">Two rules shorten any word in k and c: kk = k, since a closure is closed, and cc does nothing. So every word alternates. Write i = ckc; it takes a set to its inside (34m2). The chain stops because kiki = ki. Fourteen-sets technique: <b>closure and leftover, applied to one set of any space in any order and any number of times, make at most fourteen different sets, because kckckck = kck.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: why the chain stops">
+kiA \text{ is closed, so } ikiA \subseteq kiA @@ the inside lies in the set
+kikiA \subseteq kkiA = kiA @@ closure keeps order
+iA \text{ is open and } iA \subseteq kiA,\ \text{so } iA \subseteq ikiA @@ the inside is the largest open part
+kiA \subseteq kikiA @@ take closures
+\htmlClass{new}{kiki = ki,\ \text{so } kckckck = kck} @@ kckckck = kikic, kck = kic
+  </pre>
+  <p data-pid="5132c7">From A, the words with no c in front run A, kA, ckA, kckA, ckckA, kckckA, ckckckA: seven. From cA, seven more. Randy’s row makes all fourteen, so fourteen cannot be lowered. Each piece of A does one job: the bare peg separates closure from inside, the lone seed vanishes under kck, and the fractions have an inside that is empty and a closure that is full.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">34·math3.1.1</span><span class="ph understand">understand</span>Why can closure and leftover, applied over and over to one set, make at most fourteen sets, and which identity stops the chain?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="34math32">
+  <h2 class="sthead"><span class="stno">34math32</span>Progressions as Open Sets</h2>
+  <p data-pid="47273e">Joy’s bins are emptied every third day and the market comes every seventh. Number the days forward and back from today by the whole numbers. The bin days are a two-way progression, every a + bn for whole n, with step b. The market days are another. The days with both are a third, with step 21.</p>
+  <p data-pid="a58878">From here on, on this page, a set of whole numbers is open when it is a union of two-way progressions. That is a family of open sets (34b1): unions of unions are unions; two progressions that share a day x overlap in the progression through x whose step is the least common multiple of the two steps; the whole numbers are the progression of step 1, and the empty set is the empty union.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what these open sets do">
+\mathbb Z \setminus (a + b\mathbb Z) = \textstyle\bigcup_{j=1}^{b-1} (a + j + b\mathbb Z) @@ the other days of step b
+\text{so every progression is closed} @@ its leftover is open
+U \text{ open, not empty} \Rightarrow U \text{ endless} @@ it holds a whole progression
+\mathbb Z \setminus \{-1, 1\} = \textstyle\bigcup_{p \text{ prime}} p\mathbb Z @@ prime divisor (4j10); 0 is in each
+  </pre>
+  <p data-pid="6a76ca">Open-progressions technique: <b>with the two-way progressions as open sets, every progression is also closed and every non-empty open set is endless; if the primes were one finite list, the union of their progressions pℤ would be closed, so {−1, 1} would be open, and a finite non-empty set cannot be.</b> So the primes never run out.</p>
+<div class="eqline c6" data-tex="\text{finite list} \Rightarrow \{-1,1\} \text{ open} \Rightarrow \text{false}"></div>
+  <p data-pid="07ca64">It proves nothing 4j16 did not. What it shows is that open sets can live on the whole numbers, where no distance of the usual kind makes sense, and still do counting work.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">34·math3.2.1</span><span class="ph understand">understand</span>How are open sets made from two-way progressions, and why would a finite list of primes force a finite set to be open?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="34math33">
+  <h2 class="sthead"><span class="stno">34math33</span>Three Lakes, One Shore</h2>
+  <p data-pid="608ba9">Mike owns a square island with the sea all round it and two ponds on it, a fresh pond and a warm pond. On the first day he digs a canal from the sea, never touching the ponds or itself, until every point of the land left is within 1 m of sea water. In the next half day he digs from the fresh pond until every point of land left is within ½ m of fresh water. In the next quarter day, from the warm pond, to within ¼ m. He goes on in turn, each dig in half the time and to half the distance of the one before. After two days he stops.</p>
+  <p data-pid="454df6">Each lake, its water with its canals, is open and in one piece: a canal is an open strip joined to its lake, and canals never meet. The land left is what no dig ever took: a closed set, the leftover of three open ones.</p>
+  <pre class="lines" data-k="ember" data-label="this page: every point of land is on all three shores">
+p \text{ in the land left},\ \varepsilon > 0 @@ any ball about p
+2^{-n} < \varepsilon @@ choose n
+\text{digs } n+1,\ n+2,\ n+3 \text{ reach within } \varepsilon \text{ of } p @@ one dig from each lake
+\text{the ball meets all three lakes} @@ 
+\htmlClass{new}{p \in \text{the edge of each lake}} @@ edge (34m2): p is in no lake
+  </pre>
+  <p data-pid="a216b5">Three-lakes technique: <b>dig from three open lakes in turn, never letting two meet, each dig bringing its lake within a reach of every point of the land left, with the reaches shrinking to 0; then each lake stays open and in one piece, and every point of the land left lies on the edge of all three.</b> On a map two countries share a border and a third meets them only at a point. These lakes share every point of their shore, and the same digging works for four lakes or any number.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">34·math3.3.1</span><span class="ph understand">understand</span>How can three open lakes, each in one piece, share every point of their shore, and which property of the digs makes it happen?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="34math34">
+  <h2 class="sthead"><span class="stno">34math34</span>Shrunken Copies, One Fixed Set</h2>
+  <p data-pid="68dc0b">Terry’s copier has two lenses side by side. It prints a page as two copies of it, each a third as wide, one at the left edge and one at the right, with the middle third blank. He feeds in a black bar across the page, copies the copy, and copies that. The bar becomes two bars, then four, then eight. From here on, the dust is what stays black at every copy: the points of [0, 1] that every copy keeps.</p>
+  <p data-pid="6d102d">From here on, the gap between two closed, finitely covered parts K and L of the plane (34d2) is the least r such that every point of K lies within r of L and every point of L within r of K. The copier is a map W on such parts.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the copier shrinks the gap">
+f_1(x) = \tfrac{x}{3},\ \ f_2(x) = \tfrac{x}{3} + \tfrac23 @@ the two lenses
+W(K) = f_1(K) \cup f_2(K) @@ one copy
+x \in K,\ y \in L,\ |x - y| \le r \Rightarrow |f_i(x) - f_i(y)| \le \tfrac r3 @@ each lens shrinks by 3
+\text{gap}(WK, WL) \le \tfrac13\,\text{gap}(K, L) @@ 
+\htmlClass{new}{\text{one } K \text{ with } W(K) = K} @@ shrinking map (24c3)
+  </pre>
+  <p data-pid="02b561">Fixed-set technique: <b>for finitely many maps of the plane, each shrinking every distance by at least a factor k below 1, exactly one non-empty closed, finitely covered set K is the union of its images; the copier run from any such start settles to K in the gap, at least as fast as kⁿ.</b> Held in trust: the closed, finitely covered sets with the gap make a complete space (34a5), which the shrinking-map technique needs.</p>
+<div class="eqline c6" data-tex="K = f_1(K) \cup f_2(K) \cup \dots \cup f_m(K)"></div>
+  <p data-pid="4e48b1">That is why 24comp6’s random halfway throws found the triangle: the throws follow one point, and the fixed set is the place every point is pulled to. The dust is two copies of itself at a third the size. How large it is between a point and a line is rung 35’s count; the next footing gives the count topology sees.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">34·math3.4.1</span><span class="ph understand">understand</span>What does a copier of shrinking maps do to the gap between two sets, and why does it have exactly one fixed set?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="34math35">
+  <h2 class="sthead"><span class="stno">34math35</span>Dimension by Overlaps</h2>
+  <p data-pid="b6282a">Jean lays a brick wall in courses, each brick set half over the two below. No point of the wall touches more than three bricks. A floor of square tiles is different: four meet at every corner. Shift every other row by half a tile and the floor is a brick wall again, three at most. Neither can be laid so that only two ever meet.</p>
+  <p data-pid="e8849e">From here on, a cover is finer than another when each of its members lies in some member of the other, and its overlap is the most members any one point lies in. Cover-dimension technique: <b>a space has cover dimension at most n when every open cover of it has a finer open cover with overlap at most n + 1; the line has dimension 1, the square 2, and the dust 0.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: the line and the dust">
+\text{short open stretches, each meeting only its neighbours} @@ overlap 2: line at most 1
+\text{overlap } 1 \Rightarrow \text{members do not meet} @@ 
+\text{the line in one piece (34c1)} \Rightarrow \text{one member is all} @@ not finer than short stretches
+\text{dust: } 2^n \text{ pieces of width } 3^{-n} @@ each open and closed in the dust
+3^{-n} < \text{the reach (34d4)} \Rightarrow \text{finer, overlap } 1 @@ the dust is finitely covered (34d2)
+\htmlClass{new}{\dim(\text{line}) = 1,\ \ \dim(\text{dust}) = 0} @@ 
+  </pre>
+  <p data-pid="054a66">For the square, the bricks, each swollen a little to be open, give overlap 3, so its dimension is at most 2. That no cover of small sets can do with overlap 2 is held in trust; its proof is a count of labelled triangles of the same kind as 34h2’s kept point.</p>
+  <p data-pid="bedc39">A second count uses edges. Edge-dimension technique: <b>a space has edge dimension at most n when every point has open sets about it, as small as wanted, whose edges have edge dimension at most n − 1, the empty set having −1.</b> Small stretches on the line have two-point edges; small discs in the plane have circles; pieces of the dust have no edge at all. For spaces with a distance and a dense list (34m4) the two counts agree, held in trust.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">34·math3.5.1</span><span class="ph understand">understand</span>What is the cover dimension of a space, and how do the line and the dust get their dimensions from it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="34math36">
+  <h2 class="sthead"><span class="stno">34math36</span>Circles Over a Sphere</h2>
+  <p data-pid="f1a4cf">Sarah sends light through a filter of 31·phys. The light’s field shakes across its path in two directions, with complex sizes z and w (26a): the shake is the real part of (z, w) times e^(−iωt). Take the brightness |z|² + |w|² to be 1. Delaying the wave turns both by one e^(iθ), and the shape the field traces, its polarization, stays the same. So the polarizations are the unit pairs with a common turn forgotten.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one polarization, one circle of waves">
+S^3 = \{(z, w) : |z|^2 + |w|^2 = 1\} @@ unit pairs: a sphere in four directions
+h(z, w) = z/w \in \mathbb C \cup \{\infty\} @@ w = 0 sent to ∞
+h(e^{i\theta}z, e^{i\theta}w) = h(z, w) @@ a common turn cancels
+z/w = z^{\prime}/w^{\prime} \Rightarrow (z^{\prime}, w^{\prime}) = e^{i\theta}(z, w) @@ both have length 1
+\htmlClass{new}{\text{above each point: a circle}} @@ ℂ ∪ {∞} is the sphere by two charts (29h1)
+  </pre>
+  <p data-pid="bba5e0">Circle-fibre technique: <b>the map (z, w) ↦ z/w sends the sphere of unit pairs onto the ordinary sphere; above each point lies a whole circle, the pairs e^(iθ)(z, w), and any two of these circles are linked once.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: two circles are linked">
+(x_1, x_2, x_3, x_4) \mapsto \tfrac{(x_1, x_2, x_3)}{1 - x_4} @@ 29h1’s chart one step up; z = x₁ + ix₂, w = x₃ + ix₄
+w = 0:\ \text{the unit circle in the floor} @@ the circle above ∞
+z = 0:\ \text{the upright axis, closed at the far point} @@ the circle above 0
+\text{the axis threads the circle once} @@ linking count 1 (34bio1)
+\htmlClass{new}{\text{every pair: linking count } 1} @@ slide the two points apart; the circles never meet
+  </pre>
+  <p data-pid="e42ff6">Moving two different points of the sphere moves their circles without the circles ever meeting, since different points have different circles. So their linking count never changes, and every pair is linked once. The sphere of unit pairs is filled with circles, every two of them linked.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">34·math3.6.1</span><span class="ph understand">understand</span>What lies above each point of the sphere under the map from unit pairs, and why are any two of those circles linked once?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="34math37">
+  <h2 class="sthead"><span class="stno">34math37</span>Freeing a Loop From a Frame</h2>
+  <p data-pid="cf1841">Claire is handed a wire puzzle: a rigid frame of two rings side by side, joined like spectacles, and a closed loop of string threaded through it. Free the string. She draws the frame flat and the string over and under it, and labels each pass of the string through the left ring a and through the right ring b, with a⁻¹ and b⁻¹ for passing back the other way.</p>
+  <p data-pid="abf234">If the string passes once through one ring, its linking count with that ring’s rim (34bio1) is 1, and nothing she does without cutting can change it: the string is caught. If it passes through and straight back, the count is 0 and the word a a⁻¹ cancels; she slides the pass back and the string falls free.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a count of 0 is not enough">
+\text{string reads } a\,b\,a^{-1}\,b^{-1} @@ through left, right, back left, back right
+\text{lk with each rim} = 1 - 1 = 0 @@ each ring passed once each way
+\text{the loop group outside the frame: words in } a, b @@ a plane with two holes (34i2)
+aba^{-1}b^{-1} \ne \text{the empty word} @@ no letter meets its own undoing
+\htmlClass{new}{\text{the string is caught}} @@ it cannot slide off
+  </pre>
+  <p data-pid="4bba74">Free-loop technique: <b>a string loop on a frame is caught if its linking count with some closed loop of the frame is not 0, or, finer, if its word in the loop group of the space outside the frame does not cancel to the empty word; when the word cancels, run it backwards, one letter at a time, undoing one pass with each letter, to find the freeing.</b> Even a word that cancels can leave the string caught by its own crossings, since the string may not pass through itself; then the knot counts of 34p are needed as well.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">34·math3.7.1</span><span class="ph understand">understand</span>When does a linking count prove a string loop cannot be freed from a frame, and why can a count of zero still leave it caught?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="34math38">
+  <h2 class="sthead"><span class="stno">34math38</span>Drawings That Alternate</h2>
+  <p data-pid="d8a08d">Evita draws a border of knotwork in which every strand, followed along, goes over, under, over, under at the crossings it meets. From here on, such a drawing is alternating, and a drawing is reduced when no crossing is a removable twist: a crossing that some circle on the table meets and nothing else of the drawing does.</p>
+  <p data-pid="564000">Colour the regions of an alternating drawing like a chessboard. Opening every crossing the s way (34p3) leaves loops round the dark regions, opening every one the s⁻¹ way leaves loops round the light ones. On the sphere the drawing has c corners and 2c edges, so it has c + 2 regions (34f1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the spread of the bracket">
+a + b = c + 2 @@ a dark loops, b light loops
+\text{highest power} \le c + 2(a - 1) @@ all openings the s way
+\text{lowest power} \ge -c - 2(b - 1) @@ all openings the s⁻¹ way
+\text{spread} \le 2c + 2(a + b) - 4 = 4c @@ 
+s^7 - s^3 - s^{-5}:\ 7 + 5 = 12 = 4 \cdot 3 @@ the overhand knot (34p3)
+\htmlClass{new}{\text{reduced, alternating: spread} = 4c} @@ the end terms do not cancel, held in trust
+  </pre>
+  <p data-pid="682ba5">Fewest-crossings technique: <b>the bracket of a reduced alternating drawing with c crossings has highest and lowest powers of s that differ by 4c; every drawing with c′ crossings has a spread at most 4c′; and the spread is the same for every drawing of a knot, so no drawing of the knot has fewer than c crossings.</b> The spread is a number of the knot because X differs from the bracket only by a power of s.</p>
+  <p data-pid="f4181a">From here on, a flype takes a tangle, a part of the drawing with four loose ends, sitting beside one crossing, turns the tangle half over about the line of the drawing, and so moves the crossing to the tangle’s other side. It keeps the knot and keeps the drawing reduced and alternating. Flype technique, held in trust: <b>two reduced alternating drawings of one prime knot are joined by a string of flypes.</b> So whether two such drawings show one knot is a finite search.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">34·math3.8.1</span><span class="ph understand">understand</span>What makes a knot drawing reduced and alternating, and how does the spread of the bracket show such a drawing has the fewest crossings?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="34math39">
+  <h2 class="sthead"><span class="stno">34math39</span>A Surface on the Knot, and Its Signs</h2>
+  <p data-pid="2bf9f8">Evita bends a wire into the right-handed overhand knot and dips it in soap. The film is a surface whose edge is the knot. A soap film may have one side, so she builds a two-sided one by hand: open every crossing along the way the knot runs, fill each loop left with a disc, and join the discs at each crossing by a band with a half twist. For the overhand knot that is two discs and three bands.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the surface and its grid">
+\chi = 2 - 3 = -1 = 1 - 2g \Rightarrow g = 1 @@ discs less bands; one edge (34f4)
+\text{loops } a_1, a_2 \text{ on the surface, crossing once} @@ one round each hole
+V_{ij} = \text{lk}(a_i, a_j^{+}) @@ a_j pushed off to the upper side (34bio1)
+V = \begin{pmatrix} -1 & 1 \\ 0 & -1 \end{pmatrix} @@ the overhand knot
+V + V^{\mathsf T} = \begin{pmatrix} -2 & 1 \\ 1 & -2 \end{pmatrix} @@ symmetric: stretches −1 and −3
+  </pre>
+  <p data-pid="662059">From here on, the linking grid V of a two-sided surface on a knot has, in row i and column j, the linking count of loop i with loop j pushed off the surface. Its signature is the number of positive stretches of V + Vᵀ less the number of negative ones; by the sign-count technique (31e) it is the same in every basis of loops. Signature technique: <b>the signature of V + Vᵀ is a number of the knot, the same for every two-sided surface on it, held in trust; the mirror image changes its sign.</b> The overhand knot has −2, its mirror +2, the figure-eight knot 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the figure-eight knot">
+V = \begin{pmatrix} -1 & 1 \\ 0 & 1 \end{pmatrix} @@ 
+\det(V + V^{\mathsf T}) = -4 - 1 = -5 < 0 @@ one stretch of each sign
+\htmlClass{new}{\text{signature } 0} @@ so not the overhand knot
+  </pre>
+  <p data-pid="559a77">A second count works with whole numbers left over after halving. When the loops cross once, as here, the Arf value is V₁₁ times V₂₂, each taken as 0 if even and 1 if odd, and the product taken the same way. Arf technique: <b>the Arf value of a knot, read from the diagonal of its linking grid in loops that cross in pairs, is 0 or 1 and the same for every surface, held in trust.</b> The unknot has 0, both the overhand and figure-eight knots 1: it tells each from the ring, and neither from the other.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">34·math3.9.1</span><span class="ph understand">understand</span>How is the linking grid of a surface on a knot built, and what do its signature and its Arf value each tell apart?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="34math310">
+  <h2 class="sthead"><span class="stno">34math310</span>Moves to Watch Out For</h2>
+  <p data-pid="07448a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{closure and leftover make new sets forever}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; kckckck = kck stops every chain at fourteen (34math31)
+\text{a shore touches at most two lakes}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; digs that take turns and shrink their reach put every shore point on all three (34math33)
+\text{dimension } 0 \text{ means finitely many points}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the dust has dimension 0 and more points than any list (34math35)
+\text{linking count } 0, \text{ so the string comes free}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the word a b a⁻¹ b⁻¹ has count 0 with each ring and is caught (34math37)
+\text{an alternating drawing always has the fewest crossings}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only a reduced one: a removable twist adds a crossing and keeps it alternating (34math38)
+\text{both Arf values are } 1, \text{ so the two knots are one}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the signatures, −2 and 0, tell them apart (34math39)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">34·math3.10.1</span><span class="ph understand">understand</span>Which move above trusts a linking count of zero, and what finer count catches it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">34·math3.11.1</span><span class="tagq">do</span>Find every set that closure and leftover make from one open stretch of the line, and say why there are fewer than the most possible.</div>
+  <div class="chq"><span class="chid">34·math3.11.2</span><span class="tagq">make</span>Make a fixed set of your own from shrinking maps of the plane, draw a few copies of the copier, and find its cover dimension.</div>
+  <div class="chq"><span class="chid">34·math3.11.3</span><span class="tagq">converse</span>A linking count that is not zero proves a loop is caught. Decide whether every caught loop on a frame of one ring has a linking count that is not zero, and give a pattern that settles it.</div>
+  <div class="chq"><span class="chid">34·math3.11.4</span><span class="tagq">edge</span>Find what goes wrong in the three-lakes technique when the reaches of the digs do not shrink to nothing, and what the land left can then contain.</div>
+  <div class="chq"><span class="chid">34·math3.11.5</span><span class="tagq">open</span>When two knots are tied one after the other in one loop, nobody knows in general whether their fewest crossings add. Show that they add when both knots have reduced alternating drawings, and say what blocks the same proof for the rest.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r34math2.html">← 34·math2 · how do you glue and cut spaces?</a><a href="r34math4.html">34·math4 · what must every continuous map do? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="b11368">Closure and leftover are <b>closure</b> and <b>complement</b>, and fourteen at most is <b>Kuratowski’s closure-complement problem</b>; a set giving all fourteen is a <b>Kuratowski 14-set</b>. Progressions as open sets are the <b>evenly spaced integer topology</b>, or <b>arithmetic progression topology</b>, and the proof is <b>Furstenberg’s proof of the infinitude of primes</b>. Mike’s ponds are the <b>lakes of Wada</b>, and regions of a moving system that share one edge are <b>Wada basins</b>. The copier is an <b>iterated function system</b>, its maps <b>contractions</b>, the fixed set its <b>attractor</b>, the gap the <b>Hausdorff distance</b>, and the random throws the <b>chaos game</b>; the dust is the <b>Cantor set</b>. Cover dimension is <b>Lebesgue covering dimension</b>, the overlap the <b>order</b> of a cover, a finer cover a <b>refinement</b>, and edge dimension the <b>small inductive dimension</b>. The map of unit pairs is the <b>Hopf fibration</b>, the circles its <b>fibres</b>, and the sphere of polarizations the <b>Poincaré sphere</b>. Wire and string puzzles are <b>disentanglement puzzles</b>, among them <b>puzzle rings</b>, the <b>hedgehog in the cage</b> and the party game of the <b>human knot</b>; the loop group outside a frame or a link is its <b>link group</b>, and the caught word a b a⁻¹ b⁻¹ is a <b>commutator</b>. A removable twist is a <b>nugatory crossing</b>, the spread of the bracket its <b>span</b>, and the fewest crossings the <b>crossing number</b>; turning a tangle is a <b>flype</b>, and the flype result is the <b>Tait flyping</b> claim, proved. The surface is a <b>Seifert surface</b> built by <b>Seifert’s algorithm</b>, the linking grid the <b>Seifert matrix</b>, a loop’s count with its own push-off its <b>self-linking number</b> and the pair a <b>framed link</b>; the signature is the <b>signature of a knot</b> and the Arf value the <b>Arf invariant of a knot</b>. Gluing surfaces of two knots along a polygon is a <b>Murasugi sum</b>, one of the <b>knot operations</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="207bac">Kazimierz Kuratowski posed and solved the closure-complement problem in his thesis of 1922. Hillel Furstenberg published the prime proof in 1955, as a student. Kunizo Yoneyama described the three lakes in 1917 and credited the idea to Takeo Wada; L. E. J. Brouwer had built a similar example in 1910. John Hutchinson gave the fixed set of shrinking maps in 1981, and Michael Barnsley named the chaos game and popularised the copier in the 1980s. Henri Lebesgue proposed dimension by covers in 1911 and Brouwer proved the square’s count in 1913; Karl Menger and Pavel Urysohn gave dimension by edges in 1922 and 1923. Heinz Hopf found his map in 1931; Henri Poincaré used the sphere of polarizations in 1892. J. H. C. Whitehead described a pair of rings with linking count 0 that cannot be parted in 1934. Peter Guthrie Tait made the claims about alternating drawings and flypes in the 1870s and 1880s; Louis Kauffman, Kunio Murasugi and Morwen Thistlethwaite proved the crossing claim in 1987, and William Menasco and Thistlethwaite proved the flype claim in 1991. Herbert Seifert gave his surfaces in 1934. Hale Trotter introduced the signature in 1962 and Murasugi developed it in 1965. Cahit Arf defined his value for forms in 1941, and Raymond Robertello applied it to knots in 1965.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

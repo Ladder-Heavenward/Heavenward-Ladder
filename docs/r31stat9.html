@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>31·stat9 · How Do You Check a Model Before You Trust It?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r31stat8.html">← 31·stat8 how do you fit data that won’t lie straight?</a><a href="r31concl.html">next: 31·∎ one product gives functions lengths, angles and closest points →</a></p>
+  <div class="tags"><span class="tag vcls">regression and models</span><span class="tag stat">31·stat9 · statistics</span></div>
+  <h1>How Do You Check a Model Before You Trust It?</h1>
+  <p data-pid="8a75d1">How do you check a model before you trust it? 31·stat showed that a fit can flatter itself, and 31n3 that a line says nothing of causes. A fitted model still has to be asked whether its misses match the error bars, what each of its weights means, whether its form is right, whether its rule held throughout, whether its inputs are clean, and whether its answer survives a different choice of columns. This page sets the misses against their bars, takes the other columns out to see one weight, reads only the weight the fit was built for, tests the form by added powers and against a rival model, tests for a break partway, checks a yes-or-no fit by groups, tests an input with an outside lever, and refits over every choice of doubtful columns. It reads each with 31m3’s weighted shadow, 31stat2’s lost directions, 31n3’s take-out, 30stat2’s F, 30s4’s χ², 30t’s likelihood ratio and 31stat4’s logistic model.</p>
+  <p class="gesture" data-pid="bec979">Ask the fit questions it was not built to answer. Do the misses match the stated bars? Does an added column, a second half of the data or a rival model do much better than chance allows? Then ask what each weight means: which one the fit was built for, which question each other one answers, and whether it would keep its sign under a choice of columns someone else might fairly make.</p>
+</header>
+
+<section class="class step" data-step="31stat91">
+  <h2 class="sthead"><span class="stno">31stat91</span>Misses Against Their Error Bars</h2>
+  <p data-pid="a47bc9">Sarah hangs weights of 1 to 6 kg on a spring and reads the stretch: 2.12, 3.95, 6.05, 7.82, 10.20 and 11.96 cm, each good to a stated bar of 0.1 cm. A straight fit leaves misses of 0.08, −0.08, 0.03, −0.19, 0.20 and −0.04. Are those about the size the bars promise?</p>
+  <pre class="lines" data-k="ember" data-label="this page: the spring">
+\chi^2 = \textstyle\sum_i e_i^2/\sigma_i^2 = 9.06 @@ each miss in its own bars (31m3)
+\nu = n - p = 6 - 2 = 4 @@ directions left to the noise (31stat2)
+\chi^2/\nu = 2.27 @@ near 1 if all is well
+\text{width of } \chi^2/\nu \approx \sqrt{2/\nu} = 0.71 @@ a squared bell has spread 2
+\htmlClass{new}{2.27 \text{ is } 1.8 \text{ widths above } 1} @@ misses about 1.5 bars, not 1
+  </pre>
+  <p data-pid="569be0">From here on, the <i>misfit ratio</i> is χ² over ν. If the model is right and the bars are honest, each term is a squared bell of average 1, the weights spend p of them, and the ratio averages 1. Far above 1, either the model misses something or the bars were drawn too small, and the ratio cannot say which. Far below 1, the bars were drawn too large, or the readings agree too well, as 30then2 found of the pea counts.</p>
+  <p data-pid="92195e">Misfit-ratio technique: <b>divide the total of the squared misses, each measured in its own error bar, by the number of readings less the number of weights; a right model with honest bars gives about 1, give or take √(2/ν); well above 1 means a missing term or bars too small, and well below 1 means bars too large or readings that agree too well.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat9.1.1</span><span class="ph understand">understand</span>What does the misfit ratio compare, why does it average one when all is well, and what can a value far above or far below one mean?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat92">
+  <h2 class="sthead"><span class="stno">31stat92</span>One Weight by Taking the Others Out</h2>
+  <p data-pid="93d375">Evita fits the wheat yield of eight fields, in tonnes a hectare, on fertiliser in sacks and rain in tens of millimetres: y ≈ 1.67 + 0.869f + 0.555r. Fertiliser alone gives a slope of 1.18, since the wetter fields also got more fertiliser. To see the 0.869 for herself, she takes rain out of both the yield and the fertiliser first, as 31n3 took a list out of two others.</p>
+  <pre class="lines" data-k="ember" data-label="this page: rain taken out">
+\tilde y = y - \text{its shadow on } 1, r @@ what rain leaves of yield
+\tilde f = f - \text{its shadow on } 1, r @@ what rain leaves of fertiliser
+\tfrac{\tilde f\cdot\tilde y}{\tilde f\cdot\tilde f} = 0.869 @@ the line through 0 (31m3)
+\htmlClass{new}{= \text{the weight of } f \text{ in the full fit}} @@ 
+  </pre>
+  <pre class="lines" data-k="ember" data-label="why it must be so">
+y = Zb + f\,b_f + e @@ the full fit; Z holds 1 and r
+My = Mf\,b_f + e @@ M takes out the shadow on Z: MZ = 0, Me = e
+\htmlClass{new}{Mf\cdot My = b_f|Mf|^2} @@ Mf · e = f · Me = f · e = 0
+  </pre>
+  <p data-pid="cf8e0e">From here on, a <i>taken-out plot</i> draws ỹ against f̃. Its slope is the weight, its scatter is what the weight is judged against, and a point far out along f̃ shows a field that sets the weight almost alone. A <i>part-plus-miss plot</i>, from here on, draws b_f f + e against f; a bend in it shows that fertiliser’s part is not straight and asks for a power column (31m2).</p>
+  <p data-pid="16a944">Take-out-first technique: <b>the weight of one column in a fit on many is the slope, through 0, of the misses of y against the misses of that column, each left by a fit on all the other columns; plotting those two lists shows the weight, its scatter and the points that drive it, and plotting the column’s part plus the misses against the column shows whether its part is straight.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat9.2.1</span><span class="ph understand">understand</span>Why is the weight of one column in a fit on many the slope of one list of misses on another, and what does each of the two plots show?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat93">
+  <h2 class="sthead"><span class="stno">31stat93</span>Only One Weight Answers the Question</h2>
+  <p data-pid="075835">Mike asks whether mulch raises the crop of his apple trees. The trees stand on a hillside: the steeper rows get less mulch, since it washes off, and bear less, since water runs off. He draws an arrow from each thing to what it acts on directly: steepness to mulch, steepness to crop, mulch to crop. From here on, an <i>arrow picture</i> is such a drawing. Suppose, to see what a fit returns, that the rule is known.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a made-up rule for the hillside">
+\text{mulch} = 10 - 2s @@ s: the steepness
+\text{crop} = 5 + 0.5\,\text{mulch} - 0.3s @@ 
+\text{crop on mulch and } s:\ \ 0.5 \text{ and } -0.3 @@ the shadow returns the rule
+\htmlClass{new}{\text{all that steepness does: } -0.3 + 0.5(-2) = -1.3} @@ most of it through the mulch
+  </pre>
+  <p data-pid="f3b360">The mulch weight, 0.5, answers Mike’s question: steepness was taken out, so it is what more mulch does. The steepness weight, −0.3, answers a narrower one: what steepness does with mulch held fixed, leaving out its path through the mulch. And if some unmeasured thing, such as deep soil, acted on both steepness and crop but not on mulch, the mulch weight would stay right while the steepness weight would be wrong. Columns that take out what acts on the input of interest do not take out what acts on each of them.</p>
+  <p data-pid="d2642a">One-answer technique: <b>in a fit built to answer what one input does, with the other columns chosen to take out what acts on both it and the outcome, read only that input’s weight as an effect; each other weight answers a narrower question, its effect with the remaining columns held fixed, which leaves out its paths through them and may be leaned on by things never measured; the arrow picture shows which question each weight answers.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat9.3.1</span><span class="ph understand">understand</span>In a fit built to answer what one input does, why is only that input’s weight read as an effect, and what question does each other weight answer?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat94">
+  <h2 class="sthead"><span class="stno">31stat94</span>Powers of the Fit as a Test</h2>
+  <p data-pid="a32d6c">Claire fits the oil a village hall burns each week on the week’s average outdoor warmth, a straight line through 30 weeks. Is a straight line the right form? She does not know which bend might be missing, so she lets the fit offer one: she adds the squares and cubes of its fitted values as two new columns and refits.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the hall">
+S_0 = 48 \ (p = 2),\ \ S_1 = 30 \ (p + q = 4) @@ totals of squared misses
+F = \tfrac{(S_0 - S_1)/q}{S_1/(n - p - q)} = \tfrac{18/2}{30/26} \approx 7.8 @@ 
+\htmlClass{new}{7.8 > 3.37} @@ the 5% line for 2 and 26 degrees
+  </pre>
+  <p data-pid="a174c3">If the straight form is right, the two added columns only spend two more directions of the noise (31stat2), so S₀ − S₁ averages 2σ² and S₁ averages 26σ²; each per direction, the two sit near each other, as in 30stat2’s F. Here the ratio is far above 1, so some bend is missing, though the test does not say which. A second check of this kind compares two readings of how sharp the top of the likelihood is: its bend (30r4), and the spread of the separate readings’ slopes. When the model is right they agree.</p>
+  <p data-pid="450522">Added-power technique: <b>to test the form of a straight fit, add the squares and cubes of its fitted values as columns, refit, and compare the fall in the total squared miss, per added column, with the remaining total per remaining direction; a ratio well above 1, judged by the table of F, says a bend or a missing product is there, without saying which.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat9.4.1</span><span class="ph understand">understand</span>Why does adding powers of the fitted values test the form of a fit without naming the bend, and what ratio judges whether they help?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat95">
+  <h2 class="sthead"><span class="stno">31stat95</span>Two Models That Do Not Nest</h2>
+  <p data-pid="8cdcfa">Joy times 50 gaps between buses at a stop and has two stories: gaps that forget (30m2), or gaps bunched round a middle like a bell. Neither story is a special case of the other, so footing 4’s ratio of added columns cannot choose. She fits each story by its most likely settings (30r) and compares them gap by gap.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the buses">
+d_i = \ln f_A(x_i) - \ln f_B(x_i) @@ each gap’s vote; A forgets
+\bar d = 0.08,\ \ s_d = 0.25,\ \ n = 50 @@ 
+z = \tfrac{\bar d}{s_d/\sqrt n} = \tfrac{0.08 \times 7.07}{0.25} \approx 2.26 @@ the sample-average technique (30q1)
+\htmlClass{new}{|z| > 1.96:\ \text{the forgetting gaps fit better}} @@ the bell test (30s1)
+  </pre>
+  <p data-pid="b06e0d">Each dᵢ is one reading’s vote, and n times their average is the log of the likelihood ratio (30t1). If the two stories fit equally well, the votes average 0, and their average wobbles by s_d/√n. A |z| under 1.96 says the data cannot choose, which is an answer too. A story with more knobs fits better by luck, so each is charged for its knobs first, as 31stat2 charged each column.</p>
+  <p data-pid="babe66">Vote-by-reading technique: <b>to compare two fitted models that do not nest, take for each reading the difference of its log-likelihoods under the two, and judge the average difference by its width, the spread of the differences over √n, with the bell test; a large z of either sign picks a model, and a small one says the data cannot tell them apart.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat9.5.1</span><span class="ph understand">understand</span>How are two fitted models that do not nest compared reading by reading, and what does a small result say?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat96">
+  <h2 class="sthead"><span class="stno">31stat96</span>Did the Rule Change Partway?</h2>
+  <p data-pid="1e0c86">Randy fits the level of a well, in metres below the rim, on the week’s rain, over 20 weeks. A new pump went in at week 11, and he wants to know whether the rule changed then. He fits one line to all 20 weeks, then a separate line to each side of the change.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the well">
+S_{\text{all}} = 30;\ \ S_1 + S_2 = 16 @@ one line, then two
+k = 2 \text{ weights a line},\ \ n - 2k = 16 @@ 
+F = \tfrac{(S_{\text{all}} - S_1 - S_2)/k}{(S_1 + S_2)/(n - 2k)} = \tfrac{14/2}{16/16} = 7 @@ 
+\htmlClass{new}{7 > 3.63} @@ the 5% line for 2 and 16 degrees
+  </pre>
+  <p data-pid="607d4a">Two lines are one line with a yes-or-no column for the second side and its product with rain (31stat81), so this is footing 4’s test of added columns, two of them. The rule changed. But the change point must be named before looking: searching every week for the largest F finds a large one by luck, as the best of many held-back tries flatters (31stat3), and a searched break needs its own, higher line.</p>
+  <p data-pid="fa179d">Break technique: <b>to test whether a fitted rule changed at a point named in advance, fit one rule to all the readings and one to each side, and compare the fall in the total squared miss, per added weight, with the two sides’ total per remaining direction by the table of F; a break found by searching every point needs a higher line.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat9.6.1</span><span class="ph understand">understand</span>How does fitting one rule and then two test whether a rule changed partway, and why must the change point be named before looking?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat97">
+  <h2 class="sthead"><span class="stno">31stat97</span>Checking a Yes-or-No Fit</h2>
+  <p data-pid="24080c">Terry fits the chance that a seed sprouts on the hours it was soaked, by 31stat4’s logistic model, for 500 seeds; 300 sprouted. A miss of a 1 or a 0 cannot be judged alone, so he sorts the seeds by fitted chance into ten groups of 50 and, in each group, compares the sprouts seen with the total of the fitted chances.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the seeds">
+\chi^2 = \textstyle\sum_g \Big(\tfrac{(O_g - E_g)^2}{E_g} + \tfrac{(N_g - F_g)^2}{F_g}\Big) @@ sprouted, and not, in each group
+\nu = 10 - 2 = 8;\ \ \chi^2 = 6.2 < 15.51 @@ the 5% line: no misfit shown
+\ell_0 = 500(0.6\ln 0.6 + 0.4\ln 0.4) \approx -336.5 @@ the share alone
+\htmlClass{new}{1 - \ell/\ell_0 = 1 - \tfrac{250}{336.5} \approx 0.26} @@ the fit has ℓ = −250
+  </pre>
+  <p data-pid="f3929f">The eight degrees, two fewer than the groups, are held in trust: runs on the computer show χ² behaving so when the model is right. The second number is, from here on, a <i>gain score</i>: how far the fit’s log-likelihood climbs from that of the plain share, as a part of the way to 0, the log-likelihood of a fit that called every seed with certainty. It is not 31stat1’s share of spread, and a few tenths is ordinary for a good fit of yes-or-no answers.</p>
+  <p data-pid="38e750">Grouped-check technique: <b>to check a fit of yes-or-no answers, sort the cases by fitted chance into about ten groups and compare, in each, the yeses and noes seen with those the chances predict, by χ² with two fewer degrees than groups; and score the fit by one less the ratio of its log-likelihood to that of the plain share, a gain that is not a share of spread.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat9.7.1</span><span class="ph understand">understand</span>Why are the cases of a yes-or-no fit sorted into groups by fitted chance before seen and predicted counts are compared, and why is the gain score not a share of spread?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat98">
+  <h2 class="sthead"><span class="stno">31stat98</span>Two Slopes That Should Agree</h2>
+  <p data-pid="7539ec">Jean asks how much each extra litre a day adds to the crop of her 80 berry bushes. But she waters more where the bushes look poor, on thin soil she never measured, so the plain slope of crop on water is pulled down by the soil. A drip line runs from a tank, and the water each bush gets falls with its distance along the line, which acts on the crop only through the water. From here on, an <i>outside lever</i> is such an input: it moves the input of interest and touches the outcome by no other path.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bushes">
+y = a + \beta x + u @@ u: the unmeasured soil
+\textstyle\sum (z_i - \bar z)(y_i - \bar y) \approx \beta\sum (z_i - \bar z)(x_i - \bar x) @@ z does not lean with u
+b_z = \tfrac{\sum(z_i - \bar z)(y_i - \bar y)}{\sum(z_i - \bar z)(x_i - \bar x)} = \tfrac{13}{20} = 0.65 @@ the lever’s slope
+b = 0.42,\ \ w = 0.05;\ \ b_z = 0.65,\ \ w_z = 0.12 @@ slopes and widths
+H = \tfrac{(0.65 - 0.42)^2}{0.12^2 - 0.05^2} = \tfrac{0.0529}{0.0119} \approx 4.45 @@ 
+\htmlClass{new}{4.45 > 3.841:\ \text{the water is not clean}} @@ χ² with 1 degree (30s4)
+  </pre>
+  <p data-pid="8637d4">If the water were clean, both slopes would aim at β, and the plain one, with the smaller width, would be the better. Held in trust: their difference then has spread equal to the difference of their spreads, because the plain slope is the sharpest possible when the input is clean. A large H says the plain slope is leaned on. With two levers each gives its own slope; if both are clean, the misses of the lever fit lean on neither, and n times the R² of those misses on the levers is judged by χ² with one degree per spare lever. For Jean’s second lever, 80 × 0.02 = 1.6, under 3.841: the levers agree.</p>
+  <p data-pid="d061c3">Outside-lever technique: <b>when an input may lean with something unmeasured, an outside lever that moves it and touches the outcome by no other path gives the slope as the lever’s co-spread with the outcome over its co-spread with the input; the squared difference of that slope and the plain one, over the difference of their spreads, judged by χ² with one degree, tests whether the input is clean, and with spare levers the lean of the misses on the levers tests whether the levers are.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat9.8.1</span><span class="ph understand">understand</span>How does an outside lever give a slope that an unmeasured cause cannot pull, and how does comparing it with the plain slope test whether the input is clean?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat99">
+  <h2 class="sthead"><span class="stno">31stat99</span>Every Choice of Doubtful Columns</h2>
+  <p data-pid="08b4ec">Sarah asks whether hedgerows raise the number of birds on farms. She has one firm column, the length of hedgerow, and three doubtful ones she could put in or leave out: field size, distance to the nearest wood and height above the sea. Each choice gives a different hedgerow weight, so she fits all 2³ = 8 and lists each weight with its width.</p>
+  <pre class="lines" data-k="ember" data-label="this page: eight fits">
+b:\ 1.9,\ 1.6,\ 1.4,\ 1.2,\ 1.1,\ 0.9,\ 0.8,\ 0.6 @@ birds per 100 m of hedge
+w:\ 0.4,\ 0.4,\ 0.5,\ 0.5,\ 0.6,\ 0.5,\ 0.5,\ 0.45 @@ the widths
+\text{lowest } b - 2w = 0.6 - 0.9 = -0.3 @@ 
+\text{highest } b + 2w = 1.9 + 0.8 = 2.7 @@ 
+\htmlClass{new}{-0.3 \text{ to } 2.7 \text{ straddles } 0:\ \text{fragile}} @@ 
+  </pre>
+  <p data-pid="90f152">From here on, the <i>bounds</i> of a weight are the lowest value of weight less two widths and the highest value of weight plus two widths, over every choice of the doubtful columns. When they straddle 0, whether the weight stands clear of 0 hangs on which columns were trusted, a choice the data did not make. That is the honest report when the choice cannot be made on other grounds. A softer reading counts the share of the choices in which the weight stands clear of 0.</p>
+  <p data-pid="268b8e">All-choices technique: <b>when some columns are doubtful, refit with every combination of them in or out, and report the lowest weight less two widths and the highest weight plus two widths for the column of interest; if those bounds straddle 0 the finding is fragile, since it depends on a choice of columns the data did not make.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat9.9.1</span><span class="ph understand">understand</span>Why refit over every choice of doubtful columns, and what does it mean when the bounds of a weight straddle zero?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat910">
+  <h2 class="sthead"><span class="stno">31stat910</span>Moves to Watch Out For</h2>
+  <p data-pid="388443">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\chi^2/\nu = 2.3,\ \text{so the model is wrong}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the bars may be drawn too small; the ratio cannot tell which (31stat91)
+\chi^2/\nu = 0.2,\ \text{so a very good fit}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the bars are too large or the readings agree too well (31stat91)
+\text{every weight in the table is an effect}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only the input the fit was built for; each other weight answers a narrower question (31stat93)
+\text{search every week for the largest } F\text{, then test it}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; name the change point first; a searched break needs a higher line (31stat96)
+\text{gain score } 0.26\text{, so a quarter of the spread}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it is a climb in log-likelihood, not a share of spread (31stat97)
+\text{one fit, with the columns I chose, reported alone}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal, but a weight whose bounds straddle 0 over every choice is fragile; report the bounds (31stat99)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat9.10.1</span><span class="ph understand">understand</span>Which move above reads a misfit ratio far below one as good news, and what does such a ratio really say about the error bars or the readings?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">31·stat9.11.1</span><span class="tagq">do</span>Choose a straight fit with stated error bars, find its misfit ratio and the width that ratio should have, and say whether the misses match the bars.</div>
+  <div class="chq"><span class="chid">31·stat9.11.2</span><span class="tagq">make</span>Make up a fit on two columns that lean together, take one column out of both the outcome and the other column, and check that the slope of the misses equals the weight in the full fit.</div>
+  <div class="chq"><span class="chid">31·stat9.11.3</span><span class="tagq">converse</span>A right model with honest bars gives a misfit ratio near one. Turn it round: does a ratio near one show that the model is right and the bars honest? Build a case where a wrong model and wrong bars together give a ratio near one.</div>
+  <div class="chq"><span class="chid">31·stat9.11.4</span><span class="tagq">edge</span>Say what the outside-lever slope does as the lever’s co-spread with the input shrinks toward nothing, and what happens to its width.</div>
+  <div class="chq"><span class="chid">31·stat9.11.5</span><span class="tagq">open</span>With a single outside lever, no test on the data can show that it touches the outcome by no other path. Say what kind of evidence, beyond the data, could make such a claim believable, and whether any could settle it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r31stat8.html">← 31·stat8 · how do you fit data that won’t lie straight?</a><a href="r31concl.html">31·∎ · one product gives functions lengths, angles and closest points →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="ee9c5d">The misfit ratio is the <b>reduced chi-squared statistic</b>, also the <b>Birge ratio</b>, and ν the <b>degrees of freedom</b>. Taking the other columns out first is the <b>Frisch-Waugh-Lovell</b> result, or <b>partialling out</b>; the taken-out plot is the <b>partial regression plot</b> or <b>added variable plot</b>, and the part-plus-miss plot the <b>partial residual plot</b> or <b>component plus residual plot</b>; a point that sets a weight alone has high <b>leverage</b>. Reading every weight of an adjusted fit as an effect is the <b>Table 2 fallacy</b>; the arrow picture is a <b>causal diagram</b> or <b>directed acyclic graph</b>, the input of interest the <b>exposure</b>, a thing acting on both a <b>confounder</b>, a thing on the path a <b>mediator</b>; the −0.3 is a <b>controlled direct effect</b> and the −1.3 a <b>total effect</b>. Adding powers of the fitted values is <b>Ramsey’s RESET test</b>, judged by an <b>F-test</b>; comparing the two readings of the top’s sharpness is White’s <b>information matrix test</b>. The vote by reading is <b>Vuong’s closeness test</b> for <b>non-nested</b> models. The break test is the <b>Chow test</b> for a <b>structural break</b>; a searched break is the <b>Quandt likelihood ratio test</b>, or sup-F test, with Andrews’s critical values. The grouped check is the <b>Hosmer-Lemeshow test</b>, and the gain score <b>McFadden’s pseudo-R²</b>. An outside lever is an <b>instrumental variable</b>, its slope the <b>Wald estimator</b> or <b>instrumental-variables estimator</b>, generalised by <b>two-stage least squares</b>; an input leaned on by the misses is <b>endogenous</b>, and comparing the two slopes is the <b>Durbin-Wu-Hausman test</b>; testing spare levers is the <b>Sargan-Hansen test</b> or <b>J test</b> of <b>overidentifying restrictions</b>. Refitting over every choice of doubtful columns is <b>extreme bounds analysis</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="c82371">Mordecai Ezekiel drew partial residual plots in 1924. Raymond Birge used the ratio of seen to expected scatter to judge physical constants in 1932. Ragnar Frisch and Frederick Waugh showed in 1933 that taking a trend out first gives the same slope, and Michael Lovell gave the general form in 1963. Philip Wright used an outside lever in 1928, and Olav Reiersøl named instrumental variables in 1945. James Durbin compared the two slopes in 1954, De-Min Wu in 1973 and Jerry Hausman in general in 1978; Denis Sargan tested spare levers in 1958, and Lars Peter Hansen extended the test in 1982. Gregory Chow set out the break test in 1960, and James Ramsey the added-power test in 1969. Daniel McFadden proposed his gain score in 1974, and David Hosmer and Stanley Lemeshow their grouped check in 1980. Halbert White gave the information matrix test in 1982, and Quang Vuong his closeness test in 1989. Edward Leamer set out extreme bounds in 1983, and Ross Levine and David Renelt applied them widely in 1992. Daniel Westreich and Sander Greenland named the Table 2 fallacy in 2013.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>32·phys2 · Can a Lens Do a Fourier Transform?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r32nav4.html">← 32·nav4 how does a moving antenna make a sharp picture?</a><a href="r32phys3.html">next: 32·phys3 how small a spot can light make? →</a></p>
+  <div class="tags"><span class="tag vcls">light and optics</span><span class="tag phys">32·phys2 · physics</span></div>
+  <h1>Can a Lens Do a Fourier Transform?</h1>
+  <p data-pid="98a4b3">Can a lens do a Fourier transform? Shine a widened laser beam through a fine wire mesh and catch the light at the focus of a lens: the card shows no mesh at all, but a square grid of bright spots. A lens sends every direction of light to its own point, and the directions in which a lit thing sends its light are its turnings. So the focal plane holds the transform of the thing, laid out in space, where a card, a hole, a blade or a plate can change it before a second lens puts the picture back together. This page reads that with 32e’s transform, 32d’s blends, 32phys6’s many slits, 21bio53’s side beams and 23phys53’s knife edge: filtering a picture, scoring a lens, seeing clear things, recording a whole wave, and finding a turn that was never recorded.</p>
+  <p class="gesture" data-pid="4c32ec">Ask which plane holds the transform. A change made there multiplies the transform, so its effect on the picture is a blend. Then ask what the record keeps: a plate or a sensor keeps only brightness, so the turns must be carried into brightness by a reference, by a quarter-turn shift, or by bouncing between two planes whose sizes are known.</p>
+</header>
+
+<section class="class step" data-step="32phys21">
+  <h2 class="sthead"><span class="stno">32phys21</span>The Focal Plane Holds the Transform</h2>
+  <p data-pid="73e4e0">Joy widens a red laser beam, wavelength 633 nm, so that it falls on a wire mesh as one flat wave. The wires are 0.1 mm apart each way, and the mesh sits at the front focus of a lens of focus 200 mm. On a card at the back focus there is no mesh: there is a square grid of spots. The mesh is two gratings crossed, and 32phys6 sends a grating’s light off at the slants where sin θ is a whole number of wavelengths over the spacing. A lens brings every ray of one slant to one point of its focal plane, about f θ from the middle (21f).</p>
+  <pre class="lines" data-k="ember" data-label="this page: where the mesh’s spots fall">
+\sin\theta = \tfrac{\lambda}{d} = \tfrac{633 \times 10^{-9}}{10^{-4}} @@ the first side beam (32phys6)
+\theta \approx 0.00633 @@ radians
+x = f\theta \approx 200 \times 0.00633 \text{ mm} @@ one slant, one point
+\htmlClass{new}{\text{spots } 1.27 \text{ mm apart, each way}} @@ 
+  </pre>
+  <p data-pid="05076d">The same holds for any thin lit thing. Write t(x, y) for the share of the wave’s size and turn it lets through. The part of t that is the turning of ξ cycles per unit length sends its light off at the slant with sin θ = λξ, and its amount is the transform t̂ at ξ (32e1), run in two directions at once as 32·chem.1 ran it in three. The lens sends that light to the point λfξ from the middle. With the thing at the front focus, the turns of the different beams line up as well.</p>
+<div class="eqline c6" data-tex="U(x) \propto \hat t\Big(\tfrac{x}{\lambda f}\Big)"></div>
+  <p data-pid="8bbffd">A second lens of the same focus, one focus beyond the card, transforms again. Two forward transforms give the thing back reflected through the middle, since 32e3 undoes the transform with the turning run the other way. So the mesh comes back, upside down. This is 21bio53’s rule seen whole: a lens builds its picture by adding back the beams it catches, and each beam it misses is a turning missing from the picture. From here on, the focal plane behind a lens is its <i>transform plane</i>.</p>
+  <p data-pid="2ff622">Transform-plane technique: <b>a thin thing lit by one flat wave of wavelength λ, at the front focus of a lens of focus f, lays the transform of what it lets through across the back focal plane, the turning of ξ cycles per unit length landing λfξ from the middle; a second lens transforms again and gives back the thing, upside down, so the picture is the sum of the beams the lenses catch.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·phys2.1.1</span><span class="ph understand">understand</span>Why does a lens lay the transform of a lit thing across its focal plane, and why does a second lens give the thing back upside down?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32phys22">
+  <h2 class="sthead"><span class="stno">32phys22</span>Blocking Part of the Transform</h2>
+  <p data-pid="52d72f">Evita sets up Joy’s mesh with both lenses and puts a narrow slit in the transform plane, lying along the row of spots that runs across. Only the turnings that change along the row pass. The picture behind the second lens now shows only the wires that cross the row; the wires along it are gone. She turns the slit upright and the other set comes back alone.</p>
+  <p data-pid="099b93">Any mask M in the transform plane multiplies the transform. A product in one plane is a blend in the other (32d1), so the picture is the thing blended with the mask’s own transform, scaled. A small hole passes only slow turnings, and the picture is smoothed as 32d2 smoothed. A dot that blocks the middle passes only fast turnings, and only edges are left.</p>
+  <pre class="lines" data-k="ember" data-label="masks in the transform plane">
+\text{picture} = t * \check M @@ a product becomes a blend (32d1)
+\text{small hole: slow turnings} @@ a smoothed picture (32d2)
+\text{middle blocked: fast turnings} @@ only the edges
+\htmlClass{new}{\text{a slit: detail one way only}} @@ 
+  </pre>
+  <p data-pid="71376a">Jean’s laser beam, 2 mm wide, carries fine ripples from dust on its lenses. She focuses it with a lens of focus 25 mm. The smooth beam’s spot is a box’s transform, about λf/D wide, while the ripples are fast turnings and land well away from it. A pinhole a little wider than the spot passes the smooth beam and stops the ripples, and a second lens makes it flat again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a pinhole that cleans a beam">
+\tfrac{\lambda f}{D} = \tfrac{633 \text{ nm} \times 25 \text{ mm}}{2 \text{ mm}} @@ first dark place of the box’s transform (32e1)
+\htmlClass{new}{\approx 7.9\ \mu\text{m}:\ \text{a pinhole near } 10\ \mu\text{m}} @@ 
+  </pre>
+  <p data-pid="b1a479">Transform-mask technique: <b>a mask in the transform plane multiplies the thing’s transform, so the picture behind the second lens is the thing blended with the mask’s own transform: a small hole passes only slow turnings and smooths, a blocked middle keeps only edges, a slit keeps the detail that changes one way, and a pinhole a little wider than λf/D cleans a beam of width D of its fine ripples.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·phys2.2.1</span><span class="ph understand">understand</span>What happens to the picture when part of the transform plane is blocked, and why is the result a blend of the thing with something else?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32phys23">
+  <h2 class="sthead"><span class="stno">32phys23</span>Scoring a Lens by the Contrast It Passes</h2>
+  <p data-pid="e7cf5d">Claire photographs a chart of stripes whose brightness rises and falls as a cosine, finer and finer across the chart. Her light is daylight, not a laser: each point of the chart shines on its own, the turns between points jump at random, and so their brightnesses add, not their waves. The picture’s brightness is the chart’s brightness blended with the picture of one point (32d1).</p>
+  <p data-pid="8592db">From here on, the <i>point blur</i> is the picture of one bright point, scaled to a total of 1, and the <i>contrast score</i> at a fineness ξ is the size of its transform there. A cosine stripe of fineness ξ is two turnings, so it comes through a cosine of the same fineness, its swing scaled by the score. Scores of parts in a chain multiply, as 32elec2’s gains did.</p>
+  <pre class="lines" data-k="ember" data-label="brightness adds, so contrast multiplies">
+I = O * B @@ picture = chart blended with point blur
+\hat I(\xi) = \hat O(\xi)\,\hat B(\xi) @@ the product of transforms (32d1)
+\hat B(0) = 1 @@ B totals 1
+\htmlClass{new}{\text{contrast out} = |\hat B(\xi)| \times \text{contrast in}} @@ 
+  </pre>
+  <p data-pid="eb82c5">For a lens held only by its opening, the point blur is the square of the size of the opening’s transform (footing 1). The transform of a squared size is the opening’s overlap with itself slid, the h = f * f̃ of 32e4. So the score at ξ is the share of the opening that overlaps a copy of itself slid by λfξ. For an opening shaped as a slit of width D the overlap is a triangle, falling to nothing at the cutoff D/(λf), which is 1/(λN) for the stop number N of 23phys31. A round opening falls a little faster at first, to the same cutoff.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a lens at stop 4, green light, slit-shaped opening">
+\xi_c = \tfrac{1}{\lambda N} = \tfrac{1}{0.00055 \text{ mm} \times 4} @@ 
+\approx 455 \text{ cycles a mm} @@ nothing finer passes
+\htmlClass{new}{100 \text{ a mm}:\ 1 - \tfrac{100}{455} \approx 0.78} @@ the triangle
+\textstyle\int_{-1}^{1} \big(\tfrac{\sin \pi u}{\pi u}\big)^2 du \approx 0.90 @@ the share of a point’s light between its first dark places, of a total 1 (32e4)
+  </pre>
+  <p data-pid="191ea9">A wrong focus or a poorly shaped surface adds turns across the opening; from here on the opening with its turns is the <i>opening function</i>. Turns that differ across the overlap cancel part of it, and the size of a total is at most the total of the size (30c), so every score falls and none rises. Contrast-score technique: <b>where the points of a scene shine on their own, its picture is the scene blended with the point blur, so stripes of each fineness keep their contrast times the size of the point blur’s transform; for a lens held only by its opening that score is the share of the opening that overlaps itself slid by λfξ, reaching nothing at the cutoff 1/(λN); turns across the opening can only lower it; and scores of parts in a chain multiply.</b> The round opening’s share of light inside its first dark ring, about 0.84, needs the drum functions of rung 33.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·phys2.3.1</span><span class="ph understand">understand</span>Why is a picture in light whose points shine on their own the scene blended with the picture of one point, and why does a lens pass no stripes finer than a certain cutoff?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32phys24">
+  <h2 class="sthead"><span class="stno">32phys24</span>Making Clear Things Show</h2>
+  <p data-pid="4508b8">Terry has a clear flake in water under his microscope, 0.5 μm thick, its bend number 0.04 above the water’s. It changes only the turn of the light, by φ, and lets all of it through. The brightness of e^(iφ) is 1 everywhere: the flake is invisible. For a small turn e^(iφ) is about 1 + iφ (26). In the transform plane the 1 is the bright spot of the straight light in the middle, and the iφ is the detail, spread around it.</p>
+  <pre class="lines" data-k="ember" data-label="a weak turn, three masks at the middle spot">
+e^{i\varphi} \approx 1 + i\varphi @@ straight light plus a quarter-turned part
+\text{nothing done}:\ |1 + i\varphi|^2 \approx 1 @@ clear stays clear
+\text{spot blocked}:\ |i\varphi|^2 = \varphi^2 @@ detail bright on black
+\htmlClass{new}{\text{spot turned a quarter}:\ |i + i\varphi|^2 \approx 1 + 2\varphi} @@ brightness follows the turn
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s flake in green light">
+\varphi = 2\pi \times \tfrac{0.5 \times 0.04}{0.55} \approx 0.23 @@ path over wavelength, in turns of 2π
+\varphi^2 \approx 0.05 @@ blocked: faint, but on black
+\htmlClass{new}{1 + 2\varphi \approx 1.46} @@ turned: about half again as bright as the ground
+  </pre>
+  <p data-pid="329d78">Dimming the middle spot as well as turning it lowers the 1 and raises the contrast further. For warm air rising from a candle, too wide for a microscope, Terry uses 23phys53’s knife edge at the focus of a mirror. The air bends each ray by a small slant α, which moves its light in the transform plane by fα. A blade set at the edge of the straight light’s spot passes more where the slant leans one way and less where it leans the other, so the brightness follows the slope of the turn: the rate at which the air’s bend number changes across the beam.</p>
+  <p data-pid="674ac0">Clear-thing technique: <b>a clear thing changes only the turn of the light, which brightness cannot show; in the transform plane, block the straight light’s spot and the detail shows bright on dark, as the square of the turn; shift that spot by a quarter turn and the brightness becomes about 1 + 2φ, following the turn itself; cut the spot with a blade and the brightness follows the slope of the turn, which shows warm air and flowing gas.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·phys2.4.1</span><span class="ph understand">understand</span>Why is a clear thing invisible in an ordinary picture, and what three changes at the middle of the transform plane make it show?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32phys25">
+  <h2 class="sthead"><span class="stno">32phys25</span>Recording the Turns as Well as the Brightness</h2>
+  <p data-pid="c5b2b4">Sarah splits a laser beam in two. One part lights a small carved horse, and the light it scatters, O, falls on a fine-grained plate. The other part, R, the reference, goes straight to the plate at a slant θ. The plate keeps only brightness, but the brightness of a sum holds the turns of each part against the other:</p>
+  <pre class="lines" data-k="ember" data-label="what the plate keeps, and what it gives back">
+|R + O|^2 = |R|^2 + |O|^2 + \bar R\,O + R\,\bar O @@ O’s turns ride in the cross terms
+\text{lit again by } R:\ \ |R|^2\,O @@ the horse’s own wave, turns and all
+\text{and } R^2\,\bar O @@ a twin, sent off the other way
+\htmlClass{new}{\text{and } R\,(|R|^2 + |O|^2)} @@ glare near the straight beam
+  </pre>
+  <p data-pid="c039f2">Looking through the lit plate, Sarah sees the horse in depth, and moving her head shows its sides. The slant of the reference puts the turning e^(2πix sin θ/λ) in front of each cross term, so in the transform plane they sit sin θ/λ either side of the glare. If the horse’s light spreads over slants up to a half spread s, the glare spreads twice as far, and the three stay apart when sin θ is at least three times sin s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: fringes on the plate, reference at 30°">
+\tfrac{\lambda}{\sin\theta} = \tfrac{633 \text{ nm}}{0.5} \approx 1.27\ \mu\text{m} @@ the fringe spacing
+\approx 790 \text{ fringes a mm} @@ the plate must hold these
+\htmlClass{new}{\text{a path drift of } \tfrac{\lambda}{4} \text{ slides each fringe a quarter}} @@ so everything holds still during the exposure
+  </pre>
+  <p data-pid="e75555">Whole-wave technique: <b>to record a wave’s turns as well as its brightness, add a steady reference from the same laser and record the brightness of the sum; its cross term holds the wave, so lighting the record with the reference again sends out the wave itself, with a twin and some glare; tilting the reference by a slant at least three times the wave’s own half spread keeps the three apart, the record must hold fringes λ/sin θ apart, and every path must hold still to a small part of a wavelength while it is made.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·phys2.5.1</span><span class="ph understand">understand</span>How does adding a reference wave let a record of brightness alone hold the turns of a wave, and why is the reference tilted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32phys26">
+  <h2 class="sthead"><span class="stno">32phys26</span>Finding a Turn That Was Not Recorded</h2>
+  <p data-pid="f349a5">Mike tests the flatness of a window in a beam-splitting setup whose reference mirror can be moved by an eighth of a wavelength, which lengthens its path, there and back, by a quarter wave: a quarter turn. At each point the brightness is A + B cos(φ + the step), with A and B unknown there. He takes four readings, one at each step.</p>
+  <pre class="lines" data-k="ember" data-label="four steps of a quarter turn">
+I_0 = A + B\cos\varphi,\ \ I_2 = A - B\cos\varphi @@ 
+I_1 = A - B\sin\varphi,\ \ I_3 = A + B\sin\varphi @@ 
+\tan\varphi = \tfrac{I_3 - I_1}{I_0 - I_2} @@ A and B cancel
+7, 3, 3, 7:\ \ \tan\varphi = 1,\ \varphi = \tfrac{\pi}{4} @@ both differences positive
+\htmlClass{new}{\text{height} = \tfrac{\varphi}{2\pi} \times \tfrac{\lambda}{2} \approx 40 \text{ nm}} @@ light goes there and back
+  </pre>
+  <p data-pid="9c0c31">The signs of the two differences place φ in the right quarter of the whole turn, and neighbouring points are stitched together by adding whole turns wherever the reading jumps. Without a reference, as with 32·chem.3’s crystal spots or a laser beam whose brightness is known at a lens and at its focus, only the sizes in two planes linked by a transform are known. Then guess the turns, transform, keep the new turns and put in the known sizes, transform back, do the same, and repeat, by 32k’s fast transform.</p>
+  <pre class="lines" data-k="ember" data-label="why the miss never grows">
+E_{k+1} = \|G_{k+1} - G_{k+1}^\prime\| \le \|G_{k+1} - G_k^\prime\| @@ G′ₖ₊₁ is the nearest with the right sizes (31b); G′ₖ is one such
+= \|g_{k+1} - g_k^\prime\| @@ the transform keeps distance (32e4)
+\le \|g_k - g_k^\prime\| @@ gₖ₊₁ is the nearest with the other plane’s sizes; gₖ is one such
+\htmlClass{new}{= E_k} @@ the transform again
+  </pre>
+  <p data-pid="fab9d4">At each point the nearest number of a given size is the one with the same turn, so keeping the turns and putting in the sizes is a nearest point. The miss never grows, but it can stall short of the answer. Run with a wanted pattern in place of a measured one, the same bouncing designs a plate that changes only turns and still lights that pattern. Lost-turn technique: <b>with a reference, step its path by quarter turns, read four brightnesses at each point, and take the turn from the arctangent of the two differences, which cancels the unknown background and swing, then stitch whole turns between neighbours; without one, but with the sizes known in two planes linked by a transform, bounce between them, each time keeping the turns and putting in the known sizes; each step is a nearest point and the transform keeps distance, so the miss never grows, though it can stall.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·phys2.6.1</span><span class="ph understand">understand</span>How do readings with a stepped reference give back a lost turn, and why can bouncing between two planes never make the miss grow?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32phys27">
+  <h2 class="sthead"><span class="stno">32phys27</span>Moves to Watch Out For</h2>
+  <p data-pid="9506c3">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the focal plane shows the thing, smaller}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it shows the transform: spots for a mesh, not wires (32phys21)
+\text{a pinhole in the transform plane sharpens}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it passes only slow turnings, so it smooths; a blocked middle keeps edges (32phys22)
+\text{enlarge more, pass finer stripes}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the contrast score reaches nothing at 1/(λN) however large the picture (32phys23)
+\text{a clear flake shows if lit brighter}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; brightness cannot show a turn; block or turn the middle spot (32phys24)
+\text{the plate records the wave itself}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it records brightness only; the turns ride in the cross term with the reference (32phys25)
+\varphi = \arctan\tfrac{I_3 - I_1}{I_0 - I_2} \text{ alone}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the ratio leaves a half turn open; read the signs of both differences first (32phys26)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·phys2.7.1</span><span class="ph understand">understand</span>Which move above treats a record of brightness as if it held the turns of a wave, and what puts the turns into the record?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">32·phys2.8.1</span><span class="tagq">do</span>Choose a mesh, a wavelength and a lens, find where the spots of the transform fall, and say which mask in the transform plane would leave only the wires that run one way.</div>
+  <div class="chq"><span class="chid">32·phys2.8.2</span><span class="tagq">make</span>Make up an opening shaped as a slit and a lens, find its contrast score at several finenesses, and check the score against the picture of a chart of stripes of each fineness.</div>
+  <div class="chq"><span class="chid">32·phys2.8.3</span><span class="tagq">converse</span>A lens held only by its opening passes nothing finer than its cutoff. Decide whether a picture that holds nothing finer than some fineness must have come through such a lens, and give a reason.</div>
+  <div class="chq"><span class="chid">32·phys2.8.4</span><span class="tagq">edge</span>Say what the quarter-turn method shows as the turn across a clear thing grows from small to large, and where the brightness stops following the turn.</div>
+  <div class="chq"><span class="chid">32·phys2.8.5</span><span class="tagq">open</span>Bouncing between two planes can stall short of the answer. Say what extra knowledge about the thing might keep it from stalling, and how you would test whether it helps.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r32nav4.html">← 32·nav4 · how does a moving antenna make a sharp picture?</a><a href="r32phys3.html">32·phys3 · how small a spot can light make? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="0e5d71">The subject is <b>Fourier optics</b>. The transform plane is the <b>Fourier plane</b> or <b>back focal plane</b>, and two lenses a focus apart from each plane make a <b>4f system</b> or <b>4f correlator</b>. Building the picture from the beams caught is <b>Abbe’s theory of image formation</b>, the mesh and slit the <b>Abbe-Porter experiment</b>, masks in the transform plane <b>spatial filtering</b>, and the beam-cleaning pinhole a <b>spatial filter</b>. The point blur is the <b>point spread function</b>, the contrast score the <b>modulation transfer function</b> (MTF), and with its turns the <b>optical transfer function</b> (OTF); light whose points shine on their own is <b>incoherent</b>, and laser light <b>coherent</b>. The opening function is the <b>pupil function</b>, its turns <b>aberrations</b> or <b>wavefront error</b>, the cutoff the <b>cutoff frequency</b>, and the share of light inside a radius the <b>encircled energy</b>. Blocking the middle spot is <b>dark-field microscopy</b>, turning it a quarter <b>phase-contrast microscopy</b> with a <b>phase ring</b> or <b>phase plate</b>, and the blade <b>schlieren photography</b>; a clear thing that changes only the turn is a <b>phase object</b>. Recording with a reference is <b>holography</b>, the record a <b>hologram</b>, the two beams the <b>reference beam</b> and <b>object beam</b>, the slanted reference <b>off-axis holography</b>, and the twin the <b>twin image</b>. Finding a lost turn is <b>phase retrieval</b>; the stepped reference is <b>phase-shifting interferometry</b> with the <b>four-step algorithm</b>, stitching whole turns <b>phase unwrapping</b>, the bouncing the <b>Gerchberg-Saxton algorithm</b> or <b>error reduction</b>, and its design form the <b>adaptive-additive algorithm</b>, which drives a <b>spatial light modulator</b> or makes a <b>kinoform</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="832a79">Ernst Abbe set out how a microscope builds its picture from the beams it catches in 1873, and Albert Porter showed it with a mesh and masks in 1906. Pierre-Michel Duffieux treated lenses with the Fourier transform in a book of 1946, and the transfer function came into general use for testing lenses in the 1950s. August Toepler built the schlieren method in 1864, after Léon Foucault’s knife-edge test. Frits Zernike devised phase contrast in the 1930s and received the Nobel Prize in Physics in 1953. Dennis Gabor invented holography in 1947 and received the Nobel Prize in Physics in 1971; Emmett Leith and Juris Upatnieks made the slanted reference work with lasers in 1962 to 1964, and Yuri Denisyuk made holograms seen by reflected light in 1962. Ralph Gerchberg and Owen Saxton published their bouncing method in 1972, and James Fienup showed in 1982 that its miss never grows and gave faster variants. Stepped-reference testing of surfaces was published by John Bruning and colleagues in 1974.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

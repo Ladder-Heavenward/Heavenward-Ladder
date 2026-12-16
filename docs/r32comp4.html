@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>32·comp4 · How Do You Make the Most of a Noisy Line?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r32comp3.html">← 32·comp3 how is a learning network built and fed?</a><a href="r32comp5.html">next: 32·comp5 how are chips printed, measured and counted good? →</a></p>
+  <div class="tags"><span class="tag vcls">graphics and signals</span><span class="tag comp">32·comp4 · computing</span></div>
+  <h1>How Do You Make the Most of a Noisy Line?</h1>
+  <p data-pid="6d1d0f">How do you make the most of a noisy line? 30comp measured what a message holds, found that a line flipping each bit with chance ε carries any rate below 1 − h(ε), and held in trust that a hissing line of width B carries B log₂(1 + S/N) bits a second. That says what is possible, not how to reach it. This page sorts noise by how its power spreads over frequency, pours a fixed power over channels of different noise, finds any line’s capacity by two updates in turn, and splits a many-antenna link by 31f2’s turn, stretch and turn. Then it codes with a short shift register and decodes by the cheapest path through a lattice of states, uses how sure each received bit was, searches a code tree best branch first, resends wisely, and lets a relay mix two messages into one.</p>
+  <p class="gesture" data-pid="51e4a3">Know the noise: how its power falls with frequency, how much each channel has, and how sure each received bit is. Then spend wisely: power where noise is low, a code whose decoder keeps only the best path into each state, a resend that keeps what already arrived, and a mix that serves two receivers with one bit. Each step is a sum of logs, a common level, or a cheapest path.</p>
+</header>
+
+<section class="class step" data-step="32comp41">
+  <h2 class="sthead"><span class="stno">32comp41</span>Noise Sorted by Colour</h2>
+  <p data-pid="0a0123">Claire’s sleep machine offers three hisses: one sharp like steam, one like steady rain, one deep like surf. They differ in how their power is shared over frequency. 32e4 spread a signal’s energy over frequencies; for a hiss that never ends, take the power per second instead. From here on, its <i>density</i> at f is the power per unit of frequency there.</p>
+  <pre class="lines" data-k="ember" data-label="this page: power in one doubling, f to 2f">
+\text{steam, flat: } \textstyle\int_f^{2f} c\,dx = cf @@ grows with f
+\text{rain, } c/x: \textstyle\int_f^{2f} \tfrac{c}{x}\,dx = c\ln 2 @@ the same in every doubling
+\htmlClass{new}{\text{surf, } c/x^2: \textstyle\int_f^{2f} \tfrac{c}{x^2}\,dx = \tfrac{c}{2f}} @@ halves each doubling
+  </pre>
+  <p data-pid="ddba18">On 17h5’s log paper each density is a straight line. From here on, a noise’s <i>colour number</i> β is minus its slope there: 0 for the steam hiss, 1 for the rain, 2 for the surf. Each doubling of frequency multiplies the density by 2 to the minus β. The surf hiss is 30n’s random walk heard as sound: each reading is the last plus a fresh flat step.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a running sum">
+x_t = x_{t-1} + w_t @@ w flat
+\widehat{x\prime} = 2\pi i\xi\,\hat x @@ the slope (32f1)
+|\hat x|^2 = \tfrac{|\hat w|^2}{4\pi^2\xi^2} @@ summing divides
+\htmlClass{new}{\beta \to \beta + 2} @@ flat becomes surf
+  </pre>
+  <p data-pid="c1d5fe">Noise-colour technique: <b>sort noise by its colour number β, minus the slope of its density against frequency on log paper; the density multiplies by 2 to the minus β for each doubling of frequency, so flat noise holds power in proportion to a band’s width, β = 1 the same power in every doubling, and β = 2 half as much in each; a running sum raises β by 2, and a filter can make any step between.</b> No running sum makes β = 1 exactly. Adding several of 32i3’s running filters, with corners spread by a fixed ratio, gives a density within a small ripple of c/f.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·comp4.1.1</span><span class="ph understand">understand</span>How does the slope of a noise’s density on log paper decide how its power is shared among doublings of frequency, and how is one colour made from another?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32comp42">
+  <h2 class="sthead"><span class="stno">32comp42</span>Pouring Power Over Channels</h2>
+  <p data-pid="aa36ab">Randy’s broadband runs over an old phone line, split into many narrow tones, each with its own noise. Take three tones with noise 1, 2 and 4, and a total power of 4. By 30comp4’s rule held in trust, a tone with power P over noise N carries log₂(1 + P/N) bits a use. How should the power be shared?</p>
+  <p data-pid="386479">Make the total of the logs largest with the powers adding to 4. 28g2’s vectors line up: the slope of each log, 1/((N + P) ln 2), is the same multiplier for every tone in use. So every tone in use ends with the same noise plus power. The sum of logs is an upturned bowl, so by 28h this flat point is the best. From here on, that common level μ is the <i>water level</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s three tones">
+\text{all three: } \mu = \tfrac{4 + 1 + 2 + 4}{3} \approx 3.67 \lt 4 @@ the third would go below 0
+\text{two: } \mu = \tfrac{4 + 1 + 2}{2} = 3.5 @@ 
+P = 2.5,\ 1.5,\ 0 @@ the noisiest stays dry
+\log_2 3.5 + \log_2 1.75 \approx 2.61 @@ 
+\htmlClass{new}{\text{even split: about } 2.37} @@ water level wins
+  </pre>
+  <p data-pid="df1897">Picture each noise as the floor of a vessel, joined at the bottom, and pour the power in: it settles at one level, and floors above that level stay dry. Water-level technique: <b>to share a fixed power among channels of different noise for the most bits, give each channel the water level less its noise, or nothing where its noise is above the level, with the one level chosen so the shares add to the power.</b> With much power every channel is used and the shares near equal; with little, only the quietest is used.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·comp4.2.1</span><span class="ph understand">understand</span>Why do all the channels in use end at one common level of noise plus power, and when is a channel left dry?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32comp43">
+  <h2 class="sthead"><span class="stno">32comp43</span>Finding Any Line’s Capacity by Turns</h2>
+  <p data-pid="b74c2e">Jean’s light link sends a pulse for 1 and darkness for 0. Darkness is never seen as a pulse, but a pulse is missed half the time. 30comp3 found a flip line’s capacity from its symmetry; this line has none. Its capacity is the most that what arrives can tell about what was sent, over every input law p.</p>
+  <p data-pid="edc133">Climb by two updates in turn. Given p, find the back-chance q(x | y) of each input given each output by 30f3’s turning around. Given q, set each input’s new chance in proportion to e to the average, over outputs, of ln q. The shared amount is the top, over all q, of a sum in p and q, and each update is the best choice of one with the other fixed, by 17a’s log bounds and by 28g’s multiplier; so it never falls.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s link, W(y | x)">
+p = (\tfrac12, \tfrac12):\ I \approx 0.311 @@ bits, 30comp3
+q(0 \mid 0) = \tfrac23,\ q(1 \mid 0) = \tfrac13,\ q(1 \mid 1) = 1 @@ turned around
+p\prime \propto \big(\tfrac23,\ (\tfrac13)^{1/2}\big) \approx (0.536,\ 0.464) @@ 
+I \approx 0.318 @@ one round
+\htmlClass{new}{p \to (0.6,\ 0.4),\ \ C = \log_2 1.25 \approx 0.322} @@ many rounds
+  </pre>
+  <p data-pid="301049">Alternating-capacity technique: <b>to find a line’s capacity, start from any input law with no zero chances; in turn, compute the back-chances of each input given each output, then set each input’s new chance in proportion to e to the average, over outputs, of the log of its back-chance; what is shared never falls, and it climbs to the capacity.</b> Stop when a round changes the shared amount by less than you care about. That the climb reaches the top and not short of it is held in trust here.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·comp4.3.1</span><span class="ph understand">understand</span>What two updates alternate when a line’s capacity is found by turns, and why does neither ever lower what is shared?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32comp44">
+  <h2 class="sthead"><span class="stno">32comp44</span>Many Antennas and a Fading Link</h2>
+  <p data-pid="5c66aa">Sarah’s home radio box has two antennas, and so has her laptop. What arrives is y = Hx + n, with H a two by two grid of gains. By 31f2, H = UΣVᵀ. Send along the columns of V and read along those of U, and the link becomes separate channels, one for each stretch σ, each with power gain σ². The water level of 32comp42 then shares the power.</p>
+  <pre class="lines" data-k="ember" data-label="this page: H with rows (1, 0.5) and (0.5, 1), P/N = 10">
+\sigma_1 = 1.5,\ \ \sigma_2 = 0.5 @@ turn, stretch, turn
+\log_2(1 + 5 \cdot 2.25) + \log_2(1 + 5 \cdot 0.25) @@ even split
+\approx 3.61 + 1.17 = 4.78 @@ bits a use
+\text{water level: about } 4.87 @@ 
+\htmlClass{new}{\text{one antenna each end: } \log_2 11 \approx 3.46} @@ 
+  </pre>
+  <p data-pid="0bb647">As Sarah walks about, the gain changes. With many scattered paths, the power gain g of one link has 30m2’s forgetting density e to the minus g, with average 1. A rate R then fails when log₂(1 + ρg) falls below R, ρ the average signal-to-noise ratio. From here on, such a failure is an <i>outage</i>. With two receiving antennas whose gains are independent and added, the density of the sum is the blend of 32d, g e to the minus g.</p>
+  <pre class="lines" data-k="ember" data-label="this page: ρ = 100, R = 2">
+t = \tfrac{2^R - 1}{\rho} = 0.03 @@ the gain that just fails
+P(g \lt t) = 1 - e^{-t} \approx 0.03 @@ one antenna
+\htmlClass{new}{1 - e^{-t}(1 + t) \approx \tfrac{t^2}{2} \approx 0.0004} @@ two, gains added
+  </pre>
+  <p data-pid="ec7c43">Many-antenna technique: <b>split a many-antenna link by turn, stretch and turn into separate channels, one for each nonzero stretch σ, each carrying log₂(1 + Pσ²/N), and share the power by the water level; on a fading link a rate R fails when the gain falls below (2^R − 1)/ρ, and adding independent gains turns that small chance t into about t²/2 for two.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·comp4.4.1</span><span class="ph understand">understand</span>How does turn, stretch and turn split a many-antenna link into separate channels, and how do added independent gains shrink the chance that a fading link fails?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32comp45">
+  <h2 class="sthead"><span class="stno">32comp45</span>A Shift Register and the Cheapest Path</h2>
+  <p data-pid="21f80f">Evita’s weather balloon radios its readings down. Each bit u goes into a register of two cells, s₁ holding the last bit and s₂ the one before, and two bits go out: u ⊕ s₁ ⊕ s₂ and u ⊕ s₂, with 1c’s ⊕. Two zeros at the end empty the register.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s message 1 0 1 1">
+\text{sent: } 11\ 10\ 00\ 01\ 01\ 11 @@ with 0 0 to empty it
+\htmlClass{new}{\text{arrived: } 11\ 10\ 10\ 01\ 01\ 11} @@ one bit flipped
+  </pre>
+  <p data-pid="0ba3bb">From here on, the code’s <i>lattice</i> draws the four register states at every step, with an arrow for each bit fed in, labelled with the two bits it sends. Every message is a path, and its cost is the number of places where its bits differ from what arrived. A cheapest whole path, cut at any step, must be a cheapest path into the state it passes there, or a cheaper start could be swapped in. So keep, at each step and for each state, only the cheapest path in.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>step</th><th>arrived</th><th>00</th><th>01</th><th>10</th><th>11</th></tr>
+    <tr><th>1</th><td>11</td><td>2</td><td>·</td><td>0</td><td>·</td></tr>
+    <tr><th>2</th><td>10</td><td>3</td><td>0</td><td>3</td><td>2</td></tr>
+    <tr><th>3</th><td>10</td><td>1</td><td>3</td><td>1</td><td>2</td></tr>
+    <tr><th>4</th><td>01</td><td>2</td><td>2</td><td>2</td><td>1</td></tr>
+    <tr><th>5</th><td>01</td><td>3</td><td>1</td><td>3</td><td>2</td></tr>
+    <tr><th>6</th><td>11</td><td>1</td><td>3</td><td>3</td><td>3</td></tr>
+  </table></div>
+  <p data-pid="56b1e5">The path kept into state 00 at the end, cost 1, feeds 1 0 1 1 0 0: the flip is found and mended. Cheapest-path technique: <b>code by feeding the bits through a short shift register and sending fixed ⊕ mixes of its cells; decode by drawing the lattice of register states and keeping, at each step and for each state, only the cheapest path into it, the cost being the number of disagreements; the work grows as the steps times the states, not as 2 to the number of bits.</b> Each extra cell doubles the states, so this suits short registers. The same keep-the-cheapest rule finds shortest routes on any map, and a later rung carries it there.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·comp4.5.1</span><span class="ph understand">understand</span>Why may a decoder keep only the cheapest path into each state at each step, and how does its work grow with the length of the message?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32comp46">
+  <h2 class="sthead"><span class="stno">32comp46</span>How Sure Each Bit Is</h2>
+  <p data-pid="db7014">Evita’s receiver gets levels, not bits: a 1 is sent as +1 and a 0 as −1, and bell noise of spread σ² = ½ is added. Rounding each level to a bit throws away how sure it was. From here on, a bit’s <i>sureness</i> is the log of its odds of being 1, given what arrived. By 30l3 the odds multiply by the ratio of the two chances of the level, so sureness adds.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a bit sent three times">
+\ln\tfrac{e^{-(y - 1)^2/2\sigma^2}}{e^{-(y + 1)^2/2\sigma^2}} = \tfrac{2y}{\sigma^2} = 4y @@ sureness of one level
+0.9,\ -0.2,\ -0.3:\ \text{votes } 1, 0, 0 \to 0 @@ rounded first
+\htmlClass{new}{4(0.9 - 0.2 - 0.3) = 1.6 \gt 0 \to 1} @@ about e^1.6 ≈ 5 to 1
+  </pre>
+  <p data-pid="ac3780">The cheapest path of 32comp45 can use such levels: its cost becomes the squared distance of the levels from the path’s ±1s. To give each bit its own odds, add over all paths instead. Let γ be the chance of one arrow and of what arrived along it. Run forward summing into each state, backward summing out of it, and by 30l2 the chance of all paths through one arrow is a product.</p>
+  <pre class="lines" data-k="ember" data-label="this page: forward and backward">
+\alpha_k(s) = \textstyle\sum_{s\prime} \alpha_{k-1}(s\prime)\,\gamma_k(s\prime, s) @@ forward
+\beta_{k-1}(s\prime) = \textstyle\sum_{s} \gamma_k(s\prime, s)\,\beta_k(s) @@ backward
+\htmlClass{new}{\text{odds of } u_k = \tfrac{\sum_{u = 1} \alpha\gamma\beta}{\sum_{u = 0} \alpha\gamma\beta}} @@ over arrows at step k
+  </pre>
+  <p data-pid="fb583e">Soft-decision technique: <b>keep how sure each received bit is, the log of its odds, which for a level y in bell noise of spread σ² is 2y/σ², and add sureness where the evidence is independent; to give every bit its own odds, run forward over the lattice summing the chances of all paths into each state, run backward summing those out of it, and compare the sums through arrows that carry 1 and arrows that carry 0.</b> The forward pass is the cheapest-path rule with “keep the cheapest” replaced by “add”; and odds that come out of one decoder can go into another as sureness.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·comp4.6.1</span><span class="ph understand">understand</span>What does a received level say about its bit beyond a plain zero or one, and how do forward and backward passes give each bit its own odds?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32comp47">
+  <h2 class="sthead"><span class="stno">32comp47</span>Searching the Code Tree Best Branch First</h2>
+  <p data-pid="6c06d1">Mike’s link to a far probe uses a register of forty cells, for strength. Its lattice has 2 to the 39 states at every step: far too many. So he treats the code as a tree, each bit fed splitting the path in two, and searches it best first: keep a list of partial paths with scores, and always grow the best one by one branch.</p>
+  <p data-pid="18e884">Each received bit adds log₂ of its chance given the path over its chance alone, less the rate R. On a flip line with ε = 0.05, at rate ½ and with equally likely inputs:</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s scores">
+\text{agree: } \log_2(2 \cdot 0.95) - 0.5 \approx 0.43 @@ 
+\text{disagree: } \log_2(2 \cdot 0.05) - 0.5 \approx -3.82 @@ 
+\text{right path: } 0.95 \cdot 0.43 - 0.05 \cdot 3.82 \approx 0.21 @@ climbs on average
+\htmlClass{new}{\text{wrong path: } \tfrac12 \cdot 0.43 - \tfrac12 \cdot 3.82 \approx -1.70} @@ falls fast
+  </pre>
+  <p data-pid="f68f6a">Without the rate taken off, every longer path would score lower than a shorter one, and the search would keep going back to short ones. With it, the right path climbs and wrong ones fall away. The work is a chance number: a quiet stretch takes few steps, a burst of noise many, and its average stays bounded only at rates below a limit lower than capacity. A second form keeps no list, but walks forward and back against a moving threshold.</p>
+  <p data-pid="a32107">Best-first technique: <b>decode a code with too many states for a lattice by searching its tree best branch first: keep the partial paths with their scores, each received bit adding log₂ of its chance given the path over its chance alone, less the rate, and always grow the best; the right path climbs on average and wrong ones fall, but the work varies with the noise.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·comp4.7.1</span><span class="ph understand">understand</span>Why is the rate taken off each bit’s score when a code tree is searched best branch first, and why is the work not the same from one message to the next?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32comp48">
+  <h2 class="sthead"><span class="stno">32comp48</span>Resending Wisely</h2>
+  <p data-pid="59d59d">Joy watches a video on her phone where the signal is weak, and each spoiled block is asked for again. The k-th try is needed exactly when the first k − 1 failed, so by 30g’s adding of averages, the average number of tries is the sum of the chances that each try is needed. Plain resending throws each spoiled copy away. Instead, keep it, and add each fresh copy’s levels to it: the signal adds twice over, but independent noise only adds its spread (30g3), so two copies have twice the signal-to-noise ratio of one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: each try fails with chance 0.5">
+\text{plain: } 1 + 0.5 + 0.25 + \cdots = 2 @@ tries on average
+\text{kept: still failing } 0.5,\ 0.05,\ 0.0005 @@ after 1, 2, 3 copies
+1 + 0.5 + 0.05 + 0.0005 \approx 1.55 @@ 
+\htmlClass{new}{\text{data per try: } 0.65 \text{ against } 0.5} @@ 
+  </pre>
+  <p data-pid="4700ab">The second way sends a weak code first, and on failure sends only extra check bits, so the code strengthens with each try. Take 1000 data bits: 1200 bits first, failing with chance 0.3; then 800 more, failing 0.01; then 1000 more.</p>
+  <pre class="lines" data-k="ember" data-label="this page: extra check bits">
+1200 + 0.3 \cdot 800 + 0.01 \cdot 1000 = 1450 @@ bits on average
+\text{fixed strong code: } 2000/0.99 \approx 2020 @@ 
+\htmlClass{new}{1000/1450 \approx 0.69 \text{ against } 0.50} @@ data over bits sent
+  </pre>
+  <p data-pid="a660d3">Wise-resend technique: <b>on a failed block keep what arrived: add each fresh copy to it, so the signal-to-noise ratio grows with every copy, or send only further check bits, so the code grows stronger with every try; the average bits sent is the sum, over tries, of each try’s size times the chance it is needed, and the data over that average is the throughput.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·comp4.8.1</span><span class="ph understand">understand</span>Why does keeping a spoiled copy help the next try, and how is the average cost of resending found from the chance that each try is needed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32comp49">
+  <h2 class="sthead"><span class="stno">32comp49</span>Mixing Two Messages at a Relay</h2>
+  <p data-pid="a28378">Sarah and Mike, in rooms far apart, reach each other only through a relay box, and each turn one of them, or the relay, may send one block. Plainly that takes four turns: Sarah to the relay, on to Mike, Mike to the relay, on to Sarah. Mixed, it takes three: Sarah sends a, Mike sends b, and the relay sends a ⊕ b to both.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the relay’s mix">
+(a \oplus b) \oplus a = b @@ Sarah undoes it
+(a \oplus b) \oplus b = a @@ Mike undoes it
+\htmlClass{new}{4 \text{ turns} \to 3} @@ 
+  </pre>
+  <p data-pid="5d8eb5">Take a map of links, each carrying one bit a use: two sources a and b, two sinks that each want both, and one shared link in the middle. From here on, a <i>cut</i> for a sink is a set of links whose removal leaves no route to it from the sources; a sink cannot get more bits a use than the links in any of its cuts. Here each sink’s smallest cut is 2.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the shared middle link">
+\text{route a: sink 1 gets } a, b;\ \text{sink 2 gets } a @@ one short
+\text{route b: sink 2 is served, sink 1 is short} @@ 
+\htmlClass{new}{\text{send } a \oplus b:\ \text{both get both}} @@ each undoes it with what it has
+  </pre>
+  <p data-pid="fd71a4">Mixing technique: <b>when several sinks each want every message, let a shared link carry the ⊕ of what reaches it, and let each sink undo the mix with what it already has; mixing can bring every sink up to its smallest cut at once, where routing alone, copying and forwarding, cannot.</b> That mixes always reach every sink’s smallest cut, and how to find the smallest cut in any map, belong to a later rung.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·comp4.9.1</span><span class="ph understand">understand</span>Why can a relay that mixes two messages serve both receivers at once, and what limit on bits a use does mixing reach that routing cannot?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32comp410">
+  <h2 class="sthead"><span class="stno">32comp410</span>Moves to Watch Out For</h2>
+  <p data-pid="c20869">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the rain hiss: equal power at every frequency}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; equal power in every doubling; flat noise is equal at every frequency (32comp41)
+\text{split the power evenly over the channels}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; allowed, but the water level gives more bits, and dries the noisiest (32comp42)
+\text{keep every path through the lattice}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; correct but doubling with each bit; keep the cheapest into each state (32comp45)
+\text{round each level to a bit, then decode}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the sureness is thrown away; add the log odds (32comp46)
+\text{score partial paths without taking off the rate}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; short paths always win and the search stalls (32comp47)
+\text{throw away a spoiled block before the resend}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; keep it and add the next copy (32comp48)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·comp4.10.1</span><span class="ph understand">understand</span>Which move above throws away what a received level says about its bit, and what should be kept in its place?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">32·comp4.11.1</span><span class="tagq">do</span>Choose noise floors for a few channels and a total power, find the water level, and compare the bits with an even split.</div>
+  <div class="chq"><span class="chid">32·comp4.11.2</span><span class="tagq">make</span>Make a shift-register code of your own with two cells and other ⊕ mixes, code a short message, flip one bit, and decode it by keeping the cheapest path into each state.</div>
+  <div class="chq"><span class="chid">32·comp4.11.3</span><span class="tagq">converse</span>Mixing at a shared link lets every sink reach its smallest cut. Decide whether, on a map where routing alone already brings every sink to its smallest cut, mixing can gain anything.</div>
+  <div class="chq"><span class="chid">32·comp4.11.4</span><span class="tagq">edge</span>Say what the water level does as the total power shrinks toward zero and as it grows without end, and what the alternating capacity rule does on a line whose output never depends on its input.</div>
+  <div class="chq"><span class="chid">32·comp4.11.5</span><span class="tagq">open</span>When different sinks want different messages, nobody knows in general how many bits a use mixing can deliver. Choose a small map with two sinks that want different messages, find the best mix you can, and say what you would need to show that it cannot be beaten.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r32comp3.html">← 32·comp3 · how is a learning network built and fed?</a><a href="r32comp5.html">32·comp5 · how are chips printed, measured and counted good? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="00c2c6">The density is the <b>power spectral density</b>, and the hisses are the <b>colours of noise</b>: flat is <b>white noise</b>, β = 1 <b>pink noise</b> or <b>flicker</b> or <b>1/f noise</b>, falling by 3 decibels an octave, and β = 2 <b>Brownian</b> or <b>red noise</b>, falling by 6. Pouring power is the <b>water-filling algorithm</b>, the multiplier a <b>Lagrange multiplier</b>, and Randy’s tones <b>discrete multitone</b> modulation. Finding capacity by turns is the <b>Blahut-Arimoto algorithm</b>, and Jean’s link a <b>Z-channel</b>. Many antennas at each end are <b>MIMO</b>, sending along the stretches <b>spatial multiplexing</b> by the <b>singular value decomposition</b>; the forgetting gain is <b>Rayleigh fading</b>, an outage’s chance the <b>outage probability</b>, and adding gains from several antennas <b>diversity</b>. A shift-register code is a <b>convolutional code</b>, its cells set its <b>constraint length</b>, Evita’s mixes the generators 7 and 5 in base eight, the lattice its <b>trellis</b>, the cost a <b>Hamming distance</b>, and keeping the cheapest the <b>Viterbi algorithm</b>, a kind of <b>dynamic programming</b>. Using levels is <b>soft-decision decoding</b>, sureness the <b>log-likelihood ratio</b>, ±1 levels <b>binary phase-shift keying</b> in <b>additive white Gaussian noise</b>; the forward and backward passes are the <b>BCJR algorithm</b>, a <b>forward-backward algorithm</b>, and decoders that trade odds are <b>soft-in soft-out</b>, as in <b>turbo codes</b>. Best-first search is <b>sequential decoding</b>, with a list the <b>stack algorithm</b>, with a threshold the <b>Fano algorithm</b>, the score the <b>Fano metric</b>, and the limit on rate the <b>cutoff rate</b>. Resending is <b>automatic repeat request</b>; keeping copies is <b>hybrid ARQ</b> by <b>Chase combining</b>, and sending extra check bits <b>incremental redundancy</b>. Mixing at links is <b>network coding</b>, with ⊕ and sums <b>linear network coding</b>, the map the <b>butterfly network</b>, Sarah and Mike’s case the <b>two-way relay</b>, and the cut bound <b>max-flow min-cut</b>, giving the <b>multicast capacity</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="cc306f">John B. Johnson reported flicker noise in vacuum tubes in 1925, and Walter Schottky explained it in 1926; the surf hiss takes its name from Robert Brown, who saw pollen grains jiggle in 1827. Claude Shannon gave the water-filling share in 1949. Richard Blahut and Suguru Arimoto each published the capacity rule in 1972. Arogyaswami Paulraj and Thomas Kailath proposed sending separate streams from many antennas in 1994; Gerard Foschini and Emre Telatar worked out their capacity in the mid 1990s. Peter Elias introduced convolutional codes in 1955, Andrew Viterbi his decoder in 1967, and G. David Forney Jr. showed it finds the likeliest path, drawing the trellis, in 1973. John Wozencraft proposed sequential decoding in 1957, Robert Fano his form in 1963, and Kamil Zigangirov and Frederick Jelinek the stack form in 1966 and 1969. Lalit Bahl, John Cocke, Frederick Jelinek and Josef Raviv gave the forward and backward passes in 1974. David Chase proposed combining copies in 1985. Rudolf Ahlswede, Ning Cai, Shuo-Yen Robert Li and Raymond Yeung founded network coding in 2000.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

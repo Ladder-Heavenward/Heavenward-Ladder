@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>32·elec4 · How Big Must an Aerial Be?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r32elec3.html">← 32·elec3 how do you prove a feedback loop stays calm?</a><a href="r32elec5.html">next: 32·elec5 how do you predict and cancel distortion? →</a></p>
+  <div class="tags"><span class="tag vcls">radio and antennas</span><span class="tag elec">32·elec4 · electrical engineering</span></div>
+  <h1>How Big Must an Aerial Be?</h1>
+  <p data-pid="e3c399">How big must an aerial be? A dish for satellite television is a metre across, a phone hides several aerials in a few centimetres, and a tag in a parcel uses a scrap of foil, yet each must send or catch enough of a wave to be heard. The answer is set by the aerial’s size in wavelengths: that fixes how sharply it can aim, how far away its beam settles, how wide a band it can serve, and how small it can shrink before it stops working. This page builds the yardsticks an aerial is judged by, measures gain with no aerial of known gain, cuts a patch on a circuit board to length, sizes a horn’s flare and a leaking guide’s beam, and puts a floor under the bandwidth of a small aerial. It uses 17space6’s gain and working area, 26elec2’s resistance to radiating and dBi, 26elec91’s row of arrows, 28o’s totals over a ball, 26phys4’s sharpness Q and rung 5’s three equations.</p>
+  <p class="gesture" data-pid="35c744">Count every aerial against the plainest one: a point that sends equally all ways. Gain is how much more it sends one way than that point would, and it is paid for in size, since a beam only as narrow as the wavelength over the width can be formed. Then size each kind by its wave: a patch is half a wave long inside the board, a horn is long enough that its mouth is nearly in step, and an aerial much smaller than a wave stores far more than it sends, so its band is narrow.</p>
+</header>
+
+<section class="class step" data-step="32elec41">
+  <h2 class="sthead"><span class="stno">32elec41</span>Peak Over Average</h2>
+  <p data-pid="b8be28">Joy compares two aerials for a weather station’s link. A short rod sends nothing along its own line and most at right angles to it, with a pattern in the shape of sin²θ, θ from the rod. From here on, the <i>beam strength</i> U in a direction is the power sent per unit of area on a ball of radius 1 round the aerial: r² times the power per square metre at a far distance r. Summed over the whole ball it gives all the power sent.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the short rod’s beam strength summed">
+P = \textstyle\int_0^{2\pi}\!\int_0^{\pi} U\,\sin\theta\,d\theta\,d\varphi @@ a total over the ball (28o)
+U = U_m \sin^2\theta:\ \textstyle\int_0^{\pi} \sin^3\theta\,d\theta = \tfrac43 @@ 
+P = 2\pi \cdot \tfrac43\,U_m = \tfrac{8\pi}{3}\,U_m @@ 
+\text{average } U = \tfrac{P}{4\pi} = \tfrac23\,U_m @@ 
+\htmlClass{new}{\text{peak over average} = 1.5 = 1.76 \text{ dB}} @@ 
+  </pre>
+  <p data-pid="f596d7">From here on, an aerial’s <i>aim</i> is its peak beam strength over its average over the ball, 4πU_m/P. A point sending equally all ways has aim 1. The rod sends equally all round its middle, a pattern that is round in one plane, and still has aim 1.5 because it sends nothing along its line. A half-wave rod has aim 1.64, 2.15 dB; a dish’s aim is near 4πA/λ² times its working share (17space62).</p>
+  <p data-pid="014d5c">Aim technique: <b>an aerial’s aim is its peak beam strength over the average over the whole ball, 4πU_m divided by the total ∫∫U sin θ dθ dφ; a point sending equally all ways has aim 1, a short rod 1.5, a half-wave rod 1.64, and a pattern narrowed into a smaller share of the ball has an aim of about one over that share.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec4.1.1</span><span class="ph understand">understand</span>Why does an aerial’s aim compare its peak with its average over the whole ball, and why does a pattern that is round in one plane still aim?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32elec42">
+  <h2 class="sthead"><span class="stno">32elec42</span>Gain, Losses and the Meter’s Factor</h2>
+  <p data-pid="2836f9">Evita’s handheld radio works at 150 MHz, where λ = 2 m, but its rod is only a tenth of that, 20 cm. A rod so short has a tiny resistance to radiating (26elec2), and the coil that tunes it and the wire add their own resistance, which only makes heat. The power fed in is shared between them in proportion. From here on, the <i>radiating share</i> is the resistance to radiating over the whole resistance.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a short rod’s gain">
+R_{\text{rad}} \approx 20\pi^2 \big(\tfrac{l}{\lambda}\big)^2 = 197 \times 0.01 \approx 2\ \Omega @@ current tapering to the ends
+\text{loss} = 2\ \Omega:\ \text{share} = \tfrac{2}{2 + 2} = 0.5 @@ 
+\text{gain} = 0.5 \times 1.5 = 0.75 = -1.25 \text{ dBi} @@ share times aim
+\htmlClass{new}{-1.25 - 2.15 = -3.4 \text{ dBd}} @@ against a half-wave rod
+  </pre>
+  <p data-pid="f6dd51">Gain is the aim times the radiating share. It is counted against a reference: against a point sending all ways, in dBi, or against a half-wave rod, in dBd, which is 2.15 dB smaller for the same aerial. A figure in decibels with no reference named cannot be compared.</p>
+  <p data-pid="435175">A field meter reads a voltage at an aerial’s output; its maker gives a factor that turns that voltage into the field strength. With 17space62’s working area, Gλ²/(4π), and a field E carrying E²/377 watts per square metre, the power caught into a 50 Ω meter fixes the factor.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the meter’s factor">
+P = \tfrac{E^2}{377} \cdot \tfrac{G\lambda^2}{4\pi} = \tfrac{V^2}{50} @@ power caught, power in the meter
+\tfrac{E}{V} = \tfrac{1}{\lambda}\sqrt{\tfrac{4\pi \times 377}{50\,G}} = \tfrac{9.73}{\lambda\sqrt{G}} @@ per metre
+\htmlClass{new}{\lambda = 2,\ G = 0.75:\ 5.6 \text{ per m} = 15 \text{ dB}} @@ field = factor times voltage
+  </pre>
+  <p data-pid="bde7b5">Gain technique: <b>an aerial’s gain is its aim times its radiating share, the resistance to radiating over the whole resistance, so a short aerial with a lossy tuning coil loses gain to heat; gain is stated in dBi against a point sending all ways or in dBd against a half-wave rod, 2.15 dB less; and an aerial of gain G read into 50 Ω turns a voltage into a field by the factor 9.73/(λ√G) per metre.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec4.2.1</span><span class="ph understand">understand</span>Why is an aerial’s gain smaller than its aim, and why must every gain in decibels name what it is measured against?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32elec43">
+  <h2 class="sthead"><span class="stno">32elec43</span>How Far Is Far</h2>
+  <p data-pid="9f1434">Terry wants to measure the pattern of a dish 1.2 m across at 12 GHz, where λ = 25 mm. Close to the dish, the waves from its centre and its edge reach a point along different paths, and the pattern seen there is not the pattern far away. It settles once the extra path from the edge is a small share of a wave; the usual allowance is a sixteenth of a wave.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the distance where the pattern settles">
+\sqrt{R^2 + (D/2)^2} - R \approx \tfrac{D^2}{8R} @@ extra path to the edge (23h)
+\tfrac{D^2}{8R} \le \tfrac{\lambda}{16} \iff R \ge \tfrac{2D^2}{\lambda} @@ 
+\htmlClass{new}{\tfrac{2 \times 1.2^2}{0.025} \approx 115 \text{ m}} @@ beyond that, the far pattern
+  </pre>
+  <p data-pid="485454">Very near a small aerial, within about λ/(2π), stored fields that swing back and forth outweigh the wave sent out; in between, the pattern still changes with distance. Why those stored fields fall off faster is carried by rung 34’s fields (34phys). A short rod in a field E gives an open voltage h E, where h is its working height, l/2 for a rod whose current tapers to its ends. Height, area and gain are three ways of saying one thing: into a matched load the rod delivers (hE)²/(4R_rad), which is its working area times E²/377.</p>
+  <pre class="lines" data-k="ember" data-label="this page: height to area for the short rod">
+A = \tfrac{h^2 \times 377}{4R_{\text{rad}}} = \tfrac{(l/2)^2 \times 120\pi}{4 \times 20\pi^2 (l/\lambda)^2} @@ 377 = 120π
+= \tfrac{3\lambda^2}{8\pi} @@ 
+\htmlClass{new}{= \tfrac{1.5\,\lambda^2}{4\pi}:\ \text{aim } 1.5 \text{ again}} @@ the same as footing 1
+  </pre>
+  <p data-pid="9c95f8">Three more yardsticks finish the set. The forward peak over the strongest beam backward, in dB, is the <i>front-to-back ratio</i>. A dish lit evenly across its mouth gives the most gain, 4πA/λ², but side humps only 13 dB down (26elec91); a feed that lights the edge less trades some gain, a working share near 0.6 to 0.8, for lower humps. And the point from which the far wave seems to spread is the aerial’s <i>wave centre</i>, which a feed must be placed at.</p>
+  <p data-pid="55ef56">Far-distance technique: <b>an aerial of width D gives its far pattern beyond 2D²/λ, where the extra path from its edge is under a sixteenth of a wave; stored fields dominate within about λ/(2π) of a small aerial; working height h, working area A and gain G are tied by A = h²·377/(4R_rad) = Gλ²/(4π), so each is found from the others; an evenly lit mouth gives the most gain and a tapered one trades gain for lower side humps.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec4.3.1</span><span class="ph understand">understand</span>Why does a wide aerial need to be measured much farther away than a small one, and how are working height, working area and gain three forms of one number?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32elec44">
+  <h2 class="sthead"><span class="stno">32elec44</span>Gains From Three Pairs</h2>
+  <p data-pid="6e06ea">Evita must find the gain of three horns on a test range, and she has no horn of known gain. 17space63’s budget, written for two aerials facing each other at distance d, gives the sum of their gains in dB from the measured loss. She sets them up in pairs, at 5 m, at 10 GHz, beyond footing 3’s far distance for horns 10 cm wide.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three pairs, three sums">
+P_r - P_t = G_a + G_b - 20\log_{10}\tfrac{4\pi d}{\lambda} @@ in dB
+20\log_{10}\tfrac{4\pi \times 5}{0.03} \approx 66.4 \text{ dB} @@ spreading at 5 m
+\text{measured } -41.4,\ -44.4,\ -45.4:\ G_a + G_b = 25.0 @@ 
+G_a + G_c = 22.0,\ \ G_b + G_c = 21.0 @@ three equations (rung 5)
+\htmlClass{new}{G_a = \tfrac{25 + 22 - 21}{2} = 13.0,\ G_b = 12.0,\ G_c = 9.0} @@ in dBi
+  </pre>
+  <p data-pid="77b637">Then the pattern: one horn stays still and sends, the horn under test turns on a turntable, and the received level is logged against the angle. Reflections from the ground and walls are kept off by absorbing foam or by height. The peak’s direction is the beam’s true axis; when it differs from the direction the aerial is built to point, the beam is said to squint, and the shift is read straight off. Silences that are shallower than the sum of arrows predicts are filled silences, from errors in the parts or from an aim set on purpose to leave no dead direction near the ground.</p>
+  <p data-pid="37cdc1">Three-pair technique: <b>with no aerial of known gain, measure the loss between each pair of three at a known far distance; each gives the sum of two gains in dB after the spreading 20 log₁₀(4πd/λ) is added back, and the three sums solve for the three gains, each as half of its two sums less the third; a pattern is measured by turning the aerial under test and logging the level, the peak giving the true axis and its offset from the built axis the squint.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec4.4.1</span><span class="ph understand">understand</span>How do three measurements of pairs give three gains when none is known at the start, and why must the pairs be measured far apart?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32elec45">
+  <h2 class="sthead"><span class="stno">32elec45</span>A Patch Half a Wave Long</h2>
+  <p data-pid="127bfd">Randy cuts an aerial for 2.45 GHz from the copper on a circuit board: a rectangle over a copper floor, fed at one edge. It rings when its length is half a wave, but the wave runs partly in the board, which slows it by √ε, and partly in the air above, so a working ε between 1 and the board’s is used. The field also bulges past each edge, so the patch acts a little longer than it is and is cut shorter.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a patch on a board with ε = 4.4, 1.6 mm thick">
+\lambda_0 = \tfrac{c}{f} = \tfrac{3 \times 10^8}{2.45 \times 10^9} \approx 122.4 \text{ mm} @@ 
+\tfrac{\lambda_0}{2\sqrt{4.4}} \approx 29.2 \text{ mm} @@ all in the board
+\text{working } \varepsilon \approx 4.08:\ \tfrac{122.4}{2\sqrt{4.08}} \approx 30.3 \text{ mm} @@ from a fitted rule
+\htmlClass{new}{30.3 - 2 \times 0.74 \approx 28.8 \text{ mm}} @@ less the bulge at each end
+  </pre>
+  <p data-pid="f0eec8">The working ε and the bulge come from fitted rules, named in the cellar; the bulge is close to half the board’s thickness at each end. A patch’s band is narrow, a few hundredths of its frequency, for the reason of footing 7: it is thin. A block of ceramic with ε near 36 rings the same way at a size shrunk by √ε, six times; that is how small ringing blocks and ceramic aerials are sized.</p>
+  <p data-pid="18e21e">A ringer can also be sized from a coil and a store, 26phys’s f = 1/(2π√(LC)). A metal tube of radius r and length z, slit along its length with a gap t between walls of thickness w, is one turn of coil and one store.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a slit tube’s pace">
+L = \tfrac{\mu_0 \pi r^2}{z},\ \ C = \tfrac{\varepsilon_0\, w z}{t} @@ one turn, two plates
+f = \tfrac{1}{2\pi\sqrt{LC}} = \tfrac{c}{2\pi r}\sqrt{\tfrac{t}{\pi w}} @@ z cancels
+\htmlClass{new}{r = 5,\ t = 0.5,\ w = 2 \text{ mm}:\ f \approx 2.7 \text{ GHz}} @@ 
+  </pre>
+  <p data-pid="9ea514">Patch technique: <b>a patch over a copper floor rings when its length is half a wave in a working ε between 1 and the board’s, λ₀/(2√ε), less the bulge of the field past each end, roughly half the board’s thickness each; a block of ceramic shrinks by √ε; and a ringer built from one turn and one gap is sized by f = 1/(2π√(LC)), with L and C read from its shape.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec4.5.1</span><span class="ph understand">understand</span>Why is a patch cut shorter than half a wave in its board, and how does a ceramic block let a ringing part shrink?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32elec46">
+  <h2 class="sthead"><span class="stno">32elec46</span>Flares, Lenses and Leaking Guides</h2>
+  <p data-pid="ec9050">Sarah sizes a horn for 10 GHz, λ = 30 mm, with a mouth 150 mm across. The wave spreads from the throat, so it reaches the middle of the mouth before the edge, and if the edge lags by much the mouth no longer acts as one evenly lit aperture. The usual allowance is a quarter wave of lag.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how long the flare must be">
+\sqrt{L^2 + (a/2)^2} - L \approx \tfrac{a^2}{8L} @@ footing 3’s extra path
+\tfrac{a^2}{8L} \le \tfrac{\lambda}{4} \iff L \ge \tfrac{a^2}{2\lambda} @@ 
+\htmlClass{new}{\tfrac{150^2}{2 \times 30} = 375 \text{ mm}} @@ the throat to mouth length
+  </pre>
+  <p data-pid="b55a73">A wide horn grows long fast, as the square of its mouth. A lens in the mouth, thicker in the middle, slows the centre of the wave just enough that a short flare arrives in step; a flat sheet of small cells, each with its own delay, does the same job as a lens when it passes the wave, or as a dish when it returns it, with 26elec92’s turn per cell.</p>
+  <p data-pid="22acde">A wave in a metal guide of width a runs as two plane waves bouncing from wall to wall, each tilted from the axis so that half a wave fits across. Their crests meet the axis farther apart than a wave, so the pattern runs along the guide faster than light, at v. A long slot lets the wave leak out, and it leaves in the direction where the leaked arrows add, at θ from straight out, with sin θ = c/v.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a leaking guide, a = 22.9 mm">
+\tfrac{c}{v} = \sqrt{1 - \big(\tfrac{\lambda}{2a}\big)^2} @@ half a wave across
+10 \text{ GHz}:\ \sqrt{1 - 0.655^2} \approx 0.756,\ \theta \approx 49^\circ @@ 
+\htmlClass{new}{12 \text{ GHz}:\ \sqrt{1 - 0.546^2} \approx 0.838,\ \theta \approx 57^\circ} @@ the beam moves with frequency
+  </pre>
+  <p data-pid="336325">Flare-and-leak technique: <b>a horn’s mouth of width a is kept within a quarter wave of being in step by a flare at least a²/(2λ) long, and a lens or a sheet of delaying cells lets a shorter flare do the same; a guide whose wave runs at v faster than light, leaking along a slot, sends its beam at sin θ = c/v from straight out, and since v falls toward c as the frequency rises, the beam swings with the frequency.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec4.6.1</span><span class="ph understand">understand</span>Why must a horn’s length grow with the square of its mouth, and why does a leaking guide’s beam move when the frequency changes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32elec47">
+  <h2 class="sthead"><span class="stno">32elec47</span>A Floor Under a Small Aerial’s Band</h2>
+  <p data-pid="09a7fd">Mike reads a claim for a key-fob aerial at 433 MHz that fits in a ball of radius 1 cm and serves a band 10 MHz wide at full strength. An aerial much smaller than a wave stores energy in the fields round it and sends only a little each swing, so it is sharply tuned, with a high Q and a band about f/Q wide (26phys4). The stored fields outside any ball of radius a set a floor under that Q, with k = 2π/λ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the floor for the key fob">
+Q \ge \tfrac{1}{(ka)^3} + \tfrac{1}{ka} @@ the floor
+\lambda = 0.693 \text{ m},\ k \approx 9.07,\ ka \approx 0.0907 @@ 
+Q \ge 1340 + 11 \approx 1350 @@ 
+\htmlClass{new}{\text{band} \le \tfrac{433}{1350} \approx 0.32 \text{ MHz}} @@ thirty times short of the claim
+  </pre>
+  <p data-pid="9f4114">Loss widens the band, but only by wasting power: the Q falls by the radiating share, so the share times the band still cannot pass f over the floor. A 10 MHz band in that ball means a radiating share near three in a hundred. Halving the ball multiplies the floor by about eight. Why the stored fields set this floor is carried by rung 34’s fields (34phys).</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the claim really costs">
+\text{share} \times \text{band} \le \tfrac{f}{Q_{\min}} @@ 
+\htmlClass{new}{\text{share} \le \tfrac{0.32}{10} \approx 3\%} @@ 15 dB lost to heat
+  </pre>
+  <p data-pid="940d2b">For receiving only, an amplifier right at a tiny rod can widen the usable band at low frequencies, where the noise arriving from the sky is far above the amplifier’s own; it does not help in sending.</p>
+  <p data-pid="699331">Small-aerial technique: <b>an aerial that fits in a ball of radius a has Q at least 1/(ka)³ + 1/(ka), with k = 2π/λ, so its band is at most about f times (ka)³ when ka is small; loss widens the band only as the radiating share falls, so share times band stays under f over that floor; any claim of a wide band at full strength from a ball much smaller than a wave is tested against it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec4.7.1</span><span class="ph understand">understand</span>Why does an aerial much smaller than a wave serve only a narrow band, and why does adding loss not escape the limit?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32elec48">
+  <h2 class="sthead"><span class="stno">32elec48</span>Moves to Watch Out For</h2>
+  <p data-pid="95f206">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{gain} = \text{aim}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; gain is aim times the radiating share; loss in the coil and wire is heat (32elec42)
+12 \text{ dB gain, against nothing named}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; name the reference: dBi and dBd differ by 2.15 dB (32elec42)
+\text{measure a dish’s pattern at a few metres}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the pattern settles only beyond 2D²/λ (32elec43)
+G_a = \text{one pair’s sum} \div 2\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; one pair gives only a sum; three pairs solve for three gains (32elec44)
+\text{patch length} = \lambda_0 / 2\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the board slows the wave and the field bulges: λ₀/(2√ε) less the bulge (32elec45)
+\text{tiny aerial, wide band, full strength}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; Q is at least 1/(ka)³ + 1/(ka); loss buys band only by wasting power (32elec47)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec4.8.1</span><span class="ph understand">understand</span>Which move above takes a sum of gains from one pair of aerials for a gain of one of them, and how is each gain found instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">32·elec4.9.1</span><span class="tagq">do</span>Choose a pattern that sends only into a cone round one direction, find its aim from the share of the ball the cone covers, and say how the aim changes as the cone narrows.</div>
+  <div class="chq"><span class="chid">32·elec4.9.2</span><span class="tagq">make</span>Make up three aerials with gains of your choice, work out the losses a range would measure between each pair at a far distance, and check that the three-pair method gives the gains back.</div>
+  <div class="chq"><span class="chid">32·elec4.9.3</span><span class="tagq">converse</span>An aerial with a high aim has a narrow beam. Decide whether an aerial with a narrow beam in one plane must have a high aim, and give a reason.</div>
+  <div class="chq"><span class="chid">32·elec4.9.4</span><span class="tagq">edge</span>Say what happens to the far distance and to the floor under Q as an aerial shrinks toward a point, and as it grows to many wavelengths across.</div>
+  <div class="chq"><span class="chid">32·elec4.9.5</span><span class="tagq">open</span>How close can a real small aerial come to the floor under its Q? Say which shapes you would try first and what you would measure.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r32elec3.html">← 32·elec3 · how do you prove a feedback loop stays calm?</a><a href="r32elec5.html">32·elec5 · how do you predict and cancel distortion? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="0b4e00">Beam strength is <b>radiation intensity</b>, power per <b>steradian</b>; aim is <b>directivity</b>, a pattern round in one plane is <b>omnidirectional</b>, and the pattern over its peak the <b>relative directivity</b> or relative field pattern. The radiating share is <b>radiation efficiency</b>, gain is <b>antenna gain</b>, the plainest reference is the <b>isotropic radiator</b> and the other a <b>reference antenna</b>, a half-wave <b>dipole</b>, giving <b>dBi</b> and <b>dBd</b>. The meter’s factor is the <b>antenna factor</b>. The settled region is the <b>far field</b> or <b>Fraunhofer region</b>, 2D²/λ the <b>Fraunhofer distance</b>, the region between the <b>radiating near field</b> or <b>Fresnel region</b>, and the stored-field region the <b>reactive near field</b>. Working height is <b>effective height</b> or <b>effective length</b>, working area <b>effective aperture</b>; lighting the mouth less at the edges is <b>aperture taper</b>, the working share <b>aperture efficiency</b> or <b>illumination efficiency</b>; the wave centre is the <b>phase center</b>, and the forward over backward the <b>front-to-back ratio</b>. The three-pair method is the <b>three-antenna method</b> of <b>antenna measurement</b>, on an <b>antenna range</b> or in an <b>anechoic chamber</b>; the beam’s true axis is the <b>boresight</b>, its offset <b>squint</b>, and shallow silences <b>null fill</b>. In a row of elements, the gain of the row over one element is <b>array gain</b>, and the reflection an element sees with all the others sending is its <b>active reflection coefficient</b>. The patch is a <b>microstrip patch antenna</b>, the working ε the <b>effective permittivity</b>, the bulge the <b>fringing field</b> or length extension; the ceramic block a <b>dielectric resonator</b> or <b>dielectric resonator antenna</b>, and in a circuit a <b>ceramic resonator</b>; the slit tube a <b>loop-gap resonator</b>, and a coil in a can a <b>helical resonator</b>. The flare is a <b>horn antenna</b>, its lag <b>phase error</b>; the lens a <b>lens antenna</b>, the sheets of cells a <b>transmitarray</b> and a <b>reflectarray</b>; a dish on the ground aimed at a flat mirror up a tower is a <b>periscope antenna</b>. The leaking guide is a <b>leaky-wave antenna</b>, its fast pattern the <b>phase velocity</b> of a <b>waveguide</b>. The floor is the <b>Chu-Harrington limit</b> or Chu limit; an aerial with an amplifier at its terminals is an <b>active antenna</b>; the <b>isotron</b> and the <b>crossed field antenna</b> are small designs whose claimed performance has been disputed.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="2375eb">Harald Friis gave the transmission formula in 1946. Lan Jen Chu published the floor under a small aerial’s Q in 1948, and Roger Harrington extended it in 1960. Wilmer Barrow and others developed electromagnetic horns in the late 1930s. Robert Munson and John Howell built the first practical microstrip patch aerials in the early 1970s, after a proposal by Georges Deschamps in 1953. Stuart Long and colleagues described the dielectric resonator aerial in 1983. William Hansen patented a leaking slotted guide in 1940.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>31·stat5 · Is There Really a Pattern in the Record?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r31stat15.html">← 31·stat15 how do you fit a model you can only simulate?</a><a href="r31stat6.html">next: 31·stat6 how do you draw a map from likes and dislikes? →</a></p>
+  <div class="tags"><span class="tag vcls">time series</span><span class="tag stat">31·stat5 · statistics</span></div>
+  <h1>Is There Really a Pattern in the Record?</h1>
+  <p data-pid="8111f9">Is there really a pattern in the record? A town’s yearly temperatures seem to step down one year and stay down; a few years of a world average seem to stall; the winters of half a continent seem to swing together; a weather model seems to run cold in one valley; the rings of old standing stones seem to be laid out in whole numbers of one lost unit. Each may be real, and each may be the record playing a trick. This page finds a station’s own breaks by setting it against its neighbours, with 30s2’s two-sample test; builds one series from many stations out of departures from their own averages, weighted by 22nav1’s cosine of latitude; reads a trend in a short window with 31b4’s best line and 30g3’s spreads; boils a swing between two far stations down to one number with 8stat6’s standard scores and 31n1’s correlation; corrects a forecast with its own record by 13stat’s best line; and scores a trial unit of length with 21’s cosine, judging every pattern against what noise alone would give.</p>
+  <p class="gesture" data-pid="c44b6e">Before reading a pattern, take out what is not the pattern: the station’s moves, the stations’ different averages, the crowding of stations in some places. Then ask what noise alone would show if the same search were run on it, and believe only what stands well above that.</p>
+</header>
+
+<section class="class step" data-step="31stat51">
+  <h2 class="sthead"><span class="stno">31stat51</span>Taking a Station’s Own Moves Out</h2>
+  <p data-pid="d7e7c3">Jean keeps the record of a weather station that has stood in a town for decades. In one year it was moved from a warm rooftop to an open field, and its yearly means dropped and stayed down. A drop like that would look like the climate cooling. But the weather of a year is shared by every station for a long way around, so Jean subtracts from each yearly mean the average of five neighbours’ means. The shared warm and cold years cancel, and what is left is the station’s own story: steady noise, and a step where it moved.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the station less its neighbours, °C">
+\text{years } 1\text{ to }5:\ 0.1,\ -0.1,\ 0.0,\ 0.2,\ -0.2 @@ average 0.0
+\text{years } 6\text{ to }10:\ -0.5,\ -0.7,\ -0.6,\ -0.4,\ -0.8 @@ average −0.6
+s^2 = \tfrac{0.10 + 0.10}{8} = 0.025,\ \ s \approx 0.16 @@ squared misses from each average, pooled
+T = \tfrac{0.6}{0.16\sqrt{1/5 + 1/5}} \approx 6 @@ the two-sample test (30s2)
+\htmlClass{new}{\text{years } 1\text{ to }5:\ \text{each } -0.6} @@ shifted to the field’s level
+  </pre>
+  <p data-pid="d2c7cb">Jean tried every year as the split and kept the one with the largest T. Taking the largest of many tries makes a large value likelier than the table says, so the bar is set by shuffling: the yearly differences are put in random order many times, the largest T is found each time, and the real one must beat nearly all of them (30stat3). The station’s written history, which records the move, confirms the date. 22stat45’s running sums would date the step too.</p>
+  <p data-pid="8fd09d">A step in a neighbour would show in the difference as well, with the opposite sign. So each station is set against several neighbours in turn, and a break is blamed on the station whose differences all step at the same date.</p>
+  <p data-pid="8c3868">Neighbour-difference technique: <b>subtract from a station’s record the average of its neighbours’ records, so the weather they share cancels; find the date at which the difference steps by trying every split and keeping the one whose two-sample test number is largest, judged against the largest found in shuffled records; then shift the readings before the step by the step, so a move or a new instrument does not pass for a change of climate.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat5.1.1</span><span class="ph understand">understand</span>Why is a station set against its neighbours before its breaks are sought, and why must the largest test number over every split be judged against shuffled records?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat52">
+  <h2 class="sthead"><span class="stno">31stat52</span>Departures, Grid Boxes and the Cosine of Latitude</h2>
+  <p data-pid="b4b585">Claire builds one temperature for a large region from stations that come and go. A mountain station and a valley station read very different Julys. If the valley reported alone last year and both report this year, the plain average falls sharply though both places were warmer than usual.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two stations, two Julys, °C">
+\text{last year: valley } 24.2 @@ plain average 24.2
+\text{this year: mountain } 13.1,\ \text{valley } 24.9 @@ plain average 19.0
+\text{normals: mountain } 12.0,\ \text{valley } 24.0 @@ thirty Julys each
+\htmlClass{new}{\text{departures: } +0.2,\ \text{then } +1.1,\ +0.9} @@ average +0.2, then +1.0
+  </pre>
+  <p data-pid="657821">From here on, a station’s <i>normal</i> for a month is the average of its readings for that month over a fixed span of thirty years, and a reading’s <i>departure</i> is the reading less the normal. Departures of nearby stations agree far better than their readings do, so a station joining or leaving moves the average departure little.</p>
+  <p data-pid="af7abd">Stations crowd in some places and are sparse in others, so Claire first averages departures inside each box of a grid of latitude and longitude, then averages the boxes. A box’s area is in proportion to the cosine of its latitude, since its east to west width shrinks that way (22nav1), so each box is weighted by that cosine. Empty boxes are left out, and the stated width of the result grows with them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two boxes, weighted">
+\text{box at } 0^\circ:\ +0.2;\ \ \text{box at } 60^\circ:\ +1.0 @@ box departures
+\tfrac{0.2 + 1.0}{2} = 0.6 @@ plain
+\htmlClass{new}{\tfrac{1 \times 0.2 + 0.5 \times 1.0}{1 + 0.5} \approx 0.47} @@ cos 60° = 0.5
+  </pre>
+  <p data-pid="4ebce1">Departure technique: <b>turn each station’s readings into departures from its own normal for that month, average the departures inside each grid box, and average the boxes with weights in proportion to the cosine of their latitude, the share of the globe’s area they hold; stations that join or leave then move the result little, and crowded regions do not outvote empty ones.</b> A blend of a weather model with every reading, by 31nav’s gain, fills the gaps another way.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat5.2.1</span><span class="ph understand">understand</span>Why is a series built from departures rather than readings, and why are grid boxes weighted by the cosine of their latitude?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat53">
+  <h2 class="sthead"><span class="stno">31stat53</span>Short Windows Make Pauses</h2>
+  <p data-pid="4a3078">Randy has a yearly series of departures that rises by about 0.02 °C a year, with each year scattered about the rise by a spread of 0.15 °C. He fits the best line to ten years at a time and finds some windows flat or falling. The slope of the best line is a straight sum of the readings, so its spread follows from 30g3.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how far a fitted slope wanders">
+b = \tfrac{\sum (t_i - \bar t)\,y_i}{\sum (t_i - \bar t)^2} @@ the best line’s slope (13stat)
+\operatorname{Var} b = \tfrac{\sigma^2}{\sum (t_i - \bar t)^2} @@ independent spreads add (30g3)
+\textstyle\sum (t_i - \bar t)^2 = \tfrac{n(n^2 - 1)}{12} @@ for n years in a row
+n = 10:\ \tfrac{0.15}{\sqrt{82.5}} \approx 0.017 @@ width of the slope
+\tfrac{0.02}{0.017} \approx 1.2:\ \text{about } 11\% \text{ fall} @@ the bell table (15stat7)
+\htmlClass{new}{n = 30:\ \text{width} \approx 0.003,\ \text{never}} @@ six widths from zero
+  </pre>
+  <p data-pid="17588f">So about one ten-year window in nine shows a fall from noise alone, though the rise never stopped. And windows are not chosen at random: one that starts in an unusually warm year and ends in a cool one is flatter still, and among the many starts and lengths, the flattest will be quoted. Randy draws every window’s slope against its start and length, and sees the short ones scatter widely about the long-run slope while the long ones settle on it.</p>
+  <p data-pid="647e35">Years whose noise carries over to the next count for less than independent years, so the true width is larger still; 32stat24 carries that.</p>
+  <p data-pid="4e077f">Short-window technique: <b>the slope of the best line through n readings one step apart has a width of σ√12 over √(n(n² − 1)), which shrinks like one over n to the power one and a half; so a short window of a noisy rising series shows a flat or falling slope by chance alone, and more often when its ends are chosen; judge a window’s slope against its own width, and draw the slopes of every window against start and length before reading a pause.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat5.3.1</span><span class="ph understand">understand</span>Why does a short window of a noisy rising series often show no rise, and how should a quoted pause be checked?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat54">
+  <h2 class="sthead"><span class="stno">31stat54</span>One Number for a Swing Between Two Far Stations</h2>
+  <p data-pid="222b26">Terry reads winter air pressure at a station in the Azores and one in Iceland. Some winters the Azores high is strong and the Icelandic low deep; other winters both are weak. To make one number for each winter he turns each station’s pressure into a standard score, its departure over its spread across many winters (8stat6), and takes the difference.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one winter’s index, hPa">
+\text{Azores } 1025,\ \text{normal } 1021,\ \text{spread } 4 @@ standard score +1.0
+\text{Iceland } 995,\ \text{normal } 1003,\ \text{spread } 8 @@ standard score −1.0
+\htmlClass{new}{\text{index} = 1.0 - (-1.0) = 2.0} @@ a strong swing
+  </pre>
+  <p data-pid="54ace2">From here on, a <i>swing index</i> is the difference of the standard scores of two far stations. Each station is scaled by its own spread, so the calmer station is not drowned by the stormier one. Terry then finds, for each of many places, the correlation over thirty winters between the index and that place’s winter temperature (31n1), and draws the correlations on a map: positive over the north of Europe, negative over the far northeast of Canada.</p>
+  <pre class="lines" data-k="ember" data-label="this page: which correlations stand out">
+r = \tfrac{1}{n}\textstyle\sum u_i v_i,\ \ u, v \text{ standard scores} @@ the correlation
+\operatorname{Var} r \approx \tfrac{1}{n^2} \cdot n = \tfrac{1}{n} @@ no link: n products of spread 1 (30g3)
+\htmlClass{new}{n = 30:\ \text{width} \approx 0.18} @@ so |r| past 0.36 stands out
+  </pre>
+  <p data-pid="d295eb">Among a thousand places with no link at all, about fifty pass two widths by chance, so a map of correlations always shows some patches; 33stat carries how to count them. Swing-index technique: <b>make one number for a swing between two far places by taking the difference of their standard scores, then correlate that number with weather elsewhere, place by place; a correlation over n seasons stands out from no link only when it is well beyond a width of about one over √n, and a map of many correlations shows some by chance.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat5.4.1</span><span class="ph understand">understand</span>Why is each station turned into a standard score before the two are subtracted, and what width must a correlation with the index beat?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat55">
+  <h2 class="sthead"><span class="stno">31stat55</span>Correcting a Forecast by Its Own Record</h2>
+  <p data-pid="9123a5">Mike’s town lies in a valley, and the weather model’s grid is too coarse to see it: on cold clear nights the valley is colder than the model says, and on hot days warmer. He takes three years of the model’s forecast temperature for his town at noon and the temperature then observed, and fits the best line of observed on forecast (13stat).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the line, and tomorrow">
+\text{observed} \approx 3.0 + 0.85 \times \text{forecast} @@ fitted to three years, °C
+\text{forecast } 10:\ 11.5;\ \ \text{forecast } 30:\ 28.5 @@ pulled toward the middle
+\htmlClass{new}{\text{tomorrow, forecast } 20:\ 20.0} @@ the corrected forecast
+  </pre>
+  <p data-pid="98eaff">The slope below one is 13stat8’s drift back: part of the model’s extremes is the model’s own error, so the line pulls them toward the middle. Mike adds more columns, the model’s wind, cloud and the day of the year, and finds the fit by 31stat1’s shadow; he scores each choice on a held-back year (31stat3), since a fit always flatters its own data. When the model is changed, the old line no longer applies, just as a station move breaks a record, and a new line must be fitted.</p>
+  <p data-pid="8130c1">Forecast-correcting technique: <b>fit the best line, or the shadow on several columns, of what was observed on what the model forecast and on other model outputs, over a long record of past forecasts; then put tomorrow’s model output into the fit to get the corrected forecast; the fit removes the model’s steady bias and pulls its extremes toward the middle by as much as they were noise, and must be refitted when the model changes.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat5.5.1</span><span class="ph understand">understand</span>Why does a line fitted from observed weather on forecast weather usually have a slope below one, and what breaks it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat56">
+  <h2 class="sthead"><span class="stno">31stat56</span>Testing for a Hidden Unit of Length</h2>
+  <p data-pid="28d447">Sarah has measured the diameters of many old stone rings and wonders whether their builders laid them out in whole numbers of one unit. For a trial unit u, she turns each length L into an angle, a full turn for each u, so that a length that is a whole number of units points straight ahead. She scores the unit by the average cosine of those angles (21): near 1 if every length is near a whole number of units, near 0 if the remainders are spread evenly round the turn.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four rings, two trial units, metres">
+\text{score}(u) = \tfrac{1}{n}\textstyle\sum \cos\!\big(2\pi L_i / u\big) @@ one turn for each unit
+L = 8.3,\ 11.0,\ 13.8,\ 16.6 @@ four diameters
+u = 2.76:\ L/u = 3.01,\ 3.99,\ 5.00,\ 6.01 @@ score 0.998
+\htmlClass{new}{u = 2.50:\ L/u = 3.32,\ 4.40,\ 5.52,\ 6.64} @@ score −0.72
+  </pre>
+  <p data-pid="281da2">Sarah scans every unit from small to large and finds a peak. But a scan tries many units, and with few lengths some unit always fits well; small units fit everything to within the error of measurement. So she asks what noise alone gives: she has the computer draw many sets of lengths spread like hers but with no unit in them (30stat24), scans each the same way, and records each set’s highest score. If her peak beats nearly all of them, the unit is worth believing. Four lengths never pass that test; it needs many.</p>
+  <p data-pid="250f90">Unit-scan technique: <b>to test whether lengths are whole numbers of a hidden unit, score each trial unit by the average cosine of a full turn for every unit of length, which is near 1 when every remainder is small and near 0 when remainders are spread evenly; scan the units, and judge the highest peak against the highest peaks of many sets of random lengths scanned the same way.</b> Reading the score as a swing of the lengths at one rate, among all rates, is carried by rung 32.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat5.6.1</span><span class="ph understand">understand</span>Why must the highest score in a scan of trial units be judged against the highest scores of random lengths, and not against the score a single unit would get by chance?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat57">
+  <h2 class="sthead"><span class="stno">31stat57</span>Moves to Watch Out For</h2>
+  <p data-pid="7eefc1">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the station’s mean dropped, so it cooled}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; set it against its neighbours first: a move or new instrument makes a step (31stat51)
+\text{average the raw readings of all stations}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; stations that join or leave move the average; average departures from each normal (31stat52)
+\text{every grid box counts the same}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; boxes near the poles hold less area: weight by the cosine of latitude (31stat52)
+\text{ten flat years, so the rise has stopped}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a short window’s slope is wide; one in nine falls by chance (31stat53)
+|r| = 0.3 \text{ over thirty winters, so a link}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the width with no link is about 0.18; and a map always shows some (31stat54)
+\text{the best unit of the scan scores high, so real}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; judge the highest score against the highest scores of random lengths (31stat56)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat5.7.1</span><span class="ph understand">understand</span>Which move above reads a pause into a short window of a noisy rising series, and what should be checked before believing it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">31·stat5.8.1</span><span class="tagq">do</span>Make up a station record with a step and a neighbour record without one, find the step by trying every split, and shift the earlier readings by it.</div>
+  <div class="chq"><span class="chid">31·stat5.8.2</span><span class="tagq">make</span>Make up a rising series with noise, fit the best line to every window of every length and start, and count how many short windows show a fall.</div>
+  <div class="chq"><span class="chid">31·stat5.8.3</span><span class="tagq">converse</span>A real unit of length gives a high score in a scan. Decide whether a high score in a scan shows a real unit, and say what else could give it.</div>
+  <div class="chq"><span class="chid">31·stat5.8.4</span><span class="tagq">edge</span>Say what happens to a series built from departures when every station in one large region stops reporting, and how the width of the result should show it.</div>
+  <div class="chq"><span class="chid">31·stat5.8.5</span><span class="tagq">open</span>Decide how to tell a slow natural swing lasting decades from a steady trend in a record only a few swings long, and say what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r31stat15.html">← 31·stat15 · how do you fit a model you can only simulate?</a><a href="r31stat6.html">31·stat6 · how do you draw a map from likes and dislikes? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="511cc0">Taking a station’s own breaks out is <b>homogenization</b>; a break is an <b>inhomogeneity</b>, the station’s written history its <b>metadata</b>, the neighbours’ average a <b>reference series</b>, and finding the date <b>change-point detection</b>, for example by the <b>standard normal homogeneity test</b> or <b>pairwise homogenization</b>. The thirty-year average is a <b>climatological normal</b>, a departure an <b>anomaly</b>, and weighting boxes by the cosine of latitude <b>area weighting</b>. Series built this way include <b>HadCRUT</b>, the <b>Global Historical Climatology Network</b> (GHCN) and the long <b>Central England temperature</b> series; a model blended with every reading is a <b>reanalysis</b>, such as those of the <b>European Centre for Medium-Range Weather Forecasts</b> (ECMWF). A short window read as a pause was the <b>global warming hiatus</b>; an older reading of mid-century cool decades was talk of <b>global cooling</b>. A link between the weather of far places is a <b>teleconnection</b>; the Azores to Iceland index is the <b>North Atlantic oscillation</b>, and the like index between the eastern and western Pacific is the <b>Southern Oscillation</b> of <b>El Niño-Southern Oscillation</b> (ENSO). Correcting a model by its own record is <b>model output statistics</b> (MOS). The proposed unit of the stone rings is the <b>megalithic yard</b>, a unit sought this way a <b>quantum</b>, and the cosine score a <b>cosine quantogram</b>, a cousin of the <b>periodogram</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="81894c">Gordon Manley published a monthly temperature series for central England from 1659, in its final form in 1974. The World Meteorological Organization fixed thirty-year normals, the first for 1901 to 1930. Phil Jones and colleagues built a global series of anomalies in grid boxes in 1986, the start of HadCRUT, and the Global Historical Climatology Network was first issued in 1992. Hans Alexandersson published the standard normal homogeneity test in 1986. Gilbert Walker named the Southern Oscillation and the North Atlantic oscillation in the 1920s, and Jacob Bjerknes tied the Southern Oscillation to El Niño in 1969. Harry Glahn and Dale Lowry described model output statistics in 1972. Alexander Thom proposed the megalithic yard of about 0.83 m from his surveys, set out in a book of 1967; Simon Broadbent had devised a test for a quantum in 1955 and 1956, and David Kendall’s cosine quantogram of 1974 found the case for the unit far weaker.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

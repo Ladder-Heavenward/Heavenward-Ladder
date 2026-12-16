@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>33·chem2 · Can Random Moves Measure a Molecule’s World?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r33chem.html">← 33·chem how do bands and boundaries form in a mixture?</a><a href="r33chem3.html">next: 33·chem3 how deep does a diffusing atom get? →</a></p>
+  <div class="tags"><span class="tag vcls">atoms and bonds</span><span class="tag chem">33·chem2 · chemistry</span></div>
+  <h1>Can Random Moves Measure a Molecule’s World?</h1>
+  <p data-pid="e1b00c">Can random moves measure a molecule’s world? Molecules that stick where they land cover a surface only so far before no gap fits. Balls poured or shaken into a jar fill a share of it that no shaking pushes up to a stacked crystal’s, and grains that flow behave as a slow creep, a liquid or a gas according to one number. On a computer, a box of simulated atoms must be held at one temperature without spoiling the spread of its energy; a molecule stuck in one shape must be coaxed over its barrier to measure the free energy of the climb; and walkers that wander and multiply can find the lowest energy a particle can have. This page reads each with 33c’s wandering path, 33a’s fading shapes, 30phys1’s shares by energy, 30then’s half kT per square, 30stat25’s propose-accept walk and 27chem23’s fill.</p>
+  <p class="gesture" data-pid="dcdff1">Let chance do the placing, the jostling or the wandering, and keep the books on what it leaves: the share covered, the share filled, the spread of energy, the bias laid down, the rate at which walkers die out. Then check the random rule against something known exactly, a short gap, a stacked crystal, a heat bath, a particle in a box, before trusting it on something new.</p>
+</header>
+
+<section class="class step" data-step="33chem21">
+  <h2 class="sthead"><span class="stno">33chem21</span>Parking at Random Until Nothing Fits</h2>
+  <p data-pid="e01849">Mike’s street has a long kerb with no marked bays. Cars of one length park wherever a gap fits one, at a spot chosen at random within the gap, and never move up. In the end the gaps left are all shorter than a car, and the kerb is full though much of it is empty.</p>
+  <p data-pid="404bbe">Take the car’s length as 1, and let M(x) be the average number of cars a gap of length x ends with. The first car’s front lands evenly at random in a stretch of length x − 1, and leaves two gaps that fill on their own; the two sides have the same average, so one integral counts both.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s kerb">
+M(x) = 0 \text{ for } x < 1 @@ 
+M(x) = 1 + \tfrac{2}{x - 1}\int_0^{x - 1} M(y)\,dy @@ the first car, then two gaps
+1 \le x < 2:\ M = 1 @@ 
+2 \le x < 3:\ M = 1 + \tfrac{2(x - 2)}{x - 1} @@ 
+x = 3:\ M = 2,\ \text{ a share } \tfrac23 @@ 
+\htmlClass{new}{x \to \infty:\ \tfrac{M(x)}{x} \to 0.7476} @@ stepped out on a computer
+  </pre>
+  <p data-pid="7c936b">From here on, the <i>jammed share</i> is the share covered when no gap fits another. The long kerb’s jammed share has a closed form, found by turning the statement for M into one for its fading-weight transform (24i1).</p>
+<div class="eqline c6" data-tex="\int_0^\infty \exp\Big(-2\int_0^t \tfrac{1 - e^{-u}}{u}\,du\Big)\,dt \approx 0.7476"></div>
+  <p data-pid="86c8f6">Random-parking technique: <b>objects placed one at a time at random, never overlapping and never moving, jam at a share below the tightest packing; on a line the average count in a gap obeys M(x) = 1 + (2/(x − 1))∫M over the gap shorter by one, and the long-line share is about 0.7476.</b> Molecules that stick to a surface where they land, such as proteins on glass, follow the same rule in two dimensions, where round ones jam at about 0.547.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·chem2.1.1</span><span class="ph understand">understand</span>Why do objects placed at random without moving jam at a share well below the tightest packing, and how does a statement for one gap give the share for a long line?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33chem22">
+  <h2 class="sthead"><span class="stno">33chem22</span>Balls Shaken Into a Jar</h2>
+  <p data-pid="058893">Joy pours steel balls into a 1 litre jar and fills the gaps with water from a measuring jug. Poured loosely, the gaps take 400 mL. Tapped and shaken a long while, the balls settle, and the gaps take 360 mL. Stacked by hand in layers, each ball in the dip between three below, they would leave only about 260 mL.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s jar">
+\text{share} = 1 - \tfrac{\text{water}}{\text{jar}} @@ the water fills the gaps
+\text{poured: } 1 - 0.40 = 0.60 @@ 
+\text{shaken: } 1 - 0.36 = 0.64 @@ 
+\htmlClass{new}{\text{stacked: } \tfrac{\pi}{3\sqrt2} \approx 0.74} @@ the fill of 27chem23 for twelve neighbours
+  </pre>
+  <p data-pid="34098e">However long it is shaken, a jar of equal balls stops near 0.64 unless it starts to form stacked layers. Each ball is held in place by its neighbours, a jammed pile; the walls also loosen the packing near them, so the jar must be many balls wide for the share to mean anything. A mix of sizes sorts itself as it is shaken (30phys57).</p>
+  <p data-pid="62b32c">From here on, a pile is <i>jammed</i> when every ball is held by its neighbours so none can move alone. A jammed pile carries a load along chains of touching balls that line up with the push it was made under, so it holds firm against that push and gives way to a push from another direction.</p>
+  <p data-pid="080e5e">Random-fill technique: <b>measure the share a pile of equal balls fills as one less the volume of liquid that fills its gaps over the container’s; poured, it fills about 0.6, shaken to its tightest without forming layers about 0.64, short of the stacked 0.74; a jammed pile holds loads only along the chains its making laid down.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·chem2.2.1</span><span class="ph understand">understand</span>How is the share a pile of balls fills measured, and why does shaking stop short of the tightest stacking?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33chem23">
+  <h2 class="sthead"><span class="stno">33chem23</span>One Number for a Flowing Heap</h2>
+  <p data-pid="3745e5">Randy watches sand run down a chute in a thin layer, and the same sand creep slowly out of the bottom of a tall bin. Both flows are sheared grain past grain, but the chute’s looks like a liquid and the bin’s like a slow crawl. He wants one number that tells them apart.</p>
+  <p data-pid="3932f3">Two times compete. Layers slide past each other by one grain width in a time one over the shear rate γ̇. A grain pushed by the pressure P into a gap of its own width d takes about d√(ρ/P), with ρ the grains’ density. Their ratio has no units (8phys8’s units check), and from here on it is the <i>flow number</i> I.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s two flows">
+I = \tfrac{\dot\gamma\,d}{\sqrt{P/\rho}} @@ push-in time over slide time
+\text{chute: } \tfrac{20 \times 0.0005}{\sqrt{100/2500}} = 0.05 @@ liquid-like
+\htmlClass{new}{\text{bin: } \tfrac{0.1 \times 0.0005}{\sqrt{10^4/2500}} = 2.5 \times 10^{-5}} @@ a creep
+  </pre>
+  <p data-pid="445ca7">Below about a thousandth, grains have time to settle into every gap and the flow creeps, its friction nearly fixed. From there to about a tenth it flows like a thick liquid whose friction rises with I. Above that, grains fly between collisions, as a gas.</p>
+  <p data-pid="850130">Flow-number technique: <b>class a sheared flow of grains by I = γ̇d/√(P/ρ), the time a grain takes to be pushed into a gap over the time the layers take to slide by one grain; a very small I creeps, a middle I flows as a liquid whose friction rises with I, and a large I flies as a gas.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·chem2.3.1</span><span class="ph understand">understand</span>What two times does the flow number compare, and how does it sort a grain flow into creeping, liquid-like and gas-like?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33chem24">
+  <h2 class="sthead"><span class="stno">33chem24</span>Holding a Simulated Box at One Temperature</h2>
+  <p data-pid="43fee4">Sarah simulates a box of a hundred argon atoms on a computer, stepping the laws of motion forward. Rounding in each step slowly warms the box, and she wants it held at 300 K, as if it sat in a large room. Its temperature is read from its energy of motion, which 30then3 says averages 3/2 kT per atom.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three ways to hold it">
+T = \tfrac{2}{3Nk}\sum \tfrac12 m v^2 @@ read from motion
+\text{rescale: } v \to \lambda v,\ \tfrac{dT}{dt} = \tfrac{T_0 - T}{\tau} @@ toward rest (24h1)
+\text{redraw: } v \sim \text{bell, spread } kT_0/m @@ now and then (30then4)
+\text{friction: } m\dot v = F - \zeta m v @@ 
+\htmlClass{new}{\dot\zeta = (T/T_0 - 1)/\tau^2} @@ brakes when hot, pushes when cold
+  </pre>
+  <p data-pid="6cee83">All three hold the average. The test is the spread. A box in a large room trades energy, and its energy of motion, a sum of 3N squares each worth ½kT (30phys4), spreads by a share √(2/(3N)), about 0.08 for Sarah’s hundred atoms.</p>
+  <p data-pid="f2a9b6">Rescaling every speed a little each step squeezes that spread nearly to nothing. Redrawing a random atom’s speed from the bell gives the right spread, but jolts the motion, so a measured spreading constant comes out too small. The friction term gives the right spread too, as long as the box mixes well; a single spring under it circles a ring of states and never visits the rest.</p>
+  <p data-pid="3ac7d1">Heat-bath technique: <b>hold a simulated box at a set temperature by rescaling every speed toward it, by redrawing random speeds from the bell for that temperature, or by a friction number that grows while the box is too hot and shrinks while it is too cold; then check each by the spread it gives the energy, which for a box in a large room is a share √(2/(3N)) of its energy of motion.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·chem2.4.1</span><span class="ph understand">understand</span>Why is holding the average temperature not enough, and how does the spread of the energy tell a good way of holding it from a poor one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33chem25">
+  <h2 class="sthead"><span class="stno">33chem25</span>Filling the Wells to Measure the Climb</h2>
+  <p data-pid="6bfa36">Claire simulates a small molecule that can twist into two shapes, with a barrier between them 10 kT high. Plain runs stay in the shape they start in: the share of time spent on top of the barrier is about e^(−10), less than one in twenty thousand (30phys1). So she never learns the free-energy curve along the twist.</p>
+  <p data-pid="42054a">Every so often she lays a small bell of extra energy at the twist where the run is now. The bells pile up in the well the run is in, the well fills, and the run spills over into the other well and fills that too. From here on, the <i>laid bias</i> V(s, t) is the sum of all the bells laid along the coordinate s by time t.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s twist">
+V(s, t) = \sum_i w\,e^{-(s - s_i)^2/(2\delta^2)} @@ a bell at each visit
+F(s) = -kT \ln P(s) @@ the free-energy curve (30phys24)
+\text{filled: } F(s) + V(s) \approx \text{level} @@ every twist visited evenly
+\htmlClass{new}{F(s) \approx -V(s) + \text{a constant}} @@ read off the bias
+  </pre>
+  <p data-pid="53761b">The window technique of 30phys24 needs a bias guessed in advance; this one builds its own, as 30stat256’s even-visit walk does for energy. Plain bells keep piling on, so the curve wobbles by about one bell’s height; shrinking each new bell by e^(−V/(kΔT)) where the bias is already high lets it settle, and then F ≈ −((T + ΔT)/ΔT) V.</p>
+  <p data-pid="eaf93d">Well-filling technique: <b>to cross a barrier the run seldom climbs, lay a small bell of bias wherever the run has been along a chosen coordinate; the wells fill until every value is visited evenly, and then the free-energy curve is minus the laid bias, to within a bell’s height, or settled exactly when each new bell is shrunk where the bias is already high.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·chem2.5.1</span><span class="ph understand">understand</span>How does laying bias wherever a run has been both free it from a well and measure the free-energy curve, and why must the bells shrink for the answer to settle?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33chem26">
+  <h2 class="sthead"><span class="stno">33chem26</span>Walkers That Find the Lowest Energy</h2>
+  <p data-pid="5ee361">Terry puts a thousand walkers in a box of length L on a computer. Each step, every walker moves by a draw from a bell, and any walker that steps out through a wall is removed. Their number falls, at first unevenly, and then by the same factor every step. That steady rate is the lowest energy of a particle in the box.</p>
+  <p data-pid="e52100">Write the wave statement with time turned into a fading time τ. It becomes 33a’s heat statement with a loss term, and each shape of the particle fades as 33a2’s shapes do, at its own energy; the walkers are 33c2’s wanderers whose average solves it. From here on, the <i>held level</i> E_T is a number added to keep the walker count steady.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s box">
+\psi_\tau = D\,\psi_{xx} - (V - E_T)\,\psi @@ D = ħ²/(2m)
+\text{shape } n \text{ fades as } e^{(E_T - E_n)\tau} @@ 33a2
+\text{long } \tau:\ \text{only } n = 1 \text{ left} @@ the rest forget first (33b4)
+\text{walkers: step a bell, copy or remove by } (E_T - V)\,\Delta\tau @@ 
+\htmlClass{new}{\text{count steady} \iff E_T = E_1 = \tfrac{h^2}{8mL^2}} @@ as 33then6
+  </pre>
+  <p data-pid="944942">A second way samples a guessed shape instead. Draw places from the guess squared by 30stat251’s propose-accept walk, and average the local energy, the energy statement applied to the guess and divided by it. Any guess is a sum of true shapes, so the average is a weighted average of their energies and can never fall below the lowest. For the box, the guess x(L − x) gives 10D/L² against the true π²D/L², about 1.3% high; a perfect guess gives the same local energy everywhere.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a guessed shape">
+E_{\text{guess}} = \tfrac{\sum |a_n|^2 E_n}{\sum |a_n|^2} \ge E_1 @@ 
+\htmlClass{new}{\tfrac{10 D}{L^2} \ge \tfrac{\pi^2 D}{L^2}} @@ the box
+  </pre>
+  <p data-pid="cbeecf">Walker technique: <b>to find the lowest energy, let walkers wander by the spreading of the fading-time statement and copy or vanish by the gap between the held level and the energy where they stand; the higher shapes fade first, and the held level that keeps their count steady is the lowest energy; or sample a guessed shape and average its local energy, which can never fall below the lowest.</b> Several electrons need a shape that changes sign, which walkers, being counts, cannot carry; the usual fix pins the zero places from a guessed shape, and the answer is then only as good as that guess.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·chem2.6.1</span><span class="ph understand">understand</span>Why does the count of wandering, multiplying walkers settle at the lowest energy, and why can an average over a guessed shape never fall below it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33chem27">
+  <h2 class="sthead"><span class="stno">33chem27</span>Moves to Watch Out For</h2>
+  <p data-pid="3f7c1a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{random parking fills like a crystal}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; objects that never move jam with gaps too short to fill, near 0.75 on a line (33chem21)
+\text{shake longer to reach } 0.74\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; shaking stops near 0.64 unless layers form (33chem22)
+\text{fast flow, so gas-like}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; speed alone does not class a grain flow; the pressure and grain size enter the flow number (33chem23)
+\text{right average temperature, right box}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; rescaling holds the average and squeezes the energy spread (33chem24)
+F(s) = +V(s)\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the laid bias fills the wells, so the curve is minus the bias (33chem25)
+\text{a guessed shape below the true energy}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; any guess averages the true energies, so it lies at or above the lowest (33chem26)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·chem2.7.1</span><span class="ph understand">understand</span>Which move above trusts a held average without checking the spread, and what spread should a correct method give?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">33·chem2.8.1</span><span class="tagq">do</span>Park objects of one length at random along a long line by drawing random numbers, and estimate the jammed share from your run.</div>
+  <div class="chq"><span class="chid">33·chem2.8.2</span><span class="tagq">make</span>Measure the share filled by dried peas poured, then shaken, in a container of your own, by the liquid that fills the gaps, and compare with the shares on this page.</div>
+  <div class="chq"><span class="chid">33·chem2.8.3</span><span class="tagq">converse</span>A good way of holding a simulated box at one temperature gives the right spread of energy. Does the right spread prove the method samples the box correctly, or could a poor method give it too?</div>
+  <div class="chq"><span class="chid">33·chem2.8.4</span><span class="tagq">edge</span>Find what the walkers in a box do if the held level is set above the lowest energy and kept there, and what they do if it is set below.</div>
+  <div class="chq"><span class="chid">33·chem2.8.5</span><span class="tagq">open</span>Why shaken equal balls stop at about the same share, and whether that share can be defined exactly, is still argued. Say what you would measure to tell a true limit from a habit of how piles are shaken.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r33chem.html">← 33·chem · how do bands and boundaries form in a mixture?</a><a href="r33chem3.html">33·chem3 · how deep does a diffusing atom get? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="384dc9">Random parking is <b>random sequential adsorption</b>; the line form is <b>Rényi’s parking problem</b> and its share <b>Rényi’s parking constant</b>; the jammed share is the <b>jamming limit</b>. The shaken share is <b>random close packing</b>, the poured share <b>random loose packing</b>, the stacked share the <b>Kepler</b> or <b>face-centred cubic</b> packing; a pile that holds loads only along its chains is <b>fragile matter</b>, the chains <b>force chains</b>, and sorting by size <b>particle segregation</b>. The flow number is the <b>inertial number</b>, and the friction that rises with it the <b>μ(I) rheology</b>. Holding a box at one temperature is a <b>thermostat</b>: rescaling is the <b>Berendsen thermostat</b>, redrawing the <b>Andersen thermostat</b>, and the friction number the <b>Nosé-Hoover thermostat</b>, made to mix better as <b>Nosé-Hoover chains</b>; the box in a large room is the <b>canonical ensemble</b>, and energy that leaks into one motion under rescaling the <b>flying ice cube</b>. Filling the wells is <b>metadynamics</b>, after <b>local elevation</b>, and the shrinking-bell form <b>well-tempered metadynamics</b>; the coordinate is a <b>collective variable</b>, and the free-energy curve the <b>potential of mean force</b>. Wandering, multiplying walkers are <b>diffusion Monte Carlo</b>, run in <b>imaginary time</b>, with the held level the <b>reference energy</b>; sampling a guessed shape is <b>variational Monte Carlo</b>, its guess a <b>trial wave function</b>, the never-below rule the <b>variational principle</b>, the sign trouble the <b>fermion sign problem</b>, and its fix the <b>fixed-node approximation</b>. Both are <b>quantum Monte Carlo</b>, with <b>path integral</b> and <b>reptation</b> forms.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="299b8e">Alfréd Rényi solved the parking problem in 1958; Jens Feder found the two-dimensional share for discs in 1980. Johannes Kepler guessed in 1611 that the stacked share is the most; Thomas Hales proved it in 1998. G. David Scott measured the shaken share with balls in 1960, and John Bernal studied such piles as a model of liquids. Michael Cates and colleagues named fragile matter in 1998. Frédéric da Cruz, Pierre Jop, Yoël Forterre and Olivier Pouliquen set out the inertial number and its friction law in 2005 and 2006. Hans Andersen gave the redrawing thermostat in 1980, Herman Berendsen and colleagues the rescaling one in 1984, Shuichi Nosé the friction one in 1984, and William Hoover its usual form in 1985. Tom Huber and colleagues laid local elevation in 1994; Alessandro Laio and Michele Parrinello introduced metadynamics in 2002, and Alessandro Barducci, Giovanni Bussi and Parrinello the well-tempered form in 2008. Enrico Fermi suggested walkers for the wave statement in the 1940s; William McMillan sampled a guessed shape in 1965; David Ceperley and Berni Alder computed the electron gas by walkers in 1980.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

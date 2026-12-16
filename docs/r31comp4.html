@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>31·comp4 · What Tools Handle Big or Awkward Matrices?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r31comp3.html">← 31·comp3 how does a network learn a shortcut?</a><a href="r31comp5.html">next: 31·comp5 how does a machine sort things into kinds? →</a></p>
+  <div class="tags"><span class="tag vcls">algorithms</span><span class="tag comp">31·comp4 · computing</span></div>
+  <h1>What Tools Handle Big or Awkward Matrices?</h1>
+  <p data-pid="a3974f">What tools handle big or awkward matrices? Some grids are too big to eliminate: a million unknowns, stored thin, that a machine can only multiply by. Some repeats settle too slowly. Some problems come with two grids at once, a stiffness and a mass. Some grids are nudged and the question is how far their stretches move. Some cannot be undone at all. This page answers each with rung 31’s tools: the best point in a growing space of powers, found by 31b’s closest point and 31c’s straightening; the best mix of recent guesses, by 31m’s least squares; two grids made one by 31e6’s side-square; a nudge read by one product; and 31f’s turn, stretch and turn inverted only where it stretches.</p>
+  <p class="gesture" data-pid="a9af71">Never ask for more than the problem allows. If you may only multiply, look for the best answer among the vectors that multiplying builds. If a repeat is slow, mix its recent guesses so their leftovers cancel. If two grids come together, fold one into the other with its square root. If the grid moves a little, ask how far the stretch moves before working it out again. If the grid cannot be undone, undo what it stretches and leave the rest.</p>
+</header>
+
+<section class="class step" data-step="31comp41">
+  <h2 class="sthead"><span class="stno">31comp41</span>The Best Answer Among the Powers</h2>
+  <p data-pid="282ecf">Joy models heat in a metal plate with a million unknowns. Her grid A is symmetric with xᵀAx above 0, stored thin (27comp21), and the one cheap thing she can do is multiply a vector by it. After k multiplications starting from b she holds b, Ab, A²b and so on up to the power k − 1. From here on, the <i>space of powers</i> is the space these build.</p>
+  <p data-pid="7c0dc0">Look for the best answer in that space. 27comp24 built directions that never spoil each other, one multiplication each. Those steps give, at step k, the point of the space of powers closest to the true answer, with closeness measured by the product uᵀAv (31a6) and found by 31b’s closest point. For a grid that is not symmetric, choose instead the point that makes the leftover |b − Ax| least: a small least-squares problem (31m).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the space and the two choices">
+K_k = \text{built by } b,\ Ab,\ \dots,\ A^{k-1}b @@ one product a step
+\text{symmetric: least } (x - x^\ast)^{\mathsf T}A\,(x - x^\ast) @@ over x in Kₖ
+\text{any grid: least } |b - Ax| @@ over x in Kₖ
+  </pre>
+  <p data-pid="e4a595">Every point of the space is a polynomial in A times b, so the error after k steps is a polynomial of degree k in A, equal to 1 at 0, applied to the first error. The method finds the best such polynomial for itself. If the stretches lie between a and c, 31o4’s cosine polynomials bound how fast it can shrink.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the shrink per step">
+\kappa = c/a,\ \ \text{shrink} \le \tfrac{\sqrt\kappa - 1}{\sqrt\kappa + 1} @@ 
+\kappa = 100:\ \tfrac{9}{11} \approx 0.82 @@ directions that never spoil
+\tfrac{\kappa - 1}{\kappa + 1} \approx 0.98 @@ plain steepest steps
+\htmlClass{new}{\text{few distinct stretches: done in that many}} @@ a polynomial with those roots
+  </pre>
+  <p data-pid="ba3fe1">Powers technique: <b>to solve Ax = b with only products by A, take at step k the best point of the space built by b, Ab, …, Aᵏ⁻¹b: for symmetric A with xᵀAx above 0 the point closest in the product uᵀAv, given by directions that never spoil each other, and for any A the point of least leftover; the error is the best polynomial in A that is 1 at 0, so it shrinks by about (√κ − 1)/(√κ + 1) a step, and k distinct stretches are done in k steps.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp4.1.1</span><span class="ph understand">understand</span>Why is the error after a number of steps a polynomial in the grid, and what does the spread of the stretches say about how fast it shrinks?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp42">
+  <h2 class="sthead"><span class="stno">31comp42</span>Straightening the Powers, and Easing the Grid</h2>
+  <p data-pid="51e59d">Evita runs the same plate model. The powers b, Ab, A²b swing ever nearer the axis of the largest stretch, as in 31p1, so as a basis they are nearly parallel and rounding ruins them. So she straightens each one as it is made (31c1): multiply the newest straight vector by A and take off its shadows on all the earlier ones.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one straightening step">
+w = A\,q_k - \textstyle\sum_{j \le k} (q_j^{\mathsf T} A q_k)\, q_j @@ take off the shadows
+q_{k+1} = w/|w| @@ 
+Q_k^{\mathsf T} A\, Q_k = H_k @@ small, staircase plus one below
+\htmlClass{new}{A \text{ symmetric: } H_k \text{ has three diagonals}} @@ only the last two shadows
+  </pre>
+  <p data-pid="67aea3">For symmetric A only the last two shadows are not 0, so each new vector needs only the two before, as 31o3’s families needed only their last two members. The stretches of the small grid Hₖ come close to A’s largest and smallest stretches after few steps, which is how the edge stretches of huge grids are found.</p>
+  <p data-pid="60248f">The shrink depends on the spread of the stretches. So solve instead with M⁻¹A, where M is a cheap rough copy of A, such as its middle entries (27comp22’s D), chosen so M⁻¹A has its stretches bunched near 1. From here on, M is the <i>easer</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what an easer buys">
+\kappa = 1000:\ 0.94 \text{ a step, about } 220 \text{ steps} @@ to cut the error a millionfold
+\htmlClass{new}{\kappa = 10:\ 0.52 \text{ a step, about } 21} @@ with the easer
+  </pre>
+  <p data-pid="ce8d12">Straightening technique: <b>build a right-angled basis of the space of powers by multiplying the newest vector by A and taking off its shadows on the earlier ones; then QₖᵀAQₖ is a small grid with zeros below the first lower diagonal, three diagonals when A is symmetric, whose stretches come quickly close to A’s edge stretches; and solving with M⁻¹A for a cheap M near A bunches the stretches and cuts the steps.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp4.2.1</span><span class="ph understand">understand</span>Why are the powers straightened as they are made, and what does an easer do to the stretches that makes the steps fewer?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp43">
+  <h2 class="sthead"><span class="stno">31comp43</span>Mixing Recent Guesses</h2>
+  <p data-pid="a5a53f">Randy runs a repeat x ← g(x) that settles, but slowly, like 27comp22’s sweeps. 23math2 jumped to the limit of a list of numbers from three of its terms. Here the guesses are vectors, and he keeps the last few with their leftovers, fᵢ = g(xᵢ) − xᵢ. From here on, the <i>mix</i> is a set of weights adding to 1.</p>
+  <p data-pid="4989bd">Choose the mix that makes the mixed leftover smallest, a least-squares problem in a handful of weights (31m), and take the next guess as the same mix of the g(xᵢ). For one number and two guesses, this is the jump of 23math2.</p>
+  <pre class="lines" data-k="ember" data-label="this page: g(x) = 0.9x + 1, from 0">
+x_0 = 0,\ x_1 = 1:\ f_0 = 1,\ f_1 = 0.9 @@ leftovers
+\alpha_0 + \alpha_1 = 1,\ \ \alpha_0 f_0 + \alpha_1 f_1 = 0 @@ the mix
+\alpha_0 = -9,\ \ \alpha_1 = 10 @@ 
+\htmlClass{new}{-9 \times 1 + 10 \times 1.9 = 10} @@ the settled value, at once
+  </pre>
+  <p data-pid="5cec0b">A straight repeat x ← Mx + c of n unknowns is settled exactly once n + 1 differences are mixed so that they cancel; for big n a few guesses already help a great deal, and for a bent g the mix works because near its settled value g is nearly straight.</p>
+  <p data-pid="cb4575">Mixing technique: <b>keep the last few guesses of a repeat x ← g(x) and their leftovers g(xᵢ) − xᵢ, choose weights adding to 1 that make the mixed leftover least in size by least squares, and take the same mix of the g(xᵢ) as the next guess; it turns a slow repeat into a fast one, and settles a straight repeat exactly once enough differences cancel.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp4.3.1</span><span class="ph understand">understand</span>How are weights for recent guesses chosen, and why does a mix of guesses settle faster than the repeat that made them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp44">
+  <h2 class="sthead"><span class="stno">31comp44</span>Two Grids at Once</h2>
+  <p data-pid="1cd49f">Randy models a two-storey frame by pieces whose mass is spread to both ends, so the mass grid M has entries off the middle as well as on it. The frame swings freely when Kx = λMx. Then K − λM sends x to 0, so it cannot be undone, and its determinant is 0. From here on, a <i>pair stretch</i> is a λ that does this.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two grids, one polynomial">
+K = \begin{pmatrix} 2 & -1 \\ -1 & 1 \end{pmatrix},\ M = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix} @@ 
+\det(K - \lambda M) = 3\lambda^2 - 8\lambda + 1 @@ 
+\htmlClass{new}{\lambda \approx 0.13,\ \ 2.54} @@ two pair stretches
+  </pre>
+  <p data-pid="a11863">31strc3 folded a diagonal M in by the roots of the masses. Any symmetric M with xᵀMx above 0 is LLᵀ for a staircase L (31e6), and the same fold works: with y = Lᵀx the problem becomes one symmetric grid. So the pair stretches are real, and the shapes are at right angles in the product xᵀMy.</p>
+<div class="eqline c6" data-tex="L^{-1} K L^{-\mathsf T}\, y = \lambda\, y,\ \ y = L^{\mathsf T}x"></div>
+  <p data-pid="c2329a">With a damper the frame obeys (λ²M + λC + K)x = 0. Double the list: z = (x, λx). Then the square problem in λ becomes a pair problem of twice the size, with twice as many pair stretches, now turning numbers: their real part says how fast a shape dies, their turning part how fast it swings.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a damped problem made a pair">
+\begin{pmatrix} 0 & I \\ -K & -C \end{pmatrix} z = \lambda \begin{pmatrix} I & 0 \\ 0 & M \end{pmatrix} z @@ 
+\htmlClass{new}{\text{one mass: } m\lambda^2 + c\lambda + k = 0} @@ two roots, as it should
+  </pre>
+  <p data-pid="6cf0c9">Pair-stretch technique: <b>the pair stretches of K and M are the λ with det(K − λM) = 0; when both are symmetric and xᵀMx is above 0 for x not 0, writing M = LLᵀ makes L⁻¹KL⁻ᵀ one symmetric grid with the same stretches, so they are real and the shapes are at right angles in xᵀMy; a problem in λ² is made a pair problem of twice the size by listing x beside λx.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp4.4.1</span><span class="ph understand">understand</span>How does the side-square of the second grid turn a problem with two grids into one symmetric grid, and how is a problem in the square of the stretch made into a pair problem?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp45">
+  <h2 class="sthead"><span class="stno">31comp45</span>How a Stretch Moves When the Grid Is Nudged</h2>
+  <p data-pid="27199c">Sarah’s model has a symmetric grid A with a known axis x of size 1 and stretch λ. A storey is made slightly stiffer, and A becomes A + δA. Must she find all the stretches again? Write the new axis and stretch as the old plus small changes, multiply out, and read the result along x. Since xᵀA = λxᵀ, the terms with the unknown change of axis cancel.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the first-order move">
+(A + \delta A)(x + \delta x) = (\lambda + \delta\lambda)(x + \delta x) @@ 
+x^{\mathsf T}\delta A\,x + x^{\mathsf T}A\,\delta x = \delta\lambda + \lambda\,x^{\mathsf T}\delta x @@ small terms of the first order
+\htmlClass{new}{\delta\lambda \approx x^{\mathsf T}\,\delta A\,x} @@ the nudge read along the axis
+  </pre>
+  <p data-pid="00effb">The miss is of second order: each other axis adds the square of its coupling over the gap between the stretches. So stretches close together move far less predictably, and their axes can swing a long way.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a nudge checked">
+A = \begin{pmatrix} 1 & 0 \\ 0 & 3 \end{pmatrix},\ \delta A = \begin{pmatrix} 0.1 & 0.2 \\ 0.2 & 0 \end{pmatrix} @@ 
+\delta\lambda \approx 0.1:\ \lambda \approx 1.1 @@ first order
+\tfrac{0.2^2}{1 - 3} = -0.02 @@ second-order term
+\htmlClass{new}{\text{true } \lambda \approx 1.079} @@ as 1.1 − 0.02 says
+  </pre>
+  <p data-pid="f9cf91">Nudge technique: <b>if A is symmetric with axis x of size 1 and stretch λ, then nudging A by δA moves λ by xᵀ(δA)x to first order, and the next order adds, for each other axis xⱼ, (xⱼᵀδA x)² over λ − λⱼ; for the pair problem Kx = λMx with xᵀMx = 1 the move is xᵀ(δK − λδM)x.</b> So stiffening raises every pace and added mass lowers it, by amounts read straight off the old shapes.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp4.5.1</span><span class="ph understand">understand</span>Why does reading a nudge along an axis give the first-order move of its stretch, and why are close stretches harder to predict?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp46">
+  <h2 class="sthead"><span class="stno">31comp46</span>Undoing Only What Can Be Undone</h2>
+  <p data-pid="0de3e4">Mike weighs two parcels together and the scale says 2. Every pair of weights adding to 2 fits; nothing picks one. The grid A = (1 1) cannot be undone. Write it as a turn, stretch and turn (31f2), A = UΣVᵀ, and undo only the stretches that are not 0: from here on, the <i>part-undoer</i> A⁺ is VΣ⁺Uᵀ, with Σ⁺ holding one over each stretch that is not 0 and 0 elsewhere.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the parcels">
+A = (1\ \ 1):\ \sigma = \sqrt2,\ v = \tfrac{1}{\sqrt2}(1, 1) @@ 
+A^{+} = \tfrac12 \begin{pmatrix} 1 \\ 1 \end{pmatrix} @@ 
+\htmlClass{new}{A^{+}\,2 = (1,\ 1)} @@ the shortest pair adding to 2
+  </pre>
+  <p data-pid="6e645f">If A has more rows than columns and no exact answer, A⁺b is 31m’s least-squares answer. If it has many least-squares answers, A⁺b is the shortest of them: it has no part along the directions A sends to 0. So A⁺ gives one answer to every system, the best fit and then the shortest.</p>
+  <p data-pid="122c64">A tiny stretch is a trap. One over it is huge, and any noise along that axis is blown up with it. So the stretches below a set level are treated as 0, or each is shrunk as 31stat33’s charge shrinks them.</p>
+<div class="eqline c6" data-tex="\sigma = 0.001,\ \text{noise } 0.01 \to 10 \text{ in the answer}"></div>
+  <p data-pid="842ddd">Part-undo technique: <b>for any grid A = UΣVᵀ, the part-undoer A⁺ = VΣ⁺Uᵀ inverts each stretch that is not 0 and leaves the rest at 0; A⁺b is the least-squares answer of Ax = b, and of all least-squares answers the shortest; stretches too small to trust are cut or shrunk before inverting.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp4.6.1</span><span class="ph understand">understand</span>Why does undoing only the stretches that are not zero give the shortest least-squares answer, and why are very small stretches cut before undoing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp47">
+  <h2 class="sthead"><span class="stno">31comp47</span>Moves to Watch Out For</h2>
+  <p data-pid="d6acc7">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{use the powers } b,\ Ab,\ A^2b \text{ as they come}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; they swing toward one axis and rounding ruins them; straighten as you go (31comp42)
+\text{the least leftover is the least error}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; for symmetric A with xᵀAx above 0, the closest point is in the product uᵀAv (31comp41)
+\text{mix weights free, not adding to } 1\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the weights must add to 1, or the mix of the same guess is not that guess (31comp43)
+M^{-1}K \text{ symmetric, so real stretches}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it is not symmetric; fold M in as LLᵀ first (31comp44)
+\delta\lambda \approx x^{\mathsf T}\delta A\, x \text{ for close stretches}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the second-order term has the gap below it and can be large (31comp45)
+\text{undo every stretch, however small}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; one over a tiny stretch blows up the noise; cut or shrink it (31comp46)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp4.7.1</span><span class="ph understand">understand</span>Which move above trusts the first-order move of a stretch where it is weakest, and what makes it weak there?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">31·comp4.8.1</span><span class="tagq">do</span>Choose a small symmetric grid and a right-hand side, run the directions that never spoil each other by hand, and check that the error is least in the product the grid defines at each step.</div>
+  <div class="chq"><span class="chid">31·comp4.8.2</span><span class="tagq">make</span>Make up a straight repeat of a few unknowns, run it a few steps, and find the mix of guesses that lands on its settled value exactly.</div>
+  <div class="chq"><span class="chid">31·comp4.8.3</span><span class="tagq">converse</span>Every pair stretch of two symmetric grids is real when the second has xᵀMx above zero. Decide whether real pair stretches force the second grid to have that property, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">31·comp4.8.4</span><span class="tagq">edge</span>Say what the part-undoer gives for a grid of all zeros, and what happens to the shrink per step of the space of powers as the spread of the stretches grows without end.</div>
+  <div class="chq"><span class="chid">31·comp4.8.5</span><span class="tagq">open</span>An easer is chosen by craft for each kind of problem. Say what would make one easer good for every symmetric grid of a family, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r31comp3.html">← 31·comp3 · how does a network learn a shortcut?</a><a href="r31comp5.html">31·comp5 · how does a machine sort things into kinds? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="098e12">The space of powers is a <b>Krylov subspace</b>, and methods that search it are <b>Krylov subspace methods</b>. The closest point in uᵀAv is the <b>conjugate gradient method</b> (CG), which makes the error least in the <b>A-norm</b> or <b>energy norm</b>; the point of least leftover is <b>GMRES</b> (generalized minimal residual). The shrink bound uses <b>Chebyshev polynomials</b>, κ is the <b>condition number</b>, and plain steepest steps are <b>gradient descent</b> or <b>steepest descent</b>. Straightening the powers is the <b>Arnoldi iteration</b>, the small grid an <b>upper Hessenberg matrix</b>; for symmetric A it is the <b>Lanczos algorithm</b> with a <b>tridiagonal matrix</b>, whose stretches are <b>Ritz values</b>. The easer is a <b>preconditioner</b>, the middle-entries one the <b>Jacobi preconditioner</b>, and thin rough factors give <b>incomplete Cholesky</b> and <b>incomplete LU</b> preconditioners. Mixing recent guesses is <b>Anderson acceleration</b> (Anderson mixing, also called Pulay mixing or DIIS in chemistry); the exact form for straight repeats is <b>minimum polynomial extrapolation</b>, kin of <b>reduced rank extrapolation</b> and the <b>vector epsilon algorithm</b>. Two grids together are a <b>generalized eigenvalue problem</b> and K − λM a <b>matrix pencil</b>; M is a <b>consistent mass matrix</b>, the fold by LLᵀ uses the <b>Cholesky decomposition</b>, shapes at right angles in xᵀMy are <b>M-orthogonal</b>, and the general method is the <b>QZ algorithm</b>. The problem in λ² is the <b>quadratic eigenvalue problem</b>, and listing x beside λx its <b>linearization</b>. The nudge rule is <b>eigenvalue perturbation</b>, the first-order move the <b>Hellmann-Feynman</b> form in physics, the bound on every move by the largest stretch of the nudge <b>Weyl’s inequality</b>. The part-undoer is the <b>Moore-Penrose inverse</b> or <b>pseudoinverse</b>, and cutting small stretches the <b>truncated singular value decomposition</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="5ad37d">Aleksey Krylov used the space of powers in 1931 to find the stretch polynomial of a grid. Cornelius Lanczos gave his method in 1950 and Walter Arnoldi his in 1951; Magnus Hestenes and Eduard Stiefel published the conjugate gradient method in 1952, and Youcef Saad and Martin Schultz GMRES in 1986. Donald Anderson gave his mixing in 1965, for integral equations, and Stan Cabay and L. W. Jackson minimum polynomial extrapolation in 1976. Cleve Moler and G. W. Stewart gave the QZ algorithm in 1973. Lord Rayleigh used the first-order move of a pace in The Theory of Sound in 1877, and Erwin Schrödinger the same rule in quantum mechanics in 1926. E. H. Moore described the part-undoer in 1920, Arne Bjerhammar again in 1951, and Roger Penrose gave its four defining rules in 1955.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

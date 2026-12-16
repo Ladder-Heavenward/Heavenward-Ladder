@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>32·elec3 · How Do You Prove a Feedback Loop Stays Calm?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r32comp5.html">← 32·comp5 how are chips printed, measured and counted good?</a><a href="r32elec4.html">next: 32·elec4 how big must an aerial be? →</a></p>
+  <div class="tags"><span class="tag vcls">signals and control</span><span class="tag elec">32·elec3 · electrical engineering</span></div>
+  <h1>How Do You Prove a Feedback Loop Stays Calm?</h1>
+  <p data-pid="4f4752">How do you prove a feedback loop stays calm? A motor drive is tested on a bench, but in service its load, its warmth and its parts all drift; a valve or an amplifier is never quite straight; and a loop that settled in every test may still ring for a load nobody tried. A proof has to cover the whole family at once. This page proves calm from the click response, reads what zeros on the wrong side cost, tests a whole box of polynomials by four of them, and keeps a loop with any bent part inside a wedge calm by keeping its curve clear of a disc or a tilted line. It uses 32elec21’s click response, 24j1’s partial fractions, 26elec8’s margins, 25f’s maps that send circles to circles and 32e4’s energy kept by the transform.</p>
+  <p class="gesture" data-pid="7c85cd">Do not test members one by one: find the few places where trouble must first show. Trouble in a steady straight loop shows first as a root crossing the upright, so look only at the upright, where a whole box of polynomials becomes a rectangle with four corners. Trouble in a loop with a bent part shows as energy that grows round the loop, so bound the energy pace by pace, and shift the middle of the bent part into the plant until the bound is a disc.</p>
+</header>
+
+<section class="class step" data-step="32elec31">
+  <h2 class="sthead"><span class="stno">32elec31</span>Bounded In, Bounded Out</h2>
+  <p data-pid="7f83d2">Jean’s motor drive answers a short kick of voltage with a speed that rises and fades: its click response h (32elec21). Any input is a row of such kicks, so the speed is the input convolved with h. If the input never passes a bound M, each kick’s share is at most M times |h| there, and the shares add.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why a finite total of |h| is enough">
+y(t) = \textstyle\int h(s)\,x(t - s)\,ds @@ the convolution (32elec21)
+|y(t)| \le \textstyle\int |h(s)|\,|x(t - s)|\,ds @@ the size of a sum (25c)
+\htmlClass{new}{|y(t)| \le M \textstyle\int |h(s)|\,ds} @@ a bound on every output
+  </pre>
+  <p data-pid="787a86">The total is also needed. Feed the input that is +M wherever h is above 0 and −M wherever it is below, run backward in time; at that moment every share is M|h| and none cancels, so the output reaches M times the total. If the total is endless, some bounded input drives the output past any bound. From here on, a system is <i>calm</i> when every bounded input gives a bounded output.</p>
+  <p data-pid="58cf96">For a ratio of polynomials, 24j1’s pieces show what h is made of: a pole at p gives a piece e^(pt), times a power of t if the pole repeats. Each piece has a finite total only if p lies strictly left of the upright. A pole on the upright fails even though its piece never grows: an integrator 1/s has h = 1, and a steady input makes a ramp; an unbraked swing has h = sin ω₀t / ω₀, and a push at ω₀ builds t sin ω₀t, as in 24math1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three click responses">
+\tfrac{1}{s + 2}:\ h = e^{-2t},\ \textstyle\int |h| = \tfrac12 @@ calm; output at most M/2
+\tfrac{1}{s}:\ h = 1,\ \textstyle\int |h| \text{ endless} @@ a steady input, a ramp out
+\htmlClass{new}{\tfrac{1}{s^2 + 1}:\ h = \sin t,\ \textstyle\int |h| \text{ endless}} @@ bounded h, yet not calm
+  </pre>
+  <p data-pid="2bad33">Calm technique: <b>a straight, steady system is calm, every bounded input giving a bounded output, exactly when its click response has a finite total size, ∫|h| or Σ|hₖ| for a sampled one; the output never passes the input’s bound times that total; for a ratio of polynomials this means every pole strictly left of the upright, or strictly inside 32elec27’s circle for a sampled filter, so a pole on the edge already fails.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec3.1.1</span><span class="ph understand">understand</span>Why does a finite total of the click response’s size guarantee a bounded output, and why does a pole on the upright fail even when the click response stays bounded?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32elec32">
+  <h2 class="sthead"><span class="stno">32elec32</span>Zeros on the Wrong Side</h2>
+  <p data-pid="4b7655">When Sarah pulls back on a light aircraft’s stick, the elevator pushes the tail down, and for a moment the whole aircraft sinks a little before it climbs. A plant that first goes the wrong way has a zero right of the upright. A plain model shows it: two equal lags and a zero at s = 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a plant that first goes the wrong way">
+G(s) = \tfrac{1 - s}{(1 + s)^2} @@ zero at +1
+\text{slope at the start of a step} = \lim_{s \to \infty} s\,G(s) = -1 @@ 24j4’s limit, at the far end
+\htmlClass{new}{G = \tfrac{1}{1 + s} \cdot \tfrac{1 - s}{1 + s}} @@ a plain lag times a turn-only part
+  </pre>
+  <p data-pid="8eeae3">The second factor has size 1 at every pace, since |1 − iω| = |1 + iω|, but its turn falls by 2 arctan ω. From here on, a factor of size 1 at every pace is a <i>turn-only</i> factor. Mirroring any zero across the upright keeps every size and removes lag, so among all systems with the same size at every pace, the one with every zero and pole on the left lags least. From here on it is the <i>least-lag</i> system. Every ratio of polynomials is its least-lag twin times a turn-only factor.</p>
+  <p data-pid="297dff">The lag cannot be bought back. Cancelling the zero needs a pole at +1, which fails footing 1. And the turn-only factor eats the turn margin of 26elec82: at a pace of half the zero it already lags 2 arctan ½, about 53°. So a zero at z on the right caps how fast the loop can be made to answer, at a crossing pace of about z/2 or less.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what a right zero costs the loop">
+\text{turn-only lag at } \omega:\ 2\arctan\tfrac{\omega}{z} @@ 
+\omega = \tfrac{z}{2}:\ 53^\circ,\ \ \omega = z:\ 90^\circ @@ 
+\htmlClass{new}{\text{crossing pace kept near } \tfrac{z}{2} \text{ or below}} @@ or the margin is gone
+  </pre>
+  <p data-pid="0fdf23">Least-lag technique: <b>a zero right of the upright makes a system start the wrong way and adds lag with no change of size; mirroring it across the upright gives the least-lag twin with the same sizes and the least lag, so any ratio of polynomials splits as its least-lag twin times a turn-only factor of size 1; that factor cannot be cancelled, since that needs a pole on the right, and a right zero at z keeps the loop’s crossing pace near z/2 or below.</b> For a least-lag system the turn can be read from the size alone: where the size falls 20 dB per tenfold of pace over a wide stretch, the lag there is close to a quarter turn; the exact rule, an integral of the size slope, is named in the cellar.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec3.2.1</span><span class="ph understand">understand</span>Why does mirroring a zero across the upright keep the size at every pace but cut the lag, and why does a zero on the right limit how fast a loop can be made?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32elec33">
+  <h2 class="sthead"><span class="stno">32elec33</span>Where a Root Crosses the Upright</h2>
+  <p data-pid="5d7e64">Randy’s speed loop has the polynomial s³ + a s² + b s + c, all three numbers positive, and he wants to know for which numbers every root is on the left. Roots move without jumps as the numbers change, so a root can reach the right side only by passing through the upright, at some s = iω. So look only there.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cubic on the upright">
+p(i\omega) = (c - a\omega^2) + i\,\omega(b - \omega^2) @@ real part, upright part
+p(i\omega) = 0:\ \omega^2 = b \text{ and } c = a\omega^2 @@ both parts 0
+\htmlClass{new}{\text{a root crosses only when } c = ab} @@ 
+  </pre>
+  <p data-pid="edd9e5">At a = b = 3, c = 1 the polynomial is (s + 1)³, all roots at −1, and there ab = 9 is above c. Moving the numbers without letting ab reach c keeps every root left. So with all numbers positive, the cubic is calm exactly when ab is above c.</p>
+  <p data-pid="f07770">Crossing technique: <b>to find when a family of polynomials keeps every root on the left, find one member that does, and then the places where p(iω) = 0 for some ω; roots cross only there, so the family keeps its roots on the left up to that edge; for s³ + as² + bs + c with all numbers positive, the edge is c = ab, and the cubic is calm exactly when ab is above c.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec3.3.1</span><span class="ph understand">understand</span>Why is it enough to look at the polynomial on the upright to find when its roots stay on the left?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32elec34">
+  <h2 class="sthead"><span class="stno">32elec34</span>Four Corners for a Whole Box</h2>
+  <p data-pid="23e4c0">In service Randy’s numbers are only known to lie in ranges: a between 2 and 3, b between 3 and 5, c between 1 and 5. There are endlessly many polynomials in that box. On the upright, the real part c − aω² is smallest with c low and a high, largest with c high and a low; the upright part ω(b − ω²) is smallest with b low and largest with b high. So at each pace the values of the whole box fill a rectangle.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the four corner polynomials">
+K_1:\ c^-,\ b^-,\ a^+:\ \ 1 + 3s + 3s^2 + s^3 @@ real low, upright low
+K_2:\ c^+,\ b^+,\ a^-:\ \ 5 + 5s + 2s^2 + s^3 @@ real high, upright high
+K_3:\ c^+,\ b^-,\ a^-:\ \ 5 + 3s + 2s^2 + s^3 @@ real high, upright low
+K_4:\ c^-,\ b^+,\ a^+:\ \ 1 + 5s + 3s^2 + s^3 @@ real low, upright high
+  </pre>
+  <p data-pid="551a2f">Some member crosses the upright only if 0 enters the rectangle at some pace (footing 3). The rectangle’s corners are the values of these four polynomials. When all four are calm, each corner turns steadily one way as ω rises, and the rectangle can be shown never to cover 0; so the whole box is calm. Randy checks each by footing 3.</p>
+  <pre class="lines" data-k="ember" data-label="this page: each corner by ab above c">
+K_1:\ 3 \times 3 = 9 > 1,\ \ K_2:\ 2 \times 5 = 10 > 5 @@ 
+K_3:\ 2 \times 3 = 6 > 5,\ \ K_4:\ 3 \times 5 = 15 > 1 @@ all calm, so the box is calm
+\htmlClass{new}{c \text{ up to } 7:\ K_3:\ 6 < 7} @@ that corner fails, and it is in the box
+  </pre>
+  <p data-pid="a170a3">For any degree, with numbers a₀, a₁, a₂, … from the bottom up, the corners take low or high in a pattern of four that repeats: low low high high, high high low low, high low low high, low high high low. The test assumes the numbers vary on their own; when one knob moves several numbers together the box is larger than the real family, and the answer errs on the safe side.</p>
+  <p data-pid="97af2a">Four-corner technique: <b>when each number of a polynomial lies in its own range, the values on the upright at each pace fill a rectangle whose corners are four corner polynomials, with lows and highs in the repeating patterns −−++, ++−−, +−−+ and −++−; if those four are calm, every polynomial in the box is calm, and if one is not, the box holds a member that is not.</b> Numbers tied together by a shared knob make the box too wide, so the test is then safe but may refuse a family that is calm.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec3.4.1</span><span class="ph understand">understand</span>Why do the values of a whole box of polynomials on the upright form a rectangle, and what does that let four polynomials prove for all the rest?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32elec35">
+  <h2 class="sthead"><span class="stno">32elec35</span>Energy Round the Loop</h2>
+  <p data-pid="27d92d">Mike’s heater runs through three equal lags, G(s) = 1/(1 + s)³, and the loop’s push passes through a valve whose flow is not straight in its signal: the flow is never more than k times the signal, and always the same sign. With a straight valve of gain k, 26elec82’s margins give calm up to k = 8, where the turn is a half turn at ω = √3 and |G| = 1/8. A bent valve can be steeper in some places than others, so the margins do not cover it.</p>
+  <p data-pid="8ce874">Count energy instead. 32e4 says the transform keeps energy, and G multiplies each pace by G(iω); so the energy out of G is at most the largest |G|² times the energy in. A valve with |flow| ≤ k|signal| passes at most k² times the energy. Round the loop the energy is multiplied by at most (k max|G|)².</p>
+  <pre class="lines" data-k="ember" data-label="this page: energy round the loop">
+\text{energy out of } G \le \max|G|^2 \times \text{energy in} @@ each pace scaled by G (32e4)
+\text{energy out of the valve} \le k^2 \times \text{energy in} @@ 
+\htmlClass{new}{k \max|G| < 1:\ \text{every energy stays finite}} @@ each trip shrinks it
+  </pre>
+  <p data-pid="b1f8b9">For Mike’s heater the largest |G| is 1, at ω = 0, so this proves calm only for k below 1: true, but far short of 8. The next footing recovers most of the gap. From here on, energy calm means that an outside input of finite energy gives every signal in the loop finite energy.</p>
+  <p data-pid="3bcdff">Small-loop technique: <b>if a calm plant’s size never passes g at any pace and a bent part never passes k times its input in size, then while gk is below 1 every signal in the loop keeps finite energy, whatever the shape of the bent part and even if it changes with time, because the transform keeps energy and each trip round the loop multiplies it by at most (gk)².</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec3.5.1</span><span class="ph understand">understand</span>Why does keeping the product of the plant’s largest size and the bent part’s largest slope below one keep the loop’s energy finite?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32elec36">
+  <h2 class="sthead"><span class="stno">32elec36</span>Shift the Middle, Get a Disc</h2>
+  <p data-pid="5e3cce">The bound of footing 5 wastes the fact that Mike’s valve always pushes the right way. Split its flow into a straight middle part and a leftover: the middle gain k/2, and a leftover never more than k/2 times the signal in size. Give the middle part to the plant. The new plant G/(1 + kG/2) is calm, since a straight gain of k/2 is.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the leftover by footing 5">
+\tfrac{|G|}{|1 + kG/2|} < \tfrac{2}{k} @@ footing 5 on the new plant
+|G| < \big|G + \tfrac{2}{k}\big| @@ multiply across
+G \text{ nearer } 0 \text{ than } -\tfrac{2}{k} @@ 
+\htmlClass{new}{\operatorname{Re} G(i\omega) > -\tfrac{1}{k}} @@ right of the halfway line
+  </pre>
+  <p data-pid="0b2b5e">From here on, the <i>loop’s curve</i> is the path of G(iω) in the plane as ω runs. Mike’s curve reaches furthest left where u = ω² makes (1 − 3u)/(1 + u)³ least.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how far left the heater’s curve reaches">
+\operatorname{Re} \tfrac{1}{(1 + i\omega)^3} = \tfrac{1 - 3u}{(1 + u)^3},\ u = \omega^2 @@ 
+\text{slope } 0:\ -3(1 + u) - 3(1 - 3u) = 0,\ u = 1 @@ 
+\htmlClass{new}{\min \operatorname{Re} G = -\tfrac{2}{8} = -\tfrac14:\ \text{calm for } k < 4} @@ any bent valve in the wedge
+  </pre>
+  <p data-pid="e90fdf">For a wedge from k₁ to k₂ with k₁ above 0, the same split, with middle (k₁ + k₂)/2, turns the condition into a circle, since 25f’s maps send circles to circles: the loop’s curve must stay clear of the disc whose diameter runs from −1/k₁ to −1/k₂ on the floor, and, for a calm plant, not wind round it.</p>
+  <p data-pid="dfcaba">Disc technique: <b>a loop with a calm plant G and a bent part whose output over its input stays between k₁ and k₂, even if it changes with time, keeps finite energy when the loop’s curve G(iω) stays clear of the disc with diameter from −1/k₁ to −1/k₂ and does not wind round it; for a wedge from 0 to k the disc becomes the half-plane left of −1/k, so the curve must stay right of it; the proof shifts the middle gain into the plant and applies the small-loop bound to the leftover.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec3.6.1</span><span class="ph understand">understand</span>How does moving the middle of a bent part into the plant turn a bound on energy into a disc the loop’s curve must avoid?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32elec37">
+  <h2 class="sthead"><span class="stno">32elec37</span>A Tilted Line for a Curve That Never Changes</h2>
+  <p data-pid="cd783f">Claire’s valve is bent but never changes with time. The disc test also covers gains that wander, so for her it is too strict: it gives 4 where straight gains reach 8. For a fixed curve a looser test holds. Weight the plant by 1 + iωq for some q of one’s choosing, at least 0, and ask for the weighted curve to stay right of −1/k.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the weighted curve, q = 1">
+\operatorname{Re}\big[(1 + i\omega q)G\big] = \operatorname{Re} G - q\,\omega \operatorname{Im} G @@ 
+= \tfrac{1 - 3u + 3qu - qu^2}{(1 + u)^3} @@ u = ω²
+q = 1:\ \tfrac{1 - u}{(1 + u)^2},\ \text{least at } u = 3 @@ 
+\htmlClass{new}{-\tfrac{2}{16} = -\tfrac18:\ \text{calm for } k < 8} @@ the whole straight range
+  </pre>
+  <p data-pid="528a10">Drawn with Re G across and ω Im G up, the condition says the curve lies right of a line through −1/k with slope 1/q: a tilted line in place of an upright one. With q = 0 it is footing 6’s half-plane. Its proof counts energy with the area under the valve’s curve added, a stored energy that a curve changing with time would not keep; that count is not worked here.</p>
+  <p data-pid="156d68">Here the tilted line proves calm for every bent valve in the whole range where straight valves are calm. That does not always happen: there are plants where a bent part inside the straight range still rings, so the test is needed and cannot be skipped.</p>
+  <p data-pid="d53214">Tilted-line technique: <b>for a calm plant and a bent part fixed in time whose output over its input lies between 0 and k, the loop is calm if some q ≥ 0 makes Re[(1 + iωq)G(iω)] greater than −1/k at every pace, that is, if the curve of Re G against ω Im G lies right of a line through −1/k with slope 1/q; it often reaches nearer the straight-gain limit than the disc, but covers only parts that do not change with time.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec3.7.1</span><span class="ph understand">understand</span>Why can a test for bent parts fixed in time be looser than a test that also covers parts changing with time?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32elec38">
+  <h2 class="sthead"><span class="stno">32elec38</span>Moves to Watch Out For</h2>
+  <p data-pid="820219">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+h \text{ bounded, so the system is calm}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the total of |h| must be finite; an unbraked swing has bounded h and is not calm (32elec31)
+\text{cancel the right zero with a right pole}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a pole on the right is not calm; the lag of a right zero stays (32elec32)
+\text{same size curve, so the same lag}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; mirroring a zero keeps size and changes lag; read lag from size only for a least-lag system (32elec32)
+\text{the eight corners of the box suffice}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the corners of the box are not the test; the four corner polynomials follow the pattern −−++ and its kin (32elec34)
+\text{calm for every straight gain, so for every bent one}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; not always; prove it with the disc or the tilted line (32elec36)
+\text{tilted line, so safe for a gain that changes}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the tilted line covers only parts fixed in time; use the disc (32elec37)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec3.8.1</span><span class="ph understand">understand</span>Which move above takes calm for every straight gain as proof of calm for every bent part in the same range, and what does a proof need instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">32·elec3.9.1</span><span class="tagq">do</span>Choose a calm plant of your own, find how far left its curve reaches, and give the largest wedge the half-plane test proves calm; then compare it with the straight-gain limit from the margins.</div>
+  <div class="chq"><span class="chid">32·elec3.9.2</span><span class="tagq">make</span>Make up a polynomial whose numbers each lie in a range, write its four corner polynomials, and adjust one range until exactly one corner fails.</div>
+  <div class="chq"><span class="chid">32·elec3.9.3</span><span class="tagq">converse</span>A system whose click response has a finite total is calm. Decide whether every calm system has a click response that dies away to nothing, and give a reason.</div>
+  <div class="chq"><span class="chid">32·elec3.9.4</span><span class="tagq">edge</span>Say what happens to the cap on a loop’s crossing pace as a right zero moves far out to the right, and as it moves in toward the upright.</div>
+  <div class="chq"><span class="chid">32·elec3.9.5</span><span class="tagq">open</span>For which plants do the tests for bent parts reach all the way to the straight-gain limit? Say what you would try first, and what kind of plant you would test it on.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r32comp5.html">← 32·comp5 · how are chips printed, measured and counted good?</a><a href="r32elec4.html">32·elec4 · how big must an aerial be? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="67cd97">Calm is <b>BIBO stability</b>, for bounded input, bounded output; a finite total of |h| is an <b>absolutely integrable</b> (or <b>absolutely summable</b>) impulse response; energy calm is <b>finite-gain L2 stability</b>. A zero right of the upright is a <b>right half-plane zero</b> and the plant <b>non-minimum phase</b>; the first move the wrong way is <b>inverse response</b> or <b>undershoot</b>; the turn-only factor is an <b>all-pass</b> filter, the least-lag twin the <b>minimum-phase</b> system, and the split the <b>minimum-phase and all-pass decomposition</b>; reading lag from size is <b>Bode’s gain-phase relation</b>. Asking when every root is on the left is <b>Hurwitz stability</b>, and ab above c for the cubic is the third-degree case of the <b>Routh-Hurwitz stability criterion</b>; watching the upright for a crossing is the <b>zero exclusion principle</b>, the rectangle a <b>value set</b>, the box an <b>interval polynomial</b>, and the four corners <b>Kharitonov polynomials</b>, and the result is named for Kharitonov; numbers tied together are handled by the <b>edge test</b> of Bartlett, Hollot and Huang. A loop of a straight plant and a bent part is a <b>Lur’e system</b>, the wedge a <b>sector</b> and the question <b>absolute stability</b>; the energy bound is the <b>small-gain</b> result, the shift a <b>loop transformation</b>, the disc test the <b>circle criterion</b>, the loop’s curve the <b>Nyquist plot</b>, and the tilted-line test the <b>Popov criterion</b>, on a <b>Popov plot</b>. The guess that the straight range always suffices is <b>Aizerman’s problem</b>, false in general.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="a3646b">Edward Routh gave his test for roots on the left in 1877 and Adolf Hurwitz an equivalent one in 1895. Harry Nyquist gave his loop test in 1932, and Hendrik Bode the link between size and lag in the 1940s. Anatoly Lur’e and V. N. Postnikov posed the bent-part loop in 1944, and Mark Aizerman asked his question in 1949. Vasile Popov published the tilted-line test in 1961. Irwin Sandberg and George Zames gave the small-gain and circle results around 1964 to 1966. Vladimir Kharitonov published the four-polynomial result in 1978.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

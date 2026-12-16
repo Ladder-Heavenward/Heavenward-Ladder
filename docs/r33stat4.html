@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>33·stat4 · What Can a Wandering Path Compute?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r33stat3.html">← 33·stat3 how many hits are just luck when you test thousands?</a><a href="r33strc2.html">next: 33·strc2 how do solids yield, toughen and slip at small scales? →</a></p>
+  <div class="tags"><span class="tag vcls">probability</span><span class="tag stat">33·stat4 · statistics</span></div>
+  <h1>What Can a Wandering Path Compute?</h1>
+  <p data-pid="bbca64">What can a wandering path compute? A chain that jumps between a few states has chances that obey rate statements, forward from the start and backward from the end. A random population’s average obeys a rate statement too, if the chain of averages can be closed. A wanderer stopped at an edge solves a still plate, with or without a source. Reweighting chances by an exponential makes a rare outcome common and turns a drifting path driftless, which is where fair prices come from; and the same paths, given jumps, a rate that cannot fall below zero or a width that wanders, price what plain bells cannot. This page reads each with 30o’s forgetful chains, 29l’s exponential of a grid, 30i’s chance function, 30t’s likelihood ratio, 33c’s wanderer, 33d’s chain technique and the prices of 30econ2 and 33econ.</p>
+  <p class="gesture" data-pid="39d4c1">Ask what a random path would average, and let the average answer the question. Write rate statements for the chances or the averages; stop the path at an edge and read the edge; and when the chances you have are not the ones you want, reweight each path by a ratio of chances and average again.</p>
+</header>
+
+<section class="class step" data-step="33stat41">
+  <h2 class="sthead"><span class="stno">33stat41</span>A Grid of Jump Rates, Forward and Backward</h2>
+  <p data-pid="1b1255">Terry’s pump is working, slowed or broken. It slows at rate 0.1 a day, a slowed pump clears itself at 0.3 or breaks at 0.2, and a broken one is mended at 0.5. Each wait is forgetful, so this is a chain that forgets its past (30o3), now with three states. Write the rates in a grid Q: the rate from i to j off the diagonal, and minus the total rate out of i on it, so every row adds to 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the pump’s rate grid, and the chances forward">
+Q = \begin{pmatrix} -0.1 & 0.1 & 0 \\ 0.3 & -0.5 & 0.2 \\ 0.5 & 0 & -0.5 \end{pmatrix} @@ working, slowed, broken
+P_{ij}(h) = \delta_{ij} + q_{ij}h + r(h) @@ one short step, as in 30o3
+p_j(t + h) = \textstyle\sum_i p_i(t)\,P_{ij}(h) @@ split on the last instant
+\htmlClass{new}{p^{\prime} = pQ} @@ the forward statement, p a row
+  </pre>
+  <p data-pid="c3964e">Split instead on the first instant: from state i, take one short step, then run for time t. That gives the grid of chances P(t), row i the chances from start i, a statement with Q on the other side. Both have the one answer P(t) = e<sup>tQ</sup>, the exponential of a grid of 29l1, since its slope is Q times it and also it times Q.</p>
+  <pre class="lines" data-k="ember" data-label="backward, and the settled list">
+P(t + h) = P(h)\,P(t) \Rightarrow P^{\prime} = QP @@ the backward statement
+P(t) = e^{tQ} @@ both statements, one answer
+\pi Q = 0,\ \textstyle\sum \pi_i = 1 @@ the settled list
+\htmlClass{new}{\pi \approx (0.781,\ 0.156,\ 0.063)} @@ working 78% of the time
+  </pre>
+  <p data-pid="541965">Rate-grid technique: <b>write the jump rates of a forgetful chain as a grid Q, the rate from i to j off the diagonal and minus the total rate out of i on it; the chance list obeys the forward statement p′ = pQ, split on the last instant, and the grid of chances obeys the backward statement P′ = QP, split on the first; both are solved by P(t) = e<sup>tQ</sup>, and the settled list solves πQ = 0.</b> The backward statement is the one to use when the question is an average of something at the end, taken from every start at once.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·stat4.1.1</span><span class="ph understand">understand</span>Why does splitting on the first instant rather than the last put the rate grid on the other side of the chances?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33stat42">
+  <h2 class="sthead"><span class="stno">33stat42</span>Averages That Call on Higher Averages</h2>
+  <p data-pid="1eee6d">Joy’s pond holds n fish. Each is born at rate b, and crowding kills at rate c for each ordered pair, so at rate cn(n − 1) in all. This is a chain on the counts. By the backward statement, the average of any f(n) changes at the average of each jump’s rate times the change it makes in f.</p>
+  <pre class="lines" data-k="ember" data-label="the average, and the average square">
+m^{\prime} = b\,m - c\,E[n(n - 1)] = bm - c(v + m^2 - m) @@ f = n: the spread v enters
+\tfrac{d}{dt}E n^2 = E[bn(2n + 1)] + E[cn(n - 1)(1 - 2n)] @@ f = n²
+\htmlClass{new}{\text{and } E n^3 \text{ enters}} @@ the chain never ends
+  </pre>
+  <p data-pid="33bc30">Each statement calls on the next average up, so the chain must be closed by a guess about the shape. Guess a rare-arrival count, whose spread equals its average (30o1): v = m, and the mean statement closes on its own. Guess a bell, whose third average about the middle is 0: then E n³ = m³ + 3mv, and the first two statements close.</p>
+  <pre class="lines" data-k="ember" data-label="this page: b = 0.5 a year, c = 0.001">
+v = m:\ m^{\prime} = bm - cm^2 @@ the counts’ guess
+m \to \tfrac{b}{c} = 500 @@ at rest
+\htmlClass{new}{\text{bell guess: } m \approx 500,\ v \approx 501} @@ the two guesses agree here
+  </pre>
+  <p data-pid="cc0744">Closing technique: <b>for a random population, write the backward statement for the average of n, of n², and so on; each calls on the next average up, so close the chain by a guess at the shape, a rare-arrival count with spread equal to average or a bell with no lean, and solve the few rate statements left.</b> The guess fails where the shape is far from it: for a small population near 0, which can die out for good, every closed statement misleads in the long run.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·stat4.2.1</span><span class="ph understand">understand</span>Why does crowding make the statement for the average call on the spread, and what does a closing guess supply?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33stat43">
+  <h2 class="sthead"><span class="stno">33stat43</span>A Wanderer Stopped at the Edge</h2>
+  <p data-pid="fcbebf">33comp2 found a still state at one point by jumping to random points of the largest circle that fits (33comp25). Here is why it works, and how a source is added. Run 33d2’s chain technique in each direction of the plane on u along a wanderer B from x: u(B) changes by a fair part plus half its round sum of second slopes, collected along the way.</p>
+  <pre class="lines" data-k="ember" data-label="the still state as an average at the edge">
+u(B_t) - u(x) = \text{fair part} + \tfrac12 \textstyle\int_0^t \Delta u(B_s)\,ds @@ 33d2 in each direction
+\Delta u = 0:\ u(x) = E\,g(B_\tau) @@ τ: first meeting with the edge, u = g there
+\tfrac12 \Delta u = -f:\ u(x) = E\,g(B_\tau) + E \textstyle\int_0^\tau f(B_s)\,ds @@ a source adds what the path gathers
+\htmlClass{new}{f = |B - x|^2 \text{ in } d \text{ directions}:\ r^2 = d\,E\tau} @@ leaving a ball of radius r
+  </pre>
+  <p data-pid="c42f2a">A wanderer from the centre of a circle meets it at an evenly spread point, since turning the plane about the centre does not change the wanderer (33c1); so each circle jump is a fair step of the same path. With a source, each jump also gathers f times the average time in that circle, r²/d.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s warmed plate, ½Δu = −1 in the round plate of radius 1, u = 0 on the rim">
+u(0) = E\tau = \tfrac{1}{2} @@ the whole plate is one circle
+\text{from } (0.5, 0):\ \tfrac{0.5^2}{2} + \text{average of } u \text{ on the circle} @@ one jump
+\htmlClass{new}{= 0.125 + 0.25 = 0.375 = \tfrac{1 - 0.5^2}{2}} @@ the exact answer
+  </pre>
+  <p data-pid="933ad1">Exit-point technique: <b>a balanced u is the average of its edge values at the point where a wanderer from x first meets the edge, since u along the path is a fair game; the first meeting with a circle about the start is evenly spread, which makes circle jumps fair; with a source, ½Δu = −f, add the average of f gathered along the path, and a wanderer leaves a ball of radius r in d directions after an average time r²/d.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·stat4.3.1</span><span class="ph understand">understand</span>Why is a balanced function’s value at a point the average of its edge values where wanderers from that point first meet the edge?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33stat44">
+  <h2 class="sthead"><span class="stno">33stat44</span>Tilting a Chance Law</h2>
+  <p data-pid="5f36a5">Claire prices cover for storm claims that arrive as a rare-arrival count of average 2 a year, each of one unit. The plain average, 2, pays nothing for the risk. She tilts the law: weights each outcome by e<sup>hx</sup> and divides by the average weight M(h) = E e<sup>hX</sup>, 30i’s chance function read at e<sup>h</sup>.</p>
+  <pre class="lines" data-k="ember" data-label="the tilted law and its average">
+f_h(x) = \tfrac{e^{hx} f(x)}{M(h)} @@ still totals 1
+\text{average} = \tfrac{M^{\prime}(h)}{M(h)} = (\ln M)^{\prime}(h) @@ 30i2 and 17b
+\text{count of rate } \lambda:\ \ln M = \lambda(e^h - 1),\ \text{rate } \lambda e^h @@ 
+\htmlClass{new}{h = 0.1:\ 2e^{0.1} \approx 2.21} @@ a loading of about 10%
+  </pre>
+  <p data-pid="6afad2">Tilting a bell slides it: e<sup>hx − h²/2</sup> times the bell of spread 1 is the bell centred at h. So a rare tail can be sampled where it is common. To find the chance a bell passes 4, about 3 in 100 000, draw from the bell centred at 4, where half the draws pass, and weight each passing draw by e<sup>−4x + 8</sup>; a few thousand draws give it to a few percent, where plain draws would need millions.</p>
+<div class="eqline c6" data-tex="P(X &gt; a) = E_h\big[\,\mathbf{1}_{X &gt; a}\, e^{-hX}\big]\,M(h)"></div>
+  <p data-pid="c254d8">Tilt technique: <b>reweight a chance law by e<sup>hx</sup> over M(h) = E e<sup>hX</sup>; the tilted law has average (ln M)′(h), so a bell slides by h times its spread and a rare-arrival count’s rate is multiplied by e<sup>h</sup>; any average under the old law is the tilted average of the same quantity times e<sup>−hx</sup>M(h), which samples a rare tail where it is common; and the tilted average of a risk is a premium whose loading grows with h.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·stat4.4.1</span><span class="ph understand">understand</span>Why does weighting a chance law by an exponential move its average, and how is an old average recovered from tilted draws?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33stat45">
+  <h2 class="sthead"><span class="stno">33stat45</span>Reweighting a Path Until Its Drift Is Gone</h2>
+  <p data-pid="c05521">Randy follows a share whose log moves by a wanderer X with drift θ, and wants the fair price of a payoff on it. 30t1 compared two stories by the ratio of their chances. Compare, step by step, a driftless wanderer with Randy’s drifting one: each step is a bell, and the ratio of the two bells depends only on the step.</p>
+  <pre class="lines" data-k="ember" data-label="the ratio, step by step and along the path">
+\tfrac{\text{bell}(0,\,\Delta t)}{\text{bell}(\theta\Delta t,\,\Delta t)}(x) = e^{-\theta x + \theta^2 \Delta t/2} @@ one step of size x
+\textstyle\prod e^{-\theta \Delta X_k + \theta^2 \Delta t/2} = e^{-\theta X_T + \theta^2 T/2} @@ logs of a product add (17c)
+\htmlClass{new}{W = e^{-\theta X_T + \theta^2 T/2}} @@ a fair game of average 1 (30t1, 33d)
+  </pre>
+  <p data-pid="98e098">Averages weighted by W are the averages of a driftless wanderer, for any question about the path, since W is the ratio of the two paths’ chances. Randy’s share has log (r − σ²/2)t + σX<sub>t</sub> with drift θ = (μ − r)/σ in X. Weighted by W, X has no drift and the share grows on average at the bank rate r: these are the copying weights of 30econ21 and 33econ1, and the price is e<sup>−rT</sup> times the weighted average payoff.</p>
+  <p data-pid="8674f4">Turned round, the same weight finds rare paths. To find the chance that a driftless path climbs past a high level, simulate paths drifting toward it, with θ chosen to reach it, and score each that does by W. For a question about the end alone, this is footing 4’s tilt.</p>
+  <p data-pid="0b66af">Reweighting technique: <b>a wanderer with drift θ, weighted path by path by W = e<sup>−θX<sub>T</sub> + θ²T/2</sup>, the ratio of a driftless path’s chance to its own, has every average of a driftless wanderer; W is a fair game of average 1 and depends on the path through its end only; with θ = (μ − r)/σ it turns a share’s real drift into the bank rate, giving the copying weights, and with θ aimed at a rare level it makes rare paths common, each scored by W.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·stat4.5.1</span><span class="ph understand">understand</span>Why does weighting each drifting path by a ratio of chances give the averages of a driftless one, and what does that give a price?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33stat46">
+  <h2 class="sthead"><span class="stno">33stat46</span>Prices That Jump</h2>
+  <p data-pid="a10750">Evita’s share wanders with width 0.2 a year, and on top of that, at rare arrivals of rate 1 a year, its log jumps by a bell amount of average −0.05 and spread width 0.1. The log return over a time t is a wandering part plus a sum of a random count of jumps, whose average and spread follow 30econ3’s year total (30econ31).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two parts add">
+\text{average} = (\mu - \tfrac{\sigma^2}{2})t + \lambda t\,E Y @@ 
+\text{spread} = \sigma^2 t + \lambda t\,E Y^2 @@ E Y² = 0.01 + 0.0025
+\text{a year}: 0.04 + 0.0125 = 0.0525 @@ a day: 0.00021
+  </pre>
+  <p data-pid="f6d267">Over a day, a jump comes with chance only 0.004, but when it comes it dwarfs the day’s wander. Compare the chance of a daily move beyond 4 of its widths with a bell of the same spread.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a move beyond four daily widths, 0.058">
+\text{no jump: width } 0.0126,\ \text{chance} \approx 5 \times 10^{-6} @@ 
+\text{a jump}: 0.004 \times 0.61 \approx 0.0024 @@ width 0.10 then
+\htmlClass{new}{0.0024 \text{ against } 0.00006 \text{ for one bell}} @@ about forty times as likely
+  </pre>
+  <p data-pid="43b4f8">Jump technique: <b>add rare-arrival jumps of size Y to a wandering log price; the average and spread of the log return are each the sum of the wandering part’s and the jumps’ λt E Y and λt E Y²; over short times the jumps are rare but large, so big moves are far likelier than under a bell of the same spread, and over long times the sum of many jumps heads back toward a bell (30j3).</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·stat4.6.1</span><span class="ph understand">understand</span>Why do rare jumps make large short-term moves far likelier than a bell of the same spread allows, and why does this fade over long times?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33stat47">
+  <h2 class="sthead"><span class="stno">33stat47</span>A Rate That Cannot Fall Below Zero</h2>
+  <p data-pid="5ba018">Jean prices bonds with a short rate pulled back toward b at speed a. 33econ8’s pulled rate, with a fixed width σ, can fall below 0. Let the width shrink as the rate does, σ√r: near 0 the wobble fades while the pull stays ab. If 2ab ≥ σ², the rate never reaches 0; why that bar is exact is carried by a later rung. The average is unchanged, since the wobble averages 0 (33d1).</p>
+  <pre class="lines" data-k="ember" data-label="the settled spread, by 33d2’s chain technique">
+d(r^2) = 2r\,dr + \sigma^2 r\,dt @@ second slope 2, wobble squared σ²r
+\tfrac{d}{dt}E r^2 = 2a(b\,m - E r^2) + \sigma^2 m @@ 
+\text{at rest, } m = b:\ E r^2 = b^2 + \tfrac{b\sigma^2}{2a} @@ 
+\htmlClass{new}{\text{spread} \to \tfrac{b\sigma^2}{2a}} @@ a = 0.5, b = 0.04, σ = 0.1: width 0.02
+  </pre>
+  <p data-pid="27cd30">Two more tools. Let the level b depend on time, chosen date by date so that the model’s bond prices match today’s, as 30econ25 fitted its tree. And a right to buy a bond paying several sums is a set of rights on each sum: in a model driven by one wanderer every bond price falls as the rate rises, so the right is used exactly when the rate ends below the r* at which the bond is worth the strike.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a right to buy at 100 a bond paying 5 in a year and 105 in two">
+5e^{-r^*} + 105e^{-2r^*} = 100:\ r^* \approx 0.0488 @@ flat prices, for the picture
+K_1 = e^{-r^*} \approx 0.952,\ K_2 = e^{-2r^*} \approx 0.907 @@ 
+\htmlClass{new}{\text{right} = 5\,C(K_1) + 105\,C(K_2)} @@ rights on each sum
+  </pre>
+  <p data-pid="17b399">Square-root technique: <b>a short rate pulled to b at speed a with width σ√r keeps the pulled rate’s average, never reaches 0 when 2ab ≥ σ², and settles with spread bσ²/(2a); a level that depends on time fits today’s bond prices exactly; and in a model driven by one wanderer, a right on a bond of several payments is the sum of rights on each payment, with strikes read at the one rate r* that prices the bond at the strike.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·stat4.7.1</span><span class="ph understand">understand</span>Why does a width that shrinks with the rate keep the rate above zero, and why can a right on a bond of several payments be split into rights on each?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33stat48">
+  <h2 class="sthead"><span class="stno">33stat48</span>A Width That Wanders</h2>
+  <p data-pid="1f325c">Sarah sees that quoted prices need a wider width for lower strikes (33econ9). She lets the share’s spread rate v wander too, by footing 7’s square-root rule, pulled to θ at speed κ with width ξ√v, its wobble linked to the share’s with a correlation ρ (31n1). The average spread over the life is the area under the pulled average.</p>
+  <pre class="lines" data-k="ember" data-label="this page: v₀ = 0.04, θ = 0.09, κ = 2, a year">
+E\,v_t = \theta + (v_0 - \theta)e^{-\kappa t} @@ as the pulled rate
+\bar v = \theta + (v_0 - \theta)\tfrac{1 - e^{-\kappa T}}{\kappa T} @@ its average over the life
+\htmlClass{new}{\bar v \approx 0.0684,\ \text{width} \approx 0.26} @@ the bell price’s first guess
+  </pre>
+  <p data-pid="6445a3">The bell price at that average width is only a first guess. With ρ < 0, falls in the share come with rises in width, so large falls are likelier than large rises, and lower strikes quote wider; a larger ξ fattens both tails. The price itself comes from simulating both wanderers under the copying weights (30econ24); a closed form through 32e’s transform exists and is beyond this page.</p>
+  <p data-pid="e1b0b4">Wandering-width technique: <b>let the share’s spread rate follow its own square-root pulled wander, linked to the share by a correlation; its average over the life, θ + (v₀ − θ)(1 − e<sup>−κT</sup>)/(κT), gives a first width for the bell price; a negative link makes lower strikes quote wider and a larger width of the width fattens both tails; and the price is found by simulating both wanderers under the copying weights.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·stat4.8.1</span><span class="ph understand">understand</span>Why does a negative link between a share and its own width make lower strikes quote wider?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33stat49">
+  <h2 class="sthead"><span class="stno">33stat49</span>Moves to Watch Out For</h2>
+  <p data-pid="8d09f9">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+p^{\prime} = Qp \text{ for a row of chances}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the chance row multiplies Q from the left: p′ = pQ; Q on the left is the backward statement (33stat41)
+m^{\prime} = bm - cm^2 \text{ as exact}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; that is a closure by the counts’ guess, not a fact of the chain (33stat42)
+\text{tilted draws averaged with no weight}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each tilted draw must carry e^(−hx) M(h) to give the old average (33stat44)
+\text{real drift used to price a payoff}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; reweight the paths until the share grows at the bank rate (33stat45)
+\text{jumps priced by one bell of the same spread}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it matches the spread but misses the large short-term moves (33stat46)
+\text{pulled rate with fixed width, below } 0 \text{ ignored}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a fixed width lets the rate go below 0; a width of σ√r does not (33stat47)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·stat4.9.1</span><span class="ph understand">understand</span>Which move above averages draws from a tilted law as if they came from the original, and what does each draw need?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">33·stat4.10.1</span><span class="tagq">do</span>Choose a chain with three states and a rate grid, find its settled list, and check that the forward statement leaves it unchanged.</div>
+  <div class="chq"><span class="chid">33·stat4.10.2</span><span class="tagq">make</span>Make up a population model whose mean statement closes with no guess at all, and say what about its rates makes that so.</div>
+  <div class="chq"><span class="chid">33·stat4.10.3</span><span class="tagq">converse</span>Reweighting by a ratio of chances turns a drifting path into a driftless one. Decide whether every change of chances on paths can be written as such a ratio, and give a reason.</div>
+  <div class="chq"><span class="chid">33·stat4.10.4</span><span class="tagq">edge</span>Say what happens to the square-root rate as its width grows past the bar that keeps it above zero, and what a model must then say at zero.</div>
+  <div class="chq"><span class="chid">33·stat4.10.5</span><span class="tagq">open</span>A closing guess fails for small populations that can die out. Say how you would judge, from the statements alone, when a closing guess can be trusted, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r33stat3.html">← 33·stat3 · how many hits are just luck when you test thousands?</a><a href="r33strc2.html">33·strc2 · how do solids yield, toughen and slip at small scales? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="ed7416">The rate grid is the <b>transition rate matrix</b> or <b>infinitesimal generator</b> of a <b>continuous-time Markov chain</b>; the forward and backward statements are the <b>Kolmogorov forward</b> and <b>backward equations</b>, the forward one also the <b>master equation</b>, and P(t) = e<sup>tQ</sup> the <b>matrix exponential</b>; the settled list is the <b>stationary distribution</b>. Closing the chain of averages is <b>moment closure</b>, by a <b>Poisson closure</b> or a <b>normal closure</b>; the pond is a <b>logistic birth and death process</b>. Stopping a wanderer at the edge is the <b>probabilistic solution of the Dirichlet problem</b>, with a source the <b>Feynman and Kac formula</b> for the <b>Poisson equation</b>; the circle jumps are the <b>walk-on-spheres method</b>, the average time the <b>mean exit time</b>, and the chain technique in many directions <b>Itô’s formula</b> with <b>Dynkin’s formula</b>. Tilting is the <b>Esscher transform</b> or <b>exponential tilting</b>, its premium the <b>Esscher premium</b>, and sampling a tail where it is common <b>importance sampling</b>. Reweighting paths is a <b>change of measure</b> by <b>Girsanov’s result</b>, W the <b>Radon and Nikodym derivative</b>, and the copying weights the <b>risk-neutral measure</b>. Prices that jump are <b>jump diffusions</b>, the <b>Merton jump-diffusion model</b>, with <b>fat tails</b> or <b>excess kurtosis</b>. The square-root rate is the <b>Cox, Ingersoll and Ross model</b>, the bar 2ab ≥ σ² the <b>Feller condition</b>, the fitted level the <b>Hull and White model</b>, and splitting a bond’s right <b>Jamshidian’s trick</b>; the wandering width is <b>stochastic volatility</b>, in the <b>Heston model</b>, and the wider quotes at low strikes the <b>volatility skew</b> or <b>smile</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="c2259c">Andrey Kolmogorov wrote the forward and backward statements in 1931. Shizuo Kakutani solved the still plate by a stopped wanderer in 1944, Mark Kac and Richard Feynman joined paths and sources around 1947 to 1949, and Mervin Muller set out the circle jumps in 1956. Fredrik Esscher introduced the tilt in 1932. Igor Girsanov published the reweighting of paths in 1960, and J. Michael Harrison and Stanley Pliska tied it to fair prices in 1981. Robert Merton added jumps to prices in 1976. John Cox, Jonathan Ingersoll and Stephen Ross published the square-root rate in 1985, John Hull and Alan White the fitted level in 1990, and Farshid Jamshidian his splitting in 1989. Steven Heston priced options with a wandering width in 1993. Moment closure was used by Peter Whittle in 1957.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

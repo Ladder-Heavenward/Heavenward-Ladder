@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>32·elec9 · How Can You See a Sound Change Over Time?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r32elec8.html">← 32·elec8 how are notes and voices found in a sound?</a><a href="r32math.html">next: 32·math what can frequencies prove about shapes? →</a></p>
+  <div class="tags"><span class="tag vcls">signals and control</span><span class="tag elec">32·elec9 · electrical engineering</span></div>
+  <h1>How Can You See a Sound Change Over Time?</h1>
+  <p data-pid="9388ba">How can you see a sound change over time? A plucked string swells and dies, a drum loop is a row of hits, a fiddle tune slides in pitch, and a recording carries a fan’s hiss under every word. The transform of 32e says which frequencies a sound holds, but not when. This page reads a sound’s outline and pitch at every instant from its quarter-turn partner (32math7), cuts a loop at its hits, takes the transform of short stretches to wipe out a noise and to stretch a tune without changing its pitch, sifts a sound into wave-like pieces each with its own pitch, and draws one map of energy over time and frequency together, with the ghosts that come with it.</p>
+  <p class="gesture" data-pid="4a9cf5">Look at a sound a little at a time. Either follow it with an outline and a phase that change slowly, or cut it into short stretches that overlap and take each one’s transform. Whatever is changed is changed stretch by stretch, frequency by frequency, and the stretches are laid back down so that each frequency’s phase runs on smoothly from one to the next.</p>
+</header>
+
+<section class="class step" data-step="32elec91">
+  <h2 class="sthead"><span class="stno">32elec91</span>Outline and Pitch at Every Instant</h2>
+  <p data-pid="e2c440">Joy records a guitar string plucked once. On the screen the wave is a dense band that swells at the pluck and dies away. She wants two curves: how loud the string is at each instant, and what pitch it sounds, which sags a little as it dies.</p>
+  <p data-pid="c5b817">A diode and a capacitor (26elec105) follow the peaks, but only roughly and with a lag. A computer can do better with the quarter-turn partner of 32math7: take the stepped transform of the record (32k1), set the upper half of the list, the negative frequencies, to 0, double the rest, and transform back. The result is a list of complex numbers.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a tone that dies">
+f(t) = a(t)\cos\varphi(t) @@ the record
+z(t) = f + i\tilde f = a(t)\,e^{i\varphi(t)} @@ outline slower than the pitch (32math7)
+a(t) = |z(t)| @@ the outline
+\htmlClass{new}{\text{pitch}(t) = \tfrac{1}{2\pi}\,\varphi\,\prime(t)} @@ the slope of the angle
+  </pre>
+  <p data-pid="c98f29">In samples the slope of the angle is read from neighbours: the angle of z_(k+1) times the conjugate of z_k, over 2π, times the sample rate. Joy’s string reads 330 hertz at the pluck and 329.6 hertz a few seconds later. The outline is only as true as the condition of 32math7: a sound with two notes at once gives an outline that throbs at their difference and a pitch that swings between them.</p>
+  <p data-pid="5e1911">Outline-and-pitch technique: <b>to read a sound’s loudness and pitch at every instant, form its quarter-turn partner by the stepped transform with the negative frequencies cleared, and read the size of the complex result as the outline and the slope of its angle over 2π as the pitch; this is true for one tone with a slow outline, and averages several tones into one.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec9.1.1</span><span class="ph understand">understand</span>How do the size and the angle of a sound plus i times its quarter-turn partner give its loudness and its pitch at each instant, and when does this reading mislead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32elec92">
+  <h2 class="sthead"><span class="stno">32elec92</span>Cutting a Loop at Its Hits</h2>
+  <p data-pid="a5cc65">Mike has a two-bar drum loop played at 120 beats a minute and wants it at 100 without changing the sound of any hit. Played slower on tape, every drum would drop in pitch. Instead he cuts the loop into one slice per hit and lays the slices down further apart.</p>
+  <p data-pid="73923b">From here on, a <i>hit</i> is an instant where the sound’s short-time energy jumps. Short-time energy is the sum of the squares of the samples in a short window, say 10 milliseconds, slid along the record. A hit is marked where the energy in one window over the energy in the one before passes a set ratio, and the cut is placed a little before, where the record crosses zero, so no click is made.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s loop">
+E_k = \textstyle\sum_{j \in \text{window } k} x_j^2 @@ short-time energy
+E_k / E_{k-1} > 4 \Rightarrow \text{a hit} @@ a jump of four times
+120 \text{ a minute}:\ 0.5 \text{ s apart} @@ 
+\htmlClass{new}{100 \text{ a minute}:\ 0.6 \text{ s apart}} @@ each slice laid 0.6 s on
+  </pre>
+  <p data-pid="e6eff9">Slowed down, each slice is followed by a gap of 0.1 seconds, which is silence or the slice’s own tail faded out. Sped up, each slice is cut short and faded so it does not overlap the next. The same marks let one hit be swapped for another: a dull snare replaced by a crisp one at the very same instants.</p>
+  <p data-pid="05f2c6">Hit-slicing technique: <b>to change a rhythm’s speed without changing its sounds, mark the hits where the short-time energy jumps by more than a set ratio, cut just before each at a zero crossing, and lay the slices down at the new spacing, fading a slice that would overlap the next; the same marks place a replacement sound at each hit.</b> A soft sound that swells slowly has no jump, and is missed or cut in the middle.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec9.2.1</span><span class="ph understand">understand</span>How are the hits of a rhythm found from the short-time energy, and why does laying the cut slices further apart change the speed without changing the sounds?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32elec93">
+  <h2 class="sthead"><span class="stno">32elec93</span>Wiping Out a Noise You Can Hear Alone</h2>
+  <p data-pid="e77dad">Claire records a talk in a room with a fan running. The fan adds a steady hiss under every word, and before the talk begins there are two seconds of fan alone. That stretch is a sample of the noise.</p>
+  <p data-pid="2b90f6">From here on, a <i>short-stretch spectrum</i> is the stepped transform (32k1) of one short stretch of the record, multiplied first by a smooth hump that fades it in and out; the stretches overlap, often by three quarters. Its list says how much of each frequency is in that stretch. Short stretches blur nearby frequencies, as 32f2 warns, and 37f1 will weigh that trade in full.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s talk">
+N_m = \text{average of } |X_m|^2 \text{ over the fan alone} @@ the noise sample, bin m
+|X_m|^2 \to \max(|X_m|^2 - N_m,\ 0) @@ every stretch, every bin
+\text{keep the angle of } X_m @@ 
+\htmlClass{new}{\text{transform back, overlap and add}} @@ the cleaned record
+  </pre>
+  <p data-pid="9e29ff">Since the fan and the voice are unrelated, their energies in each bin add on average (30g3), so taking the noise’s average energy away leaves about the voice’s. Where a bin held only fan, it goes to 0. The average is not every stretch’s own noise, though: some bins keep a little fan by chance, and they twinkle as short tones that come and go. Taking away a little more than N_m, and never going quite to 0, tames them at some cost to quiet speech.</p>
+  <p data-pid="e54188">Noise-sample technique: <b>to remove a steady noise heard alone somewhere in a record, average the energy in each frequency bin of its short-stretch spectra over the noise-only part, take that energy away from each bin of every stretch, keeping the angle, never going below 0, and rebuild by overlapping and adding the stretches; the leftover is a twinkle of short tones where chance noise exceeded its average.</b> A noise that changes is not removed by a sample of it from another time.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec9.3.1</span><span class="ph understand">understand</span>Why does subtracting the average noise energy bin by bin clean a record, and what leftover does it leave?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32elec94">
+  <h2 class="sthead"><span class="stno">32elec94</span>Slower Without Going Lower</h2>
+  <p data-pid="143cc7">Evita wants to learn a fiddle tune by playing along at three quarters speed. Slowing the record down would drop every note by about five semitones. She wants it longer, in the same key.</p>
+  <p data-pid="f0475b">Take short-stretch spectra with stretches of 2048 samples at 44 100 a second, starting every 512 samples, and lay them back down every 683, so the whole is four thirds as long. Each bin’s phase must then advance by the right amount for the new spacing, or neighbouring stretches cancel and the sound turns watery. So each bin’s true frequency is read from how far its angle moved between two stretches.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one bin, a note of 440 Hz">
+\text{bin } 20:\ 20 \times \tfrac{44\,100}{2048} = 430.66 \text{ Hz} @@ the bin’s own frequency
+\text{expected advance in 512}:\ 5 \text{ whole turns} @@ 20 × 512 / 2048
+\text{angle moved: } 0.108 \text{ turn past whole turns} @@ measured; the note is 5.108
+0.108 \times \tfrac{44\,100}{512} = 9.30 \text{ Hz};\ \ 430.66 + 9.30 @@ the true frequency, 439.96
+\htmlClass{new}{\text{advance in 683}:\ 440 \times \tfrac{683}{44\,100} = 6.814 \text{ turns}} @@ set for the new spacing
+  </pre>
+  <p data-pid="b1d9d4">To raise or lower the pitch at the same length, stretch first and then rebuild between the samples at a new rate (32g2), which shortens it back and moves every frequency by the same ratio. Correcting a singer’s pitch is a small shift of this kind, by the amount the pitch of 32elec91 is off the nearest note. A cruder way without spectra slides each new stretch a little, to where it best matches the one before, and splices.</p>
+  <p data-pid="bd235f">Stretch-without-pitch technique: <b>to make a record longer or shorter without changing its pitch, take overlapping short-stretch spectra at one spacing and lay them down at another, setting each bin’s phase to advance by its true frequency times the new spacing, where the true frequency is the bin’s own plus the measured advance beyond whole turns over the old spacing; to change pitch at the same length, stretch and then resample.</b> Sharp hits smear, because a stretch blurs them in time.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec9.4.1</span><span class="ph understand">understand</span>Why must each frequency’s phase be advanced to suit the new spacing when stretches are laid down further apart, and how is its true frequency read from two stretches?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32elec95">
+  <h2 class="sthead"><span class="stno">32elec95</span>Sifting a Sound Into Wave-Like Pieces</h2>
+  <p data-pid="a77f12">Jean records a slide whistle swooping up and down over a steady low hum. Short-stretch spectra blur the swoop; the outline and pitch of footing 1 average the two sounds into one. She wants them apart, each with its own pitch at every instant.</p>
+  <p data-pid="1a50dd">Sift. Mark the peaks of the record, draw a smooth curve through them, pieces of cubics joined without a kink, and the same through the dips. Take the curve halfway between them away. Repeat on what is left until the halfway curve is near 0: the result swings evenly about 0 with one peak between each two zero crossings. From here on, that is a <i>wave-like piece</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s two sounds">
+m(t) = \tfrac12(\text{upper} + \text{lower}) @@ the halfway curve
+h \to h - m, \text{ repeated} @@ sift until m is near 0
+c_1 = h:\ \text{the whistle} @@ the fastest piece comes first
+\text{record} - c_1:\ \text{sift again} \to c_2 = \text{the hum} @@ 
+\htmlClass{new}{\text{each } c_k \to a_k(t),\ \text{pitch}_k(t)} @@ footing 1, piece by piece
+  </pre>
+  <p data-pid="a8b7c7">Each piece holds one sound at a time, so the reading of footing 1 is true for it. Drawing each piece’s loudness at its pitch, instant by instant, gives a map of the sound. The sifting is a recipe, not a formula: how many rounds, and where the ends of the curves go, change the pieces, and the pieces need not be at right angles to each other.</p>
+  <p data-pid="faa885">Sifting technique: <b>to split a sound into pieces each with a single pitch at every instant, repeatedly take away the halfway curve between smooth curves through its peaks and through its dips until it swings evenly about 0, keep that piece, and sift what is left the same way; then read each piece’s outline and pitch from its quarter-turn partner and draw them as a map over time.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec9.5.1</span><span class="ph understand">understand</span>How does repeatedly taking away the halfway curve between the peak and dip curves pull out a piece with one pitch at a time, and why is each piece then safe to read with its quarter-turn partner?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32elec96">
+  <h2 class="sthead"><span class="stno">32elec96</span>One Map of Time and Frequency, and Its Ghosts</h2>
+  <p data-pid="919c21">Randy wants a sharper map of a swept tone than short stretches give. He multiplies the record a little ahead of each instant by the conjugate of it a little behind, and takes the transform of that product over the gap. From here on, this is the <i>echo-product map</i> W(t, ξ).</p>
+<div class="eqline c6" data-tex="W(t, \xi) = \int x(t + \tfrac\tau2)\,\overline{x(t - \tfrac\tau2)}\,e^{-2\pi i\xi\tau}\,d\tau"></div>
+  <p data-pid="bad33b">For a chirp the product is one turning in τ, at exactly the chirp’s pitch at t, so the map puts all its weight on the slanted line, sharper than any short stretch. Its total over ξ at each t is |x(t)|², and its total over t at each ξ is |x̂(ξ)|², so it keeps energy (32e4) both ways. But two tones at once make a third ridge.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a chirp, then two tones">
+x = e^{i\pi ct^2}:\ \text{product} = e^{2\pi i(ct)\tau} @@ all at pitch ct
+x = e^{2\pi i f_1 t} + e^{2\pi i f_2 t} @@ 
+\text{product} = e^{2\pi i f_1\tau} + e^{2\pi i f_2\tau} @@ the two tones
+\quad + 2\cos\big(2\pi(f_1 - f_2)t\big)\,e^{2\pi i\frac{f_1 + f_2}{2}\tau} @@ cross terms
+\htmlClass{new}{\text{a ghost at } \tfrac{f_1 + f_2}{2}, \text{ swinging below } 0} @@ where nothing sounds
+  </pre>
+  <p data-pid="447238">The ghost sits midway between the two tones, swings at their difference, and dips below 0, which no energy can. Every pair of sounds makes one, so a busy record is crowded with them. Smoothing the map over a small patch kills the ghosts, since they swing, and blurs the true lines; a short-stretch spectrum’s energy is one such smoothing.</p>
+  <p data-pid="c85ea1">Echo-product technique: <b>the map W(t, ξ), the transform over τ of x(t + τ/2) times the conjugate of x(t − τ/2), spreads a sound’s energy over time and frequency, gives |x(t)|² and |x̂(ξ)|² as its totals across, and puts a chirp exactly on its line; but every two parts of a sound add a swinging ghost midway between them that can go below 0, so it is smoothed before it is read, at the cost of sharpness.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec9.6.1</span><span class="ph understand">understand</span>Why does the echo-product map put a chirp exactly on its line, and where does it place a ghost for every two parts of a sound?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32elec97">
+  <h2 class="sthead"><span class="stno">32elec97</span>Moves to Watch Out For</h2>
+  <p data-pid="38b8bc">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+|z(t)| \text{ is the loudness of a chord}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with two tones the outline throbs at their difference (32elec91)
+\text{a soft swell is cut as a hit}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only a jump in short-time energy past the ratio is a hit (32elec92)
+|X_m|^2 - N_m \text{ may go below } 0\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; set it to 0 or a small floor (32elec93)
+\text{lay stretches further apart, keep each phase}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; each bin’s phase must advance by its true frequency times the new spacing (32elec94)
+\text{slow the record down, same notes}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; stretch first, then resample to move the pitch (32elec94)
+\text{a ridge on the map is a sound}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; between two parts sits a swinging ghost (32elec96)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec9.7.1</span><span class="ph understand">understand</span>Which move above reads a feature of a time and frequency map as a sound when it may be a ghost, and how would you tell?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">32·elec9.8.1</span><span class="tagq">do</span>Take a short record of one note, find its outline and pitch at each sample by clearing the negative frequencies of its stepped transform, and say how the pitch is read from neighbouring samples.</div>
+  <div class="chq"><span class="chid">32·elec9.8.2</span><span class="tagq">make</span>Make a record of a few hits and a steady noise, choose a window and a ratio, and show which settings find both hits and which find a false one.</div>
+  <div class="chq"><span class="chid">32·elec9.8.3</span><span class="tagq">converse</span>Laying stretches down further apart with each phase advanced correctly makes a record longer at the same pitch. Decide whether any record made longer at the same pitch must have come from such a stretching, and give a reason.</div>
+  <div class="chq"><span class="chid">32·elec9.8.4</span><span class="tagq">edge</span>Say what happens to the noise-sample method when the noise changes slowly through the record, and what you would change to follow it.</div>
+  <div class="chq"><span class="chid">32·elec9.8.5</span><span class="tagq">open</span>Sifting depends on choices of curve and of when to stop, and no rule is known to make the pieces unique. Say what property you would ask of a good sifting and how you would test a rule against it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r32elec8.html">← 32·elec8 · how are notes and voices found in a sound?</a><a href="r32math.html">32·math · what can frequencies prove about shapes? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="1ed246">The outline and pitch from the quarter-turn partner are the <b>envelope</b> and <b>instantaneous frequency</b> of the <b>analytic signal</b>, built by the <b>Hilbert transform</b>; reading the envelope this way is <b>envelope detection</b>. A hit is an <b>onset</b>, finding them <b>onset detection</b>, cutting a loop at them <b>beat slicing</b>, and putting a new sound at each <b>drum replacement</b>. The short-stretch spectrum is the <b>short-time Fourier transform</b>, the hump a <b>window</b>, overlapping and adding <b>overlap-add</b>, and drawing its energy a <b>spectrogram</b>. The noise sample is a <b>noise print</b>, taking it away <b>spectral subtraction</b>, a step in <b>audio restoration</b>, and the twinkle <b>musical noise</b>. Stretching without changing pitch is <b>audio time stretching</b>, the phase-advance method the <b>phase vocoder</b>, changing pitch at the same length <b>pitch shifting</b> or <b>pitch scaling</b>, and nudging a singer to the nearest note <b>pitch correction</b>; the slide-and-splice method is <b>time-domain harmonic scaling</b>, and its best-match form <b>WSOLA</b> (waveform similarity overlap-add). Sifting is <b>empirical mode decomposition</b>, its pieces <b>intrinsic mode functions</b>, and their map the <b>Hilbert spectrum</b>, the whole the <b>Hilbert-Huang transform</b>. The echo-product map is the <b>Wigner distribution</b> or <b>Wigner-Ville distribution</b>, its ghosts <b>cross-terms</b> or <b>interference terms</b>, and its smoothed forms make <b>Cohen’s class</b> of distributions.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="b96166">Dennis Gabor defined the analytic signal, and split sound into short pieces in time and frequency, in 1946. Eugene Wigner wrote his distribution for quantum mechanics in 1932, and Jean Ville brought it to signals in 1948; Leon Cohen gathered its smoothed relatives in 1966. James Flanagan and Roger Golden built the phase vocoder at Bell Labs in 1966, and Michael Portnoff gave the short-time Fourier form in 1976. Steven Boll published spectral subtraction in 1979. David Malah described time-domain harmonic scaling in 1979. Andy Hildebrand released pitch correction software in 1997. Beat slicing software for loops appeared in the mid 1990s. Norden Huang and colleagues published empirical mode decomposition in 1998.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

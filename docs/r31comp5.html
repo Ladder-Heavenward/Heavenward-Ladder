@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>31·comp5 · How Does a Machine Sort Things Into Kinds?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r31comp4.html">← 31·comp4 what tools handle big or awkward matrices?</a><a href="r31comp6.html">next: 31·comp6 how does a machine find groups no one labelled? →</a></p>
+  <div class="tags"><span class="tag vcls">machine learning and AI</span><span class="tag comp">31·comp5 · computing</span></div>
+  <h1>How Does a Machine Sort Things Into Kinds?</h1>
+  <p data-pid="256cc2">How does a machine sort things into kinds? It is shown examples that already carry their labels, early apple or late apple, club letter or work letter, and it must label the next one. The plainest way asks the nearest labelled examples to vote. The next multiplies the chance of each clue under each label (30f3). Others grow a tree of questions, each chosen to take away the most surprise (30comp3), or a list of if-then rules, or a whole crowd of small learners whose votes are pooled. Past those, this page keeps every rule that still fits the examples, counts how few examples a good teacher needs, labels several tags at once, and asks for labels only where they help most. It reads each with 27k1’s distances, 30f’s given chances, 30comp1’s average surprise, 30g’s spreads and 31stat3’s held-back readings.</p>
+  <p class="gesture" data-pid="cd47f4">Ask what is already known about a new thing: which labelled things it is near, how likely its clues are under each label, which questions split the labels cleanly. Then judge the sorter only on examples it never saw, and spend labels where the sorter is least sure.</p>
+</header>
+
+<section class="class step" data-step="31comp51">
+  <h2 class="sthead"><span class="stno">31comp51</span>A Vote of the Nearest</h2>
+  <p data-pid="7045f7">Joy grows two kinds of apple, an early kind and a late kind, and has lost the label on a crate. She has six labelled apples, each read by its weight in grams and its redness on a scale of 0 to 10. A new apple weighs 162 g with redness 7.5. She labels it like the labelled apple nearest to it.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th></th><th>weight</th><th>redness</th><th>kind</th></tr>
+    <tr><th>1</th><td>140</td><td>8</td><td>early</td></tr>
+    <tr><th>2</th><td>170</td><td>9</td><td>early</td></tr>
+    <tr><th>3</th><td>150</td><td>7</td><td>early</td></tr>
+    <tr><th>4</th><td>160</td><td>2</td><td>late</td></tr>
+    <tr><th>5</th><td>185</td><td>3</td><td>late</td></tr>
+    <tr><th>6</th><td>130</td><td>1</td><td>late</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: nearest in grams and redness">
+\text{to 4}: \sqrt{2^2 + 5.5^2} \approx 5.9 @@ nearest: late
+\text{to 2}: \sqrt{8^2 + 1.5^2} \approx 8.1 @@ 
+\text{in spreads, about 20 g and 3.4}: @@ each column over its spread (8stat48)
+\text{to 4}: \sqrt{0.1^2 + 1.62^2} \approx 1.62 @@ 
+\htmlClass{new}{\text{to 2}: \sqrt{0.4^2 + 0.44^2} \approx 0.59} @@ nearest: early
+  </pre>
+  <p data-pid="79a59f">In grams, a few grams count as much as a whole step of redness, so the weight drowns the colour. Measured in units of each column’s spread, the apple sits among the early ones. From here on, the <i>k nearest</i> of a new point are the k labelled points closest to it.</p>
+  <p data-pid="0329f3">Nearest-vote technique: <b>label a new point by the most common label among its k nearest labelled points, with distance taken after each column is put in units of its spread; a small k follows every stray example, a large k blurs the border, and k is chosen by held-back examples (31stat3).</b> As the labelled points grow without end, the single nearest label errs at most twice as often as the best any sorter could do.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp5.1.1</span><span class="ph understand">understand</span>Why must the columns be put on a common scale before the nearest labelled points are found, and what does the number of voters trade?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp52">
+  <h2 class="sthead"><span class="stno">31comp52</span>Multiplying the Chances of the Clues</h2>
+  <p data-pid="50adc7">Jean sorts her letters into two folders, club and work. Of her last hundred, 40 went to club and 60 to work. The word “match” was in 20 of the club letters and 3 of the work ones; “invoice” in 2 of the club letters and 18 of the work ones. A new letter holds both words.</p>
+  <pre class="lines" data-k="ember" data-label="this page: chances of the clues, multiplied">
+\text{club}: 0.4 \times 0.5 \times 0.05 = 0.010 @@ 
+\text{work}: 0.6 \times 0.05 \times 0.3 = 0.009 @@ 
+\htmlClass{new}{P(\text{club} \mid \text{both}) = \tfrac{0.010}{0.019} \approx 0.53} @@ the turn-around technique (30f3)
+  </pre>
+  <p data-pid="d6d26e">The multiplying treats the words as independent given the folder (30f2). They are not quite, but the sorter only needs the right folder to come out larger. Sums of logs (17c) stand in for long products, and a word never seen in a folder is counted as if seen once, so that one zero cannot rule a folder out (31comp2).</p>
+  <p data-pid="e22a58">When a clue is a reading with a bell in each folder (30m3) of the same spread σ and averages m₁ and m₀, the log of the ratio of the two chances is a straight function of the reading, so the border is a single cut.</p>
+<div class="eqline c6" data-tex="\ln\tfrac{P(1 \mid x)}{P(0 \mid x)} = \tfrac{m_1 - m_0}{\sigma^2}\,x + \text{const}"></div>
+  <p data-pid="91ed0f">Clue-product technique: <b>score each label by its share in the labelled examples times the chance of each clue given that label, as if the clues were independent given the label, and pick the largest; work in sums of logs and never let a count be zero. With bell readings of one shared spread the border is straight, and for several readings that move together its direction w solves Cw = m₁ − m₀, with C the shared spread grid.</b> The bell in several readings at once is held in trust here.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp5.2.1</span><span class="ph understand">understand</span>What does multiplying the chances of the clues assume about them, and why does a single unseen clue need special care?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp53">
+  <h2 class="sthead"><span class="stno">31comp53</span>A Tree of Questions</h2>
+  <p data-pid="58c7ce">Mike runs a small ferry. On eight days he noted the wind, calm or strong, the sky, clear or fog, and whether the ferry sailed. It sailed on four. On the three strong days it never sailed; on the five calm days it sailed four times. Fog came on four days, and the ferry sailed on two of them, and on two of the four clear days.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what each question takes away">
+H(\text{sail}) = 1 \text{ bit} @@ four of eight (30comp1)
+\text{wind}: \tfrac58 h(\tfrac15) + \tfrac38 \cdot 0 \approx 0.45 @@ surprise left
+\text{sky}: \tfrac48 \cdot 1 + \tfrac48 \cdot 1 = 1 @@ surprise left
+\htmlClass{new}{\text{ask the wind first: gain } 0.55 \text{ bits}} @@ shared information (30comp3)
+  </pre>
+  <p data-pid="3d1eaa">From here on, a question’s <i>gain</i> is the surprise about the label it takes away: what the answer and the label share. The tree asks the question of largest gain, splits the days, and asks again inside each part until each part is pure or too small. A cheaper score, one minus the sum of the squared shares, gives nearly the same choices: wind lowers it from 0.5 to 0.2.</p>
+  <p data-pid="911ec4">A question with a different answer for every example, such as the date, gains every bit and teaches nothing. So the gain is divided by the surprise of the question’s own answers, and a tree grown to purity is cut back where held-back days (31stat3) say the extra questions do not help.</p>
+  <p data-pid="a0d676">Question-tree technique: <b>at each node ask the question whose answer shares most information with the label, or lowers most the share-squared score, split the examples by its answers and repeat; divide the gain by the surprise of the answers to stop many-valued questions winning, and prune the grown tree on held-back examples.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp5.3.1</span><span class="ph understand">understand</span>How does a tree choose which question to ask first, and why must a question with a different answer for every example be held back?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp54">
+  <h2 class="sthead"><span class="stno">31comp54</span>Many Small Learners, Pooled</h2>
+  <p data-pid="85f6c2">Claire grows a hundred question trees for the ferry log, each on a resampled log: as many days drawn at random, with repeats, from the real ones (31stat21). Each tree alone wavers with the draw; their average wavers less. If each tree’s guess has spread σ² and any two share a correlation ρ (31n1), the spread-of-a-sum technique (30g2) gives the spread of the average.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the spread of an average of B trees">
+\tfrac{1}{B^2}\big(B\sigma^2 + B(B - 1)\rho\sigma^2\big) @@ 30g2
+= \rho\sigma^2 + \tfrac{1 - \rho}{B}\sigma^2 @@ 
+B = 100,\ \rho = 0.3:\ 0.307\,\sigma^2 @@ 
+\htmlClass{new}{B = 100,\ \rho = 0.1:\ 0.109\,\sigma^2} @@ less alike trees, less spread
+  </pre>
+  <p data-pid="8cd01a">More trees cannot push the spread below ρσ², so the trees are made less alike: at each node a tree may choose only among a few questions drawn at random. That is a <i>forest</i>, from here on.</p>
+  <p data-pid="2bd363">The other way builds learners one after another, each aimed at the last one’s misses, as 17comp25 shifted weight between advisers. Ten days, all weight 0.1; the first small tree misses two, so its error ε is 0.2. Its vote counts ½ ln((1 − ε)/ε), and the weights of its misses are doubled, its hits halved.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the next learner’s weights">
+\alpha = \tfrac12 \ln\tfrac{0.8}{0.2} = \ln 2 \approx 0.69 @@ the first tree’s vote
+\text{misses}: 2 \times 0.1 \times 2 = 0.4 @@ times e^α
+\text{hits}: 8 \times 0.1 \times \tfrac12 = 0.4 @@ times e^(−α)
+\htmlClass{new}{\text{rescaled: misses carry half}} @@ the next tree must face them
+  </pre>
+  <p data-pid="e89bb6">Pooling technique: <b>average many learners grown on resampled data, so the spread falls to ρσ² + (1 − ρ)σ²/B, and lower ρ by letting each node see only a random few questions; or build learners in turn, each weighted by ½ ln((1 − ε)/ε) and each trained with the last one’s misses weighted up until they carry half, or fitted to the misses of the sum so far, a downhill step on the misses (28q1).</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp5.4.1</span><span class="ph understand">understand</span>Why does averaging many learners stop helping beyond a point, and how does each new learner in a chain know what to work on?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp55">
+  <h2 class="sthead"><span class="stno">31comp55</span>A List of Rules, Read in Order</h2>
+  <p data-pid="5985f1">Sarah walks her dog Finn. Over ten days she noted rain or dry, Finn lively or tired, and the walk: none, short or long. All three rainy days had no walk. The three dry days Finn was tired had short walks. Of the four dry lively days, three had long walks and one a short one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: rules found one at a time">
+\text{rain}: 3 \text{ days, all none: surprise } 0 @@ best first rule
+\text{tired}: 4 \text{ days, } h(\tfrac14) \approx 0.81 @@ 
+\text{left: tired}: 3 \text{ days, all short: } 0 @@ second rule
+\htmlClass{new}{\text{else: long}} @@ three of the four left
+  </pre>
+  <p data-pid="5ffd4a">The list reads: if rain, none; else if tired, short; else long. Each rule is tried only when the ones above it have not fired, so a later rule need not repeat the earlier conditions. A rule covering one odd day is not kept: its count is tested against chance (30s4) before it joins.</p>
+  <p data-pid="8dd1de">From here on, a <i>rule list</i> is an ordered list of if-then rules ending in an else. Every question tree can be written as one, with one rule for each leaf, and a list whose rules each test at most k things can be shorter than any tree that does the same work.</p>
+  <p data-pid="20ffb7">Cover-and-remove technique: <b>find the condition, a few tests joined by and, whose covered examples have the least surprise in their labels and pass a test against chance; add it as the next rule with their most common label, remove the examples it covers, and repeat; end with an else that gives the most common label left.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp5.5.1</span><span class="ph understand">understand</span>Why does an ordered list of rules let each later rule be shorter, and what keeps a rule for a single odd example out of the list?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp56">
+  <h2 class="sthead"><span class="stno">31comp56</span>Rules About Relations, One Condition at a Time</h2>
+  <p data-pid="0fd307">Evita writes the family facts: Joy is a parent of Evita and of Claire, Evita of Sarah, Claire of Jean and of Mike. She marks the pairs in which the first is a grandparent of the second: Joy with Sarah, Jean and Mike. Every other pair of different people is a no: 27 of them. Can a machine find the rule?</p>
+  <p data-pid="400b8a">It starts with “X is a grandparent of Y if anything”, which covers all 30 pairs, and adds one condition at a time. A condition may bring in a new person Z, so each pair can stretch into several rows. From here on, a condition’s <i>bits gained</i> are the positives still covered, times how much the log of the share of positive rows rose.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two conditions, scored in bits">
+\text{start}: 3 \text{ yes, } 27 \text{ no} @@ share 0.1
++\ \text{X parent of Z}: 6 \text{ yes rows, } 19 \text{ no} @@ share 0.24
+3\big(\log_2 0.24 - \log_2 0.1\big) \approx 3.8 \text{ bits} @@ 
++\ \text{Z parent of Y}: 3 \text{ yes, } 0 \text{ no} @@ share 1
+\htmlClass{new}{3\big(\log_2 1 - \log_2 0.24\big) \approx 6.2 \text{ bits}} @@ no negative left: stop
+  </pre>
+  <p data-pid="ef8df7">The rule found is: X is a grandparent of Y if X is a parent of some Z and Z is a parent of Y. It holds for families never seen, because it talks of relations and not of particular people.</p>
+  <p data-pid="a32ff2">Relation-rule technique: <b>grow a rule for a relation one condition at a time, each condition a known relation among the rule’s people, perhaps bringing in a new one; choose the condition with the most bits gained, t(log₂ p₁/(p₁ + n₁) − log₂ p₀/(p₀ + n₀)), with t the positives still covered, until no negative is covered; then remove the positives covered and grow the next rule.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp5.6.1</span><span class="ph understand">understand</span>How is a condition in a rule about relations scored in bits, and why does a rule about relations carry over to cases never seen?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp57">
+  <h2 class="sthead"><span class="stno">31comp57</span>Every Rule Still Standing</h2>
+  <p data-pid="f2a1eb">Sarah wants to know on which days Finn will fetch. A day is read by sky, sun or cloud, ground, dry or wet, and wind, calm or windy. She guesses the rule is a few required values, with “any” for the rest. Of two rules, one is <i>more general</i> than the other, from here on, when it says yes on every day the other does.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two borders as examples arrive">
++\ (\text{sun, dry, calm}):\ S = \langle\text{sun, dry, calm}\rangle @@ 
++\ (\text{sun, dry, windy}):\ S = \langle\text{sun, dry, any}\rangle @@ S widens
+-\ (\text{cloud, wet, calm}):\ G = \{\langle\text{sun}\rangle, \langle\text{dry}\rangle\} @@ G narrows
+\htmlClass{new}{-\ (\text{sun, wet, windy}):\ G = \{\langle\text{dry}\rangle\}} @@ ⟨sun⟩ says yes to it: dropped
+  </pre>
+  <p data-pid="61b24c">More general is an order like 31e9’s: every rule is as general as itself, it passes along a chain, and two rules each as general as the other are the same. ⟨sun⟩ is short for ⟨sun, any, any⟩. Every rule between S and G still fits every example. The next day worth asking about is one on which the rules still standing disagree, such as a dry day under cloud.</p>
+  <p data-pid="d907b5">Two-border technique: <b>keep S, the most specific rules that say yes to every positive, and G, the most general that say no to every negative; a positive widens S just enough to cover it and removes from G any rule that refuses it, a negative narrows G just enough to refuse it and removes from S any rule that covers it; every rule between the borders fits all the examples so far, and when they meet the rule is found.</b> One wrong label can empty the space, so the method needs clean labels.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp5.7.1</span><span class="ph understand">understand</span>What do the two borders hold, and what does each kind of example do to each border?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp58">
+  <h2 class="sthead"><span class="stno">31comp58</span>The Fewest Examples a Teacher Needs</h2>
+  <p data-pid="053b3f">Claire’s cat Murphy can jump to every shelf of a ten-shelf case up to some shelf and no higher. Claire knows which, and wants to show Mike with as few examples as she can. She shows two: the highest shelf Murphy reaches, and the one above it that he does not. No other rule of this kind fits both.</p>
+  <pre class="lines" data-k="ember" data-label="this page: teaching sets for three kinds of rule">
+\text{up to a shelf}: 2 @@ last yes, first no
+\text{a run of shelves}: \le 4 @@ both ends, and one beyond each
+\text{no shelf at all}: 10 @@ every shelf a no
+\htmlClass{new}{\text{a box in } d \text{ readings}: 2 + 2d} @@ two far corners, one past each side
+  </pre>
+  <p data-pid="5c199e">From here on, a <i>teaching set</i> for a rule is a set of labelled examples that only that rule, among those allowed, fits. A run of shelves is fixed by its two ends shown as yes and the two shelves just beyond shown as no. The empty run is the costly one: every shelf must be shown as no, since any shelf left out might be the run.</p>
+  <p data-pid="fb3314">A learner who picks its own questions, against a teacher who picks the examples, does worse here: for the threshold it halves the possible shelves with each question, about log₂ of their number. For runs and boxes the worst rule decides the count.</p>
+  <p data-pid="e8aa28">Teaching-set technique: <b>the teaching set of a rule is the fewest labelled examples that rule out every other rule of the kind; a threshold needs two, a run at most four, a box in d readings 2 + 2d, and the teaching size of a kind of rule is the largest over its rules, so one hard rule, such as the empty run, can make it as large as the number of points.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp5.8.1</span><span class="ph understand">understand</span>What must a teaching set rule out, and why can one rule of a kind need far more examples than the rest?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp59">
+  <h2 class="sthead"><span class="stno">31comp59</span>Several Tags at Once</h2>
+  <p data-pid="f77a4f">Terry tags his photographs with any of beach, dog and sunset. A separate yes-or-no sorter for each tag can give a set no photo ever has. On one photo his beach sorter says 0.6. Given a beach, his dog chance is 0.25, as dogs are seldom on his beach; given no beach, it is 0.95.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one photo, two tags">
+P(\text{dog}) = 0.6 \times 0.25 + 0.4 \times 0.95 = 0.53 @@ the whole-chance technique (30f3)
+\text{each alone: beach yes, dog yes} @@ 
+P(\text{beach and dog}) = 0.15 @@ the least likely pair but one
+\htmlClass{new}{P(\text{beach, no dog}) = 0.45} @@ the likeliest set
+  </pre>
+  <p data-pid="2feab2">So the sorters are chained: the beach answer is fed to the dog sorter as one more clue, and both to the sunset sorter. That is the chance-product technique taken along the tags. Where tags sit under each other, as gull under bird, a tag is tried only when its parent is yes, and its chance is the parent’s times its own given the parent.</p>
+  <p data-pid="1fa8eb">From here on, the <i>share of tags right</i> is the share of all tag decisions that are correct, and the <i>exact match</i> asks that the whole set be right. A photo with beach and dog, tagged beach and sunset, has one tag in three right and no exact match.</p>
+  <p data-pid="88fb15">Tag-chain technique: <b>predict a set of tags by one yes-or-no sorter for each, feeding the earlier answers to the later sorters so the set follows P(y₁)P(y₂ | y₁)P(y₃ | y₁, y₂); under a tree of tags, decide a tag only when its parent is yes; and say how the set is scored, since the best guess for the share of tags right and the best guess for an exact match can differ.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp5.9.1</span><span class="ph understand">understand</span>Why can separate yes-or-no answers for each tag give a set that is unlikely as a whole, and how does chaining the answers help?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp510">
+  <h2 class="sthead"><span class="stno">31comp510</span>Spending Few Labels Well</h2>
+  <p data-pid="e680ed">Randy has ten thousand photographs of birds and the patience to label a hundred. He trains a sorter on twenty, then asks it which unlabelled photos it is least sure of, and labels those. A photo it gives chance 0.5 has a whole bit of surprise in its answer (30comp1); one it gives 0.99 has less than a tenth of a bit and teaches little.</p>
+  <pre class="lines" data-k="ember" data-label="this page: which photo to label next">
+h(0.99) \approx 0.08 \text{ bits} @@ sure: skip
+h(0.7) \approx 0.88 \text{ bits} @@ 
+\htmlClass{new}{h(0.5) = 1 \text{ bit}} @@ label this one
+  </pre>
+  <p data-pid="8e2caf">Where most photos sit beside others on a web page, he joins each photo to its look-alikes by a link and lets labels spread: each unlabelled photo takes the average of its neighbours’ values, again and again, until nothing moves. On a row of five with the ends fixed at 1 and 0, the middle settles at 0.75, 0.5 and 0.25: each the average of its two neighbours, as 30stat204’s escape chances were.</p>
+  <p data-pid="2a6593">A third way uses two separate views of each photo, its pixels and the words near it. A sorter on each view labels the photos it is surest of, and those labels train the other sorter.</p>
+  <p data-pid="cf3956">Few-labels technique: <b>ask for the label of the example whose predicted label carries the most surprise; or link each example to its look-alikes and let every unlabelled one take the average of its neighbours until the values settle, read as chances of a label; or train one sorter on each of two independent views and let each label for the other its surest examples.</b> Each asked label on a threshold can halve the rules still standing (31comp57).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp5.10.1</span><span class="ph understand">understand</span>Why is the example a sorter is least sure of the most useful one to label, and what does spreading labels over links assume about neighbours?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp511">
+  <h2 class="sthead"><span class="stno">31comp511</span>Moves to Watch Out For</h2>
+  <p data-pid="c3a870">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{nearest in raw units}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a column in large units drowns the rest: put each in units of its spread first (31comp51)
+\text{one clue never seen, so chance } 0\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; count it as seen once, or one word rules a label out (31comp52)
+\text{the question that splits most finely}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a different answer for each example gains every bit and teaches nothing: divide by the answer’s surprise (31comp53)
+\text{more trees, so spread toward } 0\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the average of B trees keeps ρσ²: make the trees less alike (31comp54)
+\text{each tag’s likeliest answer, together}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the set of separate answers may be unlikely as a whole: chain them (31comp59)
+\text{scored on the examples it learned}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; every sorter here is judged on held-back examples (31comp51)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp5.11.1</span><span class="ph understand">understand</span>Which move above trusts a sorter whose questions split the examples finest, and what corrects it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">31·comp5.12.1</span><span class="tagq">do</span>Make a small table of examples with two yes-or-no questions and a label, find the gain of each question in bits, and grow the question tree to purity.</div>
+  <div class="chq"><span class="chid">31·comp5.12.2</span><span class="tagq">make</span>Make up a kind of rule, such as runs of a list or boxes on a grid, and find its teaching size; then find the rule of the kind that needs the most examples.</div>
+  <div class="chq"><span class="chid">31·comp5.12.3</span><span class="tagq">converse</span>A sorter that multiplies the chances of independent clues picks the likeliest label. Decide whether a sorter that picks well must have independent clues, and give a reason.</div>
+  <div class="chq"><span class="chid">31·comp5.12.4</span><span class="tagq">edge</span>Say what the nearest-vote sorter does as the number of columns grows while the number of labelled examples stays fixed, and why distances then stop telling neighbours apart.</div>
+  <div class="chq"><span class="chid">31·comp5.12.5</span><span class="tagq">open</span>Learners built one after another on each other’s misses often keep improving on held-back data long after their training misses reach zero. Say what you would measure to find out why.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r31comp4.html">← 31·comp4 · what tools handle big or awkward matrices?</a><a href="r31comp6.html">31·comp6 · how does a machine find groups no one labelled? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="52d960">The nearest vote is the <b>k-nearest neighbours</b> rule (k-NN), and putting columns in units of their spread is <b>standardisation</b>. Multiplying the clues is the <b>naive Bayes classifier</b>, counting each unseen clue as seen once <b>Laplace smoothing</b> (add-one smoothing), and the straight border from shared bells <b>linear discriminant analysis</b> with <b>Fisher’s linear discriminant</b>. The question tree is a <b>decision tree</b>, grown by <b>ID3</b> with <b>information gain</b>, by <b>C4.5</b> with the <b>gain ratio</b>, and by <b>CART</b> with <b>Gini impurity</b>; cutting back is <b>pruning</b>. Resampled pooling is <b>bagging</b> (bootstrap aggregating), the forest a <b>random forest</b>, and learners built in turn are <b>boosting</b>: <b>AdaBoost</b> with its weights, <b>gradient boosting</b> fitting the misses; together these are <b>ensemble learning</b>. A rule list is a <b>decision list</b>, and cover-and-remove is <b>sequential covering</b>, as in <b>CN2</b>. Rules about relations are <b>inductive logic programming</b>, the bits-gained search the <b>first-order inductive learner</b> (FOIL), with <b>Golem</b> and <b>Progol</b> as other systems. The rules still standing are the <b>version space</b>, kept by <b>candidate elimination</b> with its <b>specific boundary</b> S and <b>general boundary</b> G. The teaching set is a <b>teaching set</b> or <b>witness set</b>, and the teaching size the <b>teaching dimension</b>. Several tags at once is <b>multi-label classification</b>, one sorter per tag <b>binary relevance</b>, the chain a <b>classifier chain</b>, tags under tags <b>hierarchical classification</b>, the share of tags right one less the <b>Hamming loss</b>, and the whole set right <b>subset accuracy</b>. Asking where least sure is <b>active learning</b> by <b>uncertainty sampling</b>; the two views are <b>co-training</b>; spreading labels is <b>label propagation</b>, and all of these are <b>semi-supervised learning</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="78e526">Evelyn Fix and Joseph Hodges described the nearest-neighbour rule in 1951, and Thomas Cover and Peter Hart showed in 1967 that the single nearest label errs at most twice the least possible rate. Ronald Fisher gave the linear discriminant in 1936. Melvin Maron sorted documents by multiplied word chances in 1961. Leo Breiman, Jerome Friedman, Richard Olshen and Charles Stone published CART in 1984; Ross Quinlan published ID3 in 1986 and C4.5 in 1993, and FOIL in 1990. Corrado Gini’s measure of spread dates from 1912. Breiman introduced bagging in 1996 and random forests in 2001, after Tin Kam Ho’s random decision forests of 1995. Yoav Freund and Robert Schapire gave AdaBoost in 1995 to 1997, and Friedman gradient boosting around 1999 to 2001. Ronald Rivest defined decision lists in 1987, and Peter Clark and Tim Niblett gave CN2 in 1989. Stephen Muggleton named inductive logic programming in 1991 and built Golem with Cao Feng in 1990 and Progol in 1995. Tom Mitchell described version spaces and candidate elimination in 1977 to 1982. Sally Goldman and Michael Kearns defined the teaching dimension around 1991, as did Ayumi Shinohara and Satoru Miyano. Jesse Read, Bernhard Pfahringer, Geoff Holmes and Eibe Frank gave classifier chains in 2009. David Lewis and William Gale proposed uncertainty sampling in 1994, Avrim Blum and Tom Mitchell co-training in 1998, and Xiaojin Zhu and Zoubin Ghahramani label propagation in 2002.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

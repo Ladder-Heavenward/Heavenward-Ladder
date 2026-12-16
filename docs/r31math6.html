@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>31·math6 · What Goes Wrong in Infinitely Many Directions?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r31math5.html">← 31·math5 how fast can polynomials catch a function?</a><a href="r31mech.html">next: 31·mech why does a fast shaft shake? →</a></p>
+  <div class="tags"><span class="tag vcls">analysis and calculus</span><span class="tag math">31·math6 · mathematics</span></div>
+  <h1>What Goes Wrong in Infinitely Many Directions?</h1>
+  <p data-pid="9e3f57">What goes wrong in infinitely many directions? In a plane or in any space of finite dimension, every bounded list has a settling thread (22b), every vector is a finite mix of a basis, and a continuous function on a closed and bounded set reaches its least value. With endlessly many directions all three fail. Rung 31 met the first failure in passing (31k1: the identity is not compact). This page proves it for every space with a size, builds a basis for the continuous functions out of tents, turns a convex set into a length that 31j’s stretched readings can use, recovers settling everywhere at once from settling at each point, and replaces the lowest point that may not exist by one that is nearly lowest and strictly lowest after a small tilt.</p>
+  <p class="gesture" data-pid="ac0803">When compactness is lost, buy back what is needed by hand. A step almost at right angles keeps a list spread out; tents at halving points rebuild a function level by level; blowing up a convex shape measures how far away a point is. Settling becomes uniform off a small set or on a closed interval, and a near-lowest point is pinned by a shrinking chain of sets that completeness closes on.</p>
+</header>
+
+<section class="class step" data-step="31math61">
+  <h2 class="sthead"><span class="stno">31math61</span>No Ball Is Small in Endless Directions</h2>
+  <p data-pid="2a34d5">Evita’s synthesiser stores pure tones sin kx on [0, 2π]. Sized by 31g’s area size and scaled to size 1, any two different tones are at right angles (21k), so by 31a1’s square sum they stand √2 apart. That is an endless list inside the ball of size 1 with no settling thread, since no two of its members are close. In finite dimensions 22b’s halving, coordinate by coordinate, finds a settling thread in every bounded list.</p>
+  <p data-pid="6eeef4">Without right angles the same holds. Let W be a closed space (31h) inside a space with a size, and not the whole of it. A step almost at right angles to W still leaves it far behind.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a unit vector far from W">
+f \notin W,\ \ d = \text{distance from } f \text{ to } W > 0 @@ W is closed
+w_0 \in W:\ \|f - w_0\| \le d/\theta,\ \ \theta < 1 @@ nearly closest
+u = \tfrac{f - w_0}{\|f - w_0\|} @@ size 1
+\htmlClass{new}{\|u - w\| = \tfrac{\|f - (w_0 + \|f - w_0\|\,w)\|}{\|f - w_0\|} \ge \tfrac{d}{d/\theta} = \theta} @@ for every w in W
+  </pre>
+  <p data-pid="ade7ab">Start with any u₁ of size 1. The space built by u₁, …, uₙ has finite dimension and so is closed (held in trust here); if the whole space has endless dimension it is not everything, and the step gives uₙ₊₁ of size 1 at least ½ from each of u₁, …, uₙ. In the continuous functions with the highest height, tents of height 1 on separate intervals are exactly 1 apart.</p>
+  <p data-pid="a1db23">Far-step technique: <b>if W is a closed space inside a space with a size and not all of it, then for every θ below 1 some u of size 1 is at least θ from every vector of W; so in a space with a size, every bounded list has a settling thread exactly when the dimension is finite.</b> This is why 31k1 needed compact maps: with endlessly many directions, the ball of size 1 itself is not compact.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·math6.1.1</span><span class="ph understand">understand</span>How does a step almost at right angles to a closed space keep a list of unit vectors spread out, and what does that say about the ball of size one in endless dimensions?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31math62">
+  <h2 class="sthead"><span class="stno">31math62</span>Tents at the Halving Points</h2>
+  <p data-pid="e072be">Mike draws a mountain ridge for a film the way landscape programs do. He joins the two end heights by a straight line, lifts or lowers the midpoint, joins again, then does the same at the quarter points, then the eighths. Each change is a tent: 0 outside one small interval, rising straight to its peak at the middle and falling straight back.</p>
+  <p data-pid="c1d736">From here on, the <i>tent list</i> on [0, 1] is 1 − x and x, then, at each level k = 1, 2, …, a tent of height 1 on each interval between neighbouring points j/2ᵏ⁻¹, peaked at its middle. To expand a continuous f, the number for each tent is f at the peak less the average of f at the tent’s two feet: how far the broken line so far misses f there.</p>
+  <pre class="lines" data-k="ember" data-label="this page: f(x) = x², level by level">
+\text{ends: } 0\cdot(1 - x) + 1\cdot x @@ the straight line
+\tfrac12:\ \tfrac14 - \tfrac12(0 + 1) = -\tfrac14 @@ one tent
+\tfrac14:\ \tfrac1{16} - \tfrac12(0 + \tfrac14) = -\tfrac1{16},\ \ \tfrac34:\ -\tfrac1{16} @@ two tents
+\htmlClass{new}{\text{level } k:\ \text{every number } -\tfrac{1}{4^k}} @@ the misses shrink fourfold
+  </pre>
+  <p data-pid="9fb2b7">After level k the partial sum is the broken line through f at every point j/2ᵏ, so it misses f by at most the wobble of f across a gap of 1/2ᵏ, and the partial sums settle everywhere at once by 15f. The numbers are read off one level at a time from values of f, so only one list of numbers works. 31l3’s zigzag sum W is such a tent sum.</p>
+  <p data-pid="d6c3aa">Tent-basis technique: <b>every continuous f on [0, 1] is f(0)(1 − x) + f(1)x plus the sum over the tents of (f at the peak less the average at the feet) times the tent, settling everywhere at once, and no other list of numbers gives f.</b> From here on, a list with that property in a complete space with a size is a <i>settling basis</i>. The tents are one for the continuous functions, though not at right angles: the highest height comes from no product (31g1).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·math6.2.1</span><span class="ph understand">understand</span>How are the numbers of a tent expansion read off from a continuous function, and why do its partial sums settle everywhere at once?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31math63">
+  <h2 class="sthead"><span class="stno">31math63</span>How Far to Blow Up a Shape</h2>
+  <p data-pid="767215">Randy steers a boat at one speed through a steady current. The places he can reach in one hour, heading straight, fill a disc C whose centre has drifted downstream, with the start inside it. In t hours he can reach exactly tC, the disc blown up t times about the start. So the hours to reach a point x are the least t with x in tC.</p>
+  <p data-pid="1eb41f">From here on, the <i>gauge</i> of a convex set C holding a ball about 0 is p(x) = the greatest lower bound of the t > 0 with x in tC. Blowing up a convex set keeps it convex, and that gives a triangle bound.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the gauge behaves like a length">
+p(sx) = s\,p(x) \text{ for } s \ge 0 @@ blow up s times
+\tfrac{x}{a} \in C,\ \tfrac{y}{b} \in C \Rightarrow \tfrac{x + y}{a + b} = \tfrac{a}{a + b}\tfrac{x}{a} + \tfrac{b}{a + b}\tfrac{y}{b} \in C @@ convex
+p(x + y) \le p(x) + p(y) @@ a and b just above p(x), p(y)
+\htmlClass{new}{p(-x) \ne p(x) \text{ against the current}} @@ not a size, but nearly
+  </pre>
+  <p data-pid="7656dc">If C is also bounded and the same when turned about 0, p is a size whose ball of size 1 is C: on a city of square blocks, the diamond walked in an hour gives |x| + |y|. And with 31j2, the gauge separates. If C is open and z is outside it, put φ(tz) = t on the line through z; this is at most p there, since p(z) ≥ 1. Stretch φ to the whole space, still at most p. Then φ(c) ≤ p(c) < 1 = φ(z) for every c in C.</p>
+  <p data-pid="779b97">Gauge technique: <b>the gauge of a convex set holding a ball about 0 grows in proportion to its input and obeys p(x + y) ≤ p(x) + p(y), and it is below 1 exactly on the set when the set is open; it is a size when the set is bounded and the same turned about 0; and a straight reading at most the gauge separates an open convex set from any point outside it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·math6.3.1</span><span class="ph understand">understand</span>What is the gauge of a convex set, why does it obey a triangle bound, and how does it let a stretched reading separate the set from a point outside?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31math64">
+  <h2 class="sthead"><span class="stno">31math64</span>A Rising List on a Closed Interval</h2>
+  <p data-pid="69d126">Jean’s bank adds interest at the yearly rate x, shared out n times a year, so one unit grows to (1 + x/n)ⁿ in a year. As n grows this rises, since the slope in n of n ln(1 + x/n) is ln(1 + u) − u/(1 + u) > 0 with u = x/n, and it settles at eˣ (17j). The bank wants one n that serves every rate from 0 to 10% at once.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one n for every rate">
+g_n = f - f_n \ge 0,\ \text{continuous, falling to } 0 @@ f = eˣ, fₙ rising
+U_n = \{x : g_n(x) < \varepsilon\} \text{ rise, and cover } [u, v] @@ each x has some n
+\text{finitely many } U_n \text{ cover } [u, v] @@ the walk of 12b, each Uₙ open
+\htmlClass{new}{U_N \text{ covers: } g_n < \varepsilon \text{ for all } n \ge N} @@ the Uₙ rise
+  </pre>
+  <p data-pid="a525ae">Every part is needed. On [0, 1), xⁿ falls to 0 at each point, but not at once: the interval is not closed. On [0, 1], xⁿ falls to a limit that breaks at 1: the limit is not continuous. And a bump that runs off to one end settles at each point without rising or falling.</p>
+  <p data-pid="faa6be">Rising-list technique: <b>if continuous fₙ on a closed interval rise, or fall, at each point to a continuous f, then they settle at f everywhere at once.</b> The closed interval, the continuous limit and the steady direction are each needed.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·math6.4.1</span><span class="ph understand">understand</span>Why does a list of continuous functions that rises at each point to a continuous limit on a closed interval settle everywhere at once, and what fails when the interval is not closed or the limit is not continuous?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31math65">
+  <h2 class="sthead"><span class="stno">31math65</span>Settling at Once, Off a Small Set</h2>
+  <p data-pid="17936f">Terry watches a row of lamps dim on timers. The lamp at place x in [0, 1] has brightness xⁿ after n minutes. Every lamp but the last goes dark, yet at no minute are they all within a whisker of dark (23d1). Ignore a short stretch [1 − δ, 1] and the rest are below (1 − δ)ⁿ together, which heads to 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the stragglers have small size">
+E_{n,k} = \bigcup_{m \ge n}\{x : |f_m(x) - f(x)| \ge \tfrac1k\} @@ sized (30c2)
+E_{1,k} \supseteq E_{2,k} \supseteq \cdots,\ \ \bigcap_n E_{n,k} = \varnothing @@ each x settles
+m(E_{n,k}) \to 0 \text{ as } n \to \infty @@ finite size; countable adding (30b3)
+\htmlClass{new}{n_k:\ m(E_{n_k,k}) < \tfrac{\varepsilon}{2^k},\ \ E = \textstyle\bigcup_k E_{n_k,k}} @@ m(E) < ε
+  </pre>
+  <p data-pid="992271">Off E, every m ≥ nₖ keeps |fₘ − f| below 1/k, whatever the point: settling everywhere at once. The small set cannot be dropped altogether. For the lamps, settling at once fails on every last stretch [1 − δ, 1]; leaving out only a set of size 0 still keeps points as close to 1 as you like, where xⁿ is still near 1.</p>
+  <p data-pid="49d276">Small-set technique: <b>if sized functions on a set of finite size settle at each point to f, then for every ε > 0 there is a set of size below ε off which they settle at f everywhere at once.</b> Finite size is needed: on the whole line a bump sliding off to the right settles at each point, and no set of small size catches it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·math6.5.1</span><span class="ph understand">understand</span>How does settling at each point become settling everywhere at once after a small set is removed, and why must the whole set have finite size?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31math66">
+  <h2 class="sthead"><span class="stno">31math66</span>Continuous Off a Small Set</h2>
+  <p data-pid="4a6d73">The function that is 1 at every fraction and 0 elsewhere breaks at every point. Yet cover the fractions, one by one, by intervals of total length below ε (30a); what is left of [0, 1] is closed, has size above 1 − ε, and on it the function is 0, which is continuous.</p>
+  <pre class="lines" data-k="ember" data-label="this page: any sized function">
+s_n \to f \text{ at each point, } s_n \text{ step functions} @@ 30c3, in parts above and below 0
+\text{each sized set: closed inside, open outside, gap} < \eta @@ from covers (30a), held in trust
+s_n \text{ continuous on a closed } K_n,\ m([0,1] \setminus K_n) < \tfrac{\varepsilon}{2^{n+1}} @@ its finitely many pieces
+\text{footing 5: at once off a set of size} < \tfrac{\varepsilon}{2} @@ 
+\htmlClass{new}{f \text{ continuous on a closed } K,\ m([0,1] \setminus K) < \varepsilon} @@ kept continuity (23d2)
+  </pre>
+  <p data-pid="178838">Continuous on K means as a function on K alone: nearby inputs in K give nearby outputs. It does not say f has no break at a point of K when inputs outside K are allowed, as the fraction function shows at every point.</p>
+  <p data-pid="1d0c71">Closed-set technique: <b>if f is sized and finite on [0, 1], then for every ε > 0 there is a closed set K, missing less than ε of [0, 1], on which f is continuous.</b> So every sized function is nearly continuous, and footing 5 is the engine: step functions are continuous off small sets, and they settle at once off another.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·math6.6.1</span><span class="ph understand">understand</span>In what sense is every sized function nearly continuous, and what does continuous on a set mean for points of that set?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31math67">
+  <h2 class="sthead"><span class="stno">31math67</span>Nearly Lowest, Then Lowest After a Tilt</h2>
+  <p data-pid="578c15">Sarah walks down a road that falls more and more gently, its height eˣ, and never reaches a bottom. A point within ε of the floor is easy to find, but it is not lowest. Tilt the road by k|x − x̄|: the point x̄ becomes strictly lowest exactly when the slope there, e^x̄, is at most k. So nearly lowest points can be made strictly lowest by a small tilt.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a near-lowest point, pinned">
+S(x) = \{y : F(y) + k\|y - x\| \le F(x)\} @@ closed, holds x
+x_{n+1} \in S(x_n),\ F(x_{n+1}) \le \inf_{S(x_n)} F + 2^{-n} @@ nearly lowest in each
+S(x_{n+1}) \subseteq S(x_n),\ \ y \in S(x_{n+1}) \Rightarrow k\|y - x_{n+1}\| \le 2^{-n} @@ triangle bound
+\htmlClass{new}{\textstyle\bigcap_n S(x_n) = \{\bar x\},\ \ S(\bar x) = \{\bar x\}} @@ no holes (31i1)
+  </pre>
+  <p data-pid="605d60">Now let T move points of the space, and let F ≥ 0 be a continuous height that each move costs at least its own length: ‖x − Tx‖ ≤ F(x) − F(Tx). Take x̄ for the tilt k = ½. If Tx̄ ≠ x̄, then F(Tx̄) > F(x̄) − ½‖Tx̄ − x̄‖ ≥ F(x̄) − ½(F(x̄) − F(Tx̄)), so F(x̄) − F(Tx̄) is above 0 and below half itself, which cannot be. So Tx̄ = x̄.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 24c’s shrinking map, again">
+\|Tx - Ty\| \le c\|x - y\|,\ c < 1 @@ 
+F(x) = \tfrac{\|x - Tx\|}{1 - c} @@ the height
+\htmlClass{new}{F(x) - F(Tx) \ge \tfrac{(1 - c)\|x - Tx\|}{1 - c} = \|x - Tx\|} @@ each move pays: a fixed point
+  </pre>
+  <p data-pid="2b29af">Tilt technique: <b>if F is continuous and bounded below on a closed set in a complete space with a size, and F(x₀) is within ε of its greatest lower bound, then for every k > 0 some x̄ has F(x̄) ≤ F(x₀), ‖x̄ − x₀‖ ≤ ε/k, and F(y) > F(x̄) − k‖y − x̄‖ for every other y; so a map that pays for each move from a height that is never below 0 has a fixed point.</b> Where F has a slope at x̄, its size is at most k.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·math6.7.1</span><span class="ph understand">understand</span>How does a small tilt turn a nearly lowest point into a strictly lowest one, and why does a map that pays for each move from a height have a fixed point?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31math68">
+  <h2 class="sthead"><span class="stno">31math68</span>Moves to Watch Out For</h2>
+  <p data-pid="d4b297">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a bounded list always has a settling thread}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only in finite dimensions; tones stand √2 apart (31math61)
+\text{tent numbers are products with the tents}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; they are peak less average of the feet; the highest height has no product (31math62)
+\text{every gauge is a size}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; against a current p(−x) ≠ p(x); a size needs a bounded set, the same turned about 0 (31math63)
+\text{continuous, settling to a continuous limit, so at once}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a sliding bump does not: the list must rise or fall (31math64)
+\text{the small set can have size } 0\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; for xⁿ on [0, 1] any set left out has points near 1 (31math65)
+\text{bounded below on a complete space, so a lowest point}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; eˣ has none; a tilt makes a near-lowest point lowest (31math67)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·math6.8.1</span><span class="ph understand">understand</span>Which move above expects a function that is bounded below to reach its least value, and what can be found in its place?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">31·math6.9.1</span><span class="tagq">do</span>Choose a continuous function on the unit interval, find the numbers of its tent expansion for the first three levels, and bound how far the partial sum misses the function.</div>
+  <div class="chq"><span class="chid">31·math6.9.2</span><span class="tagq">make</span>Make up a convex region about a point that is not the same turned about that point, find its gauge in a direction and in the opposite direction, and check the triangle bound for two vectors.</div>
+  <div class="chq"><span class="chid">31·math6.9.3</span><span class="tagq">converse</span>A rising list of continuous functions with a continuous limit on a closed interval settles everywhere at once. Decide whether a list that settles everywhere at once to a continuous limit must rise or fall at each point, and give a reason.</div>
+  <div class="chq"><span class="chid">31·math6.9.4</span><span class="tagq">edge</span>Say what the tilt technique gives as the tilt is made smaller and smaller, and what happens to how far the pinned point may lie from the starting point.</div>
+  <div class="chq"><span class="chid">31·math6.9.5</span><span class="tagq">open</span>Some complete spaces with a size have no settling basis at all. Say what property of the tent list you would try to copy in another space, and what might stop it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r31math5.html">← 31·math5 · how fast can polynomials catch a function?</a><a href="r31mech.html">31·mech · why does a fast shaft shake? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="41418b">The far-step technique is <b>Riesz’s result</b> on almost orthogonal vectors, and its corollary is that the closed unit ball of a normed space is compact only in finite dimension. A space with a size is a <b>normed space</b>, a complete one a <b>Banach space</b>. The tent list is the <b>Faber-Schauder system</b>, and a settling basis is a <b>Schauder basis</b>; tent-by-tent ridge drawing is the <b>midpoint displacement</b> method of computer graphics. The gauge is the <b>Minkowski functional</b>, a function that grows in proportion and obeys the triangle bound a <b>sublinear functional</b>, and separating by a reading the <b>Hahn-Banach separation</b> result. The rising-list technique is <b>Dini’s result</b>; the small-set technique is <b>Egorov’s result</b>, and settling at once off small sets is <b>almost uniform convergence</b>. The closed-set technique is <b>Lusin’s result</b>, and sized functions are <b>measurable functions</b>. The tilt technique is <b>Ekeland’s variational principle</b>, and the paying map <b>Caristi’s fixed-point result</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="1a0e36">Frigyes Riesz proved the far step in 1916. Georg Faber built the tents in 1910, and Juliusz Schauder defined settling bases in 1927; Per Enflo found in 1973 a complete space with a size and a countable dense set that has no settling basis. Hermann Minkowski used gauges of convex bodies in his geometry of numbers of 1896. Ulisse Dini proved the rising-list result in 1878, Dmitri Egorov the small-set result in 1911 (Carlo Severini a year earlier), and Nikolai Lusin the closed-set result in 1912. Ivar Ekeland published the tilt in 1974, and James Caristi the paying map in 1976.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>31·chem2 · How Do Chemists Read a Mechanism From Rates?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r31bio.html">← 31·bio how do you lay one shape on another?</a><a href="r31chem3.html">next: 31·chem3 how do orbitals mix when three atoms share electrons? →</a></p>
+  <div class="tags"><span class="tag vcls">organic chemistry</span><span class="tag chem">31·chem2 · chemistry</span></div>
+  <h1>How Do Chemists Read a Mechanism From Rates?</h1>
+  <p data-pid="7cc4f5">How do chemists read a mechanism from rates? Nobody can watch the top of a reaction’s hill (28chem1): it lasts too short a time. But change one group on a molecule, or the liquid it reacts in, or one hydrogen for a heavier one, and the rate changes; and the logs of the rates fall on straight lines whose slopes say how the top is built. This page draws the line for groups on a ring, for acids that help, and for energies; places the top along the path; shows when the share of two quick-changing shapes does not decide the products; puts liquids and crowding on scales; slides the top about on a square of two bond changes; and designs runs that tell two paths apart, by labels and by a clock. It reads each with 17c’s logs, 31m3’s best line through 0, 25chem4’s 5.7 kJ for every tenfold and 28n2’s saddles.</p>
+  <p class="gesture" data-pid="eb280b">Change one thing at a time and take the log of the rate, which is an energy of the top in steps of 5.7 kJ at 25 °C. Set it against a tabled number for the thing changed, and fit a line. The slope says how much of the change the top feels, its sign says which charge builds there, and a point off the line says something new is at work.</p>
+</header>
+
+<section class="class step" data-step="31chem21">
+  <h2 class="sthead"><span class="stno">31chem21</span>A Straight Line for Groups on a Ring</h2>
+  <p data-pid="fcf884">Mike splits ethyl benzoate with hydroxide, and then four copies of it, each with one group fixed to the ring’s far corner. He times each run (17chem5) and takes the log of each rate over the rate with plain hydrogen there. Beside each he writes a number from a table: how much the same group strengthens benzoic acid in water at 25 °C, the change of pKa (17chem2). From here on, that number is the group’s <i>pull</i>, σ: above 0 for groups that draw electrons off the ring, below 0 for groups that push them on.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s esters, rates made up">
+\sigma:\ -0.27,\ -0.17,\ 0.23,\ 0.78 @@ methoxy, methyl, chloro, nitro
+\log \tfrac{k_X}{k_H}:\ -0.70,\ -0.40,\ 0.60,\ 1.95 @@ measured
+\rho = \tfrac{\sum \sigma \log(k_X/k_H)}{\sum \sigma^2} = \tfrac{1.916}{0.763} @@ best line through 0 (31m3)
+\htmlClass{new}{\rho \approx 2.5} @@ the slope
+  </pre>
+  <p data-pid="dbdb5b">From here on, the slope ρ is the reaction’s <i>feel</i> for the pull. With it Mike predicts a group he has not tried: chlorine one corner nearer, σ = 0.37, gives a log of 0.93, a rate 8.5 times the plain one. In energy, each 1 of log is 5.7 kJ off the top of the hill (25chem4).</p>
+  <p data-pid="05cf3a">The sign reads the top. Groups that draw electrons off speed this reaction, so a negative charge grows on the way up: hydroxide adds to the carbon and the charge sits on its oxygen. A feel above 1 says the top feels the pull more than the acid’s own split does; a feel below 0 would say a positive charge grows.</p>
+  <p data-pid="782f78">Ring-pull technique: <b>for a family of molecules differing in one group on a ring, the log of each rate over the plain one is close to the feel times the group’s tabled pull, log(k_X/k_H) = ρσ, with σ set by the group’s strengthening of benzoic acid and ρ fitted as the best line through 0; a feel above 0 says negative charge grows at the top, below 0 positive charge, and its size says how much.</b> Groups next to the reacting place also crowd it, and fall off the line.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·chem2.1.1</span><span class="ph understand">understand</span>What do the sign and the size of the slope of a line of log rates against tabled pulls say about the top of a reaction’s hill?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31chem22">
+  <h2 class="sthead"><span class="stno">31chem22</span>The Same Line for Acids That Help</h2>
+  <p data-pid="336b54">Joy studies a reaction that weak acids speed by handing a proton over during the slow step. She runs it with three acids of known strength, each at the same amount, and takes the log of each rate constant. The stronger the acid, the faster, and the logs lie on a straight line against the logs of the acids’ split constants.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three helper acids, rates made up">
+\mathrm{p}K_a:\ 4.76,\ 3.75,\ 2.86 @@ acetic, formic, chloroacetic
+\log k:\ -3.00,\ -2.45,\ -1.95 @@ 
+\alpha = \tfrac{-1.95 - (-3.00)}{4.76 - 2.86} = \tfrac{1.05}{1.90} @@ slope of log k on log K_a
+\htmlClass{new}{\alpha \approx 0.55} @@ the middle acid: −2.44 predicted
+  </pre>
+  <p data-pid="b17c1c">From here on, α is the <i>share felt</i>: of each step in the acid’s own split, the top of the hill feels a share α. It lies between 0 and 1. The same idea in energies: across a family of like steps, the barrier E of 28chem1 moves by a share α of each change in ΔH.</p>
+<div class="eqline c6" data-tex="E = E_0 + \alpha\,\Delta H \quad \text{within one family}"></div>
+  <p data-pid="5d0a11">Helper-line technique: <b>within a family of like reactions, the log of the rate constant is a straight line in the log of a related balance constant, log k = α log K + c, and the barrier a straight line in the heat of the step, E = E₀ + αΔH; the share felt α lies between 0 and 1 and says how far the change at the top has gone toward the change of the whole step.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·chem2.2.1</span><span class="ph understand">understand</span>What does the share felt say when the log of a rate is a straight line in the log of a balance constant, and why must it lie between nothing and the whole?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31chem23">
+  <h2 class="sthead"><span class="stno">31chem23</span>Where the Top of the Hill Sits</h2>
+  <p data-pid="3a75b7">Sarah draws a step of a reaction as two bowls along the path x: the start, a bowl k x² about x = 0, and the finish, the same bowl about x = 1, raised by ΔH. The path crosses from one bowl to the other where they meet, and that crossing is the top of the hill. She takes k = 100 kJ.</p>
+  <pre class="lines" data-k="ember" data-label="two bowls, and where they cross">
+k x^2 = k(x - 1)^2 + \Delta H @@ the crossing
+x_{\text{top}} = \tfrac12 + \tfrac{\Delta H}{2k} @@ solve for x
+E = k\,x_{\text{top}}^2,\ \ \tfrac{dE}{d\Delta H} = x_{\text{top}} @@ the slope is the place
+\Delta H = -40:\ x = 0.3,\ E = 9 @@ downhill: top early
+\htmlClass{new}{\Delta H = +40:\ x = 0.7,\ E = 49} @@ uphill: top late
+  </pre>
+  <p data-pid="303cf9">Footing 2’s share felt is the place of the top. A step that runs steeply downhill has its top early, near the start, and looks like the start; a step that runs steeply uphill has it late, and looks like the finish. And partners that differ a little are told apart a little at an early top: a fast, downhill step often picks less between them than a slow one does. That last rule fails often enough that it is a guide, not a law.</p>
+  <p data-pid="5b80bf">Top-place technique: <b>the top of a step’s hill lies nearer whichever end is higher in energy, and resembles it: early and like the start for a step that runs downhill, late and like the finish for one that runs uphill; in the two-bowl picture the place of the top along the path equals the share felt, so a late top feels more of every change in the step.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·chem2.3.1</span><span class="ph understand">understand</span>Why does the top of a hill lie nearer its higher end, and how is its place tied to the share of a change the top feels?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31chem24">
+  <h2 class="sthead"><span class="stno">31chem24</span>Two Shapes, One Product Ratio</h2>
+  <p data-pid="f2b91d">Claire has a ring that flips between two chairs many times a second (21chem3), so the two are one substance (21chem2). Nine in ten molecules sit in chair A. Each chair reacts through its own hill to its own product, and both reactions are far slower than the flip. Which product wins?</p>
+  <pre class="lines" data-k="ember" data-label="the ratio of products, all energies from one zero">
+\tfrac{P_B}{P_A} = \tfrac{[B]}{[A]} \cdot \tfrac{k_B}{k_A} @@ share times speed
+= e^{-(G_B - G_A)/RT}\, e^{-((G^{\ddagger}_B - G_B) - (G^{\ddagger}_A - G_A))/RT} @@ 
+\htmlClass{new}{= e^{-(G^{\ddagger}_B - G^{\ddagger}_A)/RT}} @@ the chairs cancel
+  </pre>
+  <p data-pid="90038d">Only the two tops count, measured from one zero. In Claire’s ring chair B is the rarer, 5.4 kJ higher, but its top is 5.7 kJ lower than A’s: products B to A come ten to one (25chem4), though B is one molecule in ten. 25chem5 found that where everything runs back, the balance decides; here the shapes run back, the products do not, and the tops decide.</p>
+  <p data-pid="7d9f9a">Fast-shapes technique: <b>when two shapes swap far faster than either reacts, the ratio of their products is set by the difference in height of the two tops alone, e^(−(G‡_B − G‡_A)/RT), and not by the shares of the two shapes; the rarer shape can give the main product.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·chem2.4.1</span><span class="ph understand">understand</span>When two shapes swap much faster than either reacts, what sets the ratio of their products, and why does the share of each shape drop out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31chem25">
+  <h2 class="sthead"><span class="stno">31chem25</span>Liquids on a Scale</h2>
+  <p data-pid="196d3a">Evita breaks a carbon to chlorine bond in different liquids, the chloride splitting slowly into a positive piece and a chloride ion that the liquid then catches. Liquids that steady ions speed it. The scale is set by one chloride, tert-butyl chloride, at 25 °C: a liquid’s <i>ion-steadying</i> number Y is the log of its rate there over its rate in a mix of 80 parts ethanol to 20 of water. From here on, the slope m against Y is the reaction’s feel for the liquid.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s two chlorides">
+\log \tfrac{k}{k_0} = m\,Y @@ Y = 0 for the reference mix
+Y_{\text{water}} \approx 3.5,\ \ Y_{\text{ethanol}} \approx -2.0 @@ tabled
+\text{first: } \log \tfrac{k_{\text{water}}}{k_0} = 3.2,\ \ m \approx 0.92 @@ nearly full charge
+\htmlClass{new}{\text{second: } 1.1,\ \ m \approx 0.31} @@ little charge at the top
+  </pre>
+  <p data-pid="244ffc">A feel near 1 says the top has split its charges nearly as far as the reference: an ion pair forming alone. A small feel says little charge builds, as when a partner from the liquid joins the carbon while the chloride leaves. The same line of logs works for liquids as for groups on a ring.</p>
+  <p data-pid="9e42f2">Liquid-scale technique: <b>the log of a rate in a liquid over the rate in a reference liquid is close to a feel m times the liquid’s tabled ion-steadying number Y, set by one reference reaction; a feel near 1 says charge separates at the top nearly as in the reference, a small feel that it barely separates.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·chem2.5.1</span><span class="ph understand">understand</span>What does the slope of log rate against a liquid’s ion-steadying number say about the charges at the top of the hill?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31chem26">
+  <h2 class="sthead"><span class="stno">31chem26</span>Crowding, Rings and Points Off the Line</h2>
+  <p data-pid="a9e535">Terry splits esters whose acid part carries a larger and larger group beside the reacting carbon. Each group has a tabled <i>bulk</i>, Es, the log of how much it slows one reference ester splitting, with methyl 0. Crowding slows his esters, and the logs fall on a line through 0 in the bulk.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s esters, rates made up">
+E_s:\ -0.07,\ -0.47,\ -1.54 @@ ethyl, isopropyl, tert-butyl
+\log \tfrac{k}{k_{\text{Me}}}:\ -0.05,\ -0.30,\ -1.00 @@ 
+\delta = \tfrac{1.685}{2.597} \approx 0.65 @@ best line through 0 (31m3)
+\htmlClass{new}{\text{less crowd-shy than the reference}} @@ 
+  </pre>
+  <p data-pid="c88e48">Terry then makes one ester whose own chain carries the attacking group, so it splits itself by closing a ring. 27chem35 gave the ratio E of the first-order to the second-order rate constant, in mol/L. From here on, E is the ring’s <i>held-near amount</i>: the amount of a separate partner that would split the ester as fast. Two methyl groups on the chain between the ends squeeze them together (21chem5’s angles) and raise it.</p>
+  <p data-pid="4e8e13">Last, he splits his plain ester with the ion of hydrogen peroxide, a weaker base than hydroxide. On footing 2’s line of rate against base strength it should be slower; it is far faster. A point far off a line flags something the line does not hold: here, a lone pair on the atom next to the attacking one.</p>
+  <p data-pid="c8a1e8">Off-line technique: <b>crowding is put on a line like a ring’s pull, log(k/k_ref) = δEs, with tabled bulks; a ring closing on itself is scored by its held-near amount, the ratio of the first-order to the second-order rate constant; and a point well off any such line marks a cause the line does not hold, to be named and tested.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·chem2.6.1</span><span class="ph understand">understand</span>How is crowding put on the same kind of line as a group’s pull, and what should a point far off such a line be taken to mean?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31chem27">
+  <h2 class="sthead"><span class="stno">31chem27</span>A Square of Two Bond Changes</h2>
+  <p data-pid="fdd9f5">Randy makes a double bond by taking a hydrogen off one carbon with a base while a chloride leaves the next carbon. Two bonds break. He draws a square: across, how far the carbon to chlorine bond has broken, from 0 to 1; up, how far the carbon to hydrogen bond has. The start is at the bottom left, the finish at the top right. The other two corners are the two ways in steps: bottom right, chloride gone first, a positive ion; top left, hydrogen gone first, a negative ion.</p>
+  <p data-pid="59caac">The energy over the square is a surface, and the path climbs to a saddle (28n2): a top along the path and a bottom across it. Near the saddle, with u along the path and v across it, the surface is a hug of degree 2 (28n1). A change to the molecule tilts the surface; Randy asks where the saddle moves.</p>
+  <pre class="lines" data-k="ember" data-label="near the saddle">
+E \approx E^{\ddagger} - a u^2 + b v^2 @@ a, b above 0
+\text{finish lowered: } - g u:\ \ u = -\tfrac{g}{2a} @@ top moves back, toward the start
+\text{a side corner lowered: } - h v:\ \ v = +\tfrac{h}{2b} @@ moves toward that corner
+\htmlClass{new}{\text{along the path: away; across it: toward}} @@ 
+  </pre>
+  <p data-pid="7df665">So a better leaving group, which lowers the positive-ion corner, slides the top toward that corner: more carbon to chlorine broken at the top, less carbon to hydrogen. A group that steadies a negative charge on the first carbon lowers the other corner and slides the top toward it, where footing 1’s feel and footing 8’s heavy-hydrogen slowing both grow.</p>
+  <p data-pid="05b1c3">Two-bond-square technique: <b>draw two bond changes as the two sides of a square, with start and finish at opposite corners and the two stepwise in-betweens at the others; a change that lowers the finish moves the top back along the path, as in footing 3, and a change that lowers a side corner moves the top across the path toward that corner.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·chem2.7.1</span><span class="ph understand">understand</span>On a square of two bond changes, which way does the top of the path move when the finish is lowered, and which way when a side corner is lowered?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31chem28">
+  <h2 class="sthead"><span class="stno">31chem28</span>Labels That Tell Two Paths Apart</h2>
+  <p data-pid="e63149">Jean watches a group move from one atom of a molecule to another. Either it never lets go, or it comes right off and rejoins any molecule it meets. She mixes two copies: in one the moving group carries three heavy hydrogens, three units heavier; in the other the staying part carries an extra carbon with its two hydrogens, fourteen units heavier. She weighs the products molecule by molecule.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the weights expected, plain m">
+\text{never lets go: } m + 3,\ m + 14 @@ labels stay together
+\text{comes off: } m,\ m + 3,\ m + 14,\ m + 17 @@ labels swapped
+\htmlClass{new}{\text{no } m \text{ or } m + 17:\ \text{it never lets go}} @@ Jean’s result
+  </pre>
+  <p data-pid="416bbd">From here on, a <i>swap test</i> is a run of two labelled copies together, read for products carrying one copy’s label with the other’s. Heavy hydrogen tells a second thing: a bond from carbon to heavy hydrogen breaks more slowly than one to light hydrogen, up to about seven times at room temperature. If swapping one hydrogen for heavy hydrogen slows a reaction that much, that bond breaks in the slow step (24then3); if not, it does not.</p>
+  <p data-pid="479226">Label technique: <b>to tell two paths apart, label the molecules so that the two paths give different products, run them together, and read the products: labels found mixed between copies mean a piece came off and rejoined; and a slowing of several times when a hydrogen is made heavy means its bond breaks in the slow step.</b> Mixed labels can also come from a later swap, so a check that the products do not swap by themselves is part of the run.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·chem2.8.1</span><span class="ph understand">understand</span>How does a run of two differently labelled copies together show whether a moving group ever comes off, and what else must be checked?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31chem29">
+  <h2 class="sthead"><span class="stno">31chem29</span>A Clock Inside the Molecule</h2>
+  <p data-pid="20b4e8">Mike suspects a reaction runs through a piece with a loose, unpaired electron (17chem72). He builds the test into the molecule: such a piece with a chain of six carbons ending in a double bond curls into a ring of five at a known rate, about 2.3 × 10⁵ each second at 25 °C. He adds a partner that catches loose pieces, and reads which products form.</p>
+  <pre class="lines" data-k="ember" data-label="this page: timing the catch, made up">
+\tfrac{\text{open chain}}{\text{ring}} = \tfrac{k_T [T]}{k_c} @@ two races at once (27chem35)
+[T] = 0.10 \text{ mol/L}:\ \text{ratio } 3.0 @@ 
+k_T = \tfrac{3.0 \times 2.3 \times 10^{5}}{0.10} @@ 
+\htmlClass{new}{k_T \approx 6.9 \times 10^{6} \text{ L/(mol s)}} @@ the catch, timed
+  </pre>
+  <p data-pid="473972">Any ring at all says the loose piece lived; doubling the partner should double the ratio, a line through 0 in [T], and a check that the clock is the one in use. From here on, a <i>clock</i> is a step of known rate built into the molecule, and a <i>catch</i> is a partner added to seize a suspected in-between; a caught product proves the in-between was there.</p>
+  <p data-pid="746e4f">Clock technique: <b>to time an unknown step, build into the molecule a step of known rate that competes with it, and read the ratio of their products: it equals the unknown rate over the known one, so the unknown rate constant is the ratio times the clock’s constant over the partner’s concentration; a caught or rearranged product proves the in-between existed.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·chem2.9.1</span><span class="ph understand">understand</span>How does a step of known rate built into a molecule time an unknown step, and what does the ratio of their products give?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31chem210">
+  <h2 class="sthead"><span class="stno">31chem210</span>Moves to Watch Out For</h2>
+  <p data-pid="0b5d28">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\rho \gt 0,\ \text{so positive charge at the top}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; groups that draw electrons off speed it: negative charge grows (31chem21)
+\text{a fast step picks well between partners}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; its top is early and feels little; and the rule is only a guide (31chem23)
+\text{the commoner shape gives the main product}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with fast swapping only the two tops count (31chem24)
+\text{a point off the line: bad data}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a point far off flags a cause the line does not hold (31chem26)
+\text{side corner lowered, top moves away}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; across the path the top moves toward a lowered corner (31chem27)
+\text{no mixed labels found, so it never comes off}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; first check the products do not swap labels by themselves (31chem28)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·chem2.10.1</span><span class="ph understand">understand</span>Which move above takes the commoner of two quickly swapping shapes to give the main product, and what sets the ratio instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">31·chem2.11.1</span><span class="tagq">do</span>Choose tabled pulls for a few groups and log rates for a reaction, fit the feel through zero, read its sign, and predict the rate for one more group.</div>
+  <div class="chq"><span class="chid">31·chem2.11.2</span><span class="tagq">make</span>Make up two bowls of different steepness along a path, find where they cross as the finish is raised and lowered, and check whether the place of the top still equals the slope of the barrier in the heat of the step.</div>
+  <div class="chq"><span class="chid">31·chem2.11.3</span><span class="tagq">converse</span>A step whose bond to hydrogen breaks in the slow step slows when that hydrogen is made heavy. Decide whether a step that slows when a hydrogen is made heavy must break that bond in its slow step, and give a reason.</div>
+  <div class="chq"><span class="chid">31·chem2.11.4</span><span class="tagq">edge</span>Say what a line of log rates against tabled pulls looks like when the slow step changes from one kind to another partway along the family, and how you would see it.</div>
+  <div class="chq"><span class="chid">31·chem2.11.5</span><span class="tagq">open</span>A clock built into a molecule is only as good as the known rate of its own step. Say how that rate could itself be measured without assuming the answer, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r31bio.html">← 31·bio · how do you lay one shape on another?</a><a href="r31chem3.html">31·chem3 · how do orbitals mix when three atoms share electrons? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="b7d6a9">The line of log rates against pulls is the <b>Hammett equation</b>, σ the <b>substituent constant</b> and ρ the <b>reaction constant</b>; such lines in general are <b>linear free-energy relationships</b>. The line for helper acids is the <b>Brønsted catalysis equation</b>, α the <b>Brønsted coefficient</b>, and the line in energies the <b>Bell-Evans-Polanyi principle</b>. The place of the top is <b>Hammond’s postulate</b> (with <b>Leffler’s</b> α as its measure), the two bowls an <b>intersecting-parabola</b> model, and the rule that faster steps pick less the <b>reactivity-selectivity principle</b>. The ratio set by the tops alone is the <b>Curtin-Hammett principle</b>, and the chairs are <b>conformers</b>. Y is the <b>Grunwald-Winstein ionising power</b>, m its <b>sensitivity</b>, and the field <b>solvent effects</b>. Es is the <b>Taft steric parameter</b>, the held-near amount the <b>effective molarity</b>, the squeeze of two methyls the <b>Thorpe-Ingold effect</b>, and the fast peroxide the <b>alpha effect</b>. The square is a <b>More O’Ferrall-Jencks diagram</b>, the corners the <b>E1</b> and <b>E1cB</b> paths and the diagonal <b>E2</b>; moving along the path is <b>Hammond</b> behaviour, across it <b>anti-Hammond</b>. The swap test is a <b>crossover experiment</b>, heavy hydrogen <b>deuterium</b> and the slowing a primary <b>kinetic isotope effect</b>; the clock is a <b>radical clock</b>, here the <b>5-hexenyl radical</b> cyclising, the catch a <b>radical trap</b> and the whole method <b>trapping</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="79b0a1">Johannes Brønsted and Kai Pedersen found the line for helper acids in 1924. Louis Hammett set out his line in 1937. Ronald Bell, and Meredith Evans with Michael Polanyi, tied barriers to heats in 1936 to 1938. Ernest Grunwald and Saul Winstein built the liquid scale in 1948, and Robert Taft the bulk scale in 1952. John Leffler wrote of the share in 1953 and George Hammond stated the place of the top in 1955. David Curtin and Hammett gave their names to the ratio of the tops in the 1950s. Rory More O’Ferrall drew the square in 1970 and William Jencks developed it in 1972. Radical clocks were gathered and timed by David Griller and Keith Ingold in 1980.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>34·math · How Do Holes Multiply and Pair?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r34elec2.html">← 34·elec2 how do you stop a wave bouncing back down a cable?</a><a href="r34math2.html">next: 34·math2 how do you glue and cut spaces? →</a></p>
+  <div class="tags"><span class="tag vcls">topology</span><span class="tag math">34·math · mathematics</span></div>
+  <h1>How Do Holes Multiply and Pair?</h1>
+  <p data-pid="037f48">How do holes multiply and pair? 34j counted the holes of a space by chains, and 34k showed the count belongs to the shape, not the cutting. This page finds the holes of a product from the holes of its factors, sees what changes when the signs on chains are counted round a clock, pairs the holes of a closed space across the middle dimension, and adds up the middle sums (27n1) of what a map does to the holes, to force the map to keep a point. Each step is a count on chains, done the way 34j3 counted corners, edges and faces.</p>
+  <p class="gesture" data-pid="4169d4">Holes are counts of chains, so whatever is done to the chains is done to the counts. Multiply two cuttings and the pieces multiply; turn a cutting inside out and the dimensions swap; follow a map along the chains and its middle sums add up to the same total on chains as on holes. Only the signs need watching: twice a loop is nothing on the clock of two.</p>
+</header>
+
+<section class="class step" data-step="34math1">
+  <h2 class="sthead"><span class="stno">34math1</span>The Holes of a Product</h2>
+  <p data-pid="70b88a">Sarah’s robot arm has two hinges that turn all the way round. A position of the arm is a pair of angles, a point of the circle times the circle: the torus of 34n1. Give the arm a third hinge and its positions are a circle times a circle times a circle. How many holes of each dimension has that space?</p>
+  <p data-pid="0cdab9">Cut each factor into pieces. A k-piece of X times a j-piece of Y is a (k + j)-piece of the product, a box that the finer-cut technique (34f2) may cut into triangles without changing any count. So write each cutting as a polynomial in t, with the number of k-pieces as the coefficient of tᵏ; the product’s polynomial is the product of the two. At t = −1 that is the alternating count.</p>
+  <pre class="lines" data-k="ember" data-label="this page: pieces multiply">
+\text{circle: } 1 + t @@ one corner, one edge
+(1 + t)^2 = 1 + 2t + t^2 @@ the torus: x y x⁻¹ y⁻¹ (34f3)
+\htmlClass{new}{\chi(X \times Y) = \chi(X)\,\chi(Y)} @@ t = −1, with 34j3
+  </pre>
+  <p data-pid="1c778a">From here on, the <i>hole polynomial</i> of X is r₀ + r₁t + r₂t² + ⋯, with rₖ the number of whole-number directions of Hₖ (34j3). The edge of a box is the edge of its first side times the second, plus or minus the first times the edge of the second; so a hole times a hole has no edge, and is a hole of the product. With signs from a field (27a), the products of a basis of the holes of X with a basis of the holes of Y are a basis of the holes of the product; that step is held in trust here, and rung 48’s tensor products carry it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s arms">
+\partial(a \times b) = \partial a \times b + (-1)^k\, a \times \partial b @@ a of dimension k
+\text{two hinges: } 1 + 2t + t^2 @@ as 34k3 found for the torus
+\text{three hinges: } (1 + t)^3 = 1 + 3t + 3t^2 + t^3 @@ 
+\htmlClass{new}{\text{hollow ball} \times \text{circle}: 1 + t + t^2 + t^3} @@ (1 + t²)(1 + t)
+  </pre>
+  <p data-pid="2522ef">Product-holes technique: <b>with signs from a field, the hole polynomial of X × Y is the product of the hole polynomials of X and Y: the number of n-holes of the product is the sum of r_i(X) r_j(Y) over i + j = n; and the alternating count of a product is the product of the alternating counts.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">34·math.1.1</span><span class="ph understand">understand</span>Why does the hole polynomial of a product come out as the product of the two hole polynomials, and what does setting the letter to minus one give?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="34math2">
+  <h2 class="sthead"><span class="stno">34math2</span>Counting With Signs Round a Clock</h2>
+  <p data-pid="bbb307">Evita’s file for a printed part is a mesh of triangles that does not record which way each triangle faces. To check that it is closed, her program asks only that every edge be met by an even number of triangles. It is counting chains with signs on the clock of 2, where every sign is its own negative and the way round a piece never matters.</p>
+  <p data-pid="d22409">From here on, ℤ/m is the whole numbers counted on the clock of m, so 34k3’s {0, 1} is ℤ/2, and a <i>clock part</i> of a hole group is a part like ℤ/m. Count the cross-cap, sewn by the word x x (34f3), both ways.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cross-cap">
+\partial(\text{face}) = x + x = 2x @@ one corner, one edge, one face
+\text{whole numbers: } H_1 = \mathbb Z/2,\ H_2 = 0 @@ 34k3
+\text{clock of 2: } 2x = 0,\ \partial(\text{face}) = 0 @@ twice is nothing
+\htmlClass{new}{\text{clock of 2: counts } 1, 1, 1;\ 1 - 1 + 1 = 1} @@ the face is now a 2-hole
+  </pre>
+  <p data-pid="688e5e">Clock-signs technique: <b>with signs on the clock of a prime p, the k-holes have dimension rₖ + tₖ + tₖ₋₁, where tₖ is the number of clock parts ℤ/m of the whole-number Hₖ with p dividing m; the extra tₖ₋₁ comes from chains whose edge is m times a hole, which have no edge on the clock; and since the t’s cancel in pairs, the alternating count is the same for every choice of signs.</b></p>
+  <p data-pid="d7de15">The same extra appears in products when the signs are whole numbers. A whole-number direction times anything gives that thing; a part ℤ/m of H_i(X) and a part ℤ/n of H_j(Y) give ℤ/g in H_{i+j}, and another ℤ/g one dimension up, with g their greatest common factor. For the cross-cap times itself, the clock-of-2 counts come out right both ways:</p>
+  <pre class="lines" data-k="ember" data-label="this page: cross-cap times cross-cap">
+H_0 = \mathbb Z,\ H_1 = (\mathbb Z/2)^2,\ H_2 = \mathbb Z/2 @@ the products of parts
+H_3 = \mathbb Z/2 @@ the extra, one dimension up
+(1 + t + t^2)^2 = 1 + 2t + 3t^2 + 2t^3 + t^4 @@ clock of 2, by 34math1
+\htmlClass{new}{1,\ 0{+}2,\ 0{+}1{+}2,\ 0{+}1{+}1,\ 0{+}0{+}1} @@ rₖ + tₖ + tₖ₋₁ agrees
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">34·math.2.1</span><span class="ph understand">understand</span>Why does counting signs on a clock turn some chains into new holes, and which dimension do they land in?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="34math3">
+  <h2 class="sthead"><span class="stno">34math3</span>Holes Pair Across the Middle</h2>
+  <p data-pid="bdb55e">Joy’s video game screen wraps round: walk off the right edge and come back on the left, off the top and back at the bottom. Her world is a torus. In the next game it wraps in three directions at once. A loop that goes round left to right crosses a loop that goes round bottom to top exactly once; holes of one dimension seem to come in partners of the other.</p>
+  <p data-pid="42f4a2">From here on, a <i>closed n-space</i> is a finitely covered space in which every point has an open set about it of the same shape as an open ball of dimension n (34e). Cut one into pieces and make the <i>dual cutting</i>: a new corner in the middle of each n-piece, a new edge across each (n − 1)-piece joining the two on either side, and so on down, until each old corner sits inside a new n-piece. Each old k-piece is crossed once by a new (n − k)-piece.</p>
+  <pre class="lines" data-k="ember" data-label="this page: cuttings turned inside out">
+\text{die: } V, E, F = 8, 12, 6 @@ a cube
+\text{dual: } 6, 12, 8 @@ a dot on each face: the eight-faced solid
+\text{torus: holes } 1, 2, 1 @@ a loop across meets a loop round once
+\htmlClass{new}{\text{three-way world: } 1, 3, 3, 1} @@ by 34math1, the same both ways
+  </pre>
+  <p data-pid="0db861">Count the signed crossings of a k-hole of the cutting with an (n − k)-hole of the dual: the count depends only on the two holes, since moving either by an edge adds crossings that cancel in pairs. Pairing technique: <b>in a closed n-space with two sides, signed crossings pair the k-holes with the (n − k)-holes so that, with signs from a field, every k-hole other than 0 crosses some (n − k)-hole a number of times other than 0; so rₖ = r_{n−k}; and with signs on the clock of 2 the same holds with no need for two sides.</b> That every such hole has a partner is held in trust beyond the surfaces of 34k3.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the pairing gives">
+\text{cross-cap, whole numbers: } 1, 0, 0 @@ one-sided: no pairing
+\text{cross-cap, clock of 2: } 1, 1, 1 @@ paired (34math2)
+\htmlClass{new}{n \text{ odd: } \textstyle\sum (-1)^k r_k = 0} @@ r_k and r_{n−k} have opposite signs
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">34·math.3.1</span><span class="ph understand">understand</span>How does the dual cutting of a closed space pair its holes, and why does the pairing need two sides unless the signs are counted on the clock of two?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="34math4">
+  <h2 class="sthead"><span class="stno">34math4</span>A Middle Sum That Forces a Kept Point</h2>
+  <p data-pid="d99988">Terry spins a globe on its stand: the two poles stay put. Terry’s picture scrambler treats a square picture as a torus and sends each point (x, y) to (2x + y, x + y), wrapping round the edges; the corner stays put. Is there one test that tells when a map of a space to itself must keep a point?</p>
+  <p data-pid="ab4e4e">A continuous map f of X to itself carries holes to holes (34k1). With fraction signs, Hₖ has a basis, and f acts on it by a grid (27d), with a middle sum s (27n1). From here on, the <i>kept-point number</i> of f is Λ(f) = s₀ − s₁ + s₂ − ⋯, the middle sums with alternating signs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four maps">
+\text{disc: } \Lambda = 1 @@ only H₀; 34h2 again
+\text{sphere, wrapped } d \text{ times: } \Lambda = 1 + d @@ H₂ is multiplied by d
+\text{globe turned: } d = 1,\ \Lambda = 2 @@ two poles
+\htmlClass{new}{x \mapsto -x:\ d = -1,\ \Lambda = 0} @@ and it keeps no point
+  </pre>
+  <p data-pid="7db3a9">Kept-point-count technique: <b>if X is a finite cut space and f is a continuous map of X to itself with Λ(f) ≠ 0, then f keeps some point.</b> Why: if f keeps none, it moves every point by at least some least distance (34d3). Cut X so finely that no piece is that wide, and replace f by a map that carries pieces into pieces and slides to f (34math21). Then no piece is carried into itself, so every grid on the chains has middle sum 0. The alternating middle sums on chains and on holes are equal, by the dimension count of 34j3 done on middle sums. So Λ(f) = 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: maps of the torus">
+A = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \text{ on } H_1 @@ H₀ and H₂ give 1 and det A
+\Lambda = 1 - (a + d) + (ad - bc) = \det(I - A) @@ a two-by-two check
+\text{scrambler: } 1 - 3 + 1 = -1 \ne 0 @@ a kept point: the corner
+\htmlClass{new}{f \text{ slides to do-nothing}: \Lambda = \chi(X)} @@ every grid is I
+  </pre>
+  <p data-pid="f046ab">So on the sphere, with χ = 2, every map that slides to doing nothing keeps a point. A steady wind blowing for a short time is such a map, and as the time shrinks the kept points close on a calm point: 34h3’s field that must vanish, found again.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">34·math.4.1</span><span class="ph understand">understand</span>How does the alternating sum of middle sums on the holes force a map to keep a point, and what does it say when the sum is zero?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="34math5">
+  <h2 class="sthead"><span class="stno">34math5</span>Moves to Watch Out For</h2>
+  <p data-pid="8a8581">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+r_n(X \times Y) = r_n(X) + r_n(Y)\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the hole polynomials multiply: sum r_i r_j over i + j = n (34math1)
+\text{cross-cap, clock of 2: } 1, 0, 0\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; twice the loop is nothing, so the face becomes a 2-hole: 1, 1, 1 (34math2)
+\chi \text{ changes with the clock}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the extra holes come in neighbouring pairs and cancel (34math2)
+r_k = r_{n-k} \text{ for any closed space}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with whole numbers it needs two sides; the clock of 2 needs none (34math3)
+\Lambda(f) = 0, \text{ so no kept point}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only Λ ≠ 0 decides; Λ = 0 says nothing (34math4)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">34·math.5.1</span><span class="ph understand">understand</span>Which move above reads a kept-point number of zero as a proof that no point is kept, and what can such a number decide?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">34·math.6.1</span><span class="tagq">do</span>Find the holes of the cross-cap times a circle with whole-number signs, then with signs on the clock of two, and check that the clock rule links them.</div>
+  <div class="chq"><span class="chid">34·math.6.2</span><span class="tagq">make</span>Make a map of the torus from a grid of whole numbers of your own, count the points it keeps, and compare the count with its kept-point number.</div>
+  <div class="chq"><span class="chid">34·math.6.3</span><span class="tagq">converse</span>A kept-point number other than zero forces a kept point. Decide whether a map that keeps a point must have a kept-point number other than zero.</div>
+  <div class="chq"><span class="chid">34·math.6.4</span><span class="tagq">edge</span>Say what the clock rule gives when the prime divides none of the clock parts, and what the kept-point number of a constant map is.</div>
+  <div class="chq"><span class="chid">34·math.6.5</span><span class="tagq">open</span>For a space and a map of it, the fewest kept points of any map that slides into it can be more than the size of its kept-point number. Choose a space, look for maps where the two differ, and say what you would have to show to be sure no map in the slide keeps fewer.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r34elec2.html">← 34·elec2 · how do you stop a wave bouncing back down a cable?</a><a href="r34math2.html">34·math2 · how do you glue and cut spaces? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="95bce4">The hole polynomial is the <b>Poincaré polynomial</b>, rₖ the <b>Betti numbers</b>, and the product rule the <b>Künneth formula</b>; the product of chains is the <b>cross product</b>. Signs on a clock are <b>coefficients</b> in ℤ/p, clock parts are <b>torsion</b>, and the extra holes are counted by <b>Tor</b>; the clock rule is the <b>universal coefficient</b> result. A closed n-space is a <b>closed manifold</b>, two-sided means <b>orientable</b>, the dual cutting is the <b>dual cell decomposition</b> (for solids, the <b>dual polyhedron</b>), the crossing count the <b>intersection pairing</b>, and the pairing <b>Poincaré duality</b>. The kept-point number is the <b>Lefschetz number</b>, the technique the <b>Lefschetz fixed-point</b> result, and the middle sums on chains and on holes agreeing the <b>Hopf trace formula</b>. The scrambler is <b>Arnold’s cat map</b>. The fewest kept points in a slide is studied by <b>Nielsen fixed-point theory</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="2c026d">Henri Poincaré stated the pairing in Analysis Situs in 1895, using the dual cutting. Hermann Künneth found the product rule in the early 1920s. Solomon Lefschetz proved his kept-point result in the 1920s, and Heinz Hopf gave the trace form in 1929. The clock rule took shape in the 1930s and 1940s, in work of Eduard Čech, Samuel Eilenberg and Saunders Mac Lane. Vladimir Arnold and André Avez drew the cat in a book of 1967. Jakob Nielsen began counting the fewest kept points in 1927.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

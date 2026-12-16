@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>32·meas · How Do Instruments Pull Signals From Waves?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r32math.html">← 32·math what can frequencies prove about shapes?</a><a href="r32nav2.html">next: 32·nav2 how tall will the waves be? →</a></p>
+  <div class="tags"><span class="tag vcls">time and frequency</span><span class="tag meas">32·meas · measuring instruments</span></div>
+  <h1>How Do Instruments Pull Signals From Waves?</h1>
+  <p data-pid="dad7ec">How do instruments pull signals from waves? An infrared spectrometer never looks at one colour at a time: it slides a mirror and records one brightness, and a transform turns that record into a whole spectrum. An X-ray scanner never sees inside a stone: it records shadows from many sides, and each shadow fills one line of the inside’s transform. A loudspeaker never sends one sharp click into a hall: it plays two long codes whose leftovers cancel. And a recorder at sea counts how often the waves pass a height without counting them, from the spread of the height and of its slope. Each uses a transform of 32e, a blend of 32d, or the samples of 32g.</p>
+  <p class="gesture" data-pid="70f91e">Record something easy to record, then find the transform that turns it into what is wanted. Then ask how much of the transform the record fixes: how far out it reaches, which sets the finest detail, and how closely it is sampled, which sets how large a thing can be read without overlap.</p>
+</header>
+
+<section class="class step" data-step="32meas1">
+  <h2 class="sthead"><span class="stno">32meas1</span>A Spectrum From a Sliding Mirror</h2>
+  <p data-pid="4b355b">Sarah wants the infrared spectrum of a thin plastic film. Her instrument is 17meas32’s interferometer: a splitter sends the light down two arms and joins the returns, and one mirror slides. A single detector records the joined brightness against the difference in path between the arms.</p>
+  <p data-pid="e0a87f">From here on, the <i>wave count</i> σ of a light is the number of its waves in one centimetre. Light of one wave count gives bands as the mirror slides (17meas31): brightness ½(1 + cos 2πσx) at path difference x. Light of many wave counts gives the sum of their bands, each weighted by its strength S(σ).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the record and the spectrum">
+I(x) = \tfrac12\int S(\sigma)\big(1 + \cos 2\pi\sigma x\big)\,d\sigma @@ every wave count’s bands, added
+I(x) - \tfrac12 I(0) = \tfrac12\int S(\sigma)\cos 2\pi\sigma x\,d\sigma @@ take away the steady half
+\text{the cosine part of the transform of } S @@ S taken as even (32a3, 32e1)
+\htmlClass{new}{S(\sigma) = 8\int_0^\infty \big(I(x) - \tfrac12 I(0)\big)\cos 2\pi\sigma x\,dx} @@ undo it (32e3)
+  </pre>
+  <p data-pid="eccbde">Where the film takes in light of a wave count, the bands of that wave count are weak in the record, and the transform shows a dip. All wave counts reach the one detector through the whole scan, where a prism instrument would read them one at a time, so the same scanning time gives a much quieter spectrum.</p>
+  <p data-pid="eef6e4">Mirror-scan technique: <b>a two-arm interferometer whose path difference x is scanned records I(x), the sum of every wave count’s bands; after taking away the steady half, I(x) is the cosine transform of the spectrum, and transforming back gives the spectrum, with every wave count measured during the whole scan.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·meas.1.1</span><span class="ph understand">understand</span>Why is the brightness recorded against path difference the cosine transform of the spectrum, and why does every wave count gain from being measured through the whole scan?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32meas2">
+  <h2 class="sthead"><span class="stno">32meas2</span>How Fine, and How Often to Read</h2>
+  <p data-pid="9cea9e">Sarah’s mirror travels half a centimetre, so the path difference runs to 1 cm. A second, red laser of wavelength 632.8 nanometres runs through the same arms, and its bands tell where the mirror is to a fraction of a wave.</p>
+  <p data-pid="2a5272">A record that stops at path difference X is the full record times a box. Two wave counts closer than about 1/X go in and out of step less than once over the scan, and blur into one, as 32f2’s widths warn. And the record is read only at separate points, so 32g3’s disguise applies: points h apart in path read every wave count up to 1/(2h) truly.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s scan">
+X = 1 \text{ cm}:\ \Delta\sigma \approx \tfrac1X = 1 \text{ per cm} @@ how fine
+h = \tfrac{632.8 \text{ nm}}{2} = 3.164 \times 10^{-5} \text{ cm} @@ one reading at each zero of the red bands
+\sigma_{\text{top}} = \tfrac{1}{2h} \approx 15\,800 \text{ per cm} @@ samples suffice (32g1)
+\htmlClass{new}{\tfrac{X}{h} \approx 31\,600 \text{ readings}} @@ one fast transform (32k2)
+  </pre>
+  <p data-pid="b0beaa">The infrared of interest, from 400 to 4000 waves per centimetre, lies well below 15 800, so a filter that stops wave counts above the top keeps disguised ones out. The cut-off box puts small ripples beside every sharp line; fading the record toward its far end softens them at some cost in fineness.</p>
+  <p data-pid="e696e8">Scan-length technique: <b>a scan to path difference X tells apart wave counts about 1/X apart, so a finer spectrum needs a longer travel; readings taken every h of path, timed by a reference laser’s bands, read every wave count below 1/(2h) truly, and the light is filtered to that band first.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·meas.2.1</span><span class="ph understand">understand</span>What sets how finely the spectrum is resolved, what sets the highest wave count read truly, and how is each tied to the mirror’s travel?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32meas3">
+  <h2 class="sthead"><span class="stno">32meas3</span>Each Shadow Is One Line of the Transform</h2>
+  <p data-pid="02e08d">Jean’s museum scans a block of stone with a fossil shell inside. The block turns on a table between an X-ray source and a row of detectors, and at each angle θ the row records a shadow p_θ(s): the total of the stone’s density along each straight path across, s being the path’s offset from the centre.</p>
+  <p data-pid="1dfa6d">The inside is a density μ(x, y) on the plane, and its transform takes two frequencies, one across and one up, in the same way as 32e’s takes one. Take the transform of one shadow along s, and the either-order rule of 30e turns it into the plane’s transform on one line.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one shadow, transformed">
+p_\theta(s) = \int \mu \text{ along the path at offset } s @@ the shadow
+\hat p_\theta(\rho) = \int p_\theta(s)\,e^{-2\pi i\rho s}\,ds @@ its transform (32e1)
+= \iint \mu(x, y)\,e^{-2\pi i\rho(x\cos\theta + y\sin\theta)}\,dx\,dy @@ either order (30e); s = x cos θ + y sin θ
+\htmlClass{new}{\hat p_\theta(\rho) = \hat\mu(\rho\cos\theta,\ \rho\sin\theta)} @@ one line through the centre
+  </pre>
+  <p data-pid="077adb">Each shadow fills the plane’s transform along one line through its centre, at the shadow’s own angle. Shadows from half a turn of angles fill every line, and undoing the transform in two variables (32e3) gives the inside. The angles fill the transform densely near the centre and sparsely near the rim, which is why the fine detail, far out, needs the most angles.</p>
+  <p data-pid="447cb5">Shadow-line technique: <b>the transform of a shadow, taken along the row, equals the two-variable transform of the inside along the line through the centre at the shadow’s angle; shadows over half a turn fill the transform, and undoing it rebuilds the inside.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·meas.3.1</span><span class="ph understand">understand</span>Why does the transform of one shadow give the transform of the inside along a single line, and what do shadows over half a turn give together?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32meas4">
+  <h2 class="sthead"><span class="stno">32meas4</span>How Many Shadows</h2>
+  <p data-pid="198a87">The block is 10 cm across, and Jean wants to see detail of 0.1 mm. Detail of size d needs the transform out to a radius of about 1/d. The block fits inside a circle of diameter D, so 32g1, with the parts of thing and transform swapped, says its transform is fixed by values 1/D apart; any wider gap misses something.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s block">
+m \text{ shadows} \to 2m \text{ spokes out to radius } \tfrac1d @@ each line has two halves
+\text{gap at the rim} = \tfrac{2\pi/d}{2m} = \tfrac{\pi}{md} @@ circumference over spokes
+\tfrac{\pi}{md} \le \tfrac1D \iff m \ge \tfrac{\pi D}{d} @@ samples suffice (32g1)
+\htmlClass{new}{m \ge \tfrac{\pi \times 100}{0.1} \approx 3140 \text{ shadows}} @@ D = 100 mm, d = 0.1 mm
+  </pre>
+  <p data-pid="5b4e75">With fewer shadows the rim of the transform is sampled too sparsely, and the rebuilt picture carries streaks that fan out from dense edges, worst far from the centre. Shrinking D, by scanning a smaller piece, or settling for coarser d brings the count down in proportion.</p>
+  <p data-pid="0e337e">Shadow-count technique: <b>to rebuild a thing of diameter D to detail d from shadows spread evenly over half a turn takes about m = πD/d shadows, so that the spokes they fill in the transform lie no more than 1/D apart at the radius 1/d; fewer shadows leave streaks.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·meas.4.1</span><span class="ph understand">understand</span>Why does the number of shadows needed grow with the size of the thing over the detail wanted, and where in the transform does the shortage first show?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32meas5">
+  <h2 class="sthead"><span class="stno">32meas5</span>Two Codes Whose Leftovers Cancel</h2>
+  <p data-pid="ee7ca3">Randy measures how a concert hall answers a click: its echo reply. A click loud enough to rise above the hall’s own murmur would overload the loudspeaker. So he plays a long code of loud ±1 steps instead, and matches the recording against the code, sliding the code along it and adding products: 32i1’s blend with the code reversed.</p>
+  <p data-pid="c5b19d">From here on, the <i>self-match</i> of a code a is the list r_a(k), the sum of a_j a_(j+k), for every shift k. Matching gives the hall’s reply blended with the self-match, so a self-match that is a single spike gives the reply cleanly. No single ±1 code longer than one step has one: its self-match at the largest shift is its first step times its last, never 0. A pair can.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a pair of four">
+a = (1, 1, 1, -1),\ \ b = (1, 1, -1, 1) @@ 
+r_a = (-1, 0, 1, 4, 1, 0, -1) @@ shifts −3 to 3
+r_b = (1, 0, -1, 4, -1, 0, 1) @@ 
+r_a + r_b = (0, 0, 0, 8, 0, 0, 0) @@ every leftover cancels
+\htmlClass{new}{(a \mid b),\ (a \mid -b):\ \text{a pair of eight}} @@ and so on, doubling
+  </pre>
+  <p data-pid="b2c33d">Write A(z) = Σ a_j z^j. The self-match is the coefficient list of A(z)A(1/z) (32i1), so a pair means A(z)A(1/z) + B(z)B(1/z) = 2N. Put a for A + z^N B and b for A − z^N B, and the cross terms cancel, giving 4N: the doubling works forever. On the circle |z| = 1 it says |A|² + |B|² = 2N at every frequency: between them the two codes hold every frequency evenly, as a click does. Randy plays a, records, matches with a; plays b, records, matches with b; and adds. The hall must stay still between the two.</p>
+  <p data-pid="de765a">Code-pair technique: <b>two ±1 codes of length N whose self-matches add to 2N at shift 0 and to 0 at every other shift measure a reply exactly: send each, match each recording with its own code, and add, giving 2N times the reply with no leftovers; pairs double in length by joining (a, b) and (a, −b).</b> Each code carries N times a click’s energy at the same loudness, which lifts the reply above the murmur.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·meas.5.1</span><span class="ph understand">understand</span>Why do two codes whose self-matches cancel off the centre give a clean reply when each is matched and the results are added, and how does a pair double in length?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32meas6">
+  <h2 class="sthead"><span class="stno">32meas6</span>How Often the Sea Passes a Height</h2>
+  <p data-pid="021264">Terry’s buoy records the sea’s height above its mean, many times a second. Its spread width is σ = 0.5 m, and the spread width of its rising and falling speed is σ′ = 0.35 m/s. How often does the surface rise through 1 m?</p>
+  <p data-pid="b97040">A rise through the level u happens in a short time δ when the height is just below u and climbing fast enough to cross: between u − y δ and u, with slope y > 0. The value and the slope of a steady signal are uncorrelated, since the average of x x′ is half the slope of the average of x², which is steady. For bell-shaped heights, that they are then independent is held in trust here.</p>
+  <pre class="lines" data-k="ember" data-label="this page: rises through a level">
+\text{rate} = \int_0^\infty y\, p(u)\, q(y)\,dy @@ chance in δ, over δ; 30m1
+\int_0^\infty y\, q(y)\,dy = \tfrac{\sigma\prime}{\sqrt{2\pi}} @@ half a bell, weighted by y
+\text{rate} = \tfrac{1}{2\pi}\tfrac{\sigma\prime}{\sigma}\, e^{-u^2/(2\sigma^2)} @@ p(u) a bell of width σ
+u = 0:\ \tfrac{0.35}{2\pi \times 0.5} = 0.111 \text{ a second} @@ a rise every 9 s
+\htmlClass{new}{u = 1:\ 0.111\,e^{-2} = 0.015 \text{ a second}} @@ once in about 66 s
+  </pre>
+  <p data-pid="8a210c">The spreads come from the sea’s spectrum S(ξ): σ² is its total, and σ′² is the total of (2πξ)² S(ξ), since a slope multiplies each frequency by 2πiξ (32f1) and energy is kept (32e4). So the rate of rises through the mean is the root of the average of ξ² weighted by the spectrum: a single tone of frequency f rises through its mean f times a second, as it must.</p>
+  <p data-pid="fb03b2">Level-crossing technique: <b>a steady bell-shaped signal of spread width σ whose slope has spread width σ′ rises through the level u on average (1/2π)(σ′/σ) e^(−u²/2σ²) times a unit of time; σ² and σ′² are the totals of its spectrum and of (2πξ)² times its spectrum, so the rate is read from the spectrum alone.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·meas.6.1</span><span class="ph understand">understand</span>Why does the rate of rises through a level depend on the spread of the slope as well as of the value, and how are both spreads read from the spectrum?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32meas7">
+  <h2 class="sthead"><span class="stno">32meas7</span>Moves to Watch Out For</h2>
+  <p data-pid="aa1123">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a longer scan reads higher wave counts}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a longer scan reads finer; closer readings read higher (32meas2)
+\text{one shadow fills the whole transform}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; one shadow fills one line through the centre (32meas3)
+\text{half the detail size, same shadows}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; m ≈ πD/d: halving d doubles the shadows (32meas4)
+\text{one good } \pm 1 \text{ code has no leftovers}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; single codes leave leftovers; a pair cancels them when added (32meas5)
+\text{the hall changed between the codes; add anyway}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the leftovers cancel only for the same reply (32meas5)
+\text{crossing rate from the height’s spread alone}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the slope’s spread σ′ sets it too (32meas6)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·meas.7.1</span><span class="ph understand">understand</span>Which move above confuses how finely a record resolves with how high a frequency it reads, and which part of the record sets each?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">32·meas.8.1</span><span class="tagq">do</span>Choose a travel and a reference wavelength for a mirror-scan instrument, and find the finest separation it reads, the highest wave count it reads truly, and how many readings a scan takes.</div>
+  <div class="chq"><span class="chid">32·meas.8.2</span><span class="tagq">make</span>Make a longer pair of codes by doubling a short pair, write out both self-matches, and check that they cancel at every shift but the centre.</div>
+  <div class="chq"><span class="chid">32·meas.8.3</span><span class="tagq">converse</span>Each shadow gives one line of the transform. Decide whether two different insides can give the same shadows at a finite number of angles, and say what that means for the shadow count.</div>
+  <div class="chq"><span class="chid">32·meas.8.4</span><span class="tagq">edge</span>Say what the level-crossing rate gives for a signal whose spectrum falls so slowly that the total of the frequency squared times the spectrum is endless, and what a real recorder would count instead.</div>
+  <div class="chq"><span class="chid">32·meas.8.5</span><span class="tagq">open</span>Pairs of codes that cancel are known to exist for some lengths and not for others, and for many lengths nobody knows. Choose a length that is not a power of two and say how you would search for a pair or show there is none.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r32math.html">← 32·math · what can frequencies prove about shapes?</a><a href="r32nav2.html">32·nav2 · how tall will the waves be? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="a9a141">The mirror-scan instrument is <b>Fourier-transform spectroscopy</b>, in the infrared <b>FTIR</b>; its record is an <b>interferogram</b>, the two-arm device a <b>Michelson interferometer</b>, the path difference the <b>optical path difference</b> and the wave count the <b>wavenumber</b>, in cm⁻¹. Measuring every wave count all the time is the <b>multiplex</b> or <b>Fellgett advantage</b>; the wide light path the <b>Jacquinot</b> or <b>throughput advantage</b>; the laser-timed readings the <b>Connes advantage</b>; and fading the far end <b>apodization</b>. Recording shadows from many angles is <b>tomography</b>, X-ray tomography of things <b>industrial computed tomography</b>, the set of shadows the <b>Radon transform</b> and its picture a <b>sinogram</b>; the shadow-line technique is the <b>projection-slice</b> result, also called the <b>Fourier slice</b> result, and the shadow count the <b>Crowther criterion</b>. The self-match is the <b>aperiodic autocorrelation</b>, matching a recording with its code a <b>matched filter</b>, the echo reply the <b>impulse response</b>, and two codes that cancel <b>complementary sequences</b> or <b>Golay pairs</b>. The level-crossing technique is <b>Rice’s formula</b>, or the <b>Kac-Rice formula</b>; σ² and σ′²/(2π)² are the <b>spectral moments</b> m₀ and m₂, and 2πσ/σ′ is the <b>zero up-crossing period</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="a7276c">Albert Michelson built his interferometer in 1881, and Lord Rayleigh saw in 1892 that its band record and the spectrum are transforms of each other. Peter Fellgett described the multiplex gain about 1949 to 1951, Pierre Jacquinot the throughput gain in 1954, and Janine and Pierre Connes built high-resolution instruments in the 1960s; the fast transform of 1965 made the method practical. Johann Radon solved the problem of rebuilding a function from its line totals in 1917. Ronald Bracewell used the slice result in radio astronomy in 1956. Anthony Crowther, David DeRosier and Aaron Klug gave the shadow count in 1970, rebuilding tiny particles from electron microscope pictures. Marcel Golay introduced complementary codes in 1949 for a spectrometer with many slits, and studied them in full in 1961. Stephen Rice gave the level-crossing formula in 1944 and 1945, and Mark Kac had counted the crossings of random polynomials in 1943; Michael Longuet-Higgins applied such statistics to sea waves in 1952.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

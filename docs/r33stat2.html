@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>33·stat2 · Does Today Remember Yesterday?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r33phys9.html">← 33·phys9 which waves fit in a box or a pipe?</a><a href="r33stat3.html">next: 33·stat3 how many hits are just luck when you test thousands? →</a></p>
+  <div class="tags"><span class="tag vcls">time series</span><span class="tag stat">33·stat2 · statistics</span></div>
+  <h1>Does Today Remember Yesterday?</h1>
+  <p data-pid="8c74f4">Does today remember yesterday? 32stat2 built the memory model, in which each reading keeps a share φ of the one before plus a fresh shock, read φ from the correlation one step apart, and forecast with it. 32elec87 found the best weights for guessing a reading from the several before, order by order. This page fits series that remember several steps back and remember past shocks, differences a series that wanders, tests whether a fit’s misses remember and whether a series has a home to return to, ties two wanderers together, asks whether one series helps forecast another, measures a shift at a known date, lets the spread itself remember, splits a record into trend, cycle and season, and tests a calendar pattern after trying many.</p>
+  <p class="gesture" data-pid="f3e417">Read the memory from two lists: how a reading correlates with each one before, and what each further step back adds once the nearer ones are known. Where one list stops and the other fades, the shape of the memory shows. Before trusting a fit, check that its misses have forgotten each other. Before trusting a slope between two series, check that each has a home, or that they share one.</p>
+</header>
+
+<section class="class step" data-step="33stat21">
+  <h2 class="sthead"><span class="stno">33stat21</span>Shocks That Linger, and the Two Lists</h2>
+  <p data-pid="514530">Terry reads how far a tank’s level is from its usual each morning. Each day’s departure is that day’s fresh shock plus half of yesterday’s shock, since a spill takes two days to clear: x_t = e_t + 0.5 e_{t−1}. Days two apart share no shock at all.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the tank, θ = 0.5">
+\text{spread} = \sigma^2(1 + \theta^2) = 1.25\,\sigma^2 @@ 
+\text{co-spread one apart} = \theta\,\sigma^2 @@ one shared shock
+\text{correlation}: \tfrac{\theta}{1 + \theta^2} = 0.4,\ \ \text{then } 0,\ 0,\ \ldots @@ stops after one
+\htmlClass{new}{\text{partial at two}: \tfrac{0 - 0.4^2}{1 - 0.4^2} \approx -0.19} @@ 32elec87’s share k
+  </pre>
+  <p data-pid="b2b06c">From here on, the <i>partial list</i> is the list of shares k of 32elec87: what a reading s steps back adds to the guess once the nearer ones are in. 32stat2’s memory model is the mirror: its correlations φ, φ², φ³ fade, and its partial list stops after one.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>the model</th><th>correlation list</th><th>partial list</th></tr>
+    <tr><th>p readings back</th><td>fades</td><td>stops after p</td></tr>
+    <tr><th>q shocks back</th><td>stops after q</td><td>fades</td></tr>
+    <tr><th>both</th><td>fades</td><td>fades</td></tr>
+  </table></div>
+  <p data-pid="613fb9">Two-list technique: <b>a series that keeps q past shocks has correlations that stop after q steps and a partial list that fades; one that keeps p past readings has a partial list that stops after p and correlations that fade; so the two lists, each read against bars of about 2/√n (30econ3), suggest the orders p and q, and a mixed model is chosen when both fade.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·stat2.1.1</span><span class="ph understand">understand</span>How do the correlation list and the partial list of a series tell a memory of past readings from a memory of past shocks?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33stat22">
+  <h2 class="sthead"><span class="stno">33stat22</span>A Series That Wanders, and Its Differences</h2>
+  <p data-pid="29c52e">Jean’s record of a lake’s level, month by month, keeps a share of last month’s level and of the month before: x_t = 1.2x_{t−1} − 0.5x_{t−2} + e_t. Is it steady, returning to its usual level, or does it run off? Write the memory as a polynomial in a step back z and find its roots (rung 25).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the lake">
+1 - 1.2z + 0.5z^2 = 0 @@ 
+z = 1.2 \pm 0.748\,i,\ \ |z| = \sqrt{2} \approx 1.41 @@ both outside the circle
+\htmlClass{new}{\text{steady, its correlations swinging and fading}} @@ complex roots: a cycle
+  </pre>
+  <p data-pid="fdd446">All roots outside the unit circle means steady. A root on the circle at z = 1 means a part that never forgets: 30econ1’s drifting walk is x_t = x_{t−1} + e_t, with 1 − z = 0 at z = 1, and its correlations fade so slowly that the list looks flat. Differencing, y_t = x_t − x_{t−1}, removes that root; if the differences are steady, model them, and sum the forecasts back up.</p>
+  <pre class="lines" data-k="ember" data-label="a walk that wanders, forecast h steps ahead">
+x_t = x_{t-1} + e_t + \theta e_{t-1} @@ differences keep one shock
+\hat x_{t+h} = \hat x_{t+1} \ \text{for every } h > 1 @@ no home to return to
+\htmlClass{new}{\text{band width grows like } \sqrt{h}} @@ never settles (30econ1)
+  </pre>
+  <p data-pid="4fe5dd">From here on, the <i>fit-and-check loop</i> is: difference until steady, read the two lists, fit the fewest weights that serve, check that the misses remember nothing (footing 3), and go round again if they do. Many weights flatter (31stat2).</p>
+  <p data-pid="167f98">Difference technique: <b>a series whose memory polynomial has all its roots outside the unit circle is steady; a root at z = 1 makes it wander, with correlations that fade very slowly, and differencing removes it; fit a mixed memory model to the differences, sum its forecasts back up, and expect the band to widen like √h instead of settling.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·stat2.2.1</span><span class="ph understand">understand</span>How do the roots of a series’ memory polynomial show whether it returns home, and what does differencing do to one that wanders?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33stat23">
+  <h2 class="sthead"><span class="stno">33stat23</span>Do the Misses Remember?</h2>
+  <p data-pid="70c77c">Claire fits a line to 100 weeks of a shop’s sales and keeps the misses. If they remember each other, her error bars are too narrow (32stat24). 30econ3 judged one lag product against a width of 1/√n. Two tests look further.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s misses, r₁ = 0.30, r₂ = 0.10, r₃ = −0.05">
+d = \tfrac{\sum (e_t - e_{t-1})^2}{\sum e_t^2} \approx 2(1 - r_1) = 1.40 @@ neighbour-gap ratio
+Q = n(n + 2)\textstyle\sum_{k=1}^{h} \tfrac{r_k^2}{n - k} @@ several lags at once
+= 100 \times 102\,\big(\tfrac{0.09}{99} + \tfrac{0.01}{98} + \tfrac{0.0025}{97}\big) \approx 10.6 @@ h = 3
+\htmlClass{new}{10.6 > 7.81} @@ the 5% line for 3 directions
+  </pre>
+  <p data-pid="a7e554">Misses that forget give d near 2; d well below 2 means neighbours alike, well above 2 means they swing. Its table has a lower and an upper line, and between them it cannot decide. Q, in which each lag’s squared correlation counts once, is judged against squares of bells summed, with one direction for each lag, less one for each memory weight fitted.</p>
+  <p data-pid="a4f431">Remembering-miss tests: <b>the neighbour-gap ratio d = Σ(e_t − e_{t−1})²/Σe_t² is about 2(1 − r₁), near 2 for misses that forget; the gathered count Q = n(n + 2)Σ r_k²/(n − k) over h lags is judged against the table of summed squared bells with h directions, less the memory weights fitted; a large Q says the fit has left memory in its misses.</b> d is not to be trusted when a past value of the series is itself a column.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·stat2.3.1</span><span class="ph understand">understand</span>What do the neighbour-gap ratio and the gathered count measure in a fit’s misses, and why does one need more than one lag?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33stat24">
+  <h2 class="sthead"><span class="stno">33stat24</span>Wandering Without a Home</h2>
+  <p data-pid="b51fe0">Mike has 200 months of a town’s house price index, its log taken. Does it return to a path, or wander? He fits the change on last month’s level: if the level remembers fully, the change does not depend on it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s index">
+\Delta x_t = c + \gamma\,x_{t-1} + e_t @@ γ = φ − 1
+\hat\gamma = -0.040,\ \ \text{width } 0.016,\ \ t = -2.5 @@ 
+\text{bell line, one side}: -1.645 @@ passes
+\htmlClass{new}{\text{line for a wanderer}: -2.86} @@ fails: cannot tell
+  </pre>
+  <p data-pid="c4d67f">If γ = 0 the level is 33c1’s wandering path, and its spread grows with time. So the sums in the fitted γ do not settle into a bell: the ratio leans to the left, and its 5% line is −2.86 with a constant, −3.41 with a straight trend as well. Adding a few past changes as columns soaks up any short memory first.</p>
+  <p data-pid="1d54c9">Wanderer test: <b>to test whether a series has a home, fit its change on its last level, with a constant and past changes as needed, and compare the ratio of γ to its width with the lines for a wandering series, about −2.86 at 5% with a constant, not the bell’s; a ratio above the line cannot be told from wandering, so difference before fitting.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·stat2.4.1</span><span class="ph understand">understand</span>Why can the usual bell lines not judge whether a series wanders, and what does a test of wandering compare?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33stat25">
+  <h2 class="sthead"><span class="stno">33stat25</span>An Effect That Dies Away</h2>
+  <p data-pid="29fb0e">Evita’s café spends on handbills each week. A week’s handbills lift that week’s sales, and less each later week, by a share λ more each time. She cannot fit a column for every past week, so she subtracts λ times last week’s equation.</p>
+  <pre class="lines" data-k="ember" data-label="from many columns to two">
+y_t = a + b\,(x_t + \lambda x_{t-1} + \lambda^2 x_{t-2} + \cdots) + u_t @@ 
+y_t - \lambda y_{t-1} = a(1 - \lambda) + b\,x_t + u_t - \lambda u_{t-1} @@ 
+\htmlClass{new}{y_t = a(1 - \lambda) + b\,x_t + \lambda\,y_{t-1} + v_t} @@ one handbill column, one lag
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s fit, b = 0.6, λ = 0.7">
+\text{this week}: 0.6 @@ short run
+\text{all weeks}: \tfrac{0.6}{1 - 0.7} = 2.0 @@ the endless ratio sum (15i)
+\htmlClass{new}{\text{average delay}: \tfrac{0.7}{0.3} \approx 2.3 \text{ weeks}} @@ 
+  </pre>
+  <p data-pid="78af03">The same two-column form comes from slow catching up: if each week sales close a share δ of the gap to where the handbills would put them, then λ = 1 − δ. The misses v_t carry u_{t−1}, and last week’s sales hold it too, so plain least squares leans (31elec5); a lever that moves last week’s sales but not this week’s miss mends it (31stat98).</p>
+  <p data-pid="596c2a">Dying-effect technique: <b>an input whose effect fades by a share λ each step is fitted with the input and the output’s own last value as columns; the input’s weight b is the effect now, b/(1 − λ) the effect in total, and λ/(1 − λ) the average delay; the misses then remember, so check them and mend the lean.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·stat2.5.1</span><span class="ph understand">understand</span>How does an effect that fades by a fixed share each step reduce to a fit with two columns, and how are its short and long effects read?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33stat26">
+  <h2 class="sthead"><span class="stno">33stat26</span>Two Wanderers on One Leash</h2>
+  <p data-pid="f30f01">Randy has the weekly price of wheat at two market towns. Each wanders, with no home. But when the gap between them grows, traders carry grain from the cheap town to the dear one, so the gap itself returns. Two wanderers fitted on each other can show a strong slope by luck alone; a gap that returns says the slope is real.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two towns, in logs">
+y_t = c\,x_t + g_t,\ \ \hat c = 1.0 @@ fit one on the other
+\text{wanderer test on } g_t:\ t = -4.1 @@ 
+\htmlClass{new}{-4.1 < -3.34} @@ the line for two series: the gap returns
+  </pre>
+  <p data-pid="ee111d">The test on the gap needs a stricter line than footing 4’s, since the slope was chosen to make the gap look steady. Once the gap returns, each week’s change can be fitted on the other’s change and on last week’s gap, and the gap’s weight says how fast it closes.</p>
+  <pre class="lines" data-k="ember" data-label="the leash in a fit">
+\Delta y_t = b\,\Delta x_t - \alpha\,(y_{t-1} - c\,x_{t-1}) + e_t @@ 
+\alpha = 0.2:\ 0.8^n = \tfrac12 \text{ at } n \approx 3.1 @@ weeks to halve a gap
+\htmlClass{new}{\text{short run } b,\ \text{long run } c,\ \text{pull back } \alpha} @@ 
+  </pre>
+  <p data-pid="b78e38">Leash technique: <b>two wandering series are tied when some mix of them, found by fitting one on the other, has a home, judged by the wanderer test with its stricter line; then each change is fitted on the other’s change and on the last gap, whose weight α is the share of a gap closed each step; without such a tie, a fitted slope between wanderers proves nothing.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·stat2.6.1</span><span class="ph understand">understand</span>Why does a strong fitted slope between two wandering series prove nothing by itself, and what makes the link real?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33stat27">
+  <h2 class="sthead"><span class="stno">33stat27</span>Does One Series Help Forecast Another?</h2>
+  <p data-pid="6d01bb">Sarah has 120 months of rain and of a river’s flow, each made steady. Does last month’s rain help forecast this month’s flow, beyond what the flow’s own past gives? She fits the flow on two of its own lags, then adds two lags of rain, and compares the fall in the total squared miss, as 31stat94 tested added columns.</p>
+  <pre class="lines" data-k="ember" data-label="this page: rain then flow, and flow then rain">
+\text{flow}: S_0 = 80,\ S_1 = 60;\ \ F = \tfrac{20/2}{60/115} \approx 19 @@ helps
+\text{rain}: S_0 = 50,\ S_1 = 49.5;\ \ F = \tfrac{0.25}{49.5/115} \approx 0.6 @@ does not
+\htmlClass{new}{\text{5\% line for 2 and 115 directions}: 3.07} @@ one way only
+  </pre>
+  <p data-pid="f3fd6b">Fitting each series on the lags of all, at once, is a joint memory model, with linked misses (31stat77). For bell-shaped series the test is 32stat38’s passed information in another form: half the log of S₀/S₁ per reading. Both say only that the past of one helps forecast the other; a third series driving both, or a lag too short, can fool either.</p>
+  <p data-pid="b238bb">Forecast-help technique: <b>to ask whether one steady series helps forecast another, fit the second on its own lags, then add the first’s lags, and judge the fall in the total squared miss per added column against the rest by the table of F; help one way and not the other says which leads, not what causes what.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·stat2.7.1</span><span class="ph understand">understand</span>What does it mean for one series to help forecast another, and why is that not the same as causing it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33stat28">
+  <h2 class="sthead"><span class="stno">33stat28</span>A Shift at a Known Date</h2>
+  <p data-pid="19a8db">Claire’s library opened two more hours a day at week 53, named in advance. She has weekly loans for 52 weeks before and 52 after, and wants the change it made. Before, loans rose slowly; a jump or a new slope after week 53 is the change.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one fit for the whole record">
+y_t = b_0 + b_1 t + b_2 D_t + b_3(t - 53)D_t + e_t @@ D = 1 from week 53
+\hat b_2 = 40,\ \ \hat b_3 = 0.3 @@ a jump, and a steeper climb
+\htmlClass{new}{\text{effect 26 weeks on}: 40 + 0.3 \times 26 \approx 48} @@ loans a week
+  </pre>
+  <p data-pid="9c1951">This is 31stat96’s break at a named point, written with a jump column and a slope column. Weekly misses remember, so straighten them (31stat76) or the bars come out too narrow. Anything else that changed at week 53 is mixed in; a second library left unchanged, fitted alongside, guards against that, as in 31econ31.</p>
+  <p data-pid="79b0c7">Known-date technique: <b>to measure a change at a date named in advance, fit the record with a level and a slope, plus a jump column and a slope-change column that start at the date; their weights give the step and the new trend, judged with misses straightened for memory, and an unchanged series fitted alongside guards against other changes at the same date.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·stat2.8.1</span><span class="ph understand">understand</span>How is a change at a known date measured from one long record, and what else could produce the same shift?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33stat29">
+  <h2 class="sthead"><span class="stno">33stat29</span>Quiet and Wild Stretches</h2>
+  <p data-pid="c26463">Joy studies the daily changes of a share index. 30econ2 showed the changes cannot be forecast from the past, and their correlations are near 0. Yet big days come in clusters: after a wild day, the next is likelier to be wild. The sizes remember, though the signs do not. So she lets today’s spread depend on yesterday’s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: spread in % squared, ω = 0.02, α = 0.08, β = 0.90">
+\sigma_t^2 = \omega + \alpha\,e_{t-1}^2 + \beta\,\sigma_{t-1}^2 @@ 
+\text{long run}: \tfrac{\omega}{1 - \alpha - \beta} = 1 @@ a width of 1%
+\text{after a } 4\% \text{ day}: 0.02 + 0.08 \times 16 + 0.9 = 2.2 @@ width about 1.5%
+\htmlClass{new}{\text{back halfway in } n:\ 0.98^n = \tfrac12,\ n \approx 34 \text{ days}} @@ α + β = 0.98
+  </pre>
+  <p data-pid="fb29dd">Even with bell-shaped shocks, a mix of quiet and wild stretches has fatter tails than a bell (30econ5). With only the α term, the fourth-power measure is 3(1 − α²)/(1 − 3α²), against the bell’s 3: for α = 0.5 it is 9. Footing 3’s gathered count, run on the squared misses, tests for such memory.</p>
+  <p data-pid="c0be88">Spread-memory technique: <b>when changes forget their signs but remember their sizes, let today’s spread be ω + α times yesterday’s squared shock + β times yesterday’s spread; the long-run spread is ω/(1 − α − β), a shock’s effect fades by α + β a day, and the clustering makes fat tails from bell shocks; test for it by the gathered count on squared misses.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·stat2.9.1</span><span class="ph understand">understand</span>How can a series whose changes cannot be forecast still have a spread that can, and why does that fatten its tails?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33stat210">
+  <h2 class="sthead"><span class="stno">33stat210</span>Trend, Cycle and Season</h2>
+  <p data-pid="e478d8">Terry has a region’s output, quarter by quarter, for twenty years. Each first quarter is low and each third quarter high, whatever the year. To see the cycle he first takes the season out, then the trend.</p>
+  <pre class="lines" data-k="ember" data-label="taking the season out">
+\tfrac18 x_{t-2} + \tfrac14(x_{t-1} + x_t + x_{t+1}) + \tfrac18 x_{t+2} @@ a centred year’s average (32i)
+\text{departures averaged by quarter}: -3,\ +1,\ +4,\ -2 @@ made to sum to 0
+\htmlClass{new}{\text{adjusted} = \text{output} - \text{its quarter’s figure}} @@ 
+  </pre>
+  <p data-pid="f0130b">Then 31stat88’s bending charge finds the trend of the adjusted record, with λ = 1600 the usual dial for quarters. The cycle is what is left, and its share of the trend is the output’s gap: above 0 the region runs hotter than its trend, below 0 cooler.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the latest quarter">
+\text{adjusted } 102.0,\ \ \text{trend } 100.5 @@ 
+\htmlClass{new}{\text{gap} = \tfrac{102.0 - 100.5}{100.5} \approx +1.5\%} @@ 
+  </pre>
+  <p data-pid="8184cf">Near the end of the record the trend has no readings after it, so it leans toward the latest ones, and the gap is revised as new quarters come. Season, trend and cycle are each a choice of filter, not a measured thing.</p>
+  <p data-pid="f83e9c">Split technique: <b>take out a season by averaging each season’s departures from a centred year’s average, made to sum to 0, and subtracting them; then smooth the adjusted record with a charge on bending for its trend; what is left is the cycle, and its share of the trend is the gap; near the end every split is provisional.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·stat2.10.1</span><span class="ph understand">understand</span>How is a record split into season, trend and cycle, and why is the latest part of the split the least sure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33stat211">
+  <h2 class="sthead"><span class="stno">33stat211</span>A Calendar Pattern After Many Tries</h2>
+  <p data-pid="a32cd5">Mike splits twenty years of daily index changes by weekday. Mondays average −0.05% and the other days +0.05%, with a daily width near 1%. About a thousand Mondays give the gap a width of about 0.035%, so it is about 2.8 widths, a chance p near 0.005.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one label, then many">
+\sqrt{\tfrac{1^2}{1000} + \tfrac{1^2}{4000}} \approx 0.035 @@ width of the gap (30g)
+\tfrac{0.10}{0.035} \approx 2.8:\ p \approx 0.005 @@ 
+\text{labels tried: weekdays, months, turns of month, } \ldots \approx 40 @@ 
+\htmlClass{new}{\text{divided bar}: \tfrac{0.05}{40} = 0.00125 < 0.005} @@ fails (33stat2)
+  </pre>
+  <p data-pid="f0486c">Each way of splitting the calendar is one try, and 30econ4 found that many tries make winners. So count every label looked at, not only the one reported, and apply 33stat2’s divided bar or 33stat3’s step-up rule. Then hold back later years untouched (31stat3): a real pattern holds there, and a lucky one fades.</p>
+  <p data-pid="53c51c">Calendar technique: <b>to test a calendar pattern, split the record by the label, compare the group averages against the width of their gap, then raise the bar for every label tried, by dividing it or by the step-up rule, and check the survivor on years held back; a pattern found by searching and not so checked is most likely luck.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·stat2.11.1</span><span class="ph understand">understand</span>Why must a calendar pattern found in a long record be judged against every label tried, and how is it checked afterwards?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33stat212">
+  <h2 class="sthead"><span class="stno">33stat212</span>Moves to Watch Out For</h2>
+  <p data-pid="a46142">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{correlations stop after one lag, so one reading back}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a stop in the correlations means one shock back; a reading back stops the partial list (33stat21)
+\text{d near 2 with last value as a column, so no memory}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; d misleads when a past value is a column; use the gathered count (33stat23)
+\text{ratio below the bell’s line, so it returns home}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a wanderer’s ratio leans left; judge by its own line (33stat24)
+\text{two wanderers with a steep fitted slope, so linked}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; wanderers show slopes by luck; test the gap first (33stat26)
+\text{its past helps forecast, so it is the cause}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; helping forecast says which leads, not what causes (33stat27)
+\text{one label passes at } 0.005,\ \text{so a real pattern}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; count every label tried before judging (33stat211)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·stat2.12.1</span><span class="ph understand">understand</span>Which move above reads a slope between two series as a link without first asking whether each has a home, and what test comes first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">33·stat2.13.1</span><span class="tagq">do</span>Choose a memory model with one reading back and one shock back, work out its first few correlations and partial shares, and say which list stops and which fades.</div>
+  <div class="chq"><span class="chid">33·stat2.13.2</span><span class="tagq">make</span>Make up two wandering series that share a gap that returns, write the fit for their changes with the gap as a column, and read off how fast a gap halves.</div>
+  <div class="chq"><span class="chid">33·stat2.13.3</span><span class="tagq">converse</span>A series whose memory polynomial has a root at one wanders. Decide whether a series whose correlations fade very slowly must have such a root, and give a reason.</div>
+  <div class="chq"><span class="chid">33·stat2.13.4</span><span class="tagq">edge</span>Say what the spread-memory model gives as the two weights on yesterday add up toward one, and what happens to the long-run spread and to the fading of a shock.</div>
+  <div class="chq"><span class="chid">33·stat2.13.5</span><span class="tagq">open</span>A calendar pattern that is published may fade as people act on it. Say how you would tell a pattern that faded because it was found from one that was luck all along, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r33phys9.html">← 33·phys9 · which waves fit in a box or a pipe?</a><a href="r33stat3.html">33·stat3 · how many hits are just luck when you test thousands? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="795292">A memory of past shocks is a <b>moving-average</b> model, MA(q); of past readings an <b>autoregressive</b> model, AR(p); both, <b>ARMA(p, q)</b>; and with differencing d times, <b>ARIMA(p, d, q)</b>. The correlation list is the <b>autocorrelation function</b> drawn as a <b>correlogram</b>, the partial list the <b>partial autocorrelation function</b>, the grid of 32elec87 the <b>Yule-Walker equations</b>, the fit-and-check loop the <b>Box-Jenkins method</b>, a root on the circle a <b>unit root</b>, and the steady case <b>stationary</b>. The neighbour-gap ratio is the <b>Durbin-Watson statistic</b>, the gathered count the <b>Ljung-Box test</b> (with the plainer <b>Box-Pierce test</b>), and the wanderer test the <b>Dickey-Fuller test</b>, with past changes added the <b>augmented Dickey-Fuller test</b>. The dying effect is a <b>distributed lag</b> model in the <b>Koyck</b> form, the slow catching up <b>partial adjustment</b>, and two fitted wanderers with no tie a <b>spurious regression</b>. Wanderers on a leash are <b>cointegrated</b>, tested by the <b>Engle-Granger two-step method</b>, and the leash fit is an <b>error-correction model</b>. Help in forecasting is <b>Granger causality</b>, the joint model a <b>vector autoregression</b> (VAR). The known-date fit is an <b>interrupted time series</b> analysed by <b>segmented regression</b>. The spread that remembers is <b>ARCH</b>, and with its own lag <b>GARCH(1,1)</b>, the clustering <b>volatility clustering</b>, the fourth-power measure <b>kurtosis</b>. Taking out the season is <b>seasonal adjustment</b>, done in offices by <b>X-13ARIMA-SEATS</b>, the centred year’s average a <b>2×4 moving average</b>, the bending charge the <b>Hodrick-Prescott filter</b>, and the gap the <b>output gap</b>. A Monday low is the <b>weekend effect</b> and such patterns <b>calendar effects</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="fdb99d">George Udny Yule fitted a memory of past readings to sunspot numbers in 1927, and Gilbert Walker extended it in 1931. Eugen Slutsky showed in 1927 that sums of past shocks make cycles. Herman Wold joined the two in 1938, and George Box and Gwilym Jenkins set out the fit-and-check loop in their 1970 book. James Durbin and Geoffrey Watson published their ratio in 1950 and 1951; Greta Ljung and George Box their count in 1978. David Dickey and Wayne Fuller published their test in 1979. Leendert Koyck wrote on dying effects in 1954. Clive Granger set out forecast help in 1969, and Christopher Sims argued for joint models in 1980. Robert Engle and Clive Granger set out leashed wanderers in 1987, and Engle the spread that remembers in 1982; they shared the economics Nobel prize in 2003. Tim Bollerslev added the spread’s own lag in 1986. Robert Hodrick and Edward Prescott circulated their filter in 1980. Frank Cross reported Monday lows in 1973.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

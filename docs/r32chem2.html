@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>32·chem2 · How Does a Computer Build and Fit a Molecule?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r32bio2.html">← 32·bio2 how do you pull a signal out of wiggles?</a><a href="r32chem3.html">next: 32·chem3 how do you read a crystal from its x-ray pattern? →</a></p>
+  <div class="tags"><span class="tag vcls">atoms and bonds</span><span class="tag chem">32·chem2 · chemistry</span></div>
+  <h1>How Does a Computer Build and Fit a Molecule?</h1>
+  <p data-pid="44730d">How does a computer build and fit a molecule? 14chem found a bond’s energy curve and its spring at the bottom, and 21chem5 priced each clash and bend of a molecule by hand. A computer goes further: it builds the molecule atom by atom from lengths and angles, adds up an energy for any shape, walks downhill to the best shape and up to the pass between two, reads how the molecule shakes, and lays one shape on another. This page does each of those, then wobbles a whole folded chain on springs, scores how well two folds agree, measures the surface water can touch, prices an ion’s move into water, and slides a guest into a ring-shaped host for every shift at once. It uses 27o’s turns, 28q’s downhill walk, 28n’s hug of degree 2, 31d3’s square axes, 31bio3’s best turn, 21o’s sphere, 15’s integrals and 32k’s fast transform.</p>
+  <p class="gesture" data-pid="715f18">Write the energy of a molecule as a sum of simple terms, each a spring, a bend, a twist or a pair. The shape is where the sum is lowest, the pass where it is lowest along the way over, the shaking its curvature there. And to compare or join two shapes, turn and slide one over the other and score the overlap, choosing the score so that one bad part cannot hide the good.</p>
+</header>
+
+<section class="class step" data-step="32chem21">
+  <h2 class="sthead"><span class="stno">32chem21</span>A Molecule From Lengths, Angles and Twists</h2>
+  <p data-pid="783dd0">Joy builds hydrogen peroxide, H-O-O-H, for a computer. She does not type twelve coordinates. She writes one line per atom: the first oxygen; the second, 1.475 Å from the first; a hydrogen 0.950 Å from the first oxygen at 94.8° to the second; and the last hydrogen 0.950 Å from the second oxygen, at 94.8° to the first, twisted 111.5° from the other hydrogen about the O-O bond. From here on, that list is a <i>build list</i>.</p>
+  <p data-pid="636215">Each new atom D is placed from three already placed, C, B and A: its length d from C, its angle θ at C to B, and its twist φ about the bond B-C away from A. Joy sets up a frame at C with 27k3’s cross product and goes out along it (27o3).</p>
+  <pre class="lines" data-k="ember" data-label="placing D from C, B and A">
+\hat b = \tfrac{C - B}{|C - B|},\ \ \hat n = \tfrac{(B - A)\times\hat b}{|(B - A)\times\hat b|},\ \ \hat m = \hat n\times\hat b @@ a frame at C
+D = C + d\,(-\cos\theta\,\hat b + \sin\theta\cos\varphi\,\hat m + \sin\theta\sin\varphi\,\hat n) @@ 
+O_1 = (0, 0, 0),\ O_2 = (0, 0, 1.475) @@ the first two lie on an axis
+H_3 = 0.95\,(\sin 94.8^\circ, 0, \cos 94.8^\circ) = (0.947, 0, -0.080) @@ the third in a plane
+\htmlClass{new}{H_4 = (-0.347,\ 0.881,\ 1.555)} @@ twisted 111.5° from H₃
+  </pre>
+  <p data-pid="5f4d48">A build list keeps the chemist’s numbers: a twist about one bond is one entry, where in coordinates it moves many atoms at once. And it ignores where the molecule sits and how it is turned, which do not change its energy.</p>
+  <p data-pid="24481f">Build-list technique: <b>describe a molecule by one line per atom, giving a length to an atom already placed, an angle to a second and a twist about their bond from a third; place each new atom from those three by a frame of unit vectors built with cross products, D = C + d(−cos θ b̂ + sin θ cos φ m̂ + sin θ sin φ n̂); the first three atoms fix the axis and plane.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·chem2.1.1</span><span class="ph understand">understand</span>How is each new atom placed from a length, an angle and a twist, and why does a build list ignore where the molecule sits and how it is turned?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32chem22">
+  <h2 class="sthead"><span class="stno">32chem22</span>An Energy Added Up From Springs, Bends, Twists and Pairs</h2>
+  <p data-pid="d988d8">Evita wants to know how much of butane sits with its two end groups opposite and how much with them at 60°. She writes its energy as a sum of four kinds of term: a spring for every bond (14chem4), a bend for every angle, a twist for every chain of four atoms, and for every pair of atoms more than three bonds apart a twelve-six curve (14chem2) plus the pull or push of their charges (7phys).</p>
+  <pre class="lines" data-k="ember" data-label="one energy for any shape">
+E = \textstyle\sum \tfrac12 k_b(r - r_0)^2 + \sum \tfrac12 k_\theta(\theta - \theta_0)^2 @@ springs and bends
+\ \ + \textstyle\sum \tfrac{V_n}{2}\big(1 + \cos n\varphi\big) @@ twists
+\ \ + \textstyle\sum 4\epsilon\big((\tfrac{\sigma}{r})^{12} - (\tfrac{\sigma}{r})^{6}\big) + \sum \tfrac{K q_i q_j}{r} @@ far pairs
+\tfrac12 \times 500 \times (0.140)^2 \approx 4.9 \text{ kJ/mol} @@ a C-C-C angle bent 8° off its own
+  </pre>
+  <p data-pid="3dfff7">For butane’s middle bond Evita takes the twist terms with V₁ = 5 and V₃ = 12 kJ/mol, φ measured from the end groups lined up. Every other term is nearly the same in the shapes she compares.</p>
+  <pre class="lines" data-k="ember" data-label="this page: butane’s twist, made-up terms">
+E(\varphi) = \tfrac{5}{2}(1 + \cos\varphi) + \tfrac{12}{2}(1 + \cos 3\varphi) @@ 
+E(180^\circ) = 0,\ \ E(60^\circ) = 3.75,\ \ E(0^\circ) = 17 @@ opposite, at 60°, lined up
+\tfrac{\text{at } 60^\circ}{\text{opposite}} = 2 \times 10^{-3.75/5.7} \approx 0.44 @@ two such shapes (21chem51)
+\htmlClass{new}{\text{opposite: } \tfrac{1}{1.44} \approx 69\%} @@ 
+  </pre>
+  <p data-pid="d96c2a">From here on, an <i>atom kind</i> is an element in one bonding setting, a carbon with four single bonds or a carbon in a ring of double bonds, and the whole set of terms, with its numbers for every atom kind, is an <i>energy kit</i>. The kit’s numbers are fitted to measured lengths, angles, shake rates and heats of small molecules, and then used unchanged on large ones.</p>
+  <p data-pid="4cd270">Energy-kit technique: <b>write a molecule’s energy as the sum of a spring for every bond, a bend for every angle, a sum of cosines for every twist and, for pairs further apart, a twelve-six term and a charge term, with numbers set by atom kind; the shape of lowest sum is the one most taken, and the shares of two shapes follow from their gap as in 21chem51.</b> The kit holds the bonds fixed: it cannot break or make one.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·chem2.2.1</span><span class="ph understand">understand</span>What four kinds of term make up the energy of a molecule in an energy kit, and what can such a kit not do?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32chem23">
+  <h2 class="sthead"><span class="stno">32chem23</span>Down to a Bottom, Up to a Pass</h2>
+  <p data-pid="d319e9">Randy models ammonia turning inside out like an umbrella in the wind. Let x be the height of the nitrogen above the plane of its three hydrogens, in units of its resting height, and y a stretch of the bonds. His surface is E = 24(x² − 1)² + 50y² kJ/mol, with two valleys, x = 1 and x = −1, and a pass between them.</p>
+  <p data-pid="8ae4da">28q’s downhill walk creeps along a narrow valley. Randy instead fits the hug of degree 2 (28n1) at his point and jumps to its flat point: the slope g and the curvature grid H give the step HΔp = −g.</p>
+  <pre class="lines" data-k="ember" data-label="from (0.8, 0.3): slope and curvature">
+g = \big(96x(x^2 - 1),\ 100y\big) = (-27.6,\ 30) @@ 
+H = \mathrm{diag}(288x^2 - 96,\ 100) = \mathrm{diag}(88.3,\ 100) @@ both above 0: a bowl
+\Delta p = (0.313,\ -0.3) \to (1.113,\ 0) @@ 
+\htmlClass{new}{\text{next step: } 1.015,\ \text{then } 1.000} @@ a bottom
+  </pre>
+  <pre class="lines" data-k="ember" data-label="from (0.3, 0.2): the same step finds the pass">
+H = \mathrm{diag}(-70.1,\ 100) @@ one stretch below 0
+x:\ 0.3 \to -0.074 \to 0.001,\ \ y \to 0 @@ 
+\htmlClass{new}{E(0, 0) = 24 \text{ kJ/mol}} @@ the barrier (28chem1)
+  </pre>
+  <p data-pid="8ff026">The jump finds a flat point of any kind, so the signs of H’s stretches must be read (31e4): all above 0, a bottom; exactly one below 0, a pass. From here on, a <i>pass</i> is a flat point with exactly one stretch below 0. To reach one on purpose, step uphill along the axis of the lowest stretch and downhill along all the others; then check by sliding off the pass both ways along that axis, which must lead to the two valleys.</p>
+  <p data-pid="ced428">Shape-search technique: <b>find a flat point of the energy by repeated steps HΔp = −g from the hug of degree 2, or by the downhill walk when the curvature grid is too costly; a bottom has every stretch of H above 0 and is a shape the molecule takes; a pass has exactly one below 0, is reached by going uphill along that axis and downhill along the rest, and its height above a bottom is the barrier.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·chem2.3.1</span><span class="ph understand">understand</span>How does a step from the hug of degree two find a flat point of an energy, and how are a bottom and a pass told apart once found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32chem24">
+  <h2 class="sthead"><span class="stno">32chem24</span>How the Molecule Shakes</h2>
+  <p data-pid="42496b">Sarah takes carbon dioxide, O=C=O, straight, with a spring k in each bond, and lets the three atoms move only along the line. The curvature grid at the bottom is K; the pushes are −Kx, and each atom answers by its mass.</p>
+  <pre class="lines" data-k="ember" data-label="shakes along the line, masses 16, 12, 16">
+M x^{\prime\prime} = -Kx,\ \ K = k\begin{pmatrix}1&-1&0\\-1&2&-1\\0&-1&1\end{pmatrix} @@ 
+y = M^{1/2}x:\ \ y^{\prime\prime} = -M^{-1/2}KM^{-1/2}\,y @@ a symmetric grid (31d3)
+\text{stretches: } 0,\ \tfrac{k}{16},\ k\big(\tfrac{1}{16} + \tfrac{2}{12}\big) @@ each axis swings at ω = √λ (24h2)
+\htmlClass{new}{\tfrac{\omega_{\text{apart}}}{\omega_{\text{together}}} = \sqrt{1 + \tfrac{32}{12}} \approx 1.91} @@ measured: about 1.76
+  </pre>
+  <p data-pid="e58143">The stretch 0 is the whole molecule sliding: no spring pulls it back. The two oxygens moving out and in together give one shake; the carbon rattling between them, the other, faster. The measured ratio is smaller, because the two bonds pull on each other, a term this kit left out. From here on, each axis of the mass-weighted grid is a <i>shake pattern</i>.</p>
+  <p data-pid="0955f3">In three directions an atom has three coordinates. A molecule of N atoms has 3N axes; three are slides and three are turns, all with stretch 0 (two turns for a straight molecule), so it has 3N − 6 shake patterns, or 3N − 5 when straight. 27phys4 found modes of joined swings the same way; what is new is the weighting by the masses.</p>
+  <p data-pid="1c7937">Shake technique: <b>at a bottom, divide the curvature grid by the square roots of the masses on both sides, M^(−1/2)KM^(−1/2); its axes are the shake patterns and its stretches the squares of their rates; six stretches are 0, the slides and turns (five for a straight molecule), leaving 3N − 6 shake patterns, and a pass shows one stretch below 0, the way over.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·chem2.4.1</span><span class="ph understand">understand</span>Why must the curvature grid be weighted by the masses before its axes give the shake patterns, and how many patterns does a molecule of many atoms have?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32chem25">
+  <h2 class="sthead"><span class="stno">32chem25</span>A Whole Folded Chain on One Spring Each</h2>
+  <p data-pid="ea92f6">Jean has a folded chain of 150 links from a crystal, too large to fit an energy kit to quickly. She keeps one bead per link and joins every two beads closer than 7 Å by the same spring γ. From here on, the <i>contact grid</i> Γ has −1 where two beads are joined, the bead’s number of joins down its middle, and 0 elsewhere: it is the curvature grid of the springs, divided by γ, in each direction.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four beads, all joined but the two ends">
+\Gamma = \begin{pmatrix}2&-1&-1&0\\-1&3&-1&-1\\-1&-1&3&-1\\0&-1&-1&2\end{pmatrix} @@ 
+\text{stretches: } 0,\ 2,\ 4,\ 4 @@ 0: all four sliding
+\Gamma^{+} = \textstyle\sum_{\lambda_k \gt 0} \tfrac{1}{\lambda_k}\,e_k e_k^{\mathsf T} @@ undo it on the other axes
+\htmlClass{new}{\mathrm{diag}\,\Gamma^{+} = (0.31,\ 0.19,\ 0.19,\ 0.31)} @@ the ends wobble most
+  </pre>
+  <p data-pid="edeb89">Each axis is a spring of stiffness γλ, and by 21meas42 it trembles with mean square kT/(γλ). Added over the axes, bead i wobbles with mean square 3kT/γ times the ith number down the middle of Γ⁺. The axis of the smallest nonzero stretch, here the two ends swinging against each other, carries the most: it is the slow, large motion of the whole fold. Jean sets γ by matching the wobbles to the shaking a crystal fit reports for each link.</p>
+  <p data-pid="7e4310">Contact-spring technique: <b>join every two beads closer than a cut-off by one spring γ, form the contact grid Γ, and undo it on its axes of nonzero stretch; bead i wobbles with mean square 3kT/γ times (Γ⁺)ᵢᵢ, and the axes of the smallest nonzero stretches are the slow motions of the whole.</b> Springs that push only along the line of each pair give a 3N by 3N grid and the directions of the wobbles too; beads that stand for a few atoms each, with an energy kit of their own, carry the same idea to larger systems.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·chem2.5.1</span><span class="ph understand">understand</span>How does a grid of equal springs between nearby beads give how much each bead wobbles, and which axes carry the slow motions of the whole?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32chem26">
+  <h2 class="sthead"><span class="stno">32chem26</span>A Score One Loose Loop Cannot Spoil</h2>
+  <p data-pid="6306ae">Claire compares a predicted fold of a 100-link chain with the one a crystal gave. She lays one on the other by 31bio3’s best turn and reads the root gap. Ninety links agree within 1 Å; a loop of ten swings 15 Å away.</p>
+  <pre class="lines" data-k="ember" data-label="two scores of the same fit">
+\text{root gap} = \sqrt{\tfrac{90 \times 1^2 + 10 \times 15^2}{100}} \approx 4.8\ \text{Å} @@ the loop rules it
+d_0 = 1.24\sqrt[3]{100 - 15} - 1.8 \approx 3.65\ \text{Å} @@ a scale that grows with length
+\text{fold score} = \tfrac{1}{100}\textstyle\sum \tfrac{1}{1 + (d_i/d_0)^2} = \tfrac{90(0.93) + 10(0.056)}{100} @@ 
+\htmlClass{new}{\text{fold score} \approx 0.84} @@ the ninety links speak
+  </pre>
+  <p data-pid="e86b0d">From here on, the <i>fold score</i> is that average, between 0 and 1. A link in place counts nearly 1 and a link far off nearly 0, however far: one loose loop costs only its share. Its scale d₀ grows with the chain so that two unrelated chains score about 0.17 at any length, and above 0.5 they nearly always share a fold. The turn is chosen to make the fold score largest, not the root gap least, by trying turns fitted to many short stretches. A second score counts the share of links within 1, 2, 4 and 8 Å and averages the four; Claire’s gives 0.90.</p>
+  <p data-pid="ea1bb1">Fold-score technique: <b>lay two structures of L matched links together and score them by the average of 1/(1 + (dᵢ/d₀)²), with d₀ = 1.24∛(L − 15) − 1.8 Å, taken at the turn that makes it largest; unlike the root gap it is bounded, each link’s weight falls off with distance, so a few far links cannot hide many close ones, and its value means the same at any length.</b> When no one says which link matches which, the matching is found first by a separate search.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·chem2.6.1</span><span class="ph understand">understand</span>Why does one loose loop ruin the root gap of a fit but not a score that averages a falling weight over the links, and why must that score’s scale grow with the chain?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32chem27">
+  <h2 class="sthead"><span class="stno">32chem27</span>The Surface Water Can Touch</h2>
+  <p data-pid="fb3c8f">Sarah wants the part of a molecule that water touches. She draws each atom as a ball of its own size, then rolls a ball the size of a water molecule, of radius 1.4 Å, over them. From here on, the <i>wet surface</i> is the surface traced by the centre of the rolling ball: on each atom, the sphere of radius r + 1.4 Å, less the parts inside any neighbour’s enlarged sphere.</p>
+  <p data-pid="160d8b">She spreads N points evenly over each enlarged sphere, the kth at height 1 − (2k + 1)/N on a sphere of radius 1, turned 137.5° round from the last, and keeps the points not inside any neighbour’s enlarged sphere. The share kept times the whole sphere’s area (21o) is that atom’s wet surface.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two carbons 1.54 Å apart, ball radius 1.7 Å">
+R = 1.7 + 1.4 = 3.1\ \text{Å} @@ each enlarged
+\text{kept: } 624 \text{ of } 1000 \text{ points} @@ not within 3.1 Å of the other centre
+\htmlClass{new}{4\pi(3.1)^2 \times 0.624 \approx 75\ \text{Å}^2} @@ one carbon’s wet surface
+  </pre>
+  <p data-pid="8481b3">Wet-surface technique: <b>enlarge each atom’s ball by the water ball’s radius, spread points evenly over each enlarged sphere, keep those outside every other enlarged ball, and add 4π(r + 1.4 Å)² times the share kept over the atoms; the wet surface of a part says how much of it water touches, and buried parts score near 0.</b> More points give a closer answer.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·chem2.7.1</span><span class="ph understand">understand</span>How is the surface a water molecule can touch found by spreading points over enlarged spheres, and why is each sphere enlarged by the water’s radius?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32chem28">
+  <h2 class="sthead"><span class="stno">32chem28</span>The Energy of Charging a Ball in Water</h2>
+  <p data-pid="8f966f">Terry asks how much energy a sodium ion gives out when it moves from empty space into water. He pictures the ion as a ball of radius a and the water as a smooth fill of gap factor ε (7phys2), 78.4 at 25 °C, and charges the ball a little at a time. With charge q on it, the ball stands at Kq/(εa), and the next dq costs that much each.</p>
+  <pre class="lines" data-k="ember" data-label="the work to charge a ball, by 15’s integral">
+W = \int_0^{Q} \tfrac{Kq}{\varepsilon a}\,dq = \tfrac{KQ^2}{2\varepsilon a} @@ 
+\Delta G = W_{\text{water}} - W_{\text{empty}} = -\tfrac{KQ^2}{2a}\big(1 - \tfrac1\varepsilon\big) @@ 
+\tfrac{Ke^2N_A}{2}\big(1 - \tfrac{1}{78.4}\big) = 686\ \text{kJ Å/mol} @@ one charge
+a = 1.02\ \text{Å}:\ \ \Delta G \approx -672\ \text{kJ/mol} @@ the ion’s radius in a crystal
+\htmlClass{new}{a = 1.87\ \text{Å}:\ \ \Delta G \approx -367\ \text{kJ/mol}} @@ measured: about −365
+  </pre>
+  <p data-pid="738cbe">With the crystal radius the ball overshoots by nearly double: the water next to the ion is not a smooth fill, and its nearest layer sits further out. Adding about 0.85 Å to the radius of every such positive ion fits them all fairly well. For a molecule, the ball becomes a hollow the shape of its wet surface, and the same charging work is found with charges spread over the hollow’s wall.</p>
+  <p data-pid="6f81e7">Charged-ball technique: <b>the energy of moving a charge Q on a ball of radius a from empty space into a fill of gap factor ε is −(KQ²/2a)(1 − 1/ε), the work to charge the ball in the fill less the work in empty space; it grows as the square of the charge and falls as the radius grows, and the radius must be fitted, since the nearest water is not a smooth fill.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·chem2.8.1</span><span class="ph understand">understand</span>How is the energy of moving a charged ball into water found from the work of charging it, and why must the ball’s radius be fitted rather than taken from a crystal?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32chem29">
+  <h2 class="sthead"><span class="stno">32chem29</span>Fitting a Guest Into a Host for Every Shift at Once</h2>
+  <p data-pid="fb1d59">Mike has a host, a ring of six sugar units shaped like a bucket with no bottom, and a flat guest molecule that may sit in its hollow. He cuts a box into n × n × n cells. In the host’s grid each cell of its skin is 1, each cell deep inside it −15, the rest 0; in the guest’s grid each cell inside the guest is 1. Slid by s, the guest scores the sum of host(r + s) times guest(r): a point for each guest cell touching the skin, a heavy loss for each cell inside the host.</p>
+  <pre class="lines" data-k="ember" data-label="every shift at once, by transforms (32k)">
+S(\mathbf s) = \textstyle\sum_{\mathbf r} h(\mathbf r + \mathbf s)\,g(\mathbf r) @@ one shift: n³ products
+\hat S = \hat h\,\overline{\hat g} @@ a blend with g reversed (32d1)
+n = 64:\ \ n^3 \times n^3 \approx 6.9 \times 10^{10} @@ every shift, one by one
+\htmlClass{new}{3 \text{ transforms} \approx 3 \times 64^3 \times 18 \approx 1.4 \times 10^{7}} @@ about five thousand times fewer
+  </pre>
+  <p data-pid="57864a">Mike repeats for each of a few thousand turns of the guest (27o3), keeps the best shifts, and scores those again with the energy kit and the charging work of footing 8. From here on, a <i>screen</i> is such a run over many candidate guests for one host, ranked by best score. He judges it on guests already known to sit in the host: of 1000 candidates, 20 are known sitters, and 8 of them are among the top 50.</p>
+  <pre class="lines" data-k="ember" data-label="how much the ranking helps">
+\tfrac{8/50}{20/1000} = \tfrac{0.16}{0.02} = 8 @@ eight times the blind share
+  </pre>
+  <p data-pid="0942f8">Grid-fit technique: <b>put host and guest on one grid, the host as a skin worth a point inside a core worth a heavy loss, the guest as filled cells; the score for every shift at once is the transform back of the host’s transform times the conjugate of the guest’s, repeated for each turn of the guest; rescore the best with the energy kit, and judge a ranking of many guests by the share of known sitters in its top over their share overall.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·chem2.9.1</span><span class="ph understand">understand</span>How does a fast transform score a guest against a host for every shift at once, and how is a ranking of many guests judged?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32chem210">
+  <h2 class="sthead"><span class="stno">32chem210</span>Moves to Watch Out For</h2>
+  <p data-pid="a8f1dc">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the twist is measured about the bond } C\text{-}D\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; about the middle bond B to C, away from A (32chem21)
+\text{the energy kit shows the bond breaking}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; its terms hold every bond in place (32chem22)
+\text{the step stopped, so it found a shape the molecule takes}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; read the stretches: one below 0 is a pass (32chem23)
+\text{shakes from the unweighted curvature grid}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; divide by the square roots of the masses first (32chem24)
+\text{root gap of } 4.8\ \text{Å, so the fold is wrong}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; one loose loop can make it; read the fold score (32chem26)
+\text{the charged ball with the crystal radius}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it overshoots nearly twofold; the radius is fitted (32chem28)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·chem2.10.1</span><span class="ph understand">understand</span>Which move above trusts a flat point found by the hug step to be a shape the molecule takes, and what must be read first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">32·chem2.11.1</span><span class="tagq">do</span>Write a build list for a small molecule of five or six atoms, turn it into coordinates with the frame of unit vectors, and check one length and one angle from the coordinates.</div>
+  <div class="chq"><span class="chid">32·chem2.11.2</span><span class="tagq">make</span>Make a contact grid for a short chain of beads with a cut-off of your choosing, find its stretches and axes, and say which bead wobbles most and which motion is slowest.</div>
+  <div class="chq"><span class="chid">32·chem2.11.3</span><span class="tagq">converse</span>Every bottom of an energy is a flat point with all stretches above zero. Decide whether every flat point with all stretches above zero is the lowest shape a molecule can take, and give a reason.</div>
+  <div class="chq"><span class="chid">32·chem2.11.4</span><span class="tagq">edge</span>Say what the energy of charging a ball predicts for a fill whose gap factor is close to one, and for one that is very large, and what each means for an ion moved into it.</div>
+  <div class="chq"><span class="chid">32·chem2.11.5</span><span class="tagq">open</span>No one knows a way to find the lowest shape of a long flexible chain under an energy kit that is sure to succeed in a time that grows only as a power of its length. Say why the downhill steps of this page do not settle it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r32bio2.html">← 32·bio2 · how do you pull a signal out of wiggles?</a><a href="r32chem3.html">32·chem3 · how do you read a crystal from its x-ray pattern? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="5271c7">The build list is a <b>Z-matrix</b> (internal coordinates), and placing D from C, B and A the <b>natural extension reference frame</b> (NeRF) method; φ is the <b>dihedral angle</b>. The energy kit is a <b>force field</b> of <b>molecular mechanics</b>, its parts <b>bond stretching</b>, <b>angle bending</b>, <b>torsional</b> and <b>non-bonded</b> (Lennard-Jones and Coulomb) terms; atom kinds are <b>atom types</b>, and butane’s shapes the <b>anti</b> and <b>gauche</b> conformers. The shape search is <b>geometry optimisation</b> or <b>energy minimisation</b> on a <b>potential energy surface</b>; the step HΔp = −g is <b>Newton’s method</b>, the pass a <b>transition state</b> or first-order <b>saddle point</b>, going uphill along the lowest axis <b>eigenvector following</b>, and sliding off it the <b>intrinsic reaction coordinate</b>. The shake patterns are <b>normal modes</b> from the <b>mass-weighted Hessian</b>, and ammonia’s flip <b>nitrogen inversion</b>. The contact grid is the <b>Kirchhoff matrix</b> of the <b>Gaussian network model</b>; springs along each pair make the <b>anisotropic network model</b>, both <b>elastic network models</b>, and beads for a few atoms <b>coarse-grained modelling</b>, as in <b>MARTINI</b>. The fold score is the <b>template modelling score</b> (TM-score), the second score the <b>global distance test</b> (GDT_TS), used by the blind contest <b>CASP</b>; matching links without a given pairing is done by programs such as <b>SSAP</b>. The wet surface is the <b>solvent-accessible surface</b>, its area the <b>accessible surface area</b>, the atom balls the <b>van der Waals radii</b> and surface, and the points method the <b>Shrake-Rupley algorithm</b>, its spiral the <b>golden spiral</b> of points. The charged ball is the <b>Born equation</b> for <b>hydration energy</b>, the smooth fill <b>implicit solvation</b> or a <b>continuum solvent</b>, the hollow with charges on its wall the <b>polarizable continuum model</b> and <b>COSMO</b>, and the nearest layer of water the <b>solvation shell</b>. The grid fit is <b>docking</b> by the <b>Katchalski-Katzir</b> (FFT correlation) <b>algorithm</b>, its score a <b>scoring function</b>, and the bucket-shaped host a <b>cyclodextrin</b> in <b>host-guest chemistry</b>; the ratio of shares is the <b>enrichment factor</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="d6d32c">Frank Westheimer and Joseph Mayer priced strain from springs and bends in 1946; Norman Allinger’s MM2 kit (1977) and the kits of Shneior Lifson’s school spread molecular mechanics. Ammonia’s flip barrier was measured from its microwave doubling in the 1930s. Nobuhiro Go and colleagues, and Bernard Brooks with Martin Karplus, worked out shake patterns of proteins in 1983; Monique Tirion joined every close pair by one spring in 1996, and Ivet Bahar, Ali Rana Atilgan and Burak Erman built the Gaussian network model in 1997. Byungkook Lee and Frederic Richards defined the accessible surface in 1971, and Andrew Shrake and John Rupley counted it with points in 1973. Max Born gave the charging energy in 1920; Wendell Latimer, Kenneth Pitzer and Cyril Slansky enlarged the radii in 1939. Ephraim Katchalski-Katzir and colleagues docked by transforms in 1992. Adam Zemla and colleagues set out the GDT in the late 1990s, and Yang Zhang and Jeffrey Skolnick the TM-score in 2004; CASP began in 1994.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

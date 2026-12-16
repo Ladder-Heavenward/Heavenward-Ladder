@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>32·nav3 · How Do You Find a Hidden Rhythm in a Record?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r32nav2.html">← 32·nav2 how tall will the waves be?</a><a href="r32nav4.html">next: 32·nav4 how does a moving antenna make a sharp picture? →</a></p>
+  <div class="tags"><span class="tag vcls">tides and currents</span><span class="tag nav">32·nav3 · navigation</span></div>
+  <h1>How Do You Find a Hidden Rhythm in a Record?</h1>
+  <p data-pid="925698">How do you find a hidden rhythm in a record? A star dims every few days, the air’s carbon dioxide breathes in and out every year while it climbs, and old sayings claim cold spells on fixed dates and good fishing at fixed hours of the moon. Some of these rhythms are real and some are not. 17meas167 folded a star’s nights on a trial period and watched its eclipses seen less predicted; 31stat810 fitted a cosine and a sine of each trial period to uneven readings; 32nav2 read the sizes of known tidal speeds from a long record; 17phys75 averaged twelve months to see the climb. This page asks how finely a fold can fix a period, adds the readings as turning arrows to find one, reads a bend in the seen less predicted, splits a climbing record into its trend and its yearly turning and turns its units into tonnes, and tests a claimed rhythm against chance.</p>
+  <p class="gesture" data-pid="3a1269">A true period lines every cycle up; a wrong one lets them drift apart, by more the longer the record. So fold, or add the readings as arrows turning at a trial speed, and keep the speed where they line up best. Then fit what is left as a trend plus a turning, and before believing any rhythm, ask how often chance alone would line the record up as well.</p>
+</header>
+
+<section class="class step" data-step="32nav31">
+  <h2 class="sthead"><span class="stno">32nav31</span>Folding Finely Enough</h2>
+  <p data-pid="3b8baa">Terry has three hundred nights of readings of a star that dims every three days or so. Folding on a trial period P (17meas167) gives each reading a phase. If the true period is P + δ, each cycle’s dip lands δ later in time than the last, so after N cycles the dips have drifted Nδ, a share Nδ/P of a cycle. Over a record T long, N is about T/P.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how far a wrong period smears">
+\text{drift} \approx \tfrac{T}{P}\cdot\tfrac{\delta}{P} = \tfrac{T\delta}{P^2} \text{ of a cycle} @@ across the whole record
+\text{keep drift} < 0.1:\ \delta < \tfrac{0.1\,P^2}{T} @@ 
+P = 3,\ T = 300:\ \delta < \tfrac{0.9}{300} = 0.003 \text{ days} @@ 
+\htmlClass{new}{\text{trials from 1 to 10 days: thousands}} @@ each step finer than P²/3000
+  </pre>
+  <p data-pid="13d384">So a record twice as long fixes the period twice as finely, but needs twice as many trial periods. From here on, the <i>trial step</i> is the gap between neighbouring trial periods. It must shrink with the square of the period, so long trial periods can be stepped coarsely and short ones need fine steps. For each trial the fold is scored by the scatter between readings next to each other in phase; the best period gives the least scatter.</p>
+  <p data-pid="4053f3">Fold-step technique: <b>a period wrong by δ drifts the folded cycles apart by Tδ/P² of a cycle over a record T long, so the fold fixes the period to about a tenth of P²/T, and trial periods must be stepped at least that finely, finer for short periods; score each fold by the scatter between readings neighbouring in phase and keep the least.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·nav3.1.1</span><span class="ph understand">understand</span>Why does a longer record fix a period more finely, and why must trial periods be stepped more finely for short periods than for long ones?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32nav32">
+  <h2 class="sthead"><span class="stno">32nav32</span>Readings Added as Turning Arrows</h2>
+  <p data-pid="2fc4a4">Joy takes the same star’s readings, less their average, and for a trial frequency f turns each reading y into an arrow: its length is y and its angle is a full turn times f times its time. Then she adds the arrows. At the star’s own frequency, high readings all point one way and low readings, being negative, point the same way too, and the sum is long. At a wrong frequency the angles spread round the circle and the arrows cancel.</p>
+  <pre class="lines" data-k="ember" data-label="the arrow sum">
+A(f) = \textstyle\sum_j y_j\,e^{-2\pi i f t_j} @@ one arrow per reading
+\text{power}(f) = \tfrac{1}{N}|A(f)|^2 @@ 
+\text{even times: the stepped transform} @@ (32k1)
+\htmlClass{new}{\text{peak width} \approx \tfrac{1}{T}} @@ the same fineness as the fold
+  </pre>
+  <p data-pid="6a9d1b">From here on, the <i>power line</i> is this power drawn against the trial frequency. With evenly spaced readings it is the stepped transform, computed fast by 32k2; with uneven ones it is computed point by point, or by 31stat810’s fitted cosine and sine, which corrects it for the uneven spacing. The peak is about 1/T wide, as the row of arrows in 26elec91 narrows as it lengthens, which is footing 1’s fineness again.</p>
+  <p data-pid="21cbca">Readings taken once a night at about the same hour have a rhythm of their own. A star turning at f gives the same samples as one turning at f plus or minus one cycle a day (32g3), so the power line shows false peaks at those frequencies. They are told from the true one by readings at other hours, or by asking which fold is tidier.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a three-day star seen nightly">
+f = \tfrac13 \text{ a day} @@ the true peak
+1 - \tfrac13 = \tfrac23,\ \ 1 + \tfrac13 = \tfrac43 @@ false peaks, a day apart
+\htmlClass{new}{P = 1.5 \text{ days or } 0.75 \text{ days?}} @@ test by folding
+  </pre>
+  <p data-pid="185e01">Arrow-sum technique: <b>turn each reading, less the average, into an arrow of that length at the angle 2πft, add the arrows, and take the squared length over N as the power at f; a true rhythm lines the arrows up into a peak about 1/T wide, while a fixed habit of reading, such as once a night, adds false peaks one cycle per day either side, told apart by readings at other times or by folding.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·nav3.2.1</span><span class="ph understand">understand</span>Why do the arrows of the readings line up only at the true frequency, and why does reading at the same hour every night add false peaks?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32nav33">
+  <h2 class="sthead"><span class="stno">32nav33</span>A Bend in the Seen Less Predicted</h2>
+  <p data-pid="dca4ba">Randy times many eclipses of a star like 17meas167’s. Each predicted time is t₀ plus a whole count E of periods P. 17meas167 read a slope in the seen less predicted as a wrong period and a bend as a changing one. Now the bend is measured. If the period grows by the same small amount at every cycle, the time of eclipse E gains a term in E², and the seen less predicted is a parabola in E.</p>
+  <pre class="lines" data-k="ember" data-label="seen less predicted as a parabola">
+t_E = t_0 + PE + \tfrac12\,\tfrac{dP}{dE}\,E^2 @@ period growing steadily
+O - C = c_0 + c_1E + c_2E^2 @@ fitted by least squares (31m2)
+c_1 = \text{correction to } P @@ the straight part
+\htmlClass{new}{\tfrac{dP}{dE} = 2c_2} @@ the bend gives the change
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s fit, P = 2.8673 days">
+c_1 = +0.00020,\ \ c_2 = 2 \times 10^{-8} @@ days
+P \to 2.8675;\ \ \tfrac{dP}{dE} = 4 \times 10^{-8} @@ days a cycle
+\tfrac{365.25}{2.8675} \approx 127 \text{ cycles a year} @@ 
+\htmlClass{new}{127 \times 4 \times 10^{-8} \times 86\,400 \approx 0.44 \text{ s a year}} @@ the period’s growth
+  </pre>
+  <p data-pid="3e49ac">A straight line means the period was simply wrong, and fixing P flattens it. A parabola means the period is changing, and no fixed P flattens it. A wave in the seen less predicted, rising and falling, means something else: often a third body swinging the pair toward and away from us, so the light arrives early, then late, as the Earth’s own swing did before 17meas167 corrected it.</p>
+  <p data-pid="5841c0">Bend technique: <b>fit the seen less predicted times of eclipse as c₀ + c₁E + c₂E² by least squares in the cycle count E; c₁ corrects the period, and a real c₂ means the period changes by 2c₂ each cycle, which times the cycles a year gives the change a year; a straight line is a wrong period, a parabola a changing one, and a wave a light-time swing.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·nav3.3.1</span><span class="ph understand">understand</span>What do a straight line, a parabola and a wave in the seen less predicted each say about a period?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32nav34">
+  <h2 class="sthead"><span class="stno">32nav34</span>A Climbing Record That Breathes</h2>
+  <p data-pid="addcff">Mike has the monthly averages of carbon dioxide from a mountain-top station, as 17phys75 read them: a climb with a yearly swing on top. 32bio5 found a yearly swing’s size and peak from its shadows on the yearly cosine and sine. Here the climb must be fitted at the same time, or the climb leaks into the swing. So he fits, by least squares (31m2), a trend and a yearly turning together.</p>
+  <pre class="lines" data-k="ember" data-label="trend plus yearly turning, t in years">
+C \approx a + bt + ct^2 + p\cos 2\pi t + q\sin 2\pi t @@ 
+b + 2ct:\ \text{the climb each year} @@ about 2.5 ppm a year lately
+\text{swing} = \sqrt{p^2 + q^2} @@ about 3 ppm each way
+\htmlClass{new}{\text{peak at the angle of } (p, q)} @@ late spring in the north
+  </pre>
+  <p data-pid="e68881">The fitted climb is in parts per million of the air’s molecules. To compare it with carbon burned, turn parts per million into tonnes. The air has a known mass, and so a known count of moles; one part per million of that count is the extra carbon dioxide, and each mole of it carries twelve grams of carbon.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one ppm in tonnes of carbon">
+\tfrac{5.15 \times 10^{21} \text{ g}}{29 \text{ g/mol}} \approx 1.78 \times 10^{20} \text{ mol} @@ the whole air
+10^{-6} \times 1.78 \times 10^{20} \times 12 \text{ g} @@ one ppm, as carbon
+\approx 2.1 \times 10^{15} \text{ g} = 2.1 \text{ billion t} @@ of carbon
+\htmlClass{new}{2.5 \text{ ppm a year} \approx 5.3 \text{ billion t of carbon}} @@ kept in the air each year
+  </pre>
+  <p data-pid="add7bc">Trend-and-turning technique: <b>fit a climbing record with a yearly cycle as a trend plus a yearly cosine and sine together by least squares, so neither leaks into the other; the trend’s slope is the climb, the root of the sum of the squared cosine and sine weights the swing, and their angle the peak; a part per million of carbon dioxide in the whole air is about 2.1 billion tonnes of carbon, from the air’s mass over its mass per mole.</b> Set against the carbon burned each year, roughly twice as much, the climb shows that about half stays in the air and the rest goes into the sea and into plants.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·nav3.4.1</span><span class="ph understand">understand</span>Why must the trend and the yearly turning of a climbing record be fitted together, and how is a part per million turned into tonnes of carbon?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32nav35">
+  <h2 class="sthead"><span class="stno">32nav35</span>Lining Years Up on a Claimed Date</h2>
+  <p data-pid="134ff8">An old saying claims a cold spell in the same few days of a month every year. Sarah takes forty years of daily warmth from one station. First she takes out what everyone agrees on: the smooth yearly turning, fitted as in footing 4. What is left is each day’s departure. Then she lines the years up on the claimed date and averages the departures day by day. From here on, this is the <i>lined-up average</i>.</p>
+  <p data-pid="38703e">Weather that has nothing to do with the date averages away, as 30q1’s average narrows with the count; a spell that comes every year on the date stays. The average of forty years is about √40 times steadier than one year.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a five-day window, forty years">
+\text{lined-up average: } -0.4\,^\circ\text{C} @@ below the smooth year
+\text{one year’s window: width } 2.0\,^\circ\text{C} @@ from the departures
+\tfrac{2.0}{\sqrt{40}} \approx 0.32\,^\circ\text{C} @@ width of the average (30q1)
+\htmlClass{new}{z = \tfrac{-0.4}{0.32} \approx -1.25} @@ not far out
+  </pre>
+  <p data-pid="995c10">The window’s width was measured from the five-day averages themselves, across years, so the memory between neighbouring days (32stat24) is already in it; using daily readings as if each were independent would make the width too small and the spell look real.</p>
+  <p data-pid="a00665">Lined-up technique: <b>take out the smooth yearly turning, line the years up on the claimed date, and average the departures; the average narrows as one over the root of the number of years, so a spell that recurs every year stands out and weather that does not cancels; measure the width from window averages across years, so that the memory between days is counted.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·nav3.5.1</span><span class="ph understand">understand</span>Why does lining many years up on a claimed date make a real recurring spell stand out, and why is the width measured from whole windows across years?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32nav36">
+  <h2 class="sthead"><span class="stno">32nav36</span>A Rhythm Tested Against Chance</h2>
+  <p data-pid="c2c88e">Footing 5’s spell is a little cold. Is it colder than chance? Sarah slides the same five-day window to every start in the year and finds each window’s lined-up average. The share of windows at least as cold is the surprise chance, found without assuming a bell (30s1). Here 38 of 365 windows are as cold, about one in ten: no surprise.</p>
+  <p data-pid="db6efb">The saying names several spells, not one. If each is tested at one in twenty, the chance that at least one passes by luck alone is near the sum of their chances (30nav21). So with many claimed dates the bar for each must be raised.</p>
+  <pre class="lines" data-k="ember" data-label="this page: many claims at once">
+9 \text{ spells, each at } \tfrac{1}{20} @@ 
+1 - (1 - 0.05)^9 \approx 0.37 @@ some spell passes by luck
+\htmlClass{new}{\text{each at } \tfrac{0.05}{9} \approx 0.006} @@ to keep the whole at one in twenty
+  </pre>
+  <p data-pid="6ff8f3">A fishing table claims better catches at hours set by the moon. Evita keeps a log of trips: 120 on the table’s good days and 240 on others. The difference in average catch is set against its width from the two samples (30s2). The log must also be fair: anglers who believe the table go out more on its good days and at dawn, when fish bite anyway, so trips are compared at like hours and places.</p>
+  <pre class="lines" data-k="ember" data-label="this page: catches compared">
+\bar x_1 = 3.1,\ \ \bar x_2 = 2.8,\ \ s = 2.0 @@ fish a trip, both groups
+\sqrt{\tfrac{4}{120} + \tfrac{4}{240}} = \sqrt{0.05} \approx 0.22 @@ width of the difference (30s2)
+\htmlClass{new}{z = \tfrac{0.3}{0.22} \approx 1.3} @@ not beyond chance
+  </pre>
+  <p data-pid="3a43cd">Against-chance technique: <b>judge a lined-up rhythm by the share of all windows of the same length that do as well, or by a difference over its width from the samples; when many dates or hours are claimed, raise the bar for each by the number of claims; and compare like with like, since a claimed rhythm can draw the readings toward itself.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·nav3.6.1</span><span class="ph understand">understand</span>How do you judge whether a rhythm lined up on claimed dates is beyond chance, and why does testing many claimed dates raise the bar for each?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32nav37">
+  <h2 class="sthead"><span class="stno">32nav37</span>Moves to Watch Out For</h2>
+  <p data-pid="a52540">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{one trial period a day apart is enough}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the trial step must be finer than about a tenth of P²/T (32nav31)
+\text{the tallest peak is the period}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; nightly readings add false peaks a cycle a day away; fold to choose (32nav32)
+\text{a parabola in } O - C:\ \text{a wrong period}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a straight line is a wrong period; a parabola a changing one (32nav33)
+\text{fit the swing, then the trend}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; fit them together, or the climb leaks into the swing (32nav34)
+\text{daily readings as independent}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; neighbouring days remember each other; take the width from whole windows (32nav35)
+\text{nine spells, each at one in twenty}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal, but some spell passes by luck about one time in three; raise the bar (32nav36)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·nav3.7.1</span><span class="ph understand">understand</span>Which move above treats many claimed dates as if only one were tested, and how is the bar for each set?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">32·nav3.8.1</span><span class="tagq">do</span>Choose a record length and a period, find the trial step a fold needs, and count the trial periods needed to search a range of periods.</div>
+  <div class="chq"><span class="chid">32·nav3.8.2</span><span class="tagq">make</span>Make up a record with a slow climb and a yearly swing, fit the swing alone and then both together, and show how far the swing’s size moves.</div>
+  <div class="chq"><span class="chid">32·nav3.8.3</span><span class="tagq">converse</span>A real rhythm lines the arrows of the readings up into a peak. Decide whether a tall peak in the power line proves a real rhythm, and give a reason.</div>
+  <div class="chq"><span class="chid">32·nav3.8.4</span><span class="tagq">edge</span>Say what folding and the arrow sum can tell when the record is shorter than one cycle of the rhythm, and when it is only a few cycles long.</div>
+  <div class="chq"><span class="chid">32·nav3.8.5</span><span class="tagq">open</span>A claimed rhythm in the weather may hold in some places and not others. Say how you would test it at many stations without being fooled by the many tests, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r32nav2.html">← 32·nav2 · how tall will the waves be?</a><a href="r32nav4.html">32·nav4 · how does a moving antenna make a sharp picture? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="36bfa5">Folding is <b>phase folding</b>, choosing by least scatter <b>phase dispersion minimization</b>, and the trial step the <b>frequency grid</b> or <b>frequency resolution</b> of a search. The arrow sum is the <b>periodogram</b> (Schuster’s), for uneven times the <b>Lomb-Scargle periodogram</b> (31stat810), the power line a <b>power spectrum</b>, and the false peaks <b>aliases</b>, from the <b>window function</b> of the readings. Seen less predicted is the <b>O − C diagram</b> (observed minus calculated), its parabola a <b>period change</b> written dP/dE or dP/dt, and its wave the <b>light-travel-time effect</b>. The record of footing 4 is the <b>Keeling curve</b>, the subject <b>carbon dioxide in the atmosphere of Earth</b>, the fit a <b>trend plus seasonal harmonic</b> model, the swing the <b>seasonal cycle</b>, and the share left in the air the <b>airborne fraction</b>; one ppm is about 2.13 <b>gigatonnes of carbon</b> (GtC). The lined-up average is <b>superposed epoch analysis</b> or <b>compositing</b>, the window test a <b>permutation test</b> or <b>Monte Carlo test</b>, and raising the bar for many claims the <b>Bonferroni correction</b> against the <b>multiple comparisons problem</b>. The claimed spells are <b>Buchan spells</b>, and the fishing table <b>solunar theory</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="d0895c">Arthur Schuster introduced the periodogram in 1898. Robert Stellingwerf set out phase dispersion minimization in 1978; Nicholas Lomb and Jeffrey Scargle gave the uneven periodogram in 1976 and 1982. Charles David Keeling began the carbon dioxide record on Mauna Loa in 1958. Alexander Buchan described his cold and warm spells for Scotland in the 1860s; later studies found them unreliable. Charles Chree used superposed epochs on magnetic records in 1913. John Alden Knight published solunar tables in 1926. Carlo Emilio Bonferroni set out his bound in 1936.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

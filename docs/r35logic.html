@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>35·logic · Where Does a Paradox Break?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r35now.html">← 35·now how many points are on a line?</a><a href="r35math.html">next: 35·math how do you tame sets too big to collect? →</a></p>
+  <div class="tags"><span class="tag vcls">sets and relations</span><span class="tag logic">35·logic · logic</span></div>
+  <h1>Where Does a Paradox Break?</h1>
+  <p data-pid="57020b">Where does a paradox break? A paradox is an argument that seems sound at every step and ends in something false or impossible. So some step is not sound, and the job is to find it. Rung 35 gives three tools for the job: the diagonal of 35c1, the matchings of 35a, and the densities and given chances of rung 30. This page finds the break in definitions that range over themselves, turns a famous one into a proof about short descriptions, fills a full hotel, empties an urn that only ever grows, and shows why “equally likely” and “given that it lies on this circle” have no answer until a variable or a way of shrinking is named.</p>
+  <p class="gesture" data-pid="6b566b">Look for the step that speaks of a collection holding itself, the step that carries a rule from the finite to the endless, or the step that says “equally likely” or “given” without saying of what. At that step the argument has quietly assumed something; the paradox is a proof that the assumption is false.</p>
+</header>
+
+<section class="class step" data-step="35logic1">
+  <h2 class="sthead"><span class="stno">35logic1</span>A Rule That Must Include Itself</h2>
+  <p data-pid="29a843">A sign in Terry’s village says: the barber shaves every man in the village who does not shave himself, and no one else. Does the barber shave himself? If he does, the sign says he must not; if he does not, the sign says he must. Read as a story it is a puzzle. Read as a statement it is a proof: no man in the village fits the sign. It is 35c1’s diagonal, with “shaves” in place of “is a member of”.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the barber, as a proof">
+S(x, y):\ x \text{ shaves } y @@ a table, one row for each man
+S(b, y) \iff \neg S(y, y)\ \text{ for every } y @@ the sign, for a barber b
+y = b:\ \ S(b, b) \iff \neg S(b, b) @@ the barber is one of the men
+\htmlClass{new}{\text{no such } b} @@ the row b differs from the diagonal
+  </pre>
+  <p data-pid="ba2909">Words can do the same. From here on, a word is <i>self-missing</i> when it does not describe itself: “long” is self-missing, “short” is not, since it is short. Is “self-missing” self-missing? Either answer clashes. This time nothing physical is ruled out; what the diagonal rules out is that “describes” is itself a word of the same language, true of exactly the right pairs. A list of real numbers does it once more.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the reals that a phrase defines">
+\text{phrases listed by length, then alphabet} @@ finitely many of each length (35h1)
+r_1, r_2, r_3, \ldots @@ the reals in [0, 1) that the phrases define
+d:\ n\text{th digit } 5 \text{ unless } r_n\text{’s is, then } 4 @@ the diagonal (35b1)
+\htmlClass{new}{d \text{ has a phrase, yet differs from every } r_n} @@ the clash
+  </pre>
+  <p data-pid="04e55a">Self-count technique: <b>in a paradox of definition, find the step where a rule ranges over a collection that holds the rule itself; that step is 35c1’s diagonal, and the clash proves that the thing defined, or the collection, is not what was assumed: no such barber, no set of all sets that miss themselves (35c), no word for “describes” or “defines” inside the language it describes.</b> The phrase for d speaks of the whole list of defining phrases, its own among them; so “the phrases that define a real” is not a settled condition (4logic25). Rung 38 makes the last part exact for arithmetic.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">35·logic.1.1</span><span class="ph understand">understand</span>In a paradox of definition, where is the step that ranges over a collection holding the rule itself, and what does the clash at that step prove?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="35logic2">
+  <h2 class="sthead"><span class="stno">35logic2</span>A Short Name for a Long Number</h2>
+  <p data-pid="e8894a">4logic25 met the least number that no short phrase names, and found the condition unsettled. Settle it: fix a written language for numbers, and a checker, a fixed rule that prints proofs of claims of the form “this number needs at least k symbols to describe”. Now write the phrase “the first number the checker proves needs at least k symbols”, with k written in digits. The phrase is the checker’s own length plus the digits of k plus a few symbols.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the phrase against its own claim">
+\text{phrase length} \approx c + \text{digits of } k @@ c: the checker written out, and the words
+c + \log_{10} k + 1 < k \ \text{ once } k \text{ is large} @@ digits grow far slower than k
+\text{if the checker finds } m:\ m \text{ has a phrase under } k @@ the phrase itself describes m
+\htmlClass{new}{\text{an honest checker never finds one}} @@ past a bound fixed by its own size
+  </pre>
+  <p data-pid="75d5c0">Short-name technique: <b>when a phrase speaks of the least thing that no short phrase picks out, fix the language and a checker for its claims; the paradox becomes a proof that an honest checker can prove “needs at least k symbols” of no number at all once k passes a bound set by the checker’s own size.</b> Yet such claims are mostly true. There are fewer short phrases than numbers to name:</p>
+  <pre class="lines" data-k="ember" data-label="this page: counting short phrases">
+1 + 2 + \cdots + 2^{k-1} = 2^k - 1 @@ strings of fewer than k bits
+\htmlClass{new}{\text{some number below } 2^k \text{ needs } k \text{ bits}} @@ more numbers than phrases
+  </pre>
+  <p data-pid="5c5ae2">So the checker misses true claims, and a bigger checker only moves the bound. Rung 38’s coding of formulas makes the checker exact. The same hunt for the step that speaks of itself finds the break in two old ones: the sentence that speaks of its own if (1logic37) breaks where a sentence may say “if this sentence is true”, with no “not” needed, and the test nobody can see coming (3logic2, 5econ73) breaks where the announcement speaks of what can be known from the announcement itself.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">35·logic.2.1</span><span class="ph understand">understand</span>How does a phrase about the least thing with no short description become a proof about what a fixed checker can prove, and why are the claims it cannot prove mostly true?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="35logic3">
+  <h2 class="sthead"><span class="stno">35logic3</span>A Full Hotel With Room for More</h2>
+  <p data-pid="6fec14">Sarah keeps a hotel with a room for every counting number, 0, 1, 2, and on, and tonight every room is taken. A guest arrives. Sarah asks each guest to move from room n to room n + 1, all at once; room 0 is free. A coach arrives with a guest for every counting number. She moves each guest from n to 2n, and the odd rooms are free. Then endlessly many such coaches arrive.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s moves">
+n \mapsto n + 1 @@ one new guest takes room 0
+n \mapsto 2n @@ a coach takes the odd rooms
+(i, j) \mapsto \tfrac{(i + j)(i + j + 1)}{2} + j @@ guest j of coach i, old guests as coach 0 (35a2)
+\htmlClass{new}{\text{full, and still room for countably more}} @@ matched with a part of itself (3d9)
+  </pre>
+  <p data-pid="0159c1">Hotel technique: <b>to place newcomers in a full endless hotel, match the old guests with a part of the rooms and the newcomers with the rest; “full” says every room is taken, not that no matching takes more, and an endless set always has matchings with a part of itself.</b> The paradox breaks where a fact about finite sets, that a full one has no room, is carried to an endless one.</p>
+  <p data-pid="189007">There is still a limit. A coach with a guest for every real number in [0, 1) cannot be placed, however the guests are moved, because no list holds every such real (35b1). Room for more means room for more of the countable size, and no more.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">35·logic.3.1</span><span class="ph understand">understand</span>Why can a full hotel with a room for every counting number still take in countably many more guests, and what kind of arrival can it not take in?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="35logic4">
+  <h2 class="sthead"><span class="stno">35logic4</span>The Lamp and the Urn at the Stroke of Noon</h2>
+  <p data-pid="91fa98">Mike switches a lamp on a minute before noon, off half a minute before, on a quarter of a minute before, and on, endlessly many times before noon: 10·phys’s lamp. Is it on or off at noon? The states run on, off, on, off, and like the running totals of 1 − 1 + 1 − ⋯ (22d1) they never settle. Nothing in the steps speaks of noon itself, so either answer fits every step.</p>
+  <p data-pid="21e846">Randy has an urn and endless numbered balls. A minute before noon he puts in balls 1 to 10 and takes out ball 1; half a minute before, balls 11 to 20 in and ball 2 out; at step n, balls 10n − 9 to 10n in and ball n out. After every step the urn holds 9n balls, more and more. Yet ball k was taken out at step k, for every k, so at noon not one ball is in it. Take out ball 10n at each step instead, and the counts are the same, but balls 1 to 9, 11 to 19, and on, are never taken out.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two urns with the same counts">
+\text{after step } n:\ 9n \text{ balls, both ways} @@ ten in, one out
+\text{ball } k \text{ out at step } k @@ the first way: every ball leaves
+\text{ball } k \text{ never out unless } 10 \mid k @@ the second way
+\htmlClass{new}{\text{at noon: empty, or endlessly many}} @@ follow each ball, not the count
+  </pre>
+  <p data-pid="a93857">Pair-it-out technique: <b>the end of an endless process is fixed, if at all, by following each item to the step that takes it out, not by the counts along the way; where the steps never fix an item’s state, as with the lamp, the steps do not fix the end at all, and only an added rule, such as that the end state is the limit of the states, can, and that limit may not exist.</b> The paradox breaks where the count after each step is taken to be the count at the end.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">35·logic.4.1</span><span class="ph understand">understand</span>Why can two endless processes with the same count after every step end differently, and what decides the end state when anything does?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="35logic5">
+  <h2 class="sthead"><span class="stno">35logic5</span>Equally Likely, but in Which Variable?</h2>
+  <p data-pid="938c56">Evita mixes squash and water. All she knows is that there is at least as much water as squash, and at most three times as much. With no reason to favour any mix, she takes the ratio of water to squash as equally likely anywhere from 1 to 3. The chance that there is at most twice as much water is then a half. But the same knowledge says the ratio of squash to water lies from a third to 1, and taken as equally likely there, the same event has chance three quarters.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one event, two answers">
+x = \tfrac{\text{water}}{\text{squash}} \text{ even on } [1, 3]:\ \ P(x \le 2) = \tfrac{2 - 1}{3 - 1} = \tfrac12 @@ evenly in x
+y = \tfrac1x \text{ even on } [\tfrac13, 1]:\ \ P(y \ge \tfrac12) = \tfrac{1 - 1/2}{1 - 1/3} = \tfrac34 @@ evenly in y
+\htmlClass{new}{\tfrac12 \ne \tfrac34} @@ the same event
+  </pre>
+  <p data-pid="9b18dd">“Equally likely” is a density, and a density belongs to a variable. If x has the even density ½ on [1, 3], then y = 1/x has a density that is not even, by a change of variable in one dimension (28k3), the stretch factor being the slope of 1/y. Even in x and even in y cannot both hold. 21math3 and 30stat45 met the same thing with three rules for a random chord.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the density of y when x is even">
+f_Y(y) = f_X\big(\tfrac1y\big)\,\big|\tfrac{d}{dy}\tfrac1y\big| = \tfrac{1}{2y^2} @@ on [⅓, 1]
+\htmlClass{new}{\textstyle\int_{1/2}^{1} \tfrac{dy}{2y^2} = \tfrac12} @@ the first answer, back again
+  </pre>
+  <p data-pid="fa265b">Name-the-variable technique: <b>“equally likely” is a density, and a density belongs to a variable; a change of variable that is not straight turns an even density into an uneven one; so before using evenness, name the variable it is even in, and give a reason for that variable, such as a symmetry of the problem that it keeps.</b> The paradox breaks where “no reason to favour” is read as evenness in whichever variable comes to hand.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">35·logic.5.1</span><span class="ph understand">understand</span>Why can “equally likely” give two different chances for the same event, and what must be named before evenness can be used?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="35logic6">
+  <h2 class="sthead"><span class="stno">35logic6</span>Given a Great Circle, but Which Way?</h2>
+  <p data-pid="62600f">Claire picks a point evenly over a globe, each region with chance its share of the area (21math1). Given that the point lies on the equator, it is even along the equator, since turning the globe about its axis keeps everything. A meridian, a circle through both poles, is a great circle just as the equator is, and turning the globe can carry one onto the other. So given that the point lies on a meridian, it should be even along the meridian too. Worked out, it is not.</p>
+  <p data-pid="16b9a3">30f2’s given chance needs the given event to have chance above 0, and a circle has area 0. So “given the circle” can only mean a limit of thin regions round it, and there is more than one way to be thin. A band of even width round the equator is one way. A thin wedge between two meridians is another, and a wedge is wide at the equator and pinched at the poles.</p>
+  <pre class="lines" data-k="ember" data-label="this page: shrinking to a meridian, and to the equator">
+dA = R^2\cos\varphi\,d\varphi\,d\lambda @@ area by latitude φ and longitude λ (28k)
+\text{band } |\varphi| < \varepsilon:\ \text{share} \propto d\lambda @@ even along the equator
+\text{wedge } |\lambda - \lambda_0| < \varepsilon:\ \text{share} \propto \cos\varphi\,d\varphi @@ pinched toward the poles
+\htmlClass{new}{f(\varphi) = \tfrac12\cos\varphi,\ \ -\tfrac{\pi}{2} \le \varphi \le \tfrac{\pi}{2}} @@ given the meridian, as a wedge
+  </pre>
+  <p data-pid="5567d2">Thin-region technique: <b>a chance given an event of chance 0 is not fixed by the event; it is the limit of given chances for thin events that shrink to it, and different ways of shrinking can give different answers; so name the way of shrinking, and the answer follows.</b> Turn the globe so the meridian lies on the equator and shrink a band of even width round it, and the answer along it is even after all. The paradox breaks where “given the circle” was taken to need no more saying.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">35·logic.6.1</span><span class="ph understand">understand</span>Why is a chance given an event of chance zero not fixed by the event alone, and what must be named to fix it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="35logic7">
+  <h2 class="sthead"><span class="stno">35logic7</span>Moves to Watch Out For</h2>
+  <p data-pid="f543ca">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the barber’s sign is a flaw in logic}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it is a proof that no such barber exists (35logic1)
+\text{a bigger checker proves every true “needs } k\text{”}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; each checker has its own bound, set by its size (35logic2)
+\text{the hotel is full, so it can take no one}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; full means every room taken, not that no matching takes more (35logic3)
+\text{the count grows without bound, so the urn is full at noon}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; follow each ball to the step that takes it out (35logic4)
+\text{even in the ratio, so even in its inverse}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a change of variable that is not straight makes an even density uneven (35logic5)
+P(A \mid \text{a circle}) \text{ is fixed by the circle}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; given an event of chance 0, the answer depends on how thin events shrink to it (35logic6)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">35·logic.7.1</span><span class="ph understand">understand</span>Which move above reads the count after each step as the count at the end, and what should be followed instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">35·logic.8.1</span><span class="tagq">do</span>For a point picked evenly on a sphere, find the chance that it lies within a stated band of latitude, given that it lies on a great circle through the poles, once by thin wedges and once by thin bands about that circle.</div>
+  <div class="chq"><span class="chid">35·logic.8.2</span><span class="tagq">make</span>Make a paradox of definition of your own, from a rule that ranges over a collection holding the rule, and say what its diagonal proves.</div>
+  <div class="chq"><span class="chid">35·logic.8.3</span><span class="tagq">converse</span>Every paradox of definition on this page hides a diagonal. Does every diagonal argument, told as a story, give a paradox? Say what makes one telling a proof and another a puzzle.</div>
+  <div class="chq"><span class="chid">35·logic.8.4</span><span class="tagq">edge</span>In the urn, take out at each step a ball chosen at random from those present. Say what you expect the urn to hold at noon, and why the counts along the way do not settle it.</div>
+  <div class="chq"><span class="chid">35·logic.8.5</span><span class="tagq">open</span>Is there a rule for choosing the variable in which “equally likely” holds that always gives one answer? Say what a symmetry of the problem would have to do, and find a problem in which no symmetry chooses.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r35now.html">← 35·now · how many points are on a line?</a><a href="r35math.html">35·math · how do you tame sets too big to collect? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="f67d22">The sign is the <b>barber paradox</b>, a story form of <b>Russell’s paradox</b>; a self-missing word is <b>heterological</b>, its opposite <b>autological</b>, and the clash is the <b>Grelling-Nelson paradox</b>; the list of defined reals is <b>Richard’s paradox</b>. All of them are <b>diagonal arguments</b>, and that “describes” or “true” cannot be defined inside the same language is <b>Tarski’s undefinability</b> result. The least number without a short phrase is the <b>Berry paradox</b>; the length of the shortest description is <b>Kolmogorov complexity</b>, and the bound on what a checker can prove is <b>Chaitin’s incompleteness</b> result. Curry’s sentence is <b>Curry’s paradox</b>, and the test is the <b>unexpected hanging paradox</b>. The hotel is <b>Hilbert’s paradox of the Grand Hotel</b>. An endless list of tasks done in a finite time is a <b>supertask</b>; the lamp is <b>Thomson’s lamp</b>, and the urn is the <b>Ross-Littlewood paradox</b>, also the balls and vase problem. Taking “no reason to favour” as evenness is the <b>principle of indifference</b>; the mixture is the <b>wine/water paradox</b>, a cousin of <b>Bertrand’s paradox</b>; the globe is the <b>Borel-Kolmogorov paradox</b>, and a given chance built for events of chance 0 is a <b>regular conditional probability</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="e6b111">Bertrand Russell told the barber in his lectures of 1918, as a puzzle someone had put to him. Kurt Grelling and Leonard Nelson published the self-missing word in 1908. Jules Richard sent his list of defined reals to a journal in 1905. Gregory Chaitin turned the Berry paradox into his bound on checkers in the early 1970s. David Hilbert told the hotel in a lecture of 1924, and George Gamow spread it in his book of 1947. James F. Thomson posed the lamp in 1954. John Edensor Littlewood gave the urn in his Miscellany of 1953, and Sheldon Ross set it as a problem in his textbook of 1976. Richard von Mises gave the wine and water in 1928, and John Maynard Keynes named the principle of indifference in 1921. Émile Borel raised the globe in 1909, and Andrey Kolmogorov explained it in 1933, saying that a given chance on a set of chance 0 is fixed only together with a way of approaching it.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

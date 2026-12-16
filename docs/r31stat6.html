@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>31·stat6 · How Do You Draw a Map From Likes and Dislikes?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r31stat5.html">← 31·stat5 is there really a pattern in the record?</a><a href="r31stat7.html">next: 31·stat7 how sure is the fitted line? →</a></p>
+  <div class="tags"><span class="tag vcls">regression and models</span><span class="tag stat">31·stat6 · statistics</span></div>
+  <h1>How Do You Draw a Map From Likes and Dislikes?</h1>
+  <p data-pid="bd7b0d">How do you draw a map from likes and dislikes? People cannot say how much they like a jam in units, but they can say which of two they prefer, tick how far they agree with a statement, pick the best and the worst of a few cakes, sort statements from most to least agreed, or press a key faster for one pairing of words than another. This page turns each into positions on a scale: shares of wins into distances through 15stat7’s bell table; ticks into sums, checked by 31q2’s axes of the correlation grid; best and worst picks into counts on a balanced layout; whole sorts into correlations between persons, read as cosines (31n1) and grouped by 31q’s axes; and response times into a gap in units of their own spread, as 8stat6 scored a value.</p>
+  <p class="gesture" data-pid="12621a">Ask only what people can answer, a choice, a tick, an order or a quick press, and ask it many times. Then find positions on a line that would make those answers likely, and check that one line is enough before trusting it.</p>
+</header>
+
+<section class="class step" data-step="31stat61">
+  <h2 class="sthead"><span class="stno">31stat61</span>Shares of Wins Turned Into Distances</h2>
+  <p data-pid="8d74e3">Evita asks a hundred tasters which of two jams they prefer, for every pair of three jams. Jam A beats jam B for 69 tasters, B beats C for 84, and A beats C for 93. 30stat23 turned such wins into strengths by a share of the two strengths. Here she uses the bell instead: each taster’s liking for a jam is its place on a line plus a bell-shaped wobble of one spread, the same for every jam, and a jam wins when its liking is the larger.</p>
+  <pre class="lines" data-k="ember" data-label="this page: wins into distances">
+P(A \text{ beats } B) = \Phi(\mu_A - \mu_B) @@ unit: the spread of a difference of likings
+0.69 \to 0.50,\ \ 0.84 \to 0.99,\ \ 0.93 \to 1.48 @@ the bell table read backwards (15stat7)
+(\mu_A - \mu_B) + (\mu_B - \mu_C) = 0.50 + 0.99 = 1.49 @@ should equal A over C
+\htmlClass{new}{C = 0,\ \ B = 1.0,\ \ A = 1.5} @@ the check holds: 1.49 against 1.48
+  </pre>
+  <p data-pid="baa93c">From here on, a jam’s <i>scale place</i> is its position on the line found this way. With many items, each place is found as the average of its distances to all the others, which is the least squares fit of the places to the distances. A share of 0 or 1 gives an endless distance, so such a pair is left out or the share nudged in from the end.</p>
+  <p data-pid="6ea7e3">The check that distances add is the real test: if A over C were far from A over B plus B over C, one line could not hold the likings, and tasters were judging on more than one thing.</p>
+  <p data-pid="956dda">Win-share distance technique: <b>for every pair of items take the share of judges who prefer the first, read the distance between their places from the bell table as the standard score with that share below it, fit places to all the distances by least squares, and check that distances along the line add; the unit is the spread of the difference of two likings, taken equal for every pair.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat6.1.1</span><span class="ph understand">understand</span>How does a share of judges preferring one item to another become a distance between the items, and what shows that one line is not enough?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat62">
+  <h2 class="sthead"><span class="stno">31stat62</span>Agree Marks Added Up</h2>
+  <p data-pid="04248d">Randy asks the members of a walking club to mark five statements about the club’s walks from 1, strongly disagree, to 5, strongly agree. One statement is written the other way round, “The walks are too long”, so its mark is turned over, 6 less the mark, before adding. The member’s score is the sum.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one member’s marks">
+4,\ 5,\ 2,\ 4,\ 3 @@ the third is written the other way
+6 - 2 = 4 @@ turned over
+\htmlClass{new}{4 + 5 + 4 + 4 + 3 = 20 \text{ of } 25} @@ the score
+  </pre>
+  <p data-pid="2b4a76">A sum is fair only if the statements measure one thing. 30stat19 checked each statement against the total of the others and found how much of the total’s spread is not noise. Randy also finds the correlation grid of the five statements across members and its axes (31q2). One axis that carries most of the spread, with every statement leaning the same way along it, says one thing is measured; two large axes say two things, and one sum blurs them. A model of a few hidden traits, each statement a trait plus its own noise, is carried by 38stat5.</p>
+  <p data-pid="77f724">Marks in order are kinds in order (4stat7): the gap from 4 to 5 need not equal the gap from 3 to 4. A sum treats them as equal; the shares of members marking each level and footing 1’s bell table can place the levels at their own distances instead.</p>
+  <p data-pid="e32945">Agree-sum technique: <b>mark each statement on a short ordered scale, turn over the marks of statements written the other way, and add; trust the sum only when the statements’ correlation grid has one large axis with every statement leaning the same way along it, and remember that the sum takes the steps between marks as equal.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat6.2.1</span><span class="ph understand">understand</span>Why must statements written the other way be turned over before adding, and what in the correlation grid shows that one sum is fair?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat63">
+  <h2 class="sthead"><span class="stno">31stat63</span>Best and Worst From Small Sets</h2>
+  <p data-pid="94de39">Sarah’s café has seven new cakes and wants an order. Asking for a full order of seven tires people, so she shows three at a time and asks only for the best and the worst. She uses seven sets laid out so that every cake is shown three times and every two cakes meet in exactly one set.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a balanced layout of seven in sets of three">
+\{1,2,4\}\ \{2,3,5\}\ \{3,4,6\}\ \{4,5,7\} @@ 
+\{5,6,1\}\ \{6,7,2\}\ \{7,1,3\} @@ every pair once
+\text{best and worst of three: all three pairs} @@ the middle one is fixed too
+\htmlClass{new}{\text{best and worst of } k:\ 2k - 3 \text{ pairs}} @@ of the k(k − 1)/2
+  </pre>
+  <p data-pid="5f8988">From here on, an item’s <i>best-less-worst score</i> is the number of times it was picked best, less the number of times it was picked worst, over the number of times it was shown. It runs from −1 to 1. The layout matters: a cake shown always beside weak rivals would be picked best more often than it deserves, so every cake must meet every other equally often.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one cake over ten tasters">
+\text{shown } 30,\ \text{best } 18,\ \text{worst } 3 @@ 
+\htmlClass{new}{\tfrac{18 - 3}{30} = 0.5} @@ its score
+  </pre>
+  <p data-pid="c1728f">Best-worst technique: <b>show items a few at a time in a layout where every item is shown equally often and every pair meets equally often, ask for the best and the worst in each set, and score each item by times best less times worst, over times shown; each answer from a set of k fixes 2k − 3 of its pairs, and the scores can also feed footing 1’s distances or 30stat23’s strengths.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat6.3.1</span><span class="ph understand">understand</span>Why must every pair of items meet equally often in a best-and-worst layout, and how many pairs does one answer settle?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat64">
+  <h2 class="sthead"><span class="stno">31stat64</span>Sorting Statements Into a Bell-Shaped Grid</h2>
+  <p data-pid="0da1c2">Claire wants to know what views the members of a community garden hold about how it should be run. She writes nine statements and asks each member to sort them into a grid of five columns, from −2, least like my view, to +2, most like it, with the columns holding 1, 2, 3, 2 and 1 statements. Everyone must fill the same shape, so everyone’s marks have the same average, 0, and the same sum of squares.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three members’ sorts of the nine">
+\textstyle\sum x_i^2 = 4 + 1 + 1 + 0 + 0 + 0 + 1 + 1 + 4 = 12 @@ the same for every sort
+P_1:\ 2,1,1,0,0,0,-1,-1,-2 @@ 
+P_2:\ 1,2,0,1,0,0,-1,-2,-1 @@ products with P₁ add to 9
+P_3:\ -2,-1,0,-1,1,0,1,0,2 @@ products with P₁ add to −10
+\htmlClass{new}{r_{12} = \tfrac{9}{12} = 0.75,\ \ r_{13} = \tfrac{-10}{12} \approx -0.83} @@ a cosine (31n1)
+  </pre>
+  <p data-pid="552824">Here the persons are the columns and the statements the rows, the other way round from footing 2. Claire finds the grid of correlations between every two members, and its axes (31q2). Members with large ties to the same axis share a view; the first and second members tie to one end and the third to the other, so one axis holds two opposite views. Each view is read by averaging the sorts of the members who hold it.</p>
+  <p data-pid="b8a095">The bell shape of the grid is a container, not a chance: it forces each member to say what matters most and least, so that sorts differ in arrangement and not in how freely each person uses the ends.</p>
+  <p data-pid="40499a">Sort-and-group technique: <b>have each person sort the same statements into a grid of fixed column sizes, so every sort has the same average and sum of squares and the correlation of two persons is their sum of products over that sum; then find the axes of the person-by-person correlation grid and group persons by the axis they tie to, reading each group’s view as the average of its sorts.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat6.4.1</span><span class="ph understand">understand</span>Why does a forced grid make the correlation of two persons’ sorts a plain sum of products, and how are persons grouped into shared views?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat65">
+  <h2 class="sthead"><span class="stno">31stat65</span>A Score From Response Times</h2>
+  <p data-pid="25a856">Joy runs a sorting task on a laptop. Words appear one at a time: names of flowers, names of insects, pleasant words and unpleasant words. In one block a single key takes flowers and pleasant words, and another key insects and unpleasant words. In another block the pairings are swapped. Most people are quicker when flowers share a key with pleasant words. Half the people do the blocks in one order and half in the other, since practice speeds the second block.</p>
+  <p data-pid="a971d8">Joy drops every trial slower than ten seconds, since the person looked away, and drops a person whose trials are under three tenths of a second more than one time in ten, since that person was pressing without reading. She then takes the gap between the average times of the two blocks and divides it by the spread of all the trials of both blocks together.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one person’s score">
+\text{flowers with pleasant: average } 700 \text{ ms} @@ 
+\text{insects with pleasant: average } 850 \text{ ms} @@ 
+\text{spread of all trials of both blocks: } 200 \text{ ms} @@ gap included
+\htmlClass{new}{D = \tfrac{850 - 700}{200} = 0.75} @@ the gap in spreads
+  </pre>
+  <p data-pid="0c9407">Dividing by the person’s own spread puts a slow person and a quick person on one scale, as 8stat6 put two tests on one. From here on, the <i>gap score</i> is that quotient. It measures a gap in speed on this task; the same person scores only moderately alike on two sittings, so one person’s score is weak evidence (30stat19), while the average over many people is firmer.</p>
+  <p data-pid="6f6ed2">Response-gap technique: <b>time many sorting trials under two pairings of keys, in an order balanced across people; drop trials too slow to be attentive and people too fast to have read; and score the gap between the two pairings’ average times over the spread of all their trials together, so that slow and quick people are scored on one scale.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat6.5.1</span><span class="ph understand">understand</span>Why is the gap between two blocks’ average response times divided by the spread of all their trials, and why are the blocks given in a balanced order?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat66">
+  <h2 class="sthead"><span class="stno">31stat66</span>Moves to Watch Out For</h2>
+  <p data-pid="415237">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{shares of wins averaged as the scale}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a share is not a distance: read it through the bell table, then check that distances add (31stat61)
+\text{a pair won by every judge: distance read}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a share of 1 gives an endless distance; leave the pair out or nudge the share (31stat61)
+\text{marks added without turning any over}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; statements written the other way must be turned over first (31stat62)
+\text{sum of marks with two large axes}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; two large axes say two things are measured; one sum blurs them (31stat62)
+\text{best-worst sets chosen at random each time}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; every item must meet every other equally often, or rivals bias the score (31stat63)
+\text{response gap in ms compared across people}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; divide by each person’s spread of all trials first (31stat65)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat6.6.1</span><span class="ph understand">understand</span>Which move above compares response gaps across people before putting them on one scale, and what should be done first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">31·stat6.7.1</span><span class="tagq">do</span>Make up shares of wins for every pair of four items, find their places on a line, and check whether the distances add.</div>
+  <div class="chq"><span class="chid">31·stat6.7.2</span><span class="tagq">make</span>Make a balanced layout for a number of items of your choosing in sets of a size of your choosing, where every item is shown equally often and every pair meets equally often.</div>
+  <div class="chq"><span class="chid">31·stat6.7.3</span><span class="tagq">converse</span>When one line holds the likings, distances found from shares of wins add along it. Decide whether distances that add show that one line holds them, and give a reason.</div>
+  <div class="chq"><span class="chid">31·stat6.7.4</span><span class="tagq">edge</span>Say what happens to scale places found from shares of wins when nearly every judge agrees on every pair, and what that says about how far apart items can be told.</div>
+  <div class="chq"><span class="chid">31·stat6.7.5</span><span class="tagq">open</span>Decide how to tell whether a gap in response times between two pairings reflects how people judge the words or only how practised they are at the keys, and say what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r31stat5.html">← 31·stat5 · is there really a pattern in the record?</a><a href="r31stat7.html">31·stat7 · how sure is the fitted line? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="f7e21c">Measuring liking or sensation by choices is <b>psychophysics</b> and <b>psychometrics</b>; places from shares of wins by the bell are <b>Thurstone scaling</b> by the <b>law of comparative judgment</b>, this form <b>Case V</b>, and its logistic cousin the <b>Bradley-Terry model</b>. A statement marked from disagree to agree is a <b>Likert item</b>, the sum a <b>Likert scale</b>, turning marks over <b>reverse scoring</b>; a model of hidden traits plus noise is <b>factor analysis</b>, and the axes of the correlation grid are <b>principal components</b>. Best and worst picks are <b>MaxDiff</b> or <b>best-worst scaling</b>, the layout a <b>balanced incomplete block design</b>, this one of seven in sets of three the <b>Fano plane</b>, and the score the <b>best-minus-worst count</b>. Sorting into a forced grid is <b>Q methodology</b>, the act a <b>Q sort</b>, the statements the <b>Q set</b>, the grid a <b>forced quasi-normal distribution</b>, and grouping persons by their correlations <b>by-person factor analysis</b>. The response-time task is the <b>implicit-association test</b> (IAT), its blocks <b>compatible</b> and <b>incompatible</b>, the gap score the <b>D score</b> of the improved scoring algorithm, and the order balance <b>counterbalancing</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="678f6e">Gustav Fechner founded psychophysics in 1860. Louis Leon Thurstone published the law of comparative judgment in 1927, and Rensis Likert the summed scale in 1932. Charles Spearman began factor analysis in 1904. William Stephenson set out Q methodology in a letter of 1935. Jordan Louviere began best-worst scaling in the late 1980s, published with Adam Finn in 1992. Anthony Greenwald, Debbie McGhee and Jordan Schwartz published the implicit-association test in 1998, with flowers and insects among its first tasks, and Greenwald, Brian Nosek and Mahzarin Banaji the D score in 2003.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

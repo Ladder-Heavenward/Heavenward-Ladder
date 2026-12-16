@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>33·comp3 · How Does a Machine Step an Equation Forward?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r33comp2.html">← 33·comp2 how else can a field be computed than on a grid?</a><a href="r33comp4.html">next: 33·comp4 how do you undo a blur? →</a></p>
+  <div class="tags"><span class="tag vcls">algorithms</span><span class="tag comp">33·comp3 · computing</span></div>
+  <h1>How Does a Machine Step an Equation Forward?</h1>
+  <p data-pid="4e2453">How does a machine step an equation forward? 24k walked a slope field with plain steps, looked ahead for a better one, and stepped backward when the statement was stiff. Working programs do more. They reuse the slopes they have already paid for; they compare two answers to choose each step’s length; they solve the stiff straight part exactly and step only the rest; they aim the start of a problem given at two ends, or solve for all its heights at once; and they step a wandering path with random kicks of the right size. This page builds each from 24k’s steps, 31o’s polynomial through given points, 23comp5’s halving, 27cb24’s growth function of a grid, 13m’s tangent walk and 33d’s chain technique for a wanderer.</p>
+  <p class="gesture" data-pid="756fdd">Every slope costs work, so do not throw one away. Every step has an error, so measure it by doing the step two ways, and let the gap set the next step. If part of the statement is fast and straight, solve that part exactly. If the statement is fixed at two ends, either aim from one end until the other is hit, or set up all the heights together. And if the statement has noise, kick by the size the noise really has, the root of the step.</p>
+</header>
+
+<section class="class step" data-step="33comp31">
+  <h2 class="sthead"><span class="stno">33comp31</span>Reusing the Slopes Already Paid For</h2>
+  <p data-pid="096598">Sarah steps y′ = f(t, y), and each slope f costs her program a long calculation. 24k3’s look-ahead step pays for two slopes a step. But at step n she already holds the slope from step n − 1. Pass the straight line through the last two slopes (31o1) and take its area over the next step, as 24b turned a rate statement into an area.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two past slopes, one new one a step">
+y_{n+1} = y_n + h\,\tfrac{3f_n - f_{n-1}}{2} @@ the line’s area over the next step
+y' = y,\ h = 0.1:\ y_1 = 1.105 @@ first step by look-ahead
+y_2 = 1.105 + 0.1\,(1.6575 - 0.5) = 1.22075 @@ 
+\htmlClass{new}{e^{0.2} = 1.22140:\ \text{miss } 0.00065} @@ one slope a step
+  </pre>
+  <p data-pid="91d281">The line can also be passed through the slope at the new point, which is not yet known. That gives the trapezoid of 23l1 as a step, which needs the answer to find the answer. So guess it first with the step above, take the slope at the guess, and use the trapezoid. From here on, the first is the <i>guess</i> and the second the <i>check</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: guess, then check">
+p = 1.22075,\ f(p) = 1.22075 @@ the guess
+y_2 = 1.105 + 0.05\,(1.105 + 1.22075) @@ the trapezoid
+\htmlClass{new}{= 1.22129:\ \text{miss } 0.00012} @@ two slopes, a fifth of the miss
+  </pre>
+  <p data-pid="b31a39">Past-slopes technique: <b>pass a polynomial through the slopes of the last few steps and add its area over the next step to the last height; with the new slope as well, the step needs its own answer, so guess it with the past-slopes step and then check with the slope at the guess; the gap between guess and check measures the error, and the past slopes, being spaced by the old step, must be refitted when the step changes.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·comp3.1.1</span><span class="ph understand">understand</span>How does a step that reuses past slopes save work, and what does the gap between its guess and its check measure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33comp32">
+  <h2 class="sthead"><span class="stno">33comp32</span>Two Answers Set the Step</h2>
+  <p data-pid="cf2013">Mike steps a comet round the Sun. Near the Sun it whips round in days; far out it crawls for years. One fixed step is either too coarse near the Sun or wasteful far out. 23comp5 halved a strip only where two rules disagreed, and 23comp6 kept the heights of one rule inside a better one. Do both with steps.</p>
+  <p data-pid="4c8ef5">Each step makes two answers from the same slopes, one of order p and one of order p + 1. Their gap estimates the miss of the poorer one. If the gap is within the allowed tolerance, accept the step and keep the better answer; if not, take the step again, shorter. Either way, the next step is set so that the expected gap just meets the tolerance, with a margin.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the plain step inside the look-ahead step">
+y' = y,\ h = 0.1:\ \text{plain } 1.1,\ \text{look-ahead } 1.105 @@ one slope shared
+\text{gap } 0.005;\ \text{plain step’s true miss } 0.0052 @@ 
+\text{tolerance } 0.001:\ \text{refuse the step} @@ 
+\htmlClass{new}{h_{\text{new}} = 0.9 \times 0.1 \times (\tfrac{0.001}{0.005})^{1/2} \approx 0.040} @@ the miss grows like h²
+  </pre>
+  <p data-pid="136494">Working pairs are of orders 4 and 5 and share six or seven slopes, so the error estimate is nearly free. The steps then crowd where the comet whips round and spread out where it crawls.</p>
+  <p data-pid="829d90">Paired-step technique: <b>make two answers of orders p and p + 1 from the same slopes, take their gap as the miss of the poorer, accept the step when the gap is within tolerance and keep the better answer, and set the next step by the factor (tolerance/gap) to the power 1/(p + 1), times a margin below 1; the steps then shorten where the answer turns fast and lengthen where it is calm.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·comp3.2.1</span><span class="ph understand">understand</span>How do two answers of different order give an error estimate for free, and how does the gap set the next step?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33comp33">
+  <h2 class="sthead"><span class="stno">33comp33</span>Solve the Stiff Part Exactly</h2>
+  <p data-pid="d08f3e">Jean models a reaction in a well-stirred tank, where a fast step pulls one amount y toward a level set by a slow supply g: y′ = −λy + g, with λ large. 24k4 found that plain steps need hλ < 2, however calm the answer is, and that backward steps need a solve each time. There is a third way: 24g’s multiplying factor solves the fast straight part exactly, and only the slow g is held for a step.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the factor, then the step">
+(e^{\lambda t}y)' = e^{\lambda t}g @@ 24g
+y_{n+1} = e^{-\lambda h}y_n + \tfrac{1 - e^{-\lambda h}}{\lambda}\,g_n @@ g held over the step
+\lambda = 1000,\ g = 1000,\ h = 0.01:\ \text{plain factor } 1 - \lambda h = -9 @@ the plain step swings wild
+\htmlClass{new}{\text{this step: } y \to 1 \text{ exactly, for any } h} @@ the true level
+  </pre>
+  <p data-pid="658542">For a system U′ = AU + G(U), with A the stiff straight part, the same step uses the growth function e^(hA) of 27cb24. For heat on a grid, A’s shapes are the sines (33a2), so e^(hA) just multiplies each shape by its fading factor. For huge grids, e^(hA) times a vector is found in the space of powers of 31comp41, without forming e^(hA). From here on, this is the <i>growth step</i>.</p>
+<div class="eqline c6" data-tex="U_{n+1} = e^{hA}U_n + A^{-1}(e^{hA} - I)\,G(U_n)"></div>
+  <p data-pid="945b2e">Growth-step technique: <b>split a stiff system into a straight part A and a mild rest G, solve the straight part exactly with the growth function e^(hA), and hold G over the step, U ← e^(hA)U + A⁻¹(e^(hA) − I)G(U); the stiffness no longer bounds the step, which is set by how fast G changes.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·comp3.3.1</span><span class="ph understand">understand</span>Why does solving the straight part exactly free the step from the stiffness, and what then sets the step?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33comp34">
+  <h2 class="sthead"><span class="stno">33comp34</span>Aim the Start, Hit the Far End</h2>
+  <p data-pid="681090">Evita models a rod between two walls that loses heat to the air along its length. Measured in excess over the air, with the right unit of length, its still temperature obeys y″ = y, with one wall at 0 and the other at 1. She knows the temperature at both ends, not the slope at either. 33h solved such two-end problems by hand. She guesses a starting slope s, steps to the far end with any stepper above, and reads the miss there.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two guesses for a straight statement">
+y'' = y,\ y(0) = 0,\ y(1) = 1 @@ 
+s = 1:\ y(1) = \sinh 1 = 1.1752 @@ first guess
+s = 0:\ y(1) = 0 @@ second guess
+\htmlClass{new}{\text{straight in } s:\ s = \tfrac{1}{1.1752} = 0.8509} @@ two shots, then exact
+  </pre>
+  <p data-pid="90aba7">For a straight statement the far height is a straight function of s, so two guesses fix it. If the rod also loses heat by glowing, the statement is bent, the miss m(s) is a curve, and 13m’s tangent walk, or a chord through the last two guesses, homes in on its root. From here on, this is <i>aiming</i>.</p>
+  <p data-pid="5787f2">Aiming fails when the statement has a fast-growing solution: a tiny change in s then makes a huge miss, and rounding ruins the aim (27j). So cut the interval into pieces, aim from the start of each, and ask the pieces to join smoothly as well as to hit the far end.</p>
+  <p data-pid="a9bdc8">Aiming technique: <b>turn a problem fixed at two ends into a starting problem by guessing the missing start slope, step to the far end, and find the slope that makes the miss 0 by a root finder; a straight statement needs only two guesses, and a statement with fast-growing solutions is aimed in pieces that must join.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·comp3.4.1</span><span class="ph understand">understand</span>How does a root finder turn a problem fixed at two ends into a series of starting problems, and when does a single aim fail?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33comp35">
+  <h2 class="sthead"><span class="stno">33comp35</span>All the Heights at Once</h2>
+  <p data-pid="b25c60">Terry wants the sag of a stretched wire under an even load, −y″ = 1 with y(0) = y(1) = 0. Instead of aiming, he puts the heights at the grid points as unknowns and writes 33k1’s three-height quotient at each inside point. Each row ties a height only to its two neighbours.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four pieces, three unknowns">
+2y_1 - y_2 = \tfrac{1}{16} @@ h² = 1/16
+-y_1 + 2y_2 - y_3 = \tfrac{1}{16} @@ 
+-y_2 + 2y_3 = \tfrac{1}{16} @@ 
+\htmlClass{new}{y = (\tfrac{3}{32},\ \tfrac18,\ \tfrac{3}{32})} @@ equal to x(1 − x)/2 there
+  </pre>
+  <p data-pid="eb2f77">The quotient is exact for a parabola, so here the grid gives the true heights. In general it misses by about h² at each point, and the answer by about h² too. The grid has three diagonals, so elimination makes no fill (27comp25) and costs about N steps. A bent statement gives bent rows; 13m’s tangent walk, carried to many unknowns by 28e’s best flat map, solves them, one three-diagonal system a walk.</p>
+  <p data-pid="2577b6">Aiming suits statements whose starting problems are tame; all heights at once suits statements with fast-growing parts, since nothing is stepped across the interval.</p>
+  <p data-pid="2fb0af">All-heights technique: <b>make the heights at grid points the unknowns, write each slope as a grid quotient, and put in the end values, giving a system with a few diagonals solved by elimination in about N steps, or by a tangent walk of such systems when the statement is bent; the error is about h² for three-height quotients.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·comp3.5.1</span><span class="ph understand">understand</span>Why does writing every slope as a grid quotient give a cheap system, and when is it safer than aiming?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33comp36">
+  <h2 class="sthead"><span class="stno">33comp36</span>A Random Kick of the Root of the Step</h2>
+  <p data-pid="6c11f2">Randy steps a price that grows at a rate μ with a random shake of size σ, dS = μS dt + σS dB (33d3). 24nav44 stepped a drifting patch with random shoves of size √(2Kh). Here the shove is the wanderer’s own move over the step, whose spread is h (33c1), so its width is √h: a bell number Z times √h.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the plain random step">
+X_{n+1} = X_n + a(X_n)\,h + b(X_n)\,\Delta B_n @@ 
+\Delta B_n = \sqrt h\,Z_n,\ \ Z_n \text{ a bell, average 0, spread 1} @@ 33c1
+\sigma = 0.2,\ h = \tfrac{1}{250}:\ 0.2\sqrt{0.004} \approx 0.013 @@ a kick of about 1.3%
+\htmlClass{new}{\text{kicks of size } h:\ \text{spread } nh^2 = th \to 0} @@ the shake would vanish
+  </pre>
+  <p data-pid="f26a17">Two kinds of accuracy differ. Run with the same kicks as a true path, the stepped path misses it by about √h. Averages over many paths, such as the average price, miss by about h. So for averages, the plain step is often enough. From here on, a <i>random step</i> is one with a kick ΔB of width √h.</p>
+  <p data-pid="54f479">Random-step technique: <b>step dX = a dt + b dB by adding a h for the drift and b times a bell kick of width √h for the shake, X ← X + a(X)h + b(X)√h Z; kicks must be of width √h because the wanderer’s spread over a step is h; a stepped path misses the true path by about √h, while averages over many paths miss by about h.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·comp3.6.1</span><span class="ph understand">understand</span>Why must the random kick have the width of the root of the step, and why are averages more accurate than single paths?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33comp37">
+  <h2 class="sthead"><span class="stno">33comp37</span>The Square of the Kick Is Not Small</h2>
+  <p data-pid="6a3f51">Randy wants his paths themselves to be better. Over one step, b(X) changes because X moves, by about b′(X) b(X) ΔB. That change, multiplied by the kick, is of size h, the same size as the drift term, and the plain step drops it. 33c3 showed square moves add up to the time, not to 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the dropped term">
+\textstyle\int_{t_n}^{t_{n+1}} (B - B(t_n))\,dB = \tfrac12(\Delta B^2 - h) @@ 33d2 with f = x²
+X_{n+1} = X_n + a\,h + b\,\Delta B + \tfrac12 b\,b'(\Delta B^2 - h) @@ the added term
+\text{price: } b = \sigma S,\ b\,b' = \sigma^2 S @@ 
+\htmlClass{new}{\text{path miss now about } h} @@ not √h
+  </pre>
+  <p data-pid="7ac03c">When b does not depend on X, the added term is 0 and the plain random step is already this good. The term averages to 0, since ΔB² has average h, so it does not change averages; it straightens each path.</p>
+  <p data-pid="cd5b19">Kick-square technique: <b>add ½ b b′ (ΔB² − h) to the random step, the part of the shake’s change over the step that the wanderer’s square moves turn into a term of size h; the stepped path then misses the true one by about h instead of √h, and when b is fixed nothing needs adding.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·comp3.7.1</span><span class="ph understand">understand</span>Why is the square of the random kick not negligible over a step, and when does the correction vanish?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33comp38">
+  <h2 class="sthead"><span class="stno">33comp38</span>Moves to Watch Out For</h2>
+  <p data-pid="d5a052">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{change } h \text{ and keep the old slopes}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the line through past slopes assumes the old spacing; refit or restart (33comp31)
+\text{gap} = \text{miss of the answer kept}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the gap measures the poorer answer’s miss; the better one kept is usually closer (33comp32)
+\text{stiff part stepped plainly with tiny } h\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal, but h stays below 2/λ however calm the answer; solve that part exactly (33comp33)
+\text{aim across a fast-growing stretch at once}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a tiny slope error makes a huge miss; aim in pieces or set all heights at once (33comp34)
+\text{random kick of size } h\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the wanderer moves by √h over a step; kicks of size h vanish in the limit (33comp36)
+\text{drop } \Delta B^2 \text{ as small}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; square moves add up to the time: keep ½bb′(ΔB² − h) for good paths (33comp37)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·comp3.8.1</span><span class="ph understand">understand</span>Which move above gives a random step a kick of the wrong size, and what size must it have?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">33·comp3.9.1</span><span class="tagq">do</span>Write the step that passes a parabola through the last three slopes and takes its area over the next step, and check it on a statement whose answer you know.</div>
+  <div class="chq"><span class="chid">33·comp3.9.2</span><span class="tagq">make</span>Make up a stiff statement with a slow driving term, and compare the plain step, the backward step and the growth step at a step far above the plain step’s bound.</div>
+  <div class="chq"><span class="chid">33·comp3.9.3</span><span class="tagq">converse</span>A step whose gap between two orders is small is accepted. Decide whether a small gap proves the kept answer is close to the truth, and give a reason.</div>
+  <div class="chq"><span class="chid">33·comp3.9.4</span><span class="tagq">edge</span>Say what happens to aiming and to all heights at once as the statement’s fast-growing solution grows faster and faster.</div>
+  <div class="chq"><span class="chid">33·comp3.9.5</span><span class="tagq">open</span>Some random statements have shakes in several directions that do not commute. Say why the kick-square correction then needs more than the kicks themselves, and what you would try first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r33comp2.html">← 33·comp2 · how else can a field be computed than on a grid?</a><a href="r33comp4.html">33·comp4 · how do you undo a blur? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="77985a">Steps that reuse past slopes are <b>linear multistep methods</b>; the past-slopes step is <b>Adams-Bashforth</b>, the one with the new slope <b>Adams-Moulton</b>, and guess then check a <b>predictor-corrector method</b>, with the gap as <b>Milne’s device</b>. Two answers from shared slopes are an <b>embedded Runge-Kutta pair</b>, such as <b>Runge-Kutta-Fehlberg</b> or <b>Dormand-Prince</b>; setting the step is <b>adaptive step size</b> control, keeping the better answer <b>local extrapolation</b>, and the plain and look-ahead pair <b>Heun-Euler</b>. The growth step is an <b>exponential integrator</b>, this simplest one <b>exponential Euler</b>, and the vector found in the space of powers a <b>Krylov method</b> for the <b>matrix exponential</b>. A problem fixed at two ends is a <b>boundary value problem</b>; aiming is the <b>shooting method</b>, aiming in pieces <b>multiple shooting</b>, and all heights at once the <b>finite difference method</b>, with a <b>tridiagonal matrix</b> solved by the <b>Thomas algorithm</b>. The random step is the <b>Euler-Maruyama method</b>, the kick-square correction the <b>Milstein method</b>; path accuracy is <b>strong order</b> (½ and 1) and accuracy of averages <b>weak order</b> (1); the shaken price is <b>geometric Brownian motion</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="211ce2">John Couch Adams devised his past-slopes steps around 1855, published with Francis Bashforth in 1883, and Forest Ray Moulton added the checked form in 1926. Carl Runge and Martin Kutta gave their steps in 1895 and 1901; Erwin Fehlberg gave embedded pairs in 1969, and John Dormand and Peter Prince theirs in 1980. Exponential steps go back to the 1960s and were revived from the 1990s, once the space of powers made e^(hA) times a vector cheap. Shooting methods and finite differences for two-end problems were in use by the mid twentieth century. Gisiro Maruyama analysed the random step in 1955, and Grigori Milstein gave his correction in 1974.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

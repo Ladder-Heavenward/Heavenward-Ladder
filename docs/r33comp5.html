@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>33·comp5 · How Does Software Smooth and Mend a Photo?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r33comp4.html">← 33·comp4 how do you undo a blur?</a><a href="r33econ.html">next: 33·econ can option prices be solved like heat spreading? →</a></p>
+  <div class="tags"><span class="tag vcls">graphics and signals</span><span class="tag comp">33·comp5 · computing</span></div>
+  <h1>How Does Software Smooth and Mend a Photo?</h1>
+  <p data-pid="50d20b">How does software smooth and mend a photo? A phone’s night shot is grainy, a pasted face carries its own lighting, a bright window burns to white while the room stays black, old video combs and flickers, and every editor must say at the end whether the result looks better or only different. This page smooths with averages that skip across edges and with heat that stops at them, pastes and fills by solving the still-plate statement, builds one picture from several shots, merges exposures into one range of light, cleans video across frames, and scores pictures by formula and by viewers. It uses 32i1’s blended lists, 30m3’s bell, 33a1’s heat statement, 33k’s grid, 30g2’s spreads and 30q’s intervals.</p>
+  <p class="gesture" data-pid="01aa9c">Average, but only with what belongs together: neighbours of like brightness, patches that look alike, frames lined up by their motion, exposures that are neither black nor burnt. Where a region must be made, keep its slopes and let the edge fix the rest, as the still plate is fixed by its rim. Then score the result against the original, by numbers that track what the eye sees, or by asking the eye.</p>
+</header>
+
+<section class="class step" data-step="33comp51">
+  <h2 class="sthead"><span class="stno">33comp51</span>Averaging Only Like With Like</h2>
+  <p data-pid="271c30">Claire’s night photo has grain. A row of seven pixels crosses from a dark wall to a lit window: 20, 24, 18, 22, 80, 84, 78. A bell blur (32i1, 30m3) replaces each pixel by a bell-weighted average of its neighbours, and the grain goes, but so does the edge: the 22 beside the window is pulled toward it.</p>
+  <p data-pid="afe75e">From here on, an <i>edge-keeping average</i> weights each neighbour twice: by a bell in its distance, and by a bell in how much its brightness differs. Neighbours across an edge differ a lot, get almost no weight, and are left out.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the pixel at 22, widths 1 pixel and 10 levels">
+w = e^{-d^2/2s_d^2}\cdot e^{-\Delta^2/2s_b^2} @@ distance, then brightness
+\text{distance weights } 0.14,\ 0.61,\ 1,\ 0.61,\ 0.14 @@ 24, 18, 22, 80, 84
+\text{plain bell blur}:\ 38.7 @@ the edge smeared
+\text{brightness weights for } 80, 84:\ e^{-58^2/200} \approx 0 @@ 
+\htmlClass{new}{\text{edge-keeping}:\ 20.8} @@ the grain gone, the edge kept
+  </pre>
+  <p data-pid="14f0cc">Two cousins do the same job. One compares whole patches round two pixels, not single values, and averages pixels anywhere in the picture whose patches look alike, so a repeated texture cleans itself. Another splits the window round a pixel into overlapping pieces and takes the average of the piece with the least spread (30g2): here the left piece 24, 18, 22 gives 21.3, and the right piece, across the edge, is never used.</p>
+  <p data-pid="8402d9">Like-with-like technique: <b>to smooth noise without blurring edges, average each pixel’s neighbours with weights that fall off with both distance and difference in brightness, or with the difference between the patches round them, or take the average of the neighbouring piece of least spread; neighbours across an edge then count for almost nothing.</b> The brightness width sets what counts as an edge: too small and grain survives, too large and the edge blurs.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·comp5.1.1</span><span class="ph understand">understand</span>Why does weighting neighbours by their difference in brightness keep an edge that a plain bell blur smears?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33comp52">
+  <h2 class="sthead"><span class="stno">33comp52</span>Heat That Stops at Edges</h2>
+  <p data-pid="db64d6">Smoothing by the heat statement (33a1) is the bell blur again: heat spreads across every edge alike. Randy lets the conductivity fall where the brightness is steep, so heat flows freely across grain and hardly at all across an edge. One explicit tick on footing 1’s row, with the step of 33k2:</p>
+  <pre class="lines" data-k="ember" data-label="this page: one tick, step 0.25, edge size 10">
+u^{\text{new}}_j = u_j + \lambda\big(g\,\delta_+ - g\,\delta_-\big) @@ δ the differences to each side
+g(\delta) = \tfrac{1}{1 + (\delta/10)^2} @@ conductivity
+g(2) = 0.96,\ \ g(4) = 0.86,\ \ g(58) = 0.03 @@ 
+\text{plain heat}:\ 21.5,\ 20.5,\ 35.5,\ 66.5,\ 81.5 @@ the edge leaks
+\htmlClass{new}{\text{edge-stopping}:\ 22.0,\ 20.0,\ 21.6,\ 80.4,\ 82.0} @@ the edge holds
+  </pre>
+  <p data-pid="a87a72">On a picture each pixel has four neighbours, and the grid’s step must keep each new value an average (33k2, 33k4): λ at most a quarter. Where the flow across a slope falls as the slope grows, steep slopes get steeper, which is heat run backward (33b4): edges sharpen into steps, and noise can sharpen with them. Software therefore reads the slope from a lightly blurred copy.</p>
+  <p data-pid="dfa005">Edge-stopping technique: <b>smooth by ticks of the heat statement whose conductivity at each pixel falls with the steepness of the brightness there, so grain spreads away and edges hold; the step must keep each new value an average of its neighbours, and because steep slopes then steepen, the steepness is read from a lightly blurred copy.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·comp5.2.1</span><span class="ph understand">understand</span>Why does letting the conductivity fall with the steepness of the brightness keep edges, and why can it also sharpen noise?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33comp53">
+  <h2 class="sthead"><span class="stno">33comp53</span>Pasting by Slopes, and Filling Holes</h2>
+  <p data-pid="eec300">Evita pastes a bright patch onto a darker wall. Pasted as it is, the patch shows a seam. Paste its slopes instead: keep the patch’s second differences inside, and let the wall’s pixels at the patch’s edge fix the rest. In a row that means the source plus a straight line that meets both ends.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a row of five pasted">
+\text{source}:\ 100,\ 104,\ 110,\ 104,\ 100 @@ 
+\text{wall at the ends}:\ 20 \ \text{and}\ 40 @@ 
+\text{misses } -80 \ \text{and}\ -60,\ \text{a line between} @@ −80, −75, −70, −65, −60
+\htmlClass{new}{20,\ 29,\ 40,\ 39,\ 40} @@ same second differences, no seam
+  </pre>
+  <p data-pid="b00dd6">On a picture the line becomes the still state of the plate (33f, 33k4): each pasted pixel is the average of its four neighbours plus the source’s own bump, its value less the average of its neighbours. The rim fixes the inside (33f3). The machine solves it by sweeping each unknown from its neighbours again and again (27comp22).</p>
+<div class="eqline c6" data-tex="v = \tfrac14\textstyle\sum v_{\text{nbr}} + \big(s - \tfrac14\sum s_{\text{nbr}}\big)"></div>
+  <p data-pid="8046e7">To mend a scratch, use no source at all: each missing pixel is the average of its four neighbours, and the hole fills with the smoothest surface the rim allows. That suits sky and skin; texture needs patches copied from elsewhere in the picture. Slope-paste technique: <b>to paste a region without a seam, keep the source’s second differences inside and take the target’s pixels at the edge as fixed, solving the four-neighbour rule with the source’s bumps added; to fill a hole, solve it with no bumps, so each missing pixel is the average of its neighbours and the rim decides the fill.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·comp5.3.1</span><span class="ph understand">understand</span>Why does pasting a region’s second differences instead of its values remove the seam, and what does a hole filled by the plain four-neighbour average look like?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33comp54">
+  <h2 class="sthead"><span class="stno">33comp54</span>One Picture From Several Shots</h2>
+  <p data-pid="682bb8">Mike photographs a flower close up five times, focus moved a little each time; each shot is sharp in one slice. Sharpness is how much a pixel differs from its neighbours, its second difference (33k1); for each pixel he keeps the shot where it is largest. Terry has two shots of a room, one dark and one bright; he weights each pixel by a bell centred on mid-grey, so the shot where it is best exposed counts most.</p>
+  <pre class="lines" data-k="ember" data-label="this page: choosing and weighting">
+\text{shot A: } 50,\ 52,\ 51 \to |50 - 104 + 51| = 3 @@ blurred here
+\text{shot B: } 30,\ 70,\ 35 \to |30 - 140 + 35| = 75 @@ keep B
+w(z) = e^{-(z - 0.5)^2/(2 \times 0.2^2)} @@ z from 0 to 1
+z = 0.9:\ w = 0.14;\ \ z = 0.45:\ w = 0.97 @@ 
+\htmlClass{new}{\tfrac{0.14 \times 0.9 + 0.97 \times 0.45}{1.11} = 0.51} @@ 
+  </pre>
+  <p data-pid="2616d6">Mixing pixel by pixel leaves halos where the weights change fast, so software mixes coarse and fine layers of the picture separately. A colour cast is fixed by a simpler average. Joy’s indoor shot is orange. If the scene averages out to grey, the channel averages should be equal; scale each channel to make them so.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s cast removed">
+\text{averages: red } 120,\ \text{green } 100,\ \text{blue } 80 @@ 
+\text{gains}:\ \tfrac{100}{120} = 0.83,\ 1,\ \tfrac{100}{80} = 1.25 @@ 
+\htmlClass{new}{(150,\ 110,\ 70) \to (125,\ 110,\ 88)} @@ one pixel
+  </pre>
+  <p data-pid="b960c9">Several-shots technique: <b>build one picture from several by taking, at each pixel, the shot where it is sharpest by its second difference, or a weighted average with weights for good exposure, mixing coarse and fine layers apart so no halos form; and remove a colour cast by scaling each channel so its average matches the others, which fails when the scene itself is mostly one colour.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·comp5.4.1</span><span class="ph understand">understand</span>How does a second difference choose the sharpest shot at each pixel, and when does scaling channels to equal averages give the wrong colour?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33comp55">
+  <h2 class="sthead"><span class="stno">33comp55</span>Light Too Bright for One Shot</h2>
+  <p data-pid="e7c78e">Terry photographs a room with a sunny window at three exposure times. A pixel on the window frame reads 41 at 1/400 s, 158 at 1/100 s and 255, burnt, at 1/25 s. Once the camera’s own curve is undone, a reading is light times time, so dividing by the time estimates the light. He trusts middle readings most and burnt or black ones not at all.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one pixel, three shots">
+41 \times 400 = 16\,400,\ \ 158 \times 100 = 15\,800 @@ light, in reading units a second
+\text{trust } \min(z,\ 255 - z):\ 41,\ 97,\ 0 @@ 
+\htmlClass{new}{\tfrac{41 \times 16\,400 + 97 \times 15\,800}{138} \approx 16\,000} @@ one value of light
+  </pre>
+  <p data-pid="a8a6a0">The room spans light from 50 to 500 000, ten thousand to one, and a screen shows 256 levels. Equal steps of light would spend the levels on the window. Equal steps of its log (17) give each tenfold the same share, as the eye nearly does. A broadcast curve does the same in two pieces: a square root for the darks, a log for the brights, joined smoothly at a twelfth of full light.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two curves">
+255 \times \tfrac{\log(16\,000/50)}{\log 10^4} = 160 @@ the window frame
+E \le \tfrac1{12}:\ \sqrt{3E} @@ the darks
+E > \tfrac1{12}:\ a\ln(12E - b) + c @@ a = 0.1788, b = 0.2847, c = 0.5599
+\htmlClass{new}{E = \tfrac1{12}:\ 0.5,\ \ E = 1:\ 1.000} @@ the two pieces meet
+  </pre>
+  <p data-pid="79d0c8">Merged-light technique: <b>divide each shot’s reading by its exposure time to estimate the light, average those estimates with weights that trust middle readings and ignore burnt or black ones, and show the result through a curve that grows like the log of the light, or a square root for the darks joined to a log for the brights, so a range of thousands to one fits the levels a screen has.</b> A game draws its scene in light values the same way and applies such a curve last.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·comp5.5.1</span><span class="ph understand">understand</span>Why is each reading divided by its exposure time before averaging, and why does a log-shaped curve fit a wide range of light onto a screen?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33comp56">
+  <h2 class="sthead"><span class="stno">33comp56</span>Fields, Cuts and Flicker</h2>
+  <p data-pid="a1363c">Jean digitises old broadcast video. Each frame came as two fields, half a frame’s time apart: one with the odd lines and one with the even. Weaving them together is perfect where nothing moves and combs where things move, since the lines come from two moments. Filling each missing line with the average of the lines above and below never combs, but halves the detail.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one missing pixel, two cases">
+\text{above } 100,\ \text{below } 120,\ \text{other field } 112 @@ 
+\text{two fields ago } 111:\ \text{still} \to 112 @@ weave
+\htmlClass{new}{\text{two fields ago } 60:\ \text{moving} \to 110} @@ average above and below
+  </pre>
+  <p data-pid="3d5480">Jean’s software decides pixel by pixel, comparing each with the same line two fields earlier. Then it marks the cuts. Each frame’s count of pixels in each brightness band (30comp51) changes little from frame to frame within a shot and a lot at a cut. Within a shot, the old film’s frames also pulse in brightness; each is scaled to the average of its neighbours.</p>
+  <pre class="lines" data-k="ember" data-label="this page: cuts and flicker, 100 pixels, four bands">
+D = \tfrac{1}{2N}\textstyle\sum_k |h_t(k) - h_{t-1}(k)| @@ from 0 to 1
+(30, 40, 20, 10) \to (28, 42, 21, 9):\ D = 0.03 @@ same shot
+(28, 42, 21, 9) \to (5, 10, 35, 50):\ D = 0.55 @@ a cut
+\text{averages } 100, 104, 96, 112, 100 @@ five frames
+\htmlClass{new}{112 \times \tfrac{102.4}{112} = 102.4} @@ the bright frame scaled
+  </pre>
+  <p data-pid="beab2f">Field-and-cut technique: <b>rebuild each frame from its two fields by weaving where a pixel matches the same line two fields before and by averaging the lines above and below where it does not; mark a cut where the difference between neighbouring frames’ brightness counts jumps above a threshold; and remove flicker by scaling each frame’s brightness to a running average of its neighbours.</b> A slow fade spreads a cut over many frames, so it is found from the sum of the differences over a run.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·comp5.6.1</span><span class="ph understand">understand</span>Why does weaving two fields comb where things move, and why does a cut show as a jump in the difference of brightness counts?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33comp57">
+  <h2 class="sthead"><span class="stno">33comp57</span>Cleaning and Tracking Across Frames</h2>
+  <p data-pid="dabde2">Grain differs from frame to frame; the scene does not. Sarah’s software lines up five frames by their motion (31comp86, 30comp47) and averages them, so the grain’s width falls like one over the root of the count (30q1). Where a lining-up fails, because something has just come into view, it weights frames by how alike they are there, footing 1’s rule run across time.</p>
+  <pre class="lines" data-k="ember" data-label="this page: five frames averaged">
+\text{grain width } 6 \to \tfrac{6}{\sqrt5} = 2.7 @@ 
+  </pre>
+  <p data-pid="71d0f1">To add a drawn object to filmed footage, the camera’s own path is needed. Corners tracked from frame to frame (31comp82) are the views through a moving painter’s window (29q1) of fixed points; the camera’s place and turn in each frame, and the points, are chosen so the predicted views miss the tracks least in squares (31m), with wild tracks thrown out (31comp87). To lift an actor from the footage, each pixel is a mix of actor and background, I = αF + (1 − α)B. With the background known, from a plain screen or an empty shot (30comp52), and the actor’s colour guessed from nearby, α comes out of each channel.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one pixel at the edge of hair">
+B = (20,\ 200,\ 30),\ \ F = (180,\ 140,\ 120) @@ screen, hair
+I = (100,\ 170,\ 75) @@ the pixel
+\alpha = \tfrac{I - B}{F - B}:\ \tfrac{80}{160},\ \tfrac{-30}{-60},\ \tfrac{45}{90} @@ red, green, blue
+\htmlClass{new}{\alpha = 0.5} @@ half hair, half screen
+  </pre>
+  <p data-pid="16d168">Across-frames technique: <b>clean video by averaging frames lined up by their motion, weighting each by how alike it is where the lining-up may fail; find the camera’s path by choosing its place and turn in every frame so tracked points project, through the painter’s window, nearest their tracks in squares, wild tracks set aside; and lift a figure by solving I = αF + (1 − α)B for α where the background is known.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·comp5.7.1</span><span class="ph understand">understand</span>Why does averaging frames lined up by their motion remove grain without blurring the scene, and what must be known to solve for how much of a pixel is figure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33comp58">
+  <h2 class="sthead"><span class="stno">33comp58</span>Scoring a Picture Against the Original</h2>
+  <p data-pid="a30cf9">Randy compares a compressed photo with its original. The plainest score is the average squared miss per pixel (32comp3), turned into decibels against the largest possible pixel squared, so that higher is better and each tenfold drop in the miss adds ten.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two misses">
+\text{score} = 10\log_{10}\tfrac{255^2}{\text{mean squared miss}} @@ decibels (17)
+\text{miss } 26:\ 34.0,\ \ \text{miss } 100:\ 28.1 @@ 
+  </pre>
+  <p data-pid="43c03f">But the eye forgives some misses (32comp4) and not others. Randy takes a flat patch, 100, 104, 96, 100, and spoils it two ways with the same squared miss of 100: once by brightening every pixel by 10, once by scattering the pixels. Both score 28.1. The second score compares each small window’s means, spreads and the covariance (30g2) between original and copy, the covariance being near a correlation (31n1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the second score, in two parts">
+\tfrac{2\mu_x\mu_y + C_1}{\mu_x^2 + \mu_y^2 + C_1} @@ means alike
+\times\ \tfrac{2\sigma_{xy} + C_2}{\sigma_x^2 + \sigma_y^2 + C_2} @@ spreads and pattern alike
+C_1 = (0.01 \times 255)^2,\ C_2 = (0.03 \times 255)^2 @@ small, to keep it steady
+\text{brightened by } 10:\ 0.996 @@ 
+\htmlClass{new}{\text{scattered}:\ 0.17} @@ same squared miss
+  </pre>
+  <p data-pid="2d45c1">Picture-score technique: <b>score a copy against its original by ten times the log of the largest pixel squared over the mean squared miss, which counts every miss alike; or by comparing each small window’s means, spreads and covariance and averaging over windows, which is near 1 when brightness shifts and falls when the pattern is spoiled, closer to what the eye sees.</b> Neither score knows what the picture shows.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·comp5.8.1</span><span class="ph understand">understand</span>Why can two copies with the same mean squared miss get very different scores from comparing means, spreads and covariance in small windows?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33comp59">
+  <h2 class="sthead"><span class="stno">33comp59</span>Asking Viewers</h2>
+  <p data-pid="0c9ed8">For a new video coder, Evita asks viewers. Each watches every clip in a shuffled order of their own, so tiredness and the clip before tilt no clip in particular, and marks each from 5, excellent, to 1, bad. Viewers whose marks disagree badly with everyone’s are set aside by a rule fixed beforehand. The clip’s score is the average mark, with an interval (30q4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: one clip, 24 viewers">
+\bar x = 3.6,\ \ S = 0.8 @@ 
+3.6 \pm 2.07 \times \tfrac{0.8}{\sqrt{24}} = 3.6 \pm 0.34 @@ t for 23 (30q4)
+n \ge \big(\tfrac{1.96 \times 0.8}{0.2}\big)^2 = 61.5 @@ for ± 0.2 (30q5)
+\htmlClass{new}{62 \text{ viewers}} @@ four times the viewers halves the margin
+  </pre>
+  <p data-pid="8316c3">The marks are words in order, and treating the steps between them as equal is a choice. Two clips are compared by whether their intervals overlap, or better by each viewer’s difference between them, since viewers differ in how harshly they mark. From here on, a <i>viewer score</i> is this average mark with its interval.</p>
+  <p data-pid="06cc3a">Viewer-score technique: <b>show each viewer every clip in a shuffled order, collect marks on a five-word scale, set aside viewers by a fixed rule, and report the average with its interval; the number of viewers for a margin m is about (1.96 S/m)², and two coders are best compared through each viewer’s own difference.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·comp5.9.1</span><span class="ph understand">understand</span>Why are clips shown in a shuffled order to each viewer, and how does the number of viewers needed grow as the margin shrinks?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33comp510">
+  <h2 class="sthead"><span class="stno">33comp510</span>Moves to Watch Out For</h2>
+  <p data-pid="039dd3">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{blur harder to clear the grain}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a plain blur smears edges; weight by brightness difference (33comp51)
+\text{conductivity step } \lambda = \tfrac12 \text{ on a picture}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; with four neighbours the step must stay at most a quarter (33comp52)
+\text{paste the pixel values, then blur the seam}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; paste the slopes and let the edge fix the rest (33comp53)
+\text{average the three shots’ readings}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; divide each by its exposure time first, and drop burnt readings (33comp55)
+\text{same squared miss, so same quality}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a shift and a scatter score alike there but not in windows (33comp58)
+\text{every viewer sees the clips in one order}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; shuffle each viewer’s order (33comp59)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·comp5.10.1</span><span class="ph understand">understand</span>Which move above averages exposures before putting them on one scale, and what must be done to each reading first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">33·comp5.11.1</span><span class="tagq">do</span>Take a short row of pixels across an edge, add grain of your own, and smooth it by a plain bell, by an edge-keeping average and by ticks of edge-stopping heat; compare how each treats the edge.</div>
+  <div class="chq"><span class="chid">33·comp5.11.2</span><span class="tagq">make</span>Make up a small source patch and a target with a different brightness, paste the patch by its slopes, and check that the result has the source’s second differences inside and the target’s values at the edge.</div>
+  <div class="chq"><span class="chid">33·comp5.11.3</span><span class="tagq">converse</span>A good copy scores high on the windowed score. Decide whether a high windowed score means viewers will rate the copy well, and give a case where they would not.</div>
+  <div class="chq"><span class="chid">33·comp5.11.4</span><span class="tagq">edge</span>Say what the edge-keeping average becomes as its brightness width grows without bound, and as it shrinks to zero.</div>
+  <div class="chq"><span class="chid">33·comp5.11.5</span><span class="tagq">open</span>No formula yet matches viewers’ marks for every kind of damage. Say what kinds of damage you would test a new score on first, and how you would compare it with viewer scores.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r33comp4.html">← 33·comp4 · how do you undo a blur?</a><a href="r33econ.html">33·econ · can option prices be solved like heat spreading? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="c1959f">The edge-keeping average is the <b>bilateral filter</b>; comparing patches is <b>non-local means</b>; the least-spread piece is the <b>Kuwahara filter</b>; the plain bell blur a <b>Gaussian blur</b>; all are <b>edge-preserving smoothing</b>. Edge-stopping heat is <b>anisotropic diffusion</b> (<b>Perona-Malik diffusion</b>), the conductivity the <b>edge-stopping function</b>. Pasting by slopes is <b>gradient-domain image processing</b> or <b>Poisson image editing</b> (<b>seamless cloning</b>), the four-neighbour rule the <b>discrete Laplacian</b> of <b>Poisson’s equation</b>; filling holes is <b>inpainting</b>, and copying patches <b>exemplar-based inpainting</b>. Choosing the sharpest shot is <b>focus stacking</b>, weighting by exposure <b>exposure fusion</b>, mixing coarse and fine layers apart a <b>Laplacian pyramid</b>, and equal channel averages the <b>grey world</b> assumption of <b>white balance</b>. Merging exposure times is <b>multi-exposure HDR capture</b> into a <b>radiance map</b>, recovering the camera’s curve the <b>camera response function</b>, the log-shaped display curve <b>tone mapping</b>, the broadcast curve <b>hybrid log-gamma</b> (HLG), and drawing in light values <b>high-dynamic-range rendering</b>. Weaving and averaging fields are <b>deinterlacing</b> by <b>weave</b> and <b>bob</b> or <b>line averaging</b>, choosing per pixel <b>motion-adaptive deinterlacing</b>; finding cuts is <b>shot transition detection</b> by <b>histogram difference</b>, fades <b>gradual transitions</b>; scaling frames is <b>deflickering</b>. Averaging lined-up frames is <b>video denoising</b> with <b>motion compensation</b>, the camera path <b>match moving</b> or <b>camera tracking</b> by <b>bundle adjustment</b>, and lifting a figure <b>video matting</b> by the <b>compositing equation</b>, with a <b>chroma key</b> screen. The decibel score is <b>peak signal-to-noise ratio</b> (PSNR) from the <b>mean squared error</b>; the windowed score the <b>structural similarity index</b> (SSIM). Asking viewers is <b>subjective video quality</b> assessment, the five-word scale <b>absolute category rating</b>, and the average the <b>mean opinion score</b> (MOS).</p>
+  <h3>Who said it first</h3>
+  <p data-pid="3a0a8b">Carlo Tomasi and Roberto Manduchi named the bilateral filter in 1998; Antoni Buades, Bartomeu Coll and Jean-Michel Morel gave non-local means in 2005; Michiyoshi Kuwahara and colleagues published their filter in 1976. Pietro Perona and Jitendra Malik proposed anisotropic diffusion in 1990. Patrick Pérez, Michel Gangnet and Andrew Blake set out Poisson image editing in 2003, and Marcelo Bertalmío and colleagues named image inpainting in 2000. Tom Mertens, Jan Kautz and Frank Van Reeth published exposure fusion in 2007; Paul Debevec and Jitendra Malik recovered radiance maps from several exposures in 1997. Hybrid log-gamma was developed by the BBC and NHK and standardised in 2015 and 2016. Zhou Wang, Alan Bovik and colleagues published SSIM in 2004. Methods for viewer scoring are set out in recommendations of the International Telecommunication Union, such as ITU-R BT.500 and ITU-T P.910.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

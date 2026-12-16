@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>36·comp2 · How Does a Camera Catch Colour?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r36chem4.html">← 36·chem4 can light be turned straight into fuel or current?</a><a href="r36concl.html">next: 36·∎ colour is a blindness coloured in →</a></p>
+  <div class="tags"><span class="tag vcls">graphics and signals</span><span class="tag comp">36·comp2 · computing</span></div>
+  <h1>How Does a Camera Catch Colour?</h1>
+  <p data-pid="977213">How does a camera catch colour? Its sensor is a grid of wells that count light, and a well cannot tell red from blue. So each well wears one coloured filter, and the camera guesses the other two amounts from the neighbours. This page builds that guess and the fringes it leaves at an edge, sets the exposure from the count of levels in the brightest stop, reads a colour’s wavelength and purity off the chart of 36f1, paints invisible light in visible colours, cuts a picture down to a few hundred colours, builds a picture out of small pictures, and grades the colour of a liquid with one reading of 18chem’s absorbance. Each uses 36comp’s three bytes and averaged places, 36e5’s ray from white, and 32g3’s frequencies in disguise.</p>
+  <p class="gesture" data-pid="a31ab0">A colour is three numbers, and every job on this page is arithmetic on the three: average them over neighbours, count their levels, measure them along a ray, map them by a grid, split them at a middle, or compare them by distance. Before trusting the result, ask which of the three was measured at this place and which was guessed from somewhere else.</p>
+</header>
+
+<section class="class step" data-step="36comp21">
+  <h2 class="sthead"><span class="stno">36comp21</span>Colour Rebuilt From a Mosaic</h2>
+  <p data-pid="b8f9d9">Jean’s camera has twelve million wells, and over them lies a mosaic of filters in tiles of two by two: one red, two green, one blue. Green gets two because the eye takes most of its sense of brightness from green (36comp9’s weights). Each well keeps one of the three amounts; the other two must come from neighbours.</p>
+  <p data-pid="296ab3">At a red well, the four wells beside it are green and the four on the corners are blue. The camera gives the red well the average green of the first four and the average blue of the other four, a weighted average with equal weights (16g5). In a smooth patch of sky the guess is very good, because the neighbours see nearly the same colour.</p>
+  <p data-pid="3090ac">At an edge it fails. Jean photographs a white wall against a black doorway, the edge running down between two columns of wells. The last white well of a red and green row is green; its red is the average of a white red well and a black one, and its blue comes from the white blue wells above and below it. The first black well beside it is red.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two wells beside the edge">
+\text{green well: } r = \tfrac{255 + 0}{2} = 128 @@ one red neighbour on each side
+\text{so } (128,\ 255,\ 255) @@ a cyan fringe on the white
+\text{red well: } g = \tfrac{255 + 0 + 0 + 0}{4} \approx 64 @@ one green neighbour is white
+\htmlClass{new}{\text{so } (0,\ 64,\ 128)} @@ a blue fringe on the black
+  </pre>
+  <p data-pid="123c01">Mosaic technique: <b>a sensor whose every place keeps one of the three amounts fills in the other two as averages of the nearest places that kept them; where colour changes slowly the guess is close, and at a sharp edge the three amounts are averaged over different places, so they disagree and a thin false colour lines the edge; red and blue are kept at only every other place each way, so stripes finer than four places can come out in disguise, by 32g3 and 36comp7.</b> Better fill-ins average along an edge rather than across it. A camera with three sensors behind a prism, or with three layers stacked in one well, keeps all three amounts at every place and has no fringe of this kind.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">36·comp2.1.1</span><span class="ph understand">understand</span>How does a sensor that keeps one amount at each place give every place three amounts, and why does the guess leave a false colour along a sharp edge?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="36comp22">
+  <h2 class="sthead"><span class="stno">36comp22</span>Exposure Read From the Count of Levels</h2>
+  <p data-pid="11eca8">Mike’s camera keeps each well’s count as a whole number from 0 to 4095, twelve places in twos (36comp1). The count is in proportion to the light. So halving the light, one stop, halves the count, and the brightest stop, counts from 2048 to 4095, holds half of all the levels there are.</p>
+  <pre class="lines" data-k="ember" data-label="this page: levels in each stop">
+2048 \text{ to } 4095:\ 2048 \text{ levels} @@ the brightest stop
+1024 \text{ to } 2047:\ 1024 \text{ levels} @@ one stop down
+64 \text{ to } 127:\ 64 \text{ levels} @@ five stops down
+\htmlClass{new}{\text{each stop down: half the levels}} @@ a geometric list (4k)
+  </pre>
+  <p data-pid="10e058">Light also arrives at random, and a count with average N wobbles by about √N, a measured fact held in trust here. So a well that catches four times the light has twice the wobble but four times the count: its share of wobble halves. Shadows are where the levels are few and the wobble is large. From here on, the <i>level chart</i> of a picture is 9·stat’s histogram of its counts, brightest on the right.</p>
+  <p data-pid="72fe02">Mike shoots a pale sky over a dark field. His first try leaves the level chart ending well short of the right edge, so he lengthens the exposure until the chart’s right end just touches the edge without piling up there, then darkens the picture afterwards. A count pinned at 4095 has lost its value: every brighter light gives the same number, so the map from light to count is no longer one-to-one there (9d), and no later step brings the detail back.</p>
+  <p data-pid="0d2d34">Right-edge technique: <b>since each stop down holds half the levels of the stop above and light’s random wobble is a smaller share of a larger count, expose so that the level chart’s brightest values just reach the top without piling up there, and darken later if the picture should look darker; this gives the shadows the most levels and the least share of wobble, and the only thing to avoid is pinning any count at the top.</b> Many cameras help by striping the places that are near the top, and by outlining the edges that are sharpest to show what is in focus. A zoom done by the camera’s program only cuts out and enlarges part of the grid, so it adds no detail the wells did not catch.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">36·comp2.2.1</span><span class="ph understand">understand</span>Why does exposing a picture as brightly as possible without pinning any count at the top give the shadows the most levels and the least share of wobble?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="36comp23">
+  <h2 class="sthead"><span class="stno">36comp23</span>Wavelength and Purity Read on the Chart</h2>
+  <p data-pid="ef99b4">Sarah’s paint chart gives each colour a wavelength and a purity instead of three numbers. They come from 36e5’s ray: on the horseshoe of 36f1 at one brightness, draw the ray from the white point through the colour until it meets the curved edge. The edge is the curve of spikes (36c3), so the point where the ray meets it is the colour of a single wavelength.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a mustard yellow on the chart">
+\text{ray from white meets the edge at } 580 \text{ nm} @@ read off the curve of spikes
+|WC| = 0.12,\ \ |WP| = 0.16 @@ lengths on the chart
+\htmlClass{new}{\text{purity} = \tfrac{0.12}{0.16} = 0.75} @@ the share of the way out
+  </pre>
+  <p data-pid="6a2821">From here on, the <i>ray wavelength</i> of a colour is the wavelength of the spike where the ray from white through it meets the curved edge, and its <i>purity</i> is the share of the way from white to that edge at which it sits: 36e5’s r, read on the chart. A spike has purity 1 and white has purity 0.</p>
+  <p data-pid="392fc3">A purple sends the ray into the straight edge of purples (36c3), where no spike lies. Then the ray is run backwards from white through to the curved edge on the other side, and the colour is named by that wavelength with a mark that it is the opposite: a magenta is “opposite 530 nm”, a green.</p>
+  <p data-pid="a4ce82">Ray-wavelength technique: <b>name a colour by the wavelength where the ray from the white point through it meets the curve of spikes, and by its purity, the ratio of its distance from white to that point’s distance from white along the same ray; for a purple, run the ray backwards and give the opposite wavelength instead.</b> Both depend on which white is chosen, so the white is always stated with them.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">36·comp2.3.1</span><span class="ph understand">understand</span>How are a colour’s wavelength and purity read off the colour chart, and what changes when the colour is a purple?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="36comp24">
+  <h2 class="sthead"><span class="stno">36comp24</span>Painting Light the Eye Cannot See</h2>
+  <p data-pid="6bde44">Claire’s survey camera takes three pictures of the same farmland at once: one in green light, one in red, and one in near infrared, past the window of 36b3. The eye cannot see the third. She shows the three on a screen anyway, sending infrared to the screen’s red, red to its green and green to its blue.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s map, place by place">
+(R, G, B)_{\text{screen}} = (\text{ir},\ \text{red},\ \text{green}) @@ one shift of the three bands
+\text{leaves: ir high, red low} @@ leaves reflect infrared strongly
+\text{so leaves show bright red} @@ 
+\htmlClass{new}{\text{water: all three low, so near black}} @@ water takes infrared
+  </pre>
+  <p data-pid="7de486">From here on, a <i>painted picture</i> is one whose screen colours are a chosen map of measured readings, not the colours the eye would see. The map is a grid of 27d, sending the three readings to the three screen amounts; any grid that keeps the readings apart will do, and the reader must be told which one was used.</p>
+  <p data-pid="4035da">One reading alone, such as warmth across a roof, is painted by a scale of colours from low to high. The scale should grow steadily in lightness, by 36comp9’s weights, because the eye reads lightness as order. A rainbow scale runs from dark blue up to a bright yellow and back down to a darker red, so equal steps of warmth look unequal and a bright band appears where nothing special happens.</p>
+  <p data-pid="1cd643">Painting technique: <b>show readings the eye cannot see by mapping them onto the screen’s three amounts through a stated grid, so that each kind of surface gets a colour of its own; and paint one reading by a scale whose lightness rises steadily from low to high, so that order on the page matches order in the readings.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">36·comp2.4.1</span><span class="ph understand">understand</span>How are readings the eye cannot see turned into a picture, and why should a scale for one reading grow steadily in lightness?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="36comp25">
+  <h2 class="sthead"><span class="stno">36comp25</span>A Picture Cut to a Few Colours</h2>
+  <p data-pid="475474">Randy must store a photo for an old display that shows only 256 colours chosen from the cube of 36comp1. Which 256? Not an even grid of the cube: a photo of a forest uses greens and browns and almost no pinks, so a fixed grid wastes most of its colours.</p>
+  <p data-pid="683e38">He puts every place’s colour, a point of the cube, in one box just big enough to hold them all. He finds the box’s longest side, sorts the points along it, and cuts the box at the middle value, so half the points fall on each side. Then he does the same to each of the two boxes, and again, eight rounds in all.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s eight rounds">
+1 \to 2 \to 4 \to \cdots \to 2^8 = 256 @@ every box cut in two each round
+\text{each box: } \tfrac{1}{256} \text{ of the places} @@ cut at the middle value
+\text{palette colour} = \text{average of its box} @@ the averaged place (36comp8)
+\htmlClass{new}{\text{each place} \to \text{its nearest palette colour}} @@ distance in the cube (18a2)
+  </pre>
+  <p data-pid="87a2a1">From here on, the <i>middle value</i> of a list is the value with as many of the list at or below it as at or above it. Cutting at the middle value gives each palette colour about the same number of places, so the colours go where the picture has many places, and a box is cut along its longest side so that each box ends up small where it matters.</p>
+  <p data-pid="b0781f">Box-cut technique: <b>to choose k colours for a picture, put all its colours in one box, repeatedly cut a box along its longest side at the middle value of its colours until there are k boxes, take each box’s average as a palette colour, and give each place its nearest palette colour.</b> Another way builds a tree whose every branch splits the cube into eight smaller cubes by one more place in twos of each amount, and merges the least used branches until k are left.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">36·comp2.5.1</span><span class="ph understand">understand</span>How does cutting boxes of colours at their middle values choose a small set of colours that suits one picture?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="36comp26">
+  <h2 class="sthead"><span class="stno">36comp26</span>A Picture Made of Pictures</h2>
+  <p data-pid="e9057f">Evita wants a poster of Murphy made from her library of a thousand small holiday photos. She cuts the picture of Murphy into a grid of cells, sixty across and eighty down, and reduces each cell to its average colour, the averaged place of 36comp8 taken over the whole cell.</p>
+  <p data-pid="ab222e">She reduces each library photo to its average colour the same way. Then, for each cell, she picks the photo whose average is nearest the cell’s, by distance in the cube (18a2). From across the room the cells blend into Murphy, by 36i3’s side by side becoming mixed; up close, each cell is a photo.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one cell">
+\text{cell average } (140,\ 110,\ 70) @@ a tabby brown
+\text{photo A } (150,\ 115,\ 60):\ \sqrt{100 + 25 + 100} = 15 @@ 
+\text{photo B } (120,\ 120,\ 90):\ \sqrt{400 + 100 + 400} = 30 @@ 
+\htmlClass{new}{\text{choose A}} @@ the nearer average
+  </pre>
+  <p data-pid="6069ff">Tile-matching technique: <b>cut a picture into cells, reduce each cell and each library picture to its average colour, and fill each cell with the library picture whose average is nearest; the cells blend into the whole when seen from far enough.</b> Two refinements help. Limit how often one photo may be used, or a large even patch becomes the same photo repeated; and match a few averages inside each cell, a grid of two by two, so that a photo’s light side lands on the light side of the cell.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">36·comp2.6.1</span><span class="ph understand">understand</span>How is a picture built from a library of small pictures, and why does it look like the whole only from far enough away?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="36comp27">
+  <h2 class="sthead"><span class="stno">36comp27</span>A Liquid’s Colour From One Reading</h2>
+  <p data-pid="9ba96d">Terry buys malt syrup for baking, and the label gives a colour number. A maker grades it with 18chem’s absorbance. Light at 430 nm, a deep blue, passes through a cell of the liquid 1 cm wide. A darker liquid takes more of that blue, and absorbance counts the powers of ten by which the light is dimmed (18chem1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: two readings">
+\text{colour number} = 12.7 \times A_{430} @@ cell 1 cm wide
+A_{430} = 0.62:\ 12.7 \times 0.62 \approx 7.9 @@ a pale syrup
+\text{dark: diluted 1 in 10, } A = 0.85 @@ kept inside the reliable range
+\htmlClass{new}{12.7 \times 0.85 \times 10 \approx 108} @@ times the dilution
+  </pre>
+  <p data-pid="645123">A dark syrup would let so little blue through that the reading flattens, the stray-light edge of 18chem. So it is diluted with clear water first. By the absorbance technique (18chem2) absorbance is in proportion to concentration, so the reading of the diluted sample times the dilution is the reading the undiluted liquid would have given.</p>
+  <p data-pid="859fd2">One-reading technique: <b>to grade a liquid’s colour by one number, read its absorbance at one agreed wavelength through an agreed path and multiply by an agreed factor; dilute a dark sample until the reading is low enough to trust, and multiply back by the dilution.</b> One number gives darkness only. Two liquids with the same number can differ in hue, so a full colour needs the three numbers of 17meas11 or the whole spectrum.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">36·comp2.7.1</span><span class="ph understand">understand</span>How is a liquid’s colour graded by one absorbance reading, and why is a dark sample diluted first and multiplied back?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="36comp28">
+  <h2 class="sthead"><span class="stno">36comp28</span>Moves to Watch Out For</h2>
+  <p data-pid="5bd82d">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{every place of the photo was measured in full}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each well kept one amount; two were averaged from neighbours (36comp21)
+\text{a darker exposure is safer for the shadows}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the shadows then get fewer levels and more wobble; only pinning at the top is lost (36comp22)
+\text{a colour’s ray wavelength is fixed by the colour alone}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it depends on the white the ray starts from (36comp23)
+\text{a rainbow scale shows warmth most clearly}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but its lightness rises and falls, so it shows bands that are not there (36comp24)
+\text{choose the palette as an even grid of the cube}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but wastes colours the picture never uses; cut boxes at middle values (36comp25)
+\text{grade a dark liquid without diluting it}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; dilute first, read, then multiply back, or the reading flattens (36comp27)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">36·comp2.8.1</span><span class="ph understand">understand</span>Which move above trusts a measurement that was partly guessed, and which footing says where the guess came from?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">36·comp2.9.1</span><span class="tagq">do</span>Fill in the missing amounts at a blue place of the two by two mosaic by averaging its neighbours, and say which neighbours give green and which give red.</div>
+  <div class="chq"><span class="chid">36·comp2.9.2</span><span class="tagq">make</span>Make a painting scale of your own for one reading whose lightness rises steadily, give its colours as three bytes, and check each step’s lightness by the screen’s weights.</div>
+  <div class="chq"><span class="chid">36·comp2.9.3</span><span class="tagq">converse</span>The box-cut technique gives each palette colour about the same number of places. Say whether the converse holds: must a palette that shares the places equally come from cutting boxes at middle values?</div>
+  <div class="chq"><span class="chid">36·comp2.9.4</span><span class="tagq">edge</span>Find what the ray-wavelength technique gives for a colour that sits exactly at the white point, and for one that sits exactly on the curve of spikes.</div>
+  <div class="chq"><span class="chid">36·comp2.9.5</span><span class="tagq">open</span>Filling in a mosaic well at edges, fine stripes and noise all at once has no single best method. Choose a way to judge a fill-in, and say what you would need to show to be sure no other fill-in does better by it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r36chem4.html">← 36·chem4 · can light be turned straight into fuel or current?</a><a href="r36concl.html">36·∎ · colour is a blindness coloured in →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="557980">The mosaic is a <b>colour filter array</b>, and the two by two tile with two greens is the <b>Bayer filter</b>; filling in is <b>demosaicing</b>, the equal-weight average is <b>bilinear interpolation</b>, and the false colour at edges is <b>colour fringing</b> or <b>zippering</b>, a kind of <b>aliasing</b>; filling in along edges is <b>edge-directed interpolation</b>. Three sensors behind a prism make a <b>three-CCD camera</b>, and three stacked layers the <b>Foveon X3</b> sensor; shifting the sensor to sample every colour at every place is <b>microscanning</b> or <b>pixel shift</b>. The level chart is the <b>image histogram</b>, a stop is an <b>f-stop</b> or <b>exposure value</b> step, the wobble is <b>shot noise</b>, and exposing to the top is <b>exposing to the right</b> (ETTR); a count pinned at the top is <b>clipping</b>. The stripes are <b>zebra patterning</b>, the outlines <b>focus peaking</b>, and the program’s zoom <b>digital zoom</b>. The ray wavelength is the <b>dominant wavelength</b>, the opposite one the <b>complementary wavelength</b>, and the purity the <b>excitation purity</b>, read on the <b>CIE 1931 chromaticity diagram</b> from a <b>white point</b> such as <b>D65</b>. A painted picture is <b>false colour</b>; infrared to red, red to green and green to blue is <b>colour infrared</b>, and a scale for one reading is a <b>colour map</b>, a steadily lightening one <b>perceptually uniform</b>, as <b>viridis</b> is. Choosing few colours is <b>colour quantization</b>, the palette an <b>indexed colour</b> palette; the box cut is <b>median cut</b>, and the tree the <b>octree</b> method. The picture of pictures is a <b>photographic mosaic</b>. The colour number is the <b>Standard Reference Method</b> (SRM) colour, and Europe’s scale is the <b>EBC</b> colour, about twice it.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="f56272">Bryce Bayer of Kodak patented the two by two mosaic in 1976. The Foveon X3 stacked sensor reached cameras in 2002. Thomas Knoll and others promoted exposing to the right for digital cameras in the early 2000s. The CIE set the chromaticity diagram in 1931. Colour infrared film came into use in the 1940s and became a standard tool for surveying crops and forests from the air (not yet revisited). Paul Heckbert gave median cut in 1982, and Michael Gervautz and Werner Purgathofer the octree method in 1988. Robert Silvers made photographic mosaics popular in the 1990s. The Standard Reference Method colour was adopted in 1950 by a society of malt chemists.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

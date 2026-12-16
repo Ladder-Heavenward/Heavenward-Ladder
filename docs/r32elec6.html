@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>32·elec6 · How Do Samples and Pulses Fit Through a Narrow Band?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r32elec5.html">← 32·elec5 how do you predict and cancel distortion?</a><a href="r32elec7.html">next: 32·elec7 how do you design a filter from the response you want? →</a></p>
+  <div class="tags"><span class="tag vcls">signals and control</span><span class="tag elec">32·elec6 · electrical engineering</span></div>
+  <h1>How Do Samples and Pulses Fit Through a Narrow Band?</h1>
+  <p data-pid="594b5e">How do samples and pulses fit through a narrow band? 32g proved that samples at twice the top frequency hold a signal, and 32g3 that anything faster comes back in disguise. Real equipment has to live with that rule at every turn: a converter turns samples back into a voltage as a staircase, a phone call wants a third of the samples a recorder took, a radio chip must drop most of its samples with no multiplier to spare, a narrow radio band is sampled far below twice its frequency, and bits sent down a line must not smear into each other. This page reads each with 32e’s transform, 32i’s gain per turning, 32elec27’s step letter z⁻¹ and 32g’s samples.</p>
+  <p class="gesture" data-pid="38a56a">Every step on this page asks one question: where do the copies go? Sampling makes copies of a band at every multiple of the rate, holding and filling in dims some of them, dropping samples folds them onto each other, and a pulse’s copies decide whether it is zero at its neighbours. So draw the band and its copies first, place the filter or the rate so the copies do not land on what is wanted, and only then do the arithmetic.</p>
+</header>
+
+<section class="class step" data-step="32elec61">
+  <h2 class="sthead"><span class="stno">32elec61</span>A Staircase Smoothed Back to a Wave</h2>
+  <p data-pid="5ac206">Jean’s music player turns its list of samples, 44 100 a second, back into a voltage. Its converter sets the voltage to each sample and holds it there until the next, so the output is a staircase. From here on, a <i>hold</i> is a converter that keeps each sample’s level for one whole sample time T.</p>
+  <p data-pid="5185de">The staircase is the list of samples, each a short click of size x(nT) times T, blended with a box of width T (32elec21). So each frequency of the samples is multiplied by the box’s transform (32e1), as in 32elec22.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the hold does to a frequency">
+\textstyle\int_0^T e^{-2\pi i f t}\,dt = T\,\text{sinc}(fT)\,e^{-i\pi f T} @@ the box’s transform, slid by T/2
+f = \tfrac{1}{2T}:\ \text{sinc}(\tfrac12) = \tfrac{2}{\pi} \approx 0.64 @@ about 3.9 dB down at half the rate
+20 \text{ kHz}:\ \text{sinc}(0.454) \approx 0.69 @@ Jean’s top note, 3.2 dB down
+\htmlClass{new}{24.1 \text{ kHz copy}:\ \text{sinc}(0.546) \approx 0.58} @@ the copy above the band, only 4.8 dB down
+  </pre>
+  <p data-pid="6496a8">The samples also carry a copy of the band at every multiple of the rate (32g3), and the box only dims them; its zeros fall at the multiples themselves, not at the copies beside them. So a low-pass after the hold, from here on the <i>smoothing filter</i>, removes the copies, and a gentle lift of 1/sinc(fT) inside the band undoes the droop. Joining the samples by straight lines instead blends them with a triangle, two boxes blended (32d1): the droop becomes sinc², deeper, but the copies fall faster, and the line to each sample cannot be drawn until that sample has arrived, a delay of one sample.</p>
+  <p data-pid="a83b1f">Hold technique: <b>a converter that holds each sample for a time T is the samples blended with a box of width T, so every frequency f comes out multiplied by sinc(fT) and delayed by T/2: a droop to 2/π at half the rate, and copies of the band near every multiple of the rate that are only dimmed; a smoothing filter after it removes the copies, and a lift of 1/sinc(fT) in the band undoes the droop; joining samples by straight lines multiplies by sinc² instead, dimming the copies faster at the price of more droop and one sample of delay.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec6.1.1</span><span class="ph understand">understand</span>Why does holding each sample for one sample time make a gain that droops toward half the rate, and why is a smoothing filter still needed after the hold?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32elec62">
+  <h2 class="sthead"><span class="stno">32elec62</span>Dropping and Filling In Samples</h2>
+  <p data-pid="4b39f6">Claire records at 48 000 samples a second and must send the sound down a line that takes 16 000. Keeping every third sample is not enough: anything between 8 kHz and 24 kHz in the recording would fold down into the new band (32g3). So she first runs a low-pass that cuts everything above 8 kHz, then keeps every third sample.</p>
+  <p data-pid="967112">From here on, <i>dropping by M</i> is keeping every Mth sample, and <i>filling in by L</i> is putting L − 1 zeros after each sample. Filling in makes the rate L times higher but leaves the spectrum as it was, so the old band and its copies now all lie inside the new half rate; a low-pass at the old half rate keeps only the first, and multiplying by L restores the level the zeros diluted.</p>
+  <pre class="lines" data-k="ember" data-label="this page: changing the rate">
+48 \to 16 \text{ kHz}:\ \text{cut above } 8,\ \text{drop by } 3 @@ cut first, or the top folds down
+16 \to 48 \text{ kHz}:\ \text{fill in by } 3,\ \text{cut above } 8,\ \times 3 @@ the copies at 16 and 32 removed
+44.1 \to 48:\ \tfrac{48\,000}{44\,100} = \tfrac{160}{147} @@ lowest terms
+\htmlClass{new}{\text{fill by } 160,\ \text{one cut at } 22.05,\ \text{drop by } 147} @@ up, one filter, down
+  </pre>
+  <p data-pid="f40a7a">Most of the work can be skipped: a sample that will be dropped need not be computed, and a zero that was filled in need not be multiplied. So the filter runs at the low rate, with its taps shared out in turn among the outputs.</p>
+  <p data-pid="3ae956">Rate-change technique: <b>to lower the rate by M, cut every frequency above the new half rate and keep every Mth sample; to raise it by L, put L − 1 zeros after each sample, cut above the old half rate and multiply by L; for a ratio L/M, fill in by L, cut once below the lower of the two half rates, and drop by M, computing only the samples that are kept.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec6.2.1</span><span class="ph understand">understand</span>Why must a signal be filtered before samples are dropped, and what does filling in with zeros do to its spectrum?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32elec63">
+  <h2 class="sthead"><span class="stno">32elec63</span>Sampling Fast to Round Finely</h2>
+  <p data-pid="390f55">Mike’s recorder wants a band up to 20 kHz but samples at 64 times 40 kHz, with coarse steps. From here on, <i>sampling K times fast</i> means sampling at K times the rate the band needs. Rounding each sample to a step q leaves an error spread evenly between −q/2 and q/2, with mean square q²/12 (30m), and when it wanders freely from sample to sample its power is shared evenly over every frequency from 0 to half the rate.</p>
+  <p data-pid="8cbb06">So in Mike’s recorder the rounding noise is shared over a range 64 times wider than the band, so the band holds only a 64th of it; a sharp digital cut and a drop by 64 (footing 2) then throw the rest away. Better still, the recorder feeds each rounding error back and takes it off the next sample before rounding.</p>
+  <pre class="lines" data-k="ember" data-label="this page: rounding error, fed back">
+y_n = \text{round}(x_n - e_{n-1}) = x_n - e_{n-1} + e_n @@ e the error made at each rounding
+E_{\text{out}} = (1 - z^{-1})\,E @@ the step letter (32elec27)
+|1 - e^{-2\pi i f/f_s}| = 2\,|\sin(\pi f/f_s)| @@ small at low f, 32·elec’s delay residue (32elec2)
+\text{plain}:\ 10\log_{10} 64 \approx 18 \text{ dB less} @@ 3 dB a doubling
+\htmlClass{new}{\text{fed back}:\ 30\log_{10} 64 - 5.2 \approx 49 \text{ dB less}} @@ 9 dB a doubling
+  </pre>
+  <p data-pid="b381f3">The fed-back noise is not removed, only pushed: it piles up near half the fast rate, far above the band, where the digital cut removes it. A loop that feeds back two past errors pushes harder still, but must be checked like any loop (26elec85), or it swings.</p>
+  <p data-pid="e836a8">Fast-rounding technique: <b>a rounding error that wanders freely spreads its power evenly from 0 to half the rate, so sampling K times fast leaves only 1/K of it in the band, 3 dB for each doubling; taking each rounding error off the next sample multiplies the error by 1 − z⁻¹, whose gain 2|sin(πf/fₛ)| is small at low frequencies, so the noise is pushed above the band, where a digital cut and a drop of rate remove it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec6.3.1</span><span class="ph understand">understand</span>Why does sampling faster than the band needs lower the rounding noise in the band, and how does feeding back each rounding error push the noise out of the band?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32elec64">
+  <h2 class="sthead"><span class="stno">32elec64</span>Changing the Rate With Adders Only</h2>
+  <p data-pid="57bf23">Randy’s radio chip samples at 64 MHz and must drop to 1 MHz, and it has no multiplier to spare at that speed. Before dropping by R it must cut the top, and the cheapest cut is a running total of R samples, the average of 32i2 without the division.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a total of R samples, rearranged">
+\textstyle\sum_{j=0}^{R-1} z^{-j} = \dfrac{1 - z^{-R}}{1 - z^{-1}} @@ a geometric sum (15i)
+\tfrac{1}{1 - z^{-1}}:\ s_n = s_{n-1} + x_n @@ keep a running total, at the fast rate
+1 - z^{-R} \text{ after dropping by } R = 1 - z^{-1} @@ R fast steps back is one slow step back
+\htmlClass{new}{|H| = \left|\dfrac{\sin(\pi f R/f_s)}{\sin(\pi f/f_s)}\right|} @@ zero at every multiple of the new rate
+  </pre>
+  <p data-pid="b0cbd2">So the chip keeps a running total at the fast rate, drops by R, and takes the difference of neighbours at the slow rate: no multiplies at all. Its zeros fall at every multiple of the new rate, exactly the frequencies that fold onto 0 (32g3). One stage cuts gently, so N stages are stacked, multiplying the gain to the Nth power.</p>
+  <p data-pid="e9782c">The running total grows without end and must overflow. It does not matter. A register of b bits keeps only the remainder by 2ᵇ (26elec108’s wrapping counter), and the remainder of a difference depends only on the remainders of its parts (4j7); so if the true output fits in b bits, the wrapped arithmetic gives it exactly. The gain at 0 is Rᴺ, so b must hold the input’s bits plus N log₂ R. Rung 43’s clock arithmetic carries the full proof.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a 4-bit register, R = 4, every input 3">
+\text{totals}: 3, 6, 9, 12, 15, 18 \to 2, 21 \to 5, 24 \to 8 @@ wraps past 15
+\text{kept}: 12,\ 8 @@ every fourth total
+\htmlClass{new}{8 - 12 = -4 \to 12 = 4 \times 3} @@ the true sum of four inputs
+  </pre>
+  <p data-pid="eb9ad2">Adders-only technique: <b>a running total of R samples followed by dropping by R is the same as a running total at the fast rate, a drop by R, and a difference of neighbours at the slow rate, which needs no multiplies and has zeros at every multiple of the new rate; stack N such stages for a steeper cut, and let the totals wrap round in registers of the input’s bits plus N log₂ R, since sums and differences of remainders give the true output whenever it fits.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec6.4.1</span><span class="ph understand">understand</span>How does a running total, a drop of rate and a difference of neighbours make a filter with adders only, and why is it safe to let the running total wrap round?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32elec65">
+  <h2 class="sthead"><span class="stno">32elec65</span>Sampling a Narrow Band Slowly</h2>
+  <p data-pid="e596e3">Sarah’s receiver has already squeezed a radio signal into a band from 20 to 25 MHz. The sample-rebuild technique (32g2) would ask for 50 million samples a second, twice the top. But the band is only 5 MHz wide, and nothing lies below it.</p>
+  <p data-pid="c88127">Sampling at fₛ copies the band and its mirror below 0 to every multiple of fₛ (32g3). The copies stay apart if the band sits wholly inside one half-rate zone, between (n − 1)fₛ/2 and n fₛ/2 for some whole n. Then the zone folds down onto 0 to fₛ/2 cleanly: upright when n is odd, back to front when n is even.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the band from 20 to 25 MHz">
+\tfrac{2 f_{\text{top}}}{n} \le f_s \le \tfrac{2 f_{\text{bottom}}}{n - 1} @@ inside the nth zone
+n = 4:\ 12.5 \le f_s \le 13.3 \text{ MHz} @@ 
+f_s = 13:\ \text{zone } 19.5 \text{ to } 26 @@ the band fits
+\htmlClass{new}{20 \to 6,\ \ 25 \to 1 \text{ MHz}} @@ n even: folded back to front
+  </pre>
+  <p data-pid="0620b9">The higher n, the closer fₛ must come to twice the width, and the narrower the window of good rates, so a small drift of the clock or the band can push a copy into the band. Everything else that could fold into the zone must be cut by a band filter first, noise included, and the sampler itself must be fast enough to catch a 25 MHz wave at one instant, since its tiny timing wobble is multiplied by the high frequency.</p>
+  <p data-pid="74632d">Band-sampling technique: <b>a band from f_bottom to f_top can be sampled at any rate fₛ with 2f_top/n ≤ fₛ ≤ 2f_bottom/(n − 1) for a whole n, so the band lies in one half-rate zone and folds down onto 0 to fₛ/2 without overlap, upright for odd n and back to front for even n; the lowest such rate nears twice the band’s width, at the cost of narrow margins, a band filter in front, and a sampler whose timing is good enough for the high frequency.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec6.5.1</span><span class="ph understand">understand</span>When can a narrow band be sampled far below twice its top frequency, and what decides whether its folded copy comes out upright or back to front?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32elec66">
+  <h2 class="sthead"><span class="stno">32elec66</span>Pulses That Vanish at Their Neighbours</h2>
+  <p data-pid="fabc20">Terry sends bits down a long cable as pulses, one every T, each pulse a +1 or a −1 times a fixed shape p. The receiver reads the line at each instant kT. If p is not zero at the other instants, every neighbour leaks into the reading: from here on, that leak is <i>smear between symbols</i>. The shape must be 1 at its own instant and 0 at every other, and fit in as narrow a band as possible.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the samples of a pulse are coefficients again">
+\textstyle\int_0^{1/T} \sum_k P(f - \tfrac{k}{T})\,e^{2\pi i f nT}\,df @@ the copies of P every 1/T, added
+= \textstyle\int P(f)\,e^{2\pi i f nT}\,df = p(nT) @@ the pieces tile the line (32e3)
+p(nT) = 0 \text{ for } n \ne 0,\ p(0) = 1 @@ the wish
+\htmlClass{new}{\textstyle\sum_k P(f - \tfrac{k}{T}) = T} @@ its coefficients are T and 0s (32b3)
+  </pre>
+  <p data-pid="8d45e9">So the pulse vanishes at its neighbours exactly when its transform, added to its copies every 1/T, is flat. The narrowest such transform is a box of width 1/T, whose pulse is sinc(t/T) (32g2): no band to spare, but its tails fall only as 1/t, so a small error in the reading instant picks up a large sum of tails. Widen the band by a share β, letting the transform fall from T to 0 as half a cosine wave that is lopsided about 1/(2T) the same way on each side; the copies still add flat, and the tails now fall as 1/t³.</p>
+  <p data-pid="8050c8">Overlay every stretch of the received line one symbol long and the traces form an eye: open in the middle, where every trace passes near +1 or −1, and closed toward the edges. The eye’s height is the room left for noise, its width the room for timing error; more of the band spent on β opens the eye wider in time.</p>
+  <p data-pid="312924">Clean-instant technique: <b>a pulse is 1 at its own instant and 0 at every other instant kT exactly when its transform and its copies shifted by every multiple of 1/T add to a constant; the box of width 1/T gives the sinc pulse in the least band, and a transform whose edge falls as a half cosine, lopsided the same on both sides of 1/(2T), costs a share β more band and makes tails that fall far faster; the eye drawn by overlaying symbol-long stretches shows the room left for noise and timing.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec6.6.1</span><span class="ph understand">understand</span>What must a pulse’s transform do for the pulse to vanish at every other symbol instant, and what does spending a little more band buy?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32elec67">
+  <h2 class="sthead"><span class="stno">32elec67</span>Undoing the Line</h2>
+  <p data-pid="63f59f">Joy’s cable adds an echo: each pulse arrives whole at its own instant and again at half size one symbol late. In the step letter the line multiplies by 1 + 0.5z⁻¹. From here on, an <i>undoing filter</i> is a filter of taps at the symbol spacing chosen so that the line followed by the filter leaves each pulse 1 at its own instant and 0 at the neighbours.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three taps against one echo">
+\tfrac{1}{1 + 0.5 z^{-1}} = 1 - 0.5 z^{-1} + 0.25 z^{-2} - \cdots @@ a geometric sum (15i)
+(1 + 0.5z^{-1})(1 - 0.5z^{-1} + 0.25z^{-2}) @@ keep three taps
+= 1 + 0.125\,z^{-3} @@ the near neighbours are cleared
+\text{gain of the undoing at half the rate}:\ \tfrac{1}{|1 - 0.5|} = 2 @@ noise there doubled
+\htmlClass{new}{\text{echo } 0.9:\ \tfrac{1}{0.1} = 10} @@ noise there ten times larger
+  </pre>
+  <p data-pid="871939">The undoing filter divides by the line’s gain at each frequency (32elec22), so where the line is weak it lifts the noise as much as the signal. A line with a deep notch cannot be undone without a flood of noise; then a filter that balances leftover smear against lifted noise does better than one that clears the smear entirely.</p>
+  <p data-pid="b7028e">A real line changes as cables warm and connections change. So the taps are learned: the sender opens with symbols the receiver knows, the receiver compares its output with them, and nudges each tap against the miss times the sample that tap saw, the running estimate of 32elec3 and a step of 28q’s downhill walk. After the opening it compares with its own decisions, which are right nearly always.</p>
+  <p data-pid="e0d26d">Undoing technique: <b>a filter of taps at the symbol spacing, set so the line followed by the filter is 1 at its own instant and 0 at the nearest neighbours, clears the smear between symbols by dividing by the line’s gain, and so lifts the noise wherever the line is weak; the taps are learned by nudging each against the miss times the sample it saw, first on symbols both ends know and then on the receiver’s own decisions.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec6.7.1</span><span class="ph understand">understand</span>How does a filter of taps undo the smear a line adds, why does it lift the noise where the line is weak, and how are its taps kept up to date?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32elec68">
+  <h2 class="sthead"><span class="stno">32elec68</span>Moves to Watch Out For</h2>
+  <p data-pid="75d1d0">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the hold’s box removes the copies}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; its zeros sit at the multiples of the rate, not at the copies beside them; a smoothing filter is still needed (32elec61)
+\text{keep every third sample, then filter}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the top folds down the moment samples are dropped; cut first (32elec62)
+\text{feeding the error back removes it}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it is pushed above the band and removed by the cut that follows (32elec63)
+\text{the running total overflows, so widen it without end}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; wrapping is exact when the true output fits; the input’s bits plus N log₂ R suffice (32elec64)
+\text{a narrow band: any rate over twice its width}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the band must sit inside one half-rate zone, and only some rates allow that (32elec65)
+\text{divide by the line’s gain everywhere}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; where the line is weak the noise is lifted with the signal (32elec67)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec6.8.1</span><span class="ph understand">understand</span>Which move above drops samples before cutting the top, and what happens to the frequencies above the new half rate?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">32·elec6.9.1</span><span class="tagq">do</span>Choose a sample rate for a narrow band that lies wholly above its own width, say which zone it falls in, and say whether it folds upright or back to front.</div>
+  <div class="chq"><span class="chid">32·elec6.9.2</span><span class="tagq">make</span>Make an adders-only rate changer with two stages, follow one value through the wrapping registers, and say how many bits the registers need.</div>
+  <div class="chq"><span class="chid">32·elec6.9.3</span><span class="tagq">converse</span>A pulse whose copies add flat vanishes at its neighbours. Must a pulse that vanishes at its neighbours have a transform that falls to zero beyond some frequency?</div>
+  <div class="chq"><span class="chid">32·elec6.9.4</span><span class="tagq">edge</span>What does the band-sampling rule give when the band starts at zero frequency, and which earlier technique does it become?</div>
+  <div class="chq"><span class="chid">32·elec6.9.5</span><span class="tagq">open</span>How should the taps of an undoing filter be chosen when the line’s notch is deep and the noise is known, so that leftover smear and lifted noise together do least harm? Say what you would weigh, and how far a rule can settle it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r32elec5.html">← 32·elec5 · how do you predict and cancel distortion?</a><a href="r32elec7.html">32·elec7 · how do you design a filter from the response you want? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="24136c">The hold is a <b>sample and hold</b> or <b>zero-order hold</b>, its droop the <b>sinc droop</b> or <b>aperture effect</b>, the lift an <b>inverse-sinc</b> or <b>droop compensation</b> filter, and the smoothing filter the <b>reconstruction filter</b> or <b>anti-imaging filter</b>; the copies are <b>images</b>. Joining samples by lines is a <b>first-order hold</b>, or <b>linear interpolation</b>. Changing the rate is <b>multirate processing</b> or <b>sample-rate conversion</b>; dropping is <b>decimation</b> or <b>downsampling</b>, filling in is <b>interpolation</b> or <b>upsampling</b>, and computing only what is kept is the <b>polyphase</b> form. Sampling fast is <b>oversampling</b>, the rounding error <b>quantization noise</b>, and feeding it back <b>noise shaping</b>, the heart of the <b>delta-sigma converter</b>. The adders-only filter is the <b>cascaded integrator-comb (CIC) filter</b>: the running totals are <b>integrators</b>, the differences <b>combs</b>, and the extra bits <b>bit growth</b>; letting the totals wrap is <b>two’s complement wrap-around</b>, or modular arithmetic. Sampling a narrow band slowly is <b>undersampling</b>, <b>band-pass sampling</b> or <b>harmonic sampling</b>; the zones are <b>Nyquist zones</b>, and the folded band upside down is <b>spectral inversion</b>. Smear between symbols is <b>intersymbol interference (ISI)</b>; the flat-copies condition is the <b>Nyquist ISI criterion</b>; the half-cosine edge is the <b>raised-cosine</b> filter with <b>roll-off factor</b> β, often split as a <b>root-raised-cosine</b> pair between sender and receiver; the overlay is the <b>eye pattern</b> or <b>eye diagram</b>. The undoing filter is an <b>equalizer</b>: one that clears the smear is <b>zero-forcing</b>, one that balances smear and noise is the <b>minimum mean square error</b> equalizer, and one that learns its taps is <b>adaptive</b>, run on a <b>training sequence</b> and then <b>decision-directed</b>, usually by the <b>least mean squares</b> rule.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="51239a">Harry Nyquist set out the condition for pulses free of smear in 1928, in the same paper that counted 2B pulses a second through a band B. Robert Lucky built the first automatic adaptive equalizer for telephone data lines at Bell Labs in 1965; the least mean squares rule is from Bernard Widrow and Ted Hoff in 1960. Cutler filed a patent on feeding back the rounding error in the 1950s, and Inose, Yasuda and Murakami described the delta-sigma converter in 1962. Ronald Crochiere and Lawrence Rabiner set out multirate processing in their book of 1983. Eugene Hogenauer published the cascaded integrator-comb filter in 1981. Rodney Vaughan, Neil Scott and Rod White set out the rules for band-pass sampling in 1991.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

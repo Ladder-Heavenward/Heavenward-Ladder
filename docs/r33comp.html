@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>33·comp · How Do You Step Heat and Waves on a Grid?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r33chem4.html">← 33·chem4 what does current against voltage show about an electrode?</a><a href="r33comp2.html">next: 33·comp2 how else can a field be computed than on a grid? →</a></p>
+  <div class="tags"><span class="tag vcls">algorithms</span><span class="tag comp">33·comp · computing</span></div>
+  <h1>How Do You Step Heat and Waves on a Grid?</h1>
+  <p data-pid="8cce9e">How do you step heat and waves on a grid? 33k stepped heat forward and found the tick must be short, and 33nav carried the air along on a grid. This page tunes such grids: a heat step with no tick limit, solved by one sweep down a chain; a still plate from nine marks; slopes two orders better from the same three heights; a rate law split into easy parts; a plate stepped rows, then columns; the smoothing a grid adds without being asked; a second-order step, and why no simple step can avoid ripples at a jump; two grids offset by half for waves; and edges that let waves out. It reads each with 23a’s Taylor match, 33k2’s zigzag test, 27comp25’s chains and 33e2’s two running waves.</p>
+  <p class="gesture" data-pid="47feed">Taylor-match every step to see what it really solves, and test it with a zigzag to see whether anything grows. Steps that take the new values on both sides buy any tick at the price of a chain to solve, and chains are cheap. Splitting turns one hard tick into easy ones. A grid always adds something of its own, smoothing or rippling, and no simple step avoids both.</p>
+</header>
+
+<section class="class step" data-step="33comp1">
+  <h2 class="sthead"><span class="stno">33comp1</span>Averaging Old and New: a Heat Step With No Tick Limit</h2>
+  <p data-pid="f74f3e">Mike steps 33k2’s copper rod, but he wants ticks longer than its limit of 0.43 seconds. He replaces u_xx by the average of the three-point quotient at the old tick and at the new one. From here on, δ²U_j is U_(j−1) − 2U_j + U_(j+1), and r = κk/h² as in 33k2.</p>
+<div class="eqline c6" data-tex="U_j^{n+1} - U_j^n = \tfrac r2\big(\delta^2U_j^{n+1} + \delta^2U_j^n\big)"></div>
+  <pre class="lines" data-k="ember" data-label="this page: the zigzag test">
+U_j^n = g^n(-1)^j:\ \ \delta^2U_j \to -4\,U_j @@ both neighbours have the other sign
+g - 1 = \tfrac r2(-4g - 4) @@ 
+g = \tfrac{1 - 2r}{1 + 2r} @@ 
+\htmlClass{new}{|g| < 1 \text{ for every } r > 0} @@ any wave: 2r sin²(θ/2) in place of 2r
+  </pre>
+  <p data-pid="593585">The price: the new values appear on both sides, so each tick is a set of equations, one for each mark, each tying a mark to its two neighbours. Elimination on such a chain makes no fill (27comp25): sweep down, removing each unknown into the next row, then sweep back up. Mike tries r = 1 on three inside marks, ends at 0, starting from (0, 100, 0).</p>
+  <pre class="lines" data-k="ember" data-label="this page: one tick at r = 1">
+2U_1 - \tfrac12U_2 = 50 @@ row 1, its right side from the old values
+-\tfrac12U_1 + 2U_2 - \tfrac12U_3 = 0 @@ row 2
+-\tfrac12U_2 + 2U_3 = 50 @@ row 3
+U_1 = 25 + \tfrac14U_2 \ \to\ U_2 = \tfrac{20}{3} + \tfrac{4}{15}U_3 @@ sweep down
+\tfrac{28}{15}U_3 = \tfrac{160}{3} \Rightarrow U_3 \approx 28.6 @@ the last row
+\htmlClass{new}{U_2 \approx 14.3,\ \ U_1 \approx 28.6} @@ sweep back up
+  </pre>
+  <p data-pid="7b2663">Nothing went below 0, where 33k2’s forward step at r = 1 gave −100; but the middle now sits below its neighbours, because at r = 1 the zigzag is kept with the factor −1/3, fading and flipping. Average-step technique: <b>step the heat statement by averaging the three-point quotient at the old and the new tick; every wave on the grid is multiplied by (1 − 2r sin²(θ/2))/(1 + 2r sin²(θ/2)), never more than 1 in size, so any tick is safe, and the error shrinks as the square of both the gap and the tick; each tick is a chain of equations solved by one sweep down and one back, at a cost in proportion to the number of marks.</b> For long ticks the zigzag fades slowly and flips sign every tick.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·comp.1.1</span><span class="ph understand">understand</span>Why does averaging the old and new space quotients allow any tick, and how is each tick’s chain of equations solved cheaply?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33comp2">
+  <h2 class="sthead"><span class="stno">33comp2</span>Nine Marks for a Still Plate</h2>
+  <p data-pid="6b3542">Joy solves 33k4’s plate again, top edge at 100 and the other edges at 0, at the same gap h = 1/3, where the four-neighbour grid gave 37.5 and 12.5 against the series’ 38.07 and 11.93. She uses the corner marks too. Taylor’s match (23b) in both directions shows that the four-neighbour average misses Δu by a term in h², and that the corners can cancel it when Δu = 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: nine marks">
+\tfrac{1}{6h^2}\Big(4\textstyle\sum_{\text{side}} + \sum_{\text{corner}} - 20u_0\Big) @@ 
+= \Delta u + \tfrac{h^2}{12}\,\Delta(\Delta u) + \ldots @@ the matching polynomials, in x and in y
+\htmlClass{new}{\Delta u = 0 \Rightarrow \text{error of order } h^4} @@ a still plate
+  </pre>
+  <p data-pid="45c444">So each inside value is four parts its side neighbours to one part its corners, over twenty. The plate’s top corners sit on a jump from 100 to 0, and the grid takes the halfway value, 50, as 32c3’s sums do. Joy names the top inside marks P and the bottom ones Q, as 33k4 did.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s plate">
+20P = 4(100 + Q + 0 + P) + (50 + 100 + 0 + Q) @@ a top mark
+20Q = 4(P + Q + 0 + 0) + (0 + P + 0 + 0) @@ a bottom mark
+Q = \tfrac{5}{16}P,\ \ \tfrac{231}{16}P = 550 @@ 
+\htmlClass{new}{P \approx 38.10,\ \ Q \approx 11.90} @@ the series: 38.07 and 11.93
+  </pre>
+  <p data-pid="8d1a00">Nine-mark technique: <b>for a still state, set each inside value to four times the sum of its side neighbours plus the sum of its corner neighbours, over twenty; the h² error of the four-neighbour average cancels, leaving an error of order h⁴ for the same marks.</b> With a load on the right side the cancelling needs a matching blend of the load at the nine marks.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·comp.2.1</span><span class="ph understand">understand</span>How do the corner marks cancel the leading error of the four-neighbour average for a still state?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33comp3">
+  <h2 class="sthead"><span class="stno">33comp3</span>More From the Same Three Heights</h2>
+  <p data-pid="9095d7">Evita needs the slopes of a smooth wave from its heights on a grid. 23comp3’s both-ways quotient is off by h²f‴/6. She lets the slopes at the two neighbouring marks appear too, on the left side with a weight α, and matches Taylor polynomials (23a) on both sides.</p>
+  <pre class="lines" data-k="ember" data-label="this page: tying the slopes together">
+\alpha f^{\prime}_{j-1} + f^{\prime}_j + \alpha f^{\prime}_{j+1} = a\,\tfrac{f_{j+1} - f_{j-1}}{2h} @@ 
+\text{left: } (1 + 2\alpha)f^{\prime} + \alpha h^2 f^{\prime\prime\prime} + \ldots @@ f′ at j ± 1 matched
+\text{right: } a f^{\prime} + \tfrac a6 h^2 f^{\prime\prime\prime} + \ldots @@ 
+1 + 2\alpha = a,\ \ \alpha = \tfrac a6 @@ match both
+\htmlClass{new}{\alpha = \tfrac14,\ \ a = \tfrac32} @@ error h⁴f⁽⁵⁾/180
+  </pre>
+  <p data-pid="0d96d7">Three heights now give the slopes to h⁴, two orders better than the both-ways quotient, with no wider reach. The price: each slope is tied to its neighbours, so the slopes come as a chain of equations, solved by footing 1’s sweep. For a sine at gap 0.1:</p>
+  <pre class="lines" data-k="ember" data-label="this page: the errors as shares of the slope">
+\tfrac{h^2}{6} \approx 1.7 \times 10^{-3} @@ both-ways
+\htmlClass{new}{\tfrac{h^4}{180} \approx 5.6 \times 10^{-7}} @@ tied slopes
+  </pre>
+  <p data-pid="df27e4">Tied-slope technique: <b>let the slopes at a mark and its two neighbours appear together, α f′_(j−1) + f′_j + α f′_(j+1) = a (f_(j+1) − f_(j−1))/2h, and choose α and a by matching Taylor polynomials; α = 1/4 and a = 3/2 give an error of h⁴f⁽⁵⁾/180 from the same three heights, against the both-ways quotient’s h²f‴/6, at the price of one chain solve for all the slopes.</b> Short waves on the grid gain the most.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·comp.3.1</span><span class="ph understand">understand</span>Why does letting neighbouring slopes appear on the left side gain accuracy, and what does that cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33comp4">
+  <h2 class="sthead"><span class="stno">33comp4</span>Half, Whole, Half</h2>
+  <p data-pid="653888">Randy models a rod that spreads heat along itself and also loses heat to the air, faster where its fins are. Each part alone is easy: the loss at each mark fades it by e^(−λ_j k) exactly (17j), and the spreading is footing 1’s step. He wants a tick of both. Write the marks as a list U: the spreading part is U′ = AU and the loss part U′ = BU, with A and B grids (27d), and a tick of each is its exponential, the power series of 23a with a grid in it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what each order misses">
+e^{(A+B)k} = I + (A+B)k + \tfrac{(A+B)^2}{2}k^2 + \ldots @@ the exact tick
+e^{Ak}e^{Bk}:\ k^2 \text{ term } \tfrac{A^2 + 2AB + B^2}{2} @@ one part, then the other
+\text{miss} = \tfrac{AB - BA}{2}\,k^2 @@ the order of the two matters (29j)
+e^{Bk/2}e^{Ak}e^{Bk/2}:\ k^2 \text{ term } \tfrac{(A+B)^2}{2} @@ half, whole, half
+\htmlClass{new}{\text{miss of order } k^3 \text{ a tick}} @@ 
+  </pre>
+  <p data-pid="026c8b">Over a fixed time T there are T/k ticks, so one-after-the-other is off by order k overall, and half-whole-half by order k². If the loss were the same at every mark, A and B would commute and both would be exact in time; the fins are what make the order matter. Two half ticks of loss in a row join into one, so half-whole-half costs no more than one-after-the-other, apart from the first and last half.</p>
+  <p data-pid="1463aa">Half-whole-half technique: <b>to step a rate law U′ = (A + B)U whose parts are each easy alone, take half a tick of one part, a whole tick of the other and half a tick of the first again; the miss per tick is of order k³ instead of the (AB − BA)k²/2 of taking the parts one after the other, so the error over a fixed time falls as k² instead of k, and there is no miss at all when the parts commute.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·comp.4.1</span><span class="ph understand">understand</span>Why does taking half a tick of one part on each side of a whole tick of the other beat taking the parts one after the other, and when do both give the same answer?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33comp5">
+  <h2 class="sthead"><span class="stno">33comp5</span>Rows, Then Columns</h2>
+  <p data-pid="e76491">Randy’s next model is a square plate with m marks on a side. Footing 1’s average step works on the plate too, but each tick is then one system of m² unknowns, each tied to four neighbours; banded, its elimination costs about m⁴ steps a tick (27comp25). He splits the spreading by direction instead. From here on, δ_x² and δ_y² are the three-point sums along a row and along a column.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two half ticks">
+\big(1 - \tfrac r2\delta_x^2\big)U^{*} = \big(1 + \tfrac r2\delta_y^2\big)U^n @@ new along rows
+\big(1 - \tfrac r2\delta_y^2\big)U^{n+1} = \big(1 + \tfrac r2\delta_x^2\big)U^{*} @@ new along columns
+g = \tfrac{1 - a_x}{1 + a_x}\cdot\tfrac{1 - a_y}{1 + a_y} @@ a = 2r sin²(θ/2), each direction
+\htmlClass{new}{|g| \le 1 \text{ for every } r} @@ each factor at most 1 in size
+  </pre>
+  <p data-pid="8685b2">In each half tick the new values are tied along one direction only: m separate chains of m, each one sweep of footing 1, at about eight steps a mark. A tick costs in proportion to the number of marks.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cost of a tick">
+m = 100:\ \ m^4 = 10^8 @@ one banded solve
+\htmlClass{new}{2 \times 8 \times 10^4 \approx 1.6 \times 10^5} @@ rows, then columns
+  </pre>
+  <p data-pid="1c7008">Rows-then-columns technique: <b>on a plate, take each half tick new along one direction and old along the other, then swap; every wave is multiplied by a product of two factors of the form (1 − a)/(1 + a), so any tick is safe, and each half tick is a set of separate chains solved by sweeps, so a tick costs in proportion to the number of marks.</b> Steps of this kind are the splitting of footing 4 taken by direction.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·comp.5.1</span><span class="ph understand">understand</span>Why does stepping a plate new along rows and then new along columns stay safe for any tick, and why is it cheap?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33comp6">
+  <h2 class="sthead"><span class="stno">33comp6</span>The Smoothing a Grid Adds by Itself</h2>
+  <p data-pid="194744">Evita carries a patch of dye down a river on 33nav2’s upwind grid: speed u = 0.5 m/s, gap Δx = 10 m and tick Δt = 10 s, so s = 0.5. The statement q_t + uq_x = 0 carries the patch unchanged (33g1), but on her grid it spreads. She Taylor-matches the step (23a) to see what it really solves.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the upwind step solves">
+\tfrac{q^{\text{new}}_i - q_i}{\Delta t} = q_t + \tfrac{\Delta t}{2}q_{tt} + \ldots @@ in time
+-u\tfrac{q_i - q_{i-1}}{\Delta x} = -uq_x + \tfrac{u\Delta x}{2}q_{xx} - \ldots @@ in space
+q_{tt} = u^2q_{xx} @@ from q_t = −uq_x, twice
+\htmlClass{new}{q_t + uq_x = \tfrac{u\Delta x}{2}(1 - s)\,q_{xx}} @@ a heat term the river never had
+  </pre>
+  <p data-pid="33e9fb">From here on, a grid’s <i>false smoothing</i> is the heat-statement term its Taylor match leaves behind. Evita’s widens the patch by about √(2κt), as 33b3’s bell spreads, whatever the river itself does.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s patch">
+\tfrac{0.5 \times 10}{2}(1 - 0.5) = 1.25 \text{ m}^2/\text{s} @@ false smoothing
+\sqrt{2 \times 1.25 \times 3600} \approx 95 \text{ m} @@ widening in an hour
+\htmlClass{new}{s = 1:\ \text{none}} @@ the exact copy of 33nav
+  </pre>
+  <p data-pid="2c5fd7">Taylor-match technique: <b>expand a grid step by Taylor polynomials in space and time, and use the statement to turn time slopes into space slopes; the terms left over are what the grid adds: a term in the second slope is false smoothing, which widens and flattens shapes and drains their energy, and a term in the third slope is a false spread of speeds, which sends waves of different lengths at different speeds and leaves ripples; their sizes say how fine the grid must be.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·comp.6.1</span><span class="ph understand">understand</span>How does a Taylor match show what a grid step really solves, and what do an extra second-slope term and an extra third-slope term each do to a moving shape?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33comp7">
+  <h2 class="sthead"><span class="stno">33comp7</span>Second Order, and Why It Must Ripple</h2>
+  <p data-pid="7f2dbc">Jean wants a step for the carried dye that is right to second order. She takes the Taylor polynomial in time to its second term, turns the time slopes into space slopes by the statement, and puts in 23comp3’s both-ways quotient and the three-point quotient.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the second-order step">
+q(t + \Delta t) = q - u\Delta t\,q_x + \tfrac{u^2\Delta t^2}{2}q_{xx} @@ q_t = −uq_x, q_tt = u²q_xx
+q_i^{\text{new}} = q_i - \tfrac s2(q_{i+1} - q_{i-1}) + \tfrac{s^2}{2}\delta^2q_i @@ safe for s ≤ 1
+\text{weights: } \tfrac{s(1+s)}{2},\ \ 1 - s^2,\ -\tfrac{s(1-s)}{2} @@ one is below 0
+\htmlClass{new}{s = \tfrac12,\ \text{a jump}:\ 0.375 + 0.75 = 1.125} @@ a new peak behind the jump
+  </pre>
+  <p data-pid="2071a6">Could any step be second order and make no new peaks? From here on, a step is <i>peak-free</i> if every new value is an average of old ones with fixed weights w_m, none below 0, on the marks m gaps away. The weights are then chances (30i). Being exact for 1, x and x², carried s gaps, needs their average to be −s and their average square s².</p>
+  <pre class="lines" data-k="ember" data-label="this page: no room for both">
+\textstyle\sum w_m = 1,\ \sum m\,w_m = -s,\ \sum m^2 w_m = s^2 @@ 
+\textstyle\sum (m + s)^2 w_m = s^2 - 2s^2 + s^2 = 0 @@ the spread about the average
+\htmlClass{new}{\text{all weight at } m = -s:\ s \text{ whole}} @@ only an exact copy
+  </pre>
+  <p data-pid="b40c99">Whether a step converges at all is settled by two checks. Each tick’s error is the old error carried by the step, plus Δt times the step’s miss from its Taylor match. If the miss heads to 0 with the gap and the step never grows anything past a fixed bound, then after T/Δt ticks the error is at most about T times the largest miss, which heads to 0. For linear steps the converse holds too.</p>
+  <p data-pid="0c201d">Second-order technique: <b>for a carried quantity, the step q_i − (s/2)(q_(i+1) − q_(i−1)) + (s²/2)δ²q_i is second order and safe for s ≤ 1, but has a weight below 0 and makes new peaks at a jump; no linear step whose weights are all at least 0 can be second order unless s is a whole number, since its weights would need average −s and spread 0; and a linear step converges exactly when it is consistent, its miss heading to 0, and stable, nothing growing past a fixed bound.</b> Steps that change their weights with the data get past the barrier.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·comp.7.1</span><span class="ph understand">understand</span>Why can no linear step that never makes new peaks be second order, and what two checks together make a linear step converge?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33comp8">
+  <h2 class="sthead"><span class="stno">33comp8</span>Two Grids Offset by Half</h2>
+  <p data-pid="07493c">Sarah steps a long rope on a grid. 33e1’s statement y_tt = c²y_xx splits into two first-order laws, for the rope’s speed v = y_t and its slope w = y_x: the slope’s change along the rope pulls the speed, and the speed’s change along the rope tilts the slope.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two laws for one rope">
+v_t = c^2\,w_x,\ \ \ w_t = v_x @@ tension pulls by the slope (33e1); y_xt = y_tx (28d)
+  </pre>
+  <p data-pid="78effc">She keeps speeds at the marks and at half ticks, and slopes halfway between the marks at whole ticks: two grids offset by half a gap and half a tick. Every quotient is then both-ways (23comp3), so second order, and each law steps the other in turn.</p>
+  <pre class="lines" data-k="ember" data-label="this page: leapfrog on the offset grids">
+v_j^{n+\frac12} = v_j^{n-\frac12} + \tfrac{c^2k}{h}\big(w_{j+\frac12}^n - w_{j-\frac12}^n\big) @@ 
+w_{j+\frac12}^{n+1} = w_{j+\frac12}^n + \tfrac kh\big(v_{j+1}^{n+\frac12} - v_j^{n+\frac12}\big) @@ 
+w = \tfrac{Y_{j+1} - Y_j}{h},\ v = \tfrac{Y^{n+1} - Y^n}{k} @@ gives 33k3’s string grid
+\htmlClass{new}{\sigma = \tfrac{ck}{h} \le 1 \text{ along a line}} @@ 33k3’s reach
+  </pre>
+  <p data-pid="d25f07">In a plane or in space the zigzag runs along every direction at once, and 33k3’s working gives g + 1/g = 2 − 4dσ² in d directions; so σ ≤ 1/√2 in a plane and 1/√3 in space. The same offset grids step the electric and magnetic fields of a radio wave by their two swirl laws, which rung 34 carries.</p>
+  <p data-pid="86b05b">Offset-grid technique: <b>write a wave as two first-order laws, each quantity’s rate set by the other’s slope, and keep the two on grids offset by half a gap and half a tick; every quotient is both-ways and second order, each law steps the other in turn, the result is the plain wave grid, and it is safe only while σ = ck/h is at most 1 along a line, 1/√2 in a plane and 1/√3 in space.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·comp.8.1</span><span class="ph understand">understand</span>Why does placing two linked quantities on grids offset by half a gap and half a tick give second-order steps, and what limits the tick?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33comp9">
+  <h2 class="sthead"><span class="stno">33comp9</span>Edges That Let Waves Out</h2>
+  <p data-pid="087893">Terry computes ripples on a stretched sheet far larger than his patch of grid. Where the grid ends, a fixed edge would throw every ripple back in. 33e2’s statement splits into waves running each way; at a right edge only right-running waves should exist, and they obey 33g1’s carried-along law. A ripple meeting the edge at an angle θ is not carried straight out, though. Put in a ripple and its reflection as turnings (26a), e^(i(kx cos θ + ky sin θ − ωt)) and R times the one with −cos θ, and apply the edge rule with ω = ck.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the one-way edge">
+(\partial_t - c\,\partial_x)(\partial_t + c\,\partial_x)\,y = 0 @@ the two running waves (33e2)
+\text{edge rule: } y_t + c\,y_x = 0 @@ only waves running out
+-i\omega(1 + R) + ick\cos\theta\,(1 - R) = 0 @@ the rule on a ripple and its reflection
+R = -\tfrac{1 - \cos\theta}{1 + \cos\theta} @@ head on, 0
+\htmlClass{new}{\theta = 45^\circ:\ |R| \approx 0.17} @@ a sixth thrown back
+  </pre>
+  <p data-pid="63b118">Better rules match more angles. Or the patch can end in a layer that damps. Take footing 8’s two laws and add the same damping β to both: the right-running and left-running combinations each fade without stirring the other, so nothing is sent back at the layer’s face, and the wave dies inside. Keeping the face free of reflection at every angle needs the damping to act across the layer only, which a complex stretch of x in the layer does.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the damping layer, head on">
+v_t = c^2w_x - \beta v,\ \ \ w_t = v_x - \beta w @@ the same damping in both
+(v - cw)_t + c\,(v - cw)_x = -\beta\,(v - cw) @@ running right, fading
+(v + cw)_t - c\,(v + cw)_x = -\beta\,(v + cw) @@ running left, fading
+\htmlClass{new}{\text{no term turns one into the other}} @@ nothing reflects at the face
+  </pre>
+  <p data-pid="6751fa">Open-edge technique: <b>end a grid for waves with a rule that lets only outgoing waves exist, y_t + cy_x = 0 at a right edge, which passes head-on waves and throws back a share (1 − cos θ)/(1 + cos θ) of waves arriving at angle θ; or with a layer that adds the same damping to both of a wave’s two laws, so the outgoing and incoming waves stay separate, nothing reflects at the layer’s face, and the wave dies inside.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·comp.9.1</span><span class="ph understand">understand</span>Why does an edge rule that lets only outgoing waves exist throw back waves that arrive at an angle, and why does equal damping in both laws send nothing back at a layer’s face?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33comp10">
+  <h2 class="sthead"><span class="stno">33comp10</span>Moves to Watch Out For</h2>
+  <p data-pid="00243d">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{any tick is safe, so any tick is accurate}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; safe, but long ticks leave the zigzag flipping and the error grows as the tick squared (33comp1)
+e^{Ak}e^{Bk} \text{ is second order}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; one after the other misses by (AB − BA)k²/2 a tick; take half, whole, half (33comp4)
+\text{the patch spread, so the river mixes}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the upwind step adds uΔx(1 − s)/2 of false smoothing by itself (33comp6)
+\text{fixed weights, second order, no new peaks}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; weights at least 0 with average −s need spread 0: no such step (33comp7)
+\sigma \le 1 \text{ in space too}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; in space σ must be at most 1/√3 (33comp8)
+\text{a one-way edge lets every wave out}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; at an angle θ it throws back (1 − cos θ)/(1 + cos θ) (33comp9)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·comp.10.1</span><span class="ph understand">understand</span>Which move above expects fixed weights to give both second order and no new peaks, and what rules it out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">33·comp.11.1</span><span class="tagq">do</span>Run two ticks of the averaged heat step by hand on a few marks with a long tick, solving each tick’s chain by a sweep down and back, and compare with the forward step at the same tick.</div>
+  <div class="chq"><span class="chid">33·comp.11.2</span><span class="tagq">make</span>Make up a grid step of your own for a carried quantity, Taylor-match it, and name the false smoothing or false spread of speeds it adds.</div>
+  <div class="chq"><span class="chid">33·comp.11.3</span><span class="tagq">converse</span>A consistent, stable linear step converges. Decide whether a step seen to converge from one start must be stable, and give a reason.</div>
+  <div class="chq"><span class="chid">33·comp.11.4</span><span class="tagq">edge</span>Say what the averaged heat step does to the zigzag as the tick grows without bound, and why a smooth start can still come out well.</div>
+  <div class="chq"><span class="chid">33·comp.11.5</span><span class="tagq">open</span>No linear peak-free step is second order. Say what a step that changes its weights with the data might gain and lose, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r33chem4.html">← 33·chem4 · what does current against voltage show about an electrode?</a><a href="r33comp2.html">33·comp2 · how else can a field be computed than on a grid? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="f56590">The averaged step is the <b>Crank-Nicolson method</b>; a chain of equations is a <b>tridiagonal matrix</b>, and the sweep down and back the <b>tridiagonal matrix algorithm</b> or <b>Thomas algorithm</b>. The nine marks are the <b>nine-point stencil</b> for the Laplacian (a <b>Mehrstellen</b> scheme), and tied slopes are <b>compact finite differences</b>, the α = 1/4 case a <b>Padé scheme</b>. Half, whole, half is <b>Strang splitting</b>, one after the other <b>Lie-Trotter splitting</b>, and rows then columns the <b>alternating-direction implicit method</b> of Peaceman and Rachford. False smoothing is <b>numerical diffusion</b> (also <b>false diffusion</b> or artificial viscosity), the false spread of speeds <b>numerical dispersion</b>, the statement a step really solves its <b>modified equation</b>, and a slow gain or loss of energy over many ticks <b>energy drift</b>. The second-order step is the <b>Lax-Wendroff method</b>; a peak-free step is a <b>monotone scheme</b>; the barrier is <b>Godunov’s order barrier</b>; and consistent with stable giving convergent is the <b>Lax equivalence</b> result of Lax and Richtmyer. The offset grids are the <b>Yee grid</b> or staggered grid, and stepping fields on it the <b>finite-difference time-domain</b> method (FDTD); the radio wave’s two laws are Maxwell’s curl equations. The one-way edge is an <b>absorbing boundary condition</b> built on the <b>one-way wave equation</b>, better rules being those of <b>Engquist and Majda</b>, and the damping layer a <b>perfectly matched layer</b>, made by <b>complex coordinate stretching</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="b405fc">John Crank and Phyllis Nicolson published the averaged step in 1947, and Llewellyn Thomas gave the sweep in 1949. Donald Peaceman and Henry Rachford stepped rows then columns in 1955, and Gilbert Strang gave half, whole, half in 1968. Peter Lax and Robert Richtmyer gave the equivalence in 1956, Peter Lax and Burton Wendroff the second-order step in 1960, and Sergei Godunov the barrier in 1959. Lothar Collatz worked with nine-mark and other compact stencils in the 1950s, and Sanjiva Lele set out tied slopes for flow on grids in 1992. Kane Yee placed the fields on offset grids in 1966, and Allen Taflove named the method in 1980. Björn Engquist and Andrew Majda gave their edge rules in 1977, and Jean-Pierre Bérenger the matched layer in 1994.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>33·comp4 · How Do You Undo a Blur?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r33comp3.html">← 33·comp3 how does a machine step an equation forward?</a><a href="r33comp5.html">next: 33·comp5 how does software smooth and mend a photo? →</a></p>
+  <div class="tags"><span class="tag vcls">graphics and signals</span><span class="tag comp">33·comp4 · computing</span></div>
+  <h1>How Do You Undo a Blur?</h1>
+  <p data-pid="d2bdd1">How do you undo a blur? 33b4 found that heat run backward is lost: a blur is easy forward and nearly impossible to undo, because it shrinks fine detail almost to nothing, and noise in that detail is blown up on the way back. 31comp46 cut or shrank the weak stretches before inverting, and 31stat3 charged large answers. This page undoes a blur in other ways: by small corrections pushed back through the blur and stopped in time; by charging the jumps of the answer rather than their squares, so edges stay sharp; by projecting in turn onto each set of answers that are allowed, with a memory that finds the nearest one; and by one backward solve that gives the slope of a misfit with respect to thousands of inputs at once. Each uses 28q’s downhill steps, 27g’s side-turned grid, 32i’s gain at each speed, 32now’s plain size and 31b’s closest point.</p>
+  <p class="gesture" data-pid="9668b7">Never divide by a weak gain. Walk downhill instead, and stop when the leftover is the size of the noise, so weak detail is never forced back. If the answer is made of flat parts and edges, charge each jump by its plain size, so a few sharp jumps cost less than many small ones. If the answer must meet several conditions, meet each in turn, and remember what each step took off. And if a misfit depends on thousands of inputs through a solved system, run one solve backwards to get every slope at once.</p>
+</header>
+
+<section class="class step" data-step="33comp41">
+  <h2 class="sthead"><span class="stno">33comp41</span>Correct by the Blur Turned on Its Side</h2>
+  <p data-pid="2926c1">Claire’s telescope picture is blurred: each dot is a blend of its neighbours (32d1), b = Ax plus noise. She wants x. She asks for the x whose blur best matches b, and walks downhill on the misfit, as 28q1 walked down a valley. The uphill vector of the misfit holds the side-turned grid Aᵀ (27g1), and for a blur Aᵀ is the same blur flipped back to front.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one small correction a step">
+\text{misfit: } \tfrac12|b - Ax|^2 @@ 
+\text{uphill vector: } -A^{\mathsf T}(b - Ax) @@ the leftover, blurred back
+x_{k+1} = x_k + \omega\,A^{\mathsf T}(b - Ax_k) @@ from x₀ = 0
+\htmlClass{new}{\text{settles when } 0 < \omega < 2/\sigma_1^2} @@ σ₁ the largest stretch (31f), 28q2
+  </pre>
+  <p data-pid="924f46">Each step costs two blurs, one forward and one back, and never a division. For Claire’s blur, which takes half of each dot and a quarter of each neighbour, the gain at each speed is (1 + cos θ)/2 (32i2), at most 1, so any ω below 2 keeps the walk sound. From here on, this is the <i>pushed-back correction</i>.</p>
+  <p data-pid="6c4a4a">Pushed-back technique: <b>to undo b = Ax, start from 0 and repeat x ← x + ωAᵀ(b − Ax), a downhill step on the misfit ½|b − Ax|² that needs only products by A and by its side-turn; it settles for every ω between 0 and 2 over the square of A’s largest stretch.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·comp4.1.1</span><span class="ph understand">understand</span>Why does the side-turned blur appear in each correction, and what bounds the size of the step?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33comp42">
+  <h2 class="sthead"><span class="stno">33comp42</span>Stop Before the Noise Comes Back</h2>
+  <p data-pid="c4d4df">Claire’s blur works speed by speed (32i2), so her walk does too. At a speed where the gain is H, each step multiplies the error there by 1 − ωH². Strong speeds are recovered in a few steps; weak ones, the fine detail, barely move. The noise at a weak speed, divided by the tiny H, would swamp the picture, but the walk never gets that far.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two speeds after ten steps, ω = 1">
+\text{share recovered: } 1 - (1 - \omega H^2)^k @@ 
+H = 0.5:\ 1 - 0.75^{10} \approx 0.94 @@ nearly all
+H = 0.01:\ \approx k\,\omega H^2 = 0.001 @@ barely touched
+\htmlClass{new}{\text{noise there: } \tfrac{1}{H} \times 0.001 = 0.1 \text{ of itself}} @@ not a hundredfold
+  </pre>
+  <p data-pid="bbcea8">So the number of steps works as 31stat3’s charge: after k steps, the share kept at a stretch σ is about that of a charge λ = 1/(ωk). More steps, less charge. Stop when the leftover |b − Ax| has fallen to the size of the noise; past that the walk is only fitting noise. From here on, this is <i>stopping at the noise</i>.</p>
+<div class="eqline c6" data-tex="1 - (1 - \omega\sigma^2)^k \ \approx\ \tfrac{\sigma^2}{\sigma^2 + 1/(\omega k)}"></div>
+  <p data-pid="3c6e2c">Early-stop technique: <b>the pushed-back correction recovers each stretch σ by the share 1 − (1 − ωσ²)ᵏ after k steps, fast for strong stretches and slowly for weak ones, so stopping early acts as a charge of about 1/(ωk); stop when the leftover falls to the size of the noise, before the weak stretches bring the noise back enlarged.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·comp4.2.1</span><span class="ph understand">understand</span>How does stopping the corrections early act like a charge on large answers, and when should the walk stop?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33comp43">
+  <h2 class="sthead"><span class="stno">33comp43</span>Charge the Jumps, Not Their Squares</h2>
+  <p data-pid="cd312f">Jean scans a printed bar code and gets a noisy row of readings that should be flat bars with sharp edges. 31stat3’s kind of charge on the squared differences of neighbours would smooth the noise but turn each edge into a ramp. She charges each difference by its plain size instead, as 32now2 used plain size to pick few nonzero entries.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why squares make ramps">
+\text{one jump } J:\ \text{square } J^2,\ \text{plain } |J| @@ 
+n \text{ steps of } J/n:\ \text{square } J^2/n,\ \text{plain } |J| @@ 
+\text{squares prefer a ramp; plain size does not care} @@ 
+\htmlClass{new}{\text{a wiggle up } a \text{ and back: plain cost } 2|a|} @@ noise is charged, edges are not split
+  </pre>
+  <p data-pid="c34f18">The whole charge is the misfit plus λ times the sum of the plain sizes of the jumps. On two readings 0 and 1 it can be worked by hand: the jump survives, shrunk by 2λ, until λ reaches ½, and then the two merge. Wiggles smaller than λ are flattened; jumps much larger than λ stay sharp, shrunk by a fixed amount.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two readings, worked by hand">
+\tfrac12 x_1^2 + \tfrac12 (x_2 - 1)^2 + \lambda|x_2 - x_1| @@ 
+\htmlClass{new}{\lambda < \tfrac12:\ x = (\lambda,\ 1 - \lambda)} @@ else both ½
+  </pre>
+  <p data-pid="4ab056">The lost height can be won back: add the leftover b − x to b and solve again, a few times. The plain size has no slope at 0 (13f1), so plain downhill steps stall there; working programs split the problem into pieces each solved exactly. From here on, the sum of the plain sizes of the jumps is the <i>jump total</i>.</p>
+  <p data-pid="1b10be">Jump-total technique: <b>clean a signal by making the misfit plus λ times its jump total least; because a jump split into many small ones costs the same, edges stay sharp, while wiggles that go up and back cost twice their size and are flattened when smaller than about λ; the edges’ lost height can be won back by adding the leftover to the data and solving again.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·comp4.3.1</span><span class="ph understand">understand</span>Why does charging the plain sizes of jumps keep edges sharp where charging their squares makes ramps?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33comp44">
+  <h2 class="sthead"><span class="stno">33comp44</span>Meeting Each Condition in Turn</h2>
+  <p data-pid="f77fb2">Mike rebuilds a two-dot picture (x, y). The blur told him that x + y = 2, and dots cannot be brighter than their limit, which for the second dot is 0.5. Each condition alone is easy to meet by the closest point (31b1): drop onto the line, or clip y. He does one, then the other, again and again. From here on, a set is <i>bulge-free</i> when the segment between any two of its points stays inside it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: from (0, 0)">
+(0, 0) \to (1, 1) @@ onto x + y = 2
+\to (1, 0.5) \to (1.25, 0.75) @@ clip, then the line
+\to (1.25, 0.5) \to (1.375, 0.625) \to \cdots @@ 
+\htmlClass{new}{\to (1.5,\ 0.5)} @@ in both sets
+  </pre>
+  <p data-pid="a49aab">For bulge-free sets that meet, the turns always settle at a point of the overlap. For two flat pieces through one point at an angle α, each round shrinks the distance to the overlap by cos²α, so nearly parallel conditions settle slowly. If the sets do not meet, the turns settle on a pair of closest points, one in each.</p>
+  <p data-pid="d899b9">Turns technique: <b>to find a point in the overlap of several bulge-free sets, take the closest point in each set in turn and repeat; if the sets meet, the turns settle in their overlap, by about cos²α a round for flat pieces at angle α, and if not, on a pair of closest points.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·comp4.4.1</span><span class="ph understand">understand</span>Why do closest points taken in turn settle in the overlap of bulge-free sets, and what makes them settle slowly?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33comp45">
+  <h2 class="sthead"><span class="stno">33comp45</span>A Memory That Finds the Nearest Point</h2>
+  <p data-pid="91ee89">Evita has a design (2, 1) and must change it as little as possible to meet two limits, y ≤ 0 and x + y ≤ 0. Closest points in turn land on (1, −1), which meets both but is not the nearest such point. Each drop took something off that the next one cannot see. So she keeps, for each set, what its last drop took off, and adds it back before dropping onto that set again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: plain turns, then turns with memory">
+(2, 1) \to (2, 0) \to (1, -1) @@ plain: stuck, distance² 5
+\text{memories: } p = (0, 1),\ q = (1, 1) @@ what each drop took off
+(1, -1) + p = (1, 0) \to (1, 0);\ \ (1, 0) + q \to (0.5, -0.5) @@ round two
+\htmlClass{new}{(0.5, -0.5):\ \text{distance}^2\ 4.5} @@ the nearest point of the overlap
+  </pre>
+  <p data-pid="2aa2d9">With the memories, the turns settle at the point of the overlap nearest the start, for any bulge-free sets. The same plan works with 30stat28’s bowl gap in place of distance, dropping onto each set by the least bowl gap.</p>
+  <p data-pid="924905">Memory technique: <b>to find the point of an overlap of bulge-free sets nearest a start, take closest points in turn, but keep for each set the part its last drop took off and add it back before dropping onto that set again; the turns then settle at the nearest point of the overlap, not merely at some point of it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·comp4.5.1</span><span class="ph understand">understand</span>What does each set’s memory add back, and why does it change where the turns settle?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33comp46">
+  <h2 class="sthead"><span class="stno">33comp46</span>One Backward Solve for Every Slope</h2>
+  <p data-pid="2602d0">Sarah fits a heat model of a wall to temperatures read at a few places. The model cuts the wall into a thousand pieces, each with its own heat conductivity m_i, and solves A(m)u = f for the temperatures u. Her misfit J compares u with the readings. To walk downhill (28q) she needs the slope of J along every m_i: a thousand slopes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two ways to a thousand slopes">
+A\,\tfrac{\partial u}{\partial m_i} = -\tfrac{\partial A}{\partial m_i}\,u @@ one solve for each i
+A^{\mathsf T}\lambda = \tfrac{\partial J}{\partial u} @@ one solve, backward
+\tfrac{dJ}{dm_i} = -\lambda^{\mathsf T}\,\tfrac{\partial A}{\partial m_i}\,u @@ a cheap product each
+\htmlClass{new}{1001 \text{ solves against } 2} @@ 
+  </pre>
+  <p data-pid="5b019c">Why it works: by 28c2’s chain, dJ/dm_i is (∂J/∂u) times ∂u/∂m_i, and ∂u/∂m_i is −A⁻¹(∂A/∂m_i)u. Group the first two factors instead: (∂J/∂u) times A⁻¹ is λᵀ, found by one solve with the side-turned grid. From here on, λ is the <i>backward state</i>. When the model steps forward in time, the backward state steps backward from the end, using the stored forward states.</p>
+  <p data-pid="bf0b1e">Backward-state technique: <b>when one output J depends on many inputs m through a state u that solves A(m)u = f, solve the side-turned system Aᵀλ = ∂J/∂u once, and read every slope as dJ/dm_i = −λᵀ(∂A/∂m_i)u; the cost is two solves whatever the number of inputs, against one solve per input by nudging.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·comp4.6.1</span><span class="ph understand">understand</span>Why does grouping the chain of factors the other way give every slope from one extra solve?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33comp47">
+  <h2 class="sthead"><span class="stno">33comp47</span>Moves to Watch Out For</h2>
+  <p data-pid="b7af8f">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\omega \text{ as large as possible}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; beyond 2 over the largest stretch squared the corrections grow (33comp41)
+\text{run the corrections until they settle}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal, but weak stretches bring back the noise enlarged; stop at the noise size (33comp42)
+\text{charge squared jumps to keep edges}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; squares prefer ramps; the plain sizes of jumps keep edges (33comp43)
+\text{plain turns give the nearest point}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; they land somewhere in the overlap; the nearest needs each set’s memory (33comp45)
+\text{a slope by nudging each input}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal, but one solve per input; one backward solve gives them all (33comp46)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·comp4.7.1</span><span class="ph understand">understand</span>Which move above trusts closest points taken in turn to give the nearest allowed point, and what is kept to fix it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">33·comp4.8.1</span><span class="tagq">do</span>For a blur that works speed by speed, find the number of corrections after which a chosen weak speed is recovered to a chosen share, and say what that does to the noise there.</div>
+  <div class="chq"><span class="chid">33·comp4.8.2</span><span class="tagq">make</span>Make up three readings with one edge and some noise, choose a charge, and find by hand the cleaned signal that makes the misfit plus the jump total least.</div>
+  <div class="chq"><span class="chid">33·comp4.8.3</span><span class="tagq">converse</span>Closest points in turn settle in the overlap when bulge-free sets meet. Decide whether turns that settle must mean the sets meet, and give a reason.</div>
+  <div class="chq"><span class="chid">33·comp4.8.4</span><span class="tagq">edge</span>Say what the jump total does to a smooth ramp in the data as the charge grows, and why it is called a staircase.</div>
+  <div class="chq"><span class="chid">33·comp4.8.5</span><span class="tagq">open</span>Stopping early and charging large answers both hold noise down. Say how you would choose the stopping step when the size of the noise is not known, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r33comp3.html">← 33·comp3 · how does a machine step an equation forward?</a><a href="r33comp5.html">33·comp5 · how does software smooth and mend a photo? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="c0d6dd">Undoing a blur is <b>deconvolution</b>, an <b>inverse problem</b> that is <b>ill-posed</b>. The pushed-back correction is <b>Landweber iteration</b>, ω the <b>relaxation parameter</b>; stopping early is <b>early stopping</b> as <b>iterative regularization</b>, and stopping at the noise the <b>discrepancy principle</b>; the shares are <b>filter factors</b>. The jump total is <b>total variation</b>, and cleaning by it <b>total variation denoising</b> (the <b>ROF model</b>); the flat steps it makes of a ramp are <b>staircasing</b>; adding the leftover back is <b>Bregman iteration</b>, and splitting into pieces solved exactly is <b>split Bregman</b> or <b>ADMM</b>, with a <b>proximal operator</b> for each piece. A bulge-free set is a <b>convex set</b> and the closest point the <b>projection</b>; closest points in turn are the <b>method of alternating projections</b> or <b>projections onto convex sets</b> (POCS), and the turns with memory <b>Dykstra’s projection algorithm</b>; dropping by the bowl gap is a <b>Bregman projection</b>, used in <b>Bregman’s method</b>. The backward state is the <b>adjoint state</b>, the method the <b>adjoint state method</b>, and run backward in time it is <b>reverse-mode automatic differentiation</b> and, in networks, <b>backpropagation</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="a7ed82">Louis Landweber gave his correction in 1951, and Vladimir Morozov the discrepancy principle in 1966. Leonid Rudin, Stanley Osher and Emad Fatemi proposed cleaning by the jump total in 1992, and Osher and others the add-back iteration in 2005. John von Neumann showed in 1933 that closest points in turn on two flat pieces settle at the closest point of their overlap; Lev Bregman extended turns to bulge-free sets and bowl gaps in 1965 to 1967; Richard Dykstra gave the memory in 1983, and James Boyle and Dykstra proved it for every bulge-free set in 1986. Jacques-Louis Lions used backward states in the control of rate statements around 1971, and Guy Chavent brought them to fitting such models in 1974.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

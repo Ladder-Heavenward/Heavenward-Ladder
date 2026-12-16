@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>32·stat3 · How Do You Read Chaos From One Measured Series?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r32phys8.html">← 32·phys8 what does a noise spectrum say?</a><a href="r32stat4.html">next: 32·stat4 how do you pull a pattern out of a noisy signal? →</a></p>
+  <div class="tags"><span class="tag vcls">time series</span><span class="tag stat">32·stat3 · statistics</span></div>
+  <h1>How Do You Read Chaos From One Measured Series?</h1>
+  <p data-pid="fd253d">How Do You Read Chaos From One Measured Series? A system may have many parts, yet often only one of them can be measured: the beetles and not the wasps, the speed of a wheel and not the water in its buckets. Delayed copies of that one record rebuild the hidden state, and the rebuilt cloud can be measured: how many delays it needs, how many directions it fills, how regular its runs are, how long its memory lasts, whether its rule changes above a level, and which of two series is driving the other. This page reads each with 24bio26’s hosts and wasps, 27b’s dimension, 17’s logs and slopes, 31m’s least squares, 32stat21’s memory model and 30comp3’s surprise left after a signal.</p>
+  <p class="gesture" data-pid="b73a26">Treat a stretch of the record as a point. Points that are close came from nearby states, so counting close points, watching whether they stay close, and asking which points help predict which other series measures the system without ever seeing its hidden parts.</p>
+</header>
+
+<section class="class step" data-step="32stat31">
+  <h2 class="sthead"><span class="stno">32stat31</span>The Hidden State From Delays</h2>
+  <p data-pid="0879da">Joy counts the caterpillars in a wood each year, but not the wasps that lay in them. In 24bio26’s rule the wasps decide how many caterpillars survive, so this year’s count and next year’s together give the wasps exactly.</p>
+  <pre class="lines" data-k="ember" data-label="this page: wasps read from two caterpillar counts">
+H_{t+1} = \lambda H_t e^{-aP_t} @@ 24bio26’s rule
+P_t = \tfrac{1}{a}\ln\tfrac{\lambda H_t}{H_{t+1}} @@ undo for the wasps (17e)
+\lambda = 2,\ a = 0.01:\ (150, 149) @@ two years of counts
+\htmlClass{new}{P_t = 100\ln\tfrac{300}{149} \approx 70} @@ the wasps, as in 24bio26
+  </pre>
+  <p data-pid="521879">So the pair (H_t, H_{t+1}) carries the whole state (H_t, P_t), and plotting the pairs draws the same path as the hidden pairs, bent but not torn. Most systems give no formula to undo, yet the same holds. From here on, a <i>delay point</i> is the list (x_t, x_{t−τ}, …, x_{t−(m−1)τ}) of one measured series, with τ the <i>delay</i> and m the <i>number of delays</i>.</p>
+<div class="eqline c6" data-tex="\mathbf{v}_t = (x_t,\ x_{t-\tau},\ \ldots,\ x_{t-(m-1)\tau})"></div>
+  <p data-pid="ad228f">Delay technique: <b>if a measured series is a smooth reading of a hidden state that every part of the state affects, its delay points trace a cloud that is a smooth, one-to-one copy of the hidden state’s path, provided the number of delays is large enough; more than twice the number of directions the path fills is enough for almost every reading and delay.</b> The copy keeps closeness: points near in the cloud came from states near each other.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·stat3.1.1</span><span class="ph understand">understand</span>Why can delayed copies of one measured part of a system stand in for its hidden parts, and what must be true of the measured part?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32stat32">
+  <h2 class="sthead"><span class="stno">32stat32</span>How Many Delays: Neighbours That Fly Apart</h2>
+  <p data-pid="311724">Randy logs only the speed of a leaky water wheel, a wheel of buckets that fill from a spout and drip out, which turns one way, then the other, with no pattern. First he picks the delay. Too short, and x_t and x_{t−τ} are nearly the same number; too long, and the chaos has forgotten the link. A common choice is the first delay at which the correlation (32stat22) falls below about a third, or at which the shared information of x_t and x_{t−τ} (30comp3) first dips.</p>
+  <p data-pid="f01e1a">Then the number of delays. With too few, the cloud is squashed flat, as a shadow of a knot crosses itself, and points from far-apart states land next to each other. From here on, a <i>false neighbour</i> is a pair that is nearest in m delays but flies apart when one more delay is added.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s share of false neighbours">
+m = 1:\ 62\% @@ one number cannot hold the state
+m = 2:\ 18\% @@ 
+m = 3:\ 0.4\% @@ 
+\htmlClass{new}{m = 4:\ 0.3\%:\ \text{three delays suffice}} @@ no more unfold
+  </pre>
+  <p data-pid="59e6b0">Neighbour-test technique: <b>choose the delay where the series has partly forgotten itself, near the first fall of its correlation or the first dip of its shared information with its own past; then for each number of delays find every point’s nearest neighbour and check whether adding one more delay sends the pair far apart; the smallest number of delays at which the share of such false neighbours falls to near zero is the one to use.</b> Noise keeps a small share false at every number of delays, so look for where it stops falling.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·stat3.2.1</span><span class="ph understand">understand</span>What makes a nearest neighbour false, and how does the share of false neighbours choose the number of delays?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32stat33">
+  <h2 class="sthead"><span class="stno">32stat33</span>Counting Close Pairs</h2>
+  <p data-pid="650ddf">With three delays, Randy has thousands of delay points. He counts the share of all pairs closer than a distance r. From here on, this is the <i>pair count</i> C(r). On a line, pairs within r grow in proportion to r; on a sheet, to r²; in a solid, to r³. The power is the number of directions the cloud fills near its points (27b).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s pair counts">
+C(r) \approx k\,r^{D} @@ for small r
+\log C = \log k + D\log r @@ logs turn powers into slopes (17c)
+C(0.01) = 1.0 \times 10^{-4},\ C(0.1) = 1.12 \times 10^{-2} @@ 
+\htmlClass{new}{D = \log_{10} 112 \approx 2.05} @@ a little more than a sheet
+  </pre>
+  <p data-pid="00e3a4">A cloud of chaos is often not a whole number of directions: it is a sheet folded endlessly into itself. What such a broken number means, and a second route to it from the rates at which nearby points pull apart, are carried by rung 35. Two cautions: pairs of points close in time are close because the record is smooth, so they are left out; and noise fills every direction at the smallest r, so the slope is read over the middle stretch of r.</p>
+  <p data-pid="fee0f7">Drawn as a picture, a dot at row i and column j for each pair of points closer than r, the pair count is the share of the square that is dotted. From here on, this is the <i>return picture</i>. Lines parallel to the diagonal show stretches of the record that ran close for a while; a regular cycle draws long lines, chaos short ones, and pure noise scattered dots.</p>
+  <p data-pid="6f41ac">Pair-count technique: <b>count the share C(r) of pairs of delay points closer than r, leaving out pairs close in time; over the stretch of r where log C against log r is straight, its slope is the number of directions the cloud fills, which need not be a whole number; the same pairs, drawn as dots in a grid of times, show by their diagonal lines how long nearby stretches run together.</b> Adding delays should leave the slope unchanged once the cloud has unfolded.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·stat3.3.1</span><span class="ph understand">understand</span>Why does the slope of the log of the pair count against the log of the distance measure how many directions a cloud fills, and which pairs must be left out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32stat34">
+  <h2 class="sthead"><span class="stno">32stat34</span>Runs That Keep Matching</h2>
+  <p data-pid="138580">Evita times the gaps between drops of a leaking tap. She wants one number for how regular the gaps are. She takes every run of two gaps and finds the pairs of runs that match, gap for gap, within a tolerance r. Then she asks how many of those pairs still match when each run is lengthened by one gap.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the tap and a shuffled copy">
+B = \text{pairs matching for 2 gaps} @@ 
+A = \text{those still matching at 3} @@ 
+\text{tap: } A/B = 150/200:\ -\ln 0.75 \approx 0.29 @@ regular
+\htmlClass{new}{\text{shuffled: } 60/200:\ -\ln 0.3 \approx 1.20} @@ far less regular
+  </pre>
+  <p data-pid="20413a">From here on, the <i>run-match score</i> is −ln(A/B). If matching runs nearly always go on matching, the score is near 0; if matches break at once, it is large. A shuffled copy of the same gaps keeps their spread and loses their order, so it is the bar to beat. An older form of the score lets each run match itself, which keeps its logs finite for short records but pulls the score toward regular.</p>
+  <p data-pid="28c77d">Run-match technique: <b>count the pairs of runs of length m that match within a tolerance r at every step, and the share of them that still match at length m + 1; minus the log of that share scores irregularity, near 0 for a series whose matching runs go on matching and large for one whose matches break at once; compare it with shuffled copies, and keep m and r fixed when comparing series.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·stat3.4.1</span><span class="ph understand">understand</span>Why does the share of matching runs that still match one step later measure how regular a series is, and why compare it with a shuffled copy?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32stat35">
+  <h2 class="sthead"><span class="stno">32stat35</span>Long Memory From Range Over Spread</h2>
+  <p data-pid="0e935a">Claire has a lake’s yearly level for some centuries. She cuts the record into windows of n years. In each window she takes the departures from the window’s average, adds them up as she goes, and notes the range of that running sum, highest less lowest, over the spread width of the window. From here on, that ratio is the <i>range over spread</i>.</p>
+  <p data-pid="5434db">For independent years the running sum is 30n1’s walk, whose width grows like √n, so the range over spread grows like n to the ½. A record with long memory keeps wet years together and dry years together, so the running sum strays further and the power is above ½.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s lake">
+\tfrac{R}{S} \approx c\,n^{\mathcal H} @@ over many windows
+n = 10:\ 3.0;\ \ n = 1000:\ 60 @@ averaged over windows
+\mathcal H = \tfrac{\log_{10} 20}{\log_{10} 100} \approx 0.65 @@ the slope on log paper
+\htmlClass{new}{0.65 > 0.5:\ \text{wet years cluster}} @@ long memory
+  </pre>
+  <p data-pid="e69f76">From here on, the slope is the <i>memory power</i>. 32stat21’s memory model has a short memory: its shocks fade by φ a step, so over long windows its slope drops back to ½. A power above ½ out to the longest windows says the memory fades more slowly than any fixed ratio a step.</p>
+  <p data-pid="2336b4">Range-over-spread technique: <b>in windows of n readings, take the range of the running sum of departures from the window’s average over the window’s spread width, average it over windows, and plot its log against log n; the slope is ½ for independent readings, above ½ for long memory that keeps high and low readings together, and below ½ for readings that tend to reverse.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·stat3.5.1</span><span class="ph understand">understand</span>Why does the range of a running sum over the spread grow like the square root of the window for independent readings, and what does a steeper growth say?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32stat36">
+  <h2 class="sthead"><span class="stno">32stat36</span>Wobble Left Round a Line in Each Box</h2>
+  <p data-pid="c722b5">Claire’s lake also rose slowly over the centuries as its outlet silted up. A slow rise inflates every range, so the range over spread mistakes the rise for memory. She makes the running sum of departures from the whole record’s average, cuts it into boxes of n years, fits the best line in each box (31m2), and takes the root of the average square miss from those lines.</p>
+  <pre class="lines" data-k="ember" data-label="this page: wobble against box size">
+F(n) = \sqrt{\text{average square miss}} @@ over all boxes
+F(16) = 4,\ \ F(256) = 32 @@ 
+\alpha = \tfrac{\log 8}{\log 16} = 0.75 @@ the slope
+\htmlClass{new}{\text{above } \tfrac12:\ \text{memory, with the rise taken out}} @@ each box’s own line
+  </pre>
+  <p data-pid="064060">From here on, F(n) is the <i>wobble</i> at box size n. A line in each box takes out the slow rise box by box; a curve of degree two takes out a slow bend. For independent readings the slope is ½, as before. A slope of 1 is the 1/f noise of 32phys81, and a slope of 1.5 the running sum of flat noise.</p>
+  <p data-pid="40b1cd">Box-wobble technique: <b>form the running sum of departures from the average, cut it into boxes of n readings, fit and subtract a line in each box, and take the root of the average square miss; its log against log n has slope ½ for independent readings and more for long memory, and because each box loses its own line, a slow trend does not pass for memory.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·stat3.6.1</span><span class="ph understand">understand</span>Why does fitting a line in each box keep a slow trend from passing for long memory, where the range over spread does not?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32stat37">
+  <h2 class="sthead"><span class="stno">32stat37</span>One Memory Below a Level, Another Above</h2>
+  <p data-pid="b60fd2">Terry follows the departure of a reservoir from its usual level each week. When it is low the outflow is shut and the level creeps back; when it is high the spillway runs and it falls back fast. One memory number φ (32stat21) cannot fit both. So he fits two: one for weeks after a low reading, one for weeks after a high one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two memories and a switch level">
+x_t = \varphi_1 x_{t-1} + e_t\ \ \text{if } x_{t-1} \le c @@ below
+x_t = \varphi_2 x_{t-1} + e_t\ \ \text{if } x_{t-1} > c @@ above
+\varphi = \tfrac{\sum x_t x_{t-1}}{\sum x_{t-1}^2}\ \text{each side} @@ through zero (31m3)
+\htmlClass{new}{\varphi_1 \approx 0.9,\ \ \varphi_2 \approx 0.4} @@ creeps up, falls fast
+  </pre>
+  <p data-pid="e96e34">The switch level c is found by trying each candidate, fitting both sides, and keeping the one with the least total square miss.</p>
+  <pre class="lines" data-k="ember" data-label="this page: choosing the switch level">
+c = 0:\ 812;\ \ c = 1:\ 640;\ \ c = 2:\ 702 @@ total square miss
+\htmlClass{new}{c = 1} @@ least
+  </pre>
+  <p data-pid="c15f86">Where the change is gradual, the two rules are blended by a weight that rises smoothly from 0 to 1 as x_{t−1} passes c, such as 1/(1 + e^(−γ(x − c))), with γ setting how sharp the blend is. From here on, the two-rule model is the <i>switch-level model</i>.</p>
+  <p data-pid="c42485">Switch-level technique: <b>fit one straight memory rule to the steps after readings at or below a level c and another to the steps after readings above it, each by least squares, try every candidate c and keep the one with the least total square miss; where the change is gradual, blend the two rules with a weight that rises smoothly from 0 to 1 near c.</b> Two straight rules joined at a level can cycle or settle in ways no single straight rule can.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·stat3.7.1</span><span class="ph understand">understand</span>How is a switch level chosen when one straight memory rule is fitted below it and another above it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32stat38">
+  <h2 class="sthead"><span class="stno">32stat38</span>What One Past Adds to Another’s Next</h2>
+  <p data-pid="bf8c3b">Mike watches two switches that flick on and off each second. He suspects the second copies the first. He asks: given the second switch’s own last state, how much surprise about its next state is left, and how much less is left if he also knows the first switch’s last state? 30comp3 gave the surprise left after a signal.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the first switch steering the second">
+Y \text{ fair and independent};\ X_{t+1} = Y_t @@ flipped with chance 0.1
+H(X_{t+1} \mid X_t) = 1 \text{ bit} @@ its own past says nothing
+H(X_{t+1} \mid X_t, Y_t) = h(0.1) \approx 0.469 @@ 30comp3’s flip line
+\htmlClass{new}{T_{Y \to X} \approx 0.531;\ \ T_{X \to Y} = 0} @@ one way only
+  </pre>
+  <p data-pid="d60f51">From here on, the <i>passed information</i> from Y to X is the surprise about X’s next value left after X’s own past, less that left after both pasts. It is never negative, by 30comp3’s shared-information technique applied given X’s past, and it need not be the same each way. Long pasts need many readings to fill their tables, so real records use one or a few steps.</p>
+<div class="eqline c6" data-tex="T_{Y \to X} = H(X_{t+1} \mid X_t) - H(X_{t+1} \mid X_t, Y_t)"></div>
+  <p data-pid="79c85c">Passed-information technique: <b>the information passed from one series to another is the surprise about the second’s next value given its own past, less the surprise given both pasts; it is 0 when the first’s past adds nothing beyond the second’s own, it is never negative, and comparing the two directions shows which series leads.</b> A third series driving both can make information seem to pass between them.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·stat3.8.1</span><span class="ph understand">understand</span>Why is the information passed from one series to another measured beyond the second series’ own past, and why can the two directions differ?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32stat39">
+  <h2 class="sthead"><span class="stno">32stat39</span>Cause Read by Mapping Across</h2>
+  <p data-pid="f19dd3">Sarah keeps two tanks of water fleas. Water runs from tank A into tank B and never back, so A’s swings push B’s and not the other way. She rebuilds B’s cloud from B’s counts alone (footing 1). Since A drives B, B’s record carries A’s footprints, and so does B’s cloud.</p>
+  <p data-pid="53fa0f">For each day she finds B’s delay point’s nearest few neighbours in B’s cloud, notes their days, and averages A’s counts on those days, weighted by closeness. That is a guess of A from B’s cloud. The correlation of guess and truth (31n1) is the skill. From here on, this is <i>mapping across</i> from B to A.</p>
+  <pre class="lines" data-k="ember" data-label="this page: skill against record length">
+\text{B’s cloud guesses A}:\ 0.41,\ 0.70,\ 0.86 @@ 100, 400, 1600 days
+\text{A’s cloud guesses B}:\ 0.12,\ 0.10,\ 0.13 @@ no rise
+\htmlClass{new}{\text{A drives B}} @@ the driven cloud knows the driver
+  </pre>
+  <p data-pid="0384d0">The skill must rise as the record grows, because a longer record fills the cloud and the neighbours come closer. A skill that stays flat is only a shared pattern, such as both following the seasons. The direction runs backwards to the guess: the driven series’ cloud maps across to the driver.</p>
+  <p data-pid="fd99da">Mapping-across technique: <b>rebuild one series’ cloud from its delays, guess the other series at each time by averaging its values at the times of the nearest neighbours in that cloud, and score the guesses by correlation; if the score rises and levels off as the record lengthens, the series whose values were guessed drives the series whose cloud did the guessing.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·stat3.9.1</span><span class="ph understand">understand</span>Why does the cloud of a driven series guess its driver, and why must the skill rise with the length of the record?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32stat310">
+  <h2 class="sthead"><span class="stno">32stat310</span>Moves to Watch Out For</h2>
+  <p data-pid="44ec96">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a delay of one reading, so the cloud is clear}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; too short a delay squeezes the cloud onto a line; wait for the correlation to fall (32stat32)
+\text{pairs close in time counted in } C(r)\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; they are close only because the record is smooth; leave them out (32stat33)
+\text{lake rose slowly, so } \mathcal H > \tfrac12 \text{ is memory}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; take a line out in each box before reading memory (32stat36)
+\text{run-match score compared at different } r\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; keep the run length and tolerance fixed when comparing (32stat34)
+\text{passed information both ways, so they share a cause}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it may be a third series driving both; it does not settle the cause (32stat38)
+\text{A’s cloud guesses B well, so A drives B}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the other way round: the driven cloud guesses the driver (32stat39)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·stat3.10.1</span><span class="ph understand">understand</span>Which move above reads the direction of driving the wrong way round when one series’ cloud guesses another, and which way does it run?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">32·stat3.11.1</span><span class="tagq">do</span>Take a short series from a rule you know, rebuild its cloud with two delays, and find the share of false neighbours at one and at two delays.</div>
+  <div class="chq"><span class="chid">32·stat3.11.2</span><span class="tagq">make</span>Make up two switching series in which the first steers the second with some chance of a slip, and work out the information passed each way.</div>
+  <div class="chq"><span class="chid">32·stat3.11.3</span><span class="tagq">converse</span>Independent readings give a memory power of one half. Decide whether a memory power of one half shows the readings are independent, and give a reason.</div>
+  <div class="chq"><span class="chid">32·stat3.11.4</span><span class="tagq">edge</span>Say what happens to the pair-count slope when the record is short or noisy, and what limits the largest number of directions a record of a given length can measure.</div>
+  <div class="chq"><span class="chid">32·stat3.11.5</span><span class="tagq">open</span>Mapping across fails when two series lock into step and each copies the other exactly. Say how you would test for driving between two series locked in step, and what you would try first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r32phys8.html">← 32·phys8 · what does a noise spectrum say?</a><a href="r32stat4.html">32·stat4 · how do you pull a pattern out of a noisy signal? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="17c310">Rebuilding a state from delays is <b>delay embedding</b> or <b>time-delay embedding</b>, its guarantee <b>Takens’ embedding</b> result, the number of delays the <b>embedding dimension</b> and the cloud a <b>reconstructed attractor</b>. False neighbours are <b>false nearest neighbours</b>. The pair count is the <b>correlation sum</b> or <b>correlation integral</b>, its slope the <b>correlation dimension</b>, and leaving out pairs close in time a <b>Theiler window</b>; the route from pulling-apart rates is the <b>Kaplan-Yorke dimension</b>, built from <b>Lyapunov exponents</b>. The return picture is a <b>recurrence plot</b>. The run-match score is <b>sample entropy</b>, and the older form <b>approximate entropy</b>. Range over spread is the <b>rescaled range</b>, its slope the <b>Hurst exponent</b>, and box wobble <b>detrended fluctuation analysis</b>, with slope α. The switch-level model is a <b>threshold autoregressive</b> model, <b>SETAR</b> when the switch reads the series itself, and the blended form a <b>smooth transition autoregressive</b> or <b>STAR</b> model, logistic or exponential. Passed information is <b>transfer entropy</b>, and mapping across <b>convergent cross mapping</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="73755a">Norman Packard, James Crutchfield, Doyne Farmer and Robert Shaw rebuilt a state from one series in 1980, and Floris Takens proved when it works in 1981. Peter Grassberger and Itamar Procaccia introduced the pair count in 1983. James Kaplan and James Yorke gave their dimension in 1979. Jean-Pierre Eckmann, Sylvie Oliffson Kamphorst and David Ruelle drew recurrence plots in 1987. Matthew Kennel, Reggie Brown and Henry Abarbanel gave the false-neighbour test in 1992. Robert Shaw studied the dripping tap as chaos in the 1980s. Steven Pincus introduced approximate entropy in 1991, and Joshua Richman and J. Randall Moorman sample entropy in 2000. Harold Edwin Hurst found long memory in the Nile’s yearly floods and published the rescaled range in 1951. Chung-Kang Peng and co-workers introduced detrended fluctuation analysis in 1994. Howell Tong introduced threshold autoregression in the late 1970s. Thomas Schreiber introduced transfer entropy in 2000, and George Sugihara and co-workers convergent cross mapping in 2012.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

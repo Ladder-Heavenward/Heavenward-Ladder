@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>33·phys5 · How Is Gravity Written in the Shape of Space?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r33phys4.html">← 33·phys4 when does a smooth flow break up, and how does it churn?</a><a href="r33phys6.html">next: 33·phys6 which slow flows can be solved exactly? →</a></p>
+  <div class="tags"><span class="tag vcls">relativity</span><span class="tag phys">33·phys5 · physics</span></div>
+  <h1>How Is Gravity Written in the Shape of Space?</h1>
+  <p data-pid="b356de">How is gravity written in the shape of space? 29phys gave flat spacetime one ruler, 29d let a ruler change from place to place, 29e found a surface’s bend in its ruler alone, 29g’s straightest paths are how free bodies move, and 33l1 wrote the pull of mass as Δφ = 4πGρ. This page joins them. It measures masses in metres, packs energy, momentum and stress into one grid, gets 33l1’s statement and then the field equations from a total made level, follows a bundle of falling paths until it meets, and asks what a direction rolled too small to see would leave behind. It reads each with 29phys3’s path slope, 33g4’s books, 28l’s spread, 32a’s turnings and 33e’s wave statement.</p>
+  <p class="gesture" data-pid="a3b9da">Write the sources of gravity in one grid, and find a total whose level points give the field’s statement. Check that the statement keeps the books, and that for weak, slow sources it gives back 33l1’s pull. Then ask what the statement forces on a cloud of falling things, and what a hidden small direction would do to the fields that live in it.</p>
+</header>
+
+<section class="class step" data-step="33phys51">
+  <h2 class="sthead"><span class="stno">33phys51</span>Masses Measured in Metres</h2>
+  <p data-pid="48dcfa">Terry wants to know how strongly the Sun bends space and time near it. Gravity’s fixed number G turns a mass into a pull; divided by c² it turns a kilogram into a length. So every mass has a length, GM/c², and a second is the length light runs in it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two masses as lengths">
+\tfrac{G}{c^2} = \tfrac{6.674\times10^{-11}}{(2.998\times10^{8})^2} @@ 
+= 7.43\times10^{-28} \text{ m per kg} @@ 
+\text{Sun: } 1.989\times10^{30} \text{ kg} \to 1.48 \text{ km} @@ 
+\htmlClass{new}{\text{Earth: } 5.97\times10^{24} \text{ kg} \to 4.4 \text{ mm}} @@ 
+  </pre>
+  <p data-pid="bf7d5d">Set the mass as a length beside the distance. The share GM/(c²r) is about 2 millionths at the Sun’s surface and 7 ten-thousand-millionths at the earth’s. That share is the slowing of a clock there, the one 29phys9 set against height for a navigation satellite: a share 5.3 × 10⁻¹⁰ between the ground and the satellite’s orbit is 45.7 μs a day.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the share at each surface">
+\tfrac{1.48\times10^{3}}{6.96\times10^{8}} \approx 2.1\times10^{-6} @@ the Sun
+\tfrac{4.43\times10^{-3}}{6.371\times10^{6}} \approx 7.0\times10^{-10} @@ the earth
+\htmlClass{new}{\text{small beside } 1:\ \text{the plain pull will do}} @@ 
+  </pre>
+  <p data-pid="6d9a57">From here on, <i>length units</i> set G = c = 1: a mass M is written as the length GM/c², a time t as ct, an energy E as the length GE/c⁴.</p>
+  <p data-pid="1f9790">Length-unit technique: <b>setting G = c = 1 writes every mass as the length GM/c², every time as ct and every energy as a mass; the share GM/(c²r) at distance r is then how far space and time are bent there, and wherever it is small beside 1, 33l1’s pull is a good account of gravity.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·phys5.1.1</span><span class="ph understand">understand</span>Why does writing a mass as a length tell at once whether gravity near a body is weak or strong?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33phys52">
+  <h2 class="sthead"><span class="stno">33phys52</span>Energy, Momentum and Stress in One Grid</h2>
+  <p data-pid="c027ec">Evita holds a dark sail square to sunlight above the air, where 1361 watts cross each square metre. Light carries energy, it carries momentum, and it pushes. In length units all three are one number, the energy per volume, because light’s momentum is its energy over c and its flow is that energy carried at c.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the grid of a sunbeam">
+u = \tfrac{1361}{2.998\times10^{8}} = 4.54\times10^{-6} \text{ J/m}^3 @@ energy per volume
+T^{tt} = T^{tx} = T^{xt} = T^{xx} = u @@ every other entry 0
+\htmlClass{new}{T^{xx} = 4.54\times10^{-6} \text{ Pa}} @@ the push on the dark sail
+  </pre>
+  <p data-pid="796b8c">From here on, the <i>source grid</i> T is a four-by-four grid with rows and columns t, x, y, z. Its corner T<sup>tt</sup> is the energy per volume. Its edge row T<sup>ti</sup> is the energy flowing across a face facing i, which in length units is also the i-momentum per volume, so the grid is symmetric. Its inner block T<sup>ij</sup> is the flow of i-momentum across a face facing j: 27phys8’s stress. A still gas has its energy per volume and then its pressure three times down the diagonal.</p>
+  <p data-pid="244435">Each row keeps 33g4’s books: what a box gains is what flows in across its faces. Summing over a repeated mark, four statements say it at once.</p>
+<div class="eqline c6" data-tex="\partial_\mu T^{\mu\nu} = 0 \quad (\nu = t, x, y, z)"></div>
+  <p data-pid="ac1e9d">Source-grid technique: <b>energy, momentum and stress make one symmetric four-by-four grid T: the corner is the energy per volume, the edge row the energy flow, equal in length units to the momentum per volume, and the inner block the flow of momentum across faces, the stress; its four statements ∂<sub>μ</sub>T<sup>μν</sup> = 0 are the books of energy and of the three momenta, each kept like one quantity in 33g4.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·phys5.2.1</span><span class="ph understand">understand</span>What do the corner, the edge row and the inner block of the source grid each count, and why are its four statements of spread books?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33phys53">
+  <h2 class="sthead"><span class="stno">33phys53</span>The Plain Pull From a Level Total</h2>
+  <p data-pid="316d83">Randy wants the earth’s potential from one total, the way 29phys31 got a motion from one total along a path. He tries the total over all space of the field’s slope squared, scaled, plus the mass density times the potential.</p>
+<div class="eqline c6" data-tex="A[\phi] = \textstyle\int \big(\tfrac{|\nabla\phi|^2}{8\pi G} + \rho\,\phi\big)\,dV"></div>
+  <p data-pid="c5f66f">He bumps φ by εη, with η 0 far away, and swaps the slope onto η by parts, as 33h1 did on a line and 28l’s spread does in space.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the level total">
+\delta A = \varepsilon\textstyle\int \big(\tfrac{\nabla\phi\cdot\nabla\eta}{4\pi G} + \rho\,\eta\big)\,dV @@ first order in ε
+= \varepsilon\textstyle\int \big(-\tfrac{\Delta\phi}{4\pi G} + \rho\big)\,\eta\,dV @@ by parts; η is 0 far out
+\htmlClass{new}{0 \text{ for every } \eta:\ \Delta\phi = 4\pi G\rho} @@ 33l1’s statement
+  </pre>
+  <p data-pid="937d08">Field-total technique: <b>a field’s statement comes from a total over space as a motion’s comes from a total over time: bump the field by εη that is 0 far away, swap the slopes onto η by parts, and ask that the change be 0 for every η; the total of |∇φ|²/(8πG) + ρφ gives 33l1’s Δφ = 4πGρ.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·phys5.3.1</span><span class="ph understand">understand</span>How does asking a total over space to be level for every small bump give a field’s statement?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33phys54">
+  <h2 class="sthead"><span class="stno">33phys54</span>The Bend Total and the Field Equations</h2>
+  <p data-pid="591e15">Starlight that grazes the Sun is seen shifted outward. The plain pull of 33l1 on light running at c bends it by 2GM/(c²b), for a ray passing at distance b. The measured bend is twice that. The extra half comes from the space part of the ruler, which near a mass is stretched as much as the time part is slowed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: starlight past the Sun">
+ds^2 \approx (1 + 2\phi)\,dt^2 - (1 - 2\phi)\,|d\mathbf{x}|^2 @@ length units, φ = −M/r
+\tfrac{4GM}{c^2 b} = \tfrac{4 \times 1.48\times10^{3}}{6.96\times10^{8}} @@ b the Sun’s radius
+\htmlClass{new}{= 8.5\times10^{-6} \text{ rad} = 1.75^{\prime\prime}} @@ twice the plain pull’s
+  </pre>
+  <p data-pid="40bf23">So the whole ruler g<sub>μν</sub>, ten parts, is the field. From here on, the <i>bend number</i> R of a ruler is the one number that squares up its bending at a point; on a surface it is 2K (29e3). The <i>bend total</i> is the bend number totalled over spacetime with the ruler’s volume, plus matter’s own total. Made level for every small bump of the ten parts, it gives ten statements. Working out R from the ruler in four directions, and the bump itself, needs grids with four marks, carried by rung 48’s tensors; here the outcome is held in trust.</p>
+  <pre class="lines" data-k="ember" data-label="held in trust: the field equations">
+A = \tfrac{1}{16\pi}\textstyle\int R\,\sqrt{-g}\;d^4x + A_{\text{matter}} @@ length units
+G_{\mu\nu} = R_{\mu\nu} - \tfrac12 R\,g_{\mu\nu} = 8\pi T_{\mu\nu} @@ from bumping g
+\text{weak, slow: } g_{tt} \approx 1 + 2\phi,\ \Delta\phi = 4\pi\rho @@ footing 3 again
+\htmlClass{new}{\partial^\mu G_{\mu\nu} = 0 \text{ for every ruler}} @@ so matter keeps its books
+  </pre>
+  <p data-pid="230161">The left side has no spread whatever the ruler, so the statement forces footing 2’s books on matter. Bumping the ruler and the rule for carrying arrows as two separate fields gives the same ten statements. In ordinary units the factor is 8πG/c⁴ ≈ 2.1 × 10⁻⁴³ per newton: space is very stiff.</p>
+  <p data-pid="ebf601">Bend-total technique: <b>the bend number R of the spacetime ruler, totalled as (1/16π)∫R√(−g) d⁴x in length units and added to matter’s total, is level for every small bump of the ten ruler parts exactly when G<sub>μν</sub> = R<sub>μν</sub> − ½Rg<sub>μν</sub> = 8πT<sub>μν</sub>; for weak, slow sources its time part is 33l1’s Δφ = 4πρ with g<sub>tt</sub> ≈ 1 + 2φ, the space part bends light twice as far as the plain pull, and the left side has no spread for any ruler, so the equations force the source grid to keep its books.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·phys5.4.1</span><span class="ph understand">understand</span>Why must the source grid keep its books once the field equations hold, and what is left of them for weak, slow sources?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33phys55">
+  <h2 class="sthead"><span class="stno">33phys55</span>A Bundle of Falling Paths Must Meet</h2>
+  <p data-pid="eeb26b">Claire watches a small round cloud of dust grains in space, all at rest at first, of density 10⁻¹⁷ kg/m³. Each grain falls toward the others. From here on, the cloud’s <i>spread</i> θ is ∇·v, the share by which its volume grows each second.</p>
+  <p data-pid="ffbf3f">Follow θ along the grains. Its rate is the spread of their acceleration less the product of the slope grid of v with itself. The spread of the acceleration −∇φ is −4πGρ (33l1). Split the slope grid into its spread part θ/3 down the diagonal, a symmetric part with no diagonal total, the <i>shear</i> σ, and a turning part, the <i>swirl</i> ω.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the spread’s own rate">
+\tfrac{d\theta}{dt} = \nabla\cdot\tfrac{d\mathbf{v}}{dt} - \partial_i v_j\,\partial_j v_i @@ the chain technique (28c)
+\partial_i v_j\,\partial_j v_i = \tfrac{\theta^2}{3} + \sigma^2 - \omega^2 @@ the three parts at right angles
+\htmlClass{new}{\tfrac{d\theta}{dt} = -\tfrac{\theta^2}{3} - \sigma^2 + \omega^2 - 4\pi G\rho} @@ 
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s cloud">
+\theta(0) = 0:\ \theta^{\prime}(0) = -4\pi G\rho = -8.4\times10^{-27} \text{ s}^{-2} @@ 
+\tfrac{1}{\sqrt{4\pi G\rho}} \approx 1.1\times10^{13} \text{ s} @@ about 350 000 years
+\htmlClass{new}{\theta \le \theta_0 < 0 \Rightarrow \text{meets within } 3/|\theta_0|} @@ from θ′ ≤ −θ²/3
+  </pre>
+  <p data-pid="0ac808">With no swirl every term pulls θ down. In spacetime the same working along free-fall paths puts ρ + 3p in place of ρ, held in trust; so gravity can only draw a bundle together whenever ρ + 3p is not negative.</p>
+  <p data-pid="66b7d4">Focusing technique: <b>for a cloud of free-falling grains with velocity v, the spread θ = ∇·v changes along the motion as θ′ = −θ²/3 − σ² + ω² − 4πGρ, with σ² the shear and ω² the swirl of the slope grid of v; with no swirl every term pulls θ down, so a bundle once drawing in at θ₀ meets within 3/|θ₀|, and in spacetime the same holds along free-fall paths with ρ + 3p in place of ρ.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·phys5.5.1</span><span class="ph understand">understand</span>Why can shear and gravity only draw a bundle of falling paths together, and which term can hold it apart?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33phys56">
+  <h2 class="sthead"><span class="stno">33phys56</span>A Direction Rolled Into a Small Circle</h2>
+  <p data-pid="7766dd">Joy listens to sound in the narrow gap between a pipe of radius 5 cm and a sleeve round it. Sound in the gap can run along the pipe, x, or round it, y, which returns after 2πR. Write the pressure as a sum of 32a’s turnings round the pipe; each obeys 33e’s wave statement with an added term.</p>
+  <pre class="lines" data-k="ember" data-label="this page: sound in the gap">
+p = \textstyle\sum_n a_n(x, t)\,e^{iny/R} @@ turnings round the pipe
+\partial_{tt}a_n = c^2\,\partial_{xx}a_n - c^2\tfrac{n^2}{R^2}\,a_n @@ 
+\omega^2 = c^2k^2 + c^2 n^2/R^2 @@ for a wave e^(i(kx − ωt))
+\htmlClass{new}{f \ge \tfrac{nc}{2\pi R} = n \times 1092 \text{ Hz}} @@ c = 343 m/s, R = 5 cm
+  </pre>
+  <p data-pid="1f16bc">Below 1092 Hz only n = 0 travels, and the gap behaves as a tube with one direction. Each turning n is a wave along x with a least frequency, just as a particle of mass m has least energy mc²: 29phys7’s E² = p²c² + m²c⁴, with E = ħω and p = ħk held in trust, matches it with mc² = nħc/R. If space had a fifth direction rolled to radius R, each field in it would show as a tower of fields of these masses. In length units the mixed parts of the five-direction ruler act as an electric and magnetic field, and momentum round the circle as charge; that is held in trust.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how small a hidden circle">
+m_n c^2 = \tfrac{n\,\hbar c}{R} @@ the tower
+\hbar c = 3.16\times10^{-26} \text{ J m} @@ 
+\htmlClass{new}{\text{none seen below } 1.6\times10^{-7} \text{ J}:\ R < 2\times10^{-19} \text{ m}} @@ 
+  </pre>
+  <p data-pid="42ce71">Rolled-direction technique: <b>if one direction is rolled into a circle of radius R, write each field as a sum of whole-number turnings e<sup>iny/R</sup> round it; each turning obeys the statement of the other directions with an added term (n/R)² that acts as a mass, so one field shows as a tower of fields of masses nħ/(Rc), n = 0, 1, 2, …, and below the energy ħc/R only the n = 0 field is seen.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·phys5.6.1</span><span class="ph understand">understand</span>Why does a field in a direction rolled into a small circle show as a tower of masses, and why is only the lightest seen at low energies?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33phys57">
+  <h2 class="sthead"><span class="stno">33phys57</span>Moves to Watch Out For</h2>
+  <p data-pid="a5d10a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the Sun is } 1.48 \text{ km, so it is } 1.48 \text{ km across}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; GM/c² is the mass as a length; the share beside the radius, 2 × 10⁻⁶, says gravity there is weak (33phys51)
+T^{tx} \ne T^{xt}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; in length units energy flow and momentum per volume are one number, so the grid is symmetric (33phys52)
+\text{bump not } 0 \text{ far out, still } \Delta\phi = 4\pi G\rho\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the parts step drops the edge only when the bump is 0 there (33phys53)
+\text{starlight bent by } \tfrac{2GM}{c^2 b}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; that is the plain pull’s half; the space part of the ruler bends it as much again (33phys54)
+\text{every cloud of dust must fall together}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; swirl enters with a plus sign and can hold a bundle apart (33phys55)
+\text{a fifth direction, so a fifth motion seen}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; below ħc/R only the n = 0 turning is reached; the tower must be climbed first (33phys56)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·phys5.7.1</span><span class="ph understand">understand</span>Which move above reads a mass written as a length as if it were the body’s size, and what does the share of the two say instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">33·phys5.8.1</span><span class="tagq">do</span>Write the mass of a body of your choice as a length, find the share at its surface, and decide whether the plain inverse-square pull will do there.</div>
+  <div class="chq"><span class="chid">33·phys5.8.2</span><span class="tagq">make</span>Make up a total over space with a slope term and a source term of your own, and find the statement that makes it level.</div>
+  <div class="chq"><span class="chid">33·phys5.8.3</span><span class="tagq">converse</span>The field equations force the source grid to keep its books. Decide whether a source grid that keeps its books must come with a ruler that solves the field equations, and give a reason.</div>
+  <div class="chq"><span class="chid">33·phys5.8.4</span><span class="tagq">edge</span>Say what the focusing statement gives for a bundle of light rays that starts parallel in empty space and then passes through a region holding matter.</div>
+  <div class="chq"><span class="chid">33·phys5.8.5</span><span class="tagq">open</span>Whether space has directions rolled too small to see is not known. Say what a measurement would need to reach the first heavier member of a tower, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r33phys4.html">← 33·phys4 · when does a smooth flow break up, and how does it churn?</a><a href="r33phys6.html">33·phys6 · which slow flows can be solved exactly? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="fcc6e1">Length units are <b>geometrized units</b> (G = c = 1); GM/c² is the <b>gravitational radius</b>, half the <b>Schwarzschild radius</b>, and the share GM/(c²r) the size of the <b>weak-field</b> or <b>Newtonian limit</b>. The source grid is the <b>stress-energy tensor</b> (energy-momentum tensor): its corner the <b>energy density</b>, its edge row the <b>energy flux</b> or <b>momentum density</b>, its inner block the <b>stress tensor</b>; its books are the <b>local conservation law</b> ∂<sub>μ</sub>T<sup>μν</sup> = 0, and the sunbeam’s push is <b>radiation pressure</b>. A total made level is an <b>action</b> and the method the <b>variational principle</b>; Δφ = 4πGρ is <b>Poisson’s equation</b> for gravity. The bend number is the <b>Ricci scalar</b> (scalar curvature), R<sub>μν</sub> the <b>Ricci tensor</b>, G<sub>μν</sub> the <b>Einstein tensor</b>, the total the <b>Einstein-Hilbert action</b>, the ten statements the <b>Einstein field equations</b>, and bumping the ruler and the connection separately the <b>Palatini variation</b>. That G<sub>μν</sub> has no spread is the <b>contracted Bianchi identities</b>. The bending of starlight is <b>gravitational deflection of light</b>. The spread, shear and swirl of a bundle are its <b>expansion</b>, <b>shear</b> and <b>vorticity</b>; the focusing statement is the <b>Raychaudhuri equation</b>, ρ + 3p ≥ 0 the <b>strong energy condition</b>, and the meeting of the bundle <b>geodesic focusing</b>. Rolling up a direction is <b>compactification</b>, reading off the fields left over <b>dimensional reduction</b>, the masses the <b>Kaluza-Klein tower</b>, and the idea <b>Kaluza-Klein theory</b>; in the pipe the least frequencies are the <b>cut-off frequencies</b> of <b>higher-order duct modes</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="fe8198">Siméon Denis Poisson wrote the equation for the potential inside matter in 1813. Albert Einstein gave the field equations in November 1915, and David Hilbert gave the action in the same month. Luigi Bianchi published the identities named for him in 1902, and Attilio Palatini the separate variation in 1919. Arthur Eddington and Frank Dyson led the 1919 eclipse measurement of the bending of starlight. Amal Kumar Raychaudhuri published his equation in 1955; Roger Penrose and Stephen Hawking used it in the 1960s to show that collapse must end in a point of infinite bending. Theodor Kaluza proposed a fifth direction in 1921, and Oskar Klein rolled it into a small circle in 1926.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

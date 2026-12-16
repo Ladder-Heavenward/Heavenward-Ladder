@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>31·comp8 · How Does a Machine Match One Photo to Another?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r31comp7.html">← 31·comp7 where should a machine draw the line?</a><a href="r31crypt.html">next: 31·crypt can you tell a picture is hiding something? →</a></p>
+  <div class="tags"><span class="tag vcls">graphics and signals</span><span class="tag comp">31·comp8 · computing</span></div>
+  <h1>How Does a Machine Match One Photo to Another?</h1>
+  <p data-pid="f4aae6">How does a machine match one photo to another? Two photos of the same street, taken a step apart or a second apart, share almost nothing dot for dot: the light has changed, the view has slid and turned, and a passing van hides half the kerb. Rung 31 gives a machine what it needs to match them anyway. The cosine of 31n1 scores a patch against a patch whatever the brightness; the stretches of a small symmetric grid (31d) find corners worth matching; counts of edge directions describe a patch so that a turned copy still matches; and least squares (31b3) finds how far each patch moved. Then the page fits lines and moves through data full of wild matches, lines up two clouds of scanned points, and reads the tilt of a surface from three lights.</p>
+  <p class="gesture" data-pid="f25a8b">Find the few places in a picture that can be pinned down, describe each by numbers that ignore light and turning, and match descriptions by an angle or a distance. When the matches include wild ones, fit to small random samples and keep the fit most matches agree with.</p>
+</header>
+
+<section class="class step" data-step="31comp81">
+  <h2 class="sthead"><span class="stno">31comp81</span>Sliding One Picture Over Another</h2>
+  <p data-pid="4b6d1c">Sarah has a small patch cut from one photo of a shop sign, and a second photo taken later on a brighter day. To find the sign in the second photo, slide the patch along it and score each place. Take one row: the patch reads 2, 6, 2, and the row of the new photo reads 2, 5, 5, 4, 10, 4.</p>
+  <p data-pid="a09b70">30comp47 scored a place by the sum of squared misses. Here that fails: the true place, 4, 10, 4, is the patch brightened and stretched, and its misses are larger than those of a wrong place. So take each list’s own average off, and score by the cosine of the two lists that remain (31n1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: two places for the patch 2, 6, 2">
+2, 5, 5:\ \text{misses } 0 + 1 + 9 = 10 @@ squared misses pick this
+4, 10, 4:\ \text{misses } 4 + 16 + 4 = 24 @@ 
+(-2, 4, -2)\cdot(-2, 1, 1) = 6 @@ averages off: 2, 5, 5 has 4
+\cos = \tfrac{6}{\sqrt{24}\sqrt{6}} = 0.5 @@ a poor match
+\htmlClass{new}{(-2, 4, -2)\cdot(-2, 4, -2) = 24,\ \cos = 1} @@ 4, 10, 4: the sign
+  </pre>
+  <p data-pid="0a1caa">Slide-match technique: <b>slide the patch over the picture; at each place take the average off the patch and off the window it covers, and score the place by the cosine of the two lists; the cosine is 1 exactly when the window is the patch brightened by a constant and stretched by a positive factor (31a3), so the best place is the one with the largest cosine.</b></p>
+  <p data-pid="f73c5c">The same sliding, with the whole of one photo over the whole of the other, finds how far a camera moved between two frames: the shift with the largest score. Doing it at every shift is slow; rung 32’s waves do all the shifts at once, and keeping only how each wave is shifted, not how strong it is, gives a single sharp peak at the true move.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp8.1.1</span><span class="ph understand">understand</span>Why does the sum of squared misses fail when one picture is brighter than the other, and how does taking off each list’s average and scoring by the cosine repair it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp82">
+  <h2 class="sthead"><span class="stno">31comp82</span>Corners From Two Stretches</h2>
+  <p data-pid="6b5419">A patch from the middle of a blank wall matches everywhere along the wall, and a patch on a straight edge matches anywhere along the edge. Only a corner pins a place down. Jean’s program looks for corners in a photo of a window frame, using the change of grey at each dot: g<sub>x</sub>, the grey to the right less the grey to the left, and g<sub>y</sub>, the grey below less the grey above.</p>
+  <p data-pid="c4ac83">From here on, a window’s <i>change grid</i> is the 2 by 2 grid of the sums, over the dots of the window, of g<sub>x</sub>², g<sub>x</sub>g<sub>y</sub> and g<sub>y</sub>². It is symmetric, so its two stretches are real and its axes at right angles (31d). A stretch is large where the grey changes strongly along its axis.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three windows of four dots">
+g = (2, 0) \text{ at every dot}: \begin{pmatrix}16&0\\0&0\end{pmatrix} @@ stretches 16, 0: an edge
+g = (1, 1) \text{ at every dot}: \begin{pmatrix}4&4\\4&4\end{pmatrix} @@ middle sum 8, det 0
+\text{stretches } 8,\ 0 @@ a slanted edge (27n1)
+\htmlClass{new}{(2,0),(2,0),(0,2),(0,2): \begin{pmatrix}8&0\\0&8\end{pmatrix}} @@ stretches 8, 8: a corner
+  </pre>
+  <p data-pid="f322e1">Corner technique: <b>build the change grid of a small window round each dot; both stretches small means a flat patch, one large and one small an edge, and both large a corner; a corner score that needs no stretches is det − k(middle sum)², with k a small number near 0.05, since the determinant is the product of the stretches and the middle sum their sum (27n1).</b></p>
+<div class="eqline c6" data-tex="R = \det M - k\,(\operatorname{tr} M)^2"></div>
+  <p data-pid="4b9c71">The slanted edge shows why the corner cannot be read off the two diagonal entries: they are large, yet the grid has a stretch of 0. Run on the photo shrunk by half, and by half again, the same corners turn up at each size, which is how a corner found near can be matched to the same corner seen from far.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp8.2.1</span><span class="ph understand">understand</span>What does each pattern of the two stretches of the change grid say about a window, and why can the diagonal entries alone not tell a corner from an edge?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp83">
+  <h2 class="sthead"><span class="stno">31comp83</span>A Patch Described by Its Edge Directions</h2>
+  <p data-pid="2c7774">Claire photographs a carved door, then again with a flash, and again with the camera turned a quarter. Round each corner found, her program counts the edge directions: at every dot of the patch it rounds the direction of (g<sub>x</sub>, g<sub>y</sub>) to right, up, left or down, and adds the size of the change to that direction’s count.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one corner, three photos">
+\text{plain: } (3, 4, 0, 0) @@ right, up, left, down
+\text{flash: } (6, 8, 0, 0) \to (0.6, 0.8, 0, 0) @@ scaled to size 1
+\text{turned: } (0, 3, 4, 0) \to (4, 0, 0, 3) @@ largest count first
+\htmlClass{new}{\text{plain and flash: } (4, 0, 0, 3)} @@ largest first, then scaled: all agree
+  </pre>
+  <p data-pid="c9c8b3">Adding the same grey to every dot changes no g, so a brighter photo changes no count; a stronger flash scales every count alike, and scaling the list to size 1 undoes it. A quarter turn moves every direction to the next one round, so starting the list at its largest count undoes the turn.</p>
+  <p data-pid="672ba3">Direction-count technique: <b>describe a patch by the counts of its edge directions, each weighted by the size of the change; scale the list to size 1 to ignore contrast, and start it at the largest count to ignore turning; then match a patch to the patch in the other photo whose list is nearest, and accept the match only when it is clearly nearer than the second nearest.</b></p>
+  <p data-pid="f8a99c">Real descriptions cut the patch into a few cells and keep eight directions for each, so a patch is a list of a hundred or more counts. The second-nearest rule throws away a patch of brick that is near many others alike: such a match could as well be wrong.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp8.3.1</span><span class="ph understand">understand</span>How does a list of edge-direction counts stay the same when a picture is brightened, given more contrast or turned, and why is a match accepted only when it beats the second nearest clearly?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp84">
+  <h2 class="sthead"><span class="stno">31comp84</span>Finding Things With a Sliding Window</h2>
+  <p data-pid="fa356e">Terry’s camera at a park gate counts walkers. A box the shape of a standing person slides over every place in the picture, at several sizes. Each box is cut into cells, each cell gives its edge-direction counts (31comp83), and the counts of all the cells make one long list x.</p>
+  <p data-pid="ae6550">From here on, a box’s <i>score</i> is w · x + b, where the weights w and the number b were fitted beforehand to thousands of boxes known to hold a walker or not (31stat4). A box with score above 0 is said to hold a walker. With three counts, weights 2, −1 and 1, and b = −4:</p>
+  <pre class="lines" data-k="ember" data-label="this page: one box, then three boxes round one walker">
+x = (3, 1, 2):\ 6 - 1 + 2 - 4 = 3 @@ above 0: a walker
+A: 3.1,\ \ B: 2.4,\ \ C: 1.9 @@ three boxes above 0
+A \cap B = 24,\ \ A \cup B = 40 \text{ dots} @@ B is A slid one dot
+\htmlClass{new}{\tfrac{24}{40} = 0.6 > 0.5:\ \text{drop } B} @@ C is far off: keep it
+  </pre>
+  <p data-pid="fcdfd8">Best-box technique: <b>slide a box over every place and size, score each by a weighted sum of its cells’ direction counts, keep the boxes that score above 0, then go down them from the highest score and drop every box whose overlap with a kept box, shared area over joint area, is above one half.</b></p>
+  <p data-pid="ca2589">Without the last step one walker would be counted once for every box that nearly fits. The same sliding finds faces, cars or the corners of eyes and mouth; only the fitted weights change.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp8.4.1</span><span class="ph understand">understand</span>How is each place in a picture scored for holding a thing, and why must overlapping boxes be thinned before the things are counted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp85">
+  <h2 class="sthead"><span class="stno">31comp85</span>A Picture as a Count of Patch Words</h2>
+  <p data-pid="b394e1">Randy has ten thousand photos of buildings and one new photo, and wants the old photos of the same building. He cuts small patches round the corners of every photo, describes each by its direction counts (31comp83), and sorts all the descriptions into a few hundred groups by taking turns, as 18stat22 sorted records.</p>
+  <p data-pid="119feb">From here on, a <i>patch word</i> is one of those groups, and a photo’s <i>word count</i> is the list of how many of its patches fall in each group. Two photos of one building share words; compare word counts by the cosine of 31a4. With four words:</p>
+  <pre class="lines" data-k="ember" data-label="this page: the new photo against three old ones">
+q = (2, 1, 0, 2),\ \ |q| = 3 @@ the new photo
+(0, 1, 3, 0):\ \tfrac{1}{3\sqrt{10}} \approx 0.11 @@ another building
+(2, 0, 1, 2):\ \tfrac{8}{9} \approx 0.89 @@ close
+\htmlClass{new}{(4, 2, 0, 4):\ \tfrac{18}{3 \cdot 6} = 1} @@ the same building, nearer
+  </pre>
+  <p data-pid="81dd0e">Word-count technique: <b>sort patch descriptions from many pictures into a few hundred groups, describe each picture by its count of each group, give less weight to groups found in nearly every picture, and look a new picture up by the cosine of its counts with those stored.</b></p>
+  <p data-pid="7ca197">A word in every photo says nothing; weighting each word by the log of all photos over photos holding it makes rare words count. A list from each word to the photos that hold it lets the search look only at photos sharing a word with the new one.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp8.5.1</span><span class="ph understand">understand</span>How does a picture become a list of word counts, why is it compared by a cosine, and why do words found in nearly every picture get less weight?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp86">
+  <h2 class="sthead"><span class="stno">31comp86</span>Motion Between Frames</h2>
+  <p data-pid="fc5ffb">Mike films Finn running across a lawn and wants the motion of every patch between two frames. If a dot’s grey keeps its value as it moves by (u, v), 28b’s flat map gives one condition at each dot, with g<sub>t</sub> the change of grey at that dot from one frame to the next.</p>
+<div class="eqline c6" data-tex="g_x u + g_y v + g_t = 0"></div>
+  <p data-pid="6f17fd">One dot gives one condition for two unknowns: it fixes the motion across an edge and says nothing along it. So take a small window, ask for the motion that best fits all its dots by least squares (31b3), and solve the two conditions. The grid that appears is 31comp82’s change grid.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three dots, (gx, gy, gt)">
+(2, 0, -2),\ (0, 2, -4),\ (2, 2, -6) @@ the window
+\begin{pmatrix}8&4\\4&8\end{pmatrix}\begin{pmatrix}u\\v\end{pmatrix} = \begin{pmatrix}16\\20\end{pmatrix} @@ sums of g g and of −g g_t
+2u + v = 4,\ \ u + 2v = 5 @@ divide by 4
+\htmlClass{new}{u = 1,\ v = 2} @@ every dot’s condition holds
+  </pre>
+  <p data-pid="3cba96">Window-motion technique: <b>in a small window, the motion that best fits g<sub>x</sub>u + g<sub>y</sub>v + g<sub>t</sub> = 0 at every dot solves the change grid times (u, v) equals minus the sums of g<sub>x</sub>g<sub>t</sub> and g<sub>y</sub>g<sub>t</sub>; it is trustworthy only where the change grid has two large stretches, so at corners, and a large motion is found by first solving on the photos shrunk, then refining.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp8.6.1</span><span class="ph understand">understand</span>Why does one dot not fix its own motion, and why is a window’s motion trustworthy only where the change grid has two large stretches?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp87">
+  <h2 class="sthead"><span class="stno">31comp87</span>Fitting Through Wild Points</h2>
+  <p data-pid="6534e1">Matching patches always gives some wild matches. Evita’s matches between two photos should lie on a line, and six of them are (0, 1), (1, 3), (2, 5), (3, 7), (1, 8) and (3, 2). The last two are wild. The best line through all six (13·stat) is dragged far from the true one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: least squares against two-point samples">
+\text{all six: slope } \tfrac{14/3}{22/3} \approx 0.64 @@ pulled by two wild points
+(1, 8), (3, 2) \to y = -3x + 11 @@ a sample of two
+\text{agree: } (1, 8), (3, 2), (2, 5) @@ 3 points
+\htmlClass{new}{(0, 1), (1, 3) \to y = 2x + 1:\ 4 \text{ agree}} @@ kept: the most agree
+  </pre>
+  <p data-pid="c22c64">Most-agree technique: <b>pick at random the fewest points that fix the shape, fit the shape through them, count the points within a set distance of it, repeat, keep the fit with the most points agreeing, and refit by least squares to those points alone; if a share w of the points are good and a sample needs s points, N samples include an all-good one with chance 1 − (1 − w<sup>s</sup>)<sup>N</sup> (30l2).</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: how many samples">
+\tfrac{4}{6} \cdot \tfrac{3}{5} = 0.4 @@ chance a pair is all good
+1 - 0.6^{9} \approx 0.9899 @@ not quite 99%
+\htmlClass{new}{1 - 0.6^{10} \approx 0.994} @@ 10 samples are enough
+  </pre>
+  <p data-pid="069eb9">The same loop fits the slide and turn between two photos from three matched points, or a plane to a scan of a floor, through any share of wild points so long as the good ones agree with each other and the wild ones do not.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp8.7.1</span><span class="ph understand">understand</span>Why is a least-squares fit through every point dragged by a few wild ones, and how does fitting many small random samples avoid it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp88">
+  <h2 class="sthead"><span class="stno">31comp88</span>Lining Up Two Clouds of Points</h2>
+  <p data-pid="dfb087">Joy scans a room twice from two places, and gets two clouds of points. Nobody marked which point of one is which of the other. Take turns, as 18stat22 did: pair each point with its nearest in the other cloud, find the best move for those pairs, move, and pair again.</p>
+  <p data-pid="43e547">To see the turns, take points along one wall, so the move is a slide only. The first scan has points at 0, 4 and 8, the second at 3, 7 and 11. For a slide, the best move for the pairs is the average of their gaps.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two starts">
+\text{start } 0:\ 0{\to}3,\ 4{\to}3,\ 8{\to}7 @@ nearest pairs
+\text{slide } \tfrac{3 - 1 - 1}{3} = \tfrac13 @@ then the same pairs again: stuck
+\text{start } 2:\ 2{\to}3,\ 6{\to}7,\ 10{\to}11 @@ every pair right
+\htmlClass{new}{\text{slide } 2 + 1 = 3} @@ the true move
+  </pre>
+  <p data-pid="3c0c40">Nearest-pairs technique: <b>alternate two steps: pair each point with its nearest in the other cloud, then move the first cloud by the best slide and turn for those pairs; the best slide carries the pairs’ average point onto the other average, and the best turn comes from turn-stretch-turn (31f2) of the grid of sums of products of the pairs, each measured from its own average; the total squared gap never rises, but it may settle at a wrong fit, so start near.</b></p>
+<div class="eqline c6" data-tex="\textstyle\sum p_i q_i^{\mathsf T} = U\Sigma V^{\mathsf T} \Rightarrow R = VU^{\mathsf T}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp8.8.1</span><span class="ph understand">understand</span>What two steps alternate when lining up two clouds of points, and why can the alternation settle at a wrong fit?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp89">
+  <h2 class="sthead"><span class="stno">31comp89</span>Shape From Three Lights, and From a Stripe</h2>
+  <p data-pid="94d04a">A matte surface looks brighter the more squarely it faces the light: its brightness is its paleness ρ times the cosine of the angle between its facing direction n and the light (27k1). With a light whose direction and strength are the vector L, the reading is ρ n · L. Claire’s clay pot is photographed three times, under lights from (0, 0, 1), (1, 0, 1) and (0, 1, 1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: one dot, readings 0.4, 0.7, 0.4">
+g = \rho n:\ g_z = 0.4,\ g_x + g_z = 0.7,\ g_y + g_z = 0.4 @@ three conditions (27l)
+g = (0.3, 0, 0.4),\ \ |g| = 0.5 @@ 
+\htmlClass{new}{\rho = 0.5,\ \ n = (0.6, 0, 0.8)} @@ tilted toward the x light
+  </pre>
+  <p data-pid="4fce2e">Three-light technique: <b>photograph a matte surface under three lights of known directions, not in one plane; at each dot the three readings are the rows of the lights times g = ρn, so solving the 3 by 3 system gives g, whose size is the paleness and whose direction is the facing direction.</b> Joining the facing directions dot to dot builds the surface.</p>
+  <p data-pid="1b0368">A second way projects a thin stripe of light from beside the camera. A point nearer the camera shows the stripe further across the photo, and similar triangles give its distance: the gap b between projector and camera, times the camera’s distance f from lens to image, over how far the stripe sits across from where a very far point would show it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one stripe point">
+z = \tfrac{b f}{d} @@ similar triangles
+\htmlClass{new}{\tfrac{0.2 \times 500}{50} = 2 \text{ m}} @@ b = 0.2 m, f and d in dots
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp8.9.1</span><span class="ph understand">understand</span>How do three readings under known lights give a matte surface’s paleness and facing direction, and how does a stripe’s shift across the photo give distance?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp810">
+  <h2 class="sthead"><span class="stno">31comp810</span>Moves to Watch Out For</h2>
+  <p data-pid="55ec1e">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{least squared misses finds the patch}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a brighter photo makes the true place miss more; score by the cosine with averages off (31comp81)
+\text{both diagonal entries large: a corner}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a slanted edge has both large and a stretch of 0 (31comp82)
+\text{each dot gives its own motion}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; one dot fixes motion across an edge only; a window and its change grid are needed (31comp86)
+\text{fit the line through all the matches}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; two wild points pulled the slope from 2 to 0.64; fit small samples and keep the most-agreed (31comp87)
+\text{keep every box that scores above } 0\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; one thing is then counted many times; drop boxes that overlap a better one (31comp84)
+\text{nearest pairs from any start}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; from a far start the pairs settle wrong; start near (31comp88)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp8.10.1</span><span class="ph understand">understand</span>Which move above trusts a fit through every match, and what way of fitting replaces it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">31·comp8.11.1</span><span class="tagq">do</span>Make a short row of greys and a patch of three, brighten and stretch the patch into the row at one place, and find that place by the cosine with averages taken off.</div>
+  <div class="chq"><span class="chid">31·comp8.11.2</span><span class="tagq">make</span>Make a small window of changes of grey that is an edge in a slanted direction, and show by the middle sum and determinant that one stretch is zero.</div>
+  <div class="chq"><span class="chid">31·comp8.11.3</span><span class="tagq">converse</span>A corner gives a change grid with two large stretches. Decide whether every window with two large stretches is a corner a person would see, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">31·comp8.11.4</span><span class="tagq">edge</span>Say what the most-agree loop does when the wild points all lie on one line of their own, and more of them than good points.</div>
+  <div class="chq"><span class="chid">31·comp8.11.5</span><span class="tagq">open</span>Lining up two clouds by nearest pairs can settle at a wrong fit. Say what you would test to decide how near a start must be for the true fit to be reached.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r31comp7.html">← 31·comp7 · where should a machine draw the line?</a><a href="r31crypt.html">31·crypt · can you tell a picture is hiding something? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="00bee3">Sliding a patch is <b>template matching</b>, and the cosine with averages off is <b>normalised cross-correlation</b>; finding the shift between whole photos from their spectra is <b>phase correlation</b>. The change grid is the <b>structure tensor</b> or <b>second-moment matrix</b>, and the corner score is the <b>Harris corner detector</b>, or with the smaller stretch alone the <b>Shi and Tomasi</b> detector. Patches found at several sizes are <b>scale-invariant keypoints</b>, and their direction counts the <b>SIFT descriptor</b>; the second-nearest rule is <b>Lowe’s ratio test</b>; counts over the cells of a box are a <b>histogram of oriented gradients</b>. Scoring boxes is <b>object detection</b> by a <b>sliding window</b>, for walkers <b>pedestrian detection</b>, for parts of a face <b>landmark detection</b>; dropping overlaps is <b>non-maximum suppression</b> by <b>intersection over union</b>. Patch words are <b>visual words</b>, and the word count is the <b>bag-of-words model in computer vision</b>; the weighting is <b>tf-idf</b>, the list from word to photos an <b>inverted index</b>, and the search <b>content-based image retrieval</b> or <b>reverse image search</b>. The window motion is the <b>Lucas-Kanade method</b> of <b>optical flow</b>, the one-dot limit the <b>aperture problem</b>, and solving on shrunk photos first an <b>image pyramid</b>. The most-agree loop is <b>RANSAC</b>, the agreeing points <b>inliers</b>, the wild ones <b>outliers</b>. Lining up clouds is <b>iterative closest point</b>, and the best turn by turn-stretch-turn the <b>Kabsch algorithm</b>. Shape from three lights is <b>photometric stereo</b> under <b>Lambertian reflectance</b>, and the stripe <b>structured-light</b> scanning by <b>triangulation</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="14e55a">Chris Harris and Mike Stephens published their corner score in 1988, and Jianbo Shi and Carlo Tomasi theirs in 1994. Bruce Lucas and Takeo Kanade gave the window motion in 1981. Charles Kuglin and David Hines described phase correlation in 1975. Martin Fischler and Robert Bolles published RANSAC in 1981. Paul Besl and Neil McKay, and separately Yang Chen and Gérard Medioni, published iterative closest point in 1991 and 1992; Wolfgang Kabsch gave the best turn in 1976. Robert Woodham described photometric stereo in 1980. David Lowe published SIFT in 1999 and 2004. Navneet Dalal and Bill Triggs gave the histogram of oriented gradients for walkers in 2005. Josef Sivic and Andrew Zisserman searched film by visual words in 2003, and Gabriella Csurka and colleagues sorted pictures by them in 2004.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

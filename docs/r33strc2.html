@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>33·strc2 · How Do Solids Yield, Toughen and Slip at Small Scales?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r33stat4.html">← 33·stat4 what can a wandering path compute?</a><a href="r33concl.html">next: 33·∎ heat forgets, waves keep, still water averages →</a></p>
+  <div class="tags"><span class="tag vcls">materials, fatigue and fracture</span><span class="tag strc">33·strc2 · structural engineering</span></div>
+  <h1>How Do Solids Yield, Toughen and Slip at Small Scales?</h1>
+  <p data-pid="8248c9">How do solids yield, toughen and slip at small scales? A metal that has started to yield flows in a direction set by its stress, and a punch pressed into it needs about three times the yield stress to sink in. A ceramic made of grains that swell when a crack frees them clamps the crack shut. Steel in a reactor wall grows stronger and more brittle as neutrons knock its atoms out of place. One atom dragged over another surface sticks and slips; a loop of magnetizing is a crowd of simple switches; and the scratches on a quarry’s faults give back the stress that moved them. Each is a simple mechanism repeated many times. This page reads each with 27strc’s spread and mean squeeze, 23cvl’s stress circle, 17strc5’s tip load, 33mech2’s quenched steel, 14f’s second-slope test, 14meas3’s two-level switch, 31d’s symmetric maps and 31b’s best fit.</p>
+  <p class="gesture" data-pid="4d3b60">Find the one small event that repeats: a slip along the line of greatest shear, a grain that swells, an atom knocked from its place, a jump from one well to the next, a switch that flips, a fault that slides. Write it once, with the stress or the energy that drives it, and then add it up over the many, by a rule of proportion, a line drawn through the body, a band beside a crack, a square root of a count, an area on a triangle or a best fit.</p>
+</header>
+
+<section class="class step" data-step="33strc21">
+  <h2 class="sthead"><span class="stno">33strc21</span>Which Way Yielded Metal Flows</h2>
+  <p data-pid="a9f394">Terry pulls a narrow strip of steel and a very wide plate of the same steel, of yield stress Y = 250 MPa. The strip yields at 250 MPa; the plate holds out to about 289. Why? Split each stress into its mean squeeze p (27strc6), the same in every direction, and what is left, the stress less p. Once a metal yields, each small step of stretch is in proportion to what is left, direction by direction. What is left adds to 0, so the volume does not change.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the strip and the wide plate">
+\text{strip}:\ (\sigma, 0, 0) - \tfrac{\sigma}{3} = \tfrac{\sigma}{3}(2, -1, -1) @@ stretch steps 2 : −1 : −1
+\text{plate: width held, so } \sigma_z = p = \tfrac{\sigma_x}{2} @@ a held direction carries the mean
+s^2 = \tfrac12\big[\sigma^2 + \tfrac{\sigma^2}{4} + \tfrac{\sigma^2}{4}\big] = \tfrac34 \sigma^2 @@ 27strc5’s spread
+\htmlClass{new}{s = Y:\ \sigma = \tfrac{2Y}{\sqrt3} \approx 289 \text{ MPa}} @@ the plate holds 15% more
+  </pre>
+  <p data-pid="0a959a">Three readings describe any stress for yield. The mean p places it along the line of equal stresses; the spread s is its distance from that line; and a third tells the shape, where the middle stress sits between the others. Metals yield when s = Y whatever p, a circle round the line. A rule of greatest shear reaching a set value draws a hexagon just inside the circle instead.</p>
+  <pre class="lines" data-k="ember" data-label="the shape reading">
+\mu = \tfrac{2\sigma_2 - \sigma_1 - \sigma_3}{\sigma_1 - \sigma_3} @@ σ₁ ≥ σ₂ ≥ σ₃
+\text{pull: } -1;\ \text{shear: } 0;\ \text{squeeze: } +1 @@ 
+\htmlClass{new}{\text{the wide plate: } \sigma_2 = \tfrac{\sigma_1 + \sigma_3}{2},\ \mu = 0} @@ a pull that acts as a shear
+  </pre>
+  <p data-pid="0cfb19">Flow technique: <b>describe a stress by its mean p along the line of equal stresses, its spread s from that line, and a shape reading set by where the middle stress sits; metals yield when s reaches Y whatever p, a circle round the line; once yielding, each step of stretch is in proportion to the stress less p, direction by direction, so the volume does not change and a direction held from stretching carries the mean of the other two.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·strc2.1.1</span><span class="ph understand">understand</span>Why does a metal held from stretching in one direction carry the mean of the other two stresses there, and what does that do to its yield?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33strc22">
+  <h2 class="sthead"><span class="stno">33strc22</span>Lines of Greatest Shear Under a Punch</h2>
+  <p data-pid="85f7a4">Joy presses a flat punch into a block of steel too wide to bend, and finds it sinks at a pressure near three times the yield stress. In a body yielding with one direction held, the shear is at its greatest value k at every point, and the lines along which it acts form two families crossing at right angles, at 45° to the main stresses (23cvl’s stress circle). Balance of a small piece bounded by lines of each family, written along them, gives a rule: along a line of one family, p + 2kφ stays the same, where φ is the angle through which the line has turned.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the mean squeeze carried round under the punch">
+\text{free face beside the punch: } p = k @@ no push on the face
+\text{a fan of lines turning by } \tfrac{\pi}{2}:\ p \text{ rises by } 2k \cdot \tfrac{\pi}{2} @@ p + 2kφ kept
+\text{under the punch: } p = k + \pi k,\ \text{push} = p + k @@ 
+\htmlClass{new}{q = (2 + \pi)k \approx 5.14k} @@ the punch’s pressure
+  </pre>
+  <p data-pid="434d95">For a metal, a pure shear k makes the spread √3 k, so k = Y/√3 at yield. Pointed and ball indenters give nearly the same factor, which is why a hardness test reads a yield stress.</p>
+  <pre class="lines" data-k="ember" data-label="this page: from hardness to yield">
+q = \tfrac{2 + \pi}{\sqrt3}\,Y \approx 2.97\,Y @@ 
+\htmlClass{new}{q = 900 \text{ MPa}:\ Y \approx 300 \text{ MPa}} @@ Joy’s steel
+  </pre>
+  <p data-pid="dd7301">Shear-line technique: <b>in a body yielding with one direction held, the greatest shear k acts along two families of lines at right angles, and along a line of one family p + 2kφ stays the same, φ the line’s turn; carrying p from a free face round a fan of turn π/2 gives a flat punch’s pressure (2 + π)k, about 3Y for a metal, so an indent’s pressure reads the yield stress.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·strc2.2.1</span><span class="ph understand">understand</span>Why does the mean squeeze rise as the lines of greatest shear turn, and what does that make a punch’s pressure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33strc23">
+  <h2 class="sthead"><span class="stno">33strc23</span>Grains That Swell a Crack Shut</h2>
+  <p data-pid="99fce1">Claire’s ceramic is zirconia made of tiny grains held in a form that is not their settled one at room warmth, like the trapped carbon of quenched steel (33mech26). Near a crack tip the pull frees them, and each turns to its settled form and swells by about 4% in volume. The tip load of 17strc (17strc5) decides when a crack runs; the swelling grains in a band along the crack’s sides push back and cut it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the rise in toughness">
+\Delta K \approx 0.22\,\tfrac{E\,\varepsilon\,V_f\,\sqrt{h}}{1 - \nu} @@ band width h, share turned V_f
+E = 200 \text{ GPa},\ \varepsilon = 0.04,\ V_f = 0.5 @@ ν = 0.3
+h = 5\ \mu\text{m}:\ \sqrt{h} \approx 2.24 \times 10^{-3}\ \sqrt{\text{m}} @@ 
+\htmlClass{new}{\Delta K \approx 2.8 \text{ MPa}\sqrt{\text{m}}} @@ about doubling the plain toughness
+  </pre>
+  <p data-pid="8a1f1d">Only the band left behind the tip squeezes; the grains just ahead swell too but push both ways. So toughness grows as a crack first grows and builds its band, then levels off. Grains too large turn on their own during cooling, and too small never turn, so grain size is held in a window. The same grains spread in alumina toughen it, and fibres in a ceramic do a like job by bridging the crack.</p>
+  <p data-pid="7e308e">Swelling-band technique: <b>grains held in a form that swells by a share ε when stress frees them turn near a crack tip, and the swollen band of width h along the crack’s wake squeezes it shut; the toughness rises by about 0.22 Eε V_f √h /(1 − ν), V_f the share that turns, so wider bands and larger swelling toughen more, and the rise builds as the crack grows its wake.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·strc2.3.1</span><span class="ph understand">understand</span>Why does only the band left behind a crack tip clamp the crack, and what does that make toughness do as the crack grows?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33strc24">
+  <h2 class="sthead"><span class="stno">33strc24</span>Counting Knocked Atoms in a Reactor Wall</h2>
+  <p data-pid="ecfbf7">Sarah tracks the steel wall of a power reactor’s vessel. Fast neutrons pass through it, and each that hits an iron nucleus can knock a run of atoms from their places. Count the knocks per atom: neutrons per area per second, times seconds, times the area per atom that leads to a knock.</p>
+  <pre class="lines" data-k="ember" data-label="this page: forty years of fast neutrons">
+\text{knocks per atom} = \phi\, t\, \sigma_d @@ 
+\phi = 2.4 \times 10^{10} \text{ cm}^{-2}\text{s}^{-1},\ t = 1.26 \times 10^{9} \text{ s} @@ forty years
+\sigma_d \approx 1.5 \times 10^{-21} \text{ cm}^2 @@ about 1500 barns
+\htmlClass{new}{\phi t \sigma_d \approx 0.045} @@ most knocked atoms spring back
+  </pre>
+  <p data-pid="db4486">The few that stay leave small clusters, which block the lines that let iron bend, as trapped carbon does (33mech26). A slip line pinned at obstacles a distance L apart needs a stress rise in proportion to 1/L, and L shrinks as one over the root of the obstacle count. So the steel grows stronger, and more brittle, as the root of the neutrons received. The warmth at which a notched bar broken by a swinging hammer turns from snapping to bending moves up by the same law.</p>
+  <pre class="lines" data-k="ember" data-label="this page: test bars hung inside the vessel">
+\Delta T = C\sqrt{\phi t} @@ C read from the steel’s own test bars
+10^{19} \text{ cm}^{-2}:\ \Delta T = 40\ ^\circ\text{C} @@ measured
+\htmlClass{new}{4 \times 10^{19}:\ \Delta T = 40\sqrt4 = 80\ ^\circ\text{C}} @@ predicted at forty years
+  </pre>
+  <p data-pid="937133">Knock-count technique: <b>count knocks per atom as neutrons per area per second, times time, times the knock area per atom; the clusters left block slip lines, raising the yield stress, and with it the warmth of the turn from snapping to bending, as the square root of the neutrons received, with a factor read from test bars of the same steel.</b> The codes fit a power a little different from the square root, and copper and nickel in the steel raise the factor.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·strc2.4.1</span><span class="ph understand">understand</span>Why does a shift that comes from obstacles blocking slip grow as the square root of what made the obstacles?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33strc25">
+  <h2 class="sthead"><span class="stno">33strc25</span>One Atom Dragged Over a Washboard</h2>
+  <p data-pid="940dab">Mike drags the tip of a fine probe across a crystal, the tip held by a spring of stiffness k whose far end moves steadily. The surface’s pull on the tip’s end atom is a washboard of height U₀ and spacing a. The atom rests where its energy is lowest, and by 14f2’s second test a rest point holds only while the second slope is positive.</p>
+  <pre class="lines" data-k="ember" data-label="the atom’s energy, with the spring’s end at X">
+V(x) = -U_0\cos\tfrac{2\pi x}{a} + \tfrac12 k(x - X)^2 @@ 
+V^{\prime\prime}(x) = U_0\big(\tfrac{2\pi}{a}\big)^2\cos\tfrac{2\pi x}{a} + k @@ 
+k > \tfrac{4\pi^2 U_0}{a^2}:\ V^{\prime\prime} > 0 \text{ everywhere} @@ one rest point, smooth sliding
+\htmlClass{new}{k < \tfrac{4\pi^2 U_0}{a^2}:\ \text{rest points vanish, the atom jumps}} @@ stick and slip
+  </pre>
+  <p data-pid="30ab9a">With a soft spring the atom sticks while the spring stretches, until its rest point merges with a hump and disappears; then it slips to the next well and the energy dropped is lost as heat. The loss per slip is set by U₀, k and a, not by speed, so the average force, loss over spacing, hardly depends on speed. With a spring stiff enough there are no slips, no loss, and almost no friction.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a = 0.25 nm, U₀ = 0.2 eV">
+\tfrac{4\pi^2 U_0}{a^2} \approx 20 \text{ N/m} @@ the stiffness that divides the two
+\text{greatest side pull} = \tfrac{2\pi U_0}{a} \approx 0.8 \text{ nN} @@ a soft spring sticks up to this
+\htmlClass{new}{k = 2 \text{ N/m: stick and slip};\ 50 \text{ N/m: smooth}} @@ 
+  </pre>
+  <p data-pid="3075a6">Washboard technique: <b>an atom pulled by a spring of stiffness k over a washboard of height U₀ and spacing a has one rest point at every spring position when k > 4π²U₀/a², and slides with no loss; for a softer spring its rest point vanishes where the second slope reaches 0, it jumps to the next well, and the fixed energy lost per jump gives a friction force that hardly depends on speed.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·strc2.5.1</span><span class="ph understand">understand</span>Why does a soft spring make an atom stick and slip while a stiff one lets it slide without loss?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33strc26">
+  <h2 class="sthead"><span class="stno">33strc26</span>A Loop Built From a Crowd of Switches</h2>
+  <p data-pid="fde3b6">Evita magnetizes an iron core and finds the loop of 14meas3’s two-level switch (14meas32), but rounded, and with smaller loops inside when the field turns back early. Picture the core as a crowd of tiny switches. Each turns on, to +1, when the input rises past its own up level α, and off, to −1, when it falls past its own down level β ≤ α. Lay each switch at the point (β, α) of a triangle, and let the output be the area turned on less the area turned off, over the whole.</p>
+  <p data-pid="551b16">A rising input u turns on every switch with α ≤ u, sweeping a level line upward; a falling input turns off every switch with β ≥ u, sweeping an upright line to the left. The border between on and off is a staircase whose corners are the past turning points of the input.</p>
+  <pre class="lines" data-k="ember" data-label="this page: switches spread evenly on the triangle −1 ≤ β ≤ α ≤ 1, area 2">
+\text{rising from } -1:\ f = \tfrac{(u + 1)^2}{2} - 1 @@ the on area, a triangle (15)
+\text{falling from } 1:\ f = 1 - \tfrac{(1 - u)^2}{2} @@ 
+u = 0:\ -\tfrac12 \text{ rising},\ +\tfrac12 \text{ falling} @@ the loop
+\htmlClass{new}{\text{fall to } 0, \text{ rise to } 0.5:\ f = 0.625} @@ a step of the staircase
+  </pre>
+  <p data-pid="f4e0e5">A swing larger than an earlier one sweeps right over its corner and wipes it out, so only the turning points not yet exceeded are remembered. With an uneven spread of switches the output is a sum of areas weighted by the spread, an integral in the continuous case.</p>
+  <p data-pid="70e462">Switch-crowd technique: <b>model a loop as a crowd of two-level switches laid on a triangle by their up and down levels; a rising input turns on everything below a level line, a falling one turns off everything right of an upright line, the border is a staircase of the unexceeded turning points, and the output is the weighted area on less the area off; a larger swing wipes out the memory of smaller ones inside it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·strc2.6.1</span><span class="ph understand">understand</span>Why is the border between switches on and off a staircase, and why does a large swing wipe out the corners of smaller ones?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33strc27">
+  <h2 class="sthead"><span class="stno">33strc27</span>Stress From the Scratches on Faults</h2>
+  <p data-pid="28c15e">Randy measures, in a quarry wall, the planes of many small faults and the direction of the scratches each left as it slid. Assume all slid under one stress, each along the greatest shear on its own plane. The stress is a symmetric map with three main axes at right angles (31d3). Its push on a plane with unit normal n is σn; less its part along n, that is the shear, and the scratch should run along it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: axes along x, y, z, a plane with n = (1, 1, 1)/√3">
+\sigma = \text{diag}(1,\ R,\ 0),\ R = \tfrac{\sigma_2 - \sigma_3}{\sigma_1 - \sigma_3} @@ shifted and scaled
+\sigma n = \tfrac{1}{\sqrt3}(1,\ R,\ 0),\ \ n \cdot \sigma n = \tfrac{1 + R}{3} @@ 
+\sigma n - (n \cdot \sigma n)\,n \propto (2 - R,\ 2R - 1,\ -1 - R) @@ 
+\htmlClass{new}{R = 0.5:\ \text{scratch along } (1, 0, -1)} @@ 
+  </pre>
+  <p data-pid="f27fe8">Adding the same squeeze in every direction, or scaling the stress, leaves every scratch direction unchanged. So scratches give back only four numbers: the three that fix the turned axes and the shape ratio R. Randy tries axes and R over a fine grid of choices, and keeps the one whose predicted scratches miss the measured ones least, by the sum of the squared angles of miss (31b).</p>
+  <p data-pid="0c70a5">Scratch technique: <b>assume every fault slid along the greatest shear on its plane under one stress; the shear on a plane of normal n is σn less (n·σn)n; search the stress’s axes and its shape ratio (σ₂ − σ₃)/(σ₁ − σ₃) for the choice whose predicted shears best match the measured scratch directions; the size of the stress and the squeeze all round cannot be found this way.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·strc2.7.1</span><span class="ph understand">understand</span>Why can scratch directions on faults give the directions of the main stresses and their shape ratio, but not their size?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33strc28">
+  <h2 class="sthead"><span class="stno">33strc28</span>Moves to Watch Out For</h2>
+  <p data-pid="51a024">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a direction held from stretching carries no stress}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it carries the mean of the other two, and the yield rises (33strc21)
+\text{indent pressure} = Y\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the pressure is carried round a fan of shear lines: about 3Y (33strc22)
+\text{shift doubles when the neutrons double}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; obstacles add as a count, strength as its square root: the shift grows by √2 (33strc24)
+\text{a stiffer contact always rubs harder}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; stiff enough, the rest point never vanishes, and the atom slides with no loss (33strc25)
+\text{output read from the present input alone}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; it depends on the staircase of past turning points not yet wiped out (33strc26)
+\text{stress size read from scratches}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; shifting or scaling the stress leaves every scratch unchanged: only axes and shape ratio come back (33strc27)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·strc2.8.1</span><span class="ph understand">understand</span>Which move above expects a strength that comes from a count of obstacles to grow in proportion to the count, and what law does it follow instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">33·strc2.9.1</span><span class="tagq">do</span>Choose a stress with one direction held from stretching, find the stress in that direction and its spread, and find the load at which it yields.</div>
+  <div class="chq"><span class="chid">33·strc2.9.2</span><span class="tagq">make</span>Make up a history of rises and falls of an input, draw the staircase on the triangle after each turn, and say which turning points are still remembered at the end.</div>
+  <div class="chq"><span class="chid">33·strc2.9.3</span><span class="tagq">converse</span>A material whose loop has smaller loops inside can be modelled as a crowd of switches. Decide whether every loop with smaller loops inside can be modelled that way, and give a reason.</div>
+  <div class="chq"><span class="chid">33·strc2.9.4</span><span class="tagq">edge</span>Say what the washboard model predicts as the spring’s stiffness approaches the dividing value from below, both for the size of the slips and for the energy lost.</div>
+  <div class="chq"><span class="chid">33·strc2.9.5</span><span class="tagq">open</span>Scratch inversion assumes one stress for every fault. Say how you would tell from the scratches alone that two stresses at different times made them, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r33stat4.html">← 33·stat4 · what can a wandering path compute?</a><a href="r33concl.html">33·∎ · heat forgets, waves keep, still water averages →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="0b1433">The stress less its mean is the <b>deviatoric stress</b>, the mean the <b>hydrostatic stress</b>; the three readings are <b>Lode coordinates</b> or <b>Haigh and Westergaard coordinates</b>, the shape reading the <b>Lode parameter</b> and its angle the <b>Lode angle</b>; the circle round the line is the <b>von Mises yield surface</b>, the hexagon the <b>Tresca yield criterion</b>, both <b>yield surfaces</b>. Stretch steps in proportion to the deviatoric stress are the <b>Lévy and Mises equations</b>, a case of the <b>flow rule</b> of <b>plasticity</b>, and holding one direction is <b>plane strain</b>. The lines of greatest shear form a <b>slip-line field</b>, the kept sum p + 2kφ the <b>Hencky relations</b>, k the <b>shear yield stress</b>, and the punch the <b>Prandtl punch solution</b>; hardness about 3Y is <b>Tabor’s relation</b>. Swelling grains give <b>transformation toughening</b>, from the <b>tetragonal</b> to the <b>monoclinic</b> form of <b>zirconia</b>, in <b>tetragonal zirconia polycrystal</b> (TZP) or <b>zirconia toughened alumina</b> (ZTA); the band is the <b>transformation zone</b>, the rising toughness an <b>R-curve</b>; fibres bridge cracks in <b>ceramic matrix composites</b>, some made for <b>ultra-high temperature</b> use. Knocks per atom are <b>displacements per atom</b> (dpa), σ_d the <b>displacement cross section</b>, the neutrons received the <b>fluence</b>; the stronger, more brittle steel shows <b>radiation hardening</b> and <b>neutron embrittlement</b>, the broken notched bar the <b>Charpy impact test</b>, the warmth the <b>ductile-to-brittle transition temperature</b>, and the test bars <b>surveillance specimens</b>; the root law is <b>dispersed barrier hardening</b>. The atom on the washboard is the <b>Prandtl and Tomlinson model</b>, smooth sliding <b>superlubricity</b>, and the probe a <b>friction force microscope</b>; friction through a film a molecule or two thick is <b>boundary friction</b>. The crowd of switches is the <b>Preisach model of hysteresis</b>, its switches <b>hysterons</b>, its triangle the <b>Preisach plane</b>, and the forgetting the <b>wiping-out property</b>. Finding stress from scratches is <b>paleostress inversion</b>, the scratches <b>slickenlines</b> on <b>slickensides</b>, the shear on a plane the <b>resolved shear stress</b>, the assumption the <b>Wallace and Bott hypothesis</b>, and R the <b>stress ratio</b> or <b>shape ratio</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="13beb3">Maurice Lévy in 1871 and Richard von Mises in 1913 proposed stretch steps in proportion to the deviatoric stress, and Henri Tresca his rule of greatest shear in 1864. Ludwig Prandtl solved the punch in 1920, Heinrich Hencky gave the kept sums along slip lines in 1923, and Walter Lode introduced his parameter in 1926. David Tabor tied hardness to three times the yield stress in 1951. Ron Garvie, Richard Hannink and Roy Pascoe called toughened zirconia ceramic steel in 1975, and Robert McMeeking and Anthony Evans worked out the band’s toughening in 1982. Ludwig Prandtl in 1928 and G. A. Tomlinson in 1929 proposed the atom on the washboard. Ferenc Preisach set out the crowd of switches in 1935. Robert Wallace in 1951 and Michael Bott in 1959 proposed that faults slide along the greatest shear, and Jacques Angelier made the search for the stress practical from the 1970s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

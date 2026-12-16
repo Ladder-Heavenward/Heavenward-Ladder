@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>35·math · How Do You Tame Sets Too Big to Collect?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r35logic.html">← 35·logic where does a paradox break?</a><a href="r35math2.html">next: 35·math2 is there always room for one more guest? →</a></p>
+  <div class="tags"><span class="tag vcls">sets and infinity</span><span class="tag math">35·math · mathematics</span></div>
+  <h1>How Do You Tame Sets Too Big to Collect?</h1>
+  <p data-pid="a9b6bc">How do you tame sets too big to collect? Rung 35 found sizes past the countable and points of the run past every number. Some collections are too big or too endless to handle all at once: every finite set of numbers, every way of tiling a floor for ever, all sets of one size, all countable points. Each can still be handled by collecting with care. This page writes a finite set as one number, finds an endless branch in an endless tree, cuts a class too big to be a set down to a set, and among the countable points marks out large sets that behave like sets of chance one, on which a function that always steps down must stall.</p>
+  <p class="gesture" data-pid="f2a04d">Collect only what can be held. A finite set fits in one number; an endless tree is walked one finite step at a time; a class too big to gather is cut to its lowest layer; and a large set of countable points is one that every countable family of other large sets still meets.</p>
+</header>
+
+<section class="class step" data-step="35math1">
+  <h2 class="sthead"><span class="stno">35math1</span>A Finite Set Written as One Number</h2>
+  <p data-pid="3df269">Jean numbers the days of her week from 0 to 6 and swims on days 0, 2 and 3. She writes the plan as one number: a binary digit 1 in place i for each swimming day i, and 0 elsewhere. So {0, 2, 3} is 1101 in binary, which is 13. To ask whether she swims on day 2, divide 13 by 2² and look at whether the whole part is odd.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s plan as a number">
+\{0, 2, 3\} \mapsto 2^0 + 2^2 + 2^3 = 13 = 1101_2 @@ one digit for each day
+\lfloor 13/2^2 \rfloor = 3 \text{ odd: day } 2 \text{ is in} @@ test digit 2
+\lfloor 13/2^1 \rfloor = 6 \text{ even: day } 1 \text{ is out} @@ test digit 1
+\htmlClass{new}{13 \lor 6 = 15,\ \ 13 \land 6 = 4} @@ merge and meet, digit by digit
+  </pre>
+  <p data-pid="2bc3ed">Bit-code technique: <b>a finite set A of counting numbers is coded by the number Σ 2ⁱ over i in A; every counting number codes exactly one finite set, i is in the set coded by n exactly when ⌊n/2ⁱ⌋ is odd, and merging and meeting sets is “or” and “and” digit by digit.</b> Binary writing is unique, so this is a matching: the finite parts of ℕ are matched with ℕ itself, without 35a’s listings.</p>
+  <p data-pid="65550f">Code the members by their own codes, and the same sum reaches every set in the finite layers V_k of 29·cb3.2, sets built from ∅ in finitely many steps. A set x gets Σ 2^(code of y) over its members y. Membership itself becomes a digit test, so V_ω, the merge of the finite layers, is matched with ℕ. An endless set of numbers has endlessly many digits 1 and no code: it is a member of 2^ℕ, the size of the line (35e2), not a number.</p>
+  <pre class="lines" data-k="ember" data-label="this page: sets built from nothing">
+\varnothing \mapsto 0,\ \ \{\varnothing\} \mapsto 2^0 = 1 @@ the empty sum, then one member
+\{\{\varnothing\}\} \mapsto 2^1 = 2,\ \ \{\varnothing, \{\varnothing\}\} \mapsto 2^0 + 2^1 = 3 @@ 
+\htmlClass{new}{x \in y \iff \lfloor \text{code}(y)/2^{\text{code}(x)} \rfloor \text{ is odd}} @@ membership by arithmetic
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">35·math.1.1</span><span class="ph understand">understand</span>How is a finite set of counting numbers written as one number, how is membership read back from it, and why does every number code exactly one such set?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="35math2">
+  <h2 class="sthead"><span class="stno">35math2</span>An Endless Tree Has an Endless Branch</h2>
+  <p data-pid="6762e2">Mike has square tiles of finitely many kinds, each edge coloured, to be laid edge to edge so that touching edges have the same colour, and never turned. He finds he can tile a square of every size. Can he tile the whole endless floor? Each size of square can be tiled, but perhaps differently each time, and no single tiling of one square may grow into all the larger ones.</p>
+  <p data-pid="510247">From here on, a <i>tree</i> is a set of nodes with one root, in which every other node has one parent and is a finite number of steps from the root; a <i>branch</i> runs from the root down one step at a time. In Mike’s tree, the nodes at depth n are the tilings of the square of side 2n + 1 about the centre, and a node’s children are the tilings of the next square that agree with it. Finitely many kinds of tile give finitely many children. Every square can be tiled, and cutting a tiling down gives a tiling, so the tree has endlessly many nodes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: walking down">
+\text{the root has endlessly many nodes below it} @@ start
+\text{finitely many children; their nodes below fill that} @@ each node below is under one child
+\text{so some child has endlessly many below it} @@ finitely many finite sets merge to a finite set
+\text{step to the first such child, and repeat} @@ children listed: no choosing axiom needed
+\htmlClass{new}{\text{an endless branch}} @@ induction on the depth (4c)
+  </pre>
+  <p data-pid="24bf6e">Endless-branch technique: <b>a tree with endlessly many nodes, in which every node has finitely many children, has an endless branch.</b> So if every finite piece of an endless task can be done, and each piece can be extended in only finitely many ways, the whole task can be done: Mike’s branch fixes each square once and for all, and together the squares tile the floor. Finitely many children is needed. A root with one child for each number n, starting a path n steps long, has endlessly many nodes and no endless branch.</p>
+  <p data-pid="e322de">Past the countable the technique fails. A tree with a level for each countable point, every level countable, can still have no branch through every level; that such trees exist is proved, though not on the Ladder. Whether a tree of a still thinner sort exists is neither proved nor refuted by the usual axioms, as 35f3 found for the size in between.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">35·math.2.1</span><span class="ph understand">understand</span>Why does an endless tree in which every node has finitely many children have an endless branch, and why does the technique fail when a node may have endlessly many?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="35math3">
+  <h2 class="sthead"><span class="stno">35math3</span>Cutting a Class Down to a Set</h2>
+  <p data-pid="1db86c">Sarah wants “the size of a set” to be a thing: all the sets matched with it, gathered into one set. Try it for the size of {0}. For every set x, {x} has one member, so the gathering would hold one set for each set there is. Merged, it would give a set of every set, and 35c3 says there is none. So all the sets of one size do not form a set. 3f called such a collection a world, a way of talking: from here on it is a <i>class</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: all the sets of size one">
+\{x\} \text{ for every set } x @@ one for each set
+\textstyle\bigcup \{\{x\} : \text{all } x\} = \text{every set} @@ merge (2g)
+\text{a set of every set: no} @@ no largest size (35c3)
+\htmlClass{new}{\text{the sets of size one form no set}} @@ too big to collect
+  </pre>
+  <p data-pid="fcdfc6">The layers rescue it. 29·cb3 carried 3f’s layers past the run; carry them on, V of each next point the parts of the last, and merges at limit points, by Replace. Every set lies in some layer: a set whose members all lie in layers lies in the layer just above all of theirs, so a set in no layer has a member in no layer, and 7·cb4’s bottom member then gives a set in no layer whose members all lie in layers, a clash. From here on, the <i>layer</i> of a set is the first point α whose layer V_(α + 1) holds it.</p>
+  <p data-pid="377b37">Lowest-layer technique: <b>to make a set stand for a sameness class too big to be a set, keep only its members of the least layer among them; what is kept is a part of one layer, so it is a set by Sift, it is never empty, and two sets get the same one exactly when they are the same under the sameness; no choosing is needed.</b> So each size becomes a set, “the sets of that size in the lowest layer that has any”, even without 35d3’s choice.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the size of {0}, cut down">
+\{\varnothing\} \text{ has layer } 1 @@ its member ∅ has layer 0
+\text{no one-member set has layer } 0 @@ layer 0 holds only ∅
+\htmlClass{new}{[\{0\}] = \{\{\varnothing\}\}} @@ the one set of size one in the lowest layer
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">35·math.3.1</span><span class="ph understand">understand</span>Why do all the sets of one size not form a set, and how does keeping only those of the lowest layer give a set that can stand for the size?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="35math4">
+  <h2 class="sthead"><span class="stno">35math4</span>Large Sets of Countable Points</h2>
+  <p data-pid="d8f800">Look at the limit points below ω₁, the first uncountable point (35f2): ω, ω·2, ω·3, …, ω², and on, the points above 0 with no one just before. Above any countable point α there is one, α + ω, still countable. And if countably many limit points rise to a top below ω₁, the top is a limit point too. That makes them a large set of countable points, in a sense worth naming.</p>
+  <p data-pid="4c764a">From here on, the <i>top</i> of a set of points is the least point at or above all of them; the top of countably many countable points is countable, being a countable merge of countable sets (35a2, with lists chosen). A <i>club</i> is a set C of countable points that is unbounded, with a member above every countable point, and closed, holding the top of each countable part of it whose top is below ω₁. A set of countable points is <i>stationary</i> when it meets every club.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two clubs C and D always meet">
+\alpha < c_1 < d_1 < c_2 < d_2 < \cdots @@ cᵢ in C, dᵢ in D, each above the last
+\gamma = \text{top} = \text{top of the } c\text{s} = \text{top of the } d\text{s} @@ the two runs interleave
+\htmlClass{new}{\gamma \in C \cap D,\ \ \gamma > \alpha} @@ both closed: the meet is unbounded, and closed
+  </pre>
+  <p data-pid="696f40">Club technique: <b>the meet of countably many clubs is a club; so every club is stationary, a set that misses some club is not, and a stationary set stays stationary when it is cut down by any countable number of clubs.</b> For countably many clubs, run through them in turn, each one infinitely often, as 35a2 runs through pairs. Clubs behave like sets of chance one and stationary sets like sets of chance above 0: the points with a one just before, for instance, miss the club of limit points, and so are not stationary.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">35·math.4.1</span><span class="ph understand">understand</span>What makes a set of countable points a club, why do countably many clubs always meet in a club, and what is a stationary set?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="35math5">
+  <h2 class="sthead"><span class="stno">35math5</span>A Function That Steps Down Must Stall</h2>
+  <p data-pid="1ffa11">Take each limit point α below ω₁ and let f(α) be the largest limit point below α, or 0 if there is none. Every value is below α: f steps down. At ω·(β + 2) it gives ω·(β + 1), different values on different points. But at ω², ω²·2 and every limit of limit points there is no largest limit point below, so f is 0 there, and the limits of limit points are a club.</p>
+  <pre class="lines" data-k="ember" data-label="this page: stepping down on the limit points">
+f(\omega\cdot(\beta + 2)) = \omega\cdot(\beta + 1) @@ a largest limit point below
+f(\omega^2) = f(\omega^2\cdot 2) = \cdots = 0 @@ no largest limit point below
+\htmlClass{new}{f = 0 \text{ on a club, so on a stationary set}} @@ the stall
+  </pre>
+  <p data-pid="722baf">Press-down technique: <b>if S is a stationary set of countable points and f(α) < α for every α in S above 0, then f takes one value on a stationary part of S.</b> The proof gathers the clubs that would escape each value into one, along the diagonal, as 35c1 runs its diagonal along a list.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why f must stall">
+S_\beta = \{\alpha \in S : f(\alpha) = \beta\} @@ suppose no S_β is stationary
+C_\beta \text{ a club missing } S_\beta @@ one for each countable β
+\Delta = \{\alpha : \alpha \in C_\beta \text{ for every } \beta < \alpha\} @@ the diagonal meet: a club
+\alpha \in S \cap \Delta,\ \ \alpha > 0,\ \ \beta = f(\alpha) < \alpha @@ S meets every club
+\htmlClass{new}{\alpha \in C_\beta \text{ and } \alpha \in S_\beta} @@ a clash: C_β misses S_β
+  </pre>
+  <p data-pid="18ec99">The diagonal meet is a club. It is closed: if its members αₙ rise to α and β < α, then β < αₙ for all late n, so those αₙ lie in C_β, and so does their top. It is unbounded: from any γ₀, take γₙ₊₁ above γₙ in the meet of the countably many C_β with β < γₙ, a club by 35math4; the top of the γs is in every C_β below it. Two stronger statements about ω₁ are much used, one that a single list of guesses catches every part of ω₁ on a stationary set, and one about meeting many thick sets at once; each is neither proved nor refuted by the usual axioms, like the size in between of 35f3.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">35·math.5.1</span><span class="ph understand">understand</span>If a function on a stationary set always steps down, why must it take one value on a stationary part, and what does the diagonal meet of clubs do in the proof?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="35math6">
+  <h2 class="sthead"><span class="stno">35math6</span>Moves to Watch Out For</h2>
+  <p data-pid="44f9f6">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+i \in A \iff 2^i \le n\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; test the digit: ⌊n/2ⁱ⌋ is odd (35math1)
+\text{every endless tree has an endless branch}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only when every node has finitely many children (35math2)
+\{\text{all sets of size one}\} \text{ is a set}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; its merge would be a set of every set; keep the lowest layer only (35math3)
+\text{pick one member of each class instead}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; needs choosing, which the lowest layer avoids (35math3)
+\text{a stationary set holds a club}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; it meets every club; it need not hold one (35math4)
+f(\alpha) < \alpha \text{ on } S, \text{ so } f \text{ is constant on } S\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; constant on a stationary part of S, not on all of it (35math5)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">35·math.6.1</span><span class="ph understand">understand</span>Which move above forgets that an endless tree needs finitely many children at each node, and what tree shows it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">35·math.7.1</span><span class="tagq">do</span>Show that the countable points that are limits of limit points form a club.</div>
+  <div class="chq"><span class="chid">35·math.7.2</span><span class="tagq">make</span>Make a coding of your own of finite lists of counting numbers, where order and repeats matter, as single numbers, and read each entry back by arithmetic.</div>
+  <div class="chq"><span class="chid">35·math.7.3</span><span class="tagq">converse</span>Every club is stationary. Is every stationary set a club? Find a stationary set that is not closed, and say whether a stationary set must hold a club.</div>
+  <div class="chq"><span class="chid">35·math.7.4</span><span class="tagq">edge</span>Say what the endless-branch technique gives for a tree in which exactly one node has endlessly many children and every other node has finitely many.</div>
+  <div class="chq"><span class="chid">35·math.7.5</span><span class="tagq">open</span>Whether a tree with a level for each countable point, in which every branch and every set of nodes no two on one branch are countable, can exist is neither proved nor refuted by the usual axioms. Say what you would add to the axioms to decide it, and why the usual axioms alone cannot.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r35logic.html">← 35·logic · where does a paradox break?</a><a href="r35math2.html">35·math2 · is there always room for one more guest? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="86136a">The digit test is the <b>BIT predicate</b>, and the coding of every set of the finite layers is <b>Ackermann coding</b>; those sets are the <b>hereditarily finite sets</b>, and V_ω is their set. The endless-branch technique is the result known by <b>Kőnig’s</b> name, sometimes the <b>infinity</b> result, and the tiles are <b>Wang tiles</b>; a task that can be done for ever because each finite piece can is a <b>compactness</b> argument. A tree with ω₁ countable levels and no branch through all of them is an <b>Aronszajn tree</b>, and the thinner tree of the standing question is a <b>Suslin tree</b>, whose existence is <b>Suslin’s problem</b>. A class is a <b>proper class</b> when it is too big to be a set; the layers are the <b>von Neumann universe</b> or <b>cumulative hierarchy</b>, a set’s layer its <b>rank</b>, and the lowest-layer technique is <b>Scott’s trick</b>. The top is the <b>supremum</b>; a club is a <b>closed unbounded set</b>, the clubs and the sets holding one make the <b>club filter</b>, and a stationary set is a <b>stationary set</b>. The diagonal meet is the <b>diagonal intersection</b>, a function that steps down is <b>regressive</b>, and the press-down technique is <b>Fodor’s pressing-down</b> result. The list of guesses is the <b>diamond principle</b>, ◊, and the statement about thick sets <b>Martin’s axiom</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="7277c4">Wilhelm Ackermann coded the finite sets as numbers in 1937. Dénes Kőnig published the endless-branch technique in 1927 and in his book on graphs of 1936. Hao Wang posed the tile question in 1961, and Robert Berger showed in 1966 that no rule decides it for every set of tiles. Nachman Aronszajn built his tree in the 1930s, as Đuro Kurepa reported in 1935; Mikhail Suslin asked his question about orders around 1920. Dana Scott gave the lowest-layer technique in 1955. Géza Fodor proved the press-down technique in 1956. Ronald Jensen found the diamond principle in 1972, and Donald A. Martin and Robert Solovay set out Martin’s axiom in 1970; Ronald Jensen, Stanley Tennenbaum and Robert Solovay showed that Suslin’s question is neither proved nor refuted.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

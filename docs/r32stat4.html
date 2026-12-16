@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>32·stat4 · How Do You Pull a Pattern Out of a Noisy Signal?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r32stat3.html">← 32·stat3 how do you read chaos from one measured series?</a><a href="r32stat5.html">next: 32·stat5 how close is the bell approximation? →</a></p>
+  <div class="tags"><span class="tag vcls">time series</span><span class="tag stat">32·stat4 · statistics</span></div>
+  <h1>How Do You Pull a Pattern Out of a Noisy Signal?</h1>
+  <p data-pid="680281">How Do You Pull a Pattern Out of a Noisy Signal? A record of temperatures, sales, a river, a gyro or the wind over a field is a pattern buried in noise, and the noise is often larger than the pattern. Running an average again and again smooths it with a known cut-off. Laying lagged copies side by side and splitting the grid pulls out a trend and a cycle. Lining the record up on every date of an event and averaging shows a bump too small to see once. Scrambling the record’s phases makes copies with the same spectrum to test against. Averaging over longer and longer blocks sorts a sensor’s kinds of noise, and the average product of two wobbles measures what the wind carries. This page reads each with 32i’s blends and gains, 32k’s stepped transform, 31f’s turn, stretch, turn, 30stat3’s shuffles, 30phys36’s two-sample width and 30g3’s co-spread.</p>
+  <p class="gesture" data-pid="da647f">Decide what the noise is like, then do something to the record that the pattern survives and the noise does not: average it, split it, stack it, or set it beside copies that keep the noise’s shape and lose everything else.</p>
+</header>
+
+<section class="class step" data-step="32stat41">
+  <h2 class="sthead"><span class="stno">32stat41</span>The Same Average, Run Again</h2>
+  <p data-pid="c2c9df">Jean wants the slow swings in a year of daily temperature departures, without the day-to-day jitter. A three-day average helps, but it leaves a ripple: its gain (32i2) dips to 0 and then goes negative, so some quick wiggles come through upside down. She runs the same three-day average over its own output, and again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the weights, by blending lists (32i1)">
+\tfrac13(1,\ 1,\ 1) @@ one pass
+\tfrac19(1,\ 2,\ 3,\ 2,\ 1) @@ two passes
+\htmlClass{new}{\tfrac{1}{27}(1,\ 3,\ 6,\ 7,\ 6,\ 3,\ 1)} @@ three: a smooth hump
+  </pre>
+  <p data-pid="339f47">Each pass multiplies the gain at every frequency by the one-pass gain, so k passes raise it to the power k. For a window of m days, the one-pass gain at f cycles a day is a geometric sum (15i).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the gain, m = 3">
+G(f) = \tfrac{\sin \pi m f}{m \sin \pi f} @@ one pass
+= 1 - \tfrac43\sin^2 \pi f @@ for m = 3
+G^k = \tfrac12:\ k = 1,\ \text{period } 4.8 \text{ days} @@ the cut-off
+k = 3:\ \text{period } 7.8 \text{ days} @@ lower, and sharper
+\htmlClass{new}{f = \tfrac12:\ G = -\tfrac13,\ G^3 = -\tfrac{1}{27}} @@ the upside-down ripple crushed
+  </pre>
+  <p data-pid="c30771">A missing day does no harm: each pass averages whatever days of its window are there.</p>
+  <p data-pid="d690df">Repeated-average technique: <b>run a moving average of m readings k times; the weights are the k-fold blend of the flat window, a smooth hump, and the gain is the one-pass gain sin(πmf)/(m sin πf) to the power k, so more passes lower the cut-off, sharpen it, and crush the negative ripples; the cut-off is where the gain falls to a half, set by m and k together.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·stat4.1.1</span><span class="ph understand">understand</span>Why does running the same moving average several times give a cleaner smoother than running it once, and what sets its cut-off?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32stat42">
+  <h2 class="sthead"><span class="stno">32stat42</span>Lagged Copies Side by Side</h2>
+  <p data-pid="7c2af7">Claire has ten years of a shop’s monthly ice-cream sales: a slow rise, a summer peak each year, and noise. She lays the record out as a grid: row i holds months i to i + L − 1, for a window of L months. Each row is the one above slid by a month, so the grid is the same along every slanting line.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a short record as a grid, L = 3">
+x = (1,\ 2,\ 4,\ 3,\ 5) @@ 
+X = \begin{pmatrix} 1 & 2 & 4 \\ 2 & 4 & 3 \\ 4 & 3 & 5 \end{pmatrix} @@ row i: x_i, x_(i+1), x_(i+2)
+\htmlClass{new}{X_{ij} = x_{i + j - 1}} @@ equal along slanting lines
+  </pre>
+  <p data-pid="89c12f">Then she splits the grid by turn, stretch, turn (31f2) into pieces σ_k u_k v_kᵀ, largest first. Each piece is a grid of its own. A slow rise makes one large piece; a yearly cycle makes two pieces of nearly equal size, its cosine and its sine (32a3); noise spreads thinly over the rest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s shares of σ², L = 24">
+\text{piece 1}:\ 0.62 @@ the rise
+\text{pieces 2, 3}:\ 0.14,\ 0.13 @@ the yearly cycle, a pair
+\text{pieces 4 on}:\ \le 0.02 \text{ each} @@ noise
+\htmlClass{new}{\text{rebuild: average each piece along slanting lines}} @@ back to a series
+  </pre>
+  <p data-pid="0cc02c">A piece is no longer the same along its slanting lines, so it is not quite a record. Averaging each slanting line turns it back into one. The pieces’ records add up to the original, since the pieces add up to the grid.</p>
+  <p data-pid="b43f9b">Lagged-grid technique: <b>lay a record out as a grid whose rows are its windows of L readings, split the grid by turn, stretch, turn, group the pieces, one large piece for a slow trend, a near-equal pair for each cycle, small ones for noise, and turn each group back into a record by averaging along the slanting lines; the groups’ records add up to the original.</b> The window should be long enough to hold the slowest cycle sought, and at most half the record.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·stat4.2.1</span><span class="ph understand">understand</span>Why does a cycle show up as a pair of pieces of nearly equal size when lagged copies of a record are split, and how is a piece turned back into a record?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32stat43">
+  <h2 class="sthead"><span class="stno">32stat43</span>Lined Up on Every Event</h2>
+  <p data-pid="566d92">Evita weighs a beehive every evening. She suspects that a day of heavy rain costs the hive weight, since the bees stay in and eat their stores, but the daily swing hides it. She takes the 30 heavy-rain days of three summers and, for each, the hive’s daily change from five days before to ten days after. She lines them up by day from the rain and averages across the 30 at each day.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the stacked hive, in kilograms">
+\text{days } -5 \text{ to } -1:\ \text{about } +0.3 \text{ a day} @@ the usual gain
+\text{day } 0:\ -0.5;\ \ \text{day } 1:\ -0.3 @@ the dip
+\text{one day’s spread width} \approx 1.5 @@ 
+\htmlClass{new}{\text{width of an average of 30} \approx 1.5/\sqrt{30} \approx 0.27} @@ 30q1
+  </pre>
+  <p data-pid="56951b">Averaging cuts the noise by √30, but neighbouring days remember each other (32stat24), and summer itself rises and falls. So she tests the dip against dates drawn at random from the same summers: 1000 sets of 30, each stacked the same way.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the dip against random dates">
+\text{dip from day } -1 \text{ to } 0:\ 0.8 @@ on the rain days
+\text{random sets as deep}:\ 6 \text{ of } 1000 @@ 
+\htmlClass{new}{\text{share} \approx 0.006:\ \text{the dip is real}} @@ as in 30stat3
+  </pre>
+  <p data-pid="59df1d">Event-stack technique: <b>line a record up on every date of a chosen event, average across the events at each offset in time, and test the bump at the event against the same stack built on many sets of dates drawn at random from the same seasons; averaging cuts independent noise by the square root of the number of events, and the random dates carry the record’s memory and seasons into the test.</b> Events closer together than the window overlap and should be thinned or allowed for.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·stat4.3.1</span><span class="ph understand">understand</span>Why are the random dates for testing a stacked bump drawn from the same seasons as the events, and what does stacking do to the noise?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32stat44">
+  <h2 class="sthead"><span class="stno">32stat44</span>Copies With the Phases Scrambled</h2>
+  <p data-pid="b83f24">Terry’s river rises in two days after a storm and falls over five. He wonders whether that lopsidedness is real structure, or whether a memory model (32stat21) driven by bell-shaped noise could make it. A bell-driven memory model runs the same forwards and backwards, so it should not. He needs copies of his record that keep everything such a model keeps and nothing else.</p>
+  <p data-pid="816fa1">Such a model is pinned down by its spectrum (32stat25): its power at each frequency. So Terry takes the stepped transform (32k1) of his record, keeps the size of every turning, gives each a random turn, and undoes the transform. The turning at −k gets the opposite turn to the one at k, so the copy is real.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one scrambled copy">
+X_k = A_k\,e^{i\theta_k} @@ the record’s turnings
+\tilde X_k = A_k\,e^{i\phi_k},\ \ \phi_{-k} = -\phi_k @@ random turns, sizes kept
+\htmlClass{new}{\tilde x_j = \tfrac1N \textstyle\sum_k \tilde X_k\,\omega^{jk}} @@ undo (32k1): same spectrum
+  </pre>
+  <p data-pid="8e8144">From here on, such a copy is a <i>scrambled copy</i>. Terry chooses a measure of lopsidedness, the average cube of the day-to-day changes, and works it out for his record and for 99 scrambled copies.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s test">
+\text{record}:\ 0.83 @@ 
+\text{99 copies}:\ -0.21 \text{ to } 0.24 @@ 
+\htmlClass{new}{\text{record first of 100}:\ \text{chance} \le \tfrac{1}{100}} @@ a rank test (30stat3)
+  </pre>
+  <p data-pid="f84fcb">Scrambled-copy technique: <b>to test whether a record holds structure beyond its spectrum, make many copies that keep the size of every turning and give each a random turn, so they keep its spectrum and its correlations and lose all else, then compare a chosen measure on the record with its values on the copies; if the record ranks first of N, the chance of that with no structure is at most 1/N.</b> Scrambled copies also come out bell-shaped; a record that is not is first reshaped, or the copies reshaped to its values, before the comparison.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·stat4.4.1</span><span class="ph understand">understand</span>What do copies with scrambled phases keep from the original record, and what kind of structure can a test against them reveal?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32stat45">
+  <h2 class="sthead"><span class="stno">32stat45</span>A Gyro’s Noises Read Off One Curve</h2>
+  <p data-pid="ecc56b">Mike leaves a phone’s turn-rate sensor lying still for ten hours and logs its reading every second. It should read 0. 30phys36 plotted a clock’s two-sample width against block length on log paper and read kinds of noise from the slopes. The same plot of the gyro gives three numbers that say how fast its angle goes wrong.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s gyro, widths in degrees a second">
+\tau = 1 \text{ s}:\ 0.01;\ \ \tau = 16 \text{ s}:\ 0.0025 @@ slope −½: jitter
+\text{flat near } 0.0012 \text{ from } 200 \text{ to } 2000 \text{ s} @@ the bottom
+\text{then rising with slope } +\tfrac12 @@ the rate wanders
+\htmlClass{new}{0.01 \times \sqrt{100} = 0.1^\circ \text{ after } 100 \text{ s}} @@ angle error from jitter
+  </pre>
+  <p data-pid="467235">From here on, the <i>angle walk</i> is the width at one second on the −½ line: jitter in the rate, added up, makes the angle walk like 30n1’s walk, its error growing as the root of the time. The flat bottom says how still the rate can be held; it is usually quoted after dividing by about 0.66. The +½ line says how fast the rate itself wanders. At ten hours there are only ten blocks of an hour, so Mike starts a block at every second rather than every hour, which uses the same record many more times and steadies the long end.</p>
+  <p data-pid="e74b6a">Gyro-noise technique: <b>log a still sensor, plot its two-sample width against block length on log paper (30phys36), and read the angle walk from the −½ line at one second, the steadiness of the rate from the flat bottom, and the wander of the rate from the +½ line; the angle walk times the root of the time is the angle error from jitter, and overlapping blocks steady the long end of the curve.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·stat4.5.1</span><span class="ph understand">understand</span>Which part of the two-sample width curve gives the angle error that grows with the root of the time, and why are overlapping blocks used at long block lengths?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32stat46">
+  <h2 class="sthead"><span class="stno">32stat46</span>What the Wind Carries, From Two Wobbles</h2>
+  <p data-pid="651e52">Sarah wants the heat a field gives the air on a sunny afternoon. On a mast above it, a sound-pulse wind meter and a fast thermometer read the upward wind w and the temperature T ten times a second. Over half an hour the average upward wind is about 0: air going up is matched by air coming down. But the rising air is a little warmer than the sinking air, and that carries heat up.</p>
+  <pre class="lines" data-k="ember" data-label="this page: five readings, as departures from their averages">
+w':\ 0.4,\ -0.3,\ 0.2,\ -0.5,\ 0.2 @@ m/s
+T':\ 0.3,\ -0.2,\ 0.1,\ -0.4,\ 0.2 @@ K
+w'T':\ 0.12,\ 0.06,\ 0.02,\ 0.20,\ 0.04 @@ all above 0
+\overline{w'T'} = 0.088 \text{ K m/s} @@ the co-spread (30g3)
+\htmlClass{new}{1.2 \times 1005 \times 0.088 \approx 106 \text{ W/m}^2} @@ air’s density times heat per kg
+  </pre>
+  <p data-pid="3fc96f">The average of wT is the average w times the average T, plus the average of the departures’ product. With the average w near 0, only the second part carries anything. From here on, the <i>carried amount</i> is that average product of departures. The meter is turned in the computer so that its average upward wind over the half hour is exactly 0, since a slight tilt mixes sideways wind into w. The readings must be fast enough to catch the small eddies, which carry a share of the heat (32g3).</p>
+<div class="eqline c6" data-tex="\overline{wT} = \bar w\,\bar T + \overline{w'T'}"></div>
+  <p data-pid="95e00b">Co-wobble technique: <b>to measure what the wind carries up from a surface, record the upward wind and the carried quantity fast enough to catch the small eddies, turn the axes so the average upward wind is 0, subtract each average over a period of about half an hour, and average the product of the departures; that co-spread, times the air’s density and any conversion to the quantity’s units, is the amount carried through each square metre each second.</b> The same works for water vapour or any gas a fast meter can read.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·stat4.6.1</span><span class="ph understand">understand</span>Why does the average product of the departures of upward wind and temperature measure the heat carried, when the average upward wind is zero?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32stat47">
+  <h2 class="sthead"><span class="stno">32stat47</span>Moves to Watch Out For</h2>
+  <p data-pid="143e37">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{one long average in place of several short ones}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; its negative ripples pass quick wiggles upside down; repeated passes crush them (32stat41)
+\text{each piece of the grid read as a record}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; average along the slanting lines first; then the pieces add to the record (32stat42)
+\text{random dates drawn from the whole year}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; draw them from the same seasons as the events (32stat43)
+\text{lopsided record tested against shuffled days}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; shuffling loses the memory too; keep the spectrum and scramble the phases (32stat44)
+\text{gyro’s flat bottom used for the angle walk}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the angle walk is read from the −½ line at one second (32stat45)
+\text{carried heat} = \bar w\,\bar T\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the average upward wind is about 0; the heat is in the product of departures (32stat46)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·stat4.7.1</span><span class="ph understand">understand</span>Which move above tests a record against copies that lose more than the noise’s shape, and what kind of copy should be used instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">32·stat4.8.1</span><span class="tagq">do</span>Choose a window and a number of passes for a repeated moving average, write its weights, and find the period at which its gain falls to a half.</div>
+  <div class="chq"><span class="chid">32·stat4.8.2</span><span class="tagq">make</span>Make up a short record with a slow rise and a cycle, lay it out as a lagged grid, and say which pieces you expect to be large and which should come in pairs.</div>
+  <div class="chq"><span class="chid">32·stat4.8.3</span><span class="tagq">converse</span>A memory model driven by bell-shaped noise runs the same forwards and backwards. Decide whether a record that looks the same backwards must come from such a model, and give a reason.</div>
+  <div class="chq"><span class="chid">32·stat4.8.4</span><span class="tagq">edge</span>Say what goes wrong with stacking a record on events when the events come close together, and how you would allow for it.</div>
+  <div class="chq"><span class="chid">32·stat4.8.5</span><span class="tagq">open</span>Scrambled copies test for structure beyond the spectrum. Say how you would build copies for a record whose spectrum itself changes over time, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r32stat3.html">← 32·stat3 · how do you read chaos from one measured series?</a><a href="r32stat5.html">32·stat5 · how close is the bell approximation? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="a04aa9">The repeated average is the <b>Kolmogorov-Zurbenko filter</b>, KZ with window m and k iterations. The lagged grid is a <b>trajectory matrix</b> or <b>Hankel matrix</b>, its split <b>singular spectrum analysis</b> (SSA), the pieces <b>elementary matrices</b>, and averaging along slanting lines <b>diagonal averaging</b> or <b>Hankelization</b>. Stacking on events is <b>superposed epoch analysis</b>, also <b>Chree analysis</b> or <b>composite analysis</b>. Scrambled copies are <b>phase-randomized surrogates</b> or <b>Fourier-transform surrogates</b>, the method <b>surrogate data testing</b>, and the reshaped kinds <b>amplitude-adjusted</b> and <b>iterative amplitude-adjusted</b> surrogates; the lopsidedness is <b>time irreversibility</b>. The two-sample width is the <b>Allan deviation</b>, its square the <b>Allan variance</b>; for a gyro the −½ line gives the <b>angle random walk</b>, the flat bottom the <b>bias instability</b>, and the +½ line the <b>rate random walk</b>, and overlapping blocks give the <b>overlapping Allan variance</b>. The co-wobble method is <b>eddy covariance</b>, the split into averages and departures <b>Reynolds decomposition</b>, turning the axes <b>coordinate rotation</b>, the carried amount a <b>flux</b>, and the heat case the <b>sensible heat flux</b>; the wind meter is a <b>sonic anemometer</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="7c84dd">Andrey Kolmogorov suggested the repeated average, and Igor Zurbenko developed it in the 1980s. David Broomhead and Gregory King introduced singular spectrum analysis in 1986, and Robert Vautard and Michael Ghil carried it into climate records in 1989. Charles Chree stacked magnetic records on sunspot dates in 1913. James Theiler and co-workers introduced surrogate data testing in 1992, and Thomas Schreiber and Andreas Schmitz the iterative reshaped copies in 1996. David Allan introduced his variance in 1966. Osborne Reynolds split flow into averages and departures in 1895, and William Swinbank measured heat carried by eddies this way in 1951.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

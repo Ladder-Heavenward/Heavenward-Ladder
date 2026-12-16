@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>38·logic2 · Can a Game Decide What Is True?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r38logic.html">← 38·logic which theories can a machine decide?</a><a href="r38mech2.html">next: 38·mech2 when does flow in a duct choke? →</a></p>
+  <div class="tags"><span class="tag vcls">predicate logic</span><span class="tag logic">38·logic2 · logic</span></div>
+  <h1>Can a Game Decide What Is True?</h1>
+  <p data-pid="b8455c">Can a game decide what is true? A statement of 38a can be played: one player claims it, the other doubts it, and they take turns at every every, some, and and or. This page reads truth in a world as a winning plan, cuts 38f’s back and forth off after a fixed number of rounds to test how far two worlds agree, uses that game and 38d4’s finite parts to show what first-order statements cannot say, and plays a game of shrinking intervals that decides which sets are thin enough to dodge.</p>
+  <p class="gesture" data-pid="54a907">Every move a statement offers becomes a turn in a game, and truth is having a plan that wins against every reply. Two worlds agree on every statement with n nested everys and somes exactly when a copier survives n rounds; a property that no number of rounds can see has no first-order form.</p>
+</header>
+
+<section class="class step" data-step="38logic21">
+  <h2 class="sthead"><span class="stno">38logic21</span>A Statement as a Game</h2>
+  <p data-pid="d09fea">Claire claims that every dog in the park has a walker who knows it; Jean doubts it. They settle it by turns. At an every, the doubter chooses: Jean names a dog. At a some, the claimant chooses: Claire names a walker. Then the park itself judges the plain fact that is left.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one play in the park">
+\forall d\,\exists w\,\text{Knows}(w, d) @@ Claire’s claim
+\text{doubter: } d = \text{Gomez} @@ an every: Jean chooses
+\text{claimant: } w = \text{Joy} @@ a some: Claire chooses
+\htmlClass{new}{\text{Knows(Joy, Gomez): claimant wins}} @@ an atom: the world judges
+  </pre>
+  <p data-pid="01c34a">One play proves nothing: Jean might have named another dog. From here on, in the <i>truth game</i> for a formula in a world, the <i>doubter</i> moves at every every and at every and, choosing a member or a side; the <i>claimant</i> moves at every some and every or; at a not they swap roles; at an atom the claimant wins when it is true. A <i>winning plan</i> says what to choose at each turn, from what has been chosen so far, so as to win whatever the other does.</p>
+  <p data-pid="0731e1">Truth-game technique: <b>a statement is true in a world exactly when the claimant has a winning plan in its truth game, and false exactly when the doubter has one.</b> The proof is an induction on the building of the formula (38a1), one clause of 38a3 to each kind of turn. The claimant’s plan at a some that sits under everys is a chooser, as in 38a6.</p>
+  <p data-pid="c14c94">Without a world, the doubter may also attack the claimant’s answers themselves, and the claimant must defend each claim by the moves of a calculus. A plan for the claimant that wins in every such dialogue is a proof; with one extra freedom for the claimant, to go back and answer an earlier attack again, these dialogues reach exactly what 38b’s calculus reaches.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">38·logic2.1.1</span><span class="ph understand">understand</span>How is the truth of a statement in a world read as a game, and what does each player choose at each kind of mark?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="38logic22">
+  <h2 class="sthead"><span class="stno">38logic22</span>Spoiler and Copier</h2>
+  <p data-pid="a387c6">Mike has two rows of fence posts, one of 7 and one of 8, and asks whether any short statement about “left of” tells them apart. Terry plays the spoiler: each round he picks a post in either row. Mike plays the copier and answers with a post in the other row. After the rounds, Mike wins if his picks sit in the same order, and with the same equalities, as Terry’s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: rows of 7 and 8, three rounds">
+\text{spoiler: post 4 of the 8} @@ 3 posts left, 4 right
+\text{copier: post 4 of the 7} @@ 3 posts left, 3 right
+\text{each gap equal, or both} \ge 2^k - 1 @@ k rounds still to play
+\htmlClass{new}{\text{the copier holds all three rounds}} @@ a fourth round breaks it
+  </pre>
+  <p data-pid="381450">From here on, the <i>depth</i> of a formula is the largest number of everys and somes nested inside one another in it, and the <i>copy game</i> of n rounds on two worlds is the game above. Copy-game technique: <b>in a language with finitely many marks and no function marks, two worlds agree on every statement of depth at most n exactly when the copier has a winning plan in the copy game of n rounds.</b></p>
+  <p data-pid="a13c69">One way: a statement ∃x φ true in one world is a pick for the spoiler, and the copier’s answer leaves φ, of one less depth, to be settled in the rounds that are left. The other way rests on there being only finitely many formulas of each depth, up to sameness. For rows of posts the plan is the one in the lines: two rows of at least 2ⁿ − 1 posts each agree to depth n. 38f1’s back and forth is the copy game with no last round.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">38·logic2.2.1</span><span class="ph understand">understand</span>What does the copier have to keep true in each round, and how does surviving a fixed number of rounds show that two worlds agree on statements of a fixed depth?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="38logic23">
+  <h2 class="sthead"><span class="stno">38logic23</span>What First-Order Statements Cannot Say</h2>
+  <p data-pid="54d198">Sarah says of her reading circle: some critics admire only one another. It speaks of a group of critics, a set, so it is written with a set placeholder (38n1). Can it be written with everys and somes over members alone? Read the critics as numbers and “admires” in arithmetic, and the sentence turns into a claim about the world itself.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the critics in arithmetic">
+\exists X\,\big(\exists x\,X(x) \land {} @@ some critics
+\ \forall x\,\forall y\,(X(x) \land A(x, y) \Rightarrow @@ each one admires
+\qquad X(y) \land x \ne y)\big) @@ only others in the group
+A(x, y):\ x = 0 \lor x = S(y) @@ read in arithmetic
+0 \notin X,\ X \text{ closed under one less} @@ what the group must be
+\htmlClass{new}{\text{true exactly when the world is not } N} @@ members past every numeral (38h)
+  </pre>
+  <p data-pid="e1ab62">In N a non-empty set closed under one less reaches 0, so the sentence is false. In 38h’s world, where every truth of N holds and some members lie past every numeral, those members make such a set. If a first-order statement said the same, its denial would be a truth of N, true in 38h’s world too, where the sentence holds: a clash.</p>
+  <p data-pid="3b0e9e">Two more. No collection of statements is true in exactly the finite worlds: add “at least n members” for every n, and each finite part has a finite world, so the whole has an endless one (38d4). And no statement about order says “an even number of members”: rows of 2ⁿ and 2ⁿ + 1 posts agree to depth n, and every statement has some depth.</p>
+  <p data-pid="26d216">Cannot-say technique: <b>to show that a property has no first-order form, either add to a world that has it an endless list of demands that, by finite parts, give a world without it; or find, for each depth, two worlds that the copier holds together, one with the property and one without.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">38·logic2.3.1</span><span class="ph understand">understand</span>What two methods show that a property cannot be said by first-order statements, and why does each need every depth or every finite part at once?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="38logic24">
+  <h2 class="sthead"><span class="stno">38logic24</span>Shrinking Intervals</h2>
+  <p data-pid="3e7227">Evita and Randy play on the line. Randy marks a closed interval; Evita marks a closed interval inside it, at most half as long; Randy marks one inside that; and on. Evita wants the point they close in on to be no fraction. She lists the fractions (35a), and at her n-th turn she marks an interval that misses the n-th fraction. She always can: a point is thin and closed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: dodging the fractions">
+q_1, q_2, q_3, \ldots @@ the fractions, listed (35a)
+\text{turn } n:\ J_n \subseteq I_n,\ q_n \notin J_n @@ Evita misses one more
+\text{lengths halve: one shared point } p @@ nested closed intervals (34a5)
+\htmlClass{new}{p \ne q_n \text{ for every } n} @@ Evita wins every play
+  </pre>
+  <p data-pid="439277">From here on, a set is <i>dodgeable</i> when it lies inside the union of a list of thin closed sets (34a7). In the <i>shrinking-interval game</i> for a set A, two players take turns choosing closed intervals, each inside the last; the second player wins if the shared point is outside A. Shrinking-interval technique: <b>the second player has a winning plan exactly when A is dodgeable.</b> The “if” is Evita’s plan: miss the n-th thin set at the n-th turn. The “only if” builds, from any winning plan, a list of thin closed sets that covers A.</p>
+  <p data-pid="beb189">The same game works in any space with a distance, with balls in place of intervals. In the <i>shrinking-ball game</i> the second player wins when the balls share a point. In a complete space the second player wins by taking radii at most 1/n, since the centres crowd and settle (34a5). And where the second player wins, the space is no list of thin closed sets: else the first player would miss the n-th one at turn n. So 34a7 is a game the second player can always win.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">38·logic2.4.1</span><span class="ph understand">understand</span>Why can the second player in the shrinking-interval game keep the shared point out of a set that lies in a list of thin closed sets, and what does winning the shrinking-ball game say about a space?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="38logic25">
+  <h2 class="sthead"><span class="stno">38logic25</span>Moves to Watch Out For</h2>
+  <p data-pid="bd543e">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the claimant won one play, so it is true}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; truth needs a plan that wins against every reply (38logic21)
+\text{the copier holds every round count, so they match}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; agreeing at each depth is not a matching; the line and the fractions agree (38logic22)
+\text{longer row, so the spoiler wins at once}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; two rows of at least 2ⁿ − 1 posts hold for n rounds (38logic22)
+\text{a set placeholder can always be rewritten away}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the critics’ sentence says the world is not N, which no first-order statement says (38logic23)
+\text{the fractions are dense, so they cannot be dodged}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; they are a list of points, each thin and closed (38logic24)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">38·logic2.5.1</span><span class="ph understand">understand</span>Which move above trusts a single play of a game, and what must a player hold instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">38·logic2.6.1</span><span class="tagq">do</span>Play the truth game for a statement with an every inside a some inside an every in a small world of your choosing, and write out a winning plan for whichever player has one.</div>
+  <div class="chq"><span class="chid">38·logic2.6.2</span><span class="tagq">make</span>Make two worlds with one relation mark that the copier holds together for two rounds but not three, and give a statement of depth three that tells them apart.</div>
+  <div class="chq"><span class="chid">38·logic2.6.3</span><span class="tagq">converse</span>A complete space is won by the second player in the shrinking-ball game. Decide whether every space won by the second player is complete, by trying the open interval between two points of the line.</div>
+  <div class="chq"><span class="chid">38·logic2.6.4</span><span class="tagq">edge</span>In the copy game, let the worlds have a function mark. Say where the copy-game technique breaks, and what the copier would also have to keep.</div>
+  <div class="chq"><span class="chid">38·logic2.6.5</span><span class="tagq">open</span>For games with endlessly many turns, which ones have a winning plan for one player or the other is tied to axioms beyond those of sets in use. Choose a set of endless plays, and say what a winning plan for either side would have to do.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r38logic.html">← 38·logic · which theories can a machine decide?</a><a href="r38mech2.html">38·mech2 · when does flow in a duct choke? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="2a32cc">The truth game is <b>game semantics</b> or the <b>evaluation game</b>; claimant and doubter are <b>Verifier</b> and <b>Falsifier</b> (or Eloise and Abelard), and the plan of choosers is the <b>Skolem functions</b> read as a <b>strategy</b>. The dialogues without a world are <b>dialogical logic</b>; their plain rules give <b>intuitionistic logic</b>, and the extra freedom gives <b>classical logic</b>. The copy game is the <b>Ehrenfeucht-Fraïssé game</b>, spoiler and copier its <b>Spoiler</b> and <b>Duplicator</b>, depth <b>quantifier rank</b>, and agreeing to depth n <b>n-equivalence</b>; with no last round it is the <b>back-and-forth</b> method. Properties with no first-order form are <b>nonfirstorderizable</b>; the critics’ sentence is the <b>Geach-Kaplan sentence</b>, and the finite-parts method is <b>compactness</b>. A dodgeable set is <b>meagre</b> or <b>of first category</b>; the shrinking-interval game is the <b>Banach-Mazur game</b>, the shrinking-ball game the <b>Choquet game</b>, and a space where its second player wins a <b>Choquet space</b>, which is a <b>Baire space</b>. Games with endless plays where one side must win are <b>determined</b>, and the axiom tying them to sets is <b>determinacy</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="e68797">Paul Lorenzen began the dialogue games in 1958, and Kuno Lorenz worked them out with him. Jaakko Hintikka set out game-theoretic semantics in the late 1960s and 1970s. Roland Fraïssé gave the back-and-forth test for agreement in 1954, and Andrzej Ehrenfeucht put it as a game in 1961. Peter Geach gave the critics’ sentence, and David Kaplan showed it has no first-order form; George Boolos reported both in 1984. Stanisław Mazur posed the interval game in the Scottish Book in 1935, and Stefan Banach solved it; John Oxtoby published a full proof in 1957. Gustave Choquet gave his game in 1969. David Gale and Frank Stewart began the study of determined games in 1953.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

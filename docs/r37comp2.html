@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>37·comp2 · How Does a Machine Squeeze and Hear a Voice?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r37chem2.html">← 37·chem2 how do you pin down a structure from its spectra?</a><a href="r37comp3.html">next: 37·comp3 how is sound packed, mixed and spread across speakers? →</a></p>
+  <div class="tags"><span class="tag vcls">graphics and signals</span><span class="tag comp">37·comp2 · computing</span></div>
+  <h1>How Does a Machine Squeeze and Hear a Voice?</h1>
+  <p data-pid="620c4f">How does a machine squeeze and hear a voice? A phone call held as 37comp1’s plain samples takes 64 000 bits a second, and a mobile network carries it in eight thousand or fewer. A voice is not any sound: it is a buzz or a hiss through a tube (37f2), and each sample is nearly what the last few were. This page sends only the step from one sample to the next, guesses each sample from the last few and sends the miss, sends a codebook index in place of a block, searches a codebook for the buzz that sounds closest, trades speech bits for protection and mends lost frames, and scores the result by listeners. Then it turns round and hears: it finds the pitch by matching a wave against itself, sums up each slice of sound by the spectrum of its log spectrum, lines up two sayings of different speed by a table, and glues new speech out of recorded pieces. It uses 37h4’s best guess, 37h5’s squeeze, 37f’s source and filter, 30q’s intervals and 32’s spectra.</p>
+  <p class="gesture" data-pid="90af5b">Do not send what the listener can work out. If the next sample can be guessed, send the miss; if a whole block looks like one already in the book, send its place in the book; if the voice is a buzz through a tube, send the tube and the buzz. To hear a voice, undo the same model: pull the buzz from the tube with a log, and line things up by a table that keeps only the best way to reach each cell.</p>
+</header>
+
+<section class="class step" data-step="37comp21">
+  <h2 class="sthead"><span class="stno">37comp21</span>Sending Only the Step</h2>
+  <p data-pid="584b0a">Joy’s intercom sends one bit for each sample, 32 000 a second. The far end keeps a running guess. A 1 means “the sound is above your guess: step up by δ”, a 0 means “step down by δ”. On a slow, quiet sound the guess climbs and falls in a fine staircase around the wave.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how steep the guess can climb">
+\text{steepest climb of the guess: } \delta r @@ one step δ a sample, r a second
+A \sin 2\pi f t:\ \text{steepest } 2\pi f A @@ the slope of a sine (21, 13)
+\delta r \ge 2\pi f A @@ or the guess falls behind
+\htmlClass{new}{f = 1000,\ r = 32\,000:\ \delta \ge 0.2A} @@ 
+  </pre>
+  <p data-pid="b30481">A big step follows a loud high note but leaves a coarse hiss around a quiet one; a small step does the reverse. So the step is made to adapt: after three equal bits in a row, the guess is falling behind, and the step is widened by a set factor; while the bits alternate, it shrinks slowly. Both ends see the same bits, so both widen and shrink in step without any extra message.</p>
+  <p data-pid="ee742a">Two other ways spend more bits a sample. The plain phone line sends 8 bits, 8000 times a second, on a bent scale: 37h5’s squeeze applied before rounding, so quiet sounds get fine levels and loud ones coarse ones. Its slope near silence is about 46 times that of an even scale, worth about five and a half extra bits for quiet speech (37comp1). A middle way sends 4 bits of the miss between the sample and a guess, with a step that adapts, 32 000 bits a second.</p>
+  <pre class="lines" data-k="ember" data-label="this page: bits a second">
+8 \times 8000 = 64\,000 @@ bent scale, every sample
+\tfrac{255}{\ln 256} \approx 46 \approx 2^{5.5} @@ the bent scale’s slope at silence
+\htmlClass{new}{4 \times 8000 = 32\,000} @@ four bits of the miss
+  </pre>
+  <p data-pid="ddc18b">Step-coding technique: <b>send each sample as a short code for its change from a running guess that both ends keep, and let the step adapt to the run of recent codes; with one bit a sample the guess can climb no faster than δr, so it falls behind any turning with 2πfA above that, and too wide a step leaves a coarse hiss on quiet sound.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">37·comp2.1.1</span><span class="ph understand">understand</span>What limits how steep a sound a one-bit step coder can follow, and how does letting the step adapt to recent codes help both loud and quiet sounds?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="37comp22">
+  <h2 class="sthead"><span class="stno">37comp22</span>Guessing Each Sample From the Last Few</h2>
+  <p data-pid="c3df8d">Mike’s voice says a long “ah”, sampled 8000 times a second. Each sample is close to what the last two predict. For a single pure turning the guess is exact: by 21k’s sum formulas, sin(a + b) + sin(a − b) = 2 sin a cos b, so each sample is a fixed multiple of the last, less the one before.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a pure turning, two taps">
+x_k = 2\cos\!\big(\tfrac{2\pi f}{r}\big)\,x_{k-1} - x_{k-2} @@ the sum formula
+f = 500,\ r = 8000:\ 2\cos\tfrac{\pi}{8} \approx 1.848 @@ 
+\htmlClass{new}{x_k = 1.848\,x_{k-1} - x_{k-2}} @@ no miss at all
+  </pre>
+  <p data-pid="b78d58">A real voice is not one turning, so the gains are chosen for each 20 ms frame as 37h4’s best guess: the guess built from past samples by gains that leaves the least energy in the miss, the closest point of 31b2. With ten past samples the guess carries about five formants, one pair of gains for each hill of 37f3. What is left, the miss, is close to the plain buzz or hiss that went into the tube.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the guess saves">
+\text{miss energy} = \tfrac{1}{20} \text{ of the voice’s} @@ a typical vowel
+10 \log_{10} 20 \approx 13 \text{ dB} @@ quieter to send (37c2)
+\htmlClass{new}{13 / 6 \approx 2 \text{ bits a sample saved}} @@ six decibels a bit (37comp1)
+  </pre>
+  <p data-pid="e28826">Guessing technique: <b>for each short frame choose gains on the last few samples by least squares, so that their weighted sum guesses the next sample with the least energy left over; send the gains and the miss, and the far end, running the same guess, adds the miss back; every six decibels of energy the guess takes away saves about one bit a sample.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">37·comp2.2.1</span><span class="ph understand">understand</span>How are the gains of a guess from past samples chosen, and why does each six decibels taken from the miss save about one bit a sample?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="37comp23">
+  <h2 class="sthead"><span class="stno">37comp23</span>A Codebook in Place of a Block</h2>
+  <p data-pid="fc9d1e">Sarah’s coder sends the gains of each frame not one by one but as a block. She keeps a book of 1024 typical blocks, numbered, at both ends. For each frame she finds the entry nearest the real block, by 18a2’s distance in as many directions as the block has numbers (27k1), and sends only its number: 10 bits, since 2¹⁰ = 1024.</p>
+  <p data-pid="84940c">The book is built from a long recording of many voices. Start with any entries. Give each training block to its nearest entry; then move each entry to the average of the blocks it was given, since the average is the point with the least total squared distance to them (31b1). Repeat until nothing moves. Neither move can raise the total squared miss, so the total only falls.</p>
+  <pre class="lines" data-k="ember" data-label="this page: growing a book by halves">
+1 \text{ entry: the average of all} @@ start
+\text{split each: } c \pm \varepsilon @@ two nudged copies
+\text{give, average, repeat} @@ until nothing moves
+\htmlClass{new}{1 \to 2 \to 4 \to \cdots \to 2^{10}} @@ ten splits
+  </pre>
+  <p data-pid="3bc972">Codebook technique: <b>replace each block of n numbers by the index of the nearest entry in a book of 2ᵇ entries kept at both ends, b bits for the block or b/n a number; build the book from training blocks by giving each block to its nearest entry and moving each entry to the average of its blocks, repeated, which never raises the total squared miss, and grow it by splitting every entry in two and repeating.</b> The process settles, but where it settles depends on where it starts, and it need not be the best book of its size.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">37·comp2.3.1</span><span class="ph understand">understand</span>How is a block replaced by one number from a shared book, and why does giving and averaging never raise the total squared miss while the book is built?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="37comp24">
+  <h2 class="sthead"><span class="stno">37comp24</span>Searching for the Buzz That Sounds Closest</h2>
+  <p data-pid="3e4e59">By 37f2 a voice is a buzz or a hiss through a filter. A coder can send just that: for each frame of 22.5 ms, ten filter gains, the pitch, one switch for buzz or hiss, and a loudness. The far end makes a plain buzz at the pitch, or a hiss, and runs it through the filter.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the plainest such coder">
+54 \text{ bits a frame of } 22.5 \text{ ms} @@ filter, pitch, switch, loudness
+54 / 0.0225 = 2400 \text{ bits a second} @@ 
+\htmlClass{new}{\tfrac{64\,000}{2400} \approx 27 \text{ times fewer}} @@ than the plain phone line
+  </pre>
+  <p data-pid="3f3115">The voice comes through clear but flat and buzzy, because a real voice’s buzz is no plain row of clicks. So better coders search for the buzz. They keep a book of short buzz shapes, run every entry through the frame’s filter, and send the number of the one whose output is nearest the real frame, weighting the misses where the ear hears them most (37c4). A second part repeats the buzz from one pitch period back, so each period is built from the last.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one frame of 10 ms, 80 bits">
+18 + 14 + 34 + 14 = 80 @@ filter, pitch, book, loudness
+80 / 0.010 = 8000 \text{ bits a second} @@ 
+\htmlClass{new}{\text{every book entry tried through the filter}} @@ a table search
+  </pre>
+  <p data-pid="7f0462">Buzz-search technique: <b>send each short frame as a filter plus a buzz; the plainest coder sends a pitch and a switch for buzz or hiss, and a better one tries every entry of a book of buzz shapes through the filter, adds a copy of the buzz one pitch period back, and sends the numbers that make the output nearest the real frame as the ear weights it; add up the bits of each part to get the bits a frame, and divide by the frame’s length for the bits a second.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">37·comp2.4.1</span><span class="ph understand">understand</span>How does a coder that searches a book of buzz shapes through a filter decide what to send, and how is its rate found from its parts?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="37comp25">
+  <h2 class="sthead"><span class="stno">37comp25</span>Changing the Rate, Mending a Lost Frame</h2>
+  <p data-pid="7e987e">Claire’s phone call runs over a radio channel that carries 456 bits every 20 ms. Some bits carry speech and the rest carry protection, the extra check bits of 9comp44 that let the far end find and repair flipped bits. When the signal is strong, 244 bits go to speech; when it weakens, the coder drops to a mode of only 95 speech bits and spends the rest on protection.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one frame of 20 ms">
+456 - 244 = 212 \text{ protection bits} @@ a strong signal
+456 - 95 = 361 \text{ protection bits} @@ a weak signal
+\htmlClass{new}{244 / 0.02 = 12\,200;\ \ 95 / 0.02 = 4750} @@ speech bits a second
+  </pre>
+  <p data-pid="b9e4f0">A speaker is silent much of the time. During a pause the coder sends only a short description of the background hiss now and then, and the far end makes a matching hiss so the line does not sound dead. The average rate is then a weighted average over the kinds of frame, the average of 30g1 with the shares as chances.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the average over a call">
+0.4 \times 12\,200 = 4880 @@ talking four tenths of the time
+0.6 \times 220 \approx 130 @@ pauses: a short description now and then
+\htmlClass{new}{\text{about } 5000 \text{ bits a second}} @@ less than half the talking rate
+  </pre>
+  <p data-pid="380fbe">When a frame is lost, the far end repeats the last good frame’s filter and pitch, turned down by a set share each time, and falls silent after a few lost frames in a row. A short gap is then barely heard, and a long one does not buzz on.</p>
+  <p data-pid="c4a69d">Rate-trade technique: <b>with a fixed number of bits a frame, give more to speech when the channel is clean and more to protection when it is not; find the average rate as the weighted average of each kind of frame’s rate by its share of the time; and fill a lost frame by repeating the last good one, fading by a set share each time, until silence.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">37·comp2.5.1</span><span class="ph understand">understand</span>How does a coder trade speech bits against protection as a channel worsens, and how are the average rate and a lost frame handled?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="37comp26">
+  <h2 class="sthead"><span class="stno">37comp26</span>Scoring by Listeners</h2>
+  <p data-pid="cb81e7">A maker tests a new coder on Terry, Evita and twenty-two other listeners. Each hears coded sentences and grades them: 5 excellent, 4 good, 3 fair, 2 poor, 1 bad. The score is the average grade, and 30q gives how far to trust it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: twenty-four listeners">
+\bar X = 3.9,\ \ S = 0.8 @@ the sample average and spread (30q2)
+\tfrac{S}{\sqrt{24}} \approx 0.16 @@ the width of the average (30q1)
+2.07 \times 0.16 \approx 0.34 @@ the wider table for small samples (30q4)
+\htmlClass{new}{3.9 \pm 0.34:\ 3.56 \text{ to } 4.24} @@ covers the true score at 95%
+  </pre>
+  <p data-pid="85faa8">An older coder scored 3.7 ± 0.3 with other listeners. The two intervals overlap widely, so the test cannot say which is better; more listeners, or the same listeners hearing both (30s2’s two samples), would be needed.</p>
+  <p data-pid="b7a3fd">Listening tests are slow, so a program predicts the score. It lines up the coded sound with the original in time, turns each into loudness in each band over time, 37f1’s sound picture with 37c4’s loudness, adds up the differences with the louder misses weighted more, and maps the total onto the listeners’ scale by a curve fitted to many past tests.</p>
+  <p data-pid="4ab815">Listener-score technique: <b>score a coder by the average grade of many listeners on a five-point scale, with 30q’s interval for its uncertainty, and call two coders different only when their intervals are clearly apart; predict the score without listeners by comparing the loudness pattern of the coded sound with the original’s, band by band over time, and mapping the difference by a curve fitted to past tests.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">37·comp2.6.1</span><span class="ph understand">understand</span>How is a coder’s listener score found and trusted, and how can a program predict it without listeners?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="37comp27">
+  <h2 class="sthead"><span class="stno">37comp27</span>Pitch by Self-Match</h2>
+  <p data-pid="9cecd3">Jean wants the pitch of a voice, the 1/T of 37b1. She slides a copy of a 30 ms stretch of the wave along itself and, at each lag L, adds up the products of the wave with its shifted copy. When the lag is one period, every bump lands on the next bump, and the sum is large.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s stretch at 8000 samples a second">
+R(L) = \textstyle\sum_k x_k\, x_{k+L} @@ the self-match at lag L
+\text{largest at } L = 64 @@ searched between 20 and 160
+\htmlClass{new}{8000 / 64 = 125 \text{ Hz}} @@ the pitch
+  </pre>
+  <p data-pid="b9cddd">The self-match is 32stat2’s correlation with the past, taken at every lag. It is also large at two periods, three periods, and so on; a program that picks the highest peak can land on twice the period and report a pitch an octave low. So it picks the smallest lag whose peak is nearly as high as the highest. And a hiss has no period (37f4), so its self-match has no strong peak: no peak, no pitch.</p>
+  <p data-pid="76aa2f">Self-match technique: <b>find a voice’s period as the lag, within the range a voice can have, at which the sum of the wave times its shifted copy is largest; take the smallest lag whose peak is nearly the highest, to avoid landing on twice the period, and report no pitch when no peak stands out.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">37·comp2.7.1</span><span class="ph understand">understand</span>How does matching a wave against a shifted copy of itself find the period, and why can it land on twice the period?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="37comp28">
+  <h2 class="sthead"><span class="stno">37comp28</span>The Spectrum of the Log Spectrum</h2>
+  <p data-pid="be7205">Randy’s word recogniser must sum up each 25 ms slice of speech in a few numbers that say which sound it is, whoever speaks and at whatever pitch. By 37f2 the slice’s spectrum is the buzz’s amounts times the filter’s gain. The pitch is in the buzz and the sound is in the filter, multiplied together.</p>
+  <pre class="lines" data-k="ember" data-label="this page: pulling buzz from tube">
+|X(f)| = |B(f)| \cdot |H(f)| @@ source times filter (37f2)
+\log|X| = \log|B| + \log|H| @@ a log turns it into a sum (17c)
+\log|B|:\ \text{a ripple every } 125 \text{ Hz} @@ the harmonics, fast across f
+\log|H|:\ \text{slow hills} @@ the formants
+\htmlClass{new}{\text{transform: hills near } 0,\ \text{a peak at } 8 \text{ ms}} @@ the ripple’s period, 1/125 s
+  </pre>
+  <p data-pid="50a8d0">From here on, the <i>log-spectrum spectrum</i> of a slice is the transform (32e) of the log of its spectrum. Its first few numbers describe the slow hills, the tube; a peak further out is the buzz, at one over the pitch. Keeping only the first numbers keeps the sound and throws away the pitch.</p>
+  <p data-pid="7f27a3">Recognisers use a variant. They add the spectrum’s energy in about 26 overlapping bands, spaced evenly at the low end and by ratios above about 1000 Hz, like 37b3’s pitch line, take the log of each, take a cosine transform, and keep the first 13 numbers every 10 ms.</p>
+  <p data-pid="ce8339">Log-spectrum technique: <b>a log turns the source times the filter into the source plus the filter; transform the log spectrum again, and the filter’s slow hills land in the first few numbers while the buzz lands as a peak at one over the pitch; keep the first few numbers to sum up the sound whatever the pitch.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">37·comp2.8.1</span><span class="ph understand">understand</span>Why does taking the log before transforming a spectrum again pull the buzz apart from the filter, and which numbers keep the sound?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="37comp29">
+  <h2 class="sthead"><span class="stno">37comp29</span>Lining Up Two Sayings</h2>
+  <p data-pid="84aa2e">Evita says a word slowly and then quickly. The two lists of slices differ in length, and the slow one holds each sound longer. To compare them, the recogniser must decide which slice of one goes with which slice of the other, keeping the order. 4math3 found a shortest path by waves; here each cell has a cost, and a table does it.</p>
+  <p data-pid="a01317">Number the slices of the first saying i across and the second j down. Let d(i, j) be how different slice i is from slice j, and D(i, j) the least total cost of any path from the corner to cell (i, j), each step going right, down, or both. A path into (i, j) comes from one of three cells, so D(i, j) is d(i, j) plus the least of their D. Each cell is filled once from cells already filled.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th></th><th>a = 1</th><th>a = 3</th><th>a = 4</th></tr>
+    <tr><th>b = 1</th><td>0</td><td>2</td><td>5</td></tr>
+    <tr><th>b = 1</th><td>0</td><td>2</td><td>5</td></tr>
+    <tr><th>b = 3</th><td>2</td><td>0</td><td>1</td></tr>
+    <tr><th>b = 4</th><td>5</td><td>1</td><td>0</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: one slice number each, cost the gap">
+D(i, j) = d(i, j) + \min\{D_{\leftarrow},\ D_{\uparrow},\ D_{\nwarrow}\} @@ the table’s rule
+D(2, 3) = 0 + \min\{2, 2, 0\} = 0 @@ 
+\htmlClass{new}{D(3, 4) = 0} @@ the second is the first, its first sound held longer
+  </pre>
+  <p data-pid="0dc196">The same table, with words in place of slices and a cost of 1 for each word changed, dropped or added, is 30stat131’s fewest changes. A transcript is scored by that count over the number of words in the right text. Three errors in ten words score 30%, and a transcript full of added words can score above 100%. 39o2 sets out the table for strings in full.</p>
+  <p data-pid="44ea1b">Lining-up technique: <b>to line up two lists in order, fill a table whose cell (i, j) holds the cost of matching i with j plus the least of the three cells it can be reached from; the last cell holds the least total cost, and stepping back through the least choices gives the lining up; with words and a unit cost, the last cell over the reference length is the transcript’s error rate.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">37·comp2.9.1</span><span class="ph understand">understand</span>How does a table that keeps only the best way to reach each cell line up two lists of different lengths, and how does the same table score a transcript?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="37comp210">
+  <h2 class="sthead"><span class="stno">37comp210</span>Speech Glued From Recorded Pieces</h2>
+  <p data-pid="ee833d">Sarah’s talking clock speaks from a recording of one voice cut into pieces, each running from the middle of one sound to the middle of the next, where sounds are steadiest. A language of about 40 sounds needs up to 40² = 1600 such pieces, and a large recording holds many copies of each, said at different pitches and speeds.</p>
+  <p data-pid="2e04b8">To say a sentence, the machine lays the wanted pieces out in a row of columns, each column holding every recorded copy of that piece. Each copy has a fit cost, how far its pitch and length are from what is wanted, and each pair of neighbours has a join cost, how much they mismatch where they meet. The best chain is filled column by column with the rule of the last footing.</p>
+<div class="eqline c6" data-tex="\text{best}(u) = \text{fit}(u) + \min_v\,[\text{best}(v) + \text{join}(v, u)]"></div>
+  <p data-pid="682032">To change the tune of a chosen piece, the machine cuts out each pitch period with a smooth window two periods wide, centred on a pulse, and lays the pieces down again closer together to raise the pitch or further apart to lower it. Each piece keeps its shape, so the tube’s hills stay where they were (37f2); periods are repeated or dropped to change the length.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one piece raised">
+\text{period } 8 \text{ ms} \to 6.4 \text{ ms} @@ pieces laid closer
+125 \text{ Hz} \to 156 \text{ Hz} @@ 
+\htmlClass{new}{\tfrac{8}{6.4} = \tfrac54} @@ a major third up (37b3)
+  </pre>
+  <p data-pid="b035f7">Glued-speech technique: <b>cut a recorded voice into pieces from the middle of one sound to the middle of the next, choose for each wanted piece the copy that makes the least total of fit costs and join costs by a table filled column by column, and change pitch by re-spacing windowed pitch periods, which keeps the tube’s hills in place.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">37·comp2.10.1</span><span class="ph understand">understand</span>How does a machine choose which recorded pieces to glue into a sentence, and how does it change a piece’s pitch without moving its formants?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="37comp211">
+  <h2 class="sthead"><span class="stno">37comp211</span>Moves to Watch Out For</h2>
+  <p data-pid="d72d7d">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a wider step always follows the voice better}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it follows steep sounds but leaves coarse hiss on quiet ones; let it adapt (37comp21)
+\text{the guess’s miss is noise to be thrown away}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the far end needs the miss to rebuild each sample (37comp22)
+\text{the book once built is the best book}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; giving and averaging settle, but not always at the best (37comp23)
+\text{two scores differ, so the coders differ}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only if their intervals are clearly apart (37comp26)
+\text{the highest self-match peak is the period}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it may be twice the period; take the smallest near-highest (37comp27)
+\text{fill the lining-up table before its neighbours}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; each cell needs the three cells it is reached from (37comp29)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">37·comp2.11.1</span><span class="ph understand">understand</span>Which move above reads the strongest match as the answer, and what does the footing it cites take instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">37·comp2.12.1</span><span class="tagq">do</span>Fill the lining-up table for two short lists of your own, one a stretched copy of the other, and trace back the path from the last cell.</div>
+  <div class="chq"><span class="chid">37·comp2.12.2</span><span class="tagq">make</span>Make a coder of your own on paper that sends a voice in fewer bits a second than any on this page, list its parts and bits a frame, and say what it would sound like.</div>
+  <div class="chq"><span class="chid">37·comp2.12.3</span><span class="tagq">converse</span>A pure turning is guessed exactly from its last two samples. Say whether every sound guessed exactly from its last two samples must be a pure turning, and what else could be.</div>
+  <div class="chq"><span class="chid">37·comp2.12.4</span><span class="tagq">edge</span>Say what the self-match technique and the log-spectrum technique each report for a whisper, which has no buzz, and why.</div>
+  <div class="chq"><span class="chid">37·comp2.12.5</span><span class="tagq">open</span>Nobody knows the fewest bits a second that keep a voice sounding natural to every listener. Say how you would design a test that could show one coder needs no more bits than any other for a given score.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r37chem2.html">← 37·chem2 · how do you pin down a structure from its spectra?</a><a href="r37comp3.html">37·comp3 · how is sound packed, mixed and spread across speakers? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="bcac91">One bit a sample is <b>delta modulation</b>; falling behind is <b>slope overload</b> and the coarse hiss <b>granular noise</b>; the widening step is <b>continuously variable slope delta modulation</b> (CVSD). The bent scale of the plain phone line is <b>μ-law</b> or <b>A-law</b> <b>companding</b> in <b>G.711</b>, and four bits of the miss with an adapting step is <b>adaptive differential pulse-code modulation</b> (ADPCM), as in <b>G.726</b> and <b>G.722</b>. Guessing from past samples is <b>linear prediction</b>, and coding by it <b>linear predictive coding</b> (LPC); the miss is the <b>residual</b>. The book is a <b>codebook</b> and coding by it <b>vector quantization</b>; giving and averaging is the <b>Lloyd algorithm</b>, and growing by splitting the <b>Linde-Buzo-Gray algorithm</b>. The plainest filter-and-buzz coder is the <b>LPC-10</b> <b>vocoder</b> of <b>FIPS 137</b>; searching a book of buzz shapes is <b>code-excited linear prediction</b> (CELP), as in <b>FS-1016</b> and <b>G.729</b>, the copy one period back an <b>adaptive codebook</b>, and the ear weighting a <b>perceptual weighting filter</b>; other kinds are <b>RELP</b>, <b>VSELP</b>, <b>MELP</b>, <b>multi-band excitation</b>, <b>Codec 2</b>, <b>Speex</b>, <b>iLBC</b> and <b>SILK</b>. The rate-switching coder is the <b>Adaptive Multi-Rate</b> (AMR) codec, the pause hiss <b>comfort noise</b> sent as <b>silence descriptor</b> frames by <b>discontinuous transmission</b>, and mending a lost frame <b>packet loss concealment</b>. The average grade is the <b>mean opinion score</b> (MOS), and the program that predicts it <b>PESQ</b>, after the earlier <b>PSQM</b>. The self-match is <b>autocorrelation</b>, used in a <b>pitch detection algorithm</b>, and landing on twice the period an <b>octave error</b>. The log-spectrum spectrum is the <b>cepstrum</b>, its time axis <b>quefrency</b>, and the band variant <b>mel-frequency cepstral coefficients</b> (MFCC) on the <b>mel scale</b>. The lining-up table is <b>dynamic time warping</b>, and the transcript score <b>word error rate</b>. Gluing recorded pieces is <b>concatenative synthesis</b>, the pieces <b>diphones</b>, choosing copies <b>unit selection</b>, and re-spacing periods <b>PSOLA</b>; speech from a model of the mouth is <b>articulatory synthesis</b>, and the tags that tell a speaking program how to read text are <b>SSML</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="211c24">Delta modulation was described in the late 1940s, and CVSD followed in 1970 (not yet revisited). Fumitada Itakura and Shuzo Saito, and Bishnu Atal with Manfred Schroeder, developed linear prediction for speech about 1966 to 1970. Stuart Lloyd wrote his algorithm in 1957, published in 1982, and Yoseph Linde, Andrés Buzo and Robert Gray gave the splitting method in 1980. LPC-10 at 2400 bits a second became a United States federal standard in 1984 (not yet revisited). Manfred Schroeder and Bishnu Atal introduced code-excited linear prediction in 1985. The Adaptive Multi-Rate codec was standardised for mobile phones in 1999, and PESQ in 2001. Bruce Bogert, Michael Healy and John Tukey named the cepstrum in 1963; Steven Davis and Paul Mermelstein set out mel-frequency coefficients in 1980; Hiroaki Sakoe and Seibi Chiba published dynamic time warping for words in 1978. A talking spelling toy of 1978 spoke from linear prediction on one chip, and Eric Moulines and Francis Charpentier described PSOLA in 1990.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

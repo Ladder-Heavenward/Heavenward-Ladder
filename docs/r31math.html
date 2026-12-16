@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>31·math · How Do Mirrors Build Solids in Many Dimensions?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r31logic.html">← 31·logic can you reason about change with only plus and minus?</a><a href="r31math2.html">next: 31·math2 how do you bound an operator? →</a></p>
+  <div class="tags"><span class="tag vcls">geometry</span><span class="tag math">31·math · mathematics</span></div>
+  <h1>How Do Mirrors Build Solids in Many Dimensions?</h1>
+  <p data-pid="f1c4a2">How do mirrors build solids in many dimensions? 29math built the solids of space by cutting, swapping and gluing, and made them from three mirrors on a ball (29math5). Rung 31 measures lengths and angles in any number of dimensions, and that is all the mirrors need. This page writes the cube, the cross and the corner-pyramid of n-space as lists of coordinates and counts their faces, finds which mirror charts close up by 31e5’s corner determinants, turns mirrors into arrows, cuts corners in five dimensions by rearranging a list, builds solids in four dimensions and turns them with 29math7’s four-part numbers, traces the zigzag round a solid and the corner piece inside it, and reads 27 corners off one branched chart.</p>
+  <p class="gesture" data-pid="513395">Write the corners as lists, and let the mirrors do the rest: a flip swaps two entries or changes a sign. Count a solid as the size of its group of moves over the size of the part that holds one corner still (19d), and check every count by the alternating sum of the faces.</p>
+</header>
+
+<section class="class step" data-step="31math1">
+  <h2 class="sthead"><span class="stno">31math1</span>Three Solids in Every Dimension</h2>
+  <p data-pid="3f0784">Mike’s control board has five two-way switches. He writes a setting as a list of five signs, +1 for up and −1 for down, and calls two settings neighbours when they differ in one switch. He wants to know how many pairs of neighbours there are, and how many sets of settings differ only in two chosen switches.</p>
+  <p data-pid="abbd2e">From here on, the <i>n-cube</i> is the solid of n-space whose corners are the lists (±1, …, ±1). A face of dimension k fixes n − k of the entries at chosen signs and lets the other k run from −1 to 1. So a face is a choice of which k entries run, and a sign for each of the rest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s board, the 5-cube">
+2^5 = 32 @@ corners (4k12)
+\tbinom51 2^4 = 80 @@ edges: one switch runs
+\tbinom52 2^3 = 80,\ \ \tbinom53 2^2 = 40 @@ squares, cubes
+\tbinom54 2 = 10 @@ solids of 4-space
+\htmlClass{new}{32 - 80 + 80 - 40 + 10 = 2} @@ the alternating sum
+  </pre>
+  <p data-pid="c0e7a5">From here on, the <i>n-cross</i> has the 2n corners ±e₁, …, ±eₙ; it is the swap solid (29math3) of the n-cube, one corner at the centre of each of the cube’s 2n faces of dimension n − 1. A set of its corners is a face exactly when it never holds both eⱼ and −eⱼ. The <i>n-corner-pyramid</i> has the n + 1 corners e₁, …, eₙ₊₁ of (n + 1)-space, all in the flat piece where the entries add to 1; every set of its corners is a face. The <i>half n-cube</i> keeps the cube’s corners with an even number of −1s; two of them differ in at least two places, and those that differ in exactly two are joined.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>five dimensions</th><th>corners</th><th>edges</th><th>2-faces</th><th>3-faces</th><th>4-faces</th></tr>
+    <tr><th>cube</th><td>32</td><td>80</td><td>80</td><td>40</td><td>10</td></tr>
+    <tr><th>cross</th><td>10</td><td>40</td><td>80</td><td>80</td><td>32</td></tr>
+    <tr><th>corner-pyramid</th><td>6</td><td>15</td><td>20</td><td>15</td><td>6</td></tr>
+    <tr><th>half cube</th><td>16</td><td>80</td><td>160</td><td>120</td><td>26</td></tr>
+  </table></div>
+  <p data-pid="eba909">Three-families technique: <b>the n-cube has C(n, k)·2ⁿ⁻ᵏ faces of dimension k, the n-cross C(n, k + 1)·2ᵏ⁺¹, and the n-corner-pyramid C(n + 1, k + 1); for every convex solid of n-space the alternating sum f₀ − f₁ + f₂ − ⋯ over its faces of dimension 0 to n − 1 is 1 − (−1)ⁿ: 2 when n is odd, 0 when n is even.</b> For the cube it is the two-term power of (2 − 1)ⁿ with its last term taken away; for every convex solid it is reported here, and in three dimensions it is 29f4’s V − E + F = 2.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cube’s sum, from the two-term power">
+\textstyle\sum_{k=0}^{n} (-1)^k \tbinom nk 2^{n-k} = (2 - 1)^n @@ the whole solid is k = n
+\htmlClass{new}{\textstyle\sum_{k=0}^{n-1} = 1 - (-1)^n} @@ take the last term away
+  </pre>
+  <p data-pid="1e959f">The half 5-cube’s 26 top faces are 10 half 4-cubes, one in each top face of the cube, and 16 corner-pyramids, one where each removed corner was: its 5 neighbours are kept. The moves of the n-cube onto itself shuffle the entries and change signs, 2ⁿ·n! of them; those of the corner-pyramid only shuffle, (n + 1)!; and those of the half cube shuffle and change an even number of signs, 2ⁿ⁻¹·n!.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·math.1.1</span><span class="ph understand">understand</span>How are the faces of each dimension of the cube, the cross and the corner-pyramid of n-space counted from their corners written as lists, and what alternating sum checks every count?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31math2">
+  <h2 class="sthead"><span class="stno">31math2</span>Two Mirrors, One Rule</h2>
+  <p data-pid="3f6fd1">Claire stands two mirrors on a table, hinged at one edge and opened to a fifth of a straight angle. She puts a coin between them and sees ten coins, the real one among them, set round the hinge like the corners of a ten-sided figure.</p>
+  <p data-pid="c556f8">Call the flips in the two mirrors s and t. By 20e, t after s is a turn about the hinge by twice the angle between the mirrors, 2π/5. Five such turns are a whole turn. So s and t obey three rules, and the moves they make are 19f’s ten symmetries of a pentagon.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s mirrors at π/5">
+s^2 = 1,\ \ t^2 = 1 @@ a flip twice does nothing
+st = \text{turn by } 2\pi/5 @@ two flips (20e)
+(st)^5 = 1 @@ 
+\htmlClass{new}{5 \text{ turns} + 5 \text{ flips} = 10} @@ ten coins
+  </pre>
+  <p data-pid="ab024a">From here on, a <i>mirror group</i> is a group made by flips s₁, …, sₙ obeying sᵢ² = 1 and (sᵢsⱼ)^mᵢⱼ = 1 for mirrors at the angle π/mᵢⱼ, and no rule but these; its chart is 29math5’s mirror chart. For each mirror take the arrow aᵢ of length 1 square to it, pointing away from the room between the mirrors. From here on, the chart’s <i>cosine grid</i> has 1 down the middle and −cos(π/mᵢⱼ) in place i, j. It is the grid of the products aⱼ · aᵢ (31a6), so when the arrows are free in real space it is positive definite.</p>
+  <p data-pid="60bae0">Mirror-group technique: <b>write the chart’s cosine grid and test it by corner determinants (31e5): positive definite means the mirrors close up into a finite group of moves of a ball; for three mirrors, determinant 0 with the other corners above 0 means the copies of their triangle tile the flat plane, and a negative determinant means they tile 29c’s disc plane.</b> For three mirrors this is 29b3’s excess: the three angles add to more than π, to π, or to less. For more mirrors the matching of positive definite grids to finite groups is reported here, not run.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a chain of three dots, marked 3 and m">
+\det G = \tfrac34 - \cos^2\tfrac{\pi}{m} @@ chain with 3 and m
+m = 5:\ \tfrac34 - 0.655 = 0.095 > 0 @@ the twenty-faced ball
+m = 6:\ \tfrac34 - \tfrac34 = 0 @@ triangles tile the floor
+\htmlClass{new}{m = 7:\ \tfrac34 - 0.812 = -0.062 < 0} @@ the disc plane
+  </pre>
+  <p data-pid="dfa4ac">From here on, the finite charts carry letters: A for the plain chain of n dots (the corner-pyramid, (n + 1)! moves), B for the chain with a 4 at one end (the cube and the cross, 2ⁿ·n!), D for the chain that forks into two single dots at one end (the half cube, 2ⁿ⁻¹·n!), E for a chain of five, six or seven dots with one dot hung from the third, F for the chain of four with a 4 in the middle, H for chains of three and four with a 5 at one end, and two dots joined by any m. No other connected chart is finite. The E groups have 51 840, 2 903 040 and 696 729 600 moves.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·math.2.1</span><span class="ph understand">understand</span>How does the angle between two mirrors give the rule their two flips obey, and how does the cosine grid of a mirror chart tell whether the mirrors close up into a finite group?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31math3">
+  <h2 class="sthead"><span class="stno">31math3</span>Mirrors as Arrows</h2>
+  <p data-pid="0477cc">Terry’s board game is played on a grid of hexagons. A piece steps to one of six neighbours. Drawn from the centre, the six steps are six arrows of one length at 60° to each other, and flipping any step in the line square to another step gives a step again.</p>
+  <p data-pid="a687c3">From here on, a <i>root list</i> is a finite list of arrows, none 0, that builds the space, such that: the flip in the mirror square to any arrow a, x ↦ x − 2(x · a)/(a · a) a (20c), carries the list onto itself; the only multiples of a in it are a and −a; and 2(b · a)/(a · a) is a whole number for every a and b in it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two whole numbers fix the angle">
+\tfrac{2\, b \cdot a}{a \cdot a} \cdot \tfrac{2\, a \cdot b}{b \cdot b} = 4\cos^2\theta @@ 
+4\cos^2\theta \in \{0, 1, 2, 3\} @@ whole, and below 4
+\theta = 90^\circ,\ 60^\circ,\ 45^\circ,\ 30^\circ @@ or the blunt partners
+\htmlClass{new}{|b|^2 / |a|^2 = 1,\ 2 \text{ or } 3} @@ the ratio of the two numbers
+  </pre>
+  <p data-pid="34aed9">Choose a flat piece through 0 that misses every arrow; the arrows on one side are the <i>positive</i> ones, and the <i>base arrows</i> are the positive ones that are not sums of two other positive arrows. Every positive arrow is then a sum of base arrows with whole numbers 0 or more, and two base arrows never meet at a sharp angle. From here on, the <i>arrow chart</i> has a dot for each base arrow and joins two dots by 0, 1, 2 or 3 lines as 4cos²θ is 0, 1, 2 or 3, with an arrowhead pointing to the shorter.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three lists in the plane">
+\text{hexagon steps}:\ 6 \text{ arrows, one length} @@ one line: A
+\pm e_1, \pm e_2, \pm e_1 \pm e_2:\ 8 @@ two lines: B
+\htmlClass{new}{\text{hexagon steps, short and long}:\ 12} @@ three lines: G
+  </pre>
+  <p data-pid="e2cab3">Root-list technique: <b>in a root list, two arrows that are not multiples meet at 90°, 60°, 45° or 30° or their blunt partners, with squared lengths in the ratio 1, 2 or 3; base arrows meet at right or blunt angles, every positive arrow is a sum of them with whole numbers 0 or more, and the arrow chart that records their angles and lengths fixes the whole list.</b> Drop the arrowheads and read 1, 2 and 3 lines as m = 3, 4 and 6, and the arrow chart becomes the mirror chart of 31math2.</p>
+  <p data-pid="36983f">The arrow charts that occur are A, B, C (B with the arrowhead turned), D, E, F and G, with n(n + 1) arrows for A, 2n² for B and C, 2n(n − 1) for D, and 72, 126 and 240 for the three E. The H charts and two dots joined by 5 have no root list: their angles are not among those four. Each arrow chart names one of the smooth groups of 29k, the turns of n-space being B or D; that matching starts from 29l’s bracket and is reported here, not run.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·math.3.1</span><span class="ph understand">understand</span>What do the whole numbers in a root list force about the angles and lengths of its arrows, and how does the arrow chart differ from the mirror chart of the same flips?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31math4">
+  <h2 class="sthead"><span class="stno">31math4</span>Ringed Dots Cut Corners in Five Dimensions</h2>
+  <p data-pid="e2647b">Evita’s club of six members gives a first prize worth 2 points and a second worth 1 to two different members; the rest get 0. She writes each award as a list of six numbers in the members’ order, such as (0, 0, 0, 0, 1, 2), and finds 6 × 5 = 30 possible awards.</p>
+  <p data-pid="a944df">Every such list has entries adding to 3, so all 30 lie in a flat piece of 5 dimensions, and their outer hull is a solid there. Swapping two members’ entries is the flip in the mirror xᵢ = xⱼ; the 15 mirrors make the A group of the five-dot chain, all 720 shuffles of six places, and every award is the image of one under them.</p>
+  <p data-pid="0806e5">From here on, ringing dots of the A chart (29math5’s rings) gives a <i>base list</i>: start from n + 1 zeros, and each ringed dot j adds 1 to the last j places. From here on, to <i>cut at level k</i> is to ring dots 1 and k + 1: level 1 cuts the corners (29math2), level 2 cuts down to the edges, level 3 to the 2-faces, and level 4 to the 3-faces. Ringing dot 2 alone cuts to the midpoints of the edges.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the five-dot chain, ringed">
+1:\ (0,0,0,0,0,1) \to 6 @@ the corner-pyramid
+2:\ (0,0,0,0,1,1) \to 15 @@ to the midpoints
+1, 2:\ (0,0,0,0,1,2) \to 30 @@ level 1: Evita’s awards
+1, 3:\ (0,0,0,1,1,2) \to 60 @@ level 2
+1, 4:\ (0,0,1,1,1,2) \to 60 @@ level 3
+\htmlClass{new}{1, 5:\ (0,1,1,1,1,2) \to 30} @@ level 4
+  </pre>
+  <p data-pid="f60978">Rearrangement technique: <b>ring dots of the corner-pyramid’s chart, build the base list, and the corners of the solid are all the different rearrangements of that list: (n + 1)! over the product of the factorials of how often each number repeats. The same count is the size of the group over the size of the part that holds the base list still (19d).</b> For the cube’s chart the corners are the rearrangements with every change of sign: (1, 1, 1, 1, 1) gives the 5-cube’s 32, (0, 1, 1, 1, 1) the 80 midpoints of its edges, and (0, 0, 0, 0, 1) the 10 corners of the cross.</p>
+  <pre class="lines" data-k="ember" data-label="this page: group over part, the same counts">
+(0,0,0,0,1,2):\ 720 \div 4! = 30 @@ the four zeros shuffle
+(0,0,0,1,1,2):\ 720 \div (3!\,2!) = 60 @@ 
+\htmlClass{new}{(0,1,1,1,1,2):\ 720 \div 4! = 30} @@ the four ones shuffle
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·math.4.1</span><span class="ph understand">understand</span>How do the ringed dots of a mirror chart fix a list of coordinates, and how are the corners of the cut solid counted from that list in two ways?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31math5">
+  <h2 class="sthead"><span class="stno">31math5</span>Building in Four Dimensions</h2>
+  <p data-pid="172c4c">Randy’s bicycle lock has two wheels, one with 5 settings and one with 6. He draws the first wheel’s settings as a regular pentagon in the plane of the first two coordinates of 4-space and the second’s as a regular hexagon in the plane of the last two. Each setting of the lock is a point (pᵢ, qⱼ), and turning one wheel one step is an edge.</p>
+  <p data-pid="b9bae9">From here on, the <i>double prism</i> of a p-gon and a q-gon has the pq corners (pᵢ, qⱼ), and its swap, the <i>double pyramid</i>, is the hull of the p-gon and the q-gon themselves, centred at 0 in square planes, with every corner of one joined to every corner of the other.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s lock, p = 5, q = 6">
+\text{prism}:\ pq,\ 2pq,\ pq + p + q,\ p + q @@ corners to 3-faces
+30 - 60 + 41 - 11 = 0 @@ n even (31math1)
+\text{pyramid}:\ p + q,\ pq + p + q,\ 2pq,\ pq @@ the swap
+\htmlClass{new}{11 - 41 + 60 - 30 = 0} @@ 
+  </pre>
+  <p data-pid="f7ca73">A solid of 3-space with counts V, E, F, set at w = 0, can be raised the same way. A pyramid adds one corner on the w side; a double pyramid adds one on each side; a prism stacks two copies. A <i>4-space cup</i> sets a solid on top and its pulled-apart form (29math3) below, joined by prisms and pyramids; the cube over the pulled-apart cube is one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: raising a solid V, E, F">
+\text{pyramid}:\ V + 1,\ E + V,\ F + E,\ F + 1 @@ 
+\text{double pyramid}:\ V + 2,\ E + 2V,\ F + 2E,\ 2F @@ 
+\text{prism}:\ 2V,\ 2E + V,\ 2F + E,\ F + 2 @@ 
+\htmlClass{new}{\text{each sum} = 2 - (V - E + F) = 0} @@ 29f4
+  </pre>
+  <p data-pid="e172ba">The turns of these solids are read with 29math7’s four-part numbers, which fill 4-space. For l and r of size 1, x ↦ l x r̄ keeps sizes, since sizes multiply (29math72), so it is a turn. With l = r it is 29math73’s sandwich, holding 1 still. With r = 1 and l = cos α + i sin α it turns the plane of 1 and i by α and the plane of j and k by α as well: a double turn that holds no arrow still but 0.</p>
+  <p data-pid="f2c69f">Four-space technique: <b>build a solid of 4-space from two polygons in square planes, as the double prism of every pair of corners or the double pyramid of their hull, or by raising a pyramid, a double pyramid, a prism or a cup over a solid; count it by fixed sums of the old counts and check f₀ − f₁ + f₂ − f₃ = 0; and list its turns as pairs (l, r) of four-part numbers of size 1 acting by x ↦ l x r̄, the pairs (l, r) and (−l, −r) giving the same turn.</b> Every turn of 4-space is of this form, which is reported here. The 24 four-part numbers ±1, ±i, ±j, ±k and (±1 ± i ± j ± k)/2 have size 1, are closed under products, and are the corners of a regular solid of 4-space with 24 corners.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·math.5.1</span><span class="ph understand">understand</span>How are the corners, edges, faces and cells of a solid of four dimensions counted when it is built from two polygons or raised over a solid, and how do pairs of four-part numbers turn four-dimensional space?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31math6">
+  <h2 class="sthead"><span class="stno">31math6</span>The Zigzag and the Corner Piece</h2>
+  <p data-pid="684593">Joy holds a wire cube up to a lamp along its long diagonal. The shadow is a regular hexagon, and its rim is the shadow of six of the cube’s edges: a zigzag in which every two edges in a row share a face and no three do.</p>
+  <p data-pid="be9208">From here on, a solid’s <i>rim zigzag</i> is such a path of edges, followed until it closes, and its <i>zigzag count</i> h is its number of edges. For the regular solid {p, q}, h is fixed by the angles alone, and it is also the number of arrows of the root list over the dimension (31math3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: zigzag counts">
+\cos^2\tfrac{\pi}{h} = \cos^2\tfrac{\pi}{p} + \cos^2\tfrac{\pi}{q} @@ for {p, q}
+\{4, 3\}:\ \tfrac12 + \tfrac14 = \tfrac34,\ h = 6 @@ Joy’s cube
+\{5, 3\}:\ 0.655 + 0.25 = 0.905,\ h = 10 @@ 
+\htmlClass{new}{\text{cube: } 18 \div 3 = 6} @@ arrows over dimension
+  </pre>
+  <p data-pid="d188aa">Joy then cuts a cube of cheese of side 1 along the three planes x = y, y = z and x = z. They pass through one long diagonal and cut six equal wedges, one for each order of the three coordinates; the wedge x ≥ y ≥ z has corners 0, e₁, e₁ + e₂ and e₁ + e₂ + e₃, a path of three edges each square to the ones before. In n dimensions there are n! such wedges, each of volume 1/n!.</p>
+  <p data-pid="38ec69">From here on, a <i>corner piece</i> of a regular solid is one of the pieces cut by all its mirrors. Its corners are the centres of a nested chain: the solid, one top face, a face of one dimension less inside it, and so on down to a corner. The cube [−1, 1]³ has 48, one per move, with corners (0, 0, 0), (1, 0, 0), (1, 1, 0) and (1, 1, 1), and its faces meet at π/4, π/3 and π/2, the angles of the cube’s mirror chart.</p>
+  <p data-pid="92fdf6">Zigzag-and-piece technique: <b>the rim zigzag of a regular solid has h edges, with h the number of arrows of its root list over the dimension, and seen along the right direction it is a regular polygon of h sides; and the mirrors cut the solid into corner pieces, one for each move, each a chain of edges square to the ones before, whose angles between faces are the π/m of the mirror chart, so the solid’s volume is the number of moves times one piece’s.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: the cube [−1, 1]³ from its corner piece">
+\tfrac16 \cdot 1 \cdot 1 \cdot 1 = \tfrac16 @@ one piece, 31math1’s wedge
+\htmlClass{new}{48 \times \tfrac16 = 8 = 2^3} @@ one piece per move
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·math.6.1</span><span class="ph understand">understand</span>What is the rim zigzag of a regular solid and how is its number of edges found, and how do a solid’s mirrors cut it into pieces that give its volume?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31math7">
+  <h2 class="sthead"><span class="stno">31math7</span>Twenty-Seven Corners From a Branched Chart</h2>
+  <p data-pid="4ba41c">Jean sees a plaster model in a collection of mathematical models: a smooth curved surface fixed by one equation of degree 3, with 27 straight lines drawn on it. Each line meets 10 of the others and misses the other 16.</p>
+  <p data-pid="6ec4d9">The E chart of six dots is a chain of five with one more hung from the middle, so it has a short arm of one dot and two long arms of two. Ring the end of one long arm. The moves that hold that corner still are made by the other five flips, a D chart, so by 19d the corners number 51 840 over 1 920.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the six-dot E chart, read by removing dots">
+51\,840 \div 1\,920 = 27 @@ corners: the D left
+27 \times 16 \div 2 = 216 @@ neighbours: a half 5-cube
+51\,840 \div 720 = 72 @@ short arm off: A, pyramids
+51\,840 \div 1\,920 = 27 @@ long arm off: D, crosses
+\htmlClass{new}{72 + 27 = 99} @@ top faces
+  </pre>
+  <p data-pid="367817">Remove-a-dot technique: <b>with one end dot ringed, the corners number the group’s size over the size of the group of the chart with that dot removed; the neighbours of a corner are the corners of the solid of that smaller chart with the removed dot’s neighbour ringed; and removing an unringed end dot leaves the chart of one kind of top face, as many as the group’s size over that chart’s group’s size.</b> The same reading gives the 5-cube’s 32 corners as 3 840 over 120 and its 10 top faces as 3 840 over 384.</p>
+  <p data-pid="e46b5a">The 27 corners match the 27 lines on the plaster surface, two corners being joined when their lines miss each other: 16 each. Ringing other dots and other E charts gives more of the family: 72 corners from ringing the one dot of the short arm, which are the 72 arrows of this E list; 56 corners in seven dimensions; and 240 in eight, the arrows of the largest E list.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the 240 arrows of eight dimensions">
+(\pm1, \pm1, 0, 0, 0, 0, 0, 0):\ \tbinom82 \cdot 4 = 112 @@ any two places
+(\pm\tfrac12, \ldots, \pm\tfrac12):\ 2^7 = 128 @@ an even number of minus signs
+\htmlClass{new}{112 + 128 = 240} @@ all of length √2
+  </pre>
+  <p data-pid="fb958a">Add one more dot to the end of the long arm of the eight-dot E chart. Its cosine grid has determinant 0 with every smaller corner above 0, so by 31math2 its mirrors tile flat 8-space, and the tiling’s corners are all the whole-number sums of the 240 arrows.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·math.7.1</span><span class="ph understand">understand</span>How are the numbers of corners, neighbours and top faces of a solid read off its mirror chart by removing one dot at a time?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31math8">
+  <h2 class="sthead"><span class="stno">31math8</span>Moves to Watch Out For</h2>
+  <p data-pid="607d78">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the 5-cube has } 5 \cdot 2^4 \text{ faces of each size}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a face of dimension k chooses k running entries, C(5, k) ways, then signs for the rest (31math1)
+\text{mirrors at } \pi/m \text{ make a turn by } \pi/m\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; two flips turn by twice the angle between the mirrors, so the turn has order m (31math2)
+\text{every mirror chart closes up}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only charts with a positive definite cosine grid give a finite group; the others tile the flat plane or the disc plane (31math2)
+\text{arrows of any angle make a root list}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the whole numbers force 4cos²θ to be 0, 1, 2 or 3 (31math3)
+f_0 - f_1 + f_2 - f_3 = 2 \text{ in 4-space}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the alternating sum is 1 − (−1)ⁿ, which is 0 when n is even (31math1)
+\text{corners} = \text{group size}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; first divide by the size of the part that holds one corner still (31math7)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·math.8.1</span><span class="ph understand">understand</span>Which move above carries a rule from one number of dimensions into another without checking that it still holds there, and what count would show it wrong?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">31·math.9.1</span><span class="tagq">do</span>Choose a mirror chart of your own, write its cosine grid, and decide by corner determinants whether its mirrors close up into a finite group.</div>
+  <div class="chq"><span class="chid">31·math.9.2</span><span class="tagq">make</span>Make a solid of many dimensions by ringing dots of the cube’s chart, write its base list, and count its corners by rearranging the list and by the group over the part that holds a corner still.</div>
+  <div class="chq"><span class="chid">31·math.9.3</span><span class="tagq">converse</span>Every root list gives a mirror group that closes up. Decide whether every finite mirror group comes from a root list, and give a reason or a chart that shows otherwise.</div>
+  <div class="chq"><span class="chid">31·math.9.4</span><span class="tagq">edge</span>Find what the remove-a-dot reading gives when the dot removed is not at an end of the chart, and say why the count of top faces must then be found another way.</div>
+  <div class="chq"><span class="chid">31·math.9.5</span><span class="tagq">open</span>How tightly equal balls can be packed is settled in some dimensions and not in most. Choose a dimension, build a packing from a root list, and say what you would have to show for no packing to be tighter.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r31logic.html">← 31·logic · can you reason about change with only plus and minus?</a><a href="r31math2.html">31·math2 · how do you bound an operator? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="c76a46">The n-cube is the <b>hypercube</b> (the 5-cube, also the <b>penteract</b>), the n-cross the <b>cross-polytope</b> or <b>orthoplex</b>, the corner-pyramid the <b>simplex</b> (the 5-simplex, or <b>hexateron</b>), and the half cube the <b>demihypercube</b> (the <b>5-demicube</b>); the alternating sum is the <b>Euler characteristic</b> and its value the <b>Euler-Poincaré formula</b>, and solids of more dimensions are <b>polytopes</b>. A mirror group is a <b>Coxeter group</b>, its rules a <b>Coxeter presentation</b>, the flip groups of space <b>reflection groups</b>, and the cosine grid the <b>Gram matrix</b> (twice it, the <b>Schläfli matrix</b>); finite ones are <b>spherical</b>, the flat ones <b>affine</b> or <b>Euclidean</b>, the others <b>hyperbolic</b>; the letters are the <b>Coxeter classification</b> A, B, D, E, F, H, I. A root list is a <b>root system</b>, its arrows <b>roots</b>, the base arrows <b>simple roots</b>, the arrow chart the <b>Dynkin diagram</b>, and the smooth groups the <b>simple Lie groups</b>. Cutting at levels 1 to 4 is <b>truncation</b>, <b>cantellation</b>, <b>runcination</b> and <b>sterication</b>; cutting to the midpoints is <b>rectification</b>, and the base list the coordinates of the <b>Wythoff construction</b>. The double prism and double pyramid are the <b>duoprism</b> and <b>duopyramid</b>; the raised solids are <b>polyhedral pyramids</b>, <b>bipyramids</b> and <b>prisms</b>, the cups <b>polyhedral cupolae</b>; prisms over even-cornered solids are among the <b>prismatic uniform 4-polytopes</b>; the turns of 4-space as pairs of four-part numbers are the <b>point groups in four dimensions</b> built from <b>unit quaternions</b>, the double turn an <b>isoclinic rotation</b>, and the 24 numbers the <b>binary tetrahedral group</b>, corners of the <b>24-cell</b>. The rim zigzag is the <b>Petrie polygon</b>, the zigzag count the <b>Coxeter number</b>, the corner piece the <b>characteristic orthoscheme</b> (the cube’s wedge the <b>Schläfli orthoscheme</b>), and the lists of corners the <b>vertex arrangement</b>. The solid with 27 corners is the <b>2₂₁ polytope</b> of the <b>Gosset</b> family, the neighbours’ solid its <b>vertex figure</b>, the surface a <b>cubic surface</b> with its <b>27 lines</b>; the 72, 56 and 240 corners are <b>1₂₂</b>, <b>3₂₁</b> and <b>4₂₁</b>, the 240 arrows the <b>E8 root system</b>, and the tiling of 8-space the <b>5₂₁ honeycomb</b> of the <b>E9</b> (affine E8) chart, its corners the <b>E8 lattice</b>. The unsettled packing question is the <b>sphere packing problem</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="dbfa3e">Ludwig Schläfli found the regular solids of every dimension in work of 1850 to 1852, published in 1901, including the orthoscheme; Alicia Boole Stott found the regular solids of 4-space independently and coined the word polytope in its English use. Thorold Gosset listed the semiregular solids, among them 2₂₁, in 1900. H. S. M. Coxeter classified the finite mirror groups in 1934 and 1935, and named the Petrie polygon after John Flinders Petrie; his Regular Polytopes appeared in 1948. Wilhelm Killing classified the simple Lie groups about 1888 to 1890, and Élie Cartan corrected the list in 1894; Eugene Dynkin drew his diagrams in 1946 to 1947. Arthur Cayley and George Salmon found the 27 lines on a cubic surface in 1849, and Alfred Clebsch made the surface with all 27 real lines in 1871. Édouard Goursat listed the turn groups of 4-space by quaternions in 1889. Maryna Viazovska proved in 2016 that the E8 lattice gives the tightest packing of balls in 8 dimensions.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

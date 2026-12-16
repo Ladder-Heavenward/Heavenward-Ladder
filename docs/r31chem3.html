@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>31·chem3 · How Do Orbitals Mix When Three Atoms Share Electrons?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r31chem2.html">← 31·chem2 how do chemists read a mechanism from rates?</a><a href="r31comp2.html">next: 31·comp2 how do you find the few patterns inside a big table? →</a></p>
+  <div class="tags"><span class="tag vcls">atoms and bonds</span><span class="tag chem">31·chem3 · chemistry</span></div>
+  <h1>How Do Orbitals Mix When Three Atoms Share Electrons?</h1>
+  <p data-pid="74b6da">How do orbitals mix when three atoms share electrons? 31·chem mixed two atoms’ orbitals as the square axes of a symmetric grid of two rows. With three atoms in a row the grid has three rows, and its axes explain bonds that a pair-per-link drawing cannot: one pair holding three atoms in diborane’s bridge, and two pairs holding three in xenon’s fluoride. This page fills the three mixes with two electrons and then with four, counts four bonds between two metal atoms and finds why their ends line up, ties the angle between two bonds to how much of each orbital’s round part it carries, and finds why a filled orbital leaning on an empty one sets a preferred shape, and from which side a partner must come in. It reads each with 31chem’s grid, 31d3’s square axes, 31a’s product and 21chem5’s angles.</p>
+  <p class="gesture" data-pid="6bd1f1">Write down the orbitals that meet, one per row, with each one’s energy on the diagonal and the sharing β between those that overlap. Find the stretches and square axes, fill from the bottom two at a time, and read bonds, charges and gains from the filled axes. The sharing β grows with how well two orbitals line up, so the shape that lines them up best is the one the molecule prefers.</p>
+</header>
+
+<section class="class step" data-step="31chem31">
+  <h2 class="sthead"><span class="stno">31chem31</span>One Pair for Three Atoms</h2>
+  <p data-pid="aa3b5b">Evita’s diborane has two hydrogens that each sit between two borons, a bridge held by one pair (5chem61). Take one orbital from each of the three atoms of a bridge, boron, hydrogen, boron, and give each the same energy α for a first look. The hydrogen shares β with each boron; the two borons, on either side, share nothing directly.</p>
+  <pre class="lines" data-k="ember" data-label="three orbitals in a row">
+H = \begin{pmatrix} \alpha & \beta & 0 \\ \beta & \alpha & \beta \\ 0 & \beta & \alpha \end{pmatrix} @@ β below 0
+\lambda = \alpha + \sqrt2\,\beta,\ \ \alpha,\ \ \alpha - \sqrt2\,\beta @@ the stretch test (27f)
+\tfrac12(1, \sqrt2, 1),\ \ \tfrac{1}{\sqrt2}(1, 0, -1),\ \ \tfrac12(1, -\sqrt2, 1) @@ the square axes
+\htmlClass{new}{2 \text{ electrons: gain } 2\sqrt2\,|\beta| \approx 2.83\,|\beta|} @@ from 2α
+  </pre>
+  <p data-pid="12b684">From here on, a <i>three-atom pair</i> is one electron pair in the lowest mix over three atoms. Its two electrons hold two links, half a bond each: the bonding count less the antibonding count, halved, is 1 (31chem7), shared between two links. The gain, 2.83|β|, is more than one ordinary pair’s 2|β| (31chem3) but spread over two links. A boron with few electrons, too few for a pair on every link, gets more out of the pair it has this way.</p>
+  <p data-pid="8d444a">Three-atom-pair technique: <b>three orbitals in a row, with sharing only between neighbours, mix into three axes with stretches α + √2β, α and α − √2β; one pair in the lowest holds all three atoms at half a bond per link, the way electron-short atoms bond.</b> The same pattern holds a carbon to hydrogen bond’s pair partly on a metal atom with an empty orbital, when the hydrogen leans in toward it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·chem3.1.1</span><span class="ph understand">understand</span>How do three orbitals in a row mix, and why does one pair in the lowest mix give half a bond on each link?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31chem32">
+  <h2 class="sthead"><span class="stno">31chem32</span>Two Pairs for Three Atoms</h2>
+  <p data-pid="6a575e">Claire’s xenon fluoride, XeF₂, is a straight line, F, Xe, F. The pair-per-link drawing needs ten electrons round xenon, two more than its eight. Take the same three-row grid: one p orbital from each fluorine and the p orbital of xenon pointing along the line. Xenon brings a pair to it, each fluorine one electron: four electrons, two pairs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four electrons in the three mixes">
+\text{lowest: shares } \tfrac14, \tfrac12, \tfrac14 @@ squares of the axis (31chem4)
+\text{middle: shares } \tfrac12, 0, \tfrac12 @@ nothing on xenon
+\text{electrons: } 0.5 + 1,\ \ 1 + 0,\ \ 0.5 + 1 @@ two in each
+\htmlClass{new}{\text{charges: } F^{-1/2},\ Xe^{+1},\ F^{-1/2}} @@ from 1, 2, 1 brought
+  </pre>
+  <p data-pid="5a030a">The middle mix has nothing on xenon and neither bonds nor undoes: from here on, a <i>holding mix</i>. Only the lowest pair bonds, so each Xe to F link is half a bond, and xenon’s own orbitals still hold no more than eight. The extra pair sits on the fluorines, so the bond works only with ends that hold electrons tightly, such as fluorine and oxygen.</p>
+  <p data-pid="c3bfa3">Three-atom-two-pair technique: <b>four electrons in three orbitals in a row fill the lowest mix and the middle one; the middle one has nothing on the middle atom and does not bond, so each link is half a bond, the middle atom keeps no more than eight, and the extra charge sits on the ends, which must be atoms that hold electrons tightly.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·chem3.2.1</span><span class="ph understand">understand</span>Why does the middle of three mixes neither bond nor undo a bond, and why must the end atoms hold electrons tightly for two pairs over three atoms to hold?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31chem33">
+  <h2 class="sthead"><span class="stno">31chem33</span>Four Bonds Between Two Metals</h2>
+  <p data-pid="06dd4d">Terry has a salt of the ion Re₂Cl₈²⁻: two rhenium atoms joined, each holding four chlorines. Each rhenium offers four d orbitals toward the other, and each meets its partner on the other atom in one of three ways. From here on: end on is a <i>σ pair</i>, side on a <i>π pair</i>, and face on, four lobes to four lobes, a <i>δ pair</i>. Each pair of orbitals makes a bonding and an antibonding mix (31chem2), with |β| smallest for δ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the rhenium to rhenium bond">
+\sigma,\ \pi,\ \pi,\ \delta:\ 4 \text{ bonding mixes} @@ one σ, two π, one δ
+8 \text{ electrons: all in bonding mixes} @@ 
+\text{bond order} = \tfrac12(8 - 0) = 4 @@ 31chem7
+\delta \text{ overlap} \propto \cos 2\chi @@ χ the twist of one end
+\htmlClass{new}{\chi = 45^\circ:\ \delta \text{ lost}} @@ so the ends line up
+  </pre>
+  <p data-pid="be63cb">Turning one end about the bond leaves σ and π untouched, since they are round about the axis or come in a matched pair, but the four lobes of a δ pair fall out of step and cancel at an eighth of a turn. So the chlorines of the two ends line up one behind the other, though they crowd each other there (21chem6). Measured, they do.</p>
+  <p data-pid="a5f55e">Many-pair technique: <b>two metal atoms can share orbitals end on, side on twice, and face on, making four bonding mixes; filled with eight electrons they give a bond of order four; the face-on δ pair is lost when one end turns by an eighth of a turn, so a fourfold bond holds its two ends lined up.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·chem3.3.1</span><span class="ph understand">understand</span>Why does turning one end about a bond with a face-on pair cost that pair, and what does that make the molecule’s ends do?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31chem34">
+  <h2 class="sthead"><span class="stno">31chem34</span>The Angle From an Orbital’s Round Share</h2>
+  <p data-pid="2b51d8">Jean’s water bends at 104.5°, below 21chem5’s 109.5°. Mix an atom’s round s orbital with a p orbital pointing along a direction u. From here on, the <i>p-weight</i> n of the mix is how much p it carries for each part of s, and its <i>round share</i> is 1/(1 + n). Two p orbitals pointing along u and w have product u · w, the cosine between them (31a), and s has product 0 with every p.</p>
+  <pre class="lines" data-k="ember" data-label="the angle between two mixes of the same p-weight">
+h_u = \tfrac{1}{\sqrt{1+n}}\big(s + \sqrt n\,p_u\big) @@ round share 1/(1 + n)
+\langle h_u, h_w \rangle = \tfrac{1 + n\cos\theta}{1 + n} = 0 @@ two mixes at right angles
+\cos\theta = -\tfrac1n:\ \ n = 3,\ 2,\ 1 @@ 109.5°, 120°, 180°
+\text{water: } \cos 104.5^\circ \approx -0.25,\ n \approx 4 @@ round share 0.20 each
+\htmlClass{new}{1 - 2 \times 0.20 = 0.60:\ 0.30 \text{ for each lone pair}} @@ the s is shared out
+  </pre>
+  <p data-pid="7b5018">So in water the lone pairs, held by oxygen alone, take more of the round s, and the bonds to hydrogen take more p and close up. The rule runs wider: an atom sends more s toward the neighbour that pulls electrons less, and more p toward the one that pulls more, so the angle between two bonds to strongly pulling neighbours closes. In a ring of three carbons the bonds meet at 60°, but two mixes can never stand less than 90° apart, since cos θ = −1/n is below 0; so the bonds bow outward, bent like bananas.</p>
+  <p data-pid="49cf17">Round-share technique: <b>two equal mixes of s and p of p-weight n stand at the angle with cos θ = −1/n; an atom shares out its one s among its bonds and lone pairs, giving more s to lone pairs and to neighbours that pull electrons less, so bonds to strongly pulling neighbours carry more p and close their angle; and no two mixes stand nearer than a right angle, so small rings have bent bonds.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·chem3.4.1</span><span class="ph understand">understand</span>How is the angle between two bonds tied to how much of the round orbital each carries, and where does an atom send more of it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31chem35">
+  <h2 class="sthead"><span class="stno">31chem35</span>A Filled Orbital Leaning on an Empty One</h2>
+  <p data-pid="276250">Joy studies a ring sugar with an oxygen in its ring and a second oxygen-holding group on the carbon next to it. Measured, that group sits more often pointing up and down from the ring, where it crowds, than out to the side, where it has room. The ring oxygen holds a filled lone pair; the bond from carbon to the group has an empty antibonding mix. They mix as a grid of two rows of unequal energies (31chem4).</p>
+  <pre class="lines" data-k="ember" data-label="a filled orbital and an empty one">
+\begin{pmatrix} \alpha_f & \beta \\ \beta & \alpha_e \end{pmatrix},\ \ \Delta = \alpha_e - \alpha_f @@ filled lower
+\text{pair’s gain} = 2\Big(\sqrt{\tfrac{\Delta^2}{4} + \beta^2} - \tfrac{\Delta}{2}\Big) \approx \tfrac{2\beta^2}{\Delta} @@ β small beside Δ
+\beta \propto \cos\varphi:\ \ \text{gain} \propto \cos^2\varphi @@ φ the misalignment
+\Delta = 4,\ |\beta| = 1:\ 0.47;\ \ |\beta| = 0.5:\ 0.12 @@ in units of β at best
+\htmlClass{new}{\text{lined up: about four times the gain}} @@ 
+  </pre>
+  <p data-pid="343a7d">The lone pair lines up with the empty mix only when the group points up or down, across the ring from it. Out to the side, the two lie at an angle and the gain falls to a quarter or less. The gain outweighs the crowding, and the group points up. From here on, a <i>lean</i> is a filled orbital sharing into an empty one nearby. Leans of a carbon to hydrogen or carbon to silicon bond into an empty orbital beside them steady positive ions the same way, and only when lined up.</p>
+  <p data-pid="ca673e">Lean technique: <b>a filled orbital next to an empty one mixes with it, and the pair gains about 2β²/Δ, more as the two are closer in energy; β grows with how well they line up, so the gain is greatest when the filled bond or lone pair lies opposite the bond whose empty mix it fills, and a molecule will take a crowded shape to line them up.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·chem3.5.1</span><span class="ph understand">understand</span>Why does a filled orbital beside an empty one lower a molecule’s energy, and why does that gain depend on the shape of the molecule?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31chem36">
+  <h2 class="sthead"><span class="stno">31chem36</span>From Which Side a Partner Comes In</h2>
+  <p data-pid="59336c">Sarah adds a partner with a lone pair to the carbon of a carbon to oxygen double bond. The partner’s filled pair must share into the empty antibonding π mix of the double bond (31chem2), which stands above and below the plane of the carbon and its three neighbours, with lobes of opposite sign on carbon and on oxygen. So the partner comes from above or below, not in the plane.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the line of approach">
+\text{in the plane: } \beta \approx 0 @@ no lean
+\text{straight down on carbon: } 90^\circ @@ meets the lobe
+\text{tilted away from oxygen} @@ leaves the opposite lobe and the filled pairs
+\htmlClass{new}{\text{measured: about } 105^\circ \text{ to } 107^\circ} @@ from the oxygen side
+  </pre>
+  <p data-pid="97068d">The partner tilts away from oxygen because there it overlaps the opposite-signed oxygen lobe less and is pushed less by the oxygen’s filled pairs. It also leans a little away from the bulkier of carbon’s two other neighbours. Crystal packings of many molecules, where a lone pair sits near a carbon to oxygen double bond, show the same angle.</p>
+  <p data-pid="50464a">Approach-line technique: <b>a partner adds along the line that lets its filled orbital overlap the empty mix best: for a carbon to oxygen double bond, from above or below the plane, tilted back from oxygen to an angle a little over a right angle, and leaning away from the bulkier neighbour; a crowded or wrongly aimed line of approach slows the reaction.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·chem3.6.1</span><span class="ph understand">understand</span>Why must a partner add to a double bond from above or below its plane, and why does it tilt back from the more electron-holding end?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31chem37">
+  <h2 class="sthead"><span class="stno">31chem37</span>Moves to Watch Out For</h2>
+  <p data-pid="928f2a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{two electrons, two links: one bond each}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; one pair over three atoms gives half a bond per link (31chem31)
+\text{XeF}_2:\ \text{ten electrons round xenon}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the extra pair sits in a mix with nothing on xenon (31chem32)
+\text{order four, so the ends turn freely}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the face-on pair is lost at an eighth of a turn (31chem33)
+\text{a smaller angle, so more } s\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; cos θ = −1/n: a smaller angle means more p (31chem34)
+\text{the crowded shape is always the worse}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a lined-up lean can outweigh the crowding (31chem35)
+\text{the partner comes in along the double bond}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the empty mix stands above and below the plane (31chem36)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·chem3.7.1</span><span class="ph understand">understand</span>Which move above reads a smaller angle between two bonds as more of the round orbital in them, and how does the angle tie to the share?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">31·chem3.8.1</span><span class="tagq">do</span>Write the grid for three orbitals in a row with a middle atom of lower energy, find its stretches, and fill it first with two electrons and then with four.</div>
+  <div class="chq"><span class="chid">31·chem3.8.2</span><span class="tagq">make</span>Make up the energies of a filled and an empty orbital and their sharing at best alignment, and find the pair’s gain at several misalignments, checking it against the shortcut for small sharing.</div>
+  <div class="chq"><span class="chid">31·chem3.8.3</span><span class="tagq">converse</span>A bond of order four holds its two ends lined up. Decide whether two metal ends that are lined up must be joined by a bond of order four, and give a reason.</div>
+  <div class="chq"><span class="chid">31·chem3.8.4</span><span class="tagq">edge</span>Say what the angle between two equal mixes becomes as their round share goes to nothing, and as it grows to one half.</div>
+  <div class="chq"><span class="chid">31·chem3.8.5</span><span class="tagq">open</span>A lean is a filled orbital sharing into an empty one. Say how you would separate its share of a preferred shape from crowding and from charges pushing apart, and what you would measure first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r31chem2.html">← 31·chem2 · how do chemists read a mechanism from rates?</a><a href="r31comp2.html">31·comp2 · how do you find the few patterns inside a big table? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="9188b1">One pair over three atoms is a <b>three-centre two-electron bond</b>, as in <b>diborane</b>, and atoms too short of electrons for a pair per link are <b>electron-deficient</b>; a carbon to hydrogen bond leaning on a metal is an <b>agostic interaction</b>. Two pairs over three atoms is a <b>three-centre four-electron bond</b>, the middle mix <b>non-bonding</b>, and molecules like XeF₂ that seem to exceed eight are <b>hypervalent</b>. σ, π and δ pairs are <b>sigma</b>, <b>pi</b> and <b>delta bonds</b>; four together are a <b>quadruple bond</b>, and the lined-up ends are <b>eclipsed</b>. Mixes of s and p are <b>hybrid orbitals</b>, spⁿ, and the p-weight is n; giving s to lone pairs and less-pulling neighbours is <b>Bent’s rule</b>, shares not fixed at whole n are <b>isovalent hybridisation</b>, and the bowed bonds of small rings are <b>bent</b> or <b>banana bonds</b>. A lean is <b>hyperconjugation</b>, or a <b>stereoelectronic effect</b>; the sugar’s preference is the <b>anomeric effect</b>, a lean onto a group’s antibonding mix <b>negative hyperconjugation</b>, and the steadying of a positive ion by a carbon to silicon bond the <b>beta-silicon effect</b>. Lined up opposite is <b>antiperiplanar</b>. The angle of approach is the <b>Bürgi-Dunitz angle</b>, and the lean away from the bulkier neighbour the <b>Flippin-Lodge angle</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="b6019d">Hugh Longuet-Higgins described the three-centre bond of the boranes in the 1940s, and William Lipscomb worked out borane bonding in the 1950s, for which he won the Nobel Prize in Chemistry in 1976. George Pimentel and Robert Rundle gave the two-pair bond over three atoms in 1951, and Neil Bartlett made the first compound of a noble gas in 1962. F. Albert Cotton reported the quadruple bond of Re₂Cl₈²⁻ in 1964. Linus Pauling built hybrid orbitals in 1931, and Henry Bent set out his rule in 1961. J. T. Edward and Raymond Lemieux described the anomeric effect in 1955 and 1958. Hans-Beat Bürgi and Jack Dunitz read the angle of approach from crystal structures in 1973 and 1974; Clayton Heathcock and Lee Flippin added the sideways lean in the 1980s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

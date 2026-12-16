@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>32·phys6 · What Can You Learn From How a Signal Matches Itself?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r32phys5.html">← 32·phys5 how do two beams measure a length or a turn?</a><a href="r32phys7.html">next: 32·phys7 how short can a flash of light be? →</a></p>
+  <div class="tags"><span class="tag vcls">waves and sound</span><span class="tag phys">32·phys6 · physics</span></div>
+  <h1>What Can You Learn From How a Signal Matches Itself?</h1>
+  <p data-pid="78f0b3">What can you learn from how a signal matches itself? A faint glow buried under lamp flicker and noise can be read if you know its pace. The flicker of a far galaxy’s bright centre is echoed days later by the gas around it, and the delay weighs what lies at the middle. The glow of a few molecules in a tiny lit spot flickers as they wander, and how long the flicker remembers itself says how fast they move. Two detectors watching one star click together a little more often than chance, and how the extra dies away with their distance apart measures the star. This page reads each with 21phys75’s products of sines, 32stat2’s correlation, 22stat3’s rare counts, 30n3’s walks, 30phys34’s echoes and 32f’s two widths.</p>
+  <p class="gesture" data-pid="795253">Multiply a signal by something and average. Multiply by a sine of a chosen pace, and only that pace survives. Multiply by another record slid in time, and the slide at which they match best is a delay. Multiply by its own past, and how fast the match fades is how fast the signal forgets; its height at no slide says how many independent sources made it.</p>
+</header>
+
+<section class="class step" data-step="32phys61">
+  <h2 class="sthead"><span class="stno">32phys61</span>Multiply by the Pace You Want</h2>
+  <p data-pid="37321e">Jean measures the glow of a painted strip lit by a lamp behind a slotted wheel that chops the light 137 times a second. The glow is a thousand times weaker than the detector’s own noise, and the room lights flicker at 100 a second. She multiplies the detector’s output by a sine at the wheel’s pace, taken from the wheel itself, and by a second sine a quarter turn later, and averages each product over a time T.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the products keep">
+A\sin(\omega t + \phi) \cdot \sin\omega t @@ the glow, times the reference
+= \tfrac{A}{2}\big(\cos\phi - \cos(2\omega t + \phi)\big) @@ a product into a sum (21phys75)
+X = \tfrac{A}{2}\cos\phi,\ \ Y = \tfrac{A}{2}\sin\phi @@ averaged: with sin, then cos
+\htmlClass{new}{A = 2\sqrt{X^2 + Y^2}} @@ size, whatever the lag
+  </pre>
+  <p data-pid="3db21e">A part at any other pace leaves a cosine at the difference of paces, whose average over T is at most about 1/(πΔf T). So averaging over T passes a band about 1/T wide around the reference, by 32f’s two widths: the room flicker, 37 a second away, is cut more than a hundredfold in one second of averaging. From here on, this multiply-and-average reader is a <i>pace-picker</i>.</p>
+  <p data-pid="d4cf2d">Noise near the reference’s pace still gets through. Over N independent stretches of averaging, the glow adds in step N times and the noise’s spread only √N times (30g3), so the noise falls as 1/√N against the glow. Adding N repeated sweeps of a signal that repeats on cue gains the same √N (30phys31).</p>
+  <p data-pid="7eea3e">Pace-picker technique: <b>to read a weak signal of known pace, multiply it by a sine at that pace and by one a quarter turn later and average each; the two averages give the signal’s size and lag, everything at a pace more than about 1/T away averages away, and the noise left falls as one over the square root of the number of independent stretches averaged, as it does when repeated sweeps are added.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·phys6.1.1</span><span class="ph understand">understand</span>Why does multiplying by a sine of the signal’s own pace and averaging keep that pace and drop the others, and how does the noise left shrink with longer averaging?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32phys62">
+  <h2 class="sthead"><span class="stno">32phys62</span>The Slide at Which Two Records Match</h2>
+  <p data-pid="f3d7c5">Claire has two years of nightly brightness records of one far galaxy’s centre: the glow of its hot middle, and the glow of one bright line given off by gas around it. The middle flickers; the line flickers the same way, but later. She slides the line’s record against the middle’s and works out their correlation (32stat2) at each slide. From here on, that list of correlations is the <i>match curve</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the match curve">
+C(\tau) = \tfrac{\overline{(a(t) - \bar a)(b(t + \tau) - \bar b)}}{s_a\,s_b} @@ a slid by τ against b
+\text{peak at } \tau = 20 \text{ days} @@ 
+\htmlClass{new}{R = c\tau \approx 5.2 \times 10^{14} \text{ m}} @@ the light’s path to the gas
+  </pre>
+  <p data-pid="0ed36b">The line is wide in colour because the gas moves fast, toward us and away (29phys8): a width of a hundredth of its wavelength means speeds near 3000 km a second. Gas held in orbit at a distance R at a speed v circles a mass M with GM = v²R (21meas86). A shape factor f near 1, fixed by galaxies weighed in other ways, covers the unknown shape of the gas’s orbits.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the mass at the middle">
+M = f\,\tfrac{R\,v^2}{G} @@ 
+= f\,\tfrac{5.2 \times 10^{14} \times (3 \times 10^{6})^2}{6.67 \times 10^{-11}} @@ 
+\approx f \times 7 \times 10^{37} \text{ kg} @@ 
+\htmlClass{new}{\approx f \times 3.5 \times 10^{7} \text{ suns}} @@ far too much in far too little room for anything but a black hole
+  </pre>
+  <p data-pid="33ccec">Echo-delay technique: <b>slide one record against another and find the slide at which their correlation peaks: that is the delay between them; when one is an echo of the other, light’s speed times the delay is the echo’s distance, and with a speed from the width of the echo’s colour, a mass held in orbit at that distance is f R v² / G.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·phys6.2.1</span><span class="ph understand">understand</span>How does sliding one record against another find a delay, and how does an echo’s delay with its speed give a mass?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32phys63">
+  <h2 class="sthead"><span class="stno">32phys63</span>A Flicker Matched With Its Own Past</h2>
+  <p data-pid="d66a92">Sarah focuses a laser to a spot a quarter of a micrometre wide in a weak dye solution. Each dye molecule glows while it is in the spot, and wanders in and out. So the glow flickers about its average. She matches the flicker with itself slid by τ: the average of the product of its swings at t and t + τ, over the square of its average. From here on, that is the <i>self-match</i>.</p>
+  <p data-pid="520184">At no slide, the self-match is the spread squared over the average squared. The number of molecules in the spot is a rare count (22stat3), whose spread squared equals its average N, so the self-match starts at 1/N. It falls as the molecules wander out, and a wanderer moves a square distance 4Dt across a flat spot (30n3), so it lasts about the time to cross the spot.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s self-match">
+G(0) = \tfrac{N}{N^2} = \tfrac{1}{N} @@ a rare count (22stat3)
+G(\tau) = \tfrac{1}{N}\,\tfrac{1}{1 + \tau/\tau_D},\ \ \tau_D = \tfrac{w^2}{4D} @@ a flat spot
+G(0) = 0.2:\ N = 5 @@ molecules in the spot
+\htmlClass{new}{\tau_D = 50 \text{ μs}:\ D = \tfrac{(0.25 \times 10^{-6})^2}{4 \times 5 \times 10^{-5}} \approx 3 \times 10^{-10}} @@ square metres a second
+  </pre>
+  <p data-pid="d1899b">Five molecules in a spot of about half a millionth of a millionth of a litre is about 17 billionths of a mole a litre. A dye bound to something larger wanders slower and lasts longer in the self-match, so the self-match tells the free from the bound. The self-match’s transform is the signal’s power at each pace, since a blend’s coefficients are products (32d1).</p>
+  <p data-pid="ad15aa">Self-match technique: <b>the self-match of a flickering glow, the average product of its swings a slide τ apart over its average squared, starts at one over the number of independent glowing things in view, since their count is a rare count, and fades in about the time each takes to leave; for wanderers crossing a spot w wide that time is w²/(4D), so its height gives the number and its fading the spreading rate.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·phys6.3.1</span><span class="ph understand">understand</span>Why does the self-match of a flickering glow start at one over the number of things glowing, and what sets how fast it fades?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32phys64">
+  <h2 class="sthead"><span class="stno">32phys64</span>Two Detectors Click Together a Little Too Often</h2>
+  <p data-pid="f2c944">Randy points two large rough mirrors at one bright white star, each with a fast detector at its focus, and counts how often both click within a short window. Chance alone gives 2τR₁R₂ such pairs (30phys41). With the mirrors side by side he counts a few more than that; as he moves them apart, the extra dies away.</p>
+  <p data-pid="772929">Starlight is the sum of the waves of countless atoms with random lags, so its brightness at an instant rises and falls like 30phys34’s echoes, with a spread as large as its average. Two detectors close together see the same rises and falls and click together more. How far apart they can be and still share them is 21meas136’s band contrast γ: the extra share is |γ|².</p>
+  <pre class="lines" data-k="ember" data-label="this page: the extra pairs">
+\tfrac{\overline{I_1 I_2}}{\bar I_1\,\bar I_2} = 1 + |\gamma(B)|^2 @@ B: the mirrors’ distance apart
+\gamma = 0 \text{ at } B = \tfrac{1.22\,\lambda}{\theta} @@ a round disc (21meas136)
+\text{extra gone at } B = 18 \text{ m},\ \lambda = 440 \text{ nm} @@ 
+\htmlClass{new}{\theta = \tfrac{1.22 \times 4.4 \times 10^{-7}}{18} \approx 3 \times 10^{-8}} @@ radian: 6 thousandths of a second of arc
+  </pre>
+  <p data-pid="43212e">The window only has to match the two paths to the detectors’ timing, a few nanoseconds, a metre or so of path, not to a wavelength as 21meas137’s carriage must. The air’s shimmer, which slides a wave by a fraction of a wavelength, does not touch it. The price is that the extra is tiny within each window, so the count runs for many nights. From here on, two detectors read this way are a <i>click-match pair</i>.</p>
+  <p data-pid="fba0c7">Click-match technique: <b>the brightness of light from many random sources swells and fades with a spread as large as its average, so two detectors sharing those swells click together more often than chance, by the share |γ|², where γ is the band contrast two telescopes the same distance apart would see; the distance at which the extra dies away measures the source’s angle, with paths matched only to the timing, not to a wavelength.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·phys6.4.1</span><span class="ph understand">understand</span>Why do two detectors watching light from many random sources click together more often than chance, and how does the distance at which that stops measure the source?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32phys65">
+  <h2 class="sthead"><span class="stno">32phys65</span>Lamp, Laser or One Glowing Speck</h2>
+  <p data-pid="66b96d">Evita counts the clicks of one detector in many short windows, from three sources dimmed to the same average of 4 clicks a window, and works out the spread of the counts. From here on, a source’s <i>spread share</i> is its counts’ spread squared less their average, over their average.</p>
+  <p data-pid="238c08">A steady laser gives clicks that come apart from one another, a rare count (22stat3): spread squared equals average, share 0. A lamp, seen through a pinhole and a narrow colour filter in windows shorter than its matching time, swells and fades as starlight does, with a spread of rate equal to its average, which adds to the rare count’s spread (22stat24). One glowing speck, a single molecule, can give a second click only after it has been lit again, so its clicks come more evenly than chance.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three sources, average 4">
+\text{laser: } s^2 = 4,\ \ Q = 0 @@ rare count
+\text{lamp: } s^2 = 4 + 4^2 = 20,\ \ Q = 4 @@ swelling rate added (22stat24)
+\text{one speck: } s^2 = 3,\ \ Q = -0.25 @@ more even than chance
+\htmlClass{new}{Q = \tfrac{s^2 - \bar n}{\bar n} \ge -1} @@ never below minus one
+  </pre>
+  <p data-pid="5271ad">Two detectors behind a splitter tell the same thing by their pairs at no delay, over chance: about 2 for the lamp, 1 for the laser, and near 0 for one speck, which cannot be in two places at once.</p>
+  <p data-pid="4bab33">Spread-share technique: <b>count clicks in short windows and compare the spread squared with the average: equal, as for a steady laser, means clicks that come apart from one another; above, as for a lamp read faster than its matching time, means a swelling rate whose spread adds; below means a source that cannot give two at once, such as one glowing molecule; two detectors’ pairs at no delay, over chance, read about two, one and nothing for the three.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·phys6.5.1</span><span class="ph understand">understand</span>How does comparing the spread of click counts with their average tell a lamp, a laser and a single glowing source apart?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32phys66">
+  <h2 class="sthead"><span class="stno">32phys66</span>Moves to Watch Out For</h2>
+  <p data-pid="5e64cd">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{one product with a sine gives the size}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; one product gives the size times the cosine of the lag; take a second a quarter turn later (32phys61)
+\text{average twice as long, noise halves}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; noise falls as one over the square root: four times as long halves it (32phys61)
+R = c\tau \text{ read from the first wiggle that lines up}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the delay is the slide at which the whole match curve peaks (32phys62)
+\text{a high self-match, so many molecules}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; it starts at one over the number: a high start means few (32phys63)
+\text{extra pairs need paths matched to a wavelength}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only to the detectors’ timing; that is the point of the click-match pair (32phys64)
+\text{spread squared below the average: a counting fault}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a source that cannot give two at once counts more evenly than chance (32phys65)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·phys6.6.1</span><span class="ph understand">understand</span>Which move above reads a high starting value of a flicker’s self-match the wrong way round, and why does a high start mean the opposite?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">32·phys6.7.1</span><span class="tagq">do</span>Choose a pace for a weak signal, a nearby pace for a stronger unwanted one and an averaging time, and find how much the pace-picker cuts the unwanted one against the wanted one.</div>
+  <div class="chq"><span class="chid">32·phys6.7.2</span><span class="tagq">make</span>Make up two records, one an echo of the other at a delay you choose, with noise added, and show that the match curve peaks at your delay.</div>
+  <div class="chq"><span class="chid">32·phys6.7.3</span><span class="tagq">converse</span>Light from a source that cannot give two at once counts more evenly than chance. Decide whether counts more even than chance prove a single source, and give a reason.</div>
+  <div class="chq"><span class="chid">32·phys6.7.4</span><span class="tagq">edge</span>Say what happens to the self-match of a flickering glow as the number of things glowing in view grows very large, and what limits how many it can count.</div>
+  <div class="chq"><span class="chid">32·phys6.7.5</span><span class="tagq">open</span>An echo’s delay and speed weigh a mass up to a shape factor. Say what could make the factor differ from one object to the next, and how you would test it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r32phys5.html">← 32·phys5 · how do two beams measure a length or a turn?</a><a href="r32phys7.html">32·phys7 · how short can a flash of light be? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="f1db8e">The pace-picker is a <b>lock-in amplifier</b> or <b>phase-sensitive detector</b>, the slotted wheel an <b>optical chopper</b>, the sine from it the <b>reference</b>, X and Y the <b>in-phase</b> and <b>quadrature</b> outputs, and the averaging a <b>low-pass filter</b> with its <b>time constant</b>; adding repeated sweeps is <b>signal averaging</b>, and the √N gain the gain in <b>signal-to-noise ratio</b>. The match curve is the <b>cross-correlation</b>, and its use on a galaxy’s middle <b>reverberation mapping</b> of an <b>active galactic nucleus</b>: the hot middle’s glow is the <b>continuum</b>, the gas the <b>broad-line region</b>, f the <b>virial factor</b>, and M = fRv²/G the <b>virial mass</b> of a <b>supermassive black hole</b>. The self-match is the <b>autocorrelation</b> (here normalised), and its use on a lit spot <b>fluorescence correlation spectroscopy</b> (FCS); τ_D is the <b>diffusion time</b>, D the <b>diffusion coefficient</b>, and the spot the <b>confocal volume</b>. The self-match’s transform being the power at each pace is the <b>Wiener-Khinchin</b> rule. The click-match pair is an <b>intensity interferometer</b>, the extra pairs the <b>Hanbury Brown and Twiss effect</b> or <b>photon bunching</b>, the ratio of averages the <b>second-order coherence</b> g⁽²⁾, and γ the <b>degree of first-order coherence</b>. Counting clicks is <b>photon counting</b>, the spread share the <b>Mandel Q parameter</b>, counts spread like a rare count <b>Poissonian</b>, wider <b>super-Poissonian</b>, narrower <b>sub-Poissonian</b>, and the dip at no delay <b>photon antibunching</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="2dea54">Robert Dicke is usually credited with the lock-in amplifier in the 1940s, and the first commercial ones were sold in the early 1960s. Roger Blandford and Christopher McKee set out reverberation mapping in 1982. Douglas Magde, Elliot Elson and Watt Webb measured the first self-match of a glowing solution in 1972. Robert Hanbury Brown and Richard Twiss showed the extra pairs and measured a bright star with them in 1956, and later built a large intensity interferometer at Narrabri in Australia. Roy Glauber gave the theory of the coherence of light in 1963 and shared the Nobel Prize in Physics in 2005. Jeff Kimble, Mario Dagenais and Leonard Mandel saw antibunching from single atoms in 1977, and Mandel defined his Q in 1979.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

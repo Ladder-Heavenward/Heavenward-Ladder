@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>31·elec · How Do You Pull a Pattern Out of Noisy Records?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r31econ6.html">← 31·econ6 how much risk is in a share, and is it paid for?</a><a href="r31eng.html">next: 31·eng how does a computer solve a structure or circuit? →</a></p>
+  <div class="tags"><span class="tag vcls">signals and control</span><span class="tag elec">31·elec · electrical engineering</span></div>
+  <h1>How Do You Pull a Pattern Out of Noisy Records?</h1>
+  <p data-pid="725295">How do you pull a pattern out of noisy records? 30elec6 found a faint return by adding looks, so that the signal grows as their number and the noise only as its square root. Rung 31 says why that works and how far it goes: a record is a vector, the total of one record times another is a product (31a1), and a pattern known in advance is found by reading the record against it. This page averages repeats lined up on a trigger, reads a small swing by multiplying it by its own reference, finds a leak by sliding one record along another, adds a radio signal’s echoes each by its strength, and fits a model of a heater to its records by least squares.</p>
+  <p class="gesture" data-pid="be113d">Noise has no favourite direction; a pattern has one. So read the record along the pattern: multiply by a reference and add up. What lies along the reference adds every time; what does not averages toward zero, its width falling as one over the root of the number of independent pieces read. When the pattern’s place is unknown, slide the reference and keep the place where the product is largest; when the pattern is unknown, fit it as a shadow on the records.</p>
+</header>
+
+<section class="class step" data-step="31elec1">
+  <h2 class="sthead"><span class="stno">31elec1</span>Averaging Repeats Lined Up on a Trigger</h2>
+  <p data-pid="0ce6de">Randy taps a steel beam with a hammer once a second, and a sensor at the far end records the ring. The ring is 2 mV high, but the sensor’s noise has a width of 20 mV, so no single record shows it. Every record starts at the tap, so the ring sits at the same place in every record, while the noise is new each time.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 400 taps, averaged place by place">
+r_k(t) = s(t) + n_k(t) @@ record k: ring plus noise
+\bar r(t) = s(t) + \tfrac{1}{N}\textstyle\sum_k n_k(t) @@ the ring is kept whole
+\text{noise width } 20/\sqrt{400} = 1 \text{ mV} @@ the sample average (30q1)
+\htmlClass{new}{\text{ring: } 0.1 \text{ widths} \to 2 \text{ widths}} @@ a gain of √400 = 20
+  </pre>
+  <p data-pid="611afd">From here on, a <i>trigger</i> is the moment, known without noise, that starts each repeat. Averaging place by place is 30elec6’s adding of looks with the path known in advance: the trigger tells where the signal is. Five widths for a sure reading would take (5 × 20/2)² = 2,500 taps.</p>
+  <p data-pid="4bc694">Three things spoil it. If the trigger wanders, the repeats do not line up, and the ring is smeared as well as the noise thinned. If the noise repeats with the trigger, such as a hum that always starts at the same point of its swing, it is averaged as faithfully as the signal. And if the signal changes from tap to tap, the average is the average signal, not any one of them.</p>
+  <p data-pid="75b92a">Trigger-average technique: <b>average N records place by place, each lined up on a trigger that starts the repeat; a signal that is the same in every record is kept whole, while noise independent from record to record has its width divided by √N, so the signal-to-noise ratio in widths grows as √N; it fails when the trigger wanders, when some noise is locked to the trigger, or when the signal itself changes.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·elec.1.1</span><span class="ph understand">understand</span>Why does averaging records lined up on a trigger keep the signal whole while thinning the noise, and which three faults stop it from working?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31elec2">
+  <h2 class="sthead"><span class="stno">31elec2</span>Multiplying by the Reference, Then Averaging</h2>
+  <p data-pid="1e15dd">Evita measures the stretch of a strain gauge on a bridge of four resistors. She drives the bridge with a swing of 1 kHz, so the stretch shows as a 1 kHz swing at the output, a few microvolts high, under the amplifier’s hiss, a slow drift and a hum from the mains. She knows the pace of her own drive exactly, but not the delay the leads add, so the output may be turned by an unknown angle φ.</p>
+  <p data-pid="9e3ce9">Multiply the output by the drive, cos ωt, and average over many whole periods. By 26k1’s product formula the product is a steady part and a part at twice the pace, and the second averages to zero. A second product with sin ωt, the drive a quarter turn on, gives the other half of the turned swing.</p>
+  <pre class="lines" data-k="ember" data-label="any swing A cos(ωt + φ), read against its reference">
+A\cos(\omega t + \varphi)\cos\omega t @@ 
+= \tfrac{A}{2}\big(\cos\varphi + \cos(2\omega t + \varphi)\big) @@ product to sum (26k1)
+X = \text{average} = \tfrac{A}{2}\cos\varphi @@ whole periods
+Y = -\tfrac{A}{2}\sin\varphi @@ against sin ωt
+\htmlClass{new}{A = 2\sqrt{X^2 + Y^2},\ \tan\varphi = -Y/X} @@ 
+  </pre>
+  <p data-pid="d93352">Averaging over whole periods is 31a1’s product of functions, and cos ωt stands at right angles to the drift, to the mains hum and to every swing at another whole-number pace over the common period. So they all average away, and the noise’s width falls as one over the root of the number of independent stretches averaged, as in 30q1. Evita’s readings: X = 1.2 µV and Y = −0.9 µV.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the gauge’s swing">
+\sqrt{1.2^2 + 0.9^2} = 1.5\ \mu\text{V} @@ 
+A = 2 \times 1.5 = 3\ \mu\text{V} @@ 
+\htmlClass{new}{\tan\varphi = 0.9/1.2 = 0.75,\ \varphi \approx 37^\circ} @@ the leads’ delay
+  </pre>
+  <p data-pid="58ed15">From here on, a <i>reference</i> is a swing at the signal’s own pace, known without noise. Reference technique: <b>to read a small swing of known pace, multiply the record by the reference and by the reference a quarter turn on, and average each over many whole periods; the two averages are (A/2) cos φ and −(A/2) sin φ, giving the swing’s height and angle, while drift, hum and swings at other paces stand at right angles to the reference and average away, and the noise’s width falls as one over the root of the averaging time.</b> How narrow a band of paces this lets through is carried by rung 32’s sums of turnings.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·elec.2.1</span><span class="ph understand">understand</span>Why does multiplying a record by a reference swing and averaging pick out the part at the reference’s pace, and why is a second reference a quarter turn on needed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31elec3">
+  <h2 class="sthead"><span class="stno">31elec3</span>Sliding One Record Against Another</h2>
+  <p data-pid="50553c">Water hisses as it escapes from a crack in a buried main. Mike clamps one sensor on a valve at each end of a 100 m stretch and records both for a minute. The hiss reaches the nearer sensor first, and the other one later, but in both records it is buried in traffic and pump noise.</p>
+  <p data-pid="9ace36">Slide one record along the other, and at each shift s add up the products of the places that now line up. Where the shift equals the delay between the two arrivals, the hiss in one lines up with the hiss in the other and every product adds; at other shifts the products cancel. A short pattern shows it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a pattern 1, 3, 1 arriving two places later">
+a = (0, 1, 3, 1, 0, 0, 0) @@ near sensor
+b = (0, 0, 0, 1, 3, 1, 0) @@ far sensor
+c(s) = \textstyle\sum_k a_k\, b_{k+s} @@ the sliding sum
+\htmlClass{new}{c(0), \ldots, c(3) = 1,\ 6,\ 11,\ 6} @@ largest at s = 2
+  </pre>
+  <p data-pid="b04373">Divided by the sizes of the two records, c(s) is a cosine (31n1), and by the product bound (31a3) it reaches 1 only where one shifted record is a multiple of the other. From here on, the <i>sliding sum</i> of two records is c(s), and the <i>delay of best match</i> is the shift τ where it is largest. A leak d from the nearer sensor, with sound speed v in the pipe and L between sensors, gives τ = (L − d)/v − d/v.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the peak at 25 ms, sound at 1,200 m/s">
+\tau = \tfrac{L - 2d}{v} \iff d = \tfrac{L - v\tau}{2} @@ the delay, solved
+v\tau = 1200 \times 0.025 = 30 \text{ m} @@ 
+\htmlClass{new}{d = (100 - 30)/2 = 35 \text{ m}} @@ from the nearer sensor
+  </pre>
+  <p data-pid="49910a">Sliding-sum technique: <b>to find the delay between two records of one unknown sound, add up the products of the records at each shift; the sum is largest where the shifted records match best, and divided by their sizes it is a cosine that reaches 1 only at a perfect match; on a pipe between two sensors L apart, a peak at delay τ puts the leak (L − vτ)/2 from the nearer sensor, so the place is only as good as the sound speed and the length along the pipe.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·elec.3.1</span><span class="ph understand">understand</span>How does sliding one record along another find the delay between them, and what else must be known to turn that delay into a place on a pipe?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31elec4">
+  <h2 class="sthead"><span class="stno">31elec4</span>Adding the Echoes, Each by Its Strength</h2>
+  <p data-pid="1e39c5">Sarah’s phone receives one radio signal by three paths: straight from the mast and as two echoes off buildings, each later and weaker. Each bit is sent as a long code of +1 and −1 chips. From here on, a <i>chip code</i> is such a list whose product with itself shifted by a chip or more is small. Sliding the code along the received sum, as in 31elec3, gives a peak for each path, at its own delay; each place the receiver reads at is a <i>finger</i>.</p>
+  <p data-pid="524ed3">Finger k gives the bit times the path’s strength a_k, plus its own noise of width σ, independent of the other fingers’ noise. Add the fingers with weights w_k. The signal is a dot product of w with a; the noise’s mean square is σ² times the squared size of w (30g3). The product bound (31a3) says which weights are best.</p>
+  <pre class="lines" data-k="ember" data-label="any weights w for fingers of strength a">
+\text{signal } w \cdot a,\ \ \text{noise}^2\ \sigma^2|w|^2 @@ spreads add (30g3)
+\frac{(w \cdot a)^2}{\sigma^2 |w|^2} \le \frac{|a|^2}{\sigma^2} @@ product bound (31a3)
+\htmlClass{new}{\text{equal when } w = \text{a multiple of } a} @@ weight each by its strength
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: strengths 1, 0.6, 0.3 in widths of noise">
+\text{best path alone: } 1 @@ signal-to-noise power
+\text{equal weights: } 1.9^2/3 \approx 1.20 @@ 
+\htmlClass{new}{\text{weights } a:\ 1 + 0.36 + 0.09 = 1.45} @@ the fingers’ ratios add
+  </pre>
+  <p data-pid="20e2a0">The strengths are measured on a known code sent alongside, and when a path turns the signal by an angle, its finger is weighted by the conjugate of its turned strength (31a2), which lines every path up before the sum. Strength technique: <b>read the signal at each echo’s delay by sliding a chip code along it, weight each finger by its strength and add; by the product bound no other weights do better, and the signal-to-noise ratio of the sum is the sum of the fingers’ ratios, so every echo adds to the signal instead of blurring it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·elec.4.1</span><span class="ph understand">understand</span>Why does weighting each echo by its own strength give the best combined signal, and what does the product bound say the combined signal-to-noise ratio is?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31elec5">
+  <h2 class="sthead"><span class="stno">31elec5</span>A Model Fitted From Records</h2>
+  <p data-pid="75b041">Terry wants a model of his small kiln to tune its controller. Each minute he logs u, the share of the minute the heater was on, and y, the kiln’s temperature above the room. He guesses that each minute keeps a share a of the heat and adds b times the heater’s share, as in 29elec7’s stepped systems, and fits a and b to his log.</p>
+  <pre class="lines" data-k="ember" data-label="this page: five minutes of log">
+y_k \approx a\,y_{k-1} + b\,u_{k-1} @@ the model
+y: 0,\ 10.2,\ 17.9,\ 24.5,\ 19.4,\ 15.7 @@ degrees above the room
+u: 1,\ 1,\ 1,\ 0,\ 0 @@ heater share
+\text{columns: } (y_{k-1}),\ (u_{k-1});\ \text{target } (y_k) @@ one row per minute
+  </pre>
+  <p data-pid="458a69">The best a and b make the column of targets’ shadow on the two columns (31b4), so they solve the grid samenesses of 31b3, built from dot products of the columns as in 31m2.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the fit">
+\begin{pmatrix} 1401.06 & 28.1 \\ 28.1 & 3 \end{pmatrix}\!\begin{pmatrix} a \\ b\end{pmatrix} = \begin{pmatrix} 1401.01 \\ 52.6 \end{pmatrix} @@ XᵀX c = Xᵀy (31m2)
+a \approx 0.80,\ \ b \approx 10.1 @@ elimination (27l)
+\text{misses: } 0.14,\ -0.30,\ 0.15,\ -0.16,\ 0.21 @@ small, signs mixed
+\htmlClass{new}{\text{heater on: settles at } \tfrac{b}{1 - a} \approx 50^\circ} @@ the rest of y = ay + b
+  </pre>
+  <p data-pid="c28729">The fit needs the input to stir the kiln: had the heater stayed on all along, the two columns would lean nearly together and the grid would barely undo (27l3). And the plain fit trusts the misses to be independent from minute to minute; if they carry a lingering pattern, the past temperature used as a column holds part of the same noise, and a and b come out leaning. So check the misses for leftover pattern, by sliding them against themselves (31elec3).</p>
+  <p data-pid="81f411">Record-fit technique: <b>to model a system from its records, choose a stepped model in which the output is a sum of multiples of its past outputs and past inputs, make those pasts the columns and the present outputs the target, and fit the multiples as a shadow by solving XᵀXc = Xᵀy; the input must change enough that the columns stand apart, and the fit is trusted only when its misses show no leftover pattern.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·elec.5.1</span><span class="ph understand">understand</span>How is a stepped model of a system fitted to its records by least squares, and what must be true of the input and of the misses for the fit to be trusted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31elec6">
+  <h2 class="sthead"><span class="stno">31elec6</span>Moves to Watch Out For</h2>
+  <p data-pid="3244cf">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{average } N \text{ records: noise} \div N\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; independent noise’s width falls as √N, not N; the mean square falls as N (31elec1)
+\text{average without a trigger}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; records that are not lined up smear the signal as well as the noise (31elec1)
+\text{one reference, cos only}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; an unknown angle can hide the swing in the quarter-turn part; read against both (31elec2)
+\text{the peak shift is the leak’s distance}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the delay gives the leak through (L − vτ)/2, and needs the sound speed (31elec3)
+\text{add the fingers with equal weights}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; weak fingers add more noise than signal; weight each by its strength (31elec4)
+\text{small misses, so the model is right}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; misses with a lingering pattern lean the fit; check them for leftover pattern (31elec5)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·elec.6.1</span><span class="ph understand">understand</span>Which move above divides the noise by the number of records averaged, and by what should it be divided instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">31·elec.7.1</span><span class="tagq">do</span>Say how the number of repeats needed grows as the signal you seek shrinks against the noise’s width, and what must hold of the trigger.</div>
+  <div class="chq"><span class="chid">31·elec.7.2</span><span class="tagq">make</span>Make a short pattern of your own, delay it in a second record, and find the delay by the sliding sum.</div>
+  <div class="chq"><span class="chid">31·elec.7.3</span><span class="tagq">converse</span>Weights in proportion to the strengths give the best combined ratio. Must every best set of weights be in proportion to the strengths? Use the condition for equality in the product bound.</div>
+  <div class="chq"><span class="chid">31·elec.7.4</span><span class="tagq">edge</span>What does reading against a reference give when the signal’s pace drifts slightly from the reference’s, and how does a longer average make it worse?</div>
+  <div class="chq"><span class="chid">31·elec.7.5</span><span class="tagq">open</span>How should an input be chosen to fit a stepped model as well as possible in a fixed time, when the input may not swing beyond set limits? Say what you would compare, and how far a rule can settle it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r31econ6.html">← 31·econ6 · how much risk is in a share, and is it paid for?</a><a href="r31eng.html">31·eng · how does a computer solve a structure or circuit? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="7f41d8">Averaging on a trigger is <b>signal averaging</b>, also <b>coherent</b>, <b>synchronous</b> or <b>ensemble averaging</b>; the √N gain is the usual statement of its <b>signal-to-noise improvement</b>, and a wandering trigger is <b>jitter</b>. Reading against a reference is <b>phase-sensitive detection</b>, done by a <b>lock-in amplifier</b>; the two averages are the <b>in-phase</b> (X) and <b>quadrature</b> (Y) outputs, giving the <b>magnitude</b> R and <b>phase</b> θ. The sliding sum is the <b>cross-correlation</b>, and finding a delay from its peak is <b>time delay estimation</b> or <b>time difference of arrival</b>; the instrument for pipes is the <b>leak noise correlator</b>. A chip code is a <b>spreading code</b> or <b>pseudo-noise sequence</b>, sending with it is <b>direct-sequence spread spectrum</b>, the paths are <b>multipath</b>, the receiver with fingers is the <b>rake receiver</b>, and weighting each finger by its strength is <b>maximal-ratio combining</b>; the code sent alongside is the <b>pilot</b>. Fitting a model to records is <b>system identification</b>; the model of footing 5 is an <b>ARX model</b> (autoregressive with exogenous input), the fit is <b>least squares</b> on the <b>equation error</b>, an input that stirs enough is <b>persistently exciting</b>, and the lean from lingering noise is <b>bias</b>, checked by testing the <b>residuals</b> for <b>whiteness</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="dfa759">Robert Dicke is credited with the lock-in amplifier, from his work on radio receivers in the 1940s; he was among the founders of a company that sold lock-in amplifiers from the early 1960s. Leonard Kahn proposed weighting each received copy by its strength in 1954, and D. G. Brennan compared the ways of combining copies in 1959. Robert Price and Paul Green described the rake receiver in 1958; it became central to mobile phones sent with chip codes in the 1990s. Leak noise correlators came into use on water mains in the 1970s. Lotfi Zadeh gave system identification its name in 1956; Karl Johan Åström and Torsten Bohlin fitted stepped models with noise in 1965, and Lennart Ljung’s book of 1987 set the field out.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>31·math5 · How Fast Can Polynomials Catch a Function?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r31math4.html">← 31·math4 how do you draw a smooth curve through points?</a><a href="r31math6.html">next: 31·math6 what goes wrong in infinitely many directions? →</a></p>
+  <div class="tags"><span class="tag vcls">analysis and calculus</span><span class="tag math">31·math5 · mathematics</span></div>
+  <h1>How Fast Can Polynomials Catch a Function?</h1>
+  <p data-pid="3edaa7">How fast can polynomials catch a function? 31l2 proved that polynomials come within any ε of a continuous function at every input at once, but its coin averages close in on a corner only like one over the square root of the degree. This page finds the true rate: it is set by how much the function can wobble across a small width, and each extra slope buys another power of the degree. It then asks which lists of powers are enough to come near everything, sums a family of 31o3’s straightened polynomials in closed form to find the weights of 23l3’s best points, and carries the same interlacing of zeros over to rate statements of the second order.</p>
+  <p class="gesture" data-pid="b17652">Measure a function by its wobble across a width, and smooth it by averaging against a narrow bump that is itself a polynomial: the miss is the wobble at a width of one over the degree. For orthogonal families, let the three-term recipe telescope; for zeros, watch the cross of two solutions, which cannot change sign.</p>
+</header>
+
+<section class="class step" data-step="31math51">
+  <h2 class="sthead"><span class="stno">31math51</span>The Wobble Sets the Rate</h2>
+  <p data-pid="25ee13">Terry stores a heater’s response on a cheap chip as a polynomial. The response is 0 below a set warmth and rises straight above it, so its graph has a corner, like |x| on [−1, 1]. 31l2’s coin averages miss |x − ½| at its corner by about 1/√n. Can a polynomial of degree n do better?</p>
+  <p data-pid="515269">From here on, the <i>wobble</i> of f at width δ, ω(f, δ), is the largest |f(s) − f(t)| over inputs with |s − t| ≤ δ; 15f says it heads to 0 with δ for a continuous f on a closed interval. Splitting a gap into steps of δ gives ω(f, λδ) ≤ (1 + λ) ω(f, δ). Write Eₙ(f) for the greatest lower bound of ‖f − p‖∞ over polynomials p of degree at most n.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a narrow bump that is a polynomial">
+J(t) = c\,\Big(\tfrac{\sin(mt/2)}{\sin(t/2)}\Big)^{4},\ \ \textstyle\int_{-\pi}^{\pi} J = 1 @@ a sum of cos kt, k ≤ 2m − 2
+\tfrac{\sin(mt/2)}{\sin(t/2)} \ge \tfrac{2m}{\pi} \text{ for } |t| \le \tfrac{\pi}{m} @@ sin u ≥ 2u/π and sin u ≤ u
+\text{so } c \le \tfrac{\pi^3}{32m^3},\ \ J(t) \le c\min\big(m^4, \tfrac{\pi^4}{t^4}\big) @@ sin(t/2) ≥ t/π on [0, π]
+\htmlClass{new}{\textstyle\int |t|\,J(t)\,dt \le 2c\,\pi^2m^2 \le \tfrac{\pi^5}{16m}} @@ the bump is narrow
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: averaging against the bump">
+|(f * J)(x) - f(x)| \le \textstyle\int |f(x - t) - f(x)|\,J(t)\,dt @@ J adds to 1
+\le \omega(f, \tfrac1m) \textstyle\int (1 + m|t|)\,J(t)\,dt @@ λ = m|t|
+\htmlClass{new}{\le \big(1 + \tfrac{\pi^5}{16}\big)\,\omega(f, \tfrac1m) \approx 20\,\omega(f, \tfrac1m)} @@ 
+  </pre>
+  <p data-pid="41a065">For f on [−1, 1], average g(θ) = f(cos θ), which repeats every 2π and is even. Then g ∗ J is a sum of cos kθ, which is a polynomial in x = cos θ (31o3), and |cos a − cos b| ≤ |a − b| (14c) makes ω(g, δ) ≤ ω(f, δ). For |x| the wobble at width δ is δ, so Eₙ is at most a fixed number over n: far better than 1/√n.</p>
+  <p data-pid="a33838">Wobble-rate technique: <b>for every continuous f on a closed interval, Eₙ(f) ≤ C ω(f, 1/n) with one number C for all f and n; the polynomial is found by averaging f(cos θ) against a narrow bump that is itself a sum of cosines.</b> For a corner this is the right rate: |x| cannot be caught faster than a fixed number over n.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·math5.1.1</span><span class="ph understand">understand</span>What is the wobble of a function, and how does averaging against a narrow bump turn a small wobble into a close polynomial?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31math52">
+  <h2 class="sthead"><span class="stno">31math52</span>Each Slope Buys a Power</h2>
+  <p data-pid="786c85">Joy’s calculator stores sine on a short interval as one polynomial. Sine has every slope, each at most 1 in size. Footing 1 alone gives a miss like 1/n, as for a corner. Smoothness should pay more.</p>
+  <p data-pid="d45743">Catch the slope first. Let q, of degree n − 1, miss f′ by at most E, and let Q be the area function of q (16a) with Q at the left end equal to f there. Then g = f − Q has slope at most E in size, so by 14c its wobble at width δ is at most Eδ, and footing 1 catches g to within CE/n by some polynomial R. Then Q + R has degree n.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one slope, one more power">
+|g\,\prime| = |f\,\prime - q| \le E \Rightarrow \omega(g, \delta) \le E\delta @@ slope bound (14c)
+\|f - (Q + R)\|_\infty = \|g - R\|_\infty \le \tfrac{CE}{n} @@ footing 1
+E_n(f) \le \tfrac{C}{n}\,E_{n-1}(f\,\prime) @@ E as near its lower bound as wished
+\htmlClass{new}{E_n(f) \le \tfrac{C_k\,\|f^{(k)}\|_\infty}{n^k}} @@ k times, for n ≥ k
+  </pre>
+  <p data-pid="2016f7">Slope-power technique: <b>if f has k continuous slopes on a closed interval, then Eₙ(f) ≤ Cₖ ‖f⁽ᵏ⁾‖∞ / nᵏ for n ≥ k, and more finely Eₙ(f) ≤ Cₖ ω(f⁽ᵏ⁾, 1/n) / nᵏ; each slope bought gives one more power of 1/n.</b> For sine the miss falls faster than every power of 1/n. The numbers Cₖ grow with k, so this says how fast, not how small for a given n.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·math5.2.1</span><span class="ph understand">understand</span>Why does catching the slope of a function first give one more power of the degree in the miss?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31math53">
+  <h2 class="sthead"><span class="stno">31math53</span>Which Powers Are Enough</h2>
+  <p data-pid="364841">Evita’s fitting program on [0, 1] lets her use 1 and powers xᵝ for β from a chosen list only. Even powers are enough: with t = x², sums of 1, x², x⁴, … are the polynomials in t, and 31l2 applies. Are the square powers x, x⁴, x⁹, … enough? From here on, a list of powers is <i>enough</i> when 1 and its powers come within any ε of every continuous function on [0, 1] at every input at once.</p>
+  <pre class="lines" data-k="ember" data-label="this page: distance from xᵐ in the area size">
+\langle x^a, x^b \rangle = \textstyle\int_0^1 x^{a+b}\,dx = \tfrac{1}{a + b + 1} @@ the grid of 31b3
+d = \tfrac{1}{\sqrt{2m + 1}}\,\textstyle\prod_k \tfrac{|m - \lambda_k|}{m + \lambda_k + 1} @@ its determinants, held in trust
+m = 1,\ \lambda_1 = 2:\ d = \tfrac{1}{4\sqrt3} @@ check: 31b1 gives ∫(x − ⁵⁄₄x²)² = ¹⁄₄₈
+\htmlClass{new}{\ln \textstyle\prod \approx -(2m + 1)\sum_k \tfrac{1}{\lambda_k}} @@ for large λₖ (17, 22e)
+  </pre>
+  <p data-pid="70021e">If Σ 1/λₖ is endless, the product heads to 0 and every xᵐ is near in the area size. Near at every input follows: xᵐ is m times the area of tᵐ⁻¹ from 0 to x, and |∫₀ˣ g| ≤ ‖g‖₂ (31g2), so catching tᵐ⁻¹ by powers t^(λₖ − 1) catches xᵐ by powers x^(λₖ); then 31l2 does the rest. If Σ 1/λₖ is finite, the product stays above 0 for every m off the list, and ‖·‖₂ ≤ ‖·‖∞ on [0, 1] (31g2), so xᵐ is never near at every input.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four lists">
+2, 4, 6, \ldots:\ \textstyle\sum \tfrac{1}{2k} \text{ endless} @@ enough, as t = x² showed
+\text{the primes}:\ \textstyle\sum \tfrac1p \text{ endless} @@ enough (not proved here)
+1, 4, 9, \ldots:\ \textstyle\sum \tfrac{1}{k^2} \text{ finite} @@ not enough
+\htmlClass{new}{1, 2, 4, 8, \ldots:\ \text{finite, not enough}} @@ 22e’s geometric sum
+  </pre>
+  <p data-pid="a36934">Enough-powers technique: <b>for different positive powers λ₁ < λ₂ < ⋯ climbing without end, 1 and the powers x^(λₖ) come within any ε of every continuous function on [0, 1] at every input at once exactly when Σ 1/λₖ is endless.</b> A list may skip endlessly many whole numbers and still be enough, if what it keeps thins out slowly.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·math5.3.1</span><span class="ph understand">understand</span>What decides whether a list of powers comes near every continuous function, and why does it matter how quickly the powers thin out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31math54">
+  <h2 class="sthead"><span class="stno">31math54</span>A Family Summed in Closed Form, and the Weights of the Best Points</h2>
+  <p data-pid="6f4b70">Mike’s program integrates with 23l3’s best points: two points at ±1/√3 with weight 1, or three at 0 and ±√(3/5) with weights 8/9 and 5/9. Where do the points and weights come from? Take the family p₀, p₁, … of a weight w (31o3), each with leading number 1, and hₖ = ⟨pₖ, pₖ⟩.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the three-term recipe, telescoped">
+\gamma_k h_{k-1} = \langle p_k, xp_{k-1} \rangle = h_k @@ 31o3; xpₖ₋₁ = pₖ + lower
+D_k = \tfrac{p_{k+1}(x)p_k(y) - p_k(x)p_{k+1}(y)}{h_k} @@ 
+(x - y)\tfrac{p_k(x)p_k(y)}{h_k} = D_k - D_{k-1} @@ recipe at x times pₖ(y), less x and y swapped
+\htmlClass{new}{\textstyle\sum_{k < n} \tfrac{p_k(x)p_k(y)}{h_k} = \tfrac{D_{n-1}}{x - y}} @@ the sum telescopes
+  </pre>
+  <p data-pid="579aa9">Call the left side Kₙ(x, y). Take the points x₁, …, xₙ to be the roots of pₙ. Any f of degree at most 2n − 1 is qpₙ + r with q and r of degree below n (9g), and ∫ qpₙ w = 0, so a rule through the n points that is exact for r is exact for f. Feed the rule Kₙ(xⱼ, x)²: its total is Kₙ(xⱼ, xⱼ), and at every other root the closed form is 0, since pₙ is 0 at both.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the weights, checked for weight 1">
+\lambda_j = \tfrac{1}{K_n(x_j, x_j)} > 0 @@ the rule on Kₙ(xⱼ, x)²
+p_0 = 1,\ p_1 = x,\ p_2 = x^2 - \tfrac13;\ \ h = 2,\ \tfrac23,\ \tfrac{8}{45} @@ 
+x = \pm\tfrac{1}{\sqrt3}:\ \ K_2 = \tfrac12 + \tfrac{1/3}{2/3} = 1 @@ weight 1
+\htmlClass{new}{x = 0:\ K_3 = \tfrac12 + \tfrac{1/9}{8/45} = \tfrac98} @@ weight ⁸⁄₉
+  </pre>
+  <p data-pid="e9aefe">Family-sum technique: <b>for the family of a weight, Σ over k below n of pₖ(x)pₖ(y)/hₖ equals (pₙ(x)pₙ₋₁(y) − pₙ₋₁(x)pₙ(y)) / (hₙ₋₁(x − y)); the best n points are the roots of pₙ, the rule on them is exact up to degree 2n − 1, and each weight is one over the sum at its root, so every weight is above 0.</b> Letting y head to x gives pₙ′pₙ₋₁ − pₙ₋₁′pₙ > 0, so between two neighbouring roots of pₙ, where pₙ′ changes sign, pₙ₋₁ changes sign too: the roots of neighbouring members interlace.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·math5.4.1</span><span class="ph understand">understand</span>How does the three-term recipe make the sum of a family’s products collapse, and how does that sum give the weights of the best points?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31math55">
+  <h2 class="sthead"><span class="stno">31math55</span>Where Solutions Cross Zero</h2>
+  <p data-pid="edc079">Sarah plucks a string thicker at one end than the other and watches it ring at one pitch. Its shape obeys y″ + q(x)y = 0, with q larger where the string is heavier, and its still points are the zeros of y. For a constant q = k², 24h’s solutions are sines with zeros π/k apart. What can be said when q changes along the string?</p>
+  <p data-pid="17bf49">Take two solutions of y″ + qy = 0, neither a multiple of the other. Here P = 0 in 24math2’s cross technique, so their cross W = y₁y₂′ − y₁′y₂ is a constant other than 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the zeros take turns">
+y_1(a) = y_1(b) = 0,\ y_1 > 0 \text{ between} @@ neighbouring zeros
+y_1\,\prime(a) > 0 > y_1\,\prime(b) @@ not 0: W ≠ 0
+W = -y_1\,\prime(a)\,y_2(a) = -y_1\,\prime(b)\,y_2(b) @@ W is constant
+\htmlClass{new}{y_2(a),\ y_2(b) \text{ of opposite signs}} @@ a zero between (12a)
+  </pre>
+  <p data-pid="83ba5e">Now compare two strings. Let y₁″ + q₁y₁ = 0 and y₂″ + q₂y₂ = 0 with q₂ ≥ q₁, larger somewhere in (a, b), and a and b neighbouring zeros of y₁. Suppose y₂ has no zero in (a, b); take both above 0 there.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a larger q, more zeros">
+(y_1\,\prime y_2 - y_1 y_2\,\prime)\,\prime = (q_2 - q_1)\,y_1y_2 @@ the y₁′y₂′ terms cancel
+\textstyle\int_a^b \text{right side} > 0 @@ above 0 somewhere, never below
+\htmlClass{new}{\big[y_1\,\prime y_2\big]_a^b = y_1\,\prime(b)y_2(b) - y_1\,\prime(a)y_2(a) \le 0} @@ so y₂ has a zero in (a, b)
+  </pre>
+  <p data-pid="e54574">Zero-turns technique: <b>the zeros of two solutions of y″ + qy = 0 that are not multiples of each other take turns; and if q₂ ≥ q₁, larger somewhere between two neighbouring zeros of a solution of the first, every solution of the second has a zero strictly between them.</b> Comparing with sines: if m² ≤ q ≤ M² on an interval, neighbouring zeros there lie between π/M and π/m apart, so the still points crowd where the string is heavier.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·math5.5.1</span><span class="ph understand">understand</span>Why must the zeros of two independent solutions take turns, and why does a larger coefficient bring the zeros closer together?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31math56">
+  <h2 class="sthead"><span class="stno">31math56</span>Moves to Watch Out For</h2>
+  <p data-pid="d9c82a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{coin averages are the best at a corner}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; they work, at 1/√n; a narrow bump catches a corner at a fixed number over n (31math51)
+\text{every slope gives the same miss}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; each extra slope gives one more power of 1/n (31math52)
+\text{endlessly many powers, so enough}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the squares are endless and not enough: Σ 1/λₖ must be endless (31math53)
+\text{a list must hold every power from some point on}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the even powers skip half and are enough (31math53)
+\text{best-point weights may be below } 0\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each is one over a sum of squares over hₖ, so above 0 (31math54)
+\text{a larger } q \text{ spreads the zeros}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the reverse: between two zeros of the smaller, the larger has one (31math55)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·math5.6.1</span><span class="ph understand">understand</span>Which move above takes an endless list of powers to be enough, and what test decides it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">31·math5.7.1</span><span class="tagq">do</span>Choose a function with a corner inside an interval, find its wobble at a small width, and say what the wobble-rate technique promises for the miss of the best polynomial of a given degree.</div>
+  <div class="chq"><span class="chid">31·math5.7.2</span><span class="tagq">make</span>Make up the family of a weight up to its third member, find the best points for two points by its roots and the weights by the family sum, and check that the rule is exact for every cubic.</div>
+  <div class="chq"><span class="chid">31·math5.7.3</span><span class="tagq">converse</span>Fast catching follows from smoothness. Turn it round: if the best misses fall like a fixed number over a power of the degree, decide what that says about the slopes of the function, and test it on a function with a corner.</div>
+  <div class="chq"><span class="chid">31·math5.7.4</span><span class="tagq">edge</span>Say what the enough-powers test gives when the powers climb so slowly that their reciprocals add without end, yet the powers crowd near one value, and why the technique asks the powers to climb without end.</div>
+  <div class="chq"><span class="chid">31·math5.7.5</span><span class="tagq">open</span>The wobble-rate technique gives a number C that works for every function. Say how you would look for the smallest such number, and what kind of function would push it up.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r31math4.html">← 31·math4 · how do you draw a smooth curve through points?</a><a href="r31math6.html">31·math6 · what goes wrong in infinitely many directions? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="187e07">The wobble is the <b>modulus of continuity</b>, Eₙ(f) the <b>error of best approximation</b>, and the wobble-rate and slope-power techniques are <b>Jackson’s inequality</b>, the first of the <b>Jackson-type estimates</b>; the bump is the <b>Jackson kernel</b>, a square of the <b>Fejér kernel</b>. The converse direction is <b>Bernstein’s inequality</b> and the <b>inverse results</b> of approximation, and the best rate for |x| is governed by <b>Bernstein’s constant</b>, about 0.28. The enough-powers technique is the <b>Müntz-Szász result</b>; the grid of 1/(a + b + 1) is a <b>Cauchy matrix</b> (here a <b>Hilbert-type</b> Gram matrix), and its determinant the <b>Cauchy determinant</b>. The family sum is the <b>Christoffel-Darboux formula</b>, Kₙ the <b>Christoffel-Darboux kernel</b>, the best-points rule <b>Gaussian quadrature</b>, and its weights the <b>Christoffel numbers</b>. The zero-turns technique is <b>Sturm’s separation result</b> with <b>Sturm’s comparison result</b>, and y″ + qy = 0 is a <b>Sturm-Liouville</b> equation in its simplest form.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="dc3439">Dunham Jackson proved his estimates in his doctoral thesis at Göttingen in 1911, and Sergei Bernstein the converse direction in 1912. Chaim Müntz found the test for powers in 1914 and Otto Szász completed it in 1916. Elwin Christoffel gave the family sum in 1858 and Gaston Darboux in general in 1878; Carl Friedrich Gauss found the best points in 1814. Charles Sturm published the separation and comparison results in 1836. Leonhard Euler showed in 1737 that the reciprocals of the primes add without end.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

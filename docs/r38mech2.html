@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>38·mech2 · When Does Flow in a Duct Choke?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r38logic2.html">← 38·logic2 can a game decide what is true?</a><a href="r38phys2.html">next: 38·phys2 how do you work out the levels of a many-electron atom? →</a></p>
+  <div class="tags"><span class="tag vcls">pumps and fluid machines</span><span class="tag mech">38·mech2 · mechanical engineering</span></div>
+  <h1>When Does Flow in a Duct Choke?</h1>
+  <p data-pid="912f07">When does flow in a duct choke? 38mech found that gas squeezed through a narrowing reaches the speed of sound at the throat and no faster. A straight pipe has no narrowing, and yet gas in it can choke too. This page follows gas along a pipe of fixed width with the wall rubbing it, using 17mech32’s friction, and then with heat added, using 17mech48’s stopped temperature; both drive the gas toward the speed of sound and set the length, or the heat, at which the pipe chokes. Then it puts a pod in a tube, finds the speed at which the air squeezing past it chokes, and asks how low pressure or a compressor in the nose moves that limit.</p>
+  <p class="gesture" data-pid="8a30ea">In a pipe of fixed area, ρv is the same all along. Rub and heat each push the Mach number toward 1, from below or from above, and at 1 the pipe can pass no more. Round a pod, the gap between pod and tube is a throat, and 38mech4’s area ratio says at what Mach number it chokes.</p>
+</header>
+
+<section class="class step" data-step="38mech21">
+  <h2 class="sthead"><span class="stno">38mech21</span>Rubbing Drives the Gas Toward Sound</h2>
+  <p data-pid="ab1d47">Mike runs a compressed-air line across a workshop: a steel pipe 0.1 m wide, with friction factor f = 0.02 (17mech32), and no heat in or out. Air enters at Mach 0.2. The wall rubs the air, so its pressure falls along the pipe; falling pressure thins the air; and since ρv is the same all along, thinner air must move faster.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a pipe of fixed width">
+\rho v = \text{same all along} @@ fixed area (38mech1)
+dp + \rho v\,dv = -f\,\tfrac{dx}{D}\,\tfrac{\rho v^2}{2} @@ the wall’s rub (17mech32)
+c_p T + \tfrac{v^2}{2} = \text{same} @@ no heat in or out (17mech48)
+\htmlClass{new}{\tfrac{dM^2}{M^2} = \tfrac{\gamma M^2\left(1 + \frac{\gamma - 1}{2}M^2\right)}{1 - M^2}\,f\,\tfrac{dx}{D}} @@ the three together, as in 38mech3
+  </pre>
+  <p data-pid="c5ef53">Below Mach 1 the right side is above 0, so M grows along the pipe; above Mach 1 it is below 0, so M falls. Either way the rub drives the gas toward the speed of sound. Integrate from M to 1, a rational function of M² (16d, 16f), and the length to reach Mach 1 comes out.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s pipe, γ = 1.4">
+f\,\tfrac{L^*}{D} = \tfrac{1 - M^2}{\gamma M^2} @@ the rubbing length
+\quad + \tfrac{\gamma + 1}{2\gamma}\ln\tfrac{(\gamma + 1)M^2}{2 + (\gamma - 1)M^2} @@ 
+M = 0.2:\ 14.53;\ \ M = 0.5:\ 1.069 @@ 
+\htmlClass{new}{L^* = 14.53 \times 0.1 / 0.02 \approx 73 \text{ m}} @@ from Mach 0.2 to Mach 1
+  </pre>
+  <p data-pid="19193e">Rubbing-length technique: <b>in a pipe of fixed area with no heat in or out, the wall’s rub drives the Mach number toward 1 from either side, and the length that brings it to 1 is f L*/D from the line above; a pipe longer than L* cannot pass that flow, so the flow drawn in falls until the pipe’s length is the rubbing length of the new inlet Mach number, and the exit runs at Mach 1.</b> Between two Mach numbers, the length is the difference of their two rubbing lengths.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">38·mech2.1.1</span><span class="ph understand">understand</span>Why does rubbing speed up gas that is slower than sound and slow down gas that is faster, and what happens when a pipe is longer than its rubbing length?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="38mech22">
+  <h2 class="sthead"><span class="stno">38mech22</span>Heat Drives It Toward Sound Too</h2>
+  <p data-pid="e49ead">Terry’s drying plant heats air with a burner set in a straight duct. The air enters at Mach 0.2 with a stopped temperature of 300 K (17mech48). The wall’s rub is small beside the burner’s heat, so leave it out. Then ρv and p + ρv² are both the same all along, and heat raises the stopped temperature.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s duct, γ = 1.4">
+\rho v = \text{same},\ \ p + \rho v^2 = \text{same} @@ fixed area, no rub
+\tfrac{T_0}{T_0^*} = \tfrac{(\gamma + 1)M^2\left(2 + (\gamma - 1)M^2\right)}{(1 + \gamma M^2)^2} @@ T₀* at Mach 1
+M = 0.2:\ \tfrac{T_0}{T_0^*} \approx 0.1736 @@ 
+T_0^* \approx 300 / 0.1736 \approx 1730 \text{ K} @@ the most the duct takes
+\htmlClass{new}{q \le c_p (1730 - 300) \approx 1.44 \text{ MJ/kg}} @@ c_p = 1005 J per kg K
+  </pre>
+  <p data-pid="b4acb0">The ratio is largest, 1, at Mach 1 and smaller on either side. Adding heat raises T₀, so it climbs the curve toward its top: gas slower than sound speeds up, and gas faster than sound slows down. Taking heat away does the opposite.</p>
+  <p data-pid="317200">Heat-choke technique: <b>in a pipe of fixed area with no rub, adding heat drives the Mach number toward 1 from either side and taking heat away drives it from 1; the stopped temperature at Mach 1, T₀ at the inlet over the ratio above, caps the heat per kilogram the flow can take, and heating past it chokes the pipe, so the flow drawn in falls.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">38·mech2.2.1</span><span class="ph understand">understand</span>Why does adding heat to gas in a pipe of fixed area drive it toward the speed of sound, and what sets the most heat the flow can take before it chokes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="38mech23">
+  <h2 class="sthead"><span class="stno">38mech23</span>A Pod in a Tube Has a Throat</h2>
+  <p data-pid="ea515a">Sarah designs a passenger pod that runs in a closed tube. Seen from the pod, the tube’s air comes at it at the pod’s speed, across the whole tube, and must squeeze through the gap between pod and wall. That gap is a throat (38mech4). The tube is 4 m² across, the pod 2 m², so the gap is 2 m², half the tube.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s pod, air at 293 K">
+\tfrac{\text{tube}}{\text{gap}} = \tfrac{4}{2} = 2 @@ the area ratio the air must pass
+\tfrac{A}{A^*} = 2 \text{ at } M \approx 0.31 @@ 38mech4’s area ratio, below sound
+\htmlClass{new}{v \approx 0.31 \times 343 \approx 105 \text{ m/s}} @@ the choking speed (37phys1)
+  </pre>
+  <p data-pid="af10bd">Below that speed the air passes. At it, the gap runs at Mach 1, and above it the gap can pass no more: the extra air piles up ahead, the pod pushes a lengthening column of air down the tube, and the drag climbs steeply. The faster the pod, the smaller its share of the tube must be.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>pod’s Mach number</th><th>tube over gap, at most</th><th>pod’s share of the tube, at most</th></tr>
+    <tr><th>0.3</th><td>2.04</td><td>51%</td></tr>
+    <tr><th>0.5</th><td>1.34</td><td>25%</td></tr>
+    <tr><th>0.7</th><td>1.09</td><td>8.6%</td></tr>
+    <tr><th>0.9</th><td>1.009</td><td>0.9%</td></tr>
+  </table></div>
+  <p data-pid="0f1785">Pod-throat technique: <b>a body moving in a tube chokes the air passing it when the tube’s area over the gap’s area reaches 38mech4’s area ratio A/A* at the body’s Mach number; above that speed the gap runs at Mach 1, and the air it cannot pass piles up ahead and is pushed along.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">38·mech2.3.1</span><span class="ph understand">understand</span>Why does the gap round a body in a tube act as a throat, and how does the body’s share of the tube set the speed at which the air chokes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="38mech24">
+  <h2 class="sthead"><span class="stno">38mech24</span>Moving the Limit: Thin Air and a Compressor</h2>
+  <p data-pid="b99c5f">Sarah pumps the tube down to 100 Pa, a thousandth of the air outside. The speed of sound depends on the temperature alone (37phys1), so the choking speed does not move. What moves is the mass of air: the column that piles up, and the power to push it, shrink in step with the density.</p>
+  <p data-pid="54e7d7">To run faster she puts a compressor in the nose. It swallows the air the gap cannot pass and sends it through ducts in the pod to its tail. The gap passes the air arriving over the gap’s area times A/A*; the compressor takes the rest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s compressor at Mach 0.7">
+\rho = \tfrac{p}{RT} = \tfrac{100}{287 \times 293} \approx 0.00119 @@ kg per m³ in the tube
+v \approx 0.7 \times 343 \approx 240 \text{ m/s} @@ 
+4 - 2 \times 1.094 \approx 1.81 \text{ m}^2 @@ the tube’s air the gap cannot pass
+\dot m \approx 0.00119 \times 240 \times 1.81 \approx 0.52 \text{ kg/s} @@ through the compressor
+\htmlClass{new}{\text{at the outside air: about } 523 \text{ kg/s}} @@ a thousand times more
+  </pre>
+  <p data-pid="b8a8a4">Choke-moving technique: <b>the choking speed of a body in a tube is set by the area ratio and the Mach number alone, so lowering the tube’s pressure does not move it but shrinks the air to be pushed in step with the density; a compressor at the nose that carries the air the gap cannot pass, ρv times the tube’s area less the gap’s area times A/A*, lets the body run past it.</b> A larger tube or a slimmer body moves it too. Far past sound, the body drives a shock ahead instead (23aero4).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">38·mech2.4.1</span><span class="ph understand">understand</span>Why does lowering the pressure in a tube leave the choking speed where it was, and what must a compressor at the nose carry to let a body run faster?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="38mech25">
+  <h2 class="sthead"><span class="stno">38mech25</span>Moves to Watch Out For</h2>
+  <p data-pid="082ab1">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a longer pipe just gives a slower exit}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; past the rubbing length the pipe chokes and draws in less (38mech21)
+\text{rubbing always slows a gas}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; below Mach 1 it speeds the gas up in a pipe of fixed area (38mech21)
+\text{more heat always speeds the gas}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; above Mach 1 heat slows it, and past T₀* the pipe chokes (38mech22)
+\text{the air chokes when the pod reaches sound}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the gap chokes far below, at the Mach number of its area ratio (38mech23)
+\text{thinner air in the tube raises the choking speed}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; sound speed is set by temperature, so the limit stays; only the mass to push shrinks (38mech24)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">38·mech2.5.1</span><span class="ph understand">understand</span>Which move above takes a longer pipe to give only a slower exit, and what happens to the flow instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">38·mech2.6.1</span><span class="tagq">do</span>Find the length of pipe in which air speeds from one Mach number below sound to a higher one, by the difference of two rubbing lengths.</div>
+  <div class="chq"><span class="chid">38·mech2.6.2</span><span class="tagq">make</span>Make a design for a body in a tube at a speed of your choosing, and size the body’s share of the tube so that the air does not choke.</div>
+  <div class="chq"><span class="chid">38·mech2.6.3</span><span class="tagq">converse</span>Heating drives slow gas toward sound in a pipe of fixed area. Decide whether cooling can take gas past the speed of sound in such a pipe, and what it would have to pass through.</div>
+  <div class="chq"><span class="chid">38·mech2.6.4</span><span class="tagq">edge</span>Say what the rubbing-length formula gives when the gas enters at exactly the speed of sound, and what a pipe of no length at all means for the flow there.</div>
+  <div class="chq"><span class="chid">38·mech2.6.5</span><span class="tagq">open</span>How pods and tubes should be sized together for the least power at high speed, with rub, heat from the compressor and the piled air all counted, is not settled. Say which of these you would model first, and why.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r38logic2.html">← 38·logic2 · can a game decide what is true?</a><a href="r38phys2.html">38·phys2 · how do you work out the levels of a many-electron atom? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="5516a3">Flow in a pipe of fixed area with rub and no heat is <b>Fanno flow</b>, its curve the <b>Fanno line</b>, and L* the <b>maximum duct length</b> or <b>choking length</b>, written with the Fanning factor as 4f L*/D in many books. Flow with heat and no rub is <b>Rayleigh flow</b>, its curve the <b>Rayleigh line</b>, and choking by heat <b>thermal choking</b>. The stopped temperature is the <b>stagnation temperature</b>. The pod-in-tube limit is the <b>Kantrowitz limit</b>, first met as the starting limit of an intake that takes in air faster than sound. A pod in a low-pressure tube is a <b>vactrain</b>; the scheme with a nose compressor is the <b>Hyperloop</b>, and the student design contests were the <b>Hyperloop pod competition</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="16805b">Gino Fanno worked out flow with rub in a pipe in his thesis at Zürich in 1904. Rayleigh flow is named for Lord Rayleigh. Arthur Kantrowitz and Coleman duPont Donaldson gave the choking limit for intakes in 1945. Robert Goddard sketched a train in an emptied tube in the early 1900s. A design with a nose compressor to beat the Kantrowitz limit was published as Hyperloop Alpha in 2013, and student pod contests ran in a test tube in California from 2017 to 2019.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

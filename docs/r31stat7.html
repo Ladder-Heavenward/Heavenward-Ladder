@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>31·stat7 · How Sure Is the Fitted Line?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r31stat6.html">← 31·stat6 how do you draw a map from likes and dislikes?</a><a href="r31stat8.html">next: 31·stat8 how do you fit data that won’t lie straight? →</a></p>
+  <div class="tags"><span class="tag vcls">regression and models</span><span class="tag stat">31·stat7 · statistics</span></div>
+  <h1>How Sure Is the Fitted Line?</h1>
+  <p data-pid="47d982">How sure is the fitted line? The ladder has fitted lines since 13stat and found the best fit as a shadow in 31b4, and 31stat2 showed that the squared misses, divided by the readings less the columns, estimate the spread of the noise. It never said how far the fitted slope itself may be from the true one. This page finds the spread grid of the fitted weights from 30g2’s spreads of sums, tests a slope and gives its interval with 30q4’s table, and proves with 31e9’s order on symmetric maps that no other straight unbiased rule does better. It draws the band round the line one place at a time, then the band and the ellipse that cover the whole line at once, by 31a3’s product bound. Then it changes the misses: unequal spreads, misses that remember the one before, misses linked across several fits, and fits that must obey side conditions, by 28g2’s multiplier.</p>
+  <p class="gesture" data-pid="93785b">The fitted weights are straight sums of the readings, so their spreads follow from the readings’ spreads. Find that grid once, and every test, interval, band and ellipse is read from it; when the misses do not share one spread or are linked, change the grid, and either reweight the fit or keep it and correct what it claims.</p>
+</header>
+
+<section class="class step" data-step="31stat71">
+  <h2 class="sthead"><span class="stno">31stat71</span>How Far a Fitted Slope Tends to Miss</h2>
+  <p data-pid="aa5d7f">Mike hangs loads of 0, 1, 2, 3 and 4 newtons on a rubber cord and reads its length in centimetres: 9.8, 12.0, 14.2, 15.4 and 17.6. The best line is 10.0 + 1.9x. How far might 1.9 be from the cord’s true stretch per newton? The fitted weights are b = (XᵀX)⁻¹Xᵀy (31b3), a grid times the readings. For any grid A, the spreads and co-spreads of Ay follow from 30g2 entry by entry.</p>
+  <pre class="lines" data-k="ember" data-label="the spread grid of the fitted weights">
+\operatorname{Cov}\big((Ay)_j, (Ay)_k\big) = \textstyle\sum_{l,m} A_{jl}A_{km}\operatorname{Cov}(y_l, y_m) @@ spreads of sums (30g2)
+\operatorname{Var}(Ay) = A\,\Sigma\,A^{\mathsf T} @@ Σ the spread grid of the readings
+\Sigma = \sigma^2 I:\ \ \operatorname{Var} b = \sigma^2 (X^{\mathsf T}X)^{-1} @@ A = (XᵀX)⁻¹Xᵀ
+\htmlClass{new}{\text{a plain line: } \operatorname{Var}(\text{slope}) = \sigma^2 / S_{xx}} @@ S_xx = Σ(xᵢ − x̄)²
+  </pre>
+  <p data-pid="9376cc">σ² is not known, so Mike puts in s², the squared misses over the readings less the columns (31stat2). If the misses are bell-shaped, the slope less the true slope, over its estimated width, follows 30q4’s table for n − p, so the slope is tested and given an interval as an average was.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cord’s stretch">
+\text{misses } -0.2,\ 0.1,\ 0.4,\ -0.3,\ 0.0 @@ squares add to 0.30
+s^2 = 0.30 / 3 = 0.10,\ \ S_{xx} = 10 @@ five readings, two columns
+\text{width} = \sqrt{0.10/10} = 0.10 @@ 
+T = 1.9 / 0.10 = 19 \gg 3.18 @@ no stretch is rejected
+\htmlClass{new}{1.9 \pm 3.18 \times 0.10:\ 1.58 \text{ to } 2.22} @@ cm per newton, 95%
+  </pre>
+  <p data-pid="50d530">Slope-width technique: <b>the fitted weights b = (XᵀX)⁻¹Xᵀy have spread grid σ²(XᵀX)⁻¹ when the misses are independent with one spread σ²; a weight’s width is s times the root of its entry on the middle of (XᵀX)⁻¹, and for bell-shaped misses the weight less its true value over that width follows the table for n − p, which tests whether a column matters and gives its interval.</b> For a plain line the slope’s spread is σ²/S_xx: spread the loads wide to pin the slope.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat7.1.1</span><span class="ph understand">understand</span>Where does the spread grid of fitted weights come from, and why does spreading the inputs wide narrow the slope’s width?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat72">
+  <h2 class="sthead"><span class="stno">31stat72</span>No Straight Rule Does Better</h2>
+  <p data-pid="bb7d9d">Mike’s friend Randy takes the slope from the end readings only: 17.6 less 9.8, over 4, gives 1.95. It is a straight sum of the readings, and on average it gives the true slope. Its spread is 2σ²/16, or σ²/8, against the best line’s σ²/10. That is no accident.</p>
+  <p data-pid="207622">Take any rule b̃ = Cy that is straight in the readings and gives the true weights on average, whatever they are. Then CX = I. Write C as the least squares grid plus a remainder D.</p>
+  <pre class="lines" data-k="ember" data-label="the least squares rule has the least spread">
+C = (X^{\mathsf T}X)^{-1}X^{\mathsf T} + D,\ \ CX = I \Rightarrow DX = 0 @@ unbiased for every b
+\operatorname{Var}\tilde b = \sigma^2 CC^{\mathsf T} @@ footing 1
+= \sigma^2(X^{\mathsf T}X)^{-1} + \sigma^2 DD^{\mathsf T} @@ cross terms hold DX = 0
+v^{\mathsf T}DD^{\mathsf T}v = |D^{\mathsf T}v|^2 \ge 0 @@ never negative
+\htmlClass{new}{\operatorname{Var}(v^{\mathsf T}\tilde b) \ge \operatorname{Var}(v^{\mathsf T}b)} @@ for every combination v
+  </pre>
+  <p data-pid="0cfd54">So every combination of the weights, the slope alone, the height at a chosen load, is estimated with the least spread by least squares, among straight unbiased rules (31e9’s order). It needs no bell, only independent misses of one spread and average 0. It says nothing about rules that are not straight, or that lean on purpose, like 31stat3’s charge.</p>
+  <p data-pid="78a620">Best-straight-rule technique: <b>if the misses average 0, are uncorrelated and share one spread, then among all rules for the weights that are straight in the readings and unbiased, least squares gives every combination of the weights the least spread; any other such rule adds σ²DDᵀ, a never-negative grid, to its spread grid.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat7.2.1</span><span class="ph understand">understand</span>What three conditions on the misses make least squares the best straight unbiased rule, and what kinds of rule does the claim leave out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat73">
+  <h2 class="sthead"><span class="stno">31stat73</span>The Band, One Place at a Time</h2>
+  <p data-pid="39aeb7">Mike wants the cord’s length at a load x₀. The fitted height there is a combination of the weights, x₀ᵀb with x₀ = (1, x₀), so its spread is σ²x₀ᵀ(XᵀX)⁻¹x₀. For a plain line that is a sum of two parts: the spread of the average and the spread of the slope times the distance from the middle, squared.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the width of the fitted height">
+\operatorname{Var}\hat y(x_0) = \sigma^2\Big(\tfrac{1}{n} + \tfrac{(x_0 - \bar x)^2}{S_{xx}}\Big) @@ 
+x_0 = 2:\ 0.316\sqrt{0.2} \approx 0.14 @@ at the middle, narrowest
+x_0 = 4:\ 0.316\sqrt{0.2 + 0.4} \approx 0.24 @@ at the end
+\htmlClass{new}{x_0 = 8:\ 0.316\sqrt{0.2 + 3.6} \approx 0.62} @@ far past the data
+  </pre>
+  <p data-pid="340f18">The widths drawn either side of the line, times the table’s 3.18, make a band that pinches at the middle and flares at the ends, and far past the data it is wide. A new reading at x₀ misses the true line by its own noise as well, so a band for a new reading adds σ² inside the root: at the middle 0.316 times √1.2, about 0.35, wider than the line’s band by far.</p>
+  <p data-pid="a4e232">Height-band technique: <b>the fitted height at x₀ has spread σ²x₀ᵀ(XᵀX)⁻¹x₀, for a plain line σ²(1/n + (x₀ − x̄)²/S_xx), so the band for the line is narrowest at the middle of the inputs and flares beyond them; a band for a new reading adds σ², the reading’s own noise, and does not shrink to zero however many readings are taken.</b> Each band covers its x₀ with chance 95%, one place at a time.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat7.3.1</span><span class="ph understand">understand</span>Why does the band round a fitted line pinch at the middle and flare at the ends, and why is the band for a new reading wider?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat74">
+  <h2 class="sthead"><span class="stno">31stat74</span>The Whole Line at Once, and the Ellipse</h2>
+  <p data-pid="f9fb21">A band that covers each place with chance 95% need not cover all places at once. Mike wants a band that holds the whole true line with chance 95%. Take σ known for now. Write XᵀX = PᵀP with P a staircase (31e6); then z = P(b − β)/σ is two independent standard bells, and its squared size is the sum of their squares.</p>
+  <pre class="lines" data-k="ember" data-label="the ellipse for both weights at once">
+(b - \beta)^{\mathsf T}X^{\mathsf T}X(b - \beta) = \sigma^2|z|^2 @@ 
+P(|z|^2 > c) = e^{-c/2} @@ two bells: 30nav4’s circle
+e^{-c/2} = 0.05:\ c = 2\ln 20 \approx 5.99 @@ 
+\htmlClass{new}{(b - \beta)^{\mathsf T}X^{\mathsf T}X(b - \beta) \le 5.99\,\sigma^2} @@ an ellipse round b
+  </pre>
+  <p data-pid="2e29ae">The ellipse holds the true intercept and slope together with chance 95%; its long axis runs along the direction the data pinned least. Every line whose weights lie in the ellipse lies in one band. By 31a3’s product bound in the product with grid XᵀX, the furthest such a line strays at x₀ is √5.99 σ√(x₀ᵀ(XᵀX)⁻¹x₀).</p>
+  <p data-pid="259053">So the whole-line band is the one-place band with 2.45 in place of 1.96, and it holds every place at once. With s in place of σ the 2.45 widens a little for small samples, from a wider table, as 1.96 widened to t in 30q4.</p>
+  <p data-pid="7348f5">Whole-line technique: <b>the intercept and slope lie together, with chance 95%, in the ellipse (b − β)ᵀXᵀX(b − β) ≤ 5.99σ², since straightening XᵀX makes the miss two independent bells; the lines with weights in that ellipse fill a band of half-width √5.99 σ√(x₀ᵀ(XᵀX)⁻¹x₀), by the product bound, which covers the whole line at once.</b> Two separate intervals, each 95%, make a rectangle that holds both weights with less than 95%.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat7.4.1</span><span class="ph understand">understand</span>Why does a band that covers each place with high chance not cover the whole line with that chance, and how does the ellipse of the weights give one that does?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat75">
+  <h2 class="sthead"><span class="stno">31stat75</span>Misses With Unequal Spreads</h2>
+  <p data-pid="7b0b65">Jean fits how a shop’s daily sales rise with the number of visitors. On busy days the sales scatter far more than on quiet ones. 31m3 fitted readings of unequal worth with weights 1/σᵢ²; that is the same as dividing each row by σᵢ, which gives misses of one spread, and fitting as usual. By footing 2 the weighted fit is then the best straight rule. But the σᵢ are rarely known.</p>
+  <p data-pid="71d1db">If Jean keeps the plain fit, it still gives the true weights on average, but its stated widths are wrong: footing 1’s A Σ Aᵀ no longer collapses to σ²(XᵀX)⁻¹. Putting each squared miss eᵢ² in place of σᵢ² gives widths that are right for large samples whatever the spreads.</p>
+  <pre class="lines" data-k="ember" data-label="keep the fit, correct its widths">
+\operatorname{Var} b = (X^{\mathsf T}X)^{-1}X^{\mathsf T}\Sigma X(X^{\mathsf T}X)^{-1} @@ A Σ Aᵀ, footing 1
+\Sigma \approx \operatorname{diag}(e_1^2, \dots, e_n^2) @@ each miss stands in for its spread
+\htmlClass{new}{\text{a grid between two copies of } (X^{\mathsf T}X)^{-1}} @@ the corrected spread grid
+  </pre>
+  <p data-pid="671c92">To test whether the spreads differ at all, Jean fits the squared misses on the columns. If the spreads are equal, n times the share of their spread the fit accounts for follows the χ² of 30s4 with one count for each column but the first; with forty days and a share of 0.25, that is 10, far past 3.84, so the spreads differ.</p>
+  <p data-pid="5526a0">Unequal-spread technique: <b>when the misses have unequal spreads, either weight each row by one over its spread, which restores the best straight rule, or keep the plain fit and replace its spread grid by (XᵀX)⁻¹XᵀΣX(XᵀX)⁻¹ with each squared miss standing in for its spread; test for unequal spreads by fitting the squared misses on the columns and comparing n times the share explained with χ².</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat7.5.1</span><span class="ph understand">understand</span>When the misses have unequal spreads, what goes wrong with the plain fit and what does not, and what are the two ways to mend it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat76">
+  <h2 class="sthead"><span class="stno">31stat76</span>Misses That Remember</h2>
+  <p data-pid="a635ed">Claire fits a shop’s weekly sales on its advertising, week after week. A good week tends to follow a good week for reasons the columns miss, so each miss carries part of the one before. Then the readings’ spread grid Σ has entries off its middle. Write Σ = PPᵀ (31e6); multiplying the readings, the columns and the misses by P⁻¹ makes misses of one spread, uncorrelated, and least squares on the new rows is the best straight rule.</p>
+  <pre class="lines" data-k="ember" data-label="the reweighted fit for any spread grid">
+P^{-1}y = P^{-1}X\beta + P^{-1}\varepsilon,\ \ \operatorname{Var}(P^{-1}\varepsilon) = I @@ 
+\htmlClass{new}{b = (X^{\mathsf T}\Sigma^{-1}X)^{-1}X^{\mathsf T}\Sigma^{-1}y} @@ spread grid (XᵀΣ⁻¹X)⁻¹
+  </pre>
+  <p data-pid="d152da">When each miss is a share φ of the one before plus a fresh independent part, the straightening is simple: subtract φ times the week before from each row. Claire fits plainly, estimates φ by the correlation of each miss with the one before, forms the new rows, fits again, and repeats until φ settles.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one week’s new row">
+\varepsilon_t = \varphi\,\varepsilon_{t-1} + u_t @@ u fresh each week
+y_t - \varphi y_{t-1} = (x_t - \varphi x_{t-1})^{\mathsf T}\beta + u_t @@ 
+\htmlClass{new}{\text{plain least squares on the new rows}} @@ the first week dropped
+  </pre>
+  <p data-pid="afd021">Remembering-miss technique: <b>when the misses are correlated with spread grid Σ, straighten them by P⁻¹ with Σ = PPᵀ and fit by least squares, giving b = (XᵀΣ⁻¹X)⁻¹XᵀΣ⁻¹y with spread grid (XᵀΣ⁻¹X)⁻¹; when each miss is a share φ of the one before plus fresh noise, subtract φ times each row before from the row, with φ estimated from the misses and the fit repeated until it settles.</b> Why remembered readings count for less than independent ones is carried by 32stat24.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat7.6.1</span><span class="ph understand">understand</span>How does straightening the spread grid of the misses turn a fit with correlated misses into a plain least squares fit?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat77">
+  <h2 class="sthead"><span class="stno">31stat77</span>Several Fits With Linked Misses</h2>
+  <p data-pid="752059">Joy and Evita run two ice cream stands in one town, and each fits her daily sales on her own price and on her own stand’s columns. The weather hits both stands on the same days in ways the columns miss, so the two fits’ misses are correlated day by day. Fitting both at once, with that correlation in Σ, lets each stand’s misses tell something about the other’s.</p>
+  <p data-pid="905447">Stack the two fits as one, with the readings of the first stand above those of the second, the columns in two blocks, and Σ built from the two spreads and the co-spread on each day. Write w₁₁, w₁₂, w₂₂ for the entries of the inverse of the two-by-two grid of spreads and co-spread. Footing 6’s reweighted fit gives one pair of block lines.</p>
+  <pre class="lines" data-k="ember" data-label="the two fits joined">
+w_{11}X_1^{\mathsf T}X_1b_1 + w_{12}X_1^{\mathsf T}X_2b_2 = X_1^{\mathsf T}(w_{11}y_1 + w_{12}y_2) @@ 
+w_{12}X_2^{\mathsf T}X_1b_1 + w_{22}X_2^{\mathsf T}X_2b_2 = X_2^{\mathsf T}(w_{12}y_1 + w_{22}y_2) @@ 
+X_1 = X_2 = X:\ \ X^{\mathsf T}Xb_k = X^{\mathsf T}y_k @@ the w grid can be undone
+\htmlClass{new}{w_{12} = 0 \text{ or same columns: separate fits}} @@ nothing gained
+  </pre>
+  <p data-pid="ebc086">The spreads are not known, so each stand is first fitted alone, the spreads and co-spread estimated from those misses, and then the joined fit made. The gain is largest when the misses are strongly correlated and the two stands’ columns differ.</p>
+  <p data-pid="5d0320">Joined-fit technique: <b>fit several equations at once, treating the stacked misses as having a spread grid with the co-spreads between equations on each reading, by the reweighted fit; when the misses are uncorrelated, or every equation has the same columns, the joined fit is the separate fits, and otherwise it sharpens every weight most when the misses are strongly linked and the columns differ.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat7.7.1</span><span class="ph understand">understand</span>When does fitting several equations at once with linked misses gain nothing over fitting each alone?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat78">
+  <h2 class="sthead"><span class="stno">31stat78</span>Least Squares Under Side Conditions</h2>
+  <p data-pid="b09963">Terry measures the three angles of a triangle of survey marks: 61.0°, 59.5° and 60.1°. They must add to 180°, and they add to 180.6°. He wants the angles closest to his readings, in squared misses, that obey the condition. 28g2’s multiplier gives each slope a share of the condition’s slope.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a triangle closed">
+\min \textstyle\sum(\theta_i - m_i)^2,\ \ \sum\theta_i = 180 @@ 
+2(\theta_i - m_i) = \lambda \text{ for each } i @@ the multiplier (28g2)
+\text{equal shifts: } -0.6/3 = -0.2 @@ 
+\htmlClass{new}{60.8,\ 59.3,\ 59.9} @@ adding to 180
+  </pre>
+  <p data-pid="d1f066">In general the fit with conditions Cb = d solves XᵀXb + Cᵀλ = Xᵀy beside Cb = d. Other conditions are one-sided. Sarah unmixes a paint sample read in three colour channels as amounts of two pigments, with channel readings (1, 1, 0) and (0, 1, 1), and the sample reads (3, 2, 0). The plain fit gives 8/3 and −1/3: a negative amount of pigment.</p>
+  <pre class="lines" data-k="ember" data-label="this page: amounts kept at or above zero">
+\text{plain fit: } b = (8/3,\ -1/3) @@ not allowed
+b_2 = 0:\ b_1 = \tfrac{(1,1,0)\cdot(3,2,0)}{2} = 2.5 @@ the first pigment alone
+e = (0.5,\ -0.5,\ 0),\ \ (0,1,1)\cdot e = -0.5 @@ the left-out column’s product with the miss
+\htmlClass{new}{\text{below 0: raising } b_2 \text{ adds to the miss}} @@ so b = (2.5, 0)
+  </pre>
+  <p data-pid="66e877">Side-condition technique: <b>to fit by least squares under equalities Cb = d, solve XᵀXb + Cᵀλ = Xᵀy with Cb = d, the multiplier λ giving each slope a share of the conditions’ slopes; to keep weights at or above zero, fit with some held at zero, and stop when every free weight is above zero and every held column has a product with the miss at or below zero, otherwise swap a column in or out and refit.</b> At a held weight footing 1’s widths no longer apply.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat7.8.1</span><span class="ph understand">understand</span>For weights that must stay at or above zero, what tells that a weight held at zero should stay there?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat79">
+  <h2 class="sthead"><span class="stno">31stat79</span>Moves to Watch Out For</h2>
+  <p data-pid="cb7b23">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the slope is } 1.9,\ \text{so the stretch is } 1.9\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; give its width: s times the root of its entry of (XᵀX)⁻¹ (31stat71)
+\text{two end readings give a fair slope, so as good}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; unbiased, yet least squares has the least spread among straight rules (31stat72)
+\text{the line’s band holds new readings}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a new reading adds its own noise: the band for it is wider (31stat73)
+\text{each place at } 95\%,\ \text{so the whole line}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; use the ellipse’s band, with 2.45 in place of 1.96 (31stat74)
+\text{spreads unequal, so the plain fit is biased}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; it is right on average; its stated widths are what fail (31stat75)
+\text{amount fitted negative, so set it to zero}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; refit the rest with it held, then check its product with the miss (31stat78)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat7.9.1</span><span class="ph understand">understand</span>Which move above treats a band drawn one place at a time as if it covered the whole line, and what band does cover it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">31·stat7.10.1</span><span class="tagq">do</span>Choose inputs and readings for a line, find the slope’s width, test it, and draw the band for the line and the band for a new reading at three places.</div>
+  <div class="chq"><span class="chid">31·stat7.10.2</span><span class="tagq">make</span>Make up a straight unbiased rule for the slope other than least squares, find its spread, and check that it is not less than least squares gives.</div>
+  <div class="chq"><span class="chid">31·stat7.10.3</span><span class="tagq">converse</span>Least squares is the best straight unbiased rule when the misses share one spread and are uncorrelated. Decide whether a fit that is best among such rules must have misses like that, and give a reason.</div>
+  <div class="chq"><span class="chid">31·stat7.10.4</span><span class="tagq">edge</span>Say what happens to the width of the slope as the inputs crowd together at one value, and what happens to the ellipse of the two weights.</div>
+  <div class="chq"><span class="chid">31·stat7.10.5</span><span class="tagq">open</span>Decide when a rule that leans on purpose, and is no longer unbiased, should be preferred to the best straight unbiased rule, and say what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r31stat6.html">← 31·stat6 · how do you draw a map from likes and dislikes?</a><a href="r31stat8.html">31·stat8 · how do you fit data that won’t lie straight? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="125592">The spread grid of the weights is the <b>variance-covariance matrix</b> of the estimator, a weight’s width its <b>standard error</b>, and the test and interval the <b>t-test</b> and <b>confidence interval</b> for a regression coefficient, all part of <b>simple linear regression</b> and <b>ordinary least squares</b>. That least squares is best among straight unbiased rules is the <b>Gauss-Markov</b> result, and least squares the <b>best linear unbiased estimator</b> (BLUE). The band at each place is the <b>confidence band</b>, the band for a new reading the <b>prediction band</b>, the ellipse a <b>confidence region</b>, and the whole-line band the <b>Working-Hotelling band</b>, its wider table the <b>F-distribution</b>; a fuller statement of how sure, as a whole spread of chances, is a <b>confidence distribution</b>. Weighting by spreads is <b>weighted least squares</b>, the straightened fit <b>generalized least squares</b> (GLS), and with estimated spreads <b>feasible GLS</b>. Unequal spreads are <b>heteroscedasticity</b>, the corrected widths <b>heteroscedasticity-consistent</b>, <b>robust</b> or <b>sandwich standard errors</b>, and the test the <b>Breusch-Pagan test</b>. Misses that remember are <b>autocorrelation</b>, and the repeated straightening the <b>Cochrane-Orcutt</b> method. Fits joined by linked misses are <b>seemingly unrelated regressions</b> (SUR). Fits under equalities are <b>constrained least squares</b>, closing a triangle a <b>least squares adjustment</b>, and fits with weights kept above zero <b>non-negative least squares</b>, solved by an <b>active-set method</b>; its stopping rule is a case of the <b>Karush-Kuhn-Tucker conditions</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="b995ff">Carl Friedrich Gauss proved in 1821 that least squares gives the least spread among straight unbiased rules, and Andrey Markov restated it in 1900; Alexander Aitken extended it to correlated misses in 1935. Holbrook Working and Harold Hotelling drew the whole-line band in 1929. Donald Cochrane and Guy Orcutt published their method in 1949. Arnold Zellner joined linked fits in 1962. Friedhelm Eicker and Peter Huber found corrected widths in 1967, and Halbert White brought them into wide use in 1980. Trevor Breusch and Adrian Pagan published their test in 1979. Charles Lawson and Richard Hanson set out the active-set method for non-negative least squares in 1974.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

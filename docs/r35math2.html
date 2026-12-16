@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>35·math2 · Is There Always Room for One More Guest?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r35math.html">← 35·math how do you tame sets too big to collect?</a><a href="r35phys3.html">next: 35·phys3 what can you solve about a particle shut in a box? →</a></p>
+  <div class="tags"><span class="tag vcls">sets and infinity</span><span class="tag math">35·math2 · mathematics</span></div>
+  <h1>Is There Always Room for One More Guest?</h1>
+  <p data-pid="66d15d">Is there always room for one more guest? Randy keeps a hotel with a room for every counting number, and every room is taken. Jean arrives, and by evening she has a room and nobody has left. This page uses 35a’s matchings to make room in a full endless set, lists every positive fraction once on a tree with no repeats to skip, runs an endless list of steps in two minutes and finds that the steps need not fix the end, turns rung 30’s sizes into three slogans for guessing what is true of them, and cuts a ball into pieces that rebuild two balls, which is where size by measure stops working.</p>
+  <p class="gesture" data-pid="63239b">Matching is size (35a1), so moving every member at once can leave room without making the set bigger. When an endless run of steps ends, ask each member where it settles, not what the counts head to. And when pieces seem to make more than they started with, ask whether every piece has a size.</p>
+</header>
+
+<section class="class step" data-step="35math21">
+  <h2 class="sthead"><span class="stno">35math21</span>Room for One More, and for a Coach</h2>
+  <p data-pid="d4afaa">Randy’s hotel has rooms 0, 1, 2, …, one for each counting number, and every room is full. Jean arrives. Randy asks every guest to move from room n to room n + 1, all at the same moment. Every guest still has a room, no two share, and room 0 is empty for Jean.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s moves">
+n \mapsto n + 1 @@ room 0 is freed: one more guest
+n \mapsto n + k @@ rooms 0 to k − 1 freed: k more
+n \mapsto 2n @@ every odd room freed
+\text{seat } n \text{ of a coach} \mapsto 2n + 1 @@ a coach with a seat for each number
+\text{guest } n \mapsto p(0, n) @@ for a list of coaches
+\htmlClass{new}{\text{coach } m,\ \text{seat } n \mapsto p(m + 1, n)} @@ the pair listing (35a2)
+  </pre>
+  <p data-pid="125cd0">From here on, a <i>room-making move</i> is a one-to-one map of a set into itself that misses some of its members. 3d9 called a set endless when it has one. Room-making technique: <b>a set matched with ℕ has room-making moves that miss one member, any finite number of members, or an endless set of them; so it takes in one more member, finitely many more, a listed set more, or a listed set of listed sets more, and keeps its size.</b> The last case is 35a2’s countable union, with each coach’s seats as its given list.</p>
+  <p data-pid="34b729">Two things stop it. A finite hotel has no room-making move: a one-to-one map of a finite set into itself is onto, by 4k’s count. And a coach with a seat for every real cannot be seated at all, since its seats have no list (35b1). The move must also be made all at once, as one map. Asking the guests to shuffle along one at a time frees no room at any finite stage; footing 35math23 shows how little such a run fixes.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">35·math2.1.1</span><span class="ph understand">understand</span>Why can a full set matched with the counting numbers take in one more member, or a listed set of listed sets of new members, without growing, and what makes the same move fail for a finite set or for a set the size of the line?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="35math22">
+  <h2 class="sthead"><span class="stno">35math22</span>Every Fraction Once, on a Tree</h2>
+  <p data-pid="697cb9">Joy draws a family tree of fractions on her wall. At the top is 1/1. Each fraction a/b has two children: a/(a + b) on the left and (a + b)/b on the right. She reads the rows from left to right, one after another.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s wall">
+1 @@ row 0
+\tfrac12,\ 2 @@ row 1
+\tfrac13,\ \tfrac32,\ \tfrac23,\ 3 @@ row 2
+\tfrac14,\ \tfrac43,\ \tfrac35,\ \tfrac52,\ \tfrac25,\ \tfrac53,\ \tfrac34,\ 4 @@ row 3
+\htmlClass{new}{\text{no fraction twice, none in higher terms}} @@ 
+  </pre>
+  <p data-pid="d021cb">From here on, the <i>fraction tree</i> is the tree that starts at 1/1 and gives each a/b the children a/(a + b) and (a + b)/b. Fraction-tree technique: <b>every positive fraction appears in the fraction tree exactly once, and already in lowest terms; read row by row, left to right, the tree is a list of the positive fractions with no repeats.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: why, by climbing up">
+a < b:\ \text{parent } \tfrac{a}{b - a};\ \ a > b:\ \text{parent } \tfrac{a - b}{b} @@ a left child is below 1, a right child above
+\gcd(a, b - a) = \gcd(a, b) @@ a common divisor of two divides their difference (4j)
+(a) + (b - a) < a + b @@ the sum of the parts falls at each climb
+\text{the climb stops only at } a = b,\ \text{so at } \tfrac11 @@ least member (7·cb4); lowest terms force a = b = 1
+\htmlClass{new}{\text{one parent each, so one path, so once}} @@ 
+  </pre>
+  <p data-pid="583fcd">Climbing up is subtracting the smaller part from the larger, the slow form of 4j’s search for a common divisor, so the path to a fraction is that search, read backwards. 35a3 listed the fractions through pairs and had to skip forms not in lowest terms; the tree has none to skip. 5h12’s tree of in-between sums holds the same fractions in each row, in another order. The list can also be walked with no tree at all: the next fraction after x is 1/(2⌊x⌋ − x + 1), so 3/2 is followed by 1/(2 − 3/2 + 1) = 2/3. That is stated here, and checked on the rows above, not proved.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">35·math2.2.1</span><span class="ph understand">understand</span>How does the parent rule show that every positive fraction in lowest terms appears in the fraction tree exactly once?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="35math23">
+  <h2 class="sthead"><span class="stno">35math23</span>An Endless Run of Steps With No Fixed End</h2>
+  <p data-pid="9a3f93">Mike switches a lamp on, and after one minute switches it off, after half a minute more on, after a quarter more off, and so on. By 10phys4 every switching is done within two minutes. Is the lamp on or off at two minutes? Its running states go on, off, on, off, … and never settle (22d1). The steps say nothing about the end.</p>
+  <p data-pid="59734c">Sarah does the same with a vase, on the same halving clock. At stage n she puts in the balls numbered 10n − 9 to 10n and takes one ball out. After stage n there are 9n balls in the vase, whichever she takes. She runs it twice.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s two runs">
+\text{run one: take out ball } n \text{ at stage } n @@ 
+\text{ball } k \text{ is in from stage } \lceil k/10 \rceil \text{ to stage } k @@ then out for good
+\text{at two minutes: no ball is in} @@ every ball has left
+\text{run two: take out ball } 10n \text{ at stage } n @@ 
+\htmlClass{new}{\text{at two minutes: every ball not a multiple of } 10} @@ the same counts, 9n at every stage
+  </pre>
+  <p data-pid="bc2423">From here on, a member is <i>in at the end</i> of an endless run when, from some stage on, it stays in. Endless-run technique: <b>after an endless run of steps, a member’s end state is fixed only when its own state settles; the end set is the set of members in at the end, and its count need not be where the running counts head.</b> The lamp is one member whose state never settles, so its end is not fixed. In the vase, every ball settles, so the end set is fixed, and it depends on which ball leaves, which the counts never see.</p>
+<div class="eqline c6" data-tex="\textstyle\sum_k \lim_n \mathbf 1_k(n) \ne \lim_n \sum_k \mathbf 1_k(n)"></div>
+  <p data-pid="f97e45">That line is 30d’s question with the sum over balls as the total. Here 1ₖ(n) is 1 when ball k is in after stage n. By 30d2’s lower limit, the end count is at most where the counts head, never more; in run one it is 0 against counts that pass every ceiling. 30d3’s fence would make the two agree, but no fence with a finite total bounds every ball.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">35·math2.3.1</span><span class="ph understand">understand</span>Why does an endless run of steps fail to fix the end state of a member whose state never settles, and why can the count at the end differ from where the running counts head?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="35math24">
+  <h2 class="sthead"><span class="stno">35math24</span>Nearly an Interval, Nearly Continuous, Nearly at Once</h2>
+  <p data-pid="e3c8fc">Jean watches a strip of wet sand dry. At a point a share x of the way from the dry end to the waterline, the wetness after n hours is xⁿ. At every point short of the line it heads to 0; at the line it stays 1. So the wetness settles at each point (23d1), but not at once (23d2): after any number of hours some points near the line are still more than half wet. Set aside a sliver of width δ by the line, and on the rest the wetness is at most (1 − δ)ⁿ everywhere, which heads to 0: on the rest it settles at once.</p>
+  <p data-pid="d0151a">From here on, a statement holds <i>nearly</i> on a set A when, for every ε > 0, it holds once some part of A of size less than ε is set aside. Three-nearly technique: <b>every sized set of finite size is nearly a finite union of intervals: some finite union differs from it by a set of size less than ε; every sized function on an interval is nearly continuous: it is continuous on what is left; and a list of sized functions that settles at each point of a set of finite size settles nearly at once.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: the third, for any such list">
+E_{k,N} = \{x \in A : |f_n(x) - f(x)| < \tfrac1k \text{ for } n \ge N\} @@ sized (30c2)
+E_{k,1} \subseteq E_{k,2} \subseteq \cdots,\ \ \text{union } A @@ each point settles
+m(A \setminus E_{k,N_k}) < \varepsilon / 2^k @@ size adds over pieces (30b3)
+B = \textstyle\bigcap_k E_{k,N_k},\ \ m(A \setminus B) < \varepsilon @@ outer adds at most (30a2); the halves sum (10phys4)
+\htmlClass{new}{n \ge N_k \Rightarrow |f_n - f| < \tfrac1k \text{ on all of } B} @@ at once, on B
+  </pre>
+  <p data-pid="f2fd82">The first slogan comes from 30a1’s covers: a cover of A whose total is within ε of A’s size has a tail of total under ε (22d’s tail), so finitely many of its intervals miss less than ε. The second comes from the third: a sized function is a limit of step functions (30c3), each continuous away from finitely many jumps; set aside tiny intervals round all the jumps, then the small part where the settling is not at once, and on what is left the limit of continuous functions settling at once is continuous (23d3).</p>
+  <p data-pid="12826d">The slogans are for guessing. Prove a claim for intervals, continuous functions and lists that settle at once, then carry it over, paying ε. A list bounded by c that settles at each point of a set of finite size has totals that settle: on B they settle at once (23e1), and the part set aside adds at most 2cε. That is 30d3’s fence with a constant fence, got without it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">35·math2.4.1</span><span class="ph understand">understand</span>What does it mean for a statement to hold nearly on a set, and how does a list that settles at each point come to settle at once once a small part is set aside?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="35math25">
+  <h2 class="sthead"><span class="stno">35math25</span>Cut a Ball, Rebuild Two</h2>
+  <p data-pid="e5c5ff">Claire’s toy globe has two knobs. Knob a turns it one fixed way about one axis, and A turns it back; knob b and its undo B do the same about another axis. She writes every way of twisting as a word in a, A, b, B, never with a letter beside its own undo. Sort the words by their first letter.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s words">
+W = \{\text{empty}\} \cup S(a) \cup S(A) \cup S(b) \cup S(B) @@ S(a): the words starting with a
+a\,S(A) = \{\text{empty}\} \cup S(A) \cup S(b) \cup S(B) @@ a cancels the leading A
+W = S(a) \cup a\,S(A) @@ two pieces make all of W
+\htmlClass{new}{W = S(b) \cup b\,S(B)} @@ and two more pieces make it again
+  </pre>
+  <p data-pid="214d1c">From here on, a set is <i>doubled by pieces</i> when it can be cut into finitely many pieces that, each moved, rebuild two copies of it. Claire’s words are doubled by four pieces moved by her own twists. Ball technique: <b>with choice, a solid ball can be cut into finitely many pieces, five are enough, that turns and slides rebuild into two balls, each the size of the first; and the pieces cannot all have sizes.</b></p>
+  <p data-pid="a575ee">The route: two turns about axes at right angles, each by the angle whose cosine is ⅓, never combine into doing nothing except as a word that cancels, so Claire’s words act on the sphere. Choice (6b) picks one point from each set of points the words reach from one another, and the four word pieces carry the picked points to four pieces of the sphere that double it, once a listed set of points that some turn leaves fixed is set aside and later taken back in, as 35math21 seats a coach. Rays from the centre carry this to the ball. The steps are stated, not carried out here; rung 43 takes up groups named by letters and words.</p>
+  <p data-pid="3f5935">If every piece had a size, turns and slides would keep each size, as 30a3’s slides do, and sizes add over finitely many pieces (30a5), so the ball’s size would equal twice itself. So some piece has no size, like 30a4’s set, and that is where measure fails. On the line and in the plane no set of positive size is doubled by pieces under turns and slides; in the plane, allowing stretches that keep area brings the doubling back.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">35·math2.5.1</span><span class="ph understand">understand</span>Why can the pieces that double a ball not all have sizes, and what does the cut spend that matching alone does not?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="35math26">
+  <h2 class="sthead"><span class="stno">35math26</span>Moves to Watch Out For</h2>
+  <p data-pid="720878">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{every room is full, so no one more}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a set matched with ℕ has a room-making move (35math21)
+\text{move the guests one at a time}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the move is one map, made at once; one at a time frees no room at any stage (35math21)
+\tfrac24 \text{ turns up in the tree too}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; children of a fraction in lowest terms are in lowest terms (35math22)
+\text{the lamp ends as its last switch left it}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; there is no last switch, and its states never settle (35math23)
+\text{end count} = \lim(\text{running counts})\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the end set is the members that settle in; limits pass only with a fence (35math23)
+\text{pick one point from each set the turns reach}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal, but it spends choice, and the pieces it makes have no size (35math25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">35·math2.6.1</span><span class="ph understand">understand</span>Which move above treats an endless run of steps as though it had a last step, and what decides the end state instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">35·math2.7.1</span><span class="tagq">do</span>Find a room-making move on the counting numbers that frees an endless set of places and leaves an endless set full, other than the doubling move, and seat a listed set of newcomers in the freed places.</div>
+  <div class="chq"><span class="chid">35·math2.7.2</span><span class="tagq">make</span>Prove the next-fraction rule: show that it sends each fraction of the fraction tree to the one after it in its row, and the last of each row to the first of the next.</div>
+  <div class="chq"><span class="chid">35·math2.7.3</span><span class="tagq">converse</span>A set matched with ℕ has a room-making move. Turn it round: if a set has a room-making move, must it hold a copy of ℕ inside it? Say whether choice is spent.</div>
+  <div class="chq"><span class="chid">35·math2.7.4</span><span class="tagq">edge</span>Change the endless-run steps so that the running counts head to any size you choose while the end set is empty. Then try to keep the running count the same finite number at every stage while the end set is endless, and say which technique decides whether that can be done.</div>
+  <div class="chq"><span class="chid">35·math2.7.5</span><span class="tagq">open</span>A round disc can be cut into finitely many pieces and rebuilt by slides alone into a square of the same area, but the cuts known use vastly many pieces. Choose a way to look for fewer, and say what you would have to show to be sure no cut uses fewer.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r35math.html">← 35·math · how do you tame sets too big to collect?</a><a href="r35phys3.html">35·phys3 · what can you solve about a particle shut in a box? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="b47922">The hotel is <b>Hilbert’s paradox of the Grand Hotel</b>; a set with a room-making move is <b>Dedekind-infinite</b>. The fraction tree is the <b>Calkin-Wilf tree</b>, its list the <b>Calkin-Wilf sequence</b>, the next-fraction rule <b>Newman’s formula</b>, and the numerators 1, 1, 2, 1, 3, 2, 3, … are <b>Stern’s diatomic sequence</b>; 5h12’s tree is the <b>Stern-Brocot tree</b>. An endless run of steps done in a finite time is a <b>supertask</b>; the lamp is <b>Thomson’s lamp</b>, and the vase is the <b>Ross-Littlewood paradox</b>, or the balls and vase problem. The end set is the <b>limit inferior of the sets</b>, and the line beside it is <b>Fatou’s</b> inequality for counting. The three-nearly technique is <b>Littlewood’s three principles of real analysis</b>; the first is the <b>regularity</b> of Lebesgue measure, the second <b>Lusin’s</b> result, and the third <b>Egorov’s</b> (or the Severini-Egorov result). A doubling by pieces is a <b>paradoxical decomposition</b>; Claire’s words make the <b>free group</b> on two letters. The ball technique is the <b>Banach-Tarski paradox</b>, the sphere form with a listed set set aside the <b>Hausdorff paradox</b>, and the plane with area-keeping stretches the <b>von Neumann paradox</b>; groups with no doubling are <b>amenable</b>. The disc and square are <b>Tarski’s circle-squaring problem</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="417ebc">David Hilbert told the hotel in a lecture in 1924, and George Gamow spread it in his book One Two Three … Infinity of 1947. Moritz Stern studied the diatomic sequence in 1858 and Achille Brocot his tree in 1861; Neil Calkin and Herbert Wilf published the tree in 2000, and Moshe Newman found the next-fraction rule soon after. James F. Thomson posed the lamp and named supertasks in 1954. J. E. Littlewood gave the vase in A Mathematician’s Miscellany in 1953, and Sheldon Ross put it in a textbook of chance in 1976. Littlewood stated the three principles in his Lectures on the Theory of Functions of 1944; Carlo Severini (1910) and Dmitri Egorov (1911) found the third, and Nikolai Lusin the second in 1912. Felix Hausdorff doubled the sphere in 1914; Stefan Banach and Alfred Tarski doubled the ball in 1924; John von Neumann tied doubling to the group of moves in 1929; and Raphael Robinson showed in 1947 that five pieces suffice. Tarski asked about the disc and the square in 1925, and Miklós Laczkovich answered it in 1990 with about 10⁵⁰ pieces.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

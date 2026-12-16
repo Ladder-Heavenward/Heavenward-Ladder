@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>32·phys8 · What Does a Noise Spectrum Say?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r32phys7.html">← 32·phys7 how short can a flash of light be?</a><a href="r32stat3.html">next: 32·stat3 how do you read chaos from one measured series? →</a></p>
+  <div class="tags"><span class="tag vcls">waves and sound</span><span class="tag phys">32·phys8 · physics</span></div>
+  <h1>What Does a Noise Spectrum Say?</h1>
+  <p data-pid="c68716">What Does a Noise Spectrum Say? Tape hiss, a waterfall, the rumble of wind on a wing and the hum of the sky on a radio all sound like nothing in particular, yet each has a shape when it is split into frequencies. The slope of that shape names the noise; a running sum turns one kind into another; a weighting says how much of it an ear will notice. A shaped noise stands in for gusts on an aircraft, the first turning of a tyre’s force says how to mount it, and the way wave speed changes with wavelength maps the ground. Pictures can be split the same way, which explains two illusions, and the loudest peaks of a song’s spectrum, taken in pairs, name it from a few seconds of sound. This page reads each with 32i’s gain per turning, 32k’s stepped transform, 32phys4’s bunch speed, 17phys31’s level sum and 32bio21’s centre-minus-surround weight.</p>
+  <p class="gesture" data-pid="634bb5">Split the signal into turnings and look at how its power is shared out among them. A filter multiplies each turning by its own gain, so a shape can be made, read, weighted or cancelled one frequency at a time; and what a filter cannot see, it cannot tell apart.</p>
+</header>
+
+<section class="class step" data-step="32phys81">
+  <h2 class="sthead"><span class="stno">32phys81</span>Noise Named by Its Slope</h2>
+  <p data-pid="25911c">Jean records the hiss of an old cassette with nothing on it and splits it into frequencies (32k). The power in each hertz is about the same from the lowest note to the highest: the hiss is flat. A meter that reads in octave bands (17phys31) sees it differently, because each band is twice as wide in hertz as the one below, so it holds twice the power.</p>
+  <pre class="lines" data-k="ember" data-label="this page: flat hiss in octave bands">
+\text{power per hertz: the same} @@ flat
+\text{band width doubles each octave} @@ 6phys2’s octaves
+10\log_{10} 2 \approx 3 \text{ dB} @@ twice the power (17phys31)
+\htmlClass{new}{\text{each band } 3 \text{ dB above the last}} @@ so hiss sounds bright
+  </pre>
+  <p data-pid="3732ce">A waterfall heard from afar sounds deeper: its power per hertz halves for each octave up, so every octave band holds the same power. The roar of surf or a far road falls faster still, a quarter of the power for each octave up. From here on, a noise’s <i>slope</i> is how many decibels its power per hertz falls for each octave up.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>name</th><th>power per hertz</th><th>slope</th><th>octave bands</th></tr>
+    <tr><td>flat</td><td>the same</td><td>0 dB</td><td>up 3 dB each</td></tr>
+    <tr><td>halving</td><td>1/f</td><td>−3 dB</td><td>all equal</td></tr>
+    <tr><td>quartering</td><td>1/f²</td><td>−6 dB</td><td>down 3 dB each</td></tr>
+  </table></div>
+  <p data-pid="5ce169">Radio has its own noises. A receiver’s own hiss is flat; the sky’s radio noise falls steeply as frequency rises, so below a few hundred megahertz it can outweigh a good receiver; and sparks from motors and switches add a noise strongest at the low frequencies in towns. Which one wins at a frequency decides how faint a station can be heard there.</p>
+  <p data-pid="8a40b5">Slope technique: <b>a noise is named by how its power per hertz changes with frequency: flat for equal power per hertz, a fall of 3 dB per octave for power like 1/f, which puts equal power in every octave band, and a fall of 6 dB per octave for power like 1/f²; an octave-band meter adds 3 dB per band to each of these, so flat noise reads rising by 3 dB a band and the 1/f kind reads level.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·phys8.1.1</span><span class="ph understand">understand</span>Why does a noise with equal power in every hertz read louder in each higher octave band, and what slope gives equal power in every band?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32phys82">
+  <h2 class="sthead"><span class="stno">32phys82</span>A Running Sum Makes the Steep Kind</h2>
+  <p data-pid="51b673">Evita wants a steady rumble for a film’s background sound. She takes flat noise, one fresh random number each sample, and adds them up as she goes: each output is the last output plus the new number. The output is 30n1’s walk, which wanders slowly with no pull back.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the running sum as a filter">
+y_k = y_{k-1} + x_k @@ the running sum
+x_k = e^{i\omega k}:\ y_k = \tfrac{e^{i\omega k}}{1 - e^{-i\omega}} @@ try a turning (32i3)
+|1 - e^{-i\omega}| = 2\sin\tfrac{\omega}{2} \approx \omega @@ for slow turnings
+\htmlClass{new}{\text{gain} \approx \tfrac{1}{\omega},\ \text{power} \approx \tfrac{1}{\omega^2}} @@ a quarter per octave up
+  </pre>
+  <p data-pid="71ab81">A pure running sum drifts without bound, as 30n1’s walk does. So Evita lets it leak: 32i3’s running filter with a small β is the running sum with a share β let out each step. Below its corner, near ω = β, the gain is flat; above it, it falls like 1/ω, and the power by 6 dB per octave.</p>
+<div class="eqline c6" data-tex="H(\omega) = \tfrac{\beta}{1 - (1 - \beta)e^{-i\omega}}\ \ (32i3)"></div>
+  <p data-pid="0090a8">The 1/f kind sits halfway and needs a gain like 1/√ω, which no single running filter gives. It is made, near enough, by adding the outputs of a few leaky sums whose corners are spaced evenly in octaves, each scaled so that their sum falls 3 dB per octave.</p>
+  <p data-pid="5fc4eb">Running-sum technique: <b>a running sum multiplies each turning of its input by about 1/ω for slow turnings, so a running sum of flat noise has power like 1/ω², falling 6 dB per octave; letting it leak by a share β each step stops it drifting and flattens it below a corner near β; noise falling 3 dB per octave is made by adding leaky sums with corners spread evenly in octaves.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·phys8.2.1</span><span class="ph understand">understand</span>Why does adding up flat noise as it comes give a noise whose power falls by a quarter for each octave up, and why must the sum be allowed to leak?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32phys83">
+  <h2 class="sthead"><span class="stno">32phys83</span>Weighting the Bands Before Adding Them</h2>
+  <p data-pid="9779c7">Mike’s fan (17phys31) reads 55, 50, 45, 40, 38, 35 and 30 dB in the octave bands from 63 Hz up, so its slope is steep at the bottom. 17meas123 weighted the same bands by the ear filter before the level sum. Two more readings come out of that table.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the fan, flat and weighted">
+\text{flat: loudest band } 63 \text{ Hz},\ 55 \text{ dB} @@ the low hum
+\text{ear: } 28.8,\ 33.9,\ 36.4,\ 36.8,\ 38,\ 36.2,\ 31 @@ 17meas123
+\htmlClass{new}{\text{ear: loudest band } 1000 \text{ Hz},\ 38 \text{ dB}} @@ the one to treat
+  </pre>
+  <p data-pid="f908bc">From here on, the <i>loudest band</i> is the band holding the most weighted power: quietening it lowers the weighted level most. The flat loudest band says where the energy is; the weighted one says what the ear is bothered by. A second number says how high the noise sits: take each band’s power as a share of the whole and find the balance point of the shares along the octaves.</p>
+  <pre class="lines" data-k="ember" data-label="this page: where the fan’s power balances">
+\text{flat shares: } 0.68,\ 0.21,\ 0.07,\ \ldots @@ octaves 0, 1, 2, …
+\text{balance} \approx 0.5 \text{ octave}:\ \approx 90 \text{ Hz} @@ from 63 Hz
+\text{ear shares: } 0.03,\ 0.10,\ 0.18,\ 0.20,\ 0.26,\ \ldots @@ 
+\htmlClass{new}{\text{balance} \approx 3.3 \text{ octaves}:\ \approx 610 \text{ Hz}} @@ how high it sounds
+  </pre>
+  <p data-pid="427deb">Weighted-band technique: <b>weight each band by the filter chosen for the job, the ear filter for annoyance, the flat-ish filter for loud or low noise, flat for energy, and only then add the powers (17phys31); the band holding the most weighted power is the one whose treatment lowers the reading most, and the balance point of the weighted power shares along the octaves is a rough measure of how high, or shrill, a noise sounds.</b> The accepted measure of shrillness works on the ear’s own bands, with extra weight given to the highest.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·phys8.3.1</span><span class="ph understand">understand</span>Why can the band that holds most of a noise’s energy differ from the band that most needs treating, and what does the balance point of the weighted shares tell?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32phys84">
+  <h2 class="sthead"><span class="stno">32phys84</span>Gusts Made From Shaped Hiss</h2>
+  <p data-pid="eb1c16">Sarah tests a small passenger aircraft’s design on a computer before it flies. She needs rough air: gusts that are not a repeating wave but have the right spread of sizes. Measured gusts have a spectrum that is flat for slow changes and falls 6 dB per octave above a corner. So she makes them from flat noise passed through one leaky filter, as in footing 2.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the gust filter">
+H(\xi) = \tfrac{1}{k + 2\pi i\xi} @@ transfer (32j3)
+k = \tfrac{V}{L} @@ airspeed over a gust length
+\htmlClass{new}{\text{corner rises with speed, falls with } L} @@ faster flight, quicker gusts
+  </pre>
+  <p data-pid="83ae1a">From here on, the <i>gust length</i> L is the size of the typical eddy the aircraft flies through. Near the ground it grows with height, since eddies there are squeezed by the ground; well up it is fixed at some hundreds of metres. Flying through still-shaped air faster, the aircraft meets the same eddies sooner, so the corner in time rises with airspeed. A second, slightly different shape fits measured air better at high frequencies and is used where that matters.</p>
+  <p data-pid="45a96f">The design question is how hard the aircraft is shaken. The aircraft is itself a filter from gust to bump. Each band of the gust is multiplied by the aircraft’s squared gain there, and the energies of independent bands add (32e4, 30g3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s bump, band by band">
+\text{gust power: } 1.2,\ 0.4,\ 0.2,\ 0.08 @@ per band, m²/s²
+\text{squared gain: } 0.01,\ 0.04,\ 0.02,\ 0.005 @@ g² per m²/s²
+\text{products: } 0.012 + 0.016 + 0.004 + 0.0004 @@ 
+\htmlClass{new}{\sqrt{0.0324} \approx 0.18\,g} @@ the typical bump
+  </pre>
+  <p data-pid="fbc51e">Shaped-noise technique: <b>to make a random disturbance with a measured spectrum, pass flat noise through a filter whose squared gain has that spectrum’s shape, with its corner set by the speed and the size of the eddies; the typical size of a system’s response is then the square root of the total, over frequency, of the disturbance’s power times the system’s squared gain.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·phys8.4.1</span><span class="ph understand">understand</span>How is flat noise turned into a random disturbance with a chosen spectrum, and how is the typical size of a system’s response found from it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32phys85">
+  <h2 class="sthead"><span class="stno">32phys85</span>A Tyre’s Push Once a Turn</h2>
+  <p data-pid="db936a">Randy’s car shakes at one road speed. The tyre shop turns each tyre, loaded, against a drum and logs the push on the drum at eight evenly spaced points round one turn. The push is not quite steady: the tyre is a little stiffer or thicker on one side. The shaking comes mostly from the part that rises and falls once a turn.</p>
+  <pre class="lines" data-k="ember" data-label="this page: eight pushes, less their average, in newtons">
+34,\ 40,\ 22,\ 0,\ -22,\ -40,\ -34,\ 0 @@ at 0°, 45°, …, 315°
+a_1 = \tfrac{2}{8}\textstyle\sum F_k\cos\theta_k \approx 28 @@ shadow on the cosine (32a3)
+b_1 = \tfrac{2}{8}\textstyle\sum F_k\sin\theta_k \approx 28 @@ and on the sine
+\htmlClass{new}{\text{size } \sqrt{28^2 + 28^2} \approx 40 \text{ N, high at } 45^\circ} @@ the once-a-turn part
+  </pre>
+  <p data-pid="060672">From here on, a tyre’s <i>high point</i> is where its once-a-turn push peaks. The steel wheel under it is not quite round either; its once-a-turn part has a low point where its radius is least. Each is a turning arrow (26elec1), and they add as arrows. Turning the tyre on the wheel turns its arrow against the wheel’s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: tyre and wheel as arrows">
+|a + b\,e^{i\delta}|^2 = a^2 + b^2 + 2ab\cos\delta @@ two arrows, angle δ apart
+a = 40,\ b = 30:\ \delta = 0 \to 70 \text{ N} @@ high point on high point
+\htmlClass{new}{\delta = 180^\circ \to 10 \text{ N}} @@ high point on the low point
+  </pre>
+  <p data-pid="3be0ac">Once-a-turn technique: <b>to cut the once-a-turn shake of a turning part, log its push at evenly spaced points round one turn, take its first cosine and sine shadows to get the size and angle of its once-a-turn part, and mount it on its partner so the two once-a-turn arrows point opposite ways, leaving the difference of their sizes in place of their sum.</b> The second and higher turnings are read the same way, and matter at higher speeds.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·phys8.5.1</span><span class="ph understand">understand</span>Why are a turning part’s high point and its partner’s low point set opposite each other, and what is left over when they are?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32phys86">
+  <h2 class="sthead"><span class="stno">32phys86</span>Long Waves Feel Deeper Ground</h2>
+  <p data-pid="e667de">Claire wants to know how stiff the ground is under a field, down to some tens of metres, without drilling. She lays two ground sensors 10 m apart in a line and thumps the ground with a hammer beyond the first. Waves that roll along the surface pass both; for each frequency she reads the delay of the crests from one sensor to the next.</p>
+  <pre class="lines" data-k="ember" data-label="this page: speeds from two sensors">
+20 \text{ Hz}:\ \text{delay } 0.05 \text{ s} \to 200 \text{ m/s} @@ wavelength 10 m
+40 \text{ Hz}:\ \text{delay } 0.053 \text{ s} \to 190 \text{ m/s} @@ wavelength 4.8 m
+8 \text{ Hz}:\ \text{delay } 0.026 \text{ s} \to 380 \text{ m/s} @@ wavelength 48 m
+\htmlClass{new}{\text{speed depends on wavelength}} @@ the waves spread (32phys4)
+  </pre>
+  <p data-pid="c29389">A surface wave stirs the ground down to about a third to a half of its wavelength. In ground that stiffens with depth, the long waves reach the stiff layers and run fast; the short ones stay in the soft top. From here on, a <i>speed curve</i> is the crest speed against wavelength. A rough first reading turns each point into a depth and a stiffness: depth about a third of the wavelength, and the ground’s shear speed a little above the wave’s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a first reading of depth">
+\lambda = 4.8:\ \text{depth} \approx 1.6 \text{ m} @@ soft topsoil
+\lambda = 48:\ \text{depth} \approx 16 \text{ m} @@ stiffer below
+\htmlClass{new}{\text{shear speed} \approx \text{wave speed} \div 0.92} @@ for even ground
+  </pre>
+  <p data-pid="d27a22">For a better answer she guesses a stack of layers, works out the speed curve they would give, and adjusts the layers until the curve fits her readings in the least-squares sense (31m2). Working out the curve for given layers needs rung 33’s waves. With no hammer at all, the steady hum of traffic and sea does the same job, once the two sensors’ records are compared for each frequency over a long time.</p>
+  <p data-pid="4ace85">Speed-curve technique: <b>measure the crest speed of surface waves at many wavelengths from the delay between sensors; because a surface wave stirs the ground to about a third to a half of its wavelength, the speed curve maps stiffness against depth, read roughly point by point and then fitted by least squares with a stack of layers.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·phys8.6.1</span><span class="ph understand">understand</span>Why does the speed of a surface wave depend on its wavelength in layered ground, and how is that used to read stiffness against depth?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32phys87">
+  <h2 class="sthead"><span class="stno">32phys87</span>Two Pictures, One Near and One Far</h2>
+  <p data-pid="e3513a">Terry makes a poster that shows a cat up close and a dog from across the room. He blurs the dog’s photo, which keeps its slow changes across the page and drops its fine detail. He takes the cat’s photo less its own blur, which keeps only the cat’s fine detail. He adds the two.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the poster as two filters">
+P = D * g + (C - C * g) @@ g a bell (32e2)
+\hat P = \hat D\,\hat g + \hat C\,(1 - \hat g) @@ blends multiply (32d1)
+\hat g(\xi) = e^{-\pi a^2\xi^2} @@ near 1 for slow, 0 for fine
+\htmlClass{new}{\text{slow: the dog;\ fine: the cat}} @@ one picture, two bands
+  </pre>
+  <p data-pid="0a7523">What the eye sees depends on how many cycles of a pattern fit in one degree of its view. The eye is keenest at a few cycles a degree and blind past about fifty. Stepping back shrinks the poster in the view, so every pattern packs more cycles into a degree.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one stripe spacing, two distances">
+2 \text{ mm at } 0.5 \text{ m}:\ \approx 4 \text{ cycles a degree} @@ easily seen
+\htmlClass{new}{2 \text{ mm at } 4 \text{ m}:\ \approx 35 \text{ cycles a degree}} @@ nearly lost
+  </pre>
+  <p data-pid="dfb06f">Two-band technique: <b>add the slow part of one picture to the fine part of another, made by blurring and by subtracting the blur; close up the fine part dominates what is seen, and from afar the fine part is pushed past what the eye can resolve, so the slow part takes over.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·phys8.7.1</span><span class="ph understand">understand</span>Why does a picture made of one image’s slow part and another’s fine part read differently close up and from afar?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32phys88">
+  <h2 class="sthead"><span class="stno">32phys88</span>An Edge That Paints a Whole Region</h2>
+  <p data-pid="f8559a">Joy paints a card grey all over, then near a line down its middle makes the left side shade up into a light rim and the right side shade down into a dark rim. Away from the line both halves are the same grey. Most people see the whole left half as lighter.</p>
+  <p data-pid="65f6d4">The card is a true step less its own blur: all of a step’s sudden edge, none of its steady level. The eye’s centre-minus-surround weight (32bio21) has gain 0 for steady light, so it throws the steady part of a true step away too. After the eye’s weight, the card and a true step look nearly the same.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the card and a true step">
+\text{card} = S - S * b @@ a step less its blur
+g * \text{card} = g * S - (g * b) * S @@ the eye’s weight g
+\hat g \approx 0 \text{ where } \hat b \text{ lives} @@ g drops slow detail (32bio21)
+\htmlClass{new}{g * \text{card} \approx g * S} @@ the eye’s output, as if a step
+  </pre>
+  <p data-pid="564711">Edge-fill technique: <b>a filter with no gain for slow detail cannot tell a true step from an edge-only profile that differs from it only in slow detail, so if seeing begins with such a filter, an edge alone is read as a whole region lighter or darker.</b> Grey spots at the crossings of a white grid on black come from the same weight: a crossing has more bright surround than a street, so it is held back more.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·phys8.8.1</span><span class="ph understand">understand</span>Why can a filter that ignores slow changes make an edge alone look like a step in the whole level?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32phys89">
+  <h2 class="sthead"><span class="stno">32phys89</span>Peaks in Pairs Name a Song</h2>
+  <p data-pid="1be51d">Mike holds his phone up to a café speaker for ten seconds to name the song. The phone runs the stepped transform (32k) on short windows, one every hundredth of a second, and keeps only the loudest few peaks in each patch of time and frequency. From here on, the <i>peak map</i> is the list of those peaks, each a time and a frequency. Peaks survive chatter and a cheap speaker, since loud stays loud.</p>
+  <p data-pid="54f3c5">One peak is too common to name anything. So each peak is paired with a few peaks just after it, and the pair is written as a short label: first frequency, second frequency, time gap. The label does not depend on when the clip started. A library holds every label of every song, with the song and the time it occurs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: offsets of Mike’s matched labels, in seconds">
+\text{offset} = t_{\text{song}} - t_{\text{clip}} @@ for each matched label
+\text{song A}:\ 41.2,\ 41.2,\ 7.9,\ 41.2,\ 41.2,\ 41.2 @@ 
+\text{song B}:\ 12.0,\ 103.5 @@ chance matches
+\htmlClass{new}{\text{A: five agree at } 41.2 \text{ s}} @@ the tallest bar wins
+  </pre>
+  <p data-pid="2fe2e8">Chance matches scatter their offsets; the true song stacks them on one. Humming a tune to a search box needs a looser match, since the voice is in another key and pace: the rises and falls of the tune are compared instead of exact peaks.</p>
+  <p data-pid="8add19">Peak-pair technique: <b>to name a recording from a short noisy clip, keep only the loudest peaks of its short-window spectrum, label each pair of nearby peaks by their two frequencies and their time gap, look the labels up in a library of every song’s labels, and count, for each song, how many matches share one offset between song time and clip time; the song with a tall stack at one offset is the one.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·phys8.9.1</span><span class="ph understand">understand</span>Why are peaks labelled in pairs with their time gap, and why does counting matches that share one offset pick out the right recording?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32phys810">
+  <h2 class="sthead"><span class="stno">32phys810</span>Moves to Watch Out For</h2>
+  <p data-pid="aaf81c">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{flat hiss, so every octave band reads the same}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each band is twice as wide, so flat noise rises 3 dB a band (32phys81)
+\text{running sum of hiss, left to run}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it wanders without bound; let it leak by a share each step (32phys82)
+\text{treat the band with most energy first}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; weight the bands first; the ear’s loudest band may be another (32phys83)
+\text{bump} = \text{gust width} \times \text{peak gain}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; add power times squared gain over every band, then take the root (32phys84)
+\text{high point of tyre on high point of wheel}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; set them opposite: the arrows then subtract (32phys85)
+\text{shear speed read before the speed curve}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; measure speed against wavelength first; depth follows from wavelength (32phys86)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·phys8.10.1</span><span class="ph understand">understand</span>Which move above adds the sizes of two once-a-turn parts where they should cancel, and how is the partner turned to fix it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">32·phys8.11.1</span><span class="tagq">do</span>Take a list of octave-band levels for some noise, find its slope per hertz, weight it with the ear filter, and say which band you would treat first and why.</div>
+  <div class="chq"><span class="chid">32·phys8.11.2</span><span class="tagq">make</span>Make up the once-a-turn readings of a turning part and of its partner, find each high or low point, and work out the shake left when they are mounted best and worst.</div>
+  <div class="chq"><span class="chid">32·phys8.11.3</span><span class="tagq">converse</span>A noise with power like one over frequency puts equal power in every octave band. Decide whether equal power in every octave band forces power like one over frequency, and give a reason.</div>
+  <div class="chq"><span class="chid">32·phys8.11.4</span><span class="tagq">edge</span>Say what happens to the peak-pair method when a recording is played faster or slower than the library copy, and what change to the labels might survive it.</div>
+  <div class="chq"><span class="chid">32·phys8.11.5</span><span class="tagq">open</span>Many natural records show power close to one over frequency across a wide range. Say what kinds of cause could give that slope, and what you would measure first to tell them apart.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r32phys7.html">← 32·phys7 · how short can a flash of light be?</a><a href="r32stat3.html">32·stat3 · how do you read chaos from one measured series? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="5d0d27">Flat noise is <b>white noise</b>, the 1/f kind <b>pink noise</b> or <b>flicker noise</b>, and the 1/f² kind <b>Brownian noise</b> or <b>red noise</b>; the slope is the <b>spectral slope</b> or <b>colour</b> of the noise. Cassette hiss is <b>tape hiss</b>; the sky’s radio noise is <b>cosmic noise</b> or <b>galactic noise</b>, and noise from machines <b>man-made noise</b>. The running sum is <b>integration</b>, and the leaky one a <b>leaky integrator</b>. The ear filter is <b>A-weighting</b>, the flat-ish filter <b>C-weighting</b>, flat <b>Z-weighting</b>; shrillness is <b>sharpness</b>, measured in <b>acum</b>. The gust models are the <b>Dryden wind turbulence model</b> and the <b>von Kármán wind turbulence model</b>, the gust length the <b>turbulence scale length</b>, and the typical bump the <b>root-mean-square response</b>. The tyre’s once-a-turn push is its <b>first-harmonic radial force variation</b>, sideways pushes the <b>lateral force variation</b>, and mounting high on low <b>match mounting</b>; the wheel’s out-of-round is <b>runout</b>. The surface waves are <b>Rayleigh waves</b>, the speed curve a <b>dispersion curve</b>, and the method <b>surface-wave inversion</b>, called <b>SASW</b> or <b>MASW</b> with a hammer and <b>passive seismic</b> methods with background hum. The poster is a <b>hybrid image</b>; the edge card the <b>Cornsweet illusion</b> (also Craik, O’Brien and Cornsweet); the grey spots the <b>Hermann grid illusion</b>. Kin of these that the same reasoning touches are the <b>checker shadow illusion</b>, <b>colour constancy</b>, the <b>café wall illusion</b>, the <b>watercolour illusion</b>, the <b>Koffka ring</b> and the <b>irradiation illusion</b>. The song method is an <b>acoustic fingerprint</b>, the peak map a <b>constellation map</b>, the labels <b>hashes</b>, and humming search <b>query by humming</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="ace2e1">Robert Brown described the jiggling of pollen grains in water in 1827, which gave Brownian noise its name. John B. Johnson reported a noise rising toward low frequencies in vacuum tubes in 1925, the first known 1/f noise. Karl Jansky found radio noise coming from the Milky Way in 1932 and 1933. Harvey Fletcher and Wilden Munson measured the ear’s keenness against frequency in 1933, the root of A-weighting. Theodore von Kármán gave his turbulence spectrum in 1948. Lord Rayleigh described surface waves on a solid in 1885. Ludimar Hermann reported the grid illusion in 1870, and Tom Cornsweet described his edge illusion in 1970. Aude Oliva and Philippe Schyns made the first hybrid images in the 1990s. Avery Wang described the peak-pair method in 2003.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

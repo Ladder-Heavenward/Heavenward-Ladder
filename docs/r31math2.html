@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>31·math2 · How Do You Bound an Operator?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r31math.html">← 31·math how do mirrors build solids in many dimensions?</a><a href="r31math3.html">next: 31·math3 how do you certify that something is never negative? →</a></p>
+  <div class="tags"><span class="tag vcls">analysis and calculus</span><span class="tag math">31·math2 · mathematics</span></div>
+  <h1>How Do You Bound an Operator?</h1>
+  <p data-pid="5b3136">How do you bound an operator? 31i2 calls a straight map bounded when some C has ‖Lf‖ ≤ C‖f‖, and its stretch size ‖L‖ is the least such C. For a grid, 31f3 finds it as the top stretch σ₁; for a map given by a total, or on a space with no stretches to list, it has to be caught from above. This page bounds a map by one test function for its rows and one for its columns, bounds running averages, measures a grid by all its stretches at once, gets a bound between two ends from a function with a complex slope on a strip, finds how fast the powers of a map shrink, and turns a whole algebra of maps into functions.</p>
+  <p class="gesture" data-pid="6a2182">Never compute a stretch size when a bound will do. Split the map so that 31a3’s product bound or 31g2’s matched powers apply, and look for a test function that the map sends to a multiple of itself, or less. A bound proved at two ends holds in between.</p>
+</header>
+
+<section class="class step" data-step="31math21">
+  <h2 class="sthead"><span class="stno">31math21</span>One Test for the Rows, One for the Columns</h2>
+  <p data-pid="2d4d45">Sarah blurs a strip of pixels: each new brightness is half the old one plus a quarter of each neighbour’s. She wants to know whether the blur can ever raise the energy, the sum of the squares of the brightnesses. Every row of the blur’s grid adds to 1, and so does every column.</p>
+  <p data-pid="f28d5b">Split each row by 31a3’s product bound, with a test number qⱼ above 0 for each column and pᵢ above 0 for each row, so that the bound falls back on the sums of the grid against the tests.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bound, for K ≥ 0">
+\textstyle(\sum_j K_{ij}x_j)^2 \le \sum_j K_{ij}q_j \sum_j K_{ij}\frac{x_j^2}{q_j} @@ product bound (31a3)
+\textstyle\le \alpha p_i \sum_j K_{ij}\frac{x_j^2}{q_j} @@ rows against q
+\textstyle\sum_i (\cdot) \le \alpha \sum_j \frac{x_j^2}{q_j}\sum_i K_{ij}p_i @@ add over rows
+\htmlClass{new}{\textstyle\le \alpha\beta \sum_j x_j^2} @@ columns against p
+  </pre>
+  <p data-pid="034a10">Row-and-column technique: <b>if K ≥ 0 and there are test numbers p, q above 0 with Σⱼ Kᵢⱼqⱼ ≤ αpᵢ for every row and Σᵢ Kᵢⱼpᵢ ≤ βqⱼ for every column, then ‖K‖ ≤ √(αβ); the same holds for a map Tf(x) = ∫ K(x, y) f(y) dy with K ≥ 0 and test functions, totals in place of sums, and for K of any sign with |K| in its place.</b> Sarah’s blur, with every test equal to 1, has α = β = 1, so it never raises the energy.</p>
+  <p data-pid="189328">The tests need not be constant. On the half line, the map with K(x, y) = 1/(x + y) sends 1/√y to a multiple of 1/√x, and that one fact bounds it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: K(x, y) = 1/(x + y), test 1/√y">
+\textstyle\int_0^\infty \frac{dy}{(x + y)\sqrt y},\ \ y = xt^2 @@ 
+\textstyle = \frac{2}{\sqrt x}\int_0^\infty \frac{dt}{1 + t^2} = \frac{\pi}{\sqrt x} @@ arctan climbs to π/2
+\htmlClass{new}{\alpha = \beta = \pi,\ \ \|K\| \le \pi} @@ K is the same both ways
+  </pre>
+  <p data-pid="477322">No test does better here: π is the stretch size of this map, which is reported, not run.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·math2.1.1</span><span class="ph understand">understand</span>How do a test function for the rows and one for the columns bound the stretch size of a map given by a grid or a total, and why must the test functions be above zero?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31math22">
+  <h2 class="sthead"><span class="stno">31math22</span>Running Averages Stay in Check</h2>
+  <p data-pid="d026fa">Evita reads a rain gauge every day and keeps the running average: after n days, the total so far over n. A single wet day keeps the average above 0 for ever after. Can the sum of the squares of the averages be far larger than the sum of the squares of the readings?</p>
+  <pre class="lines" data-k="ember" data-label="this page: one wet day, then dry">
+a = (1, 0, 0, \ldots),\ \ A_n = \tfrac1n @@ 
+\textstyle\sum A_n^2 = \sum \tfrac1{n^2} \approx 1.645 @@ 
+\htmlClass{new}{1.645 \le 4 \cdot 1} @@ the bound below, p = 2
+  </pre>
+  <p data-pid="9555fc">Take the running average of a function, Tf(x) = (1/x) ∫₀ˣ f, so the grid is K(x, y) = 1/x for y < x and 0 beyond. With the test 1/√y, both the rows and the columns give back twice the test, and 31math21 bounds T by 2.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the running average, p = 2">
+\textstyle\int_0^x \frac1x\, y^{-1/2}\,dy = 2x^{-1/2} @@ rows
+\textstyle\int_y^\infty \frac1x\, x^{-1/2}\,dx = 2y^{-1/2} @@ columns
+\htmlClass{new}{\|T\| \le 2,\ \ \|Tf\|_2^2 \le 4\|f\|_2^2} @@ 31math21
+  </pre>
+  <p data-pid="f18a41">For any p above 1, write the average as Tf(x) = ∫₀¹ f(xt) dt: a total of squeezed copies of f. The copy f(xt), as a function of x, has p-size t^(−1/p) ‖f‖ₚ, and 31g2’s triangle for p-sizes, carried from sums to totals, bounds the total by the total of the sizes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: any p above 1">
+\textstyle\int_0^\infty |f(xt)|^p dx = \frac1t \|f\|_p^p @@ put u = xt
+\textstyle\|Tf\|_p \le \int_0^1 t^{-1/p}\,dt\ \|f\|_p @@ triangle for p-sizes
+\htmlClass{new}{= \tfrac{p}{p - 1}\|f\|_p} @@ 
+  </pre>
+  <p data-pid="569207">Running-average technique: <b>for p above 1 and readings aₙ ≥ 0 with running averages Aₙ, Σ Aₙᵖ ≤ (p/(p − 1))ᵖ Σ aₙᵖ; the same holds for the average of f over [0, x], with totals in place of sums; the factor cannot be made smaller, and at p = 1 there is no factor at all.</b> At p = 1 a single wet day already gives Σ 1/n, which passes every bound (22). The list form runs the same way and is reported here; that p/(p − 1) is the least factor is seen by testing f = x^(−1/p) cut off near 0 and far out.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·math2.2.1</span><span class="ph understand">understand</span>Why does the sum of the powers of the running averages stay within a fixed multiple of the sum of the powers of the readings, and what happens to that multiple as the power falls toward one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31math23">
+  <h2 class="sthead"><span class="stno">31math23</span>A Grid Measured by All Its Stretches</h2>
+  <p data-pid="b1ea50">Sarah stores a photo as a grid of greys and keeps only its largest pieces (31f4). She asks how far the kept picture is from the true one. The top stretch σ₁ measures the worst direction; she wants a measure that counts every piece.</p>
+  <p data-pid="a1a132">From here on, a grid’s <i>p-stretch size</i> is (σ₁ᵖ + σ₂ᵖ + ⋯)^(1/p), its stretches of 31f2 taken as a list and measured by the p-size. At p = 1 it is the <i>stretch sum</i>; at p = 2 it is the root of the sum of the squares of the entries, since Σσ² is the middle sum of AᵀA (27n); and as p grows it heads to σ₁.</p>
+  <pre class="lines" data-k="ember" data-label="this page: A with rows (3, 0) and (4, 5)">
+A^{\mathsf T}A:\ \text{rows } (25, 20),\ (20, 25) @@ 
+\text{stretches } 45,\ 5:\ \sigma = 3\sqrt5,\ \sqrt5 @@ 31f1
+p = \infty:\ 3\sqrt5 \approx 6.71 @@ top stretch
+p = 2:\ \sqrt{50} = \sqrt{9 + 16 + 25} \approx 7.07 @@ entries
+\htmlClass{new}{p = 1:\ 4\sqrt5 \approx 8.94} @@ stretch sum
+  </pre>
+  <p data-pid="d6282c">The stretch sum is a size because it is a largest: for any length-keeper W, the middle sum of WA = WUΣVᵀ is Σ σₖ(VᵀWU)ₖₖ, and the entries of a length-keeper have size at most 1; W = VUᵀ reaches it. A largest of straight readings obeys the triangle.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the stretch sum as a largest">
+\operatorname{s}(WA) = \operatorname{s}(V^{\mathsf T}WU\Sigma) @@ swap-sum (27n)
+\textstyle|\cdot| \le \sum \sigma_k |(V^{\mathsf T}WU)_{kk}| \le \sum \sigma_k @@ 
+\htmlClass{new}{W = VU^{\mathsf T}:\ \operatorname{s}(V\Sigma V^{\mathsf T}) = \sum \sigma_k} @@ reached
+  </pre>
+  <p data-pid="32d60d">Stretch-size technique: <b>for 1 ≤ p ≤ ∞, the p-stretch size is a size on the grids, unchanged when A is turned on either side by length-keepers; it falls as p rises, σ₁ ≤ the 2 size ≤ the stretch sum; the 2 size is the root of the sum of the squares of the entries; and the stretch sum is the largest size of the middle sum of WA over length-keepers W.</b> Keeping the r largest pieces misses A by (σᵣ₊₁ᵖ + σᵣ₊₂ᵖ + ⋯)^(1/p) in the p-stretch size, and no grid that reaches r dimensions does better, which is reported here. The stretch sum is to the number of pieces what 28math2’s bowls are to a hard cost: the bowl that stands in for it when a table with gaps is filled by the simplest grid.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·math2.3.1</span><span class="ph understand">understand</span>How does a grid’s list of stretches give a whole family of sizes, and why is the sum of the stretches a size?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31math24">
+  <h2 class="sthead"><span class="stno">31math24</span>A Bound at Two Ends Holds Between</h2>
+  <p data-pid="aecb77">Jean’s mixing desk sends two microphones to two speakers: the first speaker gets 0.5 of the first microphone and 0.2 of the second, the second speaker 0.6 and 0.3. The largest column sum bounds how much the total loudness can grow, and the largest row sum how loud the louder speaker can be. She wants a bound on the energy.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s desk">
+\text{columns}: 1.1,\ 0.5;\ \text{rows}: 0.7,\ 0.9 @@ 
+\|Ax\|_1 \le 1.1\|x\|_1,\ \ \|Ax\|_\infty \le 0.9\|x\|_\infty @@ the two ends
+\|Ax\|_2 \le \sqrt{1.1 \times 0.9}\,\|x\|_2 \approx 0.995\|x\|_2 @@ halfway
+\htmlClass{new}{\sigma_1 \approx 0.860} @@ the true stretch size (31f3)
+  </pre>
+  <p data-pid="f9a675">The bound halfway comes from a function with a complex slope. Suppose F has one on the strip 0 < re z < 1, is bounded and continuous on the closed strip, and |F| ≤ M₀ on the edge re z = 0 and |F| ≤ M₁ on re z = 1. Then G(z) = F(z) M₀^(z − 1) M₁^(−z) has |G| ≤ 1 on both edges. Multiplying by e^(εz²), which dies away up and down the strip, lets 26g’s largest size on the rim of a tall box hold G in, and ε then goes to 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the strip bound">
+|M^{z}| = M^{\operatorname{re} z} @@ M above 0 (26b)
+|G| \le 1 \text{ on both edges} @@ 
+|e^{\varepsilon z^2}| = e^{\varepsilon(x^2 - y^2)} \le e^{\varepsilon} @@ small far up and down
+\htmlClass{new}{|F(\theta + iy)| \le M_0^{1-\theta} M_1^{\theta}} @@ ε to 0
+  </pre>
+  <p data-pid="c7fbba">Two-ends technique: <b>if a straight map has stretch size at most M₀ from the p₀-size to itself and at most M₁ from the p₁-size to itself, then for every θ between 0 and 1, with 1/p = (1 − θ)/p₀ + θ/p₁, it has stretch size at most M₀^(1 − θ) M₁^θ from the p-size to itself; the proof builds, from x and a test list, a function with a complex slope on the strip and holds it in by its two edges.</b> With p₀ = 1, p₁ = ∞ and θ = ½ it gives p = 2 and the square root of the column bound times the row bound: 31math21 with every test equal to 1.</p>
+  <p data-pid="343774">The function on the strip raises the sizes of the entries of x to a power that moves with z, keeps their turns, and does the same to a list y on the other side, so that at z = θ it reads y against Ax; the details are reported, not run. The bound needs turning numbers: over the reals alone it can fail by a factor up to 2.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·math2.4.1</span><span class="ph understand">understand</span>How does a function with a complex slope on a strip carry a bound from two edges to every line between, and how does that give a bound for a map between two sizes from bounds at the two ends?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31math25">
+  <h2 class="sthead"><span class="stno">31math25</span>How Fast the Powers Shrink</h2>
+  <p data-pid="9ff29b">Mike has two reservoirs, one above the other. Each day the upper one loses half its water, all of it into the lower one, and the lower one loses half its own water to the river. The step grid is M with rows (½, 0) and (½, ½), and after n days the water is Mⁿ times the start.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s reservoirs">
+M^n = 2^{-n}\begin{pmatrix} 1 & 0 \\ n & 1 \end{pmatrix} @@ induction (4c)
+\|M\| = \tfrac12 \cdot \tfrac{1 + \sqrt5}{2} \approx 0.809 @@ top stretch
+\|M^{10}\|^{1/10} \approx 0.630 @@ 
+\|M^{100}\|^{1/100} \approx 0.524 @@ 
+\htmlClass{new}{\|M^n\|^{1/n} \to \tfrac12} @@ the stretch of M
+  </pre>
+  <p data-pid="36bbc8">The size of one step overstates the long-run shrinking. 27comp23 found the same for grids: the largest stretch is the limit of ‖Mⁿ‖^(1/n). The rule needs only a size and a product, so it holds far beyond grids.</p>
+  <p data-pid="c0759a">From here on, a <i>sized algebra</i> is a complete space with a size (31i1) with a product that adds and stretches straight in each slot, has a unit 1 of size 1, and obeys ‖ab‖ ≤ ‖a‖ ‖b‖. The grids under the top stretch, the bounded maps of a complete space, and the continuous functions on [u, v] under ‖·‖∞ are sized algebras. The <i>stretch set</i> of a is the set of turning numbers λ for which λ − a has no undo.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the stretch set is held in">
+\textstyle(\lambda - a)^{-1} = \sum_{n \ge 0} a^n / \lambda^{n+1} @@ 
+\text{settles when } |\lambda| > \lim \|a^n\|^{1/n} @@ root test, size-sum (31i2)
+\htmlClass{new}{\|a^n\| \le \|a\|^n \Rightarrow r(a) \le \|a\|} @@ 
+  </pre>
+  <p data-pid="d71c74">Shrink-rate technique: <b>in a sized algebra, ‖aⁿ‖^(1/n) settles at a limit r(a), at most ‖a‖; the stretch set of a is closed, bounded and never empty; and r(a) is the largest size of a point of the stretch set.</b> The limit exists because log ‖aⁿ‖ splits under, so 22math36 applies. That the stretch set reaches out to r(a) comes from reading (λ − a)⁻¹ by bounded readings (31i3): each reading has a complex slope wherever the undo exists, and 26l’s nearest trouble stops its power sum in 1/λ exactly at the stretch set. That step is sketched here, not run.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·math2.5.1</span><span class="ph understand">understand</span>Why can the size of one step overstate how fast the powers of a map shrink, and what limit gives the true rate?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31math26">
+  <h2 class="sthead"><span class="stno">31math26</span>An Algebra Turned Into Functions</h2>
+  <p data-pid="f9a07c">Joy records a voice with an echo: each sample comes back one step later at half strength. As a power sum the echo is a(z) = 1 + z/2, and running two such filters one after the other multiplies their power sums. To remove the echo she needs a filter b with ab = 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s echo">
+\tfrac{1}{1 + z/2} = \textstyle\sum (-\tfrac12)^k z^k @@ geometric (22)
+\textstyle\sum |{-\tfrac12}|^k = 2 @@ a finite size
+1 + z:\ \text{zero at } z = -1,\ |z| = 1 @@ a full-strength echo
+\htmlClass{new}{\tfrac{1}{1 + z} = \textstyle\sum (-1)^k z^k,\ \text{size endless}} @@ no undo
+  </pre>
+  <p data-pid="3a453d">Filters with Σ|aₖ| finite, sized by Σ|aₖ|, make a sized algebra in which ab = ba. Each point z with |z| ≤ 1 gives a reading a ↦ a(z) that keeps products. From here on, a <i>product reading</i> of a sized algebra with ab = ba is a reading φ, not 0, with φ(ab) = φ(a)φ(b). It has φ(1) = 1 and size 1; so here φ(z) = w with |w| ≤ 1, and φ is the reading at w.</p>
+  <p data-pid="c1ae7b">Function-picture technique: <b>in a sized algebra with ab = ba, send a to the function â(φ) = φ(a) on the product readings; this keeps sums and products, a has an undo exactly when â is never 0, the values of â are the stretch set of a, and the largest size of â is r(a) of 31math25.</b> For Joy’s filters it says that an echo can be removed by a filter of finite size exactly when its power sum is never 0 on the closed disc. For a symmetric grid it is 31o5’s f(A) = Σ f(λₖ)Eₖ, with the stretches as the readings.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the picture of a grid A = Σ λₖEₖ">
+\varphi_k(f(A)) = f(\lambda_k) @@ one reading per stretch
+f(A) \text{ undoable} \iff f(\lambda_k) \ne 0 @@ 
+\htmlClass{new}{r(f(A)) = \max_k |f(\lambda_k)|} @@ 
+  </pre>
+  <p data-pid="ba0dfb">When the algebra also has a turn-over a ↦ a* and a reading ω with ω(a*a) ≥ 0 for every a, the rule ⟨a, b⟩ = ω(b*a) is a product (31a1) once the a with ω(a*a) = 0 are set aside, and each a acts on that product space by multiplying. So such an algebra is an algebra of bounded maps on a product space; this is reported here, as is the fact that when ab = ba and ‖a*a‖ = ‖a‖², the function picture is exact: every continuous function on the readings comes from one a.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·math2.6.1</span><span class="ph understand">understand</span>How do the readings that keep products turn a sized algebra into an algebra of functions, and what does the picture say about which members have an undo?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31math27">
+  <h2 class="sthead"><span class="stno">31math27</span>Moves to Watch Out For</h2>
+  <p data-pid="8d4fca">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\|K\| \le \text{largest row sum}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the energy bound needs both the rows and the columns, as √(αβ) (31math21)
+\text{the test functions may be } 0 \text{ somewhere}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the split divides by the tests, so they must be above 0 everywhere (31math21)
+\text{running averages: factor } p/(p - 1) \text{ at } p = 1\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; at p = 1 one wet day gives a sum that passes every bound (31math22)
+\text{stretch sum} \le \sigma_1\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the sizes fall as p rises; the stretch sum is the largest of them (31math23)
+r(a) = \|a\|\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the size of one step may overstate the shrinking; only the limit of ‖aⁿ‖ to the power 1/n is r(a) (31math25)
+\text{the two-ends bound holds over the reals as it stands}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the strip needs turning numbers; over the reals it may fail by a factor up to 2 (31math24)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·math2.7.1</span><span class="ph understand">understand</span>Which move above trusts a single step or a single end to speak for the whole, and what second look would correct it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">31·math2.8.1</span><span class="tagq">do</span>Choose a grid of numbers none of them negative, bound its stretch size by its row and column sums, and compare the bound with its top stretch.</div>
+  <div class="chq"><span class="chid">31·math2.8.2</span><span class="tagq">make</span>Make a map given by a total with a kernel that is a power of x over a power of y on part of the half line, find a power test function, and bound its stretch size.</div>
+  <div class="chq"><span class="chid">31·math2.8.3</span><span class="tagq">converse</span>A test function for the rows and one for the columns give a bound. Decide whether every bounded map with a kernel that is never negative has such test functions, and say what you would look for.</div>
+  <div class="chq"><span class="chid">31·math2.8.4</span><span class="tagq">edge</span>Find what the running-average bound becomes when the power is very large, and what it says about the largest of the running averages compared with the largest reading.</div>
+  <div class="chq"><span class="chid">31·math2.8.5</span><span class="tagq">open</span>For many maps given by totals the exact stretch size between two p-sizes is not known. Choose such a map, bound it from above by a test function and from below by a test input, and say how you would close the gap.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r31math.html">← 31·math · how do mirrors build solids in many dimensions?</a><a href="r31math3.html">31·math3 · how do you certify that something is never negative? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="c43258">A straight map given by a grid or a kernel is an <b>operator</b> (an <b>integral operator</b> for a kernel), and its stretch size the <b>operator norm</b>. The row-and-column technique is the <b>Schur test</b>, and the 1/(x + y) bound is <b>Hilbert’s inequality</b> (its list form for the <b>Hilbert matrix</b>). The running-average technique is <b>Hardy’s inequality</b>, and the triangle carried to totals <b>Minkowski’s integral inequality</b>. The p-stretch sizes are the <b>Schatten norms</b>; the stretch sum is the <b>trace norm</b> or <b>nuclear norm</b>, the 2 size the <b>Frobenius</b> or <b>Hilbert-Schmidt norm</b>, and maps with a finite one are <b>Schatten class</b> operators; filling a table with gaps by the least stretch sum is <b>nuclear norm minimisation</b> for <b>matrix completion</b>. The strip bound is the <b>Hadamard three-lines</b> result and the two-ends technique the <b>Riesz-Thorin</b> result, part of <b>interpolation of operators</b>; the column and row bounds are the <b>1-norm</b> and <b>∞-norm</b> of a matrix. A sized algebra is a <b>Banach algebra</b>, the stretch set the <b>spectrum</b>, r(a) the <b>spectral radius</b> and the shrink-rate technique the <b>spectral radius formula</b> (<b>Gelfand’s formula</b>); filters of finite size form the <b>Wiener algebra</b>, and removing an echo is <b>Wiener’s 1/f result</b> in its disc form. Product readings are <b>characters</b>, the function picture the <b>Gelfand representation</b> (or Gelfand transform), algebras with ‖a*a‖ = ‖a‖² <b>C*-algebras</b>, a reading with ω(a*a) ≥ 0 a <b>positive functional</b> or <b>state</b>, and building the product space the <b>GNS construction</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="99f00b">Issai Schur gave his test in 1911. David Hilbert proved his inequality in lectures before 1906, and Schur found the constant π. G. H. Hardy proved the running-average bound in 1920, and the best constant was settled in the 1920s with help from Edmund Landau and Marcel Riesz. Hermann Minkowski gave the triangle for p-sizes in 1896. Robert Schatten and John von Neumann studied the stretch-size classes in the 1940s. Jacques Hadamard stated the three-circles form in 1896; Marcel Riesz proved the two-ends bound in 1927 and G. Olof Thorin gave the strip proof in 1939. Norbert Wiener proved his 1/f result in 1932. Israel Gelfand founded the theory of sized algebras in 1941, with the spectral radius formula and the function picture, and with Mark Naimark in 1943 and Irving Segal in 1947 built the product space from a positive reading.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

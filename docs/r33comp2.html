@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>33·comp2 · How Else Can a Field Be Computed Than on a Grid?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r33comp.html">← 33·comp how do you step heat and waves on a grid?</a><a href="r33comp3.html">next: 33·comp3 how does a machine step an equation forward? →</a></p>
+  <div class="tags"><span class="tag vcls">algorithms</span><span class="tag comp">33·comp2 · computing</span></div>
+  <h1>How Else Can a Field Be Computed Than on a Grid?</h1>
+  <p data-pid="e2a262">How else can a field be computed than on a grid? 33k put heat, a string and a still plate on a fine grid and stepped or swept it. That works, but a fine grid everywhere is costly, and often the question is narrower: one point’s temperature, the arrival time of a front, the pull on each of a million stars. This page gathers the other ways. Cut space alone and hand the rest to a stepper; spread the answer over smooth shapes that span the whole region; sweep on a ladder of coarser grids; fix arrival times smallest first; send random wanderers to the edge; place sources outside and match the edge; move sample particles through a field solved on a grid; and let a far cluster of bodies pull as one. Each uses rung 33’s statements, 33f’s circle average, 33l’s point source, 32k’s fast transform and 30q’s sample averages.</p>
+  <p class="gesture" data-pid="3ef0da">Spend the work only where the question needs it. If time is the hard part, cut space and let a good stepper deal with time. If the answer is smooth, describe it by a few smooth shapes. If the error is smooth, chase it on a coarse grid. If you want one point, walk to the edge from that point. If the region is empty of sources, put the unknowns on its edge. If the bodies are many, solve their field on a grid or lump the far ones together, and add the near ones by hand.</p>
+</header>
+
+<section class="class step" data-step="33comp21">
+  <h2 class="sthead"><span class="stno">33comp21</span>A Grid in Space Only, a Stepper in Time</h2>
+  <p data-pid="49f018">Claire models heat in a thin rod with both ends held at 0, u_t = κu_xx (33a1). 33k2 cut space and time together and found that the tick breaks the walk when r = κΔt/h² passes one half. She cuts space alone: N points a distance h apart, with the three-height quotient of 33k1 at each. What is left is one rate statement in time for each point, a system U′ = AU of the kind 27cb24 solved.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the rod, cut in space only">
+U_j' = \kappa\,\tfrac{U_{j+1} - 2U_j + U_{j-1}}{h^2} @@ one statement per point
+U' = A\,U @@ A has 1, −2, 1 times κ/h²
+A\,(\text{zigzag}) = -\tfrac{4\kappa}{h^2}\,(\text{zigzag}) @@ the fastest fading shape
+\htmlClass{new}{\text{forward: } \Delta t \cdot \tfrac{4\kappa}{h^2} < 2 \iff r < \tfrac12} @@ 24k4, the same bound as 33k2
+  </pre>
+  <p data-pid="9d8298">Now any stepper of 24k can take the time steps, and its own condition on the fastest rate is the whole story of the tick. The fastest rate of the system is the zigzag’s, which grows like 1/h², so a finer grid makes the system stiffer. The backward step of 24k4 is safe at every Δt; it costs one solve with a thin staircase grid (27comp21) a step.</p>
+  <p data-pid="019f08">From here on, to <i>cut space only</i> is to turn a statement in space and time into a system of rate statements in time alone, one for each grid point.</p>
+  <p data-pid="814fd6">Lines technique: <b>replace the space slopes of a statement in space and time by grid quotients at each point, leaving a system of rate statements in time, U′ = AU or U′ = F(U), and hand it to a stepper; the tick then obeys that stepper’s condition on the system’s fastest rate, which for heat grows like 1/h², so fine grids want steppers that are safe for stiff systems.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·comp2.1.1</span><span class="ph understand">understand</span>When space alone is cut, where does the limit on the time step come from, and why does a finer grid make it tighter?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33comp22">
+  <h2 class="sthead"><span class="stno">33comp22</span>Smooth Shapes Across the Whole Rod</h2>
+  <p data-pid="dd1d57">Claire’s start is smooth. 33k1’s quotient misses by about h², so halving h only quarters the error. 33a3 wrote the answer as a sum of sine shapes, each fading on its own. Keep the first N of them: each coefficient obeys its own rate statement and is solved exactly, and the only error is the shapes left out.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the rod in N shapes">
+u \approx \textstyle\sum_{n=1}^{N} b_n(t)\,\sin\tfrac{n\pi x}{L} @@ 
+b_n' = -\kappa\,(\tfrac{n\pi}{L})^2\,b_n @@ one rate statement each (33a2)
+\text{k continuous slopes: } b_n \text{ falls like } 1/n^{k+1} @@ 32h3
+\htmlClass{new}{\text{smooth start: error falls faster than every } N^{-p}} @@ against h² for the grid
+  </pre>
+  <p data-pid="24e46b">When the statement has a rate that changes along the rod, or a term like u², the shapes no longer keep apart. Then choose N points, crowded toward the ends as 31o4’s cosine points are, and make the unknowns the heights there. Pass the one polynomial through them (31o1), take its second slope at each point, and the result is a full grid D times the heights. That system goes to a stepper as in footing 1. From here on, such points are <i>matching points</i>.</p>
+  <p data-pid="ba51dd">The price: the grid is full, not thin, and a corner or a jump in the answer brings the error back to a power of N, with 32c4’s overshoot beside a jump. For sine and cosine shapes, 32k’s fast transform moves between heights and coefficients in about N log N steps.</p>
+  <p data-pid="eeb2cb">Whole-shape technique: <b>write the unknown as a sum of N shapes that span the whole region, such as sines, turnings or cosine polynomials, and either step their coefficients directly or make the heights at N matching points the unknowns, with slopes taken from the polynomial through them; for a smooth answer the error falls faster than every power of 1/N, while corners and jumps bring it back to a power.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·comp2.2.1</span><span class="ph understand">understand</span>Why does a sum of whole-region shapes beat grid quotients for a smooth answer, and what does a jump in the answer cost it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33comp23">
+  <h2 class="sthead"><span class="stno">33comp23</span>Sweep Rough Error Here, Smooth Error There</h2>
+  <p data-pid="b2308b">Jean solves a still rod, −u″ = f with ends fixed, on 64 pieces. 27comp24 met the idea of a ladder of coarser grids and left the waves to rung 32. Write the error as sine waves. One sweep that moves each value two thirds of the way to its neighbours’ average multiplies a wave of angle θ per point by its own number.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what one sweep does to each wave">
+e_j = \sin j\theta:\ \text{times } 1 - \tfrac23(1 - \cos\theta) @@ each wave on its own (32i2)
+\tfrac{\pi}{2} \le \theta \le \pi:\ \text{between } -\tfrac13 \text{ and } \tfrac13 @@ rough waves die fast
+\theta = \tfrac{\pi}{64}:\ \text{times } 0.9992 @@ smooth waves barely move
+\htmlClass{new}{\text{on every second point: } \theta \to 2\theta} @@ smooth looks rough again
+  </pre>
+  <p data-pid="598002">So sweep twice, and form the leftover f − AU. Carry it to the coarse grid by averaging each coarse point with weights ¼, ½, ¼. Solve for the correction there, by the same plan one level down. Carry the correction back, filling the in-between points with halfway values, add it, and sweep twice more. From here on, this round trip is a <i>cycle</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cost of one cycle">
+N + \tfrac{N}{2} + \tfrac{N}{4} + \cdots < 2N @@ along a rod
+N + \tfrac{N}{4} + \tfrac{N}{16} + \cdots < \tfrac43 N @@ on a plate
+\htmlClass{new}{\text{each cycle cuts the error by a fixed share}} @@ whatever N
+  </pre>
+  <p data-pid="2804fc">Ladder technique: <b>a sweep shrinks each error wave by its own factor, fast for waves rough on the grid and slowly for smooth ones; so sweep a few times, carry the leftover to a grid of half the points, solve for the correction there in the same way, carry it back and sweep again; each cycle costs a fixed multiple of the points and cuts the error by a share that does not depend on their number.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·comp2.3.1</span><span class="ph understand">understand</span>Why does one sweep kill rough error and leave smooth error, and why does a coarser grid fix that?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33comp24">
+  <h2 class="sthead"><span class="stno">33comp24</span>Arrival Times, Fixed Smallest First</h2>
+  <p data-pid="c56a55">Evita wants the walking time from a park gate to every point of the park, with mud where walking is slow. A front of arrival leaves the gate and moves at the local speed s, straight across its own level lines. So the arrival time T rises at 1/s for each metre along its steepest direction: the length of its uphill vector (28m2) is 1/s. From here on, this is the <i>front statement</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one grid point from two neighbours">
+|\nabla T| = 1/s @@ the front statement
+(\tfrac{T - a}{h})^2 + (\tfrac{T - b}{h})^2 = \tfrac{1}{s^2} @@ a: across, b: up or down
+a = b = 1,\ h = s = 1:\ T = 1 + \tfrac{1}{\sqrt2} \approx 1.71 @@ the larger root
+\htmlClass{new}{\text{true } \sqrt2 \approx 1.41:\ \text{an error that shrinks with } h} @@ one neighbour if |a − b| ≥ h/s
+  </pre>
+  <p data-pid="60af42">A point’s time is built only from smaller times beside it. So keep a band of points with trial times. The smallest trial time in the band cannot be improved by anything still unknown, since everything else arrives later. Fix it, update its neighbours’ trial times, and repeat. This is 4math31’s waves with costs; 4math35 left cost-ordered search to rung 42, which also carries how to keep the band so that finding its smallest costs about log N.</p>
+  <p data-pid="7ace61">Without the band, sweep instead: run through the grid in each of the four orders, left to right or back and up or down, replacing a time by the update when that is smaller, as 27comp22’s sweeps use new values at once. Every front direction lies in one of the four orders, so a few rounds of four finish.</p>
+  <p data-pid="c390dc">Front technique: <b>first arrival times obey |∇T| = 1/s; on a grid each point’s time comes from its smaller neighbours by the larger root of a quadratic; fixing the smallest trial time next, then updating its neighbours, gives every time in one pass, and sweeping the grid in its four orders until nothing changes gives the same times without ordering.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·comp2.4.1</span><span class="ph understand">understand</span>Why may the smallest trial arrival time in the band be fixed at once, and how does sweeping in several orders avoid the ordering?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33comp25">
+  <h2 class="sthead"><span class="stno">33comp25</span>Jumping to the Edge of the Largest Circle</h2>
+  <p data-pid="1b6c0b">Mike needs the still temperature at one point of an odd-shaped plate whose edge temperatures g are known. A grid would solve for every point. 33f2 says the value at a point is the average round any circle about it that lies in the plate, and 33c2 that a wanderer’s average carries heat. A wanderer from the centre of a circle leaves it at an evenly spread point of the rim.</p>
+  <p data-pid="861564">So the wanderer need not be followed step by step. Draw the largest circle about the point that fits in the plate, jump to an evenly chosen point of its rim, and repeat. Stop when within ε of the edge and read g at the nearest edge point. Average g over many such walks.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one walk, then many">
+r_k = \text{distance from } x_k \text{ to the edge} @@ 
+x_{k+1} = x_k + r_k(\cos\phi, \sin\phi) @@ φ evenly spread
+\text{stop when } r_k < \varepsilon;\ \text{score } g(\text{nearest edge point}) @@ 
+\htmlClass{new}{u(x) \approx \text{average score},\ \text{error} \approx \sigma/\sqrt n} @@ 30q1, n walks
+  </pre>
+  <p data-pid="68584b">Each walk takes only a few jumps, growing like log 1/ε, since every jump crosses a fixed share of the way to the edge. The work does not care how wiggly the edge is or how many points a grid would need; it cares only about how sure the answer must be.</p>
+  <p data-pid="0ae8d7">Circle-jump technique: <b>to find a still state at one point, jump repeatedly to an evenly chosen point on the largest circle or sphere about the present point that fits inside, stop within ε of the edge, score the edge value there, and average the scores of many walks; the error falls as one over the root of the number of walks, and no grid is built.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·comp2.5.1</span><span class="ph understand">understand</span>Why may a wanderer jump straight to the rim of the largest circle that fits, and what sets the error of the average?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33comp26">
+  <h2 class="sthead"><span class="stno">33comp26</span>Sources Outside, Strengths Matched on the Edge</h2>
+  <p data-pid="b5e037">Randy needs the voltage in the air round a charged metal body held at V, with 0 far away. The air is empty of charge, so the voltage is balanced there (33f1). 33l3’s point source, with the sign turned, is balanced everywhere but at its own point, and so is any sum of such sources placed inside the body, out of the air.</p>
+  <pre class="lines" data-k="ember" data-label="this page: sources inside, edge matched">
+\Phi(x) = \textstyle\sum_k \tfrac{q_k}{4\pi|x - p_k|} @@ balanced away from every p_k
+\textstyle\sum_k \tfrac{q_k}{4\pi|y_i - p_k|} = V \text{ at edge points } y_i @@ a square system (27l)
+\text{ball: one source at its centre},\ q = 4\pi R V @@ 
+\htmlClass{new}{\Phi = VR/r \text{ outside: exact}} @@ as 33l1’s shell
+  </pre>
+  <p data-pid="7dc2ba">For any other shape, place M sources inside and match at M edge points. Only the edge is cut up, so the unknowns grow with its area and not with the volume of air, and the answer far away comes free. But the grid is full, and sources set too deep inside make its columns nearly alike, so 27j’s magnifier blows up rounding. Spreading the sources over the edge itself, piece by piece, avoids that; using balanced shapes such as 33f4’s rⁿ cos nθ instead of sources is the same plan.</p>
+  <p data-pid="2217d6">From here on, a function balanced everywhere but at one point, with flux 1 out of it, is a <i>unit source</i>.</p>
+  <p data-pid="9cac59">Edge-source technique: <b>in a region free of sources, write the field as a sum of unit sources placed outside it or spread over its edge, each already balanced in the region, and choose their strengths so the sum matches the edge values at as many edge points; the unknowns live on the edge alone, at the price of a full grid that grows nearly undoable if the sources sit too far out.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·comp2.6.1</span><span class="ph understand">understand</span>Why is a sum of sources placed outside a region already balanced inside it, and what goes wrong when they sit too far away?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33comp27">
+  <h2 class="sthead"><span class="stno">33comp27</span>Sample Charges Moved Through a Grid Field</h2>
+  <p data-pid="35df4c">Terry models the electrons of a gas discharge tube. There are far too many to follow, so each of his sample particles stands for many electrons. The field comes from the charge, and the charge moves in the field; he does the two in turn on a line of grid points.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one tick of the loop">
+\text{share: point } j \text{ gets } 1 - \tfrac{d}{h},\ j{+}1 \text{ gets } \tfrac{d}{h} @@ charge to the grid
+\tfrac{\phi_{j+1} - 2\phi_j + \phi_{j-1}}{h^2} = -\tfrac{\rho_j}{\varepsilon_0} @@ the field, 33k1
+E_j = -\tfrac{\phi_{j+1} - \phi_{j-1}}{2h} @@ read back by the same shares
+\htmlClass{new}{v \leftarrow v + \tfrac{q}{m}E\,\Delta t,\ \ x \leftarrow x + v\,\Delta t} @@ the particles step
+  </pre>
+  <p data-pid="8e6f18">Reading the field back by the same shares used to spread the charge means no particle pushes itself. Two limits come from the plasma. The electrons ring at ω_p (24phys71), so the stepped ringing must stay sound: ω_pΔt < 2, as 32time1 found for a stepped spring. And the grid must be finer than the hiding length (24phys72), or the grid’s own coarseness heats the sample particles.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s limits">
+\omega_p\,\Delta t < 2 @@ in practice well below
+\htmlClass{new}{h \lesssim \lambda_D} @@ the hiding length
+  </pre>
+  <p data-pid="a745c8">Particle-and-grid technique: <b>follow sample particles that each stand for many, and each tick spread their charge to the nearest grid points by shares, solve the field’s statement on the grid, read the field back at each particle by the same shares, and step the particles; keep the tick below the plasma’s ringing and the grid below its hiding length.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·comp2.7.1</span><span class="ph understand">understand</span>Why is the field read back by the same shares used to spread the charge, and what two lengths or times bound the grid and the tick?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33comp28">
+  <h2 class="sthead"><span class="stno">33comp28</span>Masses on a Grid, Near Pairs by Hand</h2>
+  <p data-pid="afcb7f">Joy follows a million stars of a galaxy model. Each pull is Gm₁m₂/r², and every pair counts: half a million million pairs a tick. She spreads the masses onto a grid as in footing 7 and solves for the pull of all of them at once, by the fast transform (32k) and 32j’s rule that a rate statement divides each turning by its own number.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the field by transform">
+\nabla^2\Phi = 4\pi G\rho @@ 
+\hat\Phi(k) = -\tfrac{4\pi G\,\hat\rho(k)}{|k|^2} @@ each turning divided
+\htmlClass{new}{\text{cost about } N_g \log N_g,\ \text{not } N^2} @@ N_g grid points
+  </pre>
+  <p data-pid="0236b5">The transform treats the box as repeating (32a), which suits a piece of a larger universe. The grid blurs every pull over a few cells, so for pairs closer than that she adds the exact pull and takes off the grid’s version. And a close pass at nearly zero distance would fling two stars apart, which real stars, far apart and many, do not do; so the pull is blunted below a chosen length ε.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a blunted pull">
+F = \tfrac{G m_1 m_2\, r}{(r^2 + \varepsilon^2)^{3/2}} @@ 
+r \gg \varepsilon:\ F \approx \tfrac{G m_1 m_2}{r^2} @@ unchanged far off
+\htmlClass{new}{r \to 0:\ F \to 0} @@ no fling
+  </pre>
+  <p data-pid="de7cd1">Mesh-plus-pairs technique: <b>spread the masses onto a grid, find the potential of them all by dividing each turning of the density by its own number and transforming back, read the pull at each body, then add exact sums only for pairs closer than a few cells, less the grid’s version of those pairs, with the pull blunted below a chosen length so close passes do not fling.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·comp2.8.1</span><span class="ph understand">understand</span>Why does a grid solve need exact sums added for close pairs, and why is the pull blunted at very short range?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33comp29">
+  <h2 class="sthead"><span class="stno">33comp29</span>A Far Cluster Pulls as One Body</h2>
+  <p data-pid="d176b5">Claire has a galaxy model with stars bunched in clumps, where a grid wastes cells on empty space. 33l1 showed a round body pulls as its whole mass at its centre. A far clump is nearly so: its pull is nearly that of its total mass placed at its centre of mass.</p>
+  <p data-pid="8bd00d">She puts the stars in a box and cuts it into eight, and each part into eight, until each box holds one star or none. Each box keeps its mass and centre of mass. For a given star, she walks down from the top box: if the box’s size s over its distance d is below a set angle θ, the whole box counts as one body; otherwise she opens it and looks at its eight parts. From here on, such a nest of boxes is a <i>box tree</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the box tree saves">
+\tfrac{N(N-1)}{2}:\ N = 10^6 \to 5 \times 10^{11} \text{ pairs} @@ every pair
+s/d < \theta:\ \text{the box as one mass at its centre} @@ 
+\text{error of order } (s/d)^2 @@ the centre of mass kills the first term
+\htmlClass{new}{\text{about } N \log N;\ \theta = 0 \text{ is the full sum}} @@ 
+  </pre>
+  <p data-pid="ca07e0">Keeping more terms of each far box’s field, the corrections for how its mass is spread about its centre, and handing them from box to box instead of star by star, brings the cost down to about N for a set accuracy.</p>
+  <p data-pid="caf266">Box-tree technique: <b>nest the bodies in boxes cut into eight until each holds at most one, give each box its mass and centre of mass, and for each body open a box only when its size over its distance is above a set angle, otherwise counting it as one body; the work falls to about N log N, with an error of order the square of that ratio.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·comp2.9.1</span><span class="ph understand">understand</span>Why may a far clump be counted as one body at its centre of mass, and what does the opening angle trade?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="33comp210">
+  <h2 class="sthead"><span class="stno">33comp210</span>Moves to Watch Out For</h2>
+  <p data-pid="683b6d">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{cut space only, so any time step}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the stepper’s own bound on the fastest rate still holds, and it grows like 1/h² (33comp21)
+\text{whole-region shapes for an answer with a jump}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal, but the error falls only as a power, with a lasting overshoot (33comp22)
+\text{sweep only on the fine grid}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal, but smooth error barely shrinks a sweep; carry it to a coarser grid (33comp23)
+\text{fix arrival times in reading order}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a time is final only when it is the smallest in the band, or after sweeps in every order (33comp24)
+\text{close pairs from the grid alone}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the grid blurs pulls over a few cells; add the near pairs exactly (33comp28)
+\text{any box as one body}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only when its size over its distance is below the opening angle (33comp29)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">33·comp2.10.1</span><span class="ph understand">understand</span>Which move above trusts a grid for pulls between bodies that sit closer than a few cells, and what is added to fix it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">33·comp2.11.1</span><span class="tagq">do</span>Cut a heat statement in space only, find the fastest rate of the resulting system, and give the largest safe tick for the forward step and for the backward step.</div>
+  <div class="chq"><span class="chid">33·comp2.11.2</span><span class="tagq">make</span>Make up a region with a known still state, estimate its value at one point by jumps to the largest circle, and compare the error you see with the one the number of walks predicts.</div>
+  <div class="chq"><span class="chid">33·comp2.11.3</span><span class="tagq">converse</span>A sweep that kills rough error on a grid leaves smooth error. Decide whether a sweep that leaves error nearly unchanged must be facing smooth error, and give a reason.</div>
+  <div class="chq"><span class="chid">33·comp2.11.4</span><span class="tagq">edge</span>Say what happens to the box tree’s work and error as the opening angle heads to zero and as it grows large.</div>
+  <div class="chq"><span class="chid">33·comp2.11.5</span><span class="tagq">open</span>Some fields have both sharp fronts and smooth parts. Say how you would mix two of this page’s methods to spend effort only where it is needed, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r33comp.html">← 33·comp · how do you step heat and waves on a grid?</a><a href="r33comp3.html">33·comp3 · how does a machine step an equation forward? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="eb1ce8">Cutting space only is the <b>method of lines</b>; whole-region shapes are <b>spectral methods</b> (the <b>Galerkin</b> form steps coefficients), and heights at matching points the <b>collocation</b> or <b>pseudospectral method</b>, with <b>Chebyshev points</b> and a <b>differentiation matrix</b>; the error falling faster than every power is <b>spectral accuracy</b>. The ladder of grids is the <b>multigrid method</b>: the two-thirds sweep is <b>weighted Jacobi</b> as a <b>smoother</b>, averaging down is <b>restriction</b>, halfway filling <b>prolongation</b> or <b>interpolation</b>, and the cycle a <b>V-cycle</b>. The front statement is the <b>eikonal equation</b>; fixing smallest first is the <b>fast marching method</b>, the band the <b>narrow band</b> kept in a <b>heap</b>, and sweeping in four orders the <b>fast sweeping method</b>. Circle jumps are the <b>walk-on-spheres method</b>, a <b>Monte Carlo method</b>. Sources outside are the <b>method of fundamental solutions</b>, sources on the edge the <b>boundary element method</b>, balanced shapes the <b>Trefftz method</b>, and sums of exact pieces for ground water the <b>analytic element method</b>; the unit source is the <b>fundamental solution</b> or <b>Green’s function</b> of free space. Sample particles on a grid are the <b>particle-in-cell</b> (PIC) method, the shares <b>cloud-in-cell</b> weighting, ω_p the <b>plasma frequency</b> and λ_D the <b>Debye length</b>. The mesh with transform is the <b>particle mesh</b> (PM) method, with near pairs added <b>P3M</b> (particle-particle particle-mesh), and the blunting <b>gravitational softening</b> with ε the <b>softening length</b>. The box tree is an <b>octree</b> (a <b>quadtree</b> in the plane), the method the <b>Barnes-Hut simulation</b>, θ the <b>opening angle</b>, and more terms handed between boxes the <b>fast multipole method</b>, with <b>multipole expansions</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="1c0828">Steven Orszag and David Gottlieb shaped spectral methods around 1970 to 1977, and Cornelius Lanczos used Chebyshev matching points in 1938. Radii Fedorenko described multigrid in 1961 and Achi Brandt made it practical in the 1970s. James Sethian gave fast marching in 1996, with John Tsitsiklis giving an ordered method in 1995, and Hongkai Zhao analysed fast sweeping in 2005. Mervin Muller proposed walk-on-spheres in 1956. Erich Trefftz gave his method in 1926, and Viktor Kupradze and Mikhail Aleksidze the method of fundamental solutions in 1964; the boundary element method took its name in the 1970s, and Otto Strack built analytic elements in the 1980s. Francis Harlow began particle-in-cell around 1955, and Oscar Buneman and John Dawson brought it to plasmas around 1960. Roger Hockney and James Eastwood set out PM and P3M in 1981. Josh Barnes and Piet Hut published the box tree in 1986, and Leslie Greengard and Vladimir Rokhlin the fast multipole method in 1987.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>32·phys7 · How Short Can a Flash of Light Be?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r32phys6.html">← 32·phys6 what can you learn from how a signal matches itself?</a><a href="r32phys8.html">next: 32·phys8 what does a noise spectrum say? →</a></p>
+  <div class="tags"><span class="tag vcls">light and optics</span><span class="tag phys">32·phys7 · physics</span></div>
+  <h1>How Short Can a Flash of Light Be?</h1>
+  <p data-pid="75d864">How short can a flash of light be? 32f says a signal cannot be both short in time and narrow in colour. So a laser held to one pure colour shines steadily, and the shortest flashes, a few hundredths of a millionth of a millionth of a second, are made of a wide band of colours added in step. This page first asks how pure one laser colour can be and how it is held on a reference, then builds a flash by adding many colours of one laser in step, times a flash too short for any detector by matching it with itself, shortens and stretches flashes by sending colours down different paths, and shows why a steady train of flashes is the comb of 21meas76. It uses 24phys42’s ring-down, 26phys46’s width and life, 32phys6’s sharp lines, 32f’s two widths, 32phys61’s pace-picker and 32phys63’s self-match.</p>
+  <p class="gesture" data-pid="dd02b6">Width in time and width in colour are traded: one is about one over the other. To make a colour pure, make it last: store the light long and keep the mirrors still. To make a flash short, make it wide: add many colours with their turnings lined up, and keep every colour’s path the same length, or the flash smears.</p>
+</header>
+
+<section class="class step" data-step="32phys71">
+  <h2 class="sthead"><span class="stno">32phys71</span>How Pure One Laser Colour Can Be</h2>
+  <p data-pid="224ce5">Mike’s red gas laser has mirrors 0.3 m apart that let 1 part in 100 out at each round trip, and it gives out 1 mW at 474 THz. Light stored in it fades in 24phys42’s time; by 26phys46 an empty cavity of that fade answers a band of colours one over 2π times that time wide. From here on, that is the <i>cavity width</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s cavity">
+\tau = \tfrac{L}{c(1 - R)} = \tfrac{0.3}{3 \times 10^{8} \times 0.01} = 10^{-7} \text{ s} @@ 24phys42
+\Delta\nu_c = \tfrac{1}{2\pi\tau} \approx 1.6 \text{ MHz} @@ 26phys46
+  </pre>
+  <p data-pid="da17b8">Running, the laser is far narrower than that. Each lump of light given off by itself into the beam adds a small random turn to the stored wave, and the turns walk (30n1), so the colour spreads a little. The more light is stored, the smaller each lump’s share of the wave, so the spread falls as the power rises.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the floor and the shaking">
+\Delta\nu \approx \tfrac{\pi h\nu\,(\Delta\nu_c)^2}{P} @@ the floor
+= \tfrac{\pi \times 3.1 \times 10^{-19} \times (1.6 \times 10^{6})^2}{10^{-3}} \approx 0.0025 \text{ Hz} @@ 
+\text{whole waves: } \nu = \tfrac{qc}{2L},\ \ \tfrac{\delta\nu}{\nu} = -\tfrac{\delta L}{L} @@ a mirror shaken by δL
+\htmlClass{new}{\delta L = 1 \text{ nm}:\ \delta\nu \approx 1.6 \text{ MHz}} @@ shaking wins by a billionfold
+  </pre>
+  <p data-pid="1f27d3">So a real laser’s colour is set by how still its mirrors are, and the job is to hold it to something stiller (footing 2). A weak laser held pure can also set the colour of a powerful pulsed one, by feeding its light into the big laser’s cavity so that the big one starts on that colour. How far a laser’s colour lies from the line it is meant to sit on is its <i>offset from the line</i>.</p>
+  <p data-pid="e8bee8">Colour-floor technique: <b>a laser’s colour cannot be purer than about π hν (Δν_c)² / P, set by the random turns that light given off by itself adds to the stored wave, so it narrows with a narrower cavity width and more power; in practice it is far wider, since every share of change in the mirrors’ distance is the same share of change in the colour.</b> The factor π differs between books by how the widths are counted.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·phys7.1.1</span><span class="ph understand">understand</span>What sets the purest colour a laser can have, and why is a real laser’s colour usually set by something else?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32phys72">
+  <h2 class="sthead"><span class="stno">32phys72</span>Holding a Laser on a Cavity’s Line</h2>
+  <p data-pid="0e504e">Claire holds her laser on a reference: two mirrors on a block of glass 10 cm long, keeping all but 3 parts in 10 000 at each bounce. Light bounced round it adds as a geometric sum of turnings (22, 26a), so it passes only near colours that fit whole waves, and those pass sharply.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s reference">
+t^2 \textstyle\sum_k (R e^{i\phi})^k = \tfrac{t^2}{1 - R e^{i\phi}} @@ every round trip added
+\text{lines every } \tfrac{c}{2L} = 1.5 \text{ GHz} @@ 
+\text{sharpness} = \tfrac{\pi\sqrt R}{1 - R} \approx 10\,500 @@ spacing over width
+\htmlClass{new}{\text{line width} \approx 150 \text{ kHz}} @@ 
+  </pre>
+  <p data-pid="ddd909">Its share sent back dips to nothing at the line, alike on both sides, so it says how far off the laser is, not which way. Claire wobbles the light’s turn at Ω, 20 MHz, far outside the line. That makes two side colours at ±Ω (21phys75), which miss the line and come back whole. The colour at the centre comes back with the cavity’s turning F, whose angle changes sign across the line.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the signed reading">
+F \approx \tfrac{ix}{1 + ix},\ \ x = \tfrac{2\,\delta}{\text{width}} @@ near the line
+|F|^2 = \tfrac{x^2}{1 + x^2} @@ even: no side
+\text{Im}\,F = \tfrac{x}{1 + x^2} @@ odd: the side
+\htmlClass{new}{\varepsilon \propto \sqrt{P_c P_s}\ \text{Im}\,F} @@ the beat at Ω, picked out (32phys61)
+  </pre>
+  <p data-pid="de4877">The centre colour beats with each side colour at Ω on the detector. Read by the pace-picker at Ω, the beat’s part that follows the imaginary part of F is a signed error: zero exactly on the line, its sign saying which side, steep over a band as wide as the line. A loop turns the laser’s colour to hold it at zero.</p>
+  <p data-pid="2dfa10">Side-colour lock technique: <b>wobble a laser’s turn at a pace beyond a cavity’s line width, so side colours come back whole while the centre colour comes back with the cavity’s turning; the beat at the wobble’s pace, picked out by a pace-picker, follows the imaginary part of that turning, which is zero on the line and changes sign across it, so it is a signed error that holds the laser to a line as narrow as the cavity’s spacing over its sharpness π√R/(1 − R).</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·phys7.2.1</span><span class="ph understand">understand</span>Why does the light sent back from a cavity not tell which side of its line a laser is, and how do side colours give a signed error?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32phys73">
+  <h2 class="sthead"><span class="stno">32phys73</span>Many Colours in Step Make a Train of Flashes</h2>
+  <p data-pid="6a5a20">Sarah’s laser crystal is sapphire with titanium in it, which gives light over 40 nm around 800 nm, and her cavity is 1.875 m long. It can shine in every colour that fits whole waves, spaced c/(2L) apart, about 234 000 of them. From here on, each such colour is a <i>cavity colour</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s cavity colours">
+\tfrac{c}{2L} = \tfrac{3 \times 10^{8}}{3.75} = 80 \text{ MHz} @@ the spacing
+\Delta\nu = \tfrac{c\,\Delta\lambda}{\lambda^2} = \tfrac{3 \times 10^{8} \times 4 \times 10^{-8}}{6.4 \times 10^{-13}} @@ 
+\approx 1.9 \times 10^{13} \text{ Hz}:\ N \approx 234\,000 @@ cavity colours in the band
+  </pre>
+  <p data-pid="43c7da">Added with their turnings lined up, N equal turnings spaced Δ apart sum to 32phys6’s sharp-lines size, with time in place of angle. They pile up to N times the size every 1/Δ, a round trip, and fall to nothing 1/(NΔ) later. With random turnings the same power comes out as a jumble. Something must line them up: in Sarah’s crystal a bright flash bends its own light inward, as a weak lens, and so slips through a narrow slit that stops dim steady light.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the flash">
+\Big|\tfrac{\sin(N\pi\Delta t)}{\sin(\pi\Delta t)}\Big| @@ sharp lines (32phys6), in time
+\text{one every } \tfrac{1}{\Delta} = 12.5 \text{ ns} @@ a round trip
+\text{bell: width} \times \text{band} \ge 0.44 @@ 32f’s 1/(4π) in half-height widths
+\htmlClass{new}{\text{width} \ge \tfrac{0.44}{1.9 \times 10^{13}} \approx 23 \text{ fs}} @@ 
+  </pre>
+  <p data-pid="616dd6">Lined-up-colours technique: <b>a cavity’s colours, spaced c/(2L), added with their turnings lined up, give one flash each round trip 2L/c, as short as about one over the whole band, and for a bell-shaped band 0.44 over it at half height; with random turnings the same power comes as a jumble, so a laser makes flashes only when something favours bright light, such as the crystal’s own lens.</b> A laser whose colour sweeps can be locked the same way, with a fibre a round trip long holding each colour until the sweep comes round again.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·phys7.3.1</span><span class="ph understand">understand</span>Why do many cavity colours added with their turnings lined up make a train of short flashes, and what sets how short each flash can be?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32phys74">
+  <h2 class="sthead"><span class="stno">32phys74</span>A Flash Timed by Itself</h2>
+  <p data-pid="2a5b16">Joy must measure a flash some 20 fs long; the fastest detector answers in tens of picoseconds, a thousand times too slow. So she times the flash with itself. She splits it, delays one copy by τ on a moving mirror, and crosses the two in a crystal that doubles light (23elec8). Doubled light comes only where both copies are present, so its energy is the self-match of the flash’s brightness (32phys63).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the self-timed trace">
+A(\tau) = \int I(t)\,I(t - \tau)\,dt @@ a self-match, against delay
+\text{bells: width of } A = \sqrt2 \times \text{width of } I @@ squares of widths add (30g3)
+\text{read: } 34 \text{ fs at half height} @@ 
+\htmlClass{new}{\text{flash} \approx \tfrac{34}{1.414} \approx 24 \text{ fs}} @@ if it is a bell
+  </pre>
+  <p data-pid="d740b8">The trace is always the same on both sides of no delay, so it cannot say which way a flash leans, and the step from its width to the flash’s needs a guess at the shape: √2 for a bell, other numbers for other shapes. From here on, the trace is the <i>self-timed trace</i>.</p>
+  <p data-pid="f62a3e">Better: Joy spreads the doubled light into its colours at each delay, and records a picture of colour against delay. That picture holds both the flash’s shape and how its colour changes from front to back, and a program finds the one flash that would draw it, by trying and correcting.</p>
+  <p data-pid="cfe714">Self-timing technique: <b>a flash too short for any detector is timed by crossing it with a delayed copy of itself in a crystal that doubles light, whose output against delay is the self-match of its brightness; the self-match is as wide as the flash times a factor set by the assumed shape, √2 for a bell, and says nothing of lean or colour change, which spreading the doubled light into colours at each delay recovers.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·phys7.4.1</span><span class="ph understand">understand</span>How does a flash shorter than any detector can follow get timed by a copy of itself, and what does that trace leave unknown?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32phys75">
+  <h2 class="sthead"><span class="stno">32phys75</span>Colours Sent Down Different Paths</h2>
+  <p data-pid="dd0f97">Terry sends a 24 fs flash through 1 cm of glass. Glass slows blue more than red (26phys5), so the red end of the flash comes out first and the blue last, and the flash is longer. From here on, a flash whose colour changes from front to back is <i>swept</i>. For a bell the stretch follows from 32l2’s bell with a turn inside.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one centimetre of glass">
+w^\prime = w\sqrt{1 + \big(\tfrac{4\ln 2\ \beta}{w^2}\big)^2} @@ β: the glass’s spread of delays
+\beta \approx 360 \text{ fs}^2,\ \ w = 24 \text{ fs} @@ 1 cm of glass at 800 nm
+\htmlClass{new}{w^\prime \approx 24 \times \sqrt{1 + 1.73^2} \approx 48 \text{ fs}} @@ doubled
+  </pre>
+  <p data-pid="1e285c">To undo it, send red by a longer path than blue: through a pair of prisms, where red is bent less and crosses more glass; off a mirror of thickening layers (32phys53); or off a thin gap behind a weak mirror, which sends all the light back but holds some colours longer. Spreading the colours across a mask with a grating, which sets each colour’s size and delay, and gathering them again shapes a flash at will, one number for each colour (32i2).</p>
+  <p data-pid="cd2fdc">A flash too strong would burn the amplifier’s glass (24phys45). So it is swept on purpose with a grating pair, ten thousand times longer, amplified while its peak power is low, and squeezed back by a matched pair. Strong light also sweeps itself: in glass the bending number rises with brightness, so the peak’s own turning runs faster and new colours are made, which a squeeze then turns into a shorter flash.</p>
+  <pre class="lines" data-k="ember" data-label="this page: stretch, amplify, squeeze">
+1 \text{ J in } 200 \text{ ps}:\ 5 \times 10^{9} \text{ W} @@ safe in the amplifier
+\htmlClass{new}{1 \text{ J in } 25 \text{ fs}:\ 4 \times 10^{13} \text{ W}} @@ after the squeeze
+  </pre>
+  <p data-pid="22358e">Colour-path technique: <b>glass delays each colour by its own amount, so a short flash is swept and lengthened, and a path longer for the colours that ran ahead, by prisms, thickening layers, a weak-mirror gap or a grating and mask, undoes or shapes it; a weak flash is swept long on purpose, amplified below the damage limit and squeezed back; brightness-driven sweeping makes new colours that a squeeze turns into a shorter flash.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·phys7.5.1</span><span class="ph understand">understand</span>Why does a clear material lengthen a short flash, and how does a path that is longer for some colours both undo that and let a flash be amplified safely?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32phys76">
+  <h2 class="sthead"><span class="stno">32phys76</span>Why a Train of Flashes Is a Comb</h2>
+  <p data-pid="a0ccbf">Evita’s laser sends a flash every 4 ns. 21meas76 measured light against such a train’s row of evenly spaced colours, its teeth, and said rung 32 would show why a train is a row. A signal that repeats every T is a sum of turnings at whole multiples of 1/T (32a, 32h2): teeth spaced f_r = 1/T.</p>
+  <p data-pid="7ba2ae">Yet the train does not quite repeat. Inside the cavity the outline of a flash and the waves under it travel at different speeds (32phys4’s two speeds), so from one flash to the next the waves slip under the outline by a turn Δφ. A slide of every flash by its own extra turn moves every tooth by the same amount.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the offset">
+f_k = k\,f_r + f_0,\ \ f_0 = \tfrac{\Delta\phi}{2\pi}\,f_r @@ every tooth slid alike
+f_r = 250 \text{ MHz},\ \Delta\phi = 0.50 \text{ rad} @@ 
+\htmlClass{new}{f_0 \approx 20 \text{ MHz}} @@ counted by 21meas76’s doubling
+  </pre>
+  <p data-pid="9874d0">Doubling needs teeth a whole octave apart, wider than any laser’s band. The flashes are sent through a thin fibre whose brightness-driven sweeping (footing 5) makes new colours until the row spans an octave, and since that happens alike to every flash, the new teeth keep the same spacing and offset.</p>
+  <p data-pid="c0086c">Train-comb technique: <b>a train of flashes every T is a row of teeth spaced f_r = 1/T, because a repeat is a sum of turnings at whole multiples of its pace; the waves slip under each flash’s outline by a turn Δφ per flash, which slides every tooth by f_0 = (Δφ/2π) f_r; widened to an octave in a fibre, the row lets f_0 be counted by doubling, so every tooth is fixed by two radio frequencies.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·phys7.6.1</span><span class="ph understand">understand</span>Why is a steady train of flashes a row of evenly spaced colours, and why are those colours all slid by the same offset?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32phys77">
+  <h2 class="sthead"><span class="stno">32phys77</span>Moves to Watch Out For</h2>
+  <p data-pid="f9b1e1">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a stiller laser from more power alone}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; power lowers only the floor; shaking mirrors set the real width (32phys71)
+\text{lock to the dip in light sent back}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the dip is the same on both sides; side colours give a signed error (32phys72)
+\text{many colours at once make flashes}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only with their turnings lined up; random turnings make a jumble (32phys73)
+\text{trace width} = \text{flash width}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a self-match is wider: √2 times for a bell (32phys74)
+\text{amplify first, then sweep}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; sweep first, so the peak stays below the damage limit, then squeeze (32phys75)
+\text{teeth at } k\,f_r \text{ exactly}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the waves slip under the outline each flash, sliding every tooth by f_0 (32phys76)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·phys7.7.1</span><span class="ph understand">understand</span>Which move above takes the width of a flash’s self-timed trace for the width of the flash, and what must be assumed to get from one to the other?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">32·phys7.8.1</span><span class="tagq">do</span>Choose a band of colours and a cavity length, find the number of cavity colours, the time between flashes and the shortest flash a bell-shaped band allows.</div>
+  <div class="chq"><span class="chid">32·phys7.8.2</span><span class="tagq">make</span>Make up a flash shape that is not a bell, find its self-timed trace, and find the factor between the two widths.</div>
+  <div class="chq"><span class="chid">32·phys7.8.3</span><span class="tagq">converse</span>Lined-up cavity colours make short flashes. Decide whether a laser that gives short flashes must have its colours lined up, and give a reason.</div>
+  <div class="chq"><span class="chid">32·phys7.8.4</span><span class="tagq">edge</span>Say what happens to the shortest possible flash as the band of colours grows until the flash is about one wave of the light long, and what the comb’s offset then means.</div>
+  <div class="chq"><span class="chid">32·phys7.8.5</span><span class="tagq">open</span>A laser’s colour is held to a cavity, which is held still by its glass. Say what would limit the purest colour such a lock can give, and what you would try first to push past it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r32phys6.html">← 32·phys6 · what can you learn from how a signal matches itself?</a><a href="r32phys8.html">32·phys8 · what does a noise spectrum say? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="9ec351">The purity of a laser’s colour is its <b>laser linewidth</b>, its floor the <b>Schawlow-Townes linewidth</b>, the cavity width the <b>cold cavity linewidth</b>, and the fade of stored light <b>optical decay</b> or the <b>photon lifetime</b>; the offset from the line is the <b>laser detuning</b>, and a weak pure laser setting a powerful one’s colour an <b>injection seeder</b>. The reference is an <b>optical cavity</b> or <b>Fabry-Pérot cavity</b>, its spacing the <b>free spectral range</b>, and its sharpness the <b>finesse</b>; the lock is the <b>Pound-Drever-Hall technique</b>, the wobble <b>phase modulation</b> by an <b>electro-optic modulator</b>, the side colours <b>sidebands</b>, and ε the <b>error signal</b>. Lining up the cavity colours is <b>mode locking</b>, the cavity colours <b>longitudinal modes</b>, the crystal <b>titanium-sapphire</b>, and its own lens <b>Kerr-lens mode locking</b>; the product of widths is the <b>time-bandwidth product</b>, and a bell flash with the least is <b>transform-limited</b>; the sweeping laser with a long fibre uses <b>Fourier domain mode locking</b>. The self-timed trace is an <b>optical autocorrelation</b>, the colour-and-delay picture <b>frequency-resolved optical gating</b> (FROG). A swept flash is <b>chirped</b>, the glass’s spread of delays its <b>group delay dispersion</b>; the prisms are a <b>prism compressor</b>, the weak-mirror gap a <b>Gires-Tournois etalon</b>, the grating and mask <b>femtosecond pulse shaping</b>, sweeping by brightness <b>self-phase modulation</b> from the <b>Kerr effect</b>, and stretch, amplify, squeeze <b>chirped pulse amplification</b>. The comb is an <b>optical frequency comb</b>, the slip of the waves under the outline the <b>carrier-envelope phase</b> slip, f_0 the <b>carrier-envelope offset frequency</b>, the octave of teeth a <b>supercontinuum</b>, and counting f_0 by doubling <b>f-2f self-referencing</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="c0ee3b">Arthur Schawlow and Charles Townes gave the floor of a laser’s colour in 1958. Robert Pound held a microwave source on a cavity in 1946, and Ronald Drever, John Hall and others made the optical lock in 1983. Lasers were first mode locked in 1964; Wilson Sibbett’s group found the crystal’s own lens did it in 1991. Charles Gires and Pierre Tournois described their weak-mirror gap in 1964, and Richard Fork and others the prism pair in 1984. Rick Trebino and Daniel Kane introduced the colour-and-delay picture in the early 1990s. Donna Strickland and Gérard Mourou made stretch, amplify, squeeze work in 1985 and shared the Nobel Prize in Physics in 2018. Theodor Hänsch and John Hall built the comb on a train of flashes around 1999 and 2000 and shared the Nobel Prize in Physics in 2005.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

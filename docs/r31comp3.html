@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>31·comp3 · How Does a Network Learn a Shortcut?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r31comp2.html">← 31·comp2 how do you find the few patterns inside a big table?</a><a href="r31comp4.html">next: 31·comp4 what tools handle big or awkward matrices? →</a></p>
+  <div class="tags"><span class="tag vcls">machine learning and AI</span><span class="tag comp">31·comp3 · computing</span></div>
+  <h1>How Does a Network Learn a Shortcut?</h1>
+  <p data-pid="bddd9d">How does a network learn a shortcut? 28now built a machine of layers and trained every knob by carrying slopes backwards and stepping downhill. Done plainly, that is slow and fragile: a picture has too many dots for a knob on each, a deep stack passes back almost no slope, a large machine is too costly to run, a machine with one answer per class cannot meet a new class, and slopes carried back through time are worse still. This page counts what a sliding window holds, adds each block’s input back to its output, trains a small machine on a large one’s softened shares, trains twin copies of one machine to place alike things near, and leaves a random tangle fixed and fits only its read-out by 31m’s least squares.</p>
+  <p class="gesture" data-pid="0b24d6">Ask where the cost or the trouble lies, and take a shortcut around it. Share knobs that do the same job, give the slope a road that skips the layers, let a good machine’s guesses teach a cheap one, learn a distance instead of a list of classes, and train only the part that least squares can fit in one solve. Then count: the sizes of layers and windows say what each one holds and sees.</p>
+</header>
+
+<section class="class step" data-step="31comp31">
+  <h2 class="sthead"><span class="stno">31comp31</span>Sliding a Small Window Over a Picture</h2>
+  <p data-pid="ee6c6f">Jean’s photo sorter takes pictures of 32 by 32 dots, each with three colours. A layer that joined every dot to each of sixteen outputs would need about forty-nine thousand knobs, and an edge learned in one corner would be unknown in another. So a small window of 3 by 3 weights slides over the picture; at each place the output is the weighted sum of the dots under it, as 30comp43 guessed a dot from its neighbours. The same weights serve every place.</p>
+  <p data-pid="5352e8">From here on, the <i>window</i> is the small grid of weights, its <i>step</i> how many dots it moves each time, and its <i>border</i> the rows of 0 added round the picture so the window can sit at the edges.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one layer’s sizes">
+\text{out} = \big\lfloor \tfrac{n + 2p - k}{s} \big\rfloor + 1 @@ n dots, window k, border p, step s
+n = 32,\ k = 3,\ p = 1,\ s = 1:\ 32 @@ same size
+s = 2:\ \lfloor 31/2 \rfloor + 1 = 16 @@ half each way
+\htmlClass{new}{3 \cdot 3 \cdot 3 \cdot 16 + 16 = 448 \text{ knobs}} @@ whatever the picture size
+  </pre>
+  <p data-pid="bd4af8">Stacked layers see more. One output of the first layer sees 3 by 3 dots; one of the second sees 5 by 5; each layer adds its window less one, times the product of all the steps before it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what one output sees">
+r_\ell = r_{\ell-1} + (k_\ell - 1)\,s_1 s_2 \cdots s_{\ell-1} @@ 
+\text{three layers, } k = 3,\ s = 1:\ 1 + 2 + 2 + 2 = 7 @@ 
+\htmlClass{new}{\text{step } 2 \text{ first: } 1 + 2 + 4 + 4 = 11} @@ steps widen the view
+  </pre>
+  <p data-pid="1581f8">Window technique: <b>a layer that slides one small window of weights over a grid, with border p and step s, gives an output ⌊(n + 2p − k)/s⌋ + 1 wide, holds k × k × (colours in) × (outputs) weights plus one per output whatever the grid’s size, and each output of layer ℓ sees a square r_ℓ wide, with r_ℓ = r_{ℓ−1} + (k_ℓ − 1) times the product of the earlier steps.</b> Rung 32 carries the sliding sum as an operation of its own.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp3.1.1</span><span class="ph understand">understand</span>How do the window, the border and the step set the size of a layer’s output, and why does the count of weights not depend on the size of the grid?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp32">
+  <h2 class="sthead"><span class="stno">31comp32</span>Adding the Input Back</h2>
+  <p data-pid="124dba">Mike stacks fifty layers in place of twenty and finds the deeper machine trains worse, even on its own training pictures. 28now3 carries the slope back as a product of one slope per layer. If each layer’s slope is about 0.8, fifty of them leave almost nothing for the first layers.</p>
+  <p data-pid="0bd796">So each block adds its input to its output: y = x + F(x). By 28c’s chain of flat maps the block’s slope is now one plus F’s slope, and the product carried back keeps a term that passes straight through.</p>
+  <pre class="lines" data-k="ember" data-label="this page: slopes carried back through fifty">
+\text{plain: } 0.8^{50} \approx 1.4 \times 10^{-5} @@ the first layers barely learn
+y = x + F(x):\ \tfrac{dy}{dx} = 1 + F\,{}^\prime @@ a block with a skip
+(1 \pm 0.02)^{50} \approx 0.4 \text{ to } 2.7 @@ small slopes for F
+\htmlClass{new}{F = 0:\ \text{the block passes } x \text{ unchanged}} @@ a deeper stack can only add
+  </pre>
+  <p data-pid="db1f53">A block that learns F = 0 leaves the machine as it was, so a deeper stack of such blocks starts no worse than a shallower one. From here on, a <i>skip</i> is the road that carries x past a block and adds it back.</p>
+  <p data-pid="7cf6e5">Skip technique: <b>let each block add its input to its output, y = x + F(x); the slope carried back through it is one plus F’s slope, so the product over many blocks keeps a term that passes straight through, the first layers still learn, and a block that is not needed can learn to do nothing.</b> When input and output differ in size, the skip passes x through a flat map that matches them.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp3.2.1</span><span class="ph understand">understand</span>Why does adding each block’s input to its output keep the slope alive through a very deep stack?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp33">
+  <h2 class="sthead"><span class="stno">31comp33</span>A Small Machine Taught by a Large One</h2>
+  <p data-pid="22b018">Sarah has a large photo sorter that is good and slow, and wants a small one for a phone. For a photo of a cat the large one’s scores give shares by 31comp4’s weighing rule: cat 0.88, fox 0.12, car 0.01. The fox share says something the label “cat” does not: this cat looks a little like a fox.</p>
+  <p data-pid="e11729">Divide every score by a number T above 1 before taking e. The shares flatten and the small ones grow, so the likenesses can be seen. From here on, T is the <i>softening</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: scores 4, 2 and −1">
+w_i = e^{z_i/T} \big/ \textstyle\sum_j e^{z_j/T} @@ shares, softened by T
+T = 1:\ (0.88,\ 0.12,\ 0.01) @@ 
+\htmlClass{new}{T = 2:\ (0.69,\ 0.25,\ 0.06)} @@ the likenesses show
+  </pre>
+  <p data-pid="2cd341">The small machine is trained, at the same softening, to make the large one’s shares unsurprising: its score is the average surprise of the large machine’s shares under the small one’s (30comp6), added to its plain score on the true labels. The soft part’s slopes shrink as one over T², so that part is multiplied by T² to keep the two in balance.</p>
+<div class="eqline c6" data-tex="\text{score} = T^2 \textstyle\sum_i w_i^{\text{big}} \ln \tfrac{1}{w_i^{\text{small}}} + \text{label score}"></div>
+  <p data-pid="a0d94f">Teacher technique: <b>train a small machine to match a large one’s shares, both softened by dividing the scores by T above 1 before taking e, with the soft part weighted by T² beside the plain score on the true labels; the softened shares carry how alike the classes look, which the labels alone do not.</b> At T = 1 the shares are used as given, and as T grows the soft target tends to all classes alike.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp3.3.1</span><span class="ph understand">understand</span>What do softened shares from a large machine tell a small one that the true labels do not, and why is the soft part weighted by the square of the softening?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp34">
+  <h2 class="sthead"><span class="stno">31comp34</span>Twin Machines That Learn a Distance</h2>
+  <p data-pid="656bf6">Claire wants an app that says whether two photos show the same cat, Serena or Murphy or any cat it has never met. A machine with one output per cat cannot meet a new cat. So one machine f turns each photo into an arrow, and two photos are called the same cat when their arrows are near.</p>
+  <p data-pid="a852e7">The same machine, with the same knobs, is run on both photos, the twins. Training pushes like pairs together and unlike pairs apart, but only until they are a margin m apart: past that, an unlike pair costs nothing.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cost of a pair, margin 1">
+d = |f(a) - f(b)| @@ distance between the arrows
+\text{like pair: cost } d^2 @@ pull together
+\text{unlike pair: cost } \max(0,\ m - d)^2 @@ push apart to m
+d = 0.4:\ (1 - 0.4)^2 = 0.36;\ \ d = 1.2:\ 0 @@ 
+\htmlClass{new}{\max(0,\ d(a,p) - d(a,u) + m)} @@ the three-photo form
+  </pre>
+  <p data-pid="0d6352">Without unlike pairs the machine wins by sending every photo to one point: every distance is 0. The margin stops the push apart from running away. In the three-photo form an anchor a must be nearer a like photo p than an unlike photo u by at least m. To meet a new cat, keep one arrow for it and compare.</p>
+  <p data-pid="ac3b6a">Twin technique: <b>run one machine on both members of a pair and train its knobs so that like pairs land near and unlike pairs land at least a margin apart; the trained machine gives a distance, not a list of classes, so a new class needs one stored arrow and no new training.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp3.4.1</span><span class="ph understand">understand</span>Why are both members of a pair passed through the same machine, and what goes wrong if training never sees an unlike pair?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp35">
+  <h2 class="sthead"><span class="stno">31comp35</span>A Fixed Tangle With a Trained Read-Out</h2>
+  <p data-pid="567d54">Terry wants to guess the next value of a wobbling record, the height of a float on a choppy pond tenth of a second by tenth of a second. A machine that feeds its own list back each step must, when trained, carry slopes back through every step of time, and they shrink or swell as in footing 2.</p>
+  <p data-pid="0ee2b7">Instead he builds a tangle of five hundred units joined at random, and never trains it. Each step every unit takes tanh, 28now2’s smooth switch stretched to run from −1 to 1, of its joined inputs and the new reading. Only the read-out, a weighted sum of the units, is fitted, and that is 31m’s least squares with 31stat32’s charge: one solve.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the tangle and its read-out">
+x_{t+1} = \tanh(Wx_t + w_{\text{in}}\,u_t) @@ W random, fixed
+\text{largest stretch of } W = 0.9 @@ scaled so (27comp23)
+0.9^{50} \approx 0.005 @@ a reading fifty steps back fades
+y_t = w_{\text{out}}\cdot x_t @@ the read-out
+\htmlClass{new}{(X^{\mathsf T}X + \lambda I)\,w_{\text{out}} = X^{\mathsf T}y} @@ one solve, 500 unknowns
+  </pre>
+  <p data-pid="e6e118">The tangle holds an echo of the recent past in many mixed forms; the read-out picks the mix that predicts. If the largest stretch of W were above 1, old readings would never fade and the state would depend on where it started.</p>
+  <p data-pid="7a3879">Fixed-tangle technique: <b>leave a large randomly joined feedback machine untrained, scaled so its largest stretch is below 1 and old inputs fade, run the record through it, and fit only the read-out by least squares with a charge on its sizes; training is one solve, not slopes carried back through time.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp3.5.1</span><span class="ph understand">understand</span>Why must a fixed tangle let old inputs fade, and why does fitting only its read-out turn training into a single solve?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31comp36">
+  <h2 class="sthead"><span class="stno">31comp36</span>Moves to Watch Out For</h2>
+  <p data-pid="1d4ed6">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{one window: more knobs for a bigger picture}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the window is shared; its knobs do not depend on the picture’s size (31comp31)
+\text{deeper always trains better}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; without skips the slope carried back fades with depth (31comp32)
+\text{teach the small machine at } T = 1 \text{ only}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the small shares hide the likenesses; soften, and weight by T² (31comp33)
+\text{train twins on like pairs only}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; everything lands on one point; unlike pairs and a margin are needed (31comp34)
+\text{tangle with largest stretch above } 1\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; old inputs never fade, and the state depends on its start (31comp35)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·comp3.6.1</span><span class="ph understand">understand</span>Which move above trains twin machines in a way that lets them cheat, and what stops the cheat?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">31·comp3.7.1</span><span class="tagq">do</span>Choose a picture size, a window, a border and a step for each of a few layers, and work out each output’s size, the count of weights, and how wide a square each final output sees.</div>
+  <div class="chq"><span class="chid">31·comp3.7.2</span><span class="tagq">make</span>Make up a few scores and find the shares at several softenings, and say at which softening the smallest share first reaches a chosen fraction of the largest.</div>
+  <div class="chq"><span class="chid">31·comp3.7.3</span><span class="tagq">converse</span>A block with a skip can learn to do nothing. Decide whether a stack of blocks that all learn to do nothing must give the same answers as the stack without them, and give a reason.</div>
+  <div class="chq"><span class="chid">31·comp3.7.4</span><span class="tagq">edge</span>Say what the cost of an unlike pair does as the margin shrinks to zero, and what a fixed tangle does as its largest stretch climbs to one.</div>
+  <div class="chq"><span class="chid">31·comp3.7.5</span><span class="tagq">open</span>Machines with skips train at depths where plain ones fail, and the slope argument explains part of it. Say what else might make them easier to train, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r31comp2.html">← 31·comp2 · how do you find the few patterns inside a big table?</a><a href="r31comp4.html">31·comp4 · what tools handle big or awkward matrices? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="ed6d4a">A layer with a sliding window is a <b>convolutional layer</b> in a <b>convolutional neural network</b> (CNN); the window is the <b>kernel</b> or <b>filter</b>, the step the <b>stride</b>, the border <b>zero padding</b>, and what one output sees its <b>receptive field</b>; sharing the window is <b>weight sharing</b>. Most libraries slide without flipping, which is strictly a <b>cross-correlation</b>. Adding the input back is a <b>residual connection</b> or <b>skip connection</b>, a stack of such blocks a <b>residual neural network</b> (ResNet), the matching flat map a <b>projection shortcut</b>, and the fading slope the <b>vanishing gradient problem</b>. Teaching a small machine by a large one is <b>knowledge distillation</b>, the two the <b>teacher</b> and <b>student</b>, the softening the <b>temperature</b> of the <b>softmax</b>, the softened shares <b>soft targets</b>, and the score the <b>cross-entropy</b>. Twin machines are a <b>Siamese neural network</b>; the pair cost with a margin is the <b>contrastive loss</b>, the three-photo cost the <b>triplet loss</b>, all <b>metric learning</b>, and meeting a new class from one stored example <b>one-shot learning</b>; sending everything to one point is <b>collapse</b>. A fixed tangle with a fitted read-out is an <b>echo state network</b>, the field <b>reservoir computing</b>; the fading of old inputs is the <b>echo state property</b>, the largest stretch the <b>spectral radius</b>, and the read-out fit <b>ridge regression</b>; training through time is <b>backpropagation through time</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="823c28">Kunihiko Fukushima built the neocognitron, a layered machine with sliding windows, in 1980, and Yann LeCun and colleagues trained sliding windows by backpropagation to read handwritten digits in 1989. Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton won a large photo-sorting contest with a deep convolutional network in 2012. Kaiming He, Xiangyu Zhang, Shaoqing Ren and Jian Sun introduced residual networks in 2015, the same year that Rupesh Srivastava, Klaus Greff and Jürgen Schmidhuber gave gated highway networks. Cristian Buciluă, Rich Caruana and Alexandru Niculescu-Mizil compressed models into small ones in 2006, and Geoffrey Hinton, Oriol Vinyals and Jeff Dean named knowledge distillation and the temperature in 2015. Jane Bromley, Isabelle Guyon, Yann LeCun, Eduard Säckinger and Roopak Shah used twin networks to check signatures in 1993, and Raia Hadsell, Sumit Chopra and Yann LeCun gave the contrastive loss in 2006. Herbert Jaeger introduced echo state networks in 2001, and Wolfgang Maass, Thomas Natschläger and Henry Markram the related liquid state machine in 2002.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

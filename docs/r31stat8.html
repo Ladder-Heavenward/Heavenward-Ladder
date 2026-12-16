@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>31·stat8 · How Do You Fit Data That Won’t Lie Straight?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r31stat7.html">← 31·stat7 how sure is the fitted line?</a><a href="r31stat9.html">next: 31·stat9 how do you check a model before you trust it? →</a></p>
+  <div class="tags"><span class="tag vcls">regression and models</span><span class="tag stat">31·stat8 · statistics</span></div>
+  <h1>How Do You Fit Data That Won’t Lie Straight?</h1>
+  <p data-pid="072b5c">How do you fit data that won’t lie straight? 31·stat fitted y as a shadow on many columns, and 31then straightened a power law by taking logs. Real records resist in other ways: a trait that is simply there or not, a curve that no log straightens, misses that grow with the reading, counts that cannot fall below zero, a curve whose knob sits inside an exponential, a promise that must hold nine times in ten, and a record that follows no formula at all. This page adds yes-or-no and product columns, finds the power that straightens and the scale that steadies the spread, fits counts on the log scale, fits a curve by tangent steps, fits a chosen percentile, and smooths by local lines, by a charge on bending and by a sliding fit, ending with a rhythm found in readings taken at uneven times. It reads each with 31b3’s closest point, 31m’s power columns and weighted shadow, 31stat’s logistic score, 31·stat3’s charge, 28b’s slope grid, 13m’s tangent step and 8stat2’s median.</p>
+  <p class="gesture" data-pid="459b81">Keep the straight fit and change what it is fed: new columns, a new scale for y, the log of an expected count, a tangent in place of a curve, an uneven charge on the misses, or weights that fall with distance. Each time, ask what the misses look like afterwards: even in size, straight in their trend, and with no pattern left for a formula to take.</p>
+</header>
+
+<section class="class step" data-step="31stat81">
+  <h2 class="sthead"><span class="stno">31stat81</span>A Yes-or-No Column, and a Product Column</h2>
+  <p data-pid="9e96e8">Joy grows tomatoes in two houses, one of glass and one of plastic, and records each plant’s water in litres a day and its crop in kilograms. The glass plants average 7.55 kg and the plastic ones 4.5 kg. But the glass plants were also given more water, 5.5 litres a day against 3.5. How much of the gap is the house? From here on, a <i>yes-or-no column</i> is a column of the fit holding 1 where a trait is present and 0 where it is not.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the house as a column">
+y \approx c_0 + c_1x + c_2g @@ g = 1 for glass, 0 for plastic
+c_0 = 1.18,\ \ c_1 = 0.95,\ \ c_2 = 1.15 @@ the shadow on 1, x and g (31stat1)
+\text{plastic: } 1.18 + 0.95x @@ 
+\text{glass: } 2.33 + 0.95x @@ two parallel lines
+\htmlClass{new}{\text{gap at equal water: } 1.15 \text{, not } 3.05} @@ the rest came with the water
+  </pre>
+  <p data-pid="bdc1fc">The weight of the yes-or-no column is the gap between the two lines at any one water. The plain gap of the averages mixes in the extra water the glass plants got. If the houses may answer water differently, add a <i>product column</i>, from here on a column x times g that lets one input’s slope depend on another. Its weight is the change in slope: here −0.06, a slope of 0.98 for plastic and 0.92 for glass, a change too small to matter beside the misses.</p>
+  <p data-pid="1b0e0a">Yes-or-no technique: <b>a trait that is present or absent enters a straight fit as a column of 1s and 0s, whose weight is the gap between the groups at equal values of the other columns; a product of two columns lets the slope of one depend on the other, and its weight is the change in slope; comparing groups by this gap, rather than by their plain averages, adjusts for a measured input that differs between them.</b> A trait of k kinds takes k − 1 such columns, one kind being the base; k of them beside the column of 1s would add up to it, and the fit would have no single answer (31b3).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat8.1.1</span><span class="ph understand">understand</span>What does the weight of a yes-or-no column measure, and why can it differ from the plain gap between the group averages?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat82">
+  <h2 class="sthead"><span class="stno">31stat82</span>A Power That Straightens</h2>
+  <p data-pid="764142">Mike lets a ball roll from rest down a long ramp and marks how far it has gone at the end of each second: 0.37, 1.36, 3.20, 5.55, 8.80 and 12.55 m. A straight line in time misses badly, since the marks bend upward. A log of the distance bends them the other way. Somewhere between lies a power that makes them straight.</p>
+  <p data-pid="62e7a5">From here on, the <i>power ladder</i> is the row of rescalings y to the power λ, with ln y standing in at λ = 0. Fits on different scales cannot be compared by their raw totals of squared misses, so each rescaled list is first put back into the units of y, by dividing by its rate at the geometric average ẏ of the readings (31then2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the ramp on the ladder">
+z_\lambda = \tfrac{y^\lambda - 1}{\lambda\,\dot y^{\,\lambda - 1}},\ \ z_0 = \dot y\ln y @@ each changes like y near ẏ
+\lambda = 1:\ \ S = 4.51 @@ the straight fit on the raw marks
+\lambda = \tfrac12:\ \ S = 0.012 @@ 
+\lambda = 0:\ \ S = 5.04 @@ the log bends the other way
+\htmlClass{new}{\sqrt d \approx 0.007 + 0.590\,t} @@ so d ≈ 0.35t², the ramp’s rule
+  </pre>
+  <p data-pid="4ecb0e">Swept finely, the least total falls at λ about 0.49, and ½ is the plain power beside it. Without the scaling, a smaller power would win merely by shrinking the numbers. The same search evens out misses whose size grows with y, since a power that pulls in the large readings pulls in their misses too.</p>
+  <p data-pid="77f1b5">Power-ladder technique: <b>to straighten a curved fit, or to even out misses that grow with y, refit on y to the power λ for a ladder of powers, with ln y at λ = 0, each divided by its rate at the geometric average of the readings so that the totals of squared misses share the units of y; choose the power, rounded to a plain one, that gives the least total.</b> The least total is also the most likely power when the misses on the new scale are bells of one spread (30r3).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat8.2.1</span><span class="ph understand">understand</span>Why must each rescaled list be put back into the units of the readings before the totals of squared misses are compared, and how is the power then chosen?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat83">
+  <h2 class="sthead"><span class="stno">31stat83</span>A Scale That Steadies the Spread</h2>
+  <p data-pid="83906f">Sarah counts birds at feeders. A quiet feeder averages 4 visits an hour and a busy one 100. Rare counts have a spread equal to their average (22stat3), so the quiet feeder’s counts wobble by a width of 2 and the busy one’s by 10. A plain fit trusts every miss alike, and here they do not deserve it. Is there a scale on which every count wobbles alike?</p>
+  <p data-pid="b9280e">A small wobble in X moves g(X) by g′ times as much, by the tangent (13m, 28r). So the spread of g(X) is about g′(μ)² times the spread of X, by 30g2. Choose g so that g′ cancels the way the spread grows.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a scale for each kind of spread">
+\operatorname{Var} g(X) \approx g'(\mu)^2\,v(\mu) @@ v(μ): the spread at average μ
+g' \propto 1/\sqrt{v} \Rightarrow \text{the same spread everywhere} @@ 
+v = \mu:\ \ g = \sqrt{\mu} @@ rare counts, spread ¼
+v = \tfrac{p(1 - p)}{n}:\ \ g = \arcsin\sqrt p @@ shares, spread 1/(4n)
+v = \tfrac{(1 - r^2)^2}{n}:\ \ g = \tfrac12\ln\tfrac{1 + r}{1 - r} @@ correlations (31n3), spread 1/n
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: the two feeders">
+\big(\tfrac{1}{2\sqrt{\mu}}\big)^2\mu = \tfrac14 @@ the spread of √X, for every μ
+\htmlClass{new}{\text{width } \tfrac12 \text{ at the quiet feeder and the busy one}} @@ against 2 and 10
+  </pre>
+  <p data-pid="8e6eb6">Steady-scale technique: <b>when the spread v of a reading grows with its average in a known way, refit on g(y) with g′ in proportion to 1/√v, which makes the spread about the same everywhere: the square root for rare counts, the angle whose sine is √p for shares, and ½ ln((1 + r)/(1 − r)) for correlations.</b> The rule rests on a tangent, so it holds only when the wobble is small beside the average; for counts of a few, footing 4 fits the counts themselves and does better.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat8.3.1</span><span class="ph understand">understand</span>How does the tangent give the spread of a rescaled reading, and how does that choose a scale on which every reading wobbles alike?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat84">
+  <h2 class="sthead"><span class="stno">31stat84</span>Counts Fitted on the Log Scale</h2>
+  <p data-pid="d12dfa">Claire watches bees at two kinds of flower, in watches of different lengths. At the lavender she sees 12, 9 and 27 visits in watches of 10, 10 and 20 minutes; at the thyme, 5, 11 and 4 in watches of 10, 20 and 10. A count cannot fall below 0, its spread grows with its average, and a longer watch sees more in proportion. So she fits the log of the expected count as a straight model, with the log of the watch’s length added in and given no weight of its own.</p>
+<div class="eqline c6" data-tex="\ln\mu_i = \ln t_i + c_0 + c_1g_i"></div>
+  <pre class="lines" data-k="ember" data-label="this page: the bees">
+\ell(c) = \textstyle\sum_i (y_i\ln\mu_i - \mu_i) + \text{const} @@ rare counts (22stat, 30r2)
+\tfrac{\partial\ell}{\partial c_j} = \textstyle\sum_i (y_i - \mu_i)X_{ij} = 0 @@ as in 31stat4: misses at right angles
+\text{column } g:\ \ \textstyle\sum_{\text{lavender}}\mu_i = 12 + 9 + 27 = 48 @@ each kind’s total is matched
+\text{rates: } \tfrac{48}{40} = 1.2,\ \ \tfrac{20}{40} = 0.5 \text{ a minute} @@ 
+\htmlClass{new}{e^{c_1} = 2.4,\ \ c_1 \approx 0.88} @@ the ratio of rates
+  </pre>
+  <p data-pid="081228">The same fit reads a table of counts. From here on, a <i>log-scale table fit</i> gives the log of each cell’s expected count a row weight plus a column weight. That is exactly independence, and its fitted counts are row total times column total over n, as in 30s4. One weight more, for a product column in a two by two table, fits every cell; that weight is the log of μ₁₁μ₂₂/(μ₁₂μ₂₁), the cross ratio, and testing it is testing independence.</p>
+  <p data-pid="ecbea0">Log-count technique: <b>for counts, fit the log of the expected count as a straight model, adding the log of each count’s exposure with no weight of its own; the most likely weights make the misses y − μ at right angles to every column, so the total of each group with a yes-or-no column is matched; e to a weight is the ratio of rates for one more unit of its column; and in a table, row and column weights alone fit independence, while a product weight is the log of the cross ratio.</b> The fit assumes a spread equal to the average; counts that scatter more than that have wider widths than the fit reports.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat8.4.1</span><span class="ph understand">understand</span>In a straight model for the log of an expected count, what does e to a weight mean, and what do the most likely weights do to each group’s total?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat85">
+  <h2 class="sthead"><span class="stno">31stat85</span>A Curve Fitted by Tangent Steps</h2>
+  <p data-pid="610344">Jean soaks bean seeds and weighs the water ten of them have taken in, in grams, after 1, 2, 4 and 8 hours: 0.52, 0.88, 1.41 and 1.82. Uptake slows as the seeds fill, so she fits y = a(1 − e^(−kt)). The weight a sits outside, but k sits inside the exponential, so the fit is not a shadow, and no log makes it one.</p>
+  <p data-pid="9c7ec8">Near a guess c, the curve is close to its best flat map (28b): f(c + δ) ≈ f(c) + Jδ, with J the slope grid, one row per reading and one column per weight. Fitting δ is then a straight fit of the misses r = y − f(c) on the columns of J (31b3). Take the step, and repeat from the new guess.</p>
+  <pre class="lines" data-k="ember" data-label="this page: from a = 1.5, k = 0.5">
+J^{\mathsf T}J\,\delta = J^{\mathsf T}r @@ the tangent step, as a shadow
+S:\ 0.143 \to 0.213 @@ the full step overshoots
+(J^{\mathsf T}J + \lambda I)\,\delta = J^{\mathsf T}r,\ \ \lambda = 0.5 @@ a damped step instead
+S:\ 0.143 \to 0.040 @@ kept; lower λ for the next
+\htmlClass{new}{a = 2.02,\ \ k = 0.295,\ \ S = 0.00057} @@ settled after a few steps
+  </pre>
+  <p data-pid="b463af">From here on, the <i>damping</i> λ is the charge added down the middle of JᵀJ, 31·stat3’s charge put on the length of the step. A large λ makes the step short and points it straight downhill, against 28q’s uphill vector; a small λ gives the full tangent step, which closes in fast near the answer, as 13m’s tangent steps do.</p>
+  <p data-pid="17b2a1">Tangent-step technique: <b>to fit a curve that is not straight in its weights, replace it near the current guess by its best flat map and fit the step by least squares, (JᵀJ + λI)δ = Jᵀr; raise λ when a step makes the total squared miss larger and lower it when the miss falls, so the steps run from short downhill ones far from the answer to full tangent steps near it.</b> Start from a sensible guess: a curve’s total squared miss may have more than one bottom, and the steps find the one nearest.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat8.5.1</span><span class="ph understand">understand</span>Why does a full tangent step sometimes make the fit worse, and how does damping turn it into a step that cannot overshoot far?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat86">
+  <h2 class="sthead"><span class="stno">31stat86</span>A Line Through a Chosen Percentile</h2>
+  <p data-pid="d6c05d">Mike runs a bakery van and wants to promise delivery times. Over ten runs he notes the distance in kilometres and the minutes taken: (2, 14), (3, 15), (4, 22), (5, 19), (6, 24), (7, 35), (8, 27), (9, 31), (10, 45) and (12, 38). A promise should hold nine times in ten, so the line he needs runs above most runs, not through their middle. 8stat2 found that the median makes the total size of the misses least. Charge the misses unequally and the same idea finds any percentile.</p>
+  <pre class="lines" data-k="ember" data-label="this page: an uneven charge">
+\rho_\tau(u) = \tau u \ (u \ge 0),\ \ (\tau - 1)u \ (u < 0) @@ above cost τ, below 1 − τ
+c \to c + h:\ \text{cost} + h\big((1 - \tau)n_- - \tau n_+\big) @@ n₋ below, n₊ above
+\htmlClass{new}{\text{least when the share below is } \tau} @@ the τ-th percentile
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s lines">
+\tau = \tfrac12:\ \ y = 9.14 + 2.43x @@ 4 above, 4 below, 2 on it
+\text{least squares: } y = 8.14 + 2.86x @@ pulled up by the slowest runs
+\htmlClass{new}{\tau = 0.9:\ \ y = 5.6 + 4.2x} @@ none above, 8 below, 2 on it
+  </pre>
+  <p data-pid="0f972d">Some best line for two weights passes through two of the points, so with few points the line is found by trying every pair. With ten runs the nine-tenths line has no run above it: a percentile far out needs many readings to pin it. The uneven charge makes the fit a linear programme, and rung 42’s simplex method finds it for many points and many columns.</p>
+  <p data-pid="269811">Percentile-line technique: <b>to fit the τ-th percentile of y at each x, choose the line that makes the total of τ times each miss above and 1 − τ times each miss below least; at the best line about a share τ of the points lie below it, some best line passes through as many points as it has weights, and a far reading moves it only by crossing it, not by its size.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat8.6.1</span><span class="ph understand">understand</span>What charge on the misses makes a fitted line pass near a chosen percentile, and why does the share of points below the best line come out near that percentile?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat87">
+  <h2 class="sthead"><span class="stno">31stat87</span>A Small Line Round Each Point</h2>
+  <p data-pid="0e3244">Evita marks the height of the water in a garden pond above a fixed peg on nine evenings after a week of rain: 2.1, 4.6, 7.2, 7.8, 8.6, 8.1, 6.7, 5.2 and 1.9 cm. It rose and fell, and no formula suggests itself. From here on, a <i>local fit</i> at a point x₀ is a straight fit whose weights fall with distance from x₀, 31m3’s weighted shadow, of which only the value at x₀ is kept.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the first evening">
+w = \big(1 - (|x - x_0|/h)^3\big)^3 @@ h: distance to the fifth nearest
+x_0 = 1:\ \ w = 1,\ 0.95,\ 0.67,\ 0.19,\ 0 @@ evenings 1 to 5
+\text{weighted average: } 4.55 @@ far above the reading of 2.1
+\htmlClass{new}{\text{weighted line at } x_0\text{: } 2.26} @@ the line follows the rise
+  </pre>
+  <p data-pid="1359cc">The weighted average, which is the plain kernel smoother, uses points on one side only at the end of a record, so it is dragged toward the middle. The weighted line tilts with the trend and cancels most of that drag. In the middle, at evening 5, the points sit evenly on both sides and the two agree at 8.23. Repeat at every evening and join the values: that is the smooth.</p>
+  <p data-pid="a16f50">Local-line technique: <b>to smooth without a formula, at each point fit a straight line by least squares with weights that fall to 0 beyond a set span of neighbours, keep the line’s value there, and join the values; a weighted average does the same with no slope and is dragged toward the middle at the ends; a wider span gives a smoother curve that may miss real bends, and folds (31stat6) can choose the span.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat8.7.1</span><span class="ph understand">understand</span>Why is a weighted average of neighbours dragged toward the middle at the ends of a record, and how does fitting a small line in its place cure that?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat88">
+  <h2 class="sthead"><span class="stno">31stat88</span>A Charge on Bending</h2>
+  <p data-pid="e312a7">Terry reads a stream gauge once a week for six weeks: 3, 5, 4, 7, 6 and 9 cm. He wants the trend, not every wobble. He charges a smooth list f for its misses and for its bends; the second difference f₍ₖ₊₁₎ − 2fₖ + f₍ₖ₋₁₎ is 0 along a straight run and large at a sharp turn.</p>
+<div class="eqline c6" data-tex="S = \textstyle\sum (y_k - f_k)^2 + \lambda\sum (f_{k+1} - 2f_k + f_{k-1})^2"></div>
+  <pre class="lines" data-k="ember" data-label="this page: the gauge, by charge">
+(I + \lambda D^{\mathsf T}D)\,f = y @@ slopes 0, as for 31·stat3’s charge
+\lambda = 0:\ \ 3,\ 5,\ 4,\ 7,\ 6,\ 9 @@ every wobble kept
+\lambda = 1:\ \ 3.23,\ 4.21,\ 4.96,\ 6.04,\ 7.04,\ 8.52 @@ 
+\htmlClass{new}{\lambda \to \infty:\ \text{the line from } 3.10 \text{ to } 8.24} @@ no bend allowed: least squares
+  </pre>
+  <p data-pid="7e7791">One dial trades fit against wiggle, and folds (31stat6) can set it. For readings at uneven places the same charge, made a total of the squared second slope, is met by cubic pieces joined smoothly at the readings, 13·comp2’s splines. With several inputs, an <i>additive fit</i>, from here on, is a sum of one smooth curve per input, fitted in turns: smooth what the other curves leave against each input in turn, and repeat until the curves settle.</p>
+  <p data-pid="04444d">Bending-charge technique: <b>to smooth a record, choose the list that makes the squared misses plus λ times the squared second differences least, which solves (I + λDᵀD)f = y; λ = 0 keeps every reading, a very large λ gives the least-squares straight line, and between them one dial trades fit against wiggle.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat8.8.1</span><span class="ph understand">understand</span>What does the charge on second differences penalise, and what does the smooth become at the two ends of the dial?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat89">
+  <h2 class="sthead"><span class="stno">31stat89</span>Fixed Weights From a Sliding Fit</h2>
+  <p data-pid="b45d82">Randy logs the warmth of a compost heap each hour, and the readings jitter by a few tenths of a degree. He wants each hour smoothed without flattening the heap’s peak. So he fits a parabola by least squares to the five readings centred on the hour, with 31m2’s power columns at x = −2, −1, 0, 1, 2, and keeps its value at the middle.</p>
+  <pre class="lines" data-k="ember" data-label="this page: five readings, one parabola">
+X^{\mathsf T}X = \begin{pmatrix}5 & 0 & 10\\ 0 & 10 & 0\\ 10 & 0 & 34\end{pmatrix} @@ sums of powers of x
+c_0 = \tfrac{1}{35}(-3y_{-2} + 12y_{-1} + 17y_0 + 12y_1 - 3y_2) @@ the middle value
+y:\ 41.2,\ 42.5,\ 42.9,\ 43.4,\ 42.6 @@ readings, °C
+\htmlClass{new}{c_0 = 43.11} @@ a plain average gives 42.52
+  </pre>
+  <p data-pid="bef800">The weights do not depend on the readings, so the same five numbers slide along the whole record: the smooth is a fixed weighted sum of neighbours. A plain average of five flattens a peak, since a hump’s top stands above the points round it; the fitted parabola keeps the top’s height. What a fixed weighting does to fast and slow wobbles is read on rung 32, with turnings.</p>
+  <p data-pid="2b3c18">Sliding-fit technique: <b>for readings at even spacing, fit a low polynomial by least squares to a window round each point and keep its middle value; since the columns are the same in every window, that value is one fixed set of weights slid along the record, (−3, 12, 17, 12, −3)/35 for a parabola through five, which keeps peaks that a plain average flattens.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat8.9.1</span><span class="ph understand">understand</span>Why does a least-squares polynomial fitted to a sliding window give the same weights at every place, and why does it keep a peak that a plain average flattens?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat810">
+  <h2 class="sthead"><span class="stno">31stat810</span>A Rhythm in Readings Taken at Uneven Times</h2>
+  <p data-pid="48e736">Sarah reads the brightness of a variable star on clear nights only, so her ten readings fall at uneven days: 0, 0.9, 2.3, 3.1, 4.6, 5.2, 7.7, 8.4, 9.9 and 11.3. Rung 32 breaks evenly spaced readings into frequencies; uneven ones need another way. For each trial period P she fits by least squares a constant, a cosine and a sine of that period, and records 31stat1’s share of the spread taken, R².</p>
+<div class="eqline c6" data-tex="y \approx c + a\cos\tfrac{2\pi t}{P} + b\sin\tfrac{2\pi t}{P}"></div>
+  <pre class="lines" data-k="ember" data-label="this page: the star, period by period">
+P = 2:\ R^2 = 0.01;\ \ P = 2.5:\ 0.03 @@ periods in days
+P = 3:\ R^2 = 0.91;\ \ P = 3.5:\ 0.07 @@ 
+P = 4:\ R^2 = 0.23;\ \ P = 6:\ 0.03 @@ 
+\htmlClass{new}{\text{the peak, swept finely: } P \approx 2.98} @@ days
+  </pre>
+  <p data-pid="d252ee">The cosine and sine together fit any timing of the swing, so no guess of its phase is needed. Uneven readings can even show a period shorter than the usual gap. But the habit of the readings, such as one a night, can raise false peaks of its own, so a peak is judged against the peaks that the same readings give when shuffled among the times (30stat3).</p>
+  <p data-pid="0e118e">Uneven-rhythm technique: <b>to find a repeat in readings at uneven times, fit a constant plus a cosine and a sine of each trial period by least squares and plot the share of the spread taken against the period; the highest peak marks the likely period, and its height is judged against the peaks that shuffled readings give.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat8.10.1</span><span class="ph understand">understand</span>How does fitting a cosine and a sine at each trial period find a repeat in unevenly timed readings, and why must a peak be checked against shuffled readings?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="31stat811">
+  <h2 class="sthead"><span class="stno">31stat811</span>Moves to Watch Out For</h2>
+  <p data-pid="458406">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{one yes-or-no column for every kind, beside the 1s}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the columns add up to the column of 1s and the fit has no single answer; leave one kind out as the base (31stat81)
+\text{the gap of the group averages is the group effect}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a measured input that differs between the groups is mixed in; read the weight at equal values of it (31stat81)
+\text{compare } S \text{ for } y \text{ and for } \ln y \text{ as they stand}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the totals are in different units; divide by the rate at the geometric average first (31stat82)
+\text{fit counts by a plain line on the raw counts}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it can predict counts below 0 and trusts busy and quiet counts alike; fit the log of the expected count (31stat84)
+\text{the tangent step raised } S\text{, so the fit has failed}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; raise the damping and step again; the short step goes downhill (31stat85)
+\text{nine-tenths line from ten readings, trusted}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a far percentile from few readings rests on one or two points; gather more (31stat86)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">31·stat8.11.1</span><span class="ph understand">understand</span>Which move above compares fits made on two different scales by their raw totals of squared misses, and what must be done before they can be compared?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">31·stat8.12.1</span><span class="tagq">do</span>Choose a curved record, refit it on the power ladder with each scale divided by its rate at the geometric average, and report which power gives the least total and which plain power sits beside it.</div>
+  <div class="chq"><span class="chid">31·stat8.12.2</span><span class="tagq">make</span>Make up counts in watches of different lengths at two kinds of place, fit the log of the expected count with the log of the watch length added in, and check that the fit matches each kind’s total.</div>
+  <div class="chq"><span class="chid">31·stat8.12.3</span><span class="tagq">converse</span>A straight fit with a yes-or-no column and a product column gives each group its own line. Turn it round: do two separate straight fits, one per group, give the same two lines, and what is lost by fitting them apart?</div>
+  <div class="chq"><span class="chid">31·stat8.12.4</span><span class="tagq">edge</span>Say what the bending charge gives as its dial grows without end, and what the local line gives as its span shrinks until only the point itself has weight.</div>
+  <div class="chq"><span class="chid">31·stat8.12.5</span><span class="tagq">open</span>No rule says in advance how much smoothing a record deserves. Say what a good choice of span or dial must balance, and whether folds settle the choice or only move it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r31stat7.html">← 31·stat7 · how sure is the fitted line?</a><a href="r31stat9.html">31·stat9 · how do you check a model before you trust it? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="6f2592">A yes-or-no column is a <b>dummy variable</b> or <b>indicator variable</b>, and a product column an <b>interaction term</b>; putting one dummy too many beside the intercept is the <b>dummy variable trap</b>. Comparing groups at equal values of a measured input is the <b>analysis of covariance</b> (ANCOVA), the input a <b>covariate</b>, and the gap an <b>adjusted mean</b> difference. The power ladder is Tukey’s <b>ladder of powers</b>, and choosing the power by the least scaled total is the <b>Box-Cox transformation</b>; the scaling by the geometric average gives its <b>normalised</b> form. A scale that steadies the spread is a <b>variance-stabilizing transformation</b>, found by the <b>delta method</b>: the <b>square-root transformation</b> for Poisson counts, the <b>arcsine square-root transformation</b> for proportions and the <b>Fisher transformation</b>, z = artanh r, for correlations. Fitting the log of an expected count is <b>Poisson regression</b>, the log of the exposure an <b>offset</b>, and e to a weight an <b>incidence rate ratio</b>; the table version is the <b>log-linear model</b>, the cross ratio the <b>odds ratio</b>, and counts that scatter more than their average show <b>overdispersion</b>. All are <b>generalized linear models</b> with a <b>log link</b>. Fitting by tangent steps is <b>nonlinear least squares</b> by the <b>Gauss-Newton algorithm</b>; the damped step is the <b>Levenberg-Marquardt algorithm</b>, its λ the <b>damping parameter</b>, and J the <b>Jacobian</b>. Fitting a percentile is <b>quantile regression</b>, its uneven charge the <b>check function</b> or <b>pinball loss</b>. The local line is <b>local regression</b>, LOESS or LOWESS, with the <b>tricube weight</b>; the weighted average is <b>kernel regression</b>, the Nadaraya-Watson estimator, and the span the <b>bandwidth</b>. The charge on bending is <b>penalized least squares</b>: on even steps it is <b>Whittaker-Henderson graduation</b> and, with that name in economics, the <b>Hodrick-Prescott filter</b>; with the squared second slope it is the <b>smoothing spline</b>, whose answer is a <b>natural cubic spline</b>. The additive fit is a <b>generalized additive model</b>, fitted by <b>backfitting</b>. The sliding fit is the <b>Savitzky-Golay filter</b>. Fitting a cosine and a sine at each trial period is <b>least-squares spectral analysis</b>, and its plot the <b>Lomb-Scargle periodogram</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="033688">Carl Friedrich Gauss fitted curves by repeated straight fits in 1809. Ronald Fisher found the z for correlations in 1915 and set out the analysis of covariance in the 1930s; Maurice Bartlett used the square root for counts in 1936, and Francis Anscombe refined it in 1948. Kenneth Levenberg damped the tangent step in 1944, and Donald Marquardt rediscovered it in 1963. Edmund Whittaker smoothed by a charge on differences in 1923. Daniel Suits wrote on dummy variables in 1957. George Box and David Cox set out their transformation in 1964, the year Abraham Savitzky and Marcel Golay published their smoothing weights and Èlizbar Nadaraya and Geoffrey Watson their kernel average. Christian Reinsch gave the smoothing spline its algorithm in 1967. John Nelder and Robert Wedderburn joined Poisson and logistic fits as generalized linear models in 1972. Nicholas Lomb in 1976 and Jeffrey Scargle in 1982 set out the periodogram for uneven readings. Roger Koenker and Gilbert Bassett introduced quantile regression in 1978, William Cleveland the local line in 1979, and Trevor Hastie and Robert Tibshirani additive models in 1986. Robert Hodrick and Edward Prescott circulated their filter in 1980 and published it in 1997.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

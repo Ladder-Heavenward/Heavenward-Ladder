@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>32·comp3 · How Is a Learning Network Built and Fed?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r32comp2.html">← 32·comp2 how is a fast transform built for any length?</a><a href="r32comp4.html">next: 32·comp4 how do you make the most of a noisy line? →</a></p>
+  <div class="tags"><span class="tag vcls">machine learning and AI</span><span class="tag comp">32·comp3 · computing</span></div>
+  <h1>How Is a Learning Network Built and Fed?</h1>
+  <p data-pid="197523">How is a learning network built and fed? 28now built a machine of layers and trained it by carrying slopes backwards; 31comp3 slid one window over a picture and added each block’s input back; 31comp gave words chances, arrows and weights. A working machine needs more parts. This page carries a memory along a sequence, squeezes an input through a narrow middle, makes new pictures from noise, and re-centres each layer over a batch. Then it feeds the machine: text cut into pieces by merging pairs, chance shared with pairs never seen, chances held as logs, words guessed from both sides, a window counted in pieces, and weights rounded to minus one, zero and one.</p>
+  <p class="gesture" data-pid="bdd721">Each part is a small calculation. Share one set of knobs over every step, and watch the product of slopes it carries back. Read a squeezer against 31q3’s best axes and a judge against two densities. Re-centre by an average and a spread. Merge the commonest pair; take a discount and share it; add logs, and pull out the larger before adding chances; count pieces against the window; and count the bits in three choices.</p>
+</header>
+
+<section class="class step" data-step="32comp31">
+  <h2 class="sthead"><span class="stno">32comp31</span>A Memory Carried Along a Sequence</h2>
+  <p data-pid="5a4483">Terry’s phone keyboard guesses his next letter. What it should guess depends on letters typed long before, so the machine keeps a list h, its memory, and at each letter makes a new h from the old one and the new letter, with the same grid W at every step. Its knobs do not grow with the length of what is typed. But 28now3 carries the slope back as a product, one slope grid for each step (28c2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s keyboard">
+h_t = \tanh(W h_{t-1} + U x_t) @@ one W at every step
+\text{slope } k \text{ steps back: } k \text{ grids multiplied} @@ 28c2
+0.9^{30} \approx 0.04 @@ each grid shrinks by 0.9
+\htmlClass{new}{\text{a letter thirty back is barely learned}} @@ 
+  </pre>
+  <p data-pid="ba821e">So a second list c, the <i>cell</i>, is changed only by adding. From here on, a <i>gate</i> is a list of 28now2’s smooth switches, each between 0 and 1, that multiplies another list entry by entry, written ⊙. One gate says how much of the old cell to keep, one how much new matter g to write, and one how much of the cell to read out.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the gated memory">
+c_t = f_t \odot c_{t-1} + i_t \odot g_t @@ keep, then write
+h_t = o_t \odot \tanh(c_t) @@ read
+\text{slope along the cell} = f_t f_{t-1} \cdots @@ no W in the product
+\htmlClass{new}{0.99^{30} \approx 0.74} @@ keep gates near 1
+  </pre>
+  <p data-pid="3eb574">Gated-memory technique: <b>a feedback machine uses one grid at every step, so its knobs do not grow with the length of the sequence, but the slope carried back many steps is a product of slope grids and fades or swells; a cell changed only by gated adding carries back the product of its keep gates, which training can hold near 1, so far-back inputs still teach.</b> 31comp31’s window shares its knobs over places in the same way. Its sliding sum is 32i1’s blend with the window read backwards, so a window layer is a filter: it multiplies each turning by its own number (32i2), and a slid picture gives a slid output.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·comp3.1.1</span><span class="ph understand">understand</span>Why does the slope carried back through a feedback machine fade over many steps, and how does a cell changed only by gated adding keep it alive?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32comp32">
+  <h2 class="sthead"><span class="stno">32comp32</span>Squeezing Through a Narrow Middle</h2>
+  <p data-pid="143ae8">Claire keeps thousands of photos of Serena, each 64 by 64 dots in three colours. She trains a machine in two halves. The first turns a photo into a short list z of 64 numbers; the second turns z back into a photo. The score is the average squared miss between each photo and its rebuild. From here on, z is the <i>code</i>, and a machine trained to rebuild its input through a narrower middle is a <i>squeezer</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s squeezer">
+64 \cdot 64 \cdot 3 = 12\,288 \to 64 @@ a squeeze of 192 times
+x \to z = e(x) \to \hat x = d(z) @@ squeeze, then rebuild
+\text{score} = \text{average } |x - \hat x|^2 @@ 
+\text{straight halves: } \hat x = DEx @@ reaches at most 64 dimensions
+\htmlClass{new}{\text{best} = \text{shadow on the top } 64 \text{ axes}} @@ 31q3’s closest piece
+  </pre>
+  <p data-pid="a97c9f">With straight halves, every rebuild lies in a flat piece of at most 64 dimensions, and 31q3 says which flat piece is closest to the cloud of photos: the one built by its 64 directions of most spread. So a straight squeezer can do no better than the best axes, and training reaches them, though its code may be any turned and stretched reading of them. Bent halves, with smooth switches between layers, can follow a cloud that lies near a curved sheet, and do better.</p>
+  <p data-pid="d67a6d">Squeeze technique: <b>train a machine to rebuild its input through a middle narrower than the input; the middle then holds a short code for the input, and with straight layers and squared miss the best rebuild is the shadow on the flat piece of greatest spread, as in 31q3, so only bent layers can beat the best axes.</b> Spoil each input with a little noise and score the rebuild against the clean one, and the squeezer learns to clean as well.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·comp3.2.1</span><span class="ph understand">understand</span>What does a squeezer learn in its narrow middle, and what is the best it can do when every layer is straight?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32comp33">
+  <h2 class="sthead"><span class="stno">32comp33</span>Making New Pictures Two Ways</h2>
+  <p data-pid="5a2c07">Claire now wants new photos of cats that look real and copy none of hers. One way pits two machines against each other. A <i>maker</i> turns a list of random numbers z into a picture G(z); a <i>judge</i> gives each picture a chance D that it is real. The judge is trained to raise the score below, the maker to lower it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: maker and judge">
+V = E\ln D(x) + E\ln(1 - D(G(z))) @@ x real, G(z) made
+\text{at one picture: } a\ln D + b\ln(1 - D) @@ a real, b made density
+\tfrac{a}{D} = \tfrac{b}{1 - D} @@ slope 0 (28g)
+\htmlClass{new}{D^\ast = \tfrac{a}{a + b}} @@ made = real gives ½ everywhere
+  </pre>
+  <p data-pid="00408e">The other way washes pictures out. At each step, keep a share of the picture and mix in fresh bell noise ε, scaled so the spread stays 1 by 30g3’s adding of spreads. After many steps only noise is left. A network is trained to name the noise in a washed picture, given the step. To make a picture, draw bell noise and take named noise out, step by step back.</p>
+  <pre class="lines" data-k="ember" data-label="this page: washing out">
+x_t = \sqrt{1 - \beta}\, x_{t-1} + \sqrt{\beta}\, \varepsilon @@ β small
+(1 - \beta) \cdot 1 + \beta \cdot 1 = 1 @@ spreads add (30g3)
+\beta = 0.02,\ 1000 \text{ steps}: 0.98^{500} @@ picture left
+\htmlClass{new}{0.98^{500} \approx 4 \times 10^{-5}} @@ pure noise
+  </pre>
+  <p data-pid="65262f">Make-from-noise technique: <b>to make new examples like a collection, either train a maker against a judge, whose best answer is the real density over the sum of the real and made densities, so the maker wins exactly when the two densities agree; or wash examples into bell noise by many small steps that keep the spread at 1, train a network to name the noise at each step, and make an example by taking named noise out of fresh noise, step by step.</b> A maker and judge can settle on a few kinds of picture only; washing out is slower to run but steadier to train.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·comp3.3.1</span><span class="ph understand">understand</span>What is the judge’s best answer to a picture, and why does washing in noise by small scaled steps keep the spread fixed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32comp34">
+  <h2 class="sthead"><span class="stno">32comp34</span>Re-centring Each Layer Over a Batch</h2>
+  <p data-pid="c73cab">Mike trains a network on records of house sales, four houses a batch. One unit of the first layer gives 2, 4, 6 and 8 on a batch. After a training step its incoming weights have grown, and it gives 20, 40, 60 and 80; every layer above must relearn what to expect. So each unit’s outputs are re-centred and re-scaled over the batch.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one unit, one batch">
+\mu = 5,\ \ \sigma^2 = \tfrac{9 + 1 + 1 + 9}{4} = 5 @@ average and spread
+\hat x = \tfrac{x - \mu}{\sqrt{\sigma^2 + \epsilon}} @@ ϵ tiny, to never divide by 0
+\hat x \approx -1.34,\ -0.45,\ 0.45,\ 1.34 @@ 
+\htmlClass{new}{20, 40, 60, 80:\ \text{the same } \hat x} @@ 
+y = \gamma \hat x + \beta @@ two learned knobs
+  </pre>
+  <p data-pid="2205c0">The knobs γ and β can undo the re-centring if that helps, so nothing is lost. In use, μ and σ² come from running averages kept while training. The scale-blindness is what lets training take larger steps. Call the unit’s incoming weights w, and the score ℓ. Scaling w by a > 0 changes nothing, so the chain technique (28c2) gives the slope at aw and a slope at right angles to w.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why a step cannot run away">
+\ell(aw) = \ell(w) @@ every a > 0
+a\,\nabla\ell(aw) = \nabla\ell(w) @@ slope in w
+w \cdot \nabla\ell(w) = 0 @@ slope in a, at a = 1
+|w - \eta\nabla\ell|^2 = |w|^2 + \eta^2|\nabla\ell|^2 @@ right angles (18a4)
+\htmlClass{new}{\text{big steps lengthen } w;\ \text{next steps shrink}} @@ as 1 over |w|
+  </pre>
+  <p data-pid="755ee0">Batch-centring technique: <b>re-centre and re-scale each unit’s outputs by the batch’s average and spread, then shift and stretch them by two learned knobs; the unit is then blind to the scale of its incoming weights, so each step is at right angles to them and lengthens them, and a step that is too large shrinks the steps after it.</b> Why the rule helps as much as it does is still argued; the scale-blindness is one part that is proved.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·comp3.4.1</span><span class="ph understand">understand</span>Why is a re-centred unit blind to the scale of its incoming weights, and how does that tame a step that is too large?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32comp35">
+  <h2 class="sthead"><span class="stno">32comp35</span>Word Pieces by Merging Pairs</h2>
+  <p data-pid="3b8fb6">Evita builds a text model for a cooking site. 31comp1 counted whole words, and a word never seen had no place. So she builds a list of pieces from her text. Her tiny sample has “low” 5 times, “lower” 2, “newest” 6 and “widest” 3. She starts from single letters, counts each neighbouring pair with the count of its word, and merges the commonest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s merges">
+\text{e s}: 6 + 3 = 9,\ \ \text{s t}: 9 @@ the first tie, take e s
+\text{es t}: 9 \to \text{est} @@ second merge
+\text{l o}: 5 + 2 = 7 \to \text{lo};\ \ \text{lo w}: 7 \to \text{low} @@ 
+\htmlClass{new}{\text{lower} = \text{low e r},\ \text{newest} = \text{n e w est}} @@ after four merges
+  </pre>
+  <p data-pid="afca17">From here on, a <i>piece</i> is an entry of the list, and cutting text into pieces is <i>piecing</i>. To piece new text, apply the merges in the order they were learned. “lowest” was never seen, yet it pieces as low and est. Start the list from the 256 values of a byte, and any text at all can be pieced.</p>
+  <p data-pid="e5df7b">Merge-pairs technique: <b>start the list of pieces from single letters or bytes, and again and again add the piece made by merging the commonest neighbouring pair in the training text, until the list reaches a chosen size; common words become one piece, rare ones several, and no text holds an unknown piece.</b> Each merge adds one piece, so the size of the list is a choice, often tens of thousands. A text model’s chances, arrows and window are then all counted in pieces, not words.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·comp3.5.1</span><span class="ph understand">understand</span>How is a list of word pieces built by merging pairs, and why can no text then hold an unknown piece?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32comp36">
+  <h2 class="sthead"><span class="stno">32comp36</span>Sharing Chance With Pairs Never Seen</h2>
+  <p data-pid="884351">Jean’s model learned from a shelf of stories. After “reading” it saw “glasses” 3 times and “books” once. 31comp7 started every count at one, but with a list of fifty thousand pieces, the one each given to the unseen swamps the four that were seen. Instead, take a fixed discount d from each count seen, and share what is freed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: after “reading”, d = 0.75">
+\text{glasses}: \tfrac{3 - 0.75}{4} = 0.5625 @@ 
+\text{books}: \tfrac{1 - 0.75}{4} = 0.0625 @@ 
+\text{freed}: \tfrac{0.75 \cdot 2}{4} = 0.375 @@ d times kinds seen, over the count
+\htmlClass{new}{\text{share } 0.375 \text{ among all next words}} @@ by a chance without the last word
+  </pre>
+  <p data-pid="fd8bce">The share falls back to a chance that ignores the last word. Plain counts mislead here: in Jean’s stories “Kong” is common, but nearly always after “Hong”, so it is a poor guess after a new word. So each word’s share is set by how many different words it has followed. From here on, that is its <i>spread of uses</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the shared rule">
+P_{\text{use}}(w) = \tfrac{\#\text{ kinds of word before } w}{\#\text{ kinds of pair}} @@ spread of uses
+\lambda(v) = \tfrac{d \cdot \#\text{ kinds after } v}{c(v)} @@ the freed share
+P(w \mid v) = \tfrac{\max(c(v, w) - d,\, 0)}{c(v)} + \lambda(v) P_{\text{use}}(w) @@ 
+\htmlClass{new}{\textstyle\sum_w P(w \mid v) = \tfrac{c(v) - dN}{c(v)} + \tfrac{dN}{c(v)} = 1} @@ N kinds after v
+  </pre>
+  <p data-pid="a37c5a">Discount-and-share technique: <b>take a fixed discount from every count seen after a word, and share the chance freed, the discount times the number of kinds seen after it over its count, among all next words by how many different words each has followed; the chances still add to 1, and a word common only in one fixed phrase gets little of the share.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·comp3.6.1</span><span class="ph understand">understand</span>Why is the freed chance shared by how many different words a word has followed and not by how often it occurs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32comp37">
+  <h2 class="sthead"><span class="stno">32comp37</span>Chances Held as Logs</h2>
+  <p data-pid="c7aedb">Sarah’s model scores an answer of 400 pieces, each with a chance near 0.1. The product is 10 to the minus 400, and a computer’s ordinary number cannot go below about 10 to the minus 308, so it becomes 0, and every long answer ties. Held as a log (17c), it is a sum, and nothing sinks.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the long answer">
+0.1^{400} = 10^{-400} \to 0 @@ below the smallest number
+\htmlClass{new}{400 \ln 0.1 \approx -921} @@ held as a log
+\ln(e^a + e^b) = m + \ln(1 + e^{-|a - b|}) @@ m the larger of a, b
+a = -700,\ b = -701:\ -699.69 @@ e^a alone would be 0
+\ln\textstyle\sum e^{a_i} = m + \ln\sum e^{a_i - m} @@ many at once
+  </pre>
+  <p data-pid="3efa8b">Adding chances held as logs is needed whenever two paths lead to one result (30f’s whole chance). Pulling out the larger keeps every e to a power between 0 and 1. 31comp4’s weights are computed the same way: subtract the largest dot product before taking e.</p>
+  <p data-pid="1cfec9">To write a likely answer, the model wants the best sum of logs, and trying every answer is out of reach. Picking the best piece at each step can miss: “the” has 0.5 and its best follower 0.3, but “a” has 0.4 and its best follower 0.9. From here on, a <i>beam</i> is the few partial answers kept at each step.</p>
+  <pre class="lines" data-k="ember" data-label="this page: greedy against a beam of two">
+\ln 0.5 + \ln 0.3 \approx -1.90 @@ greedy: “the” first
+\htmlClass{new}{\ln 0.4 + \ln 0.9 \approx -1.02} @@ the beam keeps “a”
+  </pre>
+  <p data-pid="e69bd2">Log-chance technique: <b>hold chances as logs, so that multiplying is adding and nothing sinks below the machine’s smallest number; add chances held as logs by pulling out the largest, m + ln Σ e to the power of each less m; and search for a likely sequence by keeping, at every step, the few partial sequences with the best summed logs.</b> A beam can still miss the best answer; a wider one misses less and costs more.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·comp3.7.1</span><span class="ph understand">understand</span>Why are chances held as logs added by pulling out the largest first, and what can a beam of the best few partial answers miss?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32comp38">
+  <h2 class="sthead"><span class="stno">32comp38</span>Guessing a Hidden Word From Both Sides</h2>
+  <p data-pid="71c512">Joy’s word game hides one word of a sentence: “the cat ___ on the mat”. To guess it she uses the words on both sides. 31comp’s model guesses only from the left. 31comp3’s word arrows are themselves learned by such guessing: guess a word from its neighbours, and make alike neighbours give alike arrows.</p>
+  <p data-pid="dc38a9">Scoring by 31comp4’s shares would sum e to a dot product over the whole list of pieces for every guess. Instead, raise the smooth switch of 28now2 for each true pair and lower it for a few pieces drawn at random.</p>
+  <pre class="lines" data-k="ember" data-label="this page: arrows from guessing">
+\text{true pair: raise } \ln\sigma(u \cdot v) @@ u word, v neighbour
+\text{random piece: raise } \ln\sigma(-u \cdot v\prime) @@ a few per pair
+\htmlClass{new}{\text{alike neighbours, alike arrows}} @@ no sum over the list
+  </pre>
+  <p data-pid="926a09">A deep model trained the same way hides about 15 pieces in 100 and guesses each from both sides. Each piece’s arrow then reads the whole sentence, which helps in sorting and answering. But it has no chance for the next piece from the left alone, so it cannot write by itself. Guessing in a shuffled order of the places mends this, because 30f’s given chances chain in any order.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one sentence, two orders">
+P(x_1 x_2 x_3) = P(x_1) P(x_2 \mid x_1) P(x_3 \mid x_1 x_2) @@ left to right
+\htmlClass{new}{= P(x_3) P(x_1 \mid x_3) P(x_2 \mid x_1 x_3)} @@ shuffled: x₂ sees both sides
+  </pre>
+  <p data-pid="5a0ea2">Hidden-word technique: <b>train by hiding words and guessing each from the words on both sides; the arrows learned read the whole sentence, but the model gives no chance for the next word from the left alone, so it cannot write by itself; guessing in shuffled orders of the places keeps the chain of given chances, so each word sees both sides and the sentence still gets a true chance.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·comp3.8.1</span><span class="ph understand">understand</span>What can a model trained to fill hidden words do that a left-to-right model cannot, and what can it not do?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32comp39">
+  <h2 class="sthead"><span class="stno">32comp39</span>Budgeting the Window</h2>
+  <p data-pid="62714e">Randy asks an assistant to answer from his rowing club’s handbook. The model reads at most a fixed number of pieces at once, its window: here 8000. The instructions take 500, the question 100, and the answer needs room too. Each handbook section is about 700 pieces.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s budget">
+8000 - 500 - 100 - 1000 = 6400 @@ room left for sources
+\lfloor 6400 / 700 \rfloor = 9 @@ sections that fit
+\htmlClass{new}{\text{keep the nine best matched}} @@ summarise or drop the rest
+  </pre>
+  <p data-pid="e0e77c">Count in the model’s own pieces, not in words: English runs about four letters a piece, and other scripts and numbers piece more finely. A window is not read evenly. Models use the middle of a long window less well than its ends, and answers worsen as filler crowds it. So put what matters first or last, and leave filler out.</p>
+  <p data-pid="a8cdc8">A piece can be in the list, from the text that built it, yet almost never appear in the text the model trained on. Its arrow has barely moved from where it started, and the model acts strangely when it meets it. From here on, such a piece is a <i>stray piece</i>. Find stray pieces by listing arrows that sit near the average of all arrows, or by asking the model to repeat each piece back.</p>
+  <p data-pid="181d76">Window-budget technique: <b>count a prompt in the model’s own pieces; add the instructions, the question, the sources and room for the answer, and keep the total under the window; when the sources do not fit, keep the best matched and summarise or drop the rest, place what matters at the ends, and keep filler out; check for stray pieces by arrows near the average or failed repeats.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·comp3.9.1</span><span class="ph understand">understand</span>How is a prompt budgeted against a fixed window, and how can pieces the model almost never saw in training be found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32comp310">
+  <h2 class="sthead"><span class="stno">32comp310</span>Weights of Minus One, Zero and One</h2>
+  <p data-pid="1498ce">Mike wants a text model to run on a small board, and its memory cannot hold sixteen bits for every weight. He scales each grid by the average size of its weights and rounds every weight to −1, 0 or 1. Four weights of one row show the step.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one row">
+w = (0.42,\ -0.05,\ -0.9,\ 0.3) @@ 
+\gamma = \tfrac{0.42 + 0.05 + 0.9 + 0.3}{4} \approx 0.42 @@ average size
+w/\gamma \approx (1.01,\ -0.12,\ -2.16,\ 0.72) @@ 
+\text{round, clip: } (1,\ 0,\ -1,\ 1) @@ 
+\htmlClass{new}{y = \gamma\,(x_1 - x_3 + x_4)} @@ adds, subtracts, one multiply
+  </pre>
+  <p data-pid="db9bd2">A weight with three choices holds log₂ 3 bits (30comp1). Five of them pack into one byte, since 3 to the 5th is 243, no more than 256, so each costs 1.6 bits in practice. Rounding a trained model after the fact loses much; so the rounding is done on every forward run during training, while the steps are taken on a full copy of the weights.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bits">
+\log_2 3 \approx 1.585 @@ three choices
+3^5 = 243 \le 2^8 = 256 @@ five to a byte
+\htmlClass{new}{16 / 1.585 \approx 10} @@ ten times less memory
+  </pre>
+  <p data-pid="d19c51">Three-value technique: <b>scale a grid by the average size of its weights, round each weight to −1, 0 or 1, and keep the one scale; each weight then holds log₂ 3 ≈ 1.58 bits, a product with the grid needs only adds and subtracts and one multiply, and the rounding must be part of training, not done after it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·comp3.10.1</span><span class="ph understand">understand</span>Why does a weight with three values hold about one and a half bits, and why does a product with such a grid need almost no multiplying?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32comp311">
+  <h2 class="sthead"><span class="stno">32comp311</span>Moves to Watch Out For</h2>
+  <p data-pid="fb4275">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{one grid every step, so the slope keeps its size}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the slope is a product of grids, and fades or swells; gated adding keeps it (32comp31)
+\text{a straight squeezer beats the best axes}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; straight halves reach a flat piece, and none is closer than the best axes (32comp32)
+\text{start every count at one, whatever the list}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; with a long list the ones swamp what was seen; discount and share (32comp36)
+\ln(e^a + e^b) \text{ worked out as written}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; e^a sinks to 0 first; pull out the larger, then add (32comp37)
+\text{a hidden-word model writes left to right}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it has no chance for the next word from the left alone (32comp38)
+\text{count the prompt in words}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the window holds pieces, and a word may be several (32comp39)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·comp3.11.1</span><span class="ph understand">understand</span>Which move above adds two chances held as logs in a way that fails, and what order of steps makes it safe?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">32·comp3.12.1</span><span class="tagq">do</span>Choose a short list of words with counts, build a list of pieces by merging pairs, and piece a word that is not on your list.</div>
+  <div class="chq"><span class="chid">32·comp3.12.2</span><span class="tagq">make</span>Make a budget for a question to be answered from several sources against a fixed window, and say what you would summarise or drop first, and why.</div>
+  <div class="chq"><span class="chid">32·comp3.12.3</span><span class="tagq">converse</span>A squeezer with straight layers can do no better than the best axes. Decide whether a squeezer that only matches the best axes must have straight layers, and give a reason.</div>
+  <div class="chq"><span class="chid">32·comp3.12.4</span><span class="tagq">edge</span>Say what re-centring over a batch does when the batch holds one example, and what the discount-and-share rule gives when the discount is zero.</div>
+  <div class="chq"><span class="chid">32·comp3.12.5</span><span class="tagq">open</span>Re-centring each layer lets training take larger steps, and nobody has fully settled why. Say what you would measure to tell the scale-blindness from other explanations.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r32comp2.html">← 32·comp2 · how is a fast transform built for any length?</a><a href="r32comp4.html">32·comp4 · how do you make the most of a noisy line? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="b5e18d">A feedback machine is a <b>recurrent neural network</b> (RNN), training it is <b>backpropagation through time</b>, and the fading slope the <b>vanishing gradient problem</b>; the gated memory is <b>long short-term memory</b> (LSTM), with a <b>cell state</b> and <b>forget</b>, <b>input</b> and <b>output gates</b>, and ⊙ the <b>Hadamard product</b> of lists. A window layer is a <b>convolutional layer</b>. A squeezer is an <b>autoencoder</b>, its narrow middle the <b>bottleneck</b> and its code the <b>latent representation</b>; the cleaning kind is a <b>denoising autoencoder</b>, and the straight squeezer’s link to the best axes is its equivalence to <b>principal component analysis</b>. Maker and judge are a <b>generative adversarial network</b> (GAN), with a <b>generator</b> and a <b>discriminator</b>, and settling on a few kinds is <b>mode collapse</b>. Washing out is the <b>forward process</b> of a <b>diffusion model</b>, the steps its <b>noise schedule</b>, and taking noise out the <b>reverse process</b>. Re-centring over a batch is <b>batch normalization</b>, γ and β its <b>scale</b> and <b>shift</b>; its first stated reason was <b>internal covariate shift</b>, and scale-blindness is <b>scale invariance</b>. Piecing is <b>tokenization</b>, a piece a <b>token</b> or <b>subword</b>, and merging pairs <b>byte-pair encoding</b> (BPE). Discounting a fixed amount is <b>absolute discounting</b>, falling back to a shorter context <b>back-off</b>, and sharing by the spread of uses <b>Kneser-Ney smoothing</b>, the spread of uses its <b>continuation probability</b>. A chance held as a log is a <b>log probability</b>, a number sinking to 0 <b>arithmetic underflow</b> in <b>floating-point</b> numbers, and pulling out the largest the <b>log-sum-exp</b> trick; the best piece each step is <b>greedy decoding</b>, and a beam <b>beam search</b>. Arrows from guessing are <b>word2vec</b>, guessing a word from its neighbours <b>continuous bag of words</b> and the reverse <b>skip-gram</b>, with a few random pieces <b>negative sampling</b>; the deep hidden-word model is <b>BERT</b>, a <b>masked language model</b>, and shuffled orders <b>permutation language modelling</b> in <b>XLNet</b>. The window is the <b>context window</b>, the middle read less well <b>lost in the middle</b>, worsening with filler <b>context rot</b>, and a stray piece a <b>glitch token</b>. Weights of −1, 0 and 1 are <b>ternary</b> weights in a <b>1.58-bit large language model</b>, scaling by the average size <b>absmean quantization</b>, and rounding during training <b>quantization-aware training</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="a3b808">Jeffrey Elman trained simple feedback networks in 1990. Sepp Hochreiter and Jürgen Schmidhuber gave long short-term memory in 1997, and Felix Gers, Jürgen Schmidhuber and Fred Cummins added the forget gate in 2000. Geoffrey Hinton and Ruslan Salakhutdinov trained deep squeezers in 2006. Ian Goodfellow and colleagues set maker against judge in 2014. Jascha Sohl-Dickstein and colleagues washed pictures into noise in 2015, and Jonathan Ho, Ajay Jain and Pieter Abbeel made the method practical in 2020. Sergey Ioffe and Christian Szegedy gave batch normalization in 2015. Philip Gage merged byte pairs to compress files in 1994, and Rico Sennrich, Barry Haddow and Alexandra Birch used it for word pieces in 2016. Slava Katz gave back-off in 1987, Reinhard Kneser and Hermann Ney their sharing in 1995, and Stanley Chen and Joshua Goodman compared the methods in 1998. Tomas Mikolov and colleagues gave word2vec in 2013; Jacob Devlin and colleagues gave BERT in 2018, and Zhilin Yang and colleagues XLNet in 2019. Nelson Liu and colleagues reported the middle of long windows read less well in 2023, and Jessica Rumbelow and Matthew Watkins reported glitch tokens the same year. Shuming Ma and colleagues gave the 1.58-bit model in 2024.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>32·elec8 · How Are Notes and Voices Found in a Sound?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r32elec7.html">← 32·elec7 how do you design a filter from the response you want?</a><a href="r32elec9.html">next: 32·elec9 how can you see a sound change over time? →</a></p>
+  <div class="tags"><span class="tag vcls">signals and control</span><span class="tag elec">32·elec8 · electrical engineering</span></div>
+  <h1>How Are Notes and Voices Found in a Sound?</h1>
+  <p data-pid="102b51">How are notes and voices found in a sound? A keypad tone, a note on a piano, a voice on a phone line and a bell in a tower are all sums of turnings (32), but the questions asked of them differ: is one tone there, which note is it, how high is the voice, who is speaking, is the bell in tune. This page tests for one tone with a two-term rule, opens a radio only on its own low tone, gives every musical note its own bin, finds a voice’s pitch from its echo with itself, sums a spectrum up in a few numbers, splits a voice into buzz and throat by the transform of its log spectrum, predicts each sample from the last few, finds tones in noise from the axes of a grid, tells voices apart by their clouds of features, and shapes a bell so its partials make a chord.</p>
+  <p class="gesture" data-pid="88dc83">Ask only the question you need. One tone needs one bin, not a whole transform; a note needs bins spaced as the notes are; a pitch is a repeat, so look for the lag at which the sound matches itself. When two things are multiplied together in a sound, as a buzz and the throat that shapes it, take logs so they add, and then pull them apart by how fast they wiggle.</p>
+</header>
+
+<section class="class step" data-step="32elec81">
+  <h2 class="sthead"><span class="stno">32elec81</span>One Bin From a Two-Term Rule</h2>
+  <p data-pid="81688d">A phone keypad sends each key as two tones together, one from a low group of four and one from a high group. Sarah’s decoder samples at 8000 a second and needs to know only whether each of the eight tones is present, not the whole spectrum. One bin of the stepped transform (32k1) is a running filter with its pole on the circle (32i3), fed the block and read at the end.</p>
+  <pre class="lines" data-k="ember" data-label="this page: bin k of a block of N">
+X_k = \textstyle\sum_n x_n\,w^{-n},\ \ w = e^{2\pi i k/N} @@ the stepped transform
+u_n = x_n + w\,u_{n-1}:\ \ X_k = w\,u_{N-1} @@ a pole at w, since w^N = 1
+(1 - wz^{-1})(1 - \bar w z^{-1}) = 1 - 2\cos\theta\,z^{-1} + z^{-2} @@ clear the complex pole, θ = 2πk/N
+s_n = x_n + 2\cos\theta\,s_{n-1} - s_{n-2} @@ one real multiply a sample
+\htmlClass{new}{|X_k|^2 = s_{N-1}^2 + s_{N-2}^2 - 2\cos\theta\,s_{N-1}s_{N-2}} @@ the complex step done once, at the end
+  </pre>
+  <p data-pid="2f359e">For the 697 Hz tone with blocks of 205 samples, k = 18 and 2 cos θ ≈ 1.703; each bin is 8000/205 ≈ 39 Hz wide, narrow enough to keep the eight tones apart. Eight bins cost about eight times 205 multiplies a block. A whole fast transform (32k2) costs about N log₂ N, so the two-term rule wins whenever fewer than about log₂ N bins are wanted, and it needs no stored block.</p>
+  <p data-pid="cfafb5">One-bin technique: <b>to test a block of N samples for one frequency, run s_n = x_n + 2cos θ s_(n−1) − s_(n−2) with θ = 2πk/N and read the bin’s power at the end as s² + s′² − 2cos θ s s′ from the last two values; it is the stepped transform’s bin k at one real multiply a sample, cheaper than a whole fast transform when fewer than about log₂ N bins are wanted.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec8.1.1</span><span class="ph understand">understand</span>How does a two-term rule compute one bin of the stepped transform, and when is it cheaper than the whole fast transform?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32elec82">
+  <h2 class="sthead"><span class="stno">32elec82</span>A Tone That Opens the Receiver</h2>
+  <p data-pid="6b7a92">Randy’s group shares a radio channel with other groups. His receiver stays silent unless the incoming voice carries his group’s steady tone, 100.0 Hz, below the speech band. From here on, a <i>key tone</i> is such a steady low tone. The receiver tests for it with the one-bin rule (footing 1) and, once it is found, opens the loudspeaker through a high-pass that cuts everything below about 300 Hz, so the key tone is never heard.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how long to listen">
+\text{neighbouring key tones}: 97.4,\ 100.0 \text{ Hz} @@ 2.6 Hz apart
+\text{bin width} = \tfrac{f_s}{N} = \tfrac{1}{\text{block time}} @@ one bin per 1/(block time)
+\text{block} \gtrsim \tfrac{1}{2.6} \approx 0.4 \text{ s} @@ and longer if tapered (32elec72)
+\htmlClass{new}{\text{a low tone needs a long listen}} @@ the spread product (32f2)
+  </pre>
+  <p data-pid="93c0d1">Other systems call one receiver at a time with a short run of audible tones, each standing for a digit: a bin for each digit’s tone is tested in each tone’s slot, and the receiver opens only on its own run. Broadcast radio hides data the same way above the sound: a carrier at 57 kHz, three times the steady 19 kHz guide tone the station already sends, carries 1187.5 bits a second, a 48th of 57 000. The receiver triples the guide tone and mixes the data down with it (26elec104).</p>
+  <p data-pid="9bc462">Key-tone technique: <b>a receiver kept silent until a set low tone or a set run of tones arrives tests for each with a single-bin filter over a block whose length is at least one over the gap to the nearest other tone, and cuts the key tone out of what it plays; a block long enough to tell close low tones apart is slow to open, so the tones are spaced as widely as the band allows.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec8.2.1</span><span class="ph understand">understand</span>How does a receiver detect a steady key tone, and why must it listen longer to tell close low tones apart?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32elec83">
+  <h2 class="sthead"><span class="stno">32elec83</span>One Bin for Every Note</h2>
+  <p data-pid="b2dd99">Joy wants to see which piano notes sound in a recording sampled at 44 100 a second. Notes are spaced by a fixed ratio, 2^(1/12) for each semitone, so near the bottom of the keyboard neighbouring notes are a few hertz apart and near the top hundreds. The stepped transform’s bins are evenly spaced: too coarse at the bottom, wastefully fine at the top. From here on, a <i>note bin</i> has its centre at a fixed ratio above the last and a width in proportion to its centre.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one bin per semitone">
+f_k = f_{\min}\,2^{k/12} @@ a step of a semitone
+Q = \tfrac{f_k}{\text{width}} = \tfrac{1}{2^{1/12} - 1} \approx 16.8 @@ the same for every bin
+N_k = Q\,\tfrac{f_s}{f_k}:\ \ 110 \text{ Hz} \to 6742,\ \ 3520 \text{ Hz} \to 211 @@ a long block for a low note
+\htmlClass{new}{X_k = \textstyle\sum_{n < N_k} w_n\,x_n\,e^{-2\pi i Q n/N_k}} @@ exactly Q cycles in each block
+  </pre>
+  <p data-pid="be2d3a">Each note bin is one tapered single bin (footings 1 and 32elec72) over its own block, and the note number is 12 log₂(f/f_min) (17c). Low notes are sharp in frequency and blurred in time, high notes the reverse, as the ear hears them (32f2). Computing every bin directly is slow; in practice the blocks are taken from one fast transform (32k2) with a few weights per bin.</p>
+  <p data-pid="342587">Note-bin technique: <b>for music, space the bins by a fixed ratio, 2^(1/b) for b bins an octave, and give each a width in proportion to its centre, so every bin has the same ratio Q of centre to width; each is a tapered single bin over a block of Q f_s / f_k samples holding exactly Q cycles, long for low notes and short for high ones, and a note’s number is its log to the base of the ratio.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec8.3.1</span><span class="ph understand">understand</span>Why are evenly spaced bins a poor fit for musical notes, and how are bins with a fixed ratio of centre to width built?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32elec84">
+  <h2 class="sthead"><span class="stno">32elec84</span>A Note’s Period From Its Echo With Itself</h2>
+  <p data-pid="82a28b">Jean sings into a phone sampled at 8000 a second. A sung note nearly repeats every period P. 31elec3 slid one record along another to find a delay; slide the sound along itself and the sum of products, from here on the <i>self-match</i> r(τ), is large wherever the shifted sound lines up with itself: at τ = 0, and again at P, 2P and so on.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s note">
+r(\tau) = \textstyle\sum_n x_n\,x_{n+\tau} @@ the self-match
+r(39), r(40), r(41) = 0.80,\ 0.90,\ 0.86 @@ shares of r(0), the first strong peak
+\text{top of the parabola}: 40 + \tfrac{0.86 - 0.80}{2(1.80 - 1.66)} \approx 40.21 @@ through the three points
+\htmlClass{new}{\tfrac{8000}{40.21} \approx 199 \text{ Hz}} @@ the pitch
+  </pre>
+  <p data-pid="b45bf3">The peak at 2P is nearly as high, so the rule is to take the first lag whose peak reaches a set share of the highest, or the note is read an octave low. The phone line cuts everything below 300 Hz, so Jean’s lowest partial at 199 Hz never arrives; but the higher partials still repeat every 1/199 s, so the self-match still finds the pitch the ear hears. The self-match is the undone transform of the power spectrum (32d1, 32e3), so a fast transform (32k2) computes it.</p>
+  <p data-pid="55704f">Self-match technique: <b>slide a sound along itself and sum the products; the first strong peak after lag 0 is the period, refined by a parabola through the peak and its neighbours, and the pitch is the rate over the period; take the first peak that reaches a set share of the highest, or the pitch comes out an octave low, and trust that the period is found even when the lowest partial is missing.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec8.4.1</span><span class="ph understand">understand</span>How does sliding a sound along itself give its pitch, and how is the answer kept from coming out an octave low?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32elec85">
+  <h2 class="sthead"><span class="stno">32elec85</span>A Spectrum Summed Up in a Few Numbers</h2>
+  <p data-pid="ca8025">Claire’s sound library tags each clip by a few numbers taken from the power spectrum of each short frame. Her toy frame has power 8, 4, 2, 2 in four bins centred at 250, 750, 1250 and 1750 Hz.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one frame">
+\text{balance point} = \tfrac{8 \cdot 250 + 4 \cdot 750 + 2 \cdot 1250 + 2 \cdot 1750}{16} \approx 688 \text{ Hz} @@ how bright
+\text{flatness} = \tfrac{(8 \cdot 4 \cdot 2 \cdot 2)^{1/4}}{(8 + 4 + 2 + 2)/4} \approx \tfrac{3.36}{4} = 0.84 @@ logs’ average over the plain average
+\htmlClass{new}{\text{hiss} \to 1,\ \ \text{one pure tone} \to 0} @@ the two averages agree only when every bin is equal
+  </pre>
+  <p data-pid="72b68f">From here on, the <i>balance point</i> is the power-weighted average frequency, the <i>flatness</i> the geometric average of the bins’ powers over their plain average, found as e to the average log (17e), and the <i>change</i> the sum over bins of each rise in size since the last frame. A bright sound has a high balance point, a noise a flatness near 1, and the start of a note a jump in the change. A detector of speech marks a frame as voice when its power stands above a floor that follows the background (30elec4) and its flatness is low.</p>
+  <p data-pid="343cdb">Summary technique: <b>sum each frame’s power spectrum up as its balance point, the power-weighted average frequency, its flatness, the geometric over the plain average of the bins, between 0 for a pure tone and 1 for an even noise, and its change, the summed rises in size since the last frame, which peaks where notes begin; power above a following floor with low flatness marks speech.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec8.5.1</span><span class="ph understand">understand</span>What do the balance point, the flatness and the change of a spectrum each measure, and how do they help mark which frames hold speech?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32elec86">
+  <h2 class="sthead"><span class="stno">32elec86</span>The Transform of a Log Spectrum</h2>
+  <p data-pid="60e673">Evita’s voice is a buzz of pulses every 8 ms, 125 a second, shaped by her throat and mouth. As in 32phys2, the spectrum is the buzz’s lines every 125 Hz times the smooth gain of the throat. A product is hard to split; logs turn it into a sum (17c).</p>
+  <pre class="lines" data-k="ember" data-label="this page: buzz and throat pulled apart">
+|X(f)| = |B(f)|\,|G(f)| @@ buzz lines times throat gain
+\log|X| = \log|B| + \log|G| @@ a sum
+\log|B|:\ \text{a ripple repeating every } 125 \text{ Hz} @@ fast in f
+\log|G|:\ \text{a slow swell} @@ slow in f
+\htmlClass{new}{\text{transform: } \log|G| \text{ near } 0,\ \text{a peak at } \tfrac{1}{125} \text{ s}} @@ 64 samples at 8000 a second
+  </pre>
+  <p data-pid="9c28f1">From here on, the <i>log-spectrum transform</i> is the undone transform of the log of a sound’s spectrum size. Its lag is a time. The peak at 8 ms gives the pitch; keeping only the lags near 0 and transforming back gives the smooth throat gain, whose humps mark the vowel. A sound plus a weaker copy of itself d later has its spectrum multiplied by 1 + α e^(−2πifd), whose log ripples every 1/d in frequency, so the log-spectrum transform finds echoes too.</p>
+  <p data-pid="b79017">Log-spectrum technique: <b>when a sound is a source shaped by a filter, the log of its spectrum size is the sum of the source’s log and the filter’s log; transform that sum, and the filter’s slow swell lands at small lags while a repeat of period P or an echo at delay P lands as a peak at lag P, so the two are split by keeping low or high lags.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec8.6.1</span><span class="ph understand">understand</span>Why does taking the log of a spectrum before transforming it separate a voice’s pitch from the shape of its throat?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32elec87">
+  <h2 class="sthead"><span class="stno">32elec87</span>Predicting the Next Sample</h2>
+  <p data-pid="667ad7">Mike’s speech coder guesses each sample from the two before, x̂_n = a₁x_(n−1) + a₂x_(n−2), and sends only the misses and the guess’s weights. 31elec5 fitted such weights to records by least squares; when the sums are taken over a long record, every entry of the grid is a self-match (footing 4), and the grid has equal values along each diagonal.</p>
+  <pre class="lines" data-k="ember" data-label="this page: r(0), r(1), r(2) = 1, 0.8, 0.5">
+\begin{pmatrix} r_0 & r_1 \\ r_1 & r_0 \end{pmatrix}\!\begin{pmatrix} a_1 \\ a_2 \end{pmatrix} = \begin{pmatrix} r_1 \\ r_2 \end{pmatrix} @@ misses at right angles to the past (31b)
+\text{one back}:\ a = 0.8,\ \text{miss } 1 - 0.8^2 = 0.36 @@ order 1
+k = \tfrac{r_2 - 0.8\,r_1}{0.36} = \tfrac{0.5 - 0.64}{0.36} \approx -0.389 @@ the new share
+a_2 = k,\ \ a_1 = 0.8 - k \times 0.8 \approx 1.111 @@ the old weight corrected
+\htmlClass{new}{\text{miss} = 0.36(1 - k^2) \approx 0.306} @@ same as elimination (27l)
+  </pre>
+  <p data-pid="e273f8">Each order reuses the last, so p weights cost about p² steps instead of the p³ of elimination, and every share k comes out between −1 and 1 exactly when the guessing filter’s gain 1/A(z) is steady. That gain is the throat’s smooth swell of footing 6, and the misses are the buzz. The same grid, with the right side built from the self-match between a noisy reading and the wanted sound, gives the best straight filter for cleaning noise; with many taps it scales each frequency by the wanted power over the total there.</p>
+  <p data-pid="d29f12">Prediction technique: <b>the best weights for guessing a sample from the p before solve a grid of self-matches with equal values along each diagonal; solve it order by order, each new weight a share k found from the last order’s miss, each miss the last times 1 − k², in about p² steps; all shares lie between −1 and 1 when the model is steady, and the same grid with a cross-match on the right gives the best straight cleaning filter.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec8.7.1</span><span class="ph understand">understand</span>How are the best prediction weights found from self-matches, and why does solving order by order save work?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32elec88">
+  <h2 class="sthead"><span class="stno">32elec88</span>Tones in Noise From the Smallest Axis</h2>
+  <p data-pid="0090e5">Terry has a short record of one tone buried in even noise, and its self-matches r(0), r(1), r(2) = 1.5, 0.5, −0.5. A tone of power P at speed ω adds P cos(ωτ) to r(τ), and even noise adds its power σ² to r(0) alone.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the grid of three self-matches">
+R = \begin{pmatrix} 1.5 & 0.5 & -0.5 \\ 0.5 & 1.5 & 0.5 \\ -0.5 & 0.5 & 1.5 \end{pmatrix} @@ symmetric, square axes (31d)
+R\,(1, -1, 1) = 0.5\,(1, -1, 1) @@ the smallest stretch (27n)
+1 - z^{-1} + z^{-2} = 0:\ z = e^{\pm i\pi/3} @@ the axis read as a polynomial
+\htmlClass{new}{\omega = \tfrac{\pi}{3},\ \sigma^2 = 0.5,\ P = \tfrac{0.5}{\cos(\pi/3)} = 1} @@ speed, noise and power
+  </pre>
+  <p data-pid="3e6402">The tone’s part of R is built from two turnings, so it stretches only two directions; the third axis is at right angles to both, and its entries, read as a polynomial, vanish at the tone’s turning. Its stretch is the noise alone. For m tones use a grid of 2m + 1 self-matches. The answer is not limited by the block’s width in frequency, but it trusts the count of tones and the evenness of the noise exactly, and self-matches estimated from a short record are themselves noisy.</p>
+  <p data-pid="53f4f5">Smallest-axis technique: <b>for m tones in even noise, form the grid of 2m + 1 self-matches; its smallest stretch is the noise power, and the entries of its axis, read as a polynomial, have roots on the circle at the tones’ turnings; the tones’ powers then follow from the self-matches; the method needs the exact count of tones and even noise.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec8.8.1</span><span class="ph understand">understand</span>Why does the axis of smallest stretch of a grid of self-matches point to the frequencies of tones hidden in noise, and what must be known for it to work?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32elec89">
+  <h2 class="sthead"><span class="stno">32elec89</span>Telling Voices Apart</h2>
+  <p data-pid="0c584f">Sarah has a recording of a meeting by phone and wants to mark who spoke when. Each frame’s first dozen log-spectrum values (footing 6) describe its throat shape, and from here on they are the frame’s <i>features</i>. The phone line multiplies every spectrum by its own gain C(f); logs turn that into adding log|C|, so the line adds one fixed amount to each feature in every frame. Taking each feature’s long-run average off removes it, and dividing by its spread evens out the loudness.</p>
+  <p data-pid="3492e4">Each voice then makes its own cloud of feature points, described by its average and spread (30j). A frame is scored against each cloud by the log of its bell’s height there (30r), and a run of frames by the sum of the scores.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one feature, two clouds of spread 0.5">
+\text{Jean: average } 1.0,\ \ \text{Randy: average } -0.5 @@ 
+\text{score gap} = \tfrac{(x + 0.5)^2 - (x - 1)^2}{2 \times 0.5^2} @@ the bells’ log heights, subtracted
+x = 0.9,\ 1.3,\ 0.6:\ 3.9,\ 6.3,\ 2.1 @@ all for Jean
+\htmlClass{new}{\text{total } 12.3:\ \text{Jean, by a wide margin}} @@ scores add over frames
+  </pre>
+  <p data-pid="473136">To mark turns, score each second against every cloud and cut where the best cloud changes, ignoring changes shorter than a word. When the voices are not known beforehand, test whether a window is better described by one cloud or by two, and cut where two win. A new voice can also be fitted by a straight map that moves its features toward an existing cloud. The cleaning filter of footing 7 lowers the noise first, and speech is played faster without raising its pitch by dropping short slices one period long (footing 4).</p>
+  <p data-pid="b3f629">Voice-cloud technique: <b>describe each frame by the low lags of its log-spectrum transform, take off each feature’s long-run average to remove the line’s fixed gain, model each voice as a cloud with an average and a spread, score frames by the log height of each cloud’s bell and add the scores over a run; cut a recording into turns where the best-scoring cloud changes.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec8.9.1</span><span class="ph understand">understand</span>Why does taking each feature’s long-run average away remove the effect of the line, and how is a recording cut into turns by clouds of features?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32elec810">
+  <h2 class="sthead"><span class="stno">32elec810</span>A Bell Shaped to Its Note</h2>
+  <p data-pid="200b1a">A bellfounder casts a set of bells for a town clock. A struck bell rings at many frequencies at once, its partials, and unlike a string’s (32phys7) they are not whole multiples. A well-tuned bell is shaped so its five lowest partials make a chord. From here on, these are the bell’s <i>five tuned partials</i>.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>partial</th><th>share of the second</th><th>interval from the second</th></tr>
+    <tr><th>lowest</th><td>0.5</td><td>an octave below</td></tr>
+    <tr><th>second</th><td>1</td><td></td></tr>
+    <tr><th>third</th><td>1.2</td><td>a minor third</td></tr>
+    <tr><th>fourth</th><td>1.5</td><td>a fifth</td></tr>
+    <tr><th>fifth</th><td>2</td><td>an octave</td></tr>
+  </table></div>
+  <p data-pid="b4fa12">The founder’s rule is that a partial’s frequency goes as the wall’s thickness over the square of the diameter. So a bell of the same profile scaled by a factor s, with every length times s, sounds 1/s as high, and weighs s³ as much.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one profile, two sizes">
+f \propto \tfrac{t}{d^2}:\ \ \tfrac{s\,t}{(s\,d)^2} = \tfrac{1}{s}\tfrac{t}{d^2} @@ scale every length by s
+s = \tfrac23:\ \text{pitch} \times \tfrac32 @@ a fifth higher
+\htmlClass{new}{\text{weight} \times \big(\tfrac23\big)^3 = \tfrac{8}{27}} @@ about 30 per cent of the metal
+  </pre>
+  <p data-pid="fae74f">Bells are cast a little thick and so a little sharp. The bell is then turned on a lathe and metal is shaved from the inside at chosen heights; metal taken from different heights lowers each partial by a different amount, so each is brought onto its share in turn, measured against tuning forks or a single-bin test (footing 1). Metal can only be taken away, so a bell cast flat cannot be tuned up.</p>
+  <p data-pid="bdd6e5">Bell-tuning technique: <b>a bell’s partials scale as its wall’s thickness over its diameter squared, so one profile scaled by s sounds 1/s as high and weighs s³ as much; it is cast slightly sharp and tuned by shaving metal from the inside at heights that lower its five lowest partials toward the shares half, one, six fifths, three halves and two.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec8.10.1</span><span class="ph understand">understand</span>How does a bell’s size set its note, and why is a bell cast slightly sharp before it is tuned?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32elec811">
+  <h2 class="sthead"><span class="stno">32elec811</span>Moves to Watch Out For</h2>
+  <p data-pid="21a881">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{one bin wanted, so take the whole fast transform}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the two-term rule computes one bin at one multiply a sample (32elec81)
+\text{the tallest self-match peak is the period}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; twice the period peaks nearly as high; take the first strong peak (32elec84)
+\text{no lowest partial, so no pitch}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the higher partials still repeat at the period (32elec84)
+\text{transform the spectrum, then take the log}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; take the log first, so the product becomes a sum (32elec86)
+\text{features compared raw across two lines}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each line adds its own fixed amount; take the long-run average off first (32elec89)
+\text{a bell twice as wide sounds a quarter as high}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the thickness doubles too, so the pitch halves (32elec810)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·elec8.11.1</span><span class="ph understand">understand</span>Which move above takes the log of a spectrum at the wrong point, and why must the log come first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">32·elec8.12.1</span><span class="tagq">do</span>Choose a block length and a bin for testing one tone among several close ones, and say what the single-bin rule costs per block.</div>
+  <div class="chq"><span class="chid">32·elec8.12.2</span><span class="tagq">make</span>Make the self-match grid for a guess from the three samples before, and solve it order by order from self-matches of your own choosing.</div>
+  <div class="chq"><span class="chid">32·elec8.12.3</span><span class="tagq">converse</span>A steady guessing filter gives shares between minus one and one. Must every set of shares between minus one and one give a steady guessing filter?</div>
+  <div class="chq"><span class="chid">32·elec8.12.4</span><span class="tagq">edge</span>What does the self-match give for a sound whose period is not a whole number of samples, and what does the parabola through the peak do about it?</div>
+  <div class="chq"><span class="chid">32·elec8.12.5</span><span class="tagq">open</span>How should a recording be cut into turns when the number of speakers is unknown and two voices sometimes overlap? Say what you would score, and why no rule settles it in general.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r32elec7.html">← 32·elec7 · how do you design a filter from the response you want?</a><a href="r32elec9.html">32·elec9 · how can you see a sound change over time? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="108bf7">The two-term rule is the <b>Goertzel algorithm</b>, and the keypad’s tones are <b>dual-tone multi-frequency (DTMF)</b> signalling. The key tone is a <b>continuous tone-coded squelch system (CTCSS)</b> tone, also called a <b>sub-audible tone</b> or <b>PL tone</b>; a short run of tones is <b>selective calling</b>, often <b>five-tone sequential</b>; the broadcast data is the <b>radio data system (RDS)</b>, on a <b>subcarrier</b> locked to the <b>stereo pilot</b>. The note bins make the <b>constant-Q transform</b>. The self-match is the <b>autocorrelation</b>, its use for pitch a <b>pitch detection algorithm</b>, the octave mistake an <b>octave error</b>, and the heard pitch without its lowest partial the <b>missing fundamental</b>. The balance point is the <b>spectral centroid</b>, the flatness <b>spectral flatness</b> or <b>Wiener entropy</b>, the change <b>spectral flux</b>, and the speech marker <b>voice activity detection</b>. The log-spectrum transform is the <b>cepstrum</b>, its lag the <b>quefrency</b>, and keeping low lags <b>liftering</b>; the throat’s humps are <b>formants</b>. Guessing each sample is <b>linear prediction</b>, the grid of self-matches a <b>Toeplitz</b> matrix in the <b>Yule-Walker</b> or <b>normal equations</b>, the order-by-order solution the <b>Levinson-Durbin recursion</b>, the shares <b>reflection coefficients</b>; the cleaning filter is the <b>Wiener filter</b>, used in <b>speech enhancement</b>. The smallest-axis method is <b>Pisarenko harmonic decomposition</b>, the first of the <b>subspace</b> methods. Telling voices apart is <b>speaker recognition</b>, marking who spoke when <b>speaker diarisation</b>; the features are <b>mel-frequency cepstral coefficients</b>, taking off their average and dividing by spread <b>cepstral mean and variance normalization</b>, the clouds often <b>Gaussian mixture models</b>, the one-or-two-clouds test the <b>Bayesian information criterion</b>, the straight map for a new voice <b>feature-space maximum likelihood linear regression (FMLLR)</b>, and faster speech at the same pitch <b>time-compressed speech</b>. Casting bells is <b>bellfounding</b>; the five tuned partials are the <b>hum</b>, <b>prime</b>, <b>tierce</b>, <b>quint</b> and <b>nominal</b>, tuned to the <b>true-harmonic</b> or <b>Simpson</b> pattern, on a <b>tuning lathe</b>; bell bronze is <b>bell metal</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="99676a">Gerald Goertzel published his rule in 1958. Bruce Bogert, Michael Healy and John Tukey named the cepstrum in 1963, looking for echoes in records of earth tremors, and Michael Noll used it to find pitch in 1964. Norman Levinson gave the order-by-order solution in 1947 and James Durbin refined it in 1960; Norbert Wiener set out his filter in the 1940s. Vladilen Pisarenko published his method in 1973. Judith Brown proposed the constant-Q transform for music in 1991. Keypad tones were introduced in the American telephone network in 1963. The radio data system was set as a European standard in the 1980s. Arthur Simpson argued for tuning the lower partials of bells in the 1890s, and the Taylor foundry of Loughborough adopted the practice.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

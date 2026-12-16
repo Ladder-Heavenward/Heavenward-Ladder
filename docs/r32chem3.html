@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>32·chem3 · How Do You Read a Crystal From Its X-ray Pattern?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r32chem2.html">← 32·chem2 how does a computer build and fit a molecule?</a><a href="r32comp2.html">next: 32·comp2 how is a fast transform built for any length? →</a></p>
+  <div class="tags"><span class="tag vcls">analysis and lab methods</span><span class="tag chem">32·chem3 · chemistry</span></div>
+  <h1>How Do You Read a Crystal From Its X-ray Pattern?</h1>
+  <p data-pid="b89983">How do you read a crystal from its X-ray pattern? 32chem found that every spot is one turning of the crystal, (h, k, l), falling where 2d sin θ = λ, with a brightness set by the atoms of one cell; and 32chem6 named a cubic crystal from the ratios of its powder lines. A real pattern is messier: a crystal of unknown cell turned on a spindle, a powder trace with every peak doubled, a clay that will not hold still, a fibre that is a spiral and not a cell, a metal sheet whose grains all lean one way. This page finds the line two planes share, indexes a turning crystal from a cylinder of film, strips the doubled peaks and names clays by how their layers swell and shrink, fits a whole powder trace at once, reads a spiral from its cross, reads neighbour distances from ripples above an absorption edge, and maps where the grains of a sheet point. It uses 27k3’s cross product, 21’s sines and tangents, 32chem’s spot condition, 31m3’s weighted least squares, 32e2’s bell, 32k’s stepped transform and 29h1’s chart of the sphere.</p>
+  <p class="gesture" data-pid="770dd1">Where the spots fall fixes the lattice: the spot condition read along an axis, round a cylinder, or for planes that share a line. What fills the cell is fixed by fitting: the whole trace against a model, a spiral’s transform against its layer lines, ripples against the distances that make them. In each, a known pattern is set against the measured one, and the misfit says what is new.</p>
+</header>
+
+<section class="class step" data-step="32chem31">
+  <h2 class="sthead"><span class="stno">32chem31</span>Planes That Share a Line</h2>
+  <p data-pid="8bf6db">Randy grows a cubic crystal with flat faces on the planes (1, 1, 0) and (1, 0, 1). The two faces meet in an edge. A third face, on (0, 1, −1), meets the first in an edge that runs exactly parallel to the first. Why?</p>
+  <p data-pid="efb207">A direction of the lattice is [u, v, w], the vector ua + vb + wc built on the cell’s edges. The turning of the plane (h, k, l) is constant along its sheets (32chem1), and along [u, v, w] its turn changes by hu + kv + lw whole turns. So the direction lies in the planes exactly when that is 0, for any shape of cell. From here on, all the planes that hold one direction form a <i>zone</i>, and the direction is its <i>zone line</i>.</p>
+  <pre class="lines" data-k="ember" data-label="the edge of Randy’s two faces (27k3)">
+(1, 1, 0) \times (1, 0, 1) = (1, -1, -1) @@ at right angles to both lists
+(1)(1) + (1)(-1) + (0)(-1) = 0 @@ in the first plane
+(1)(1) + (0)(-1) + (1)(-1) = 0 @@ in the second
+\htmlClass{new}{(0)(1) + (1)(-1) + (-1)(-1) = 0} @@ the third face is in the zone too
+  </pre>
+  <p data-pid="66a40e">A crystal grows faces in zones, so its edges fall into a few parallel sets, and the zone lines are the first guess at the cell’s edges. Turn the crystal about a zone line and every plane of the zone passes through its spot condition in turn.</p>
+  <p data-pid="ddd9e8">Zone technique: <b>the lattice direction [u, v, w] lies in the planes (h, k, l) exactly when hu + kv + lw = 0, in a cell of any shape; the zone line shared by two planes is the cross product of their index lists, and a third plane belongs to that zone exactly when its indices make 0 with it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·chem3.1.1</span><span class="ph understand">understand</span>Why does a lattice direction lie in a family of planes exactly when the sum of index times index is zero, and how is the line shared by two planes found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32chem32">
+  <h2 class="sthead"><span class="stno">32chem32</span>Indexing a Turning Crystal on a Cylinder of Film</h2>
+  <p data-pid="209c39">Jean mounts a needle of crystal on a spindle along its length, the c edge, and turns it in a beam of copper’s X-rays, λ = 1.5406 Å, at right angles to the spindle. Round it, on the spindle’s axis, sits a cylinder of film of radius R = 28.65 mm, so 1 mm of film is 2° of arc. The spots fall on straight rows round the cylinder, one row for each l. From here on, those rows are <i>layer lines</i>.</p>
+  <pre class="lines" data-k="ember" data-label="the cell edge along the spindle, readings made up">
+\mathbf q\cdot\mathbf c = l,\ \ \mathbf s_0\cdot\mathbf c = 0 @@ the spot condition along c (32chem2); beam square to it
+\tfrac{\sin\nu_l}{\lambda}\,c = l @@ ν: the spot’s angle above the middle row
+\tan\nu_l = \tfrac{y_l}{R} @@ y: the row’s height on the film
+y_1 = 4.00\ \text{mm}:\ \sin\nu_1 = 0.1383,\ c = 11.14\ \text{Å} @@ 
+\htmlClass{new}{y_2 = 8.25\ \text{mm}:\ \sin\nu_2 = 0.2766,\ c = 11.14\ \text{Å}} @@ the far rows spread out
+  </pre>
+  <p data-pid="8c8ec5">Each spot also has a distance out from the spindle in the crystal’s turnings. A spot at height ν and at an arc x along the film, φ = x/R round the cylinder, has its two numbers from 21’s trig of the two wave directions, each of length 1/λ.</p>
+  <pre class="lines" data-k="ember" data-label="the two numbers of a spot, in units of 1/λ">
+\zeta\lambda = \sin\nu @@ along the spindle
+\xi\lambda = \sqrt{1 + \cos^2\nu - 2\cos\nu\cos\varphi} @@ out from it
+\nu = 7.95^\circ,\ \varphi = 40^\circ:\ \ \xi = 0.442\ \text{Å}^{-1} @@ a spot on the first row, x = 20 mm
+  </pre>
+  <p data-pid="b6126b">Jean draws a ruled sheet of lines of equal ξ and of equal ζ for her camera once, lays it over each film, and reads both numbers of every spot at a glance. The ξ of each row then fit a flat lattice of turnings, which gives the cell’s other edges and angle.</p>
+  <p data-pid="e5b173">Turning-crystal technique: <b>turn a crystal about one lattice edge in a beam at right angles to it, on a coaxial cylinder of film of radius R; row l stands at the height y with tan ν = y/R, and sin ν = lλ/c gives the edge c; a spot at arc x has the coordinates ζ = sin ν/λ along the axis and ξ = √(1 + cos²ν − 2cos ν cos(x/R))/λ out from it, read off with a chart ruled once for the camera.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·chem3.2.1</span><span class="ph understand">understand</span>How do the heights of the layer lines on a cylinder of film give the cell edge along the turning axis, and why are the lines not evenly spaced?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32chem33">
+  <h2 class="sthead"><span class="stno">32chem33</span>Stripping the Weaker Twin From Each Peak</h2>
+  <p data-pid="40b7b9">Joy’s powder trace from a copper tube shows every peak with a shoulder on its high-angle side, wider apart at high angles. Copper sends out two wavelengths close together, 1.54056 Å and 1.54439 Å, the second half as bright. Each set of planes gives two peaks, the second shifted by a fixed share of tan θ.</p>
+  <pre class="lines" data-k="ember" data-label="the shift between the twins, from 2d sin θ = λ">
+2d\cos\theta\,\Delta\theta = \Delta\lambda @@ the slope of sine (21g)
+\Delta(2\theta) = 2\tan\theta\,\tfrac{\Delta\lambda}{\lambda},\ \ \tfrac{\Delta\lambda}{\lambda} = 0.00249 @@ 
+2\theta = 40^\circ:\ \ 0.10^\circ;\ \ 2\theta = 120^\circ:\ \ 0.49^\circ @@ wider apart high up
+  </pre>
+  <p data-pid="13dd81">So the measured trace at an angle is the stronger twin’s trace there plus half the stronger twin’s trace one shift lower. Joy reads in steps of the shift, starting below the peak where the trace is 0, and strips upward.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one peak, in steps of the shift">
+I_1(x) = I(x) - \tfrac12\,I_1(x - \delta) @@ from low angle upward
+I:\ 0,\ 10,\ 25,\ 18,\ 6,\ 1 @@ measured
+\htmlClass{new}{I_1:\ 0,\ 10,\ 20,\ 8,\ 2,\ 0} @@ the single peak, tail at 0
+  </pre>
+  <p data-pid="24e552">Twin-strip technique: <b>a trace made with two wavelengths λ and λ + Δλ, the second with a share r of the first’s strength, is the single trace plus r times itself shifted up by Δ(2θ) = 2 tan θ Δλ/λ; read in steps of that shift and strip from low angle upward, I₁(x) = I(x) − r I₁(x − δ), letting the shift grow with angle.</b> A tail that goes below 0 says the share or the shift is wrong.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·chem3.3.1</span><span class="ph understand">understand</span>Why does the shift between the two twins of a peak grow with angle, and why must the weaker twin be stripped starting from the low-angle side?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32chem34">
+  <h2 class="sthead"><span class="stno">32chem34</span>Naming a Clay by How Its Layers Swell and Shrink</h2>
+  <p data-pid="1cdacd">Claire has a fine clay from a field. Clays are stacks of flat sheets, and the spacing from one sheet to the next, d, gives a line by 2d sin θ = λ. She lets the grains settle flat on a glass slide so that the sheet spacing shows strongly, and runs it three times: as it is, after a night in glycol vapour, and after an hour at 550 °C.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>clay</th><th>as is</th><th>glycol</th><th>550 °C</th></tr>
+    <tr><th>kaolinite</th><td>7.1 Å</td><td>7.1 Å</td><td>gone</td></tr>
+    <tr><th>illite</th><td>10 Å</td><td>10 Å</td><td>10 Å</td></tr>
+    <tr><th>smectite</th><td>12 to 15 Å</td><td>17 Å</td><td>10 Å</td></tr>
+    <tr><th>vermiculite</th><td>14 Å</td><td>14 Å</td><td>10 Å</td></tr>
+    <tr><th>chlorite</th><td>14 Å</td><td>14 Å</td><td>14 Å, stronger</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="the lines on copper, λ = 1.5406 Å">
+2\theta = 2\arcsin\tfrac{\lambda}{2d} @@ the spot condition
+17\ \text{Å}: 5.2^\circ,\ \ 14\ \text{Å}: 6.3^\circ @@ 
+\htmlClass{new}{10\ \text{Å}: 8.8^\circ,\ \ 7.1\ \text{Å}: 12.5^\circ} @@ 
+  </pre>
+  <p data-pid="3d8af3">Glycol slips between the sheets of a smectite and props them apart; the others will not take it. Heat drives water from between the sheets of a smectite or a vermiculite, and they close to 10 Å; it breaks a kaolinite down altogether, so its 7.1 Å line vanishes, while a chlorite’s second line, also near 7.1 Å, stays. Claire’s clay shows 15 Å, then 17 Å, then 10 Å: a smectite.</p>
+  <p data-pid="ad5687">Clay technique: <b>lay the grains flat, read the sheet spacing from the first line, and read it again after glycol and after heating to about 550 °C: 7.1 Å that heat removes is kaolinite, 10 Å that nothing moves is illite, a spacing that swells to 17 Å with glycol and shuts to 10 Å with heat is smectite, 14 Å that heat shuts to 10 Å is vermiculite, and 14 Å that heat leaves is chlorite.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·chem3.4.1</span><span class="ph understand">understand</span>How do a swelling treatment and a heating treatment tell apart clays whose first lines fall at nearly the same angle?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32chem35">
+  <h2 class="sthead"><span class="stno">32chem35</span>Fitting the Whole Powder Trace at Once</h2>
+  <p data-pid="322fce">Evita has a powder trace with lines that overlap, too many to measure one by one. She writes a model that draws the whole trace: a background, and for each (h, k, l) a peak of fixed shape at the angle the cell gives, as tall as a scale times |F_hkl|² (32chem3) times the number of planes alike. Its knobs are the cell edges, the atom places, a peak width, a zero shift of the angle, and how far each atom shakes.</p>
+  <pre class="lines" data-k="ember" data-label="the fit, step by step (31m3)">
+S = \textstyle\sum_i w_i\big(y_i - y_i^{\text{calc}}\big)^2,\ \ w_i = 1/y_i @@ each count’s spread is its size
+y^{\text{calc}} \approx y^{\text{calc}}_0 + J\,\Delta p @@ the best flat map in the knobs (28b)
+J^{\mathsf T}WJ\,\Delta p = J^{\mathsf T}W\big(y - y^{\text{calc}}_0\big) @@ solve for the step
+\htmlClass{new}{\text{repeat until } \Delta p \text{ is small}} @@ 
+  </pre>
+  <p data-pid="41adb9">An atom never sits still at its place; it shakes about it with a bell-shaped spread of mean square size u² along q. The average of its turning over the shake is 32e2’s bell at the frequency |q| = 2 sin θ/λ, so every atom’s amount fades at high angles.</p>
+  <pre class="lines" data-k="ember" data-label="the fade of a shaking atom">
+f \to f\,e^{-2\pi^2 |\mathbf q|^2 \overline{u^2}} = f\,e^{-B\sin^2\theta/\lambda^2} @@ B = 8π² × mean square shake
+B = 1\ \text{Å}^2,\ \tfrac{\sin\theta}{\lambda} = 0.5:\ \ e^{-0.25} = 0.78 @@ 
+\htmlClass{new}{\text{brightness } 0.78^2 \approx 0.61} @@ high lines dim
+  </pre>
+  <p data-pid="5037ab">If the shake differs by direction, its mean squares form a symmetric grid U, and the fade is e^(−2π² qᵀUq); its axes (31d3) draw an <i>egg of shaking</i>. Two other knobs: an atom that sits in one of two places at random keeps a share at each, its amount times that share; and a crystal of slightly turned blocks widens its spots. To get the cell first, Evita lets every peak height float free and fits only places and widths.</p>
+  <p data-pid="53c56b">Whole-trace technique: <b>draw the whole powder trace from a model, background plus a peak for every set of planes at the cell’s angle with height from |F|², and fit the model’s knobs by weighted least squares, linearised and repeated; each atom’s amount carries the fade e^(−B sin²θ/λ²) of its shake, or e^(−2π²qᵀUq) when the shake depends on direction; to fix the cell before the atoms, let each peak height float free.</b> A small misfit says the model fits, not that it is the only one that would.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·chem3.5.1</span><span class="ph understand">understand</span>How does fitting a model of the whole powder trace use overlapping lines that cannot be measured one by one, and why does a shaking atom fade at high angles?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32chem36">
+  <h2 class="sthead"><span class="stno">32chem36</span>Reading a Spiral From Its Cross</h2>
+  <p data-pid="38dcde">Sarah’s fibre of long spiral molecules, all lined up along the fibre, gives not spots but a pattern of rows crossed by a great X, with one strong spot far out on the axis above and below. The molecule repeats along its axis every P, so its transform lives only on flat layers at heights n/P (32chem2 along one axis): the rows. From here on, P is the spiral’s <i>repeat</i>, one full turn.</p>
+  <p data-pid="64f07c">Seen side on, the spiral is a zig-zag whose strands lean at an angle α to the axis, with tan α = 2πR/P for radius R. A row of scatterers leaning one way scatters along the line at right angles to it, so the two leans make the two arms of the X, each at α to the middle row. On row n the pattern stays dark out to a radius of about n/(2πR) and is bright just beyond: the arms. The full shape along each row needs drum functions of order n, of 24n3’s kind.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a photo with rounded numbers">
+\text{row spacing} = \tfrac{1}{34\ \text{Å}}:\ \ P = 34\ \text{Å} @@ one turn
+\text{axis spot at } \tfrac{1}{3.4\ \text{Å}}:\ \text{rise } 3.4\ \text{Å} @@ units stacked every 3.4 Å
+\tfrac{34}{3.4} = 10 \text{ units a turn} @@ 
+\alpha = 60^\circ:\ \ R = \tfrac{P\tan\alpha}{2\pi} \approx 9.4\ \text{Å} @@ the arms’ angle
+1 + e^{-2\pi i\,n\Delta/P} = 0 \text{ at } n = 4:\ \Delta = \tfrac38 P @@ row 4 missing: two strands
+  </pre>
+  <p data-pid="079180">The fourth row is missing. Two equal spirals, the second slid Δ along the axis, add on row n with the factor 1 + e^(−2πinΔ/P); it is 0 when nΔ/P is a half and a whole number, and Δ = 3P/8 makes row 4 the first to vanish. One spiral cannot do it: Sarah reads two strands, offset by three eighths of a turn.</p>
+  <p data-pid="92ffc9">Spiral technique: <b>a spiral of repeat P gives rows at heights n/P, so the row spacing gives P; units stacked every h give a strong spot on the axis at 1/h, so P/h units make a turn; the arms of the X stand at the strands’ lean α to the middle row, with tan α = 2πR/P, giving the radius; and a row missing in a regular pattern says a second strand is slid along the axis by a share of P that cancels it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·chem3.6.1</span><span class="ph understand">understand</span>How do the spacing of the rows, the far spot on the axis, the angle of the cross and a missing row each say something about a spiral?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32chem37">
+  <h2 class="sthead"><span class="stno">32chem37</span>Neighbour Distances From Ripples Above an Edge</h2>
+  <p data-pid="0358ea">Mike shines X-rays of steadily rising energy through a thin copper foil. At copper’s edge, near 8979 eV, the absorption jumps: the X-rays now have enough energy to throw an electron out of the atom’s inmost shell. Above the edge the absorption ripples. The thrown electron is a wave (21meas43); it bounces off each neighbour and comes back to its own atom, where it adds in step or out of step depending on its wavelength and the round trip 2R.</p>
+  <pre class="lines" data-k="ember" data-label="from energy to wave number, and the ripple">
+k = \tfrac{2\pi}{\lambda_e} = \tfrac{2\pi\sqrt{2m(E - E_0)}}{h} @@ 21meas43’s electron wavelength
+k = 0.5123\sqrt{E - E_0}\ \text{Å}^{-1} @@ E − E₀ in eV
+\chi(k) \approx \textstyle\sum_j \tfrac{N_j\,a_j(k)}{kR_j^2}\,e^{-2k^2\sigma_j^2}\sin(2kR_j + \delta_j) @@ one turning per shell
+R = 2.55\ \text{Å}:\ \text{one ripple every } \Delta k = \tfrac{\pi}{R} = 1.23\ \text{Å}^{-1} @@ copper’s twelve nearest
+  </pre>
+  <p data-pid="280396">Each shell of neighbours adds one turning in k at the speed 2R. Mike takes the stepped transform (32k) of the ripple over k, weighted by k² to keep the high ripples, and gets a peak for each shell. The peaks sit short of R by the turn δ the bounce adds, about 0.3 to 0.5 Å, and their heights go with N, the number of neighbours, damped by the shake σ (as in footing 5).</p>
+  <p data-pid="7434df">From here on, a <i>standard</i> is a sample of known neighbours run the same way. Mike fits copper foil, twelve neighbours at 2.55 Å, to fix δ and a for copper bouncing off copper, then fits an unknown with those carried over and reads its R and N.</p>
+  <p data-pid="5a29d9">Edge-ripple technique: <b>above an absorption edge, change energy to electron wave number, k = 0.5123√(E − E₀) in Å⁻¹, take out the smooth rise to leave the ripple χ(k), and transform it over k: each shell of neighbours gives a peak near its distance R, shifted short by the bounce, with a height that grows with its count N and falls with its shake; fix the shift and the bounce strength on a standard.</b> Distances come good to a few hundredths of an ångström; counts to about one in five.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·chem3.7.1</span><span class="ph understand">understand</span>How do ripples above an absorption edge carry the distances to neighbouring atoms, and why must the distances read from their transform be corrected with a known sample?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32chem38">
+  <h2 class="sthead"><span class="stno">32chem38</span>Where the Grains of a Sheet Point</h2>
+  <p data-pid="3f8c7c">Terry has a rolled and then softened aluminium sheet. Its grains are many tiny crystals, and rolling may leave them leaning alike. He sets a diffractometer at the angle of one family of planes (21meas44), (1, 1, 1), so it counts only grains whose (1, 1, 1) planes face along one fixed direction; then he tilts the sheet by χ and turns it by φ through every direction of the half-sphere above it.</p>
+  <pre class="lines" data-k="ember" data-label="from tilt and turn to a point on a disc (29h1)">
+\mathbf n = (\sin\chi\cos\varphi,\ \sin\chi\sin\varphi,\ \cos\chi) @@ the direction counted
+\tfrac{(n_x, n_y)}{1 + n_z} = \tan\tfrac{\chi}{2}\,(\cos\varphi, \sin\varphi) @@ the chart from the south pole
+\chi = 90^\circ \to \text{rim};\ \ \chi = 0 \to \text{middle} @@ the upper half-sphere fills the disc
+  </pre>
+  <p data-pid="5081c8">He shades the disc by count. From here on, that shaded disc is a <i>lean map</i> of the planes counted. Grains with no favourite give an even grey. If every grain has a cube face in the sheet and a cube edge along the rolling, the (1, 1, 1) planes, at 54.7° from a cube face, stand at four points.</p>
+  <pre class="lines" data-k="ember" data-label="the four points of the cube-on-face lean">
+\cos\chi = \tfrac{(1,1,1)\cdot(0,0,1)}{\sqrt3} = \tfrac{1}{\sqrt3} @@ 27k1
+\chi = 54.7^\circ,\ \ \varphi = 45^\circ, 135^\circ, 225^\circ, 315^\circ @@ 
+\htmlClass{new}{\text{radius } \tan 27.4^\circ = 0.52} @@ Terry’s four dark spots
+  </pre>
+  <p data-pid="cb0fda">Lean-map technique: <b>count one family of planes at its fixed spot angle while tilting the sample by χ and turning it by φ, and draw each count at tan(χ/2)(cos φ, sin φ) on a disc; an even grey means no texture, rings round the middle mean grains sharing one axis and turning freely about it, and separate spots mean grains locked in both axis and turn, as rolling leaves them; the spots’ places, from the angles between planes, name the lean.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·chem3.8.1</span><span class="ph understand">understand</span>How is the direction of one family of planes in every grain of a sheet drawn on a disc, and what do rings and separate spots on it say?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32chem39">
+  <h2 class="sthead"><span class="stno">32chem39</span>Moves to Watch Out For</h2>
+  <p data-pid="ae37c8">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{zone line} = (h_1 + h_2,\ k_1 + k_2,\ l_1 + l_2)\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the shared line is the cross product of the two index lists (32chem31)
+\text{layer lines are evenly spaced, so } c \text{ from one gap}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; heights go as tan ν; use sin ν = lλ/c for each row (32chem32)
+\text{strip the twins from high angle down}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the weaker twin sits above; strip from low angle up (32chem33)
+14\ \text{Å that glycol leaves, so chlorite}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; vermiculite too; heat first tells them apart (32chem34)
+\text{the far spot on the axis gives the repeat}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it gives the rise per unit; the row spacing gives the repeat (32chem36)
+\text{the transform’s peak is the neighbour distance}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it sits short by the bounce’s turn; correct it on a standard (32chem37)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·chem3.9.1</span><span class="ph understand">understand</span>Which move above reads a neighbour distance straight off the peak of a transformed ripple, and what must be done first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">32·chem3.10.1</span><span class="tagq">do</span>Choose two crystal faces of a cubic crystal, find their zone line by the cross product, and list three more planes in the same zone.</div>
+  <div class="chq"><span class="chid">32·chem3.10.2</span><span class="tagq">make</span>Make the ruled chart for a cylinder camera of your own radius: draw the lines of equal distance from the axis and of equal height for a few values, and use it to read a spot you place on it.</div>
+  <div class="chq"><span class="chid">32·chem3.10.3</span><span class="tagq">converse</span>Two strands slid along a spiral by a share of its repeat make some rows vanish. Decide whether a missing row must always mean a second strand, and give a reason.</div>
+  <div class="chq"><span class="chid">32·chem3.10.4</span><span class="tagq">edge</span>Say what a powder trace fit by a whole-trace model looks like when two different cells place their lines at nearly the same angles, and how you would choose between them.</div>
+  <div class="chq"><span class="chid">32·chem3.10.5</span><span class="tagq">open</span>Whether every crystal’s atoms can be placed from its powder trace alone, without a starting guess, is not settled. Say what overlapping lines take away, and what extra measurement would give it back.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r32chem2.html">← 32·chem2 · how does a computer build and fit a molecule?</a><a href="r32comp2.html">32·comp2 · how is a fast transform built for any length? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="c298eb">The zone technique is the <b>Weiss zone law</b>, the zone line the <b>zone axis</b>, [u, v, w] a lattice direction in <b>Miller index</b> brackets, and q·a = h, q·b = k, q·c = l the <b>Laue equations</b>. The turning crystal is the <b>rotation method</b>, its rows <b>layer lines</b>, sin ν = lλ/c the <b>Polanyi equation</b>, ξ and ζ <b>cylindrical reciprocal coordinates</b>, and the ruled sheet a <b>Bernal chart</b>. The two copper wavelengths are <b>Kα₁</b> and <b>Kα₂</b>, the stripping the <b>Rachinger correction</b>. The clay runs are <b>clay mineral X-ray diffraction</b> on an <b>oriented mount</b>, the sheet spacing the <b>basal spacing</b> d(001), glycol <b>ethylene glycol solvation</b>, and the clays <b>kaolinite</b>, <b>illite</b>, <b>smectite</b> (montmorillonite), <b>vermiculite</b> and <b>chlorite</b>. The whole-trace fit is <b>Rietveld refinement</b>, with free peak heights the <b>Le Bail method</b>; the fade is the <b>Debye-Waller factor</b>, B the <b>isotropic displacement</b> or temperature factor, U the <b>anisotropic displacement parameters</b>, and the egg of shaking the <b>thermal ellipsoid</b>; an atom in two places is <b>crystallographic disorder</b> with <b>site occupancy</b>, and turned blocks <b>mosaicity</b>. The spiral’s pattern is <b>helical diffraction</b>, its drum functions <b>Bessel functions</b>, and the photo with a missing fourth row <b>Photo 51</b> of B-form DNA. The ripples are <b>EXAFS</b> (extended X-ray absorption fine structure), part of <b>X-ray absorption spectroscopy</b>, δ the <b>phase shift</b>. The lean map is a <b>pole figure</b>, drawn by <b>stereographic projection</b>; the lean is <b>crystallographic texture</b> (<b>preferred orientation</b>), the rings <b>fibre texture</b>, and the four spots <b>cube texture</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="12e3d9">Christian Samuel Weiss set out zones of faces in the early 1800s; Max von Laue wrote his equations in 1912. Michael Polanyi used the rotation method from 1921, and John Desmond Bernal published his chart in 1926. W. A. Rachinger gave the stripping in 1948. Douglas MacEwan swelled clays with glycerol in 1944, and William Bradley used ethylene glycol in 1945. Peter Debye described the fade of shaking atoms in 1913 and Ivar Waller completed it in 1923. Hugo Rietveld published whole-trace fitting in 1967 and 1969, and Armel Le Bail freed the peak heights in 1988. William Cochran, Francis Crick and Vladimir Vand worked out a spiral’s pattern in 1952; Rosalind Franklin and Raymond Gosling took Photo 51 that year. Dale Sayers, Edward Stern and Farrel Lytle showed in 1971 that the transform of the ripples gives distances. Franz Wever drew pole figures in 1924, and Lyman Schulz built the tilting method in 1949.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>
