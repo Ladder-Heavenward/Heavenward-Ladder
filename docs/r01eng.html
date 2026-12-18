@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1·eng · When Should a Machine Act, and What Should It Do When Something Fails?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r01logic4.html">← 1·logic4 does this sentence say anything at all?</a><a href="r01concl.html">next: 1·∎ techniques change and combine statements →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">1·eng · engineering</span></div>
+  <h1>When Should a Machine Act, and What Should It Do When Something Fails?</h1>
+  <p data-pid="b5a725">When should a machine act, and what should it do when something fails? A float opens a drain once a boiling liquid grows too strong; a furnace lets gas in only when heat is called for and the fan’s air is proven; a train stops if any wire in its loop is cut. Each machine follows a rule built from statements that are so or not so, and each designer chose which state the machine falls into when power, a wire or a signal is lost. The same few moves turn up in patent after patent, from the age of steam to the age of chips. This page reads them with 1b’s not, 1c’s and and or, 1d’s if and exactly-when, 1e’s tables, 1f3’s not-through and turn-and-deny, and 1phys’s buttons.</p>
+  <p class="gesture" data-pid="8111e6">Find the quantity the machine watches and the value past which it acts, and write “past the value” as a statement. Write the act as an exactly-when, not an if. Join the conditions that must all hold with and, and those that each forbid the act with or. Then ask what each part does when it gets nothing: no power, no pressure, no signal. Make that the safe state. Last, ask whether one row of the inputs must give two answers; if so, the rule needs a memory.</p>
+</header>
+
+<section class="class step" data-step="1eng1">
+  <h2 class="sthead"><span class="stno">1eng1</span>Act Only Past a Set Value</h2>
+  <p data-pid="db6c32">Long before electric switches, a boiling pan was guarded by a float. Randy’s pan of brine grows stronger as it boils down, and past a certain strength it does harm. He cannot watch it all day. A float in the pan is trimmed to sink in good liquid and to rise in liquid that is too strong, and as it rises it lifts a drain open. The float reads the liquid and acts on it in one part, and it does nothing at all until the liquid passes the strength it was trimmed for. From here on, the <i>set value</i> is the value of a quantity at which a machine is set to act, and the <i>past-the-mark statement</i> is the statement “the quantity is past its set value”. Whatever the quantity, the comparison turns it into a statement, so or not so (1b1), and the machine’s rule becomes a statement made of two.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s drain">
+S = \text{the liquid is past its set value} @@ 
+D = \text{the drain opens} @@ 
+S \Rightarrow D @@ drain when too strong (1d1)
+\htmlClass{new}{D \Leftrightarrow S} @@ and never else (1d5)
+  </pre>
+  <p data-pid="411f2d">The if alone is not the rule Randy wants. S ⇒ D gives 0 only in the row TF (1e2). In the row FT, the drain open on good liquid, it still gives 1, like 1d1’s street-cleaning truck, and the pan runs dry. The exactly-when gives 0 in both the rows TF and FT, so it forbids both acting too late and acting when nothing is wrong.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>S</th><th>D</th><th>S ⇒ D</th><th>D ⇔ S</th></tr>
+    <tr><th>T</th><td>T</td><td>1</td><td>1</td></tr>
+    <tr><th>T</th><td>F</td><td>0</td><td>0</td></tr>
+    <tr><th>F</th><td>T</td><td>1</td><td>0</td></tr>
+    <tr><th>F</th><td>F</td><td>1</td><td>1</td></tr>
+  </table></div>
+  <p data-pid="1649fd">The same move turns up in every age. At a midway post on a telegraph line, a weak signal works a switch only once it is strong enough, and the switch sends a fresh copy on. A strip of two metals, warmed with a motor’s current, bends past its mark when the current has run too long and opens the circuit. A weighing machine has contacts where the pointer will stand at the wanted weight, so the reading itself stops the feed. Joy’s furnace has a gas valve pushed open by a flap that only the fan’s air can move, so it cannot burn without air. And a computer holds its logic at rest until its supply has come up past its working level.</p>
+  <p data-pid="dbc1bd">Set-value technique: <b>turn a watched quantity into a statement by comparing it with a set value, and write the machine’s rule as an exactly-when between that statement and the act; an if alone forbids only failing to act past the value, and still lets the machine act when nothing is past it.</b> <a href="r07elec2.html">7·elec2</a> carries this into relays, which close only at their pull-in current. <a href="r09auto2.html">9·auto2</a>’s regulator switches a field off above a set voltage and on below it. <a href="r08auto2.html">8·auto2</a>’s relief valve opens at a set pressure.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">1·eng.1.1</span><span class="ph understand">understand</span>Why is an if from the past-the-mark statement to the act not enough to describe a machine that acts only past a set value, and what statement is?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="1eng2">
+  <h2 class="sthead"><span class="stno">1eng2</span>Every Condition Met, or Any One Enough</h2>
+  <p data-pid="3a5112">A coin machine of the steam age had to take only good coins with no one there to judge them. Each coin rolls past a row of fixed gauges: one it must fit across, one it must fit through edgeways, and a last one it must trip by its own weight. A coin that fails any one is turned aside. Write W, K and M for “passes the width gauge”, “passes the thickness gauge” and “trips by its weight”.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the coin gauges">
+\text{take} \Leftrightarrow (W \land K) \land M @@ every gauge (1c1)
+\text{aside} \Leftrightarrow \neg((W \land K) \land M) @@ 
+\htmlClass{new}{\text{aside} \Leftrightarrow (\neg W \lor \neg K) \lor \neg M} @@ not-through (1f3)
+  </pre>
+  <p data-pid="c35b38">From here on, a <i>go condition</i> is a statement that must be true before a machine may act, and a <i>stop condition</i> is one that alone forbids the act. Go conditions join with and; stop conditions join with or; and by not-through the and of the passes is the or of the failures, one rule seen from either side. Joy’s furnace has two go conditions: heat is called for, H, and the fan’s air is proven, A. Mike’s printing press feeds paper only while nothing downstream is jammed. Jean’s cutter has power only while its guard door is shut. A train whose every car carries a trip stops if the front car is tripped or the rear car is, or both.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s furnace">
+G = \text{gas flows} @@ 
+\htmlClass{new}{G \Leftrightarrow H \land A} @@ both, or no gas
+  </pre>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>H</th><th>A</th><th>H ∧ A</th></tr>
+    <tr><th>T</th><td>T</td><td>1</td></tr>
+    <tr><th>T</th><td>F</td><td>0</td></tr>
+    <tr><th>F</th><td>T</td><td>0</td></tr>
+    <tr><th>F</th><td>F</td><td>0</td></tr>
+  </table></div>
+  <p data-pid="fca7e9">Go-and-stop technique: <b>join the conditions that must all hold before a machine acts with and, and the conditions any one of which forbids it with or; by not-through, the and of the go conditions and the or of their failures are the same rule, so write whichever is plainer and check it row by row in the table.</b> 1phys2 and 1phys3 wire the and and the or as buttons in a line and side by side. <a href="r07elec2.html">7·elec2</a> builds them from relay contacts in a row and side by side. <a href="r07eng4.html">7·eng4</a> gives a hazard and all its guards one key, so the hazard can run only when every guard is shut.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">1·eng.2.1</span><span class="ph understand">understand</span>When are a machine’s conditions joined with and, when with or, and why is the and of its go conditions the same rule as the or of their failures?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="1eng3">
+  <h2 class="sthead"><span class="stno">1eng3</span>Fail to the Safe Side</h2>
+  <p data-pid="e7c11a">On Terry’s railway, a wire loop runs the length of the train. A current flows round the whole loop all the time, and while it flows it holds a magnet that keeps the brake off. Open the loop anywhere, by a switch worked at a danger, a cut wire, a flat battery or a loose joint, and the magnet lets go and the brake goes on. Nothing has to be sent to stop the train; something has to be kept up to let it run. From here on, the <i>rest state</i> of a part is the state it takes when it gets no input: no current, no pressure, no pull, no signal.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s loop">
+L = \text{current flows round the loop} @@ 
+R = \text{the train may run} @@ 
+R \Rightarrow L @@ the rule
+\htmlClass{new}{\neg L \Rightarrow \neg R} @@ turn-and-deny (1f3)
+  </pre>
+  <p data-pid="5bf38b">The other wiring holds the brake off with nothing and sends a current to stop. It stops the train just as well when the danger switch is worked. But a cut wire or a flat battery then looks exactly like all clear: nothing flows, and the train runs on. In Terry’s wiring every loss lands in ¬L, the same row as a deliberate stop.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>what happened</th><th>loop kept up</th><th>stop sent</th></tr>
+    <tr><th>all clear</th><td>runs</td><td>runs</td></tr>
+    <tr><th>danger switch worked</th><td>stops</td><td>stops</td></tr>
+    <tr><th>wire cut</th><td>stops</td><td>runs</td></tr>
+    <tr><th>battery flat</th><td>stops</td><td>runs</td></tr>
+  </table></div>
+  <p data-pid="cd1250">The move is far older and far younger than electric loops. A load hauled up a slope has a pawl that drops into a rack along the way, so if the pull stops the load holds where it is. A shared tap is shut by a spring and open only while pressed. An early railway sent “clear” and “stop” as two different active signals, so that silence was neither and was caught as a fault. Later a brake is put on by a spring and held off by power; Evita’s remote control for an engine sends a steady “all is well” tone, and silence stops it; a burner lets gas flow only while a sensor proves the flame is lit; and a car’s brakes are split into two crossed halves, so a leak in one leaves the other to stop it.</p>
+  <p data-pid="37e585">Safe-side technique: <b>list what can be lost, power, pressure, a wire or a signal; find each part’s rest state; and arrange that every rest state is safe, so that the act needs an input kept up and safety needs none; then a loss falls in the same row as a deliberate stop, and no fault can pass for all clear.</b> <a href="r07eng4.html">7·eng4</a> proves a plant dead with a tester checked before and after, so a failed tester cannot pass for a dead plant. <a href="r15auto.html">15·auto</a>’s engine computer falls back on safe values when a sensor’s reading leaves its band. Rung 43 carries the watchdog, which cuts the act unless a program keeps giving a sign of life.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">1·eng.3.1</span><span class="ph understand">understand</span>What is a part’s rest state, and why should a machine need an input kept up to act and none to be safe?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="1eng4">
+  <h2 class="sthead"><span class="stno">1eng4</span>Where a Rule Needs Memory</h2>
+  <p data-pid="0111dc">Sarah’s saw has a start button and a stop button. She presses start and the saw runs; she lets go and it keeps running. She presses stop and it stops; she lets go and it stays stopped. With both buttons up, the saw sometimes runs and sometimes does not. A push-push catch is the same: one press latches it, the next press of the same kind lets it go.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s saw, both buttons up">
+\text{after start}: \text{runs} @@ 
+\text{after stop}: \text{stopped} @@ 
+\htmlClass{new}{\text{one row, two answers}} @@ no machine of 1e2 gives this
+  </pre>
+  <p data-pid="92e869">A machine of 1e2 hands back an answer fixed by the row of its inputs alone. So no table of the two buttons can describe Sarah’s saw: what it does depends on what came before. From here on, a <i>held state</i> is a state a machine keeps after the input that set it has gone. The held state works with the safe side: if the power fails, the saw stops and loses its held state, and when power returns it stays stopped until Sarah presses start again. A motor that swings railway points was fed the same way, through a switch that an overload drops, so a stall ends in a safe stop and a deliberate restart.</p>
+  <p data-pid="5aac3a">A single set value has a second trouble. A quantity that wanders near it makes the act flick on and off. Snap switches, and a signal relay that picks up at one value and drops away at a lower one, use two set values with a gap between them.</p>
+  <p data-pid="008486">Memory technique: <b>if one row of a machine’s inputs must give two different acts, depending on what came before, the rule is not a table of those inputs and needs a held state; a held state lost with the power should come back in its rest state and wait for a deliberate start; and a quantity that hovers near one set value calls for two.</b> <a href="r07elec2.html">7·elec2</a> builds a relay that holds itself on until a break in its row lets it go. <a href="r08meas5.html">8·meas5</a>’s dished disc of two metals snaps at one hotness and back at a cooler one. Rung 8 carries two set values with a gap between them, and rung 39 carries the held state as a switch worked by a switch.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">1·eng.4.1</span><span class="ph understand">understand</span>How can you tell from what a machine must do that no table of its inputs can describe it, and what must be added?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="1eng5">
+  <h2 class="sthead"><span class="stno">1eng5</span>Moves to Watch Out For</h2>
+  <p data-pid="fb664f">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{past the value} \Rightarrow \text{act, and done}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the if still allows acting when nothing is past the value; write the exactly-when (1eng1)
+\text{guards joined by } \lor\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; one shut guard would let it run; go conditions join with and (1eng2)
+\neg(A \land B) = \neg A \land \neg B\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; not-through turns the not of an and into an or of nots (1eng2)
+\text{safe state} = \text{switched off}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the safe state is the rest state that needs no input; for a brake that is on (1eng3)
+\text{dark lamp} = \text{all well}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a cut wire or a flat battery is dark too; keep all well as the signal held up (1eng3)
+\text{restart when power returns}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; after a loss it should rest stopped until a deliberate start (1eng4)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">1·eng.5.1</span><span class="ph understand">understand</span>Which move above reads silence as good news, and what design keeps a fault from passing for all clear?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">1·eng.6.1</span><span class="tagq">do</span>Take a machine that acts on its own. Name the quantity it watches, its set value and its past-the-mark statement, and write its rule with this rung’s marks; then list its go and stop conditions and check by a table that they make one rule.</div>
+  <div class="chq"><span class="chid">1·eng.6.2</span><span class="tagq">make</span>Make up a machine with three go conditions and a stop condition of your own. Write its rule as an and, then as an or of failures, and check every row of the table.</div>
+  <div class="chq"><span class="chid">1·eng.6.3</span><span class="tagq">converse</span>A machine stops whenever any of its wires is cut. Decide whether that alone shows it was designed to fail to the safe side, and give a reason.</div>
+  <div class="chq"><span class="chid">1·eng.6.4</span><span class="tagq">edge</span>Say what a designer can do for a part whose every state can harm, so that neither acting nor resting is safe.</div>
+  <div class="chq"><span class="chid">1·eng.6.5</span><span class="tagq">open</span>Some machines have no single safe state: stopping partway is as harmful as carrying on. Say how a designer might choose what such a machine does when something is lost, and what you would want to know first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r01logic4.html">← 1·logic4 · does this sentence say anything at all?</a><a href="r01concl.html">1·∎ · techniques change and combine statements →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="de1156">The set value is a <b>set point</b> or <b>threshold</b>, and a part that compares a quantity with it is a <b>comparator</b>; a float that opens a drain or a valve is a <b>float switch</b> or <b>float valve</b>, and a midway relay on a telegraph line a <b>repeater</b>. A strip of two metals is a <b>bimetallic strip</b>, and the motor’s switch it opens a <b>thermal overload relay</b>; holding logic at rest until the supply is up is a <b>power-on reset</b>. Go conditions are <b>permissives</b>, and an arrangement that forbids an act unless they hold is an <b>interlock</b>; a guard door that cuts power when opened is an <b>interlocked guard</b>, and a key shared by a hazard and its guards a <b>trapped-key interlock</b>. Proving the fan’s air is <b>airflow proving</b>, and the and and or of conditions are the <b>AND</b> and <b>OR</b> of <b>combinational logic</b>; not-through is <b>De Morgan’s laws</b>. Failing to the safe side is <b>fail-safe</b> design, and the rest state is the <b>de-energized state</b>; a loop kept up so that any break acts is a <b>closed-circuit</b> or <b>normally closed</b> loop, as in the <b>track circuit</b> and the <b>automatic train stop</b>; a brake put on by a spring and held off by power is a <b>spring-applied brake</b> or <b>fail-safe brake</b>; a steady all-well signal is a <b>vigilance</b> or <b>heartbeat</b> signal, and a control that stops when let go a <b>dead man’s switch</b>. Proving a flame is <b>flame supervision</b> or a <b>flame failure device</b>; the two crossed brake halves are a <b>diagonal split</b> or <b>dual-circuit brake</b>; a pawl in a rack is a <b>ratchet and pawl</b>; a timer that cuts the act without a sign of life is a <b>watchdog timer</b>. A held state is a <b>latch</b>, and a relay that holds itself on has a <b>seal-in</b> or <b>holding contact</b>; a machine whose answer depends on what came before is <b>sequential logic</b>. Staying stopped after a power loss is <b>no-volt release</b>. Two set values with a gap between them are <b>hysteresis</b> or a <b>deadband</b>, and a part that jumps between them is a <b>snap-action</b> switch or <b>Schmitt trigger</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="d0bd9b">The worked cases come from a sweep of United States patents sorted by why each change works; the year is the grant year in the patent office’s own Gazette, and inventors are not given in the sweep’s case lines. Float acting on a drain as the liquid strengthens, 1838. A row of gauges a coin must pass, 1878. A relay repeater for telegraph lines, 1885. A thermal relay with matched bimetals, 1928. A pointer that closes a contact at the set weight, 1950. A gas valve opened only by the fan’s air, US 3,394,696, 1968. A power-on reset holding logic until the supply is up, 1988. An interlock stopping a paper feed on a fault downstream, 1950. A safety door switch, door open meaning power off, 1963. Clear and stop sent as opposite currents, 1875. A pawl dropping into a rack on an inclined way, 1886. A spring-closed soap holder, 1895. A train stop held off by a closed loop, US 1,082,826, 1913. Every car fitted with a trip that vents the brake line, 1918. A holder applied by spring and released by power, US 2,513,812, 1950. A locomotive remote with a constant “all well” tone, 1963. Gas flowing only while a flame is proven, 1964. A watchdog that cuts the act without a sign of life, US 4,600,987, 1986. A diagonally split brake circuit, 1990. A seal-in relay, 1913. A railway point motor fed through a relay that an overload drops, 1952. A block-signal relay with separate pick-up and drop-away, 1938. A snap switch with a bowed spring, 1953. A push-push latch for a card connector, 1993. Earlier landmarks of the same moves: Elisha Otis showed a lift whose safety catch holds the car if the rope fails, in the 1850s; George Westinghouse patented the automatic air brake in 1872, which applies when the brake pipe loses pressure; and William Robinson patented the closed track circuit in 1872, in which a broken rail or wire shows danger. Augustus De Morgan stated the not-through laws in 1847.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

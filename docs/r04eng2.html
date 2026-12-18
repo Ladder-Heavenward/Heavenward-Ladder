@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4·eng2 · How Do Machines Count, Take Turns, Keep Secrets and Catch Their Own Mistakes?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r04inde2.html">← 4·inde2 how does a factory make only what the next step takes?</a><a href="r04concl.html">next: 4·∎ counting is an object, so induction works →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">4·eng2 · engineering</span></div>
+  <h1>How Do Machines Count, Take Turns, Keep Secrets and Catch Their Own Mistakes?</h1>
+  <p data-pid="b4f7a0">How do machines count, take turns, keep secrets and catch their own mistakes? Inventors kept making the same four moves for two centuries, in looms, typewriters, telegraphs, locks and counters. They put a row of on-or-off parts where a shaped part had one step for every position. They let many users share one scarce thing by turns. They made a secret one choice among very many. And they sent a little more than the message, so that a fault shows itself. This page teaches each move once, with real machines from the patent office’s records, oldest first, and reads them with 4i14’s numerals in twos, 4j7’s remainders, 4j8’s even and odd, 4k6’s stages, 4k9’s counted functions and 4k10’s settled parts.</p>
+  <p class="gesture" data-pid="0fa06d">Ask what the shaped part does, and whether a few parts that are each on or off could name the same positions. Ask what is scarce, who needs it, and what decides whose turn it is. Count the settings of a secret as a product, and ask whether its parts are judged together. Ask what extra part travels with the message, and what kind of fault would leave that part looking right.</p>
+</header>
+
+<section class="class step" data-step="4eng21">
+  <h2 class="sthead"><span class="stno">4eng21</span>Code Instead of Shape</h2>
+  <p data-pid="88d3d1">Jean weaves a check cloth on a power loom. Each colour of weft has its own shuttle, and the shuttles sit in a stack of boxes at one end of the race. Before each throw the stack rises or falls until the box with the wanted colour is level with the race. The older looms lift the stack by a shaped plate with one step for every box, and a new pattern of colours needs a new plate cut.</p>
+  <p data-pid="4fc04f">Jean’s loom lifts the stack with two levers instead. The first lifts it by one box, the second by two boxes, and each is up or down. Both down gives box 0; the first up, box 1; the second up, box 2; both up, three boxes, box 3. The two levers are the two bits of a numeral in twos (4i14). From here on, a <i>coded row</i> is a row of parts, each on or off, whose places are worth 1, 2, 4 and so on, so that the parts that are on add up to the position wanted.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s shuttle boxes">
+\text{second up, first down}:\ 1 \cdot 2 + 0 \cdot 1 = 2 @@ box 2, read in twos (4i14)
+2 \cdot 2 = 4 \text{ boxes} @@ each lever up or down (4k6)
+\htmlClass{new}{\text{a third lever, worth } 4:\ 2^3 = 8} @@ boxes 0 to 7 (4k10)
+  </pre>
+  <p data-pid="ddfe61">The move returns wherever a part must reach many positions. Mike’s score board at a sports ground shows scores up to 99. A plate for every score would need a hundred plates; his board has a units row and a tens row, each with plates 0 to 9, and shows the score as a tens numeral (4i8). Much later a railway sends its signal down the rails as three tones, each present or absent, and a sewing machine stops its needle at a coded place set by a row of stops worth 1, 2 and 4.</p>
+  <pre class="lines" data-k="ember" data-label="this page: rows in place of single parts">
+10 + 10 = 20 \text{ plates} @@ two rows
+\htmlClass{new}{10 \cdot 10 = 100 \text{ scores}} @@ a digit in each row (4k6)
+2 \cdot 2 \cdot 2 = 8 \text{ signals} @@ three tones on or off
+  </pre>
+  <p data-pid="bc4036">Coded-row technique: <b>in place of a shaped part with one step for every position, use a row of parts, each on or off, whose places are worth 1, 2, 4 and so on; n such parts reach 2 to the n positions, each named by exactly one setting of the row, and n parts with k settings each reach k to the n.</b> A shaped part grows with every position it must hold; a coded row grows by one part each time the positions double. 4·comp2 counts what a row of fixed length can hold, and 4·comp6 reads bars as such a row; 5·crypt3, a rung above, counts the signs a few marks can make.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng2.1.1</span><span class="ph understand">understand</span>Why can a row of on-or-off parts replace a shaped part with one step for each position, and how many positions does such a row reach?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4eng22">
+  <h2 class="sthead"><span class="stno">4eng22</span>One Resource, Taken in Turns</h2>
+  <p data-pid="c25442">Claire types a letter on a typewriter. Every key has its own bar with its letter on the tip, and the bars lie in a half ring round one spot in front of the paper. Whichever key she presses, its bar swings up and strikes that one spot, and the paper moves on. One ribbon, one spot and one line of paper serve every letter. Two bars sent together meet and jam, so the letters take turns, one press at a time.</p>
+  <p data-pid="79e5c3">The same move shares a wire. On a line with several stations, each station has a clock hand turning in step with all the others, and its own mark on the dial. The sender waits until the hands reach the mark of the station wanted and sends one pulse, and only that station rings. Later lines carry many calls down one path this way: time is cut into slots, the slots come in repeating frames, and each call owns one slot in every frame. From here on, a <i>turn slot</i> is one place in a repeating cycle that belongs to one user.</p>
+  <pre class="lines" data-k="ember" data-label="this page: frames of 24 slots, calls 0 to 23">
+50 = 24 \cdot 2 + 2 @@ division with remainder (4j7)
+\htmlClass{new}{\text{slot 50 belongs to call } 2} @@ the remainder names the owner
+t = 24 \cdot q + r,\ \ r \lt 24 @@ one owner for each slot (4i7)
+  </pre>
+  <p data-pid="c43769">When users keep no fixed cycle, a rule settles a clash. Two processors share one memory, and in a tick when both ask, a gate gives the turn to the one that did not have it last, so neither falls more than one turn behind. Turns can also share wear. Terry’s counter writes each count into a memory cell that wears out after so many writes; it writes each count to the next cell in turn, the one numbered by the count’s remainder by the number of cells.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s counter, cells good for 10 000 writes">
+13 = 8 \cdot 1 + 5 @@ count 13 goes to cell 5
+\htmlClass{new}{8 \cdot 10\,000 = 80\,000 \text{ counts}} @@ eight cells in turn
+  </pre>
+  <p data-pid="b02b85">Turn-taking technique: <b>when many users need one scarce thing, give it to one at a time, either by a repeating cycle of turn slots, where the owner of each slot is the slot’s number’s remainder by the length of the cycle, or by a rule that settles who goes when two ask at once, such as letting the one who went last wait; a cycle of k slots gives each user one turn in every k, and spreading wear over k parts in turn makes them last k times as long.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng2.2.1</span><span class="ph understand">understand</span>How does a repeating cycle of turn slots decide which user owns each slot, and what can settle who goes when two users ask at once?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4eng23">
+  <h2 class="sthead"><span class="stno">4eng23</span>A Secret as One Choice Among Very Many</h2>
+  <p data-pid="9fbe81">Sarah’s house has a lock whose key is a short tube with notches cut to different depths. Pushed in, the key presses each of a ring of sliders down by the depth of its own notch, and the lock turns only when every slider sits at its own right depth, all together. From here on, a lock’s <i>key count</i> is the number of different settings it could be made to ask for. A key is a choice of depth for each slider, a function from the sliders to the depths, so 4k9 counts the keys.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 8 sliders, 4 depths each">
+4 \cdot 4 \cdot 4 \cdot 4 \cdot 4 \cdot 4 \cdot 4 \cdot 4 = 4^8 @@ a depth for each slider (4k9)
+\htmlClass{new}{4^8 = 65\,536} @@ the key count
+  </pre>
+  <p data-pid="c17864">Later locks make the secret a set of buttons. There is one button for each pin, the owner presses some of them, and a last button tries the set. The secret is a part of the buttons, so 4k10 counts it. A second set of pins in a row behind the first, needing its own setting, multiplies the count: every setting of the first goes with every setting of the second.</p>
+  <pre class="lines" data-k="ember" data-label="this page: buttons pressed or not">
+10 \text{ buttons}:\ 2^{10} = 1\,024 @@ parts of the buttons (4k10)
+\text{two sets in a row}:\ 2^{10} \cdot 2^{10} @@ stages multiply (4k6)
+\htmlClass{new}{= 2^{20} = 1\,048\,576} @@ powers add their counts (4g12)
+  </pre>
+  <p data-pid="acea81">The count is a product only while the parts are judged together. A cheap lock made from a row of two-state blockers lets any one wrong blocker hold it shut, and gives no sign at all until every blocker is right, so no part of the secret stands apart from the rest. A design that answered for one part alone would let the parts be settled one after another, and their choices would add instead of multiply.</p>
+  <p data-pid="8a9aba">Key-count technique: <b>make a secret one choice among very many settings: the number of settings is the product of the choices at each part, so n parts with k choices each give k to the n, and n two-way parts give 2 to the n; sets of parts placed in a row multiply their counts; and the count holds only if the parts are judged together, since an answer about one part alone turns the product into a sum.</b> 4·crypt counts the keys of a shifted alphabet, and shows why a large count is needed and is still not enough on its own.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng2.3.1</span><span class="ph understand">understand</span>Why is the number of settings of a secret a product of the choices at each part, and why must the parts be judged together?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4eng24">
+  <h2 class="sthead"><span class="stno">4eng24</span>A Little More Than the Message</h2>
+  <p data-pid="033868">Randy sends telegraph messages to a station down the line. The oldest check writes each message down at both ends, so a missing answer can be told apart from a message that never arrived. A later line goes further: the far end sends every pulse straight back, and Randy’s machine sets what came back beside what went out. Any difference shows a fault on the line. The echo is a whole second copy, so the check costs as much again as the message.</p>
+  <p data-pid="51bdb2">A cheaper check sends only a little more. Evita’s machine reads punched words of seven places, each a hole or a blank, and adds an eighth place, punched when that makes the count of holes even. From here on, a <i>check part</i> is a part of a word or a count that is fixed by the rest and kept beside it, so that a fault shows itself. On reading, the machine counts the holes again, and if the count is odd it stops instead of running on with a wrong word.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s word">
+1011000:\ \text{three holes} @@ odd, so punch the eighth
+\text{read back } 1001000\,1:\ \text{two} @@ one hole lost
+\htmlClass{new}{\text{even fails: the machine stops}} @@ even or odd (4j8)
+\text{two holes lost: even again} @@ not seen
+  </pre>
+  <p data-pid="7df369">A counter can carry its own check part. Joy’s counter tallies the parts coming off a press. Beside it a small wheel counts the same pulses in threes, 0, 1, 2 and back to 0, rolling over as 4i6’s last place does. So the wheel always shows the remainder of the true count by 3, and the big counter’s reading must leave that same remainder.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s counter and wheel">
+47 = 3 \cdot 15 + 2,\ \text{wheel } 2 @@ they agree (4j7)
+57 = 3 \cdot 19 + 0,\ \text{wheel } 2 @@ a stuck digit: caught
+\htmlClass{new}{50 = 3 \cdot 16 + 2,\ \text{wheel } 2} @@ three too many: not caught
+  </pre>
+  <p data-pid="f90403">Check-part technique: <b>keep or send a little more than the message, a check part fixed by the rest, and test it again at the far end or at each reading; a parity place keeps the count of ones even, so any one place changed makes it odd; a wheel that counts by m keeps the true count’s remainder by m, so any fault that does not move the count by a multiple of m shows; a fault that leaves the check part right is not seen, and a check that finds a fault should stop the machine rather than let it run on wrong.</b> A heater control that tests its own guard every time it is switched on checks the checker. 4·comp6 sets a parity bit over each half of a card’s number, 4·comp7 builds check digits from remainders, and 4·comp outvotes one wrong copy of three.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng2.4.1</span><span class="ph understand">understand</span>What is a check part, what does a parity place or a kept remainder catch, and what kind of fault slips past each?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4eng25">
+  <h2 class="sthead"><span class="stno">4eng25</span>Where Each Move Climbs</h2>
+  <p data-pid="c992c9">Mike’s town runs radio taxis on a few channels. Two districts that touch never use the same channel, so their calls never clash, and districts far apart use it again. That is turn-taking in space instead of time. Finding the fewest channels that will do is colouring a map so that no neighbours match, and rung 42 carries it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: where each move climbs">
+\text{a function stored as a table} @@ code: rung 9
+\text{a position named by two numbers} @@ code: rung 18
+\text{keys drawn from noise; nearest word} @@ secrets and checks: rung 30
+\text{stored state and shared memory} @@ code and turns: rung 39
+\text{colouring and offset sequences} @@ turns: rungs 42 and 43
+\htmlClass{new}{\text{codes that mend as well as find}} @@ checks: rung 44
+  </pre>
+  <p data-pid="483b54">A machine that works out a table of values and prints it stores a function as numbers. A typing head on a ball picks a letter by a tilt and a turn, two numbers in place of one. Stations that each step through the same channels from their own starting place share them by offset sequences. 30·comp4 guesses each dot of a picture from its neighbours and sends only the surprise; 39·comp14 lets two cores share one line of memory; rung 44 carries the rest.</p>
+  <p data-pid="843f32">Climbing technique: <b>each move of this page, code, turns, a large count and a check part, keeps its shape higher up the ladder; what grows is the maths that sizes it: tables and coordinates for code, colouring and offset sequences for turns, unpredictable noise for keys, and the nearest valid word and finite fields for checks that mend as well as find.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng2.5.1</span><span class="ph understand">understand</span>Which later maths does each move of this page meet higher up the ladder, and what stays the same as it climbs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4eng26">
+  <h2 class="sthead"><span class="stno">4eng26</span>Moves to Watch Out For</h2>
+  <p data-pid="90074b">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{one lever for each of 8 boxes}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but levers worth 1, 2 and 4 reach the same 8 boxes with three (4eng21)
+\text{slot } t \text{ belongs to call } t\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it belongs to the remainder of t by the frame’s length (4eng22)
+\text{key count} = 8 \cdot 4\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a depth for each slider is a function: 4 to the 8 (4eng23)
+\text{judge each part on its own}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the parts must be judged together, or the product becomes a sum (4eng23)
+\text{count of holes even, so the word is right}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; two changed places keep it even; parity sees only an odd number of changes (4eng24)
+\text{find the fault, then run on}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; stop the machine before it acts on a wrong word (4eng24)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng2.6.1</span><span class="ph understand">understand</span>Which move above trusts a check part that came out right, and what kind of fault can a check part miss?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">4·eng2.7.1</span><span class="tagq">do</span>Design a coded row for a stack of positions: choose the worth of each part, and show that every position is reached by exactly one setting of the row.</div>
+  <div class="chq"><span class="chid">4·eng2.7.2</span><span class="tagq">make</span>Make up a cycle of turn slots for several users who need a shared thing at different rates, giving some users more slots than others, and find how often each gets a turn.</div>
+  <div class="chq"><span class="chid">4·eng2.7.3</span><span class="tagq">converse</span>A check part always comes out right. Decide whether that means the message was never changed, and give a reason.</div>
+  <div class="chq"><span class="chid">4·eng2.7.4</span><span class="tagq">edge</span>Say what happens to a parity check as the word it guards grows very long, and to a remainder check as the number it divides by grows toward the largest count it guards.</div>
+  <div class="chq"><span class="chid">4·eng2.7.5</span><span class="tagq">open</span>Choose a machine you use that still has a shaped part where a coded row could serve, and say what would be gained and lost by the change.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r04inde2.html">← 4·inde2 · how does a factory make only what the next step takes?</a><a href="r04concl.html">4·∎ · counting is an object, so induction works →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="b0e140">A row of on-or-off parts worth 1, 2, 4 is <b>binary-weighted</b> or <b>binary coding</b>, and a number written by places is <b>positional notation</b> or <b>place value</b>; a part that turns a position into such a row is an <b>encoder</b>, and back, a <b>decoder</b>. In the loom the stack of boxes is a <b>drop box</b> or <b>shuttle box</b>. Sharing one path by turn slots is <b>time-division multiplexing</b>, each slot a <b>time slot</b> in a <b>frame</b>; settling who goes when two ask is <b>arbitration</b>, and letting the last user wait is <b>round-robin</b> or <b>fair arbitration</b>. Spreading writes over many cells is <b>wear levelling</b>. Using a channel again in districts that do not touch is <b>frequency reuse</b>; stepping through channels from one’s own start is <b>frequency hopping</b>. The key count is the <b>key space</b>; a lock whose key sets sliders to depths is a <b>Bramah lock</b>, and one set by a chosen group of buttons a <b>push-button combination lock</b>. Sending a little more than the message is <b>redundancy</b>; the check part is a <b>check bit</b> or <b>check digit</b>, the place that keeps the count of ones even a <b>parity bit</b> under <b>even parity</b>, and a kept remainder a <b>residue check</b> or <b>modulo-m check</b>. Sending every pulse back is an <b>echo check</b> or <b>loopback</b>; a machine that tests itself at every start runs a <b>self-test</b>, and one that stops on a fault is <b>fail-safe</b>, its stop an <b>interlock</b>. Codes that mend as well as find are <b>error-correcting codes</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="b3bcc2">Joseph Bramah patented his slider lock in England in 1784. A typebar machine with every bar striking one printing point was patented in the United States by Christopher Latham Sholes, Carlos Glidden and Samuel Soule in 1868, patent 79,265, and sold from 1874. From the United States patent office’s Official Gazette, as the sweep of patents records them: shuttle boxes lifted by binary-weighted levers, 1880; an individual call bell picking stations by clocks in step, 1880; a score board in place-value rows, 1895; a combination lock with one button per pin and a final button that tries the set, 1895; a railway signal of three tones on or off giving eight messages, 1931; pulse-position switching, each call a time slot on one path, 1953; a second pin set in series multiplying the keys, 1954; a sewing machine stopping its needle by binary-weighted stops, from Mefina, 1961; a lock of cheap two-state blockers that tests all at once, patent 3,096,934, 1963; a counter checked by its residue modulo m, from Ferranti, patent 3,193,667, 1965; a parity bit that stops the machine on a mismatch, patent 3,825,085, 1974; a heater control testing its own guard at every start, 1977; one memory shared by processors through a gate that breaks ties against the last user, patent 4,212,057, 1980; a counter writing each count to a new cell, patent 4,530,108, 1985. Older checks: messages recorded at both ends of a railway telegraph, 1874; the far end echoing every impulse back, patent 1,352,116, 1920. For the climb: a difference engine for calculating tables, 1854, the machine of Per Georg and Edvard Scheutz; a key sampled from a noise source, patent 2,406,024, 1946; radio channels reused only in areas that do not touch, patent 2,685,642, 1954; burst errors corrected over a finite field, 1971; a reader picking the most likely valid word, patent 3,969,700, 1976; stations hopping through the same frequencies from their own starts, patent 4,850,036, 1989. Richard Hamming published the first single-error-correcting code in 1950. Where no inventor is named here, the sweep’s lines do not give one.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>
