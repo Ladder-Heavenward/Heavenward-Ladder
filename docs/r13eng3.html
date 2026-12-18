@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13·eng3 · How Can a Load Work Its Own Control?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r13eng2.html">← 13·eng2 how is a hidden state turned into a reading?</a><a href="r13concl.html">next: 13·∎ conclusion →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">13·eng3 · engineering</span></div>
+  <h1>How Can a Load Work Its Own Control?</h1>
+  <p data-pid="64aa37">How can a load work its own control? A boiler door is held shut by the steam it holds in, a log is gripped harder the heavier it is, a heater lets go at its set heat. Sorted by why each change works, two centuries of inventions show the same move again and again: arrange things so the very thing to be limited supplies the force that limits it, with no reading at all. This page teaches that move, with cases from the 1860s to the 1990s, using 5j’s ratios and 13n’s units.</p>
+  <p class="gesture" data-pid="0c4f88">Ask what must be limited, and what force grows as it grows. Ask whether that force can be turned to do the limiting, and by what multiple of the load. Then ask whether a material or a shape changes its behaviour at the set point, so the change itself ends the action.</p>
+</header>
+
+<section class="class step" data-step="13eng31">
+  <h2 class="sthead"><span class="stno">13eng31</span>Let the Pressure Press Its Own Seal</h2>
+  <p data-pid="2fd820">In the 1920s, a boiler’s inspection openings were closed with a dished plate fitted from inside and welded at its rim, so that the steam pressure pressed it against its seat: the higher the pressure, the harder the seat. A seal works this way when the pressure it holds back presses it harder onto its seat, so a rising pressure tightens its own seal. From here on, a part is <i>self-acting</i> when the thing it limits supplies the force that limits it.</p>
+  <p data-pid="b261be">Claire’s cover is dished and fitted from inside an opening of 400 square cm. The push on its seat is the pressure times the area, so it grows in step with the very pressure that would open a leak.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s cover, fitted from inside">
+F = p \times A @@ push on the seat
+5 \times 400 = 2000 \text{ N} @@ N per square cm times square cm (13n)
+p \to 2p:\ \ F \to 2F @@ twice the pressure, twice the push
+\htmlClass{new}{\tfrac{F}{p} = A = 400 \text{ cm}^2} @@ a ratio that never changes (5j)
+  </pre>
+  <p data-pid="fa26f2">A seal can renew itself, too. In the 1860s, a sealed store drained through a bend that stays full of liquid: the standing liquid is the seal, and the draining liquid keeps it topped up. In the 1890s, an ice house let its walls give under the push of the growing ice, and that push drove in the pieces that sealed its corners. In the 1970s, a roll pressed by liquid leaked at its moving seals, so a thin layer was frozen there as a seal that renews itself as it wears.</p>
+  <p data-pid="8bd313">Seal technique: <b>let the pressure to be held back press the seal onto its seat, so the seating push is the pressure times a fixed area and grows in step with what would open a leak; or let the thing held, or what it becomes, be its own seal, renewed as it is used.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·eng3.1.1</span><span class="ph understand">understand</span>Why does a seal pressed by the pressure it holds hold better as the pressure rises, and what keeps a self-renewing seal from wearing out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13eng32">
+  <h2 class="sthead"><span class="stno">13eng32</span>Let the Pull Grow Its Own Grip</h2>
+  <p data-pid="5f730c">In the 1950s, a log grapple’s tongs were hinged so the log’s weight, pulled through the levers, squeezes the log: the heavier the log, the harder the grip. In the 1960s, a haulage drive let its own pull press its wheel onto the rope, so the grip grows with the pull. Joy’s grapple squeezes each face of the log with 1.5 times its weight, and her tongs grip with a share of 0.4 of the squeeze.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s grapple, log of weight W">
+\text{squeeze} = k\,W @@ each face, k from the levers
+\text{grip} = 2\,\mu\,k\,W @@ two faces, share μ
+2\,\mu\,k\,W \ge W \iff 2\,\mu\,k \ge 1 @@ divide by W (5j)
+\htmlClass{new}{2 \times 0.4 \times 1.5 = 1.2 \ge 1} @@ holds every log
+  </pre>
+  <p data-pid="46b7ab">In the 1970s, a bicycle hub was held tight with no adjusting screw: the pull of the spokes, which the wheel carries anyway, did the clamping, so the wheel set itself as it was laced. The multiple k in each case is <a href="r05eng2.html">5·eng2</a>’s ratio of arms, fixed when the part is built.</p>
+  <p data-pid="532daa">Grip technique: <b>make the grip a fixed multiple of the load or the pull, through levers or a wedge, so that once the multiple times the grip share is enough it holds at every size, since the size cancels.</b> <a href="r05mech3.html">5·mech3</a>’s pull technique, weight on the wheels times the grip share, is what the self-pressing drive raises.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·eng3.2.1</span><span class="ph understand">understand</span>Why does a grip whose squeeze is a fixed multiple of the load hold every load once that multiple is large enough?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13eng33">
+  <h2 class="sthead"><span class="stno">13eng33</span>Let the Heat Stop at Its Set Point</h2>
+  <p data-pid="fd692d">Heat can do it too. In the 1950s, a heater was held on by a magnet through a piece of alloy that stops being magnetic at the heater’s set heat: there the switch lets go, and as it cools the magnet takes hold again. In the 1990s, a welding foil was made to split at the welding heat and so break its own circuit when the joint was done.</p>
+  <p data-pid="8b2ddd">In the 1980s, a heater in a printer was made its own sensor: its resistance changes with its heat, so the same strip both heats and tells how hot it is, with no separate part to read. In the same years, a reaction that gives off heat was held at one heat by letting its liquid boil and run back: the liquid cannot get hotter than its boiling point while any of it is left, so the boiling itself caps the heat.</p>
+  <p data-pid="74ceef">In the 1890s, a boiler’s tubes were curved and sloped between drums so the hot water rose and the cooler sank, and the flow kept going by itself, with a low drum where dirt settled out of harm. <a href="r19mech3.html">19·mech3</a> carries a pipe that moves its own fluid by the heat it carries.</p>
+  <p data-pid="3c37fa">Set-point technique: <b>choose a material or a shape whose behaviour changes at the set point, a magnet let go, a foil split, a liquid boiled, so the change itself ends or caps the action; the set point is built into the material, not read and fed back.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·eng3.3.1</span><span class="ph understand">understand</span>How can a material’s change at a set point end an action with no reading, and what must be changed to move that set point?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13eng34">
+  <h2 class="sthead"><span class="stno">13eng34</span>Self-Acting or Fed Back, and Where It Climbs</h2>
+  <p data-pid="344c76">Flow can work its own control. In the 1920s, vanes set in a stream turned part of its flow onto the bed, so the stream dug its own channel. In the 1950s, a dishwasher dosed its soap by letting the water pass over it through holes, so the dose followed the flow. Mike’s dishwasher dissolves half a gram for each litre that passes, whatever the flow.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s dishwasher">
+\text{dose} = k \times \text{flow} @@ k = 0.5 g a litre
+4 \text{ litres a minute}:\ 2 \text{ g a minute} @@ a slow wash
+8 \text{ litres a minute}:\ 4 \text{ g a minute} @@ a fast wash
+\htmlClass{new}{\tfrac{\text{dose}}{\text{flow}} = k} @@ the flow cancels (5j)
+  </pre>
+  <p data-pid="1f5b05">In the 1960s, a hydrofoil’s struts had slots that let air in only near the surface, so a foil that rises too high loses lift and sinks back, holding its depth with no controls. In the 1920s, a road crossing’s warning flag was stepped round by a treadle the train’s own wheels pressed, so the train powered its own warning with no supply at the site.</p>
+  <p data-pid="e4ff35">A self-acting part has no reading to fail and no gain to tune, but its set point and its multiple are fixed when it is built, and it cannot look ahead. A machine that measures its gap and feeds back a correction can change its mark at will; that is <a href="r13eng.html">13·eng</a>’s move, and the readings it needs are <a href="r13eng2.html">13·eng2</a>’s. A self-acting part that overshoots swings before it settles, as a hydrofoil bobs; rung 24 carries how such a swing dies away.</p>
+  <p data-pid="7e616e">Self-acting technique: <b>let the thing to be limited supply the limiting force: make that force a fixed multiple of the load, the pull, the pressure, the flow or the heat, so that when the multiple is enough it holds at every size, since the size cancels; or choose a material or a shape that changes its behaviour at the set point, so the change itself ends the action; no reading and no loop can fail.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·eng3.4.1</span><span class="ph understand">understand</span>What does a self-acting part gain over a loop that reads and feeds back, and what does it give up?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13eng35">
+  <h2 class="sthead"><span class="stno">13eng35</span>Moves to Watch Out For</h2>
+  <p data-pid="1f99ef">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{higher pressure forces the seal open}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the seating push grows with the pressure in the same ratio, so a rising pressure tightens the seal (13eng31)
+\text{set a self-acting grip for the heaviest load}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; its squeeze grows with the load, so once the multiple is enough it holds every load (13eng32)
+\text{add a sensor to stop the heater at its set heat}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a material that changes at the set heat ends the action with no reading to fail (13eng33)
+\text{move the set point by retuning a gain}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a self-acting part has no gain; its set point is in the material or the multiple, chosen when it is built (13eng34)
+\text{dose a fixed amount at every flow}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the share then falls as the flow rises; a dose set by the flow keeps the share (13eng34)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·eng3.5.1</span><span class="ph understand">understand</span>Which move above expects a rising pressure to open a seal that the pressure itself presses shut, and why does the seal hold better instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">13·eng3.6.1</span><span class="tagq">do</span>Choose a pressure and an area for a cover pressed onto its seat from inside, find the seating push, and say what happens to the push when the pressure doubles; then choose a lever multiple and a grip share and decide whether a grip holds every load.</div>
+  <div class="chq"><span class="chid">13·eng3.6.2</span><span class="tagq">make</span>Make up a self-acting grip or seal: say what force grows with the load and by what multiple, and find the least multiple, with its grip share, that holds at every load.</div>
+  <div class="chq"><span class="chid">13·eng3.6.3</span><span class="tagq">converse</span>A grip whose multiple times its share is enough holds every load. Decide whether a grip that has held every load tried so far must have a large enough multiple, and give a reason.</div>
+  <div class="chq"><span class="chid">13·eng3.6.4</span><span class="tagq">edge</span>Say what a self-acting grip does when the load is nothing, and when the multiple times the grip share is exactly enough.</div>
+  <div class="chq"><span class="chid">13·eng3.6.5</span><span class="tagq">open</span>Self-acting parts need no reading and no loop, yet most machines today use sensors and computers. Say what you would compare, for one job, to decide which kind of control to choose.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r13eng2.html">← 13·eng2 · how is a hidden state turned into a reading?</a><a href="r13concl.html">13·∎ · conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="69ae51">A self-acting part is <b>self-regulating</b> or <b>self-energizing</b>, and control with no sensor is <b>passive control</b>. A seal pressed by its own pressure is a <b>pressure-energized seal</b>, and a cover fitted from inside a <b>pressure-seal closure</b> or <b>manhole door</b>; the liquid-filled bend is a <b>trap</b> or <b>water seal</b>, and a frozen layer used as a seal an <b>ice plug</b> or <b>freeze seal</b>. The grapple and the drive are <b>self-energizing grips</b>, the grip share the <b>coefficient of friction</b>, and the lever multiple the <b>mechanical advantage</b>. The heat at which the alloy stops being magnetic is its <b>Curie temperature</b>; a heater whose resistance tells its heat is a <b>self-sensing heater</b>; a liquid boiled and run back is <b>reflux</b>; flow kept going by heat alone is a <b>thermosiphon</b> or <b>natural circulation</b>. The hydrofoil’s air slots make a <b>ventilated</b> foil, and the dying away of a swing is <b>damping</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="f87ac7">Cases from patent records, most from the United States patent office’s own Gazette, by grant year; each rests on that one record, so each is not yet revisited: a store drained through a self-renewing liquid seal (1868); an ice house sealed by its own growing contents (1895); a water-tube boiler that circulates by itself (1892); a boiler-header closure pressed onto its seat by the pressure (1920); a crossing signal stepped round by the train’s wheels (1921); a dredge whose vanes turn the stream onto its bed (1926); a log grapple and a heater that stops being magnetic at its set heat (1950); a dishwasher whose dose follows the flow (1950); a ventilated hydrofoil, U.S. 3,006,307 (1961); a self-pressing haulage drive (1966); a roll pressed by liquid with a frozen self-renewing seal (1971); a bicycle hub clamped by the load it carries (1976); a heat-giving reaction held by reflux (1980); a print heater that is its own sensor (1985); a welding foil that splits at the welding heat, U.S. 5,182,440 (1993) (not yet revisited). Older roots: Pierre Curie’s measurements of the heat at which iron stops being magnetic, 1895.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

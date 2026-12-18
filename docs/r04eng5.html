@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4·eng5 · How Does a Machine Catch Its Own Mistakes?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r04eng4.html">← 4·eng4 why is a good secret one choice among very many?</a><a href="r04concl.html">next: 4·∎ counting is an object, so induction works →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">4·eng5 · engineering</span></div>
+  <h1>How Does a Machine Catch Its Own Mistakes?</h1>
+  <p data-pid="747a31">How does a machine catch its own mistakes? A card reader misses a hole, a counter sticks, a telegraph line drops a pulse, and the machine runs on as if nothing happened. For two hundred years inventors kept making one move: send or keep a little more than the message, a part fixed by the rest, so that a single slip breaks a count the sender kept even or a remainder both ends can work out. This page teaches the move once, with real machines from the patent office’s records, oldest first, and reads them with 4i6’s rolling last place, 4j7’s remainders and 4j8’s even and odd.</p>
+  <p class="gesture" data-pid="638fa6">Ask what extra part travels with the message, and how the far end works it out again. Then ask what kind of fault would leave that part looking right, and what the machine does when the part comes out wrong.</p>
+</header>
+
+<section class="class step" data-step="4eng51">
+  <h2 class="sthead"><span class="stno">4eng51</span>Keep the Count of Ones Even</h2>
+  <p data-pid="24163c">Evita’s machine reads punched words of seven places, each a hole or a blank, and adds an eighth place, punched when that makes the count of holes even. From here on, a <i>check part</i> is a part of a word or a count that is fixed by the rest and kept beside it, so that a fault shows itself. On reading, the machine counts the holes again, and if the count is odd it stops instead of running on with a wrong word.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s word">
+1011000:\ \text{three holes} @@ odd, so punch the eighth
+\text{read back } 1001000\,1:\ \text{two} @@ one hole lost
+\htmlClass{new}{\text{even fails: the machine stops}} @@ even or odd (4j8)
+  </pre>
+  <p data-pid="8cc905">Any one place changed, a hole lost or a hole added, moves the count of holes by one, and one more or one fewer turns even into odd (4j8). So one eighth place catches a single slip anywhere in the word, for the cost of one place in eight.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what one slip does to the count">
+4 \to 3 \text{ or } 4 \to 5 @@ one place changed
+\htmlClass{new}{\text{even} \to \text{odd}} @@ the slip shows (4j8)
+1 \text{ check place in } 8 @@ the cost
+  </pre>
+  <p data-pid="39aa03">Even-count technique: <b>add one place to each word, set so that the count of ones in the whole word is even; on reading, count again, and an odd count shows that some place was changed; a check that finds a fault should stop the machine rather than let it run on wrong.</b> 4·comp6 sets a parity bit over each half of a card’s number.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng5.1.1</span><span class="ph understand">understand</span>What is a check part, and why does keeping the count of ones even catch any single changed place?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4eng52">
+  <h2 class="sthead"><span class="stno">4eng52</span>A Remainder Both Ends Can Work Out</h2>
+  <p data-pid="9fa210">A counter can carry its own check part. Joy’s counter tallies the parts coming off a press. Beside it a small wheel counts the same pulses in threes, 0, 1, 2 and back to 0, rolling over as 4i6’s last place does. So the wheel always shows the remainder of the true count by 3, and the big counter’s reading must leave that same remainder.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s counter and wheel">
+47 = 3 \cdot 15 + 2,\ \text{wheel } 2 @@ they agree (4j7)
+\htmlClass{new}{57 = 3 \cdot 19 + 0,\ \text{wheel } 2} @@ a stuck digit: caught
+  </pre>
+  <p data-pid="26953f">A sum can be checked the same way. Sarah adds the parts made by two presses. She keeps each count’s remainder by 9; every 9 in a part is a 9 in the total, so the remainders of the parts, added and taken by 9 again, must give the total’s remainder. A slip in the adding nearly always breaks the match.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s sum, checked by 9">
+25 = 9 \cdot 2 + 7,\ \ 38 = 9 \cdot 4 + 2 @@ the parts (4j7)
+7 + 2 = 9 = 9 \cdot 1 + 0 @@ remainder 0
+63 = 9 \cdot 7 + 0 @@ the total agrees
+\htmlClass{new}{53 = 9 \cdot 5 + 8} @@ a total written wrong: caught
+  </pre>
+  <p data-pid="26e1ee">Remainder technique: <b>keep beside a count or a sum its remainder by a chosen m, worked out on its own, by a wheel that rolls over at m or from the remainders of the parts; when the reading is taken, its remainder by m must match, so any fault that does not move the count by a multiple of m shows.</b> 4·comp7 builds check digits from remainders.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng5.2.1</span><span class="ph understand">understand</span>How does a remainder kept beside a count or a sum catch a fault, and why can both ends work it out on their own?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4eng53">
+  <h2 class="sthead"><span class="stno">4eng53</span>Say It Twice, or Count Both Ways</h2>
+  <p data-pid="ba6347">Randy sends telegraph messages to a station down the line. The oldest check writes each message down at both ends, so a missing answer can be told apart from a message that never arrived. A later line goes further: the far end sends every pulse straight back, and Randy’s machine sets what came back beside what went out. Any difference shows a fault on the line. The echo is a whole second copy, so the check costs as much again as the message.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a message of 40 pulses">
+\text{echo}:\ 40 + 40 = 80 @@ a whole second copy
+\htmlClass{new}{\text{even count}:\ 40 + 5 = 45} @@ one check place in eight
+\text{any difference shows} @@ what the echo buys
+  </pre>
+  <p data-pid="9bea77">A recorder can keep both sides of a switch. An old automatic telegraph marks the switch closed on one channel and open on another, so every moment leaves a mark on one channel or the other; a moment with no mark on either is a fault, not a space. A heater control goes further and checks the checker: every time it is switched on it tests its own guard before it lets the heat on.</p>
+  <p data-pid="c99e52">Twice-told technique: <b>send the message twice, or have the far end send it back, or record both sides of every change, so that the two must agree; a whole second copy catches almost any fault but costs as much again, a single check part costs little but catches less, and a check that tests itself at every start guards the guard.</b> 4·comp outvotes one wrong copy of three.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng5.3.1</span><span class="ph understand">understand</span>What does sending a message twice, or recording both sides of a switch, catch that a single copy cannot, and what does it cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4eng54">
+  <h2 class="sthead"><span class="stno">4eng54</span>What Slips Through, and Where It Climbs</h2>
+  <p data-pid="2c3d8c">Every check part has faults it cannot see. Two holes lost from Evita’s word leave the count even, and the word reads as right. Three too many on Joy’s counter leave the remainder by 3 unmoved. A fault that leaves the check part right is not seen, so a designer picks the check for the faults that are likely, and adds more check parts where two slips together are likely.</p>
+  <pre class="lines" data-k="ember" data-label="this page: faults that slip through">
+\text{two holes lost: even again} @@ not seen (4j8)
+50 = 3 \cdot 16 + 2,\ \text{wheel } 2 @@ three too many: not seen
+\htmlClass{new}{\text{rows and columns each with a check place}} @@ two checks name the place
+  </pre>
+  <p data-pid="098c37">Higher up, a check part can mend as well as find. A reader that knows the valid words and the odds of each kind of slip picks the most likely word; rung 30 carries the odds. Items labelled with their place in a repeating cycle keep their order when a link sends some again; rung 43 carries the cycles. A check place on every row and every column of a block of places names the bad place where the row and the column meet, and codes built over a finite field mend whole bursts of slips; rung 44 carries the rest. The same rows of on-or-off parts are the coded rows of 4·eng2, a machine that takes turns is 4·eng3, and a secret as one choice among many is 4·eng4.</p>
+  <p data-pid="7e0b02">Climbing technique: <b>a check part catches only the faults that disturb it, so the check is chosen for the faults that are likely; higher up the ladder the same move grows into checks that mend: the nearest valid word by odds, items numbered in a repeating cycle, and codes over finite fields.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng5.4.1</span><span class="ph understand">understand</span>What kind of fault slips past a check part, and how does the same move grow into checks that mend as well as find?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4eng55">
+  <h2 class="sthead"><span class="stno">4eng55</span>Moves to Watch Out For</h2>
+  <p data-pid="1e8cea">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{count of holes even, so the word is right}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; two changed places keep it even; parity sees only an odd number of changes (4eng54)
+\text{find the fault, then run on}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; stop the machine before it acts on a wrong word (4eng51)
+\text{remainders match, so the count is right}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a fault that moves the count by a multiple of m keeps the remainder (4eng54)
+\text{check the sum by adding the parts again the same way}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it costs a whole second adding and repeats the same slip; a remainder check is worked out apart (4eng52)
+\text{echo back every pulse: cheap}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it catches almost any fault, but costs as much again as the message (4eng53)
+\text{a quiet line means no message}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; without a record at both ends, a lost message and no message look the same (4eng53)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng5.5.1</span><span class="ph understand">understand</span>Which move above trusts a check part that came out right, and what kind of fault can a check part miss?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">4·eng5.6.1</span><span class="tagq">do</span>Design a check part for words of several places that would catch any single changed place, and show a fault it would miss.</div>
+  <div class="chq"><span class="chid">4·eng5.6.2</span><span class="tagq">make</span>Make up a remainder check for a running count, choose the number it divides by, and list which faults it catches and which it misses.</div>
+  <div class="chq"><span class="chid">4·eng5.6.3</span><span class="tagq">converse</span>A check part always comes out right. Decide whether that means the message was never changed, and give a reason.</div>
+  <div class="chq"><span class="chid">4·eng5.6.4</span><span class="tagq">edge</span>Say what happens to a parity check as the word it guards grows very long, and to a remainder check as the number it divides by grows toward the largest count it guards.</div>
+  <div class="chq"><span class="chid">4·eng5.6.5</span><span class="tagq">open</span>Choose a machine you use that could run on after a fault without knowing it, and say what check part you would add and what it would cost.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r04eng4.html">← 4·eng4 · why is a good secret one choice among very many?</a><a href="r04concl.html">4·∎ · counting is an object, so induction works →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="8a083d">Sending a little more than the message is <b>redundancy</b>; the check part is a <b>check bit</b> or <b>check digit</b>, the place that keeps the count of ones even a <b>parity bit</b> under <b>even parity</b>, and a kept remainder a <b>residue check</b> or <b>modulo-m check</b>; checking a sum by its remainders by 9 is <b>casting out nines</b>. Sending every pulse back is an <b>echo check</b> or <b>loopback</b>; marking both sides of a switch on two channels is a <b>two-rail</b> or <b>dual-rail</b> signal; a machine that tests itself at every start runs a <b>self-test</b>, and one that stops on a fault is <b>fail-safe</b>, its stop an <b>interlock</b>. Outvoting one wrong copy of three is <b>triple modular redundancy</b>. Picking the most likely valid word is <b>maximum likelihood decoding</b>; numbering items in a repeating cycle is a <b>sequence number</b>; a check place on every row and column is <b>two-dimensional parity</b>; codes that mend as well as find are <b>error-correcting codes</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="95f907">From the United States patent office’s Official Gazette, as the sweep of patents records them: recording apparatus for railway telegraph messages at both ends, 1874; an automatic telegraph that records both positions of the switch, 1885; telegraphy with the far end echoing every impulse back, patent 1,352,116, 1920; a counter checked by its residue modulo m, from Ferranti, patent 3,193,667, 1965; a parity bit that stops the machine on a mismatch, patent 3,825,085, 1974; an electric blanket control testing its own guard at every start, 1977. For the climb: items labelled with their place in a repeating pattern, patent 3,156,767, 1964; burst errors corrected over a finite field, 1971; a reader picking the most likely valid word, patent 3,969,700, 1976; parity along rows and columns naming the bad bit, 1985. Richard Hamming published the first single-error-correcting code in 1950. Where no inventor is named here, the sweep’s lines do not give one.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

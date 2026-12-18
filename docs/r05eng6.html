@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·eng6 · How Does a Small Source Meet a Large Peak?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r05eng3.html">← 5·eng3 how is wasted energy got back?</a><a href="r05eng7.html">next: 5·eng7 why change what carries the energy? →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">5·eng6 · engineering</span></div>
+  <h1>How Does a Small Source Meet a Large Peak?</h1>
+  <p data-pid="cac42c">How does a small source meet a large peak? A pump, a boiler or an engine must often serve a demand that comes in bursts: a rush of water, a vessel filling with steam, a saw biting into a log. A source big enough for the burst sits idle most of the time. For two hundred years inventors have met this with one move: let a store fill steadily from a small source and empty fast on demand, so the source need only match the average while the store covers the peak. This page follows the move through patents from the 1840s to the 1990s: it finds the average, sizes the store, and compares the kinds of store. It uses 5j’s ratios, rates and units and 5c’s fractions.</p>
+  <p class="gesture" data-pid="5811af">Find the demand over one whole cycle and divide by the cycle’s length: that is all the source must give. Then find what the demand takes beyond the source during the longest peak, and build a store to hold that much.</p>
+</header>
+
+<section class="class step" data-step="5eng61">
+  <h2 class="sthead"><span class="stno">5eng61</span>Average Against Peak</h2>
+  <p data-pid="85d938">Jean waters a market garden from a well. Her hoses draw 30 litres a minute, but only for 10 minutes in each hour. A pump that could keep up with the hoses would stand still for 50 minutes of every hour. Instead she sets a small pump filling a tank all hour long, and the hoses draw from the tank. From here on, a <i>peak store</i> is a store that fills from a steady source between calls and empties during them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s garden, one hour">
+30 \times 10 = 300 \text{ L} @@ all in the peak
+300 \div 60 = 5 \text{ L a minute} @@ the steady pump (5j)
+\htmlClass{new}{\text{pump: } \tfrac{5}{30} = \tfrac{1}{6} \text{ of the peak}} @@ 
+  </pre>
+  <p data-pid="fd6def">From here on, the <i>average draw</i> is all a demand takes over one whole cycle divided by the cycle’s length. It is a rate, litres a minute, and must be counted over the whole cycle, quiet part and all: the ten busy minutes alone would give the peak again.</p>
+  <p data-pid="8a4dcb">The same gap appears inside a single turn of a machine. A circular sawing machine patented in 1885 ran a fast cutter from a slow, uneven push: it stepped the speed up through pulleys and smoothed it with flywheels, so the stored spin carried the cut between pushes. A system of electrical distribution patented in 1907 hung a battery on a line, topping the line up when the load rose above a set point and recharging below it, so the generator saw a level load.</p>
+  <p data-pid="7c2933">Average technique: <b>when a demand comes in peaks, size the steady source for the average draw, all the demand over one whole cycle divided by the cycle’s length, not for the peak, and let a store between them cover the difference; over the whole cycle the store ends as it began, so the source gives exactly what the demand takes.</b> That last clause is the balance of 5·eng3 with nothing kept over the cycle.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng6.1.1</span><span class="ph understand">understand</span>Why is a steady source sized for the average draw over a whole cycle rather than for the peak, and why must the quiet part of the cycle be counted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng62">
+  <h2 class="sthead"><span class="stno">5eng62</span>Size the Store</h2>
+  <p data-pid="a7f642">Sarah’s workshop cures parts in a closed steam vessel. Each hour it draws 40 kg of steam a minute for 15 minutes while it fills and heats, then nothing for 45 minutes while the parts cure. A boiler big enough for the peak would sit idle three quarters of the time. A patent of 1990 set a small boiler running steadily into a tank of hot water under pressure, which boils off steam fast whenever the vessel calls.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s vessel, one hour">
+40 \times 15 = 600 \text{ kg} @@ all in the peak
+600 \div 60 = 10 \text{ kg a minute} @@ the steady boiler
+(40 - 10) \times 15 = 450 \text{ kg} @@ the store gives this
+10 \times 45 = 450 \text{ kg} @@ refilled while quiet
+\htmlClass{new}{\text{boiler: } \tfrac{10}{40} = \tfrac{1}{4} \text{ of the peak}} @@ 
+  </pre>
+  <p data-pid="cfd405">The store refills in the quiet minutes exactly, and that is a balance over a whole hour: the boiler was sized for the average, so what the store gives in the peak it takes back before the next one, and over the hour the stored part is nothing. The units check the store’s size: kilograms a minute times minutes leaves kilograms (5j6).</p>
+  <p data-pid="26bcd0">If the peaks are unequal, the store is sized for the longest and hardest one, and the quiet time after it must be long enough to refill it. If it is not, the store runs lower each cycle until a peak finds it empty, and the source was too small after all.</p>
+  <p data-pid="6c0aec">Store technique: <b>size the steady source for the average demand over a whole cycle, not for the peak; size the store for what the demand takes beyond the source during the longest peak, the excess rate times the peak’s length; the store refills in the quiet part exactly when the source matches the average.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng6.2.1</span><span class="ph understand">understand</span>What sets the size of the store that covers a peak, and what goes wrong over many cycles if the quiet time cannot refill it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng63">
+  <h2 class="sthead"><span class="stno">5eng63</span>Kinds of Store, Each With a Capacity</h2>
+  <p data-pid="0f5db2">Evita runs a van that carries chilled food on long trips, and she would rather carry no cooling machine. A patent of 1993 froze a container’s walls beforehand, so they could hold a load cold with no machine; there the store is cold, and the draw is heat leaking in. From here on, a store’s <i>capacity</i> is how much it holds, in one stated unit.</p>
+  <pre class="lines" data-k="ember" data-label="this page: cold held in the walls">
+\text{store}: 4{,}800 \text{ kJ},\ \text{leak}: 200 \text{ kJ an hour} @@ 
+\htmlClass{new}{\tfrac{4{,}800}{200} = 24 \text{ hours cold}} @@ contents over draw (5j)
+  </pre>
+  <p data-pid="6d53cf">Stores come in many kinds. A hoist patented in 1845 let a person climb up a tower light and ride down tied to the load over a pulley: climbing stores energy slowly as height, and the ride spends it at once. A door actuated clock winding mechanism of 1953 wound a clock’s spring a little at each opening of a door, so the store was topped up by a routine motion. A water supply system of 1963 kept a little water under gas pressure, so a pump need not start at every tap. A secondary battery of 1882 stored energy as a change that runs backwards on demand.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>store</th><th>fills by</th><th>gives out as</th></tr>
+    <tr><th>lifted water or weight</th><td>lifting</td><td>falling</td></tr>
+    <tr><th>wound spring</th><td>winding</td><td>unwinding</td></tr>
+    <tr><th>air or gas squeezed</th><td>pumping in</td><td>pushing out</td></tr>
+    <tr><th>hot or frozen mass</th><td>heating or freezing</td><td>heat or cold</td></tr>
+    <tr><th>battery</th><td>charging</td><td>current</td></tr>
+  </table></div>
+  <p data-pid="2273af">A store also leaks while it waits. An electric battery of 1911 kept one ingredient sealed apart and broke the seal only when needed, so the store kept for years. Store-choice technique: <b>state each store’s capacity in one unit and its draw in that unit per stretch of time; a full store left to serve alone lasts its contents over the draw; choose among kinds by capacity, by how fast each fills and gives out, and by how long it holds without leaking.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng6.3.1</span><span class="ph understand">understand</span>How long does a full store last when it serves a demand alone, and what besides capacity decides which kind of store to use?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng64">
+  <h2 class="sthead"><span class="stno">5eng64</span>Stores of Things and Signals, and Where It Climbs</h2>
+  <p data-pid="c8fa6a">Terry bakes bread. His oven turns out loaves at a steady rate all morning, but customers come in a crowd at opening and another at noon. The shelf between oven and counter is a peak store for loaves: it fills while the shop is quiet and empties in each crowd, and it is sized like Sarah’s tank.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s shelf, the opening rush">
+\text{rush}: 8 \text{ a minute for } 20 \text{ minutes} @@ 
+\text{oven}: 2 \text{ a minute} @@ 
+\htmlClass{new}{(8 - 2) \times 20 = 120 \text{ loaves on the shelf}} @@ excess rate times length
+  </pre>
+  <p data-pid="196533">A printing telegraph of 1890 met the same gap for messages: typing is uneven but the line wants a steady sequence, so it set markers in a rotating store and read them at the store’s own pace, and typing and sending no longer waited on each other. A patent of 1978 set a buffer between a store and a worker so that neither waits for the other.</p>
+  <p data-pid="2c2a83">Buffer technique: <b>a store of things or of signals between a source and a user is sized like a store of energy, the excess rate times the longest peak, and it lets each side run at its own pace.</b></p>
+  <p data-pid="c3855f">Where it climbs: ice that melts takes in far more per kilogram than water that warms, and rung 17 counts how much; how long things wait in a buffer that fills at random is counted at rung 40. 8·chme11 stores a furnace’s exhaust heat in brick chambers that take turns. 9·mech keeps a tank of water under an air cushion so a pump need not start at every tap. 9·auto2 counts a car battery’s store and its draw.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng6.4.1</span><span class="ph understand">understand</span>Why is a buffer of things between a source and a user sized in the same way as a store of energy, and what does it let each side do?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng65">
+  <h2 class="sthead"><span class="stno">5eng65</span>Moves to Watch Out For</h2>
+  <p data-pid="64e50a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{size the source for the peak}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but a source for the average and a store cover it (5eng61)
+\text{average over the busy minutes only}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the quiet part of the cycle belongs in the average too (5eng61)
+\text{size the store for the whole peak}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the source keeps running in the peak; the store holds only the excess (5eng62)
+\text{a source a little under the average}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the store falls each cycle until a peak finds it empty (5eng62)
+\text{choose a store by capacity alone}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; how fast it fills, gives out and leaks matter too (5eng63)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng6.5.1</span><span class="ph understand">understand</span>Which move above leaves the store slowly emptying from one cycle to the next, and what must the source match to stop it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">5·eng6.6.1</span><span class="tagq">do</span>Find a demand at home that comes in peaks, measure its rate and how long each peak and quiet spell lasts, and work out the average draw.</div>
+  <div class="chq"><span class="chid">5·eng6.6.2</span><span class="tagq">make</span>Make up a demand that comes in peaks: a peak rate, its length and a quiet time. Size a steady source and a store for it, and check that the store refills exactly in the quiet time.</div>
+  <div class="chq"><span class="chid">5·eng6.6.3</span><span class="tagq">converse</span>A machine’s books show nothing stored over a day. Decide whether that means it has no store, and give a reason.</div>
+  <div class="chq"><span class="chid">5·eng6.6.4</span><span class="tagq">edge</span>Say what happens to the store a design needs as the peaks grow shorter and more frequent, and as one peak grows to fill the whole cycle.</div>
+  <div class="chq"><span class="chid">5·eng6.6.5</span><span class="tagq">open</span>Pick a service that is crowded at some hours and idle at others. Say what could be stored ahead of the crowd, and what would limit how much.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r05eng3.html">← 5·eng3 · how is wasted energy got back?</a><a href="r05eng7.html">5·eng7 · why change what carries the energy? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="d0c177">A peak store is an <b>accumulator</b> or <b>buffer</b>; the average draw is the <b>average load</b> or <b>mean demand</b>, and the peak over the average is the <b>peak-to-average ratio</b>; a tank of hot water under pressure that gives steam on demand is a <b>steam accumulator</b> or <b>Ruths accumulator</b>; evening out a supply’s load is <b>peak shaving</b> or <b>load levelling</b>. A wheel that carries a machine between strokes is a <b>flywheel</b>; a store’s capacity of energy is its <b>energy storage capacity</b>. Storing cold in a material that freezes is <b>thermal energy storage</b> with a <b>phase change material</b>, and the heat a melt takes is its <b>latent heat</b>. A water tank on a gas cushion is a <b>pressure tank</b>; a cell that is sealed until needed is a <b>reserve battery</b>; a battery that can be charged again is a <b>secondary cell</b> or <b>rechargeable battery</b>. A store of parts between two workers is a <b>buffer</b> or <b>work-in-progress inventory</b>, studied in <b>queueing theory</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="05d9cb">The worked cases come from a sweep of United States patents granted from 1790 to 1993, read by grant year from the patent office’s own <i>Official Gazette</i>; the sweep did not carry the inventors’ names for these cases, so they are left for a later reading. New and useful method of constructing counter-balance machines (1845); secondary battery (1882); circular sawing machine (1885); printing-telegraph (1890); system of electrical distribution (1907); electric battery, a reserve cell (1911); door actuated clock winding mechanism (1953); water supply system (1963); a buffer so that a store and a worker never wait, US 4,100,608 (1978); a steam accumulator for an autoclave, US 4,942,847 (1990); container walls frozen beforehand, US 5,235,819 (1993). Johannes Ruths developed the steam accumulator in Sweden in the 1910s and 1920s (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

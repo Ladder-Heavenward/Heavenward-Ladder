@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4·eng3 · How Do Many Users Share One Scarce Thing?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r04eng2.html">← 4·eng2 why swap a shaped part for a number?</a><a href="r04eng4.html">next: 4·eng4 why is a good secret one choice among very many? →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">4·eng3 · engineering</span></div>
+  <h1>How Do Many Users Share One Scarce Thing?</h1>
+  <p data-pid="05728a">How do many users share one scarce thing? A typewriter has one printing point and dozens of letters, a telephone path has one wire and many calls, a railway has one track and many trains. For two hundred years inventors met this with one move: give the scarce thing to one user at a time, by a fixed rule, and count the turns so that none is lost and none collides. This page teaches the move once, with real machines from the patent office’s records, oldest first, and reads them with 4j7’s remainders, 4i7’s one split and 4k6’s stages.</p>
+  <p class="gesture" data-pid="ac8d0c">Ask what is scarce, and who needs it. Ask whether the users can keep a fixed cycle of turns, and if so how long the cycle is and whose turn each place in it is. If they cannot, ask what mark or rule decides whose turn it is when two ask at once.</p>
+</header>
+
+<section class="class step" data-step="4eng31">
+  <h2 class="sthead"><span class="stno">4eng31</span>One Resource, Taken in Turns</h2>
+  <p data-pid="5b59a6">Claire types a letter on a typewriter. Every key has its own bar with its letter on the tip, and the bars lie in a half ring round one spot in front of the paper. Whichever key she presses, its bar swings up and strikes that one spot, and the paper moves on. One ribbon, one spot and one line of paper serve every letter. Two bars sent together meet and jam, so the letters take turns, one press at a time.</p>
+  <p data-pid="b623d9">A tool can be the scarce thing too. In an old brick machine one press waits while its mould is filled, then works, then waits again while the brick is pushed out. A later machine gives the press two mould holders that swap places each stroke: one is filled and emptied while the other is pressed. A grain weigher does the same with a measure split in two halves that fill and empty by turns, so the flow of grain never waits.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one press, filling 2 beats, pressing 3">
+\text{one holder}:\ 2 + 3 = 5 \text{ beats a brick} @@ the press waits
+\htmlClass{new}{\text{two holders}:\ 3 \text{ beats a brick}} @@ filling hides under pressing
+60 \text{ beats}:\ 12 \to 20 \text{ bricks} @@ the same press, kept busy
+  </pre>
+  <p data-pid="de7a8e">One-resource technique: <b>name the one scarce thing every user needs and let users take it one at a time, so that they never meet in it; when each user also has slow work of its own, give the scarce thing two holders that swap, so the slow work of one goes on while the other has its turn.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng3.1.1</span><span class="ph understand">understand</span>What makes a thing scarce among its users, and how do two holders that swap keep it busy?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4eng32">
+  <h2 class="sthead"><span class="stno">4eng32</span>Turn Slots in a Repeating Cycle</h2>
+  <p data-pid="efa5ae">The same move shares a wire. Many telephone calls must go down one path between two exchanges. Time on the path is cut into short slots, the slots come in repeating frames, and each call owns one slot in every frame; the ear cannot tell that its call is heard only in pieces. From here on, a <i>turn slot</i> is one place in a repeating cycle that belongs to one user.</p>
+  <pre class="lines" data-k="ember" data-label="this page: frames of 24 slots, calls 0 to 23">
+50 = 24 \cdot 2 + 2 @@ division with remainder (4j7)
+\htmlClass{new}{\text{slot 50 belongs to call } 2} @@ the remainder names the owner
+t = 24 \cdot q + r,\ \ r \lt 24 @@ one owner for each slot (4i7)
+  </pre>
+  <p data-pid="f99ca2">A cycle can also share a chute. In a brick press the clay drops through one chute into moulds that pass on a conveyor, and the old chute spills clay between them. A later chute is gated by a disc that turns in step with the conveyor, so it opens once for each mould, at the moment that mould is under it. Each mould’s turn is its place in the cycle. A user that needs more can own more places: give one call two slots in every frame and it gets twice the share.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a frame of 6 slots, A owns two">
+\text{A, B, C, A, D, E} @@ one frame
+\htmlClass{new}{\text{A: } 2 \text{ in every } 6} @@ twice the share of each other user
+60 \text{ slots} = 10 \text{ frames}:\ \text{A gets } 20 @@ counted by frames (4k6)
+  </pre>
+  <p data-pid="404fe3">Turn-slot technique: <b>when users can keep a fixed cycle, cut the scarce thing’s time into turn slots in a repeating cycle; the owner of each slot is named by the slot’s number’s remainder by the length of the cycle, a cycle of k slots gives each user one turn in every k, and a user given more places in the cycle gets more of the share.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng3.2.1</span><span class="ph understand">understand</span>How does a repeating cycle of turn slots decide which user owns each slot, and how can one user be given a larger share?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4eng33">
+  <h2 class="sthead"><span class="stno">4eng33</span>Whose Turn When Two Ask</h2>
+  <p data-pid="8b363e">When users keep no fixed cycle, a mark or a rule settles the turn. On a railway, the stretch of track between two signals is the scarce thing. In one old design the first train to enter a stretch marks it as taken, and any second train that meets the mark is stopped, without a person having to notice. Only one train is ever in the stretch. A coin-freed seller does the same with its outlets: the choice made first shuts every other outlet, and only then does the payment start the one left open, so one payment can only ever buy one thing.</p>
+  <p data-pid="aae043">Users that arrive at different times can wait in a line. A log turner at a saw mill lets round logs roll down a slope against a stop, where they wait in the order they came, and lifts only the front one over the stop. Two processors that share one memory need a rule for the tick when both ask at once: a gate gives the turn to the one that did not have it last, so neither falls more than one turn behind.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two processors, P and Q, one memory">
+\text{tick 1: both ask, P went last} @@ Q goes
+\text{tick 2: both ask, Q went last} @@ P goes
+\htmlClass{new}{\text{tick 3: only P asks}} @@ P goes; no tie to break
+  </pre>
+  <p data-pid="c65b26">Turn-rule technique: <b>when users keep no fixed cycle, settle the turn by a mark or a rule: the first to take the scarce thing marks it taken and every other user waits while the mark stands; users that arrive in turn wait in a line and leave from the front; and when two ask at once, the one who went last waits, so no user falls more than one turn behind.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng3.3.1</span><span class="ph understand">understand</span>When users keep no fixed cycle, what can decide whose turn it is, and how does a tie-break rule keep any user from falling far behind?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4eng34">
+  <h2 class="sthead"><span class="stno">4eng34</span>Where It Climbs</h2>
+  <p data-pid="cd8fb8">Mike’s town runs radio taxis on a few channels. Two districts that touch never use the same channel, so their calls never clash, and districts far apart use it again. That is turn-taking in space instead of time. Finding the fewest channels that will do is colouring a map so that no neighbours match, and rung 42 carries it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: where turns climb">
+\text{shared memory, tie-break gates} @@ rung 39
+\text{users waiting in a line} @@ rung 40
+\text{colouring and covering} @@ rung 42
+\htmlClass{new}{\text{sequences offset from each other}} @@ rung 43
+  </pre>
+  <p data-pid="b6ead8">An old switchboard joins every pair of lines with fewer jacks than one for each pair, a covering that rung 42 also sizes, and 6·math3 picks the few that cover the most. Stations that each step through the same channels from their own starting place share them by offset sequences, rung 43. 39·comp14 lets two cores share one line of memory, and 46·comp7 keeps packets moving through shared switches and rings. A counter that takes its memory cells in turn shares wear the same way (see 4·eng2); a secret and a check part are the moves of 4·eng4 and 4·eng5.</p>
+  <p data-pid="38a802">Climbing technique: <b>the move of this page, turns at one scarce thing, keeps its shape higher up the ladder; what grows is the maths that sizes it: sets and tie-break rules for shared memory, waiting lines, colouring for turns in space, and offset sequences for turns that hop.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng3.4.1</span><span class="ph understand">understand</span>Which later maths does turn-taking meet higher up the ladder, and what stays the same as it climbs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4eng35">
+  <h2 class="sthead"><span class="stno">4eng35</span>Moves to Watch Out For</h2>
+  <p data-pid="4aaddb">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{slot } t \text{ belongs to call } t\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it belongs to the remainder of t by the frame’s length (4eng32)
+\text{two holders: twice the presses}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; one press still does the work; the second holder only hides the filling under the pressing (4eng31)
+\text{let two users in, sort it out after}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the mark is set as the first enters, and the second waits before it enters (4eng33)
+\text{on a tie, the same user always wins}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the other may wait for ever; let the one who went last wait (4eng33)
+\text{take the payment, then let any outlet open}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the choice shuts the other outlets first, and the payment starts only the one left (4eng33)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng3.5.1</span><span class="ph understand">understand</span>Which move above lets two users meet in the scarce thing, and what must come first to stop it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">4·eng3.6.1</span><span class="tagq">do</span>Design a cycle of turn slots for several users of one shared thing, and show which user owns a slot far along in the cycle without listing every slot before it.</div>
+  <div class="chq"><span class="chid">4·eng3.6.2</span><span class="tagq">make</span>Make up a cycle of turn slots for several users who need a shared thing at different rates, giving some users more slots than others, and find how often each gets a turn.</div>
+  <div class="chq"><span class="chid">4·eng3.6.3</span><span class="tagq">converse</span>Every user of a shared thing gets a turn in the end. Decide whether that means no two users ever meet in it, and give a reason.</div>
+  <div class="chq"><span class="chid">4·eng3.6.4</span><span class="tagq">edge</span>Say what happens to a fixed cycle of turn slots when most users have nothing to send, and what a rule of asking first gains or loses then.</div>
+  <div class="chq"><span class="chid">4·eng3.6.5</span><span class="tagq">open</span>Choose a shared thing in your own day, a door, a tap or a road, and say what rule decides the turns, and whether a better one exists.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r04eng2.html">← 4·eng2 · why swap a shaped part for a number?</a><a href="r04eng4.html">4·eng4 · why is a good secret one choice among very many? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="070bb1">One thing every user needs is a <b>shared resource</b>; a typewriter’s bars striking one point are <b>typebars</b> round a <b>printing point</b>. Two holders that swap at one tool are <b>double buffering</b> or <b>alternating</b> work holders. Sharing one path by turn slots is <b>time-division multiplexing</b>, each slot a <b>time slot</b> in a <b>frame</b>. Marking a stretch of track taken is <b>block signalling</b>; letting only one user in at a time is <b>mutual exclusion</b>, and its mark a <b>lock</b> or <b>token</b>. A line that leaves from the front is a <b>queue</b>, served <b>first in, first out</b>. Settling who goes when two ask is <b>arbitration</b>, and letting the last user wait is <b>round-robin</b> or <b>fair arbitration</b>. Using a channel again in districts that do not touch is <b>frequency reuse</b>; stepping through channels from one’s own start is <b>frequency hopping</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="9b6d66">A typebar machine with every bar striking one printing point was the typewriter of Christopher Latham Sholes and Carlos Glidden. From the United States patent office’s Official Gazette, as the sweep of patents records them: a brick-machine with two holders that swap at the tool, 1878; a log turner that queues logs by gravity and lifts the front one, 1880; an automatic grain-weighing apparatus with two halves that fill and empty by turns, 1885; an electrical safety apparatus for railways that marks a stretch taken, 1895; a coin-freed delivery apparatus whose choice shuts every other outlet, 1895; a mold feeding device for brick presses gated in step with the conveyor, 1932; pulse-position switching, each call a time slot on one path, 1953; one memory shared by processors through a gate that breaks ties against the last user, patent 4,212,057, 1980. For the climb: a switchboard covering all pairs with fewer jacks, 1890; radio channels reused only in areas that do not touch, patent 2,685,642, 1954; stations hopping through the same frequencies from their own starts, patent 4,850,036, 1989. Where no inventor is named here, the sweep’s lines do not give one.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

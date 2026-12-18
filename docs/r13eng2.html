@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13·eng2 · How Is a Hidden State Turned Into a Reading?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r13eng.html">← 13·eng how does a machine correct itself?</a><a href="r13eng3.html">next: 13·eng3 how can a load work its own control? →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">13·eng2 · engineering</span></div>
+  <h1>How Is a Hidden State Turned Into a Reading?</h1>
+  <p data-pid="ac462a">How is a hidden state turned into a reading? A bolt’s stretch, the frost inside a freezer coil, the carbon soaked into a steel part: none can be seen, yet a machine must know them before it can correct them. Sorted by why each change works, two centuries of inventions show the same few moves again and again: read a delay or a count, take the difference of two readings, or read a witness piece that suffers the same conditions. This page teaches each move once, with cases from the 1790s to the 1990s, using 5j’s ratios, 13a’s slope and 13n’s units of a rate.</p>
+  <p class="gesture" data-pid="456672">Ask what the machine needs to know and why it cannot see it. Ask what travels through it at a known speed, what two readings agree when all is well, and what small piece could go through the same treatment and be read in its place. Then ask whether a change between two readings in time says more than either reading alone.</p>
+</header>
+
+<section class="class step" data-step="13eng21">
+  <h2 class="sthead"><span class="stno">13eng21</span>Read a Delay or a Count</h2>
+  <p data-pid="924cf8">In the 1790s, piles were driven into soft ground under water by repeated blows, and how far a pile sank at each blow, its set, reported how hard the ground below had become: the hidden ground was read by counting. In the 1960s, a length too tedious to measure was read by rolling a wheel of known rim along it and counting its turns: the distance is the count times the length of one turn.</p>
+  <p data-pid="cdf9d8">In the 1980s, a bolt’s stretch was read with no gauge on it at all. Evita’s tool sends a short click of sound into the head of a steel bolt and times the echo from its far end. Tightened, the bolt stretches, and the echo comes back later. The delay times the speed of sound is the path, there and back, so half of it is the length. Only the change matters: the change in delay times the speed, halved, is the stretch. A real gauge also allows for sound slowing a little in steel under load, with a factor found on a test bolt.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s bolt, 100 mm long">
+t = \tfrac{2L}{v} @@ there and back
+\tfrac{2 \times 0.1}{5900} \approx 33.9\ \mu\text{s} @@ v in steel, m/s
+\text{stretch} = \tfrac{v\,\Delta t}{2} @@ m/s times s is m (13n)
+\htmlClass{new}{\tfrac{5900 \times 40 \times 10^{-9}}{2} \approx 0.12 \text{ mm}} @@ echo 40 ns later
+  </pre>
+  <p data-pid="0d9580">Delay technique: <b>to read a length that cannot be reached, time something that crosses it at a known speed and multiply, halving for a path there and back; or count steps of a known size along it; where only the change matters, the change in delay or count, times the speed or the step, gives it directly.</b> <a href="r17marine3.html">17·marine3</a> carries delay times speed into ranges under water.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·eng2.1.1</span><span class="ph understand">understand</span>Why is a delay times a known speed halved when the signal goes there and back, and why does only the change in delay matter when a length changes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13eng22">
+  <h2 class="sthead"><span class="stno">13eng22</span>Take the Difference of Two Readings</h2>
+  <p data-pid="6c5713">In the 1960s, a freezer began its defrost when frost was sensed, not by a clock. One way to sense it is a difference: frost chokes the coil, so the air’s push before the coil less its push after climbs. In the 1940s, a relay guarding a zone of wiring added up the current flowing in at every side and the current flowing out: when nothing leaks inside, the two agree, and when they fail to agree the relay trips.</p>
+  <p data-pid="0fb96d">In the 1990s, a head that must follow a fine track on a disc could not see the track directly. Two small sensors sit either side of where the track should be, and each reads stronger the nearer the track runs to it. Their difference is nothing when the head is centred, and its sign says which side the track has drifted to. From here on, the <i>gap</i> is any such reading of how far off, with a sign.</p>
+  <pre class="lines" data-k="ember" data-label="this page: left sensor less right sensor">
+e = a - b @@ the gap
+0.5 - 0.5 = 0 @@ centred
+0.7 - 0.3 = 0.4 @@ track to the left
+\htmlClass{new}{0.3 - 0.7 = -0.4} @@ as far to the right
+  </pre>
+  <p data-pid="55ec37">A difference also cancels whatever the two readings share. A change of air temperature or supply that moves both sensors alike drops out of their difference, which is why a pair can be steadier than either sensor alone.</p>
+  <p data-pid="854502">Difference technique: <b>to read how far a hidden state is off, take the difference of two readings that agree when all is well: its size says how far off, its sign says which way, and anything that moves both readings alike cancels out of it.</b> <a href="r13meas5.html">13·meas5</a> turns heat into a voltage or a resistance and compares it the same way. A machine that feeds such a gap back as a correction is <a href="r13eng.html">13·eng</a>’s move.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·eng2.2.1</span><span class="ph understand">understand</span>Why does a difference of two readings that agree when all is well tell the side as well as the size, and what happens to a disturbance that moves both readings alike?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13eng23">
+  <h2 class="sthead"><span class="stno">13eng23</span>Read a Witness That Suffers the Same</h2>
+  <p data-pid="4ad913">In the 1950s, a furnace that hardens steel by soaking carbon into it put in a thin <i>witness</i> beside the parts. From here on, a witness is a small piece that goes through the same treatment as the work so it can be read in its place: here a strip whose resistance climbs as it takes up carbon. In the 1970s, a conductor was laid along a structure so that a crack in the structure broke it too, and its resistance reported the damage at once, where nobody was looking.</p>
+  <p data-pid="3e213c">A witness can be small and fast, so it reads ahead of a slow thing. In the 1950s, a thermostat got a small heater of its own, so it warmed ahead of the room and switched off before the room overshot; <a href="r13meas5.html">13·meas5</a>’s lag technique says how far a slow reading trails. In the same decade, a heating system put a small, fast copy of the house outdoors, exposed to the same weather, and set the heat from the copy, so the house was warmed before it cooled.</p>
+  <p data-pid="2ed88d">In the 1980s, a crystal that rings at a steady pitch was coated with a thin film that soaks up water from the air, as the air around it does. The water weighs the crystal down and its pitch drops, in proportion to the water taken up. Jean tries her crystal first on a known amount, then reads an unknown one by the same ratio (5j).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s coated crystal">
+\text{drop} = k \times \text{water} @@ in proportion (5j)
+k = \tfrac{30}{5} = 6 @@ test: 5 ng drops 30 Hz
+\htmlClass{new}{\tfrac{72}{6} = 12 \text{ ng}} @@ a drop of 72 Hz
+  </pre>
+  <p data-pid="7c6e3e">Witness technique: <b>where the work itself cannot be read, put in a witness that goes through the same treatment and read the witness: one that takes up what the work takes up, or breaks where the work breaks, or a small fast copy that answers the same conditions sooner; try it once on a known amount, and read the unknown by the same ratio.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·eng2.3.1</span><span class="ph understand">understand</span>Why can a witness piece be read in place of the work, and what does a small, fast witness add when the work itself is slow to change?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13eng24">
+  <h2 class="sthead"><span class="stno">13eng24</span>Read a Rate From Two Readings, and Where It Climbs</h2>
+  <p data-pid="028c7d">Some hidden states show only as a change. In the 1950s, a tyre was given a safety indicator, so that a slow failure, too slow for the driver to feel, was sensed at the wheel and signalled. Claire reads her own tyre’s pressure twice, an hour apart: each reading looks fine, but the chord’s slope between them (13a) shows a leak.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s tyre, read an hour apart">
+\tfrac{p(t) - p(s)}{t - s} @@ the chord’s slope (13a)
+\tfrac{2.30 - 2.42}{1} @@ bar, hours
+\htmlClass{new}{= -0.12 \text{ bar an hour}} @@ bar over hours (13n)
+  </pre>
+  <p data-pid="0a5b6a">In the 1970s, a boat’s speed was turned into a rate of clicks, so the helmsman could hear it rather than read a dial: more clicks each second, more speed. A rate is a reading in its own right.</p>
+  <p data-pid="bc1edd">A slope read from two close readings magnifies their errors: a small error in each, divided by a short time, can be a large error in the slope. Rung 24 carries how a state that changes by its own rate can be followed from readings like these.</p>
+  <p data-pid="220f60">Rate-reading technique: <b>where a hidden state shows only as a change, read it twice and divide the change by the time between, the chord’s slope, in the units of the reading over the units of time; a longer time between readings gives a steadier slope but a later warning.</b> A load that limits itself with no reading at all is <a href="r13eng3.html">13·eng3</a>’s move.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·eng2.4.1</span><span class="ph understand">understand</span>When does a change between two readings in time say more than either reading alone, and why does reading the two too close together make the rate less trustworthy?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13eng25">
+  <h2 class="sthead"><span class="stno">13eng25</span>Moves to Watch Out For</h2>
+  <p data-pid="9d7f7f">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the echo’s delay times the speed is the length}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; that is the path there and back; halve it, and the stretch is the speed times the change in delay, halved (13eng21)
+\text{a difference of readings gives only the size}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; its sign says which side the state has drifted to (13eng22)
+\text{one sensor is steadier than a pair}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; what moves both readings alike cancels out of their difference (13eng22)
+\text{read the witness, skip the test on a known amount}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the ratio must be found on a known amount before an unknown is read by it (13eng23)
+\text{read the slope from two readings close together}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a short time divides small errors into a large error in the slope (13eng24)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·eng2.5.1</span><span class="ph understand">understand</span>Which move above forgets that a delay times a speed covers the path there and back, and what must be done to it to give a length?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">13·eng2.6.1</span><span class="tagq">do</span>Choose a known speed and a change in delay for a signal that crosses a length and returns, and find the change in length; then choose two readings an interval apart and find the rate with its units.</div>
+  <div class="chq"><span class="chid">13·eng2.6.2</span><span class="tagq">make</span>Make up a witness for something that cannot be read directly: say what treatment the witness shares with the work, what about the witness can be read, and how you would set its ratio on a known amount.</div>
+  <div class="chq"><span class="chid">13·eng2.6.3</span><span class="tagq">converse</span>When all is well, the two readings of a pair agree and their difference is nothing. Decide whether a difference of nothing means that all is well, and give a reason.</div>
+  <div class="chq"><span class="chid">13·eng2.6.4</span><span class="tagq">edge</span>Say what happens to a rate read from two readings as the time between them is made very short, and as it is made very long.</div>
+  <div class="chq"><span class="chid">13·eng2.6.5</span><span class="tagq">open</span>A witness is read in place of the work. Say what you would check to decide whether a witness truly goes through the same treatment as the work it stands for.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r13eng.html">← 13·eng · how does a machine correct itself?</a><a href="r13eng3.html">13·eng3 · how can a load work its own control? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="cd91d1">Making a hidden state readable is <b>measurement</b> or <b>sensing</b>, and in machines that must correct it, <b>observability</b>. The echo gauge measures <b>time of flight</b>, an <b>ultrasonic bolt tension</b> method, and the slowing of sound under load is the <b>acoustoelastic effect</b>; a pile’s sink per blow is its <b>set</b>, and the rolled wheel a <b>surveyor’s wheel</b> or <b>measuring wheel</b>. The two-sensor difference is a <b>differential measurement</b>, on a disc a <b>tracking error signal</b>; the relay that sums the currents at a zone’s boundary is a <b>differential relay</b>, and frost sensed rather than timed is <b>demand defrost</b>. Cancelling what two readings share is <b>common-mode rejection</b>. The witness is a <b>witness coupon</b> or <b>witness specimen</b>; the conductor that breaks with a crack is a <b>crack wire</b> or <b>crack gauge</b>; the thermostat’s small heater is an <b>anticipator</b>, and the outdoor copy an <b>outdoor reset</b> sensor. The coated ringing crystal is a <b>quartz crystal microbalance</b>. The rate from two readings is a <b>difference quotient</b>, and a slow tyre loss is read by a <b>tyre pressure monitoring</b> system.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="7f04c4">Cases from patent records, most from the United States patent office’s own Gazette, by grant year; each rests on that one record, so each is not yet revisited: driving piles, the set per blow read as the ground’s resistance (1791); a relay that trips when the currents across a zone’s boundary fail to balance (1945); a tyre safety indicator (1952); a thermostat with its own small heater, U.S. 2,649,530 (1953); a carbon witness strip read by its resistance (1956); an outdoor-compensated heating control (1957); a wheel rolled along a length, its turns counted (1964); demand defrost, U.S. 3,453,838 (1969); a structural defect monitor (1971); a boat speedometer heard as clicks (1974); a moisture sensor of a film-coated crystal (1985); bolt stretch read from an ultrasonic echo, U.S. 4,601,207 (1986); a tracking error circuit comparing two neighbours (1991) (not yet revisited). Older roots: the quartz crystal microbalance of Günter Sauerbrey, 1959 (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

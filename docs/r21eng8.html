@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·eng8 · How Do Waves and Phases Do the Work?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21eng7.html">← 21·eng7 how do opposite pushes cancel?</a><a href="r21concl.html">next: 21·∎ conclusion →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">21·eng8 · engineering</span></div>
+  <h1>How Do Waves and Phases Do the Work?</h1>
+  <p data-pid="f1ff6e">How do waves and phases do the work? Many pushes in machines swing round a cycle: a pendulum, a piston, a swinging supply. Such a push can be put to work by where it is in its cycle: two pushes a quarter turn apart add to a steady one, power let through in only part of each cycle sets how much arrives, and a push in step with a swing builds it while a push that wanders out of step does not. This page follows the move through machines old and new, oldest first, and reads them with 21c1’s circle, 21e4’s half turns, 21g1’s slope of the sine, 21i4’s waves read from their highs, 21k2’s half arcs, 21k3’s products into sums and 21n1’s trig areas. Pairing an effect with its opposite to cancel it has its own page (<a href="r21eng7.html">21·eng7</a>).</p>
+  <p class="gesture" data-pid="a09aa1">Ask where in each cycle the work is wanted, and read that place as an angle round the turn. Then ask whether a second push set some share of a turn apart can fill the gaps, whether power let in only after a chosen angle can set how much arrives, and whether a push stays in step with a swing, so it builds, or slides out of step, so it does not.</p>
+</header>
+
+<section class="class step" data-step="21eng81">
+  <h2 class="sthead"><span class="stno">21eng81</span>Phase, an Angle Round the Cycle</h2>
+  <p data-pid="4201e2">Evita’s clock has a pendulum that swings across and back once every two seconds. In a case of 1844, the pendulum, whose period is set by its own length, decides the rate, and the drive only tops up what friction takes. From here on, a swing’s <i>turn angle</i> is how far round its cycle it has gone, a whole cycle counting as 2π, as a wave read from its highs counts it (21i4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s pendulum, period 2 s">
+\theta = 2\pi t / T @@ the turn angle (21i4)
+t = 0.5 \text{ s}:\ \theta = \tfrac{\pi}{2} @@ a quarter turn
+x = A\sin\theta,\ \text{slope } A\cos\theta @@ place and speed (21g1)
+\htmlClass{new}{\text{nudge at } \theta = 0,\ 2\pi,\ 4\pi,\ \ldots} @@ the same place, once a cycle
+  </pre>
+  <p data-pid="2e757f">A galvanic clock of 1852 let the pendulum trigger its own small push at the same turn angle in each cycle, so the push replaced what was lost without shifting the rate. A clock system of 1864 gave many clocks a small nudge from one master at a fixed angle of each cycle, so each ran on its own but was held to the master’s period. Long before, in 1766, a compass was built with its nested parts all tuned to one period, so that a shake moved them as one body and nothing swung against anything else. Turn-angle technique: <b>read a repeating push by how far round its cycle it has gone, as an angle with a whole cycle 2π; two things of the same period keep the same gap in angle for ever, so a push given at a fixed angle in each cycle acts alike every time, and parts tuned to one period move as one.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·eng8.1.1</span><span class="ph understand">understand</span>Why does a push given at the same angle of every cycle act alike each time, and what must two swinging parts share to keep the same gap in angle?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21eng82">
+  <h2 class="sthead"><span class="stno">21eng82</span>Two Pushes a Quarter Turn Apart</h2>
+  <p data-pid="39d453">A pump with one piston delivers on its forward stroke and nothing on its return. An early generator of 1871 added many sources staggered round the turn so their dips fell at different times; a pump of 1893 ran two sets of pistons offset on one shaft. Jean’s two pumps on one crank are half a turn apart. The second pump’s flow is the first one’s, half a turn on, so by 21e4 it delivers exactly while the first is idle.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s pumps">
+q\sin\theta \ \text{ for } 0 < \theta < \pi @@ the first pump’s forward half
+q\sin(\theta + \pi) = -q\sin\theta @@ the second, half a turn on (21e4)
+\htmlClass{new}{\text{sum} = q\,|\sin\theta|,\ \text{mean } \tfrac{2q}{\pi}} @@ one always delivers (21n1)
+  </pre>
+  <p data-pid="ae4640">A push from a swinging current goes as the square of the current, and so falls to nothing twice in each cycle. A relay of 1945 split its drive into two loops a quarter turn apart: one pushes as the sine squared, the other as the cosine squared, and the circle (21c1) makes their sum steady. <a href="r21eng2.html">21·eng2</a> pans a voice at steady loudness by the same circle, and <a href="r12rail2.html">12·rail2</a> sets two cranks a quarter turn apart so the engine can always start.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the relay’s two loops">
+F\sin^2\theta = \tfrac{F}{2}(1 - \cos 2\theta) @@ one loop’s push (21k2)
+F\cos^2\theta = \tfrac{F}{2}(1 + \cos 2\theta) @@ the other, a quarter turn on
+\htmlClass{new}{F\sin^2\theta + F\cos^2\theta = F} @@ steady (21c1)
+  </pre>
+  <p data-pid="c109c5">Quarter-turn technique: <b>two equal pulsing pushes half a turn apart fill each other’s gaps, and two that go as a square fill them exactly when they are a quarter turn apart, since the sine squared and the cosine squared add to one; more pushes staggered evenly round the turn fill the dips more smoothly still.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·eng8.2.1</span><span class="ph understand">understand</span>Why do two pulsing pushes add to a steady one only when they are a quarter turn apart, and what does a gap of half a turn fill and leave?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21eng83">
+  <h2 class="sthead"><span class="stno">21eng83</span>Work in Part of Each Cycle</h2>
+  <p data-pid="bcd370">The oldest case here is a regulator of 1916 that held a steady level with a contact that only opened and closed, many times a second, and let the average do the work (<a href="r09auto2.html">9·auto2</a> holds a car’s voltage so, and <a href="r21elec.html">21·elec</a> cuts an amplifier’s waste by the share of the cycle a transistor conducts). In 1983 a heating and cooling plant was made to run a chosen share of the time by two chained timers that broke its command line in a fixed rhythm. Terry’s heater runs 6 minutes in every 10 so.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s heater, on and off">
+\text{share on} = \tfrac{6}{10} = 0.6 @@ of each rhythm
+\htmlClass{new}{0.6 \times 2000 \text{ W} = 1200 \text{ W}} @@ on average
+  </pre>
+  <p data-pid="98045a">Sarah’s heater runs from a swinging supply, V sin θ, through a switch that closes at a chosen angle α in each half cycle and opens itself where the supply passes zero, so power passes only in the late part of each cycle. The heat goes as the square of the voltage. From here on, α is the <i>switch-on angle</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s heater, switched on at α">
+\int_\alpha^\pi \sin^2\theta\,d\theta @@ heat in a half cycle
+= \tfrac12\big[\theta - \tfrac12\sin 2\theta\big]_\alpha^\pi @@ half arcs (21k2), areas (21n1)
+\text{share} = 1 - \tfrac{\alpha}{\pi} + \tfrac{\sin 2\alpha}{2\pi} @@ over the full half cycle, π/2
+\alpha = \tfrac{\pi}{3},\ \tfrac{\pi}{2},\ \tfrac{2\pi}{3}:\ 0.80,\ 0.50,\ 0.20 @@ 
+\htmlClass{new}{1000 \text{ W heater}:\ 805,\ 500,\ 196 \text{ W}} @@ set by one angle
+  </pre>
+  <p data-pid="d43faa">Part-cycle technique: <b>to set how much a swinging supply does, let it act only in the part of each cycle where it helps: a switch-on angle α passes the share 1 − α/π + sin 2α/(2π) of the power, and a contact switched fast passes its on share of the full.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·eng8.3.1</span><span class="ph understand">understand</span>How does the angle at which power is let into each cycle set the share that gets through, and why does the early part of a cycle carry so little?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21eng84">
+  <h2 class="sthead"><span class="stno">21eng84</span>Keep a Swing From Building, and Where the Move Climbs</h2>
+  <p data-pid="fe713b">Claire pushes Joy on a swing. Small pushes in step with the swing make it grow, since each push meets the seat moving the same way. A pump of 1945 hung a heavy piston on a spring and pushed it in step with its own swing, so the swing did most of the work. A part that must not ring needs the reverse: wobble the drive’s pace, so the push slides in and out of step and what one stretch adds the next takes away.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a push on a swing, φ out of step">
+\cos\theta \cos(\theta - \varphi) @@ push times speed
+= \tfrac12\cos(2\theta - \varphi) + \tfrac12\cos\varphi @@ products to sums (21k3)
+\text{over a turn}:\ \tfrac12 F v \cos\varphi @@ the first part averages to nothing
+\htmlClass{new}{\tfrac{1}{2\pi}\int_0^{2\pi} \cos\varphi\,d\varphi = 0} @@ φ creeping round (21n1)
+  </pre>
+  <p data-pid="c136ed">The other cure is to move the part’s own period away from the push. A gyroscopic compass of 1932 tuned the natural period of its correcting liquid away from a ship’s roll, so the roll could not build a false swing. A two-wheeled vehicle of 1885 rejoined a rigid link with a spring, so it still pulled but no longer passed the fast shake; a test stand of 1968 rode on a tuned isolator, and a car of 1986 added a second isolator, tuned differently, beside the first. Swing technique: <b>a push does work on a swing at half the push times the speed times the cosine of the gap in phase, so a push in step builds a swing; a pace wobbled so the gap creeps round a whole turn builds none, and a part whose own period lies away from the push is never in step for long.</b></p>
+  <p data-pid="8ec562"><a href="r21phys9.html">21·phys9</a> cancels a sound against its bounce off a floor, <a href="r21phys8.html">21·phys8</a> adds two waves running opposite ways into still points, and <a href="r16auto.html">16·auto</a> times a pipe’s echo so it helps an engine breathe. Rung 26 feeds two mixers a quarter turn apart to tell a tone above from one below (<a href="r26elec10.html">26·elec10</a>), rung 30 carries standing waves in a box, where a turning grid keeps moving a microwave oven’s hot spots, and rung 32 carries many delayed copies added together, as in a receiver that adds the echoes of one signal in step.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·eng8.4.1</span><span class="ph understand">understand</span>How does the gap in phase between a push and a swing decide whether the swing grows, and what are the two ways to keep a part from ringing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21eng85">
+  <h2 class="sthead"><span class="stno">21eng85</span>Moves to Watch Out For</h2>
+  <p data-pid="cf1aeb">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{nudge a swing at any point of its cycle}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a nudge whose angle wanders adds in some cycles and takes in others; give it at one fixed angle (21eng81)
+\text{square pushes half a turn apart}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; sine squared repeats every half turn, so they add pulse to pulse; set them a quarter turn apart (21eng82)
+\text{switch on a third in, keep two thirds}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the share is 1 − α/π + sin 2α/(2π), about 0.80 at π/3: the early part of a cycle carries little (21eng83)
+\text{an on and off contact cannot hold a level}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; switched fast, it passes its on share of the full; the share sets the level, at the price of a ripple (21eng83)
+\text{a gentle drive cannot build a swing}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; in step, each cycle adds to the last; wobble the pace so the gap creeps round (21eng84)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·eng8.5.1</span><span class="ph understand">understand</span>Which move above sets two pushes that go as a square half a turn apart, and how far apart must they be for their sum to be steady?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·eng8.6.1</span><span class="tagq">do</span>Take a swing of known period, find the turn angle it has reached at several times after it passes the middle, and find the times at which it is fastest.</div>
+  <div class="chq"><span class="chid">21·eng8.6.2</span><span class="tagq">make</span>Make up a load fed from a swinging supply through a switch that closes at a chosen angle in each half cycle. Find the share of full power for several angles, and find by trial the angle that passes a quarter of it.</div>
+  <div class="chq"><span class="chid">21·eng8.6.3</span><span class="tagq">converse</span>A sum of two pulsing pushes, each going as a square of the same swing, comes out steady. Decide whether the two must then be a quarter turn apart, and give a reason.</div>
+  <div class="chq"><span class="chid">21·eng8.6.4</span><span class="tagq">edge</span>Say what happens to the power passed as the switch-on angle nears the end of the half cycle, and to the work a push does on a swing as the gap in phase nears a quarter turn.</div>
+  <div class="chq"><span class="chid">21·eng8.6.5</span><span class="tagq">open</span>A part that must not ring can have its drive wobbled, its own period moved away, or its swing soaked up. Say how you would decide among these for a new machine, and what you would measure.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21eng7.html">← 21·eng7 · how do opposite pushes cancel?</a><a href="r21concl.html">21·∎ · conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="4e6502">The sweep calls this move <b>use the wave</b>. The turn angle is the <b>phase</b>, the time for one cycle the <b>period</b>, and a part whose rate is set by its own swing an <b>oscillator</b>; a pendulum topped up by its drive is kept going by an <b>escapement</b> or, in a galvanic clock, an electric <b>impulse</b>. Many clocks held to one master are <b>synchronized</b>, and a swinging part held by small nudges is <b>entrained</b>. Pumps half a turn apart are a <b>duplex</b> pump, sources staggered round the turn are <b>multiphase</b>, and pushes a quarter turn apart are <b>in quadrature</b>; the steady sum of sine squared and cosine squared is why a <b>two-phase</b> or <b>polyphase</b> supply carries steady power. Switching a contact fast and using its average is <b>pulse-width modulation</b>, its on share the <b>duty cycle</b>, and running a plant a set share of the time is <b>duty cycling</b>; the switch-on angle is the <b>firing angle</b> of <b>phase control</b>, as in a lamp <b>dimmer</b> built on a <b>thyristor</b> or <b>triac</b>. A push in step with a swing gives <b>resonance</b>; a pace wobbled to stop it is <b>frequency dithering</b> or <b>spread-spectrum clocking</b>, moving a part’s own period away is <b>detuning</b>, and a spring that stops a shake passing is <b>vibration isolation</b>. A wave and its late copy show <b>interference</b>, and the waves that stand still a <b>standing wave</b>; the receiver that adds echoes in step is a <b>rake receiver</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="4d0eb9">The cases are from a sweep of granted patents from 1790 to 1993, sorted by why each change works, and dated by the patent office’s own Gazette. The compass whose nested parts share one period was granted in 1766, the clock pendulum that sets the rate while the drive tops it up in 1844, the galvanic clock that triggers its own push in 1852, and the clocks held to one master in 1864. The generator with staggered sources was granted in 1871, the two-wheeled vehicle with a sprung link in 1885 and the duplex rotary pump in 1893. The vibrating-contact regulator was granted in 1916. The relay with two loops a quarter turn apart and the spring-mounted pump driven in step with its own swing were both granted in 1945. The gyroscopic compass detuned from the roll was granted in 1932, the tuned test isolator in 1968, the plant run on a rhythm of chained timers in 1983, and the car with two tuned isolators in 1986. The sweep gives the switch-on angle and the wobbled drive without a year. The turning grid that moves a microwave oven’s hot spots is US patent 2,648,760, granted in 1953, and the rake receiver US patent 5,237,586, granted in 1993. The sweep names no inventors for these cases.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>
