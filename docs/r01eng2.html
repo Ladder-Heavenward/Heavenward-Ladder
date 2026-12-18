@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1·eng2 · How Does Silence Become a Signal?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r01eng.html">← 1·eng when should a machine act, and what should it do when something fails?</a><a href="r01concl.html">next: 1·∎ techniques change and combine statements →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">1·eng2 · engineering</span></div>
+  <h1>How Does Silence Become a Signal?</h1>
+  <p data-pid="de5537">How does silence become a signal? A lamp that is dark may be switched off or burnt out; a gauge resting at the bottom may read an empty tank or a cut wire; a loom with one broken thread among many runs on and spoils the cloth. A dead part and a quiet one look the same, and a mathematician put the trouble in one line: “error correction is trivial, failure detection is impossible.” Inventors answered it with one move, made again and again in the patent records: make the resting state mean failure, so that a failure announces itself. This page teaches the move once, with real machines oldest first, and reads them with 1c’s and and or, 1d’s if and exactly-when, 1e’s tables, 1f3’s not-through and turn-and-deny, and the safe side of <a href="r01eng.html">1·eng</a>.</p>
+  <p class="gesture" data-pid="f59d9a">List every state that gives the reading you are about to trust, and ask whether a failed part is among them. If it is, make the sound part keep a signal up, so that no signal means failure. Join the many parts’ break signals with or, and give each part a mark that stays set, so the stop also says where.</p>
+</header>
+
+<section class="class step" data-step="1eng21">
+  <h2 class="sthead"><span class="stno">1eng21</span>A Dark Lamp Says Two Things</h2>
+  <p data-pid="29045a">Claire’s porch lamp is dark. Either it is switched off, or its bulb has burnt out. From the street the two look exactly alike: dark is dark. Her tank gauge does the same. Its needle rests at the bottom when the tank is empty, and also when the wire to the gauge is cut. A part that has failed and a part with nothing to say both go quiet.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s lamp">
+O = \text{the lamp is switched on} @@ 
+W = \text{the bulb works} @@ 
+L \Leftrightarrow O \land W @@ lit (1c1)
+\htmlClass{new}{\neg L \Leftrightarrow \neg O \lor \neg W} @@ not-through (1f3)
+  </pre>
+  <p data-pid="3c6599">From here on, a fault is <i>silent</i> when the reading it leaves is one a sound part could also give. Seeing only ¬L, no rule can say whether ¬O or ¬W holds. Three rows of the table give the same mark (1e2), and a rule that reads only that mark must give the same answer in all three.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>O</th><th>W</th><th>L</th></tr>
+    <tr><th>T</th><td>T</td><td>1</td></tr>
+    <tr><th>T</th><td>F</td><td>0</td></tr>
+    <tr><th>F</th><td>T</td><td>0</td></tr>
+    <tr><th>F</th><td>F</td><td>0</td></tr>
+  </table></div>
+  <p data-pid="281c65">That is the saying. Once a fault is known, mending it is a plain if: if the bulb is dead, change it. The hard part is the statement the if needs. A silent fault and a sound part at rest give the same reading, so nothing that reads only that reading can tell them apart. This page and the pages after it are about that statement.</p>
+  <pre class="lines" data-k="ember" data-label="this page: mending and finding">
+\neg W \Rightarrow \text{change the bulb} @@ mending: an if (1d1)
+\htmlClass{new}{\neg L \text{ does not give } \neg W} @@ finding: the gap
+  </pre>
+  <p data-pid="598a7e">The first answer in the records was a window. A railway track was laid on plates that needed no covering fill, so its faults showed at a glance. A cooling machine got a small glass in its pipe to show the state of the liquid inside. A tube was built so its working could be seen, and a fuse box let a blown fuse open a path for light. Each turns a hidden state into one a person can see. But a window works only while someone looks, and it is still dark when what is behind it has nothing to show.</p>
+  <p data-pid="888206">Silent-fault technique: <b>before trusting a reading, list every state that gives it; if a failed part and a sound part at rest give the same reading, no rule on that reading can tell them apart, so the design must give failure a reading of its own.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">1·eng2.1.1</span><span class="ph understand">understand</span>Why can no rule that reads only a part’s output tell a failed part from a quiet one, and what must the design change?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="1eng22">
+  <h2 class="sthead"><span class="stno">1eng22</span>Make the Resting State the Alarm</h2>
+  <p data-pid="fc9da4">Terry’s railway loop in <a href="r01eng.html">1·eng</a> stops the train when a wire is cut: the loss lands on the safe side (1eng3). But it also stops for a danger switch, so the crew cannot tell a danger from a cut. Signals worked by a passing train went one step further. One rang an alarm unless a far part proved it had reached its right end: silence meant proved, and a stuck part or a broken wire rang. Another made the warning the resting state and spent effort only to cancel it, so any broken link left the warning on. An electric call bell was quieted by leading the current round the bell, not by opening the line, so the line still showed that it was whole.</p>
+  <p data-pid="f98366">From here on, a <i>resting alarm</i> is an alarm that sounds whenever the watched current, pull or signal is missing, so that it has to be kept quiet, not set off.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a resting alarm">
+K = \text{the watched current flows} @@ 
+A = \text{the alarm sounds} @@ 
+\htmlClass{new}{A \Leftrightarrow \neg K} @@ quiet only while kept up
+\text{wire cut} \Rightarrow \neg K @@ so it sounds (1d3)
+  </pre>
+  <p data-pid="d39be1">The move kept coming back. A card sorter broke its own run circuit once in every turn, and only a good card coming through made it again, so the machine stopped unless work was flowing. A driver’s alarm stayed quiet only while the driver kept up a held action. A wire set in a wearing part broke when the wear reached its mark. A guard became part of a heater’s power wiring, so a broken guard stopped the heater. A brake command was sent as a signal kept up, so a lost link meant stop. And each machine on a ring of computers held a switch closed round itself only while it was alive, so a dead one dropped out of the ring.</p>
+  <p data-pid="050d69">A reading can be given the same treatment. Mike’s tank gauge is set so that even an empty tank sends some current to the needle, and only a cut wire sends none. From here on, a <i>live zero</i> is a lowest true reading set above nothing at all, so that nothing at all can only mean a failure.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s gauge">
+E = \text{the tank is empty} @@ 
+R = \text{some current reaches the needle} @@ 
+\text{plain gauge}: E \Rightarrow \neg R @@ the same as a cut
+\text{live zero}: E \Rightarrow R @@ 
+\htmlClass{new}{\neg R \Rightarrow \neg E} @@ turn-and-deny (1f3)
+  </pre>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>what happened</th><th>plain gauge</th><th>live zero</th></tr>
+    <tr><th>tank full</th><td>current</td><td>current</td></tr>
+    <tr><th>tank empty</th><td>none</td><td>some</td></tr>
+    <tr><th>wire cut</th><td>none</td><td>none</td></tr>
+  </table></div>
+  <p data-pid="8983fe">Resting-alarm technique: <b>let a sound part keep a signal up, and let the alarm sound whenever the signal is missing; give the lowest true reading a signal too, so that no signal at all can only mean a failure; then a fault is announced, not only made safe.</b> 1phys4’s button that breaks the wire is the simplest such loop. <a href="r07rail.html">7·rail</a> keeps a current in the rails, so that every fault shows as a train.</p>
+  <!--gfig 1eng22--><div class="gfigs" data-gfig="1eng22" data-story="[[&quot;Mike’s tank gauge, three ways the tank can stand, read by a plain gauge above and a live zero below.&quot;, []], [&quot;A full tank sends current, and both needles swing over.&quot;, [&quot;~current&quot;]], [&quot;With a plain gauge an empty tank sends no current, and neither does a cut wire. The needle rests at the bottom both times: the same reading, so no rule can tell them apart.&quot;, [&quot;~same reading&quot;]], [&quot;With a live zero, even an empty tank sends some current. Its needle stops on the gold mark, a little above the bottom.&quot;, [&quot;gold&quot;, &quot;~some&quot;]], [&quot;Now no current at all can only mean a failure: no current, so not empty, so the wire is cut. The missing signal is the alarm.&quot;, [&quot;~only a cut&quot;]]]"><svg class="gfig" viewBox="0 0 400 240" style="width:100%;max-width:440px;display:block;margin:12px auto;background:var(--card);border:1px solid var(--grid);border-radius:6px" role="img" aria-label="six gauge dials for Mike’s tank, in two rows and three columns. Columns: tank full, tank empty, wire cut. Top row, a plain gauge: full sends current and the teal needle swings right; empty and wire cut both send none, and both ember needles rest at the far left, the same reading. Bottom row, a live zero gauge: full sends current; empty still sends some, and its teal needle rests a little above the bottom, on a gold mark for the lowest true reading; only the wire cut sends none, so a needle at the far left can only mean a cut"><text x="150.0" y="22.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">tank full</text><text x="248.0" y="22.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">tank empty</text><text x="346.0" y="22.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">wire cut</text><text x="8.0" y="78.0" text-anchor="start" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">plain gauge</text><polyline points="178.0,82.0 177.8,79.1 177.4,76.2 176.6,73.3 175.6,70.6 174.2,68.0 172.7,65.5 170.8,63.3 168.7,61.2 166.5,59.3 164.0,57.8 161.4,56.4 158.7,55.4 155.8,54.6 152.9,54.2 150.0,54.0 147.1,54.2 144.2,54.6 141.3,55.4 138.6,56.4 136.0,57.8 133.5,59.3 131.3,61.2 129.2,63.3 127.3,65.5 125.8,68.0 124.4,70.6 123.4,73.3 122.6,76.2 122.2,79.1 122.0,82.0" style="fill:none;stroke:var(--muted);stroke-width:1.6"/><polyline points="150.0,82.0 170.8,70.0" style="fill:none;stroke:var(--teal);stroke-width:2.6"/><circle cx="150.0" cy="82.0" r="2.5" style="fill:var(--ink)"/><text x="150.0" y="98.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--teal)">current</text><polyline points="276.0,82.0 275.8,79.1 275.4,76.2 274.6,73.3 273.6,70.6 272.2,68.0 270.7,65.5 268.8,63.3 266.7,61.2 264.5,59.3 262.0,57.8 259.4,56.4 256.7,55.4 253.8,54.6 250.9,54.2 248.0,54.0 245.1,54.2 242.2,54.6 239.3,55.4 236.6,56.4 234.0,57.8 231.5,59.3 229.3,61.2 227.2,63.3 225.3,65.5 223.8,68.0 222.4,70.6 221.4,73.3 220.6,76.2 220.2,79.1 220.0,82.0" style="fill:none;stroke:var(--muted);stroke-width:1.6"/><polyline points="248.0,82.0 224.0,82.0" style="fill:none;stroke:var(--ember);stroke-width:2.6"/><circle cx="248.0" cy="82.0" r="2.5" style="fill:var(--ink)"/><text x="248.0" y="98.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ember)">none</text><polyline points="374.0,82.0 373.8,79.1 373.4,76.2 372.6,73.3 371.6,70.6 370.2,68.0 368.7,65.5 366.8,63.3 364.7,61.2 362.5,59.3 360.0,57.8 357.4,56.4 354.7,55.4 351.8,54.6 348.9,54.2 346.0,54.0 343.1,54.2 340.2,54.6 337.3,55.4 334.6,56.4 332.0,57.8 329.5,59.3 327.3,61.2 325.2,63.3 323.3,65.5 321.8,68.0 320.4,70.6 319.4,73.3 318.6,76.2 318.2,79.1 318.0,82.0" style="fill:none;stroke:var(--muted);stroke-width:1.6"/><polyline points="346.0,82.0 322.0,82.0" style="fill:none;stroke:var(--ember);stroke-width:2.6"/><circle cx="346.0" cy="82.0" r="2.5" style="fill:var(--ink)"/><text x="346.0" y="98.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ember)">none</text><text x="8.0" y="174.0" text-anchor="start" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">live zero</text><polyline points="178.0,178.0 177.8,175.1 177.4,172.2 176.6,169.3 175.6,166.6 174.2,164.0 172.7,161.5 170.8,159.3 168.7,157.2 166.5,155.3 164.0,153.8 161.4,152.4 158.7,151.4 155.8,150.6 152.9,150.2 150.0,150.0 147.1,150.2 144.2,150.6 141.3,151.4 138.6,152.4 136.0,153.8 133.5,155.3 131.3,157.2 129.2,159.3 127.3,161.5 125.8,164.0 124.4,166.6 123.4,169.3 122.6,172.2 122.2,175.1 122.0,178.0" style="fill:none;stroke:var(--muted);stroke-width:1.6"/><polyline points="131.3,166.3 122.9,161.0" style="fill:none;stroke:var(--gold);stroke-width:2.4"/><polyline points="150.0,178.0 170.8,166.0" style="fill:none;stroke:var(--teal);stroke-width:2.6"/><circle cx="150.0" cy="178.0" r="2.5" style="fill:var(--ink)"/><text x="150.0" y="194.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--teal)">current</text><polyline points="276.0,178.0 275.8,175.1 275.4,172.2 274.6,169.3 273.6,166.6 272.2,164.0 270.7,161.5 268.8,159.3 266.7,157.2 264.5,155.3 262.0,153.8 259.4,152.4 256.7,151.4 253.8,150.6 250.9,150.2 248.0,150.0 245.1,150.2 242.2,150.6 239.3,151.4 236.6,152.4 234.0,153.8 231.5,155.3 229.3,157.2 227.2,159.3 225.3,161.5 223.8,164.0 222.4,166.6 221.4,169.3 220.6,172.2 220.2,175.1 220.0,178.0" style="fill:none;stroke:var(--muted);stroke-width:1.6"/><polyline points="229.3,166.3 220.9,161.0" style="fill:none;stroke:var(--gold);stroke-width:2.4"/><polyline points="248.0,178.0 227.6,165.3" style="fill:none;stroke:var(--teal);stroke-width:2.6"/><circle cx="248.0" cy="178.0" r="2.5" style="fill:var(--ink)"/><text x="248.0" y="194.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--teal)">some</text><polyline points="374.0,178.0 373.8,175.1 373.4,172.2 372.6,169.3 371.6,166.6 370.2,164.0 368.7,161.5 366.8,159.3 364.7,157.2 362.5,155.3 360.0,153.8 357.4,152.4 354.7,151.4 351.8,150.6 348.9,150.2 346.0,150.0 343.1,150.2 340.2,150.6 337.3,151.4 334.6,152.4 332.0,153.8 329.5,155.3 327.3,157.2 325.2,159.3 323.3,161.5 321.8,164.0 320.4,166.6 319.4,169.3 318.6,172.2 318.2,175.1 318.0,178.0" style="fill:none;stroke:var(--muted);stroke-width:1.6"/><polyline points="327.3,166.3 318.9,161.0" style="fill:none;stroke:var(--gold);stroke-width:2.4"/><polyline points="346.0,178.0 322.0,178.0" style="fill:none;stroke:var(--ember);stroke-width:2.6"/><circle cx="346.0" cy="178.0" r="2.5" style="fill:var(--ink)"/><text x="346.0" y="194.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ember)">none</text><text x="297.0" y="118.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ember)">empty and cut: same reading</text><text x="346.0" y="212.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ember)">none: only a cut</text><text x="8.0" y="212.0" text-anchor="start" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--gold)">gold: lowest true reading</text><text x="200.0" y="232" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">needle at far left: no current reaches it</text></svg></div><!--/gfig 1eng22-->
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">1·eng2.2.1</span><span class="ph understand">understand</span>How does a resting alarm or a live zero give a failure a reading of its own, and how is that more than failing to the safe side?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="1eng23">
+  <h2 class="sthead"><span class="stno">1eng23</span>Any One of Many Stops the Machine</h2>
+  <p data-pid="db163b">Jean’s loom carries a great many threads, and if any one breaks the cloth is spoiled for as long as the loom runs on. The earliest power looms in the records let each thread hold a light feeler up. If a thread broke, its feeler fell into a moving part that cut the drive. Nothing had to be sent: the thread’s own pull was the signal kept up, and its loss was the alarm.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three of Jean’s threads">
+A, B, C = \text{that thread is whole} @@ 
+\text{stop} \Leftrightarrow (\neg A \lor \neg B) \lor \neg C @@ any one (1c5)
+\htmlClass{new}{\text{run} \Leftrightarrow (A \land B) \land C} @@ not-through (1f3)
+  </pre>
+  <p data-pid="5f86e7">From here on, a <i>stop motion</i> is a part that reads the or of many break signals and stops the machine on the first. Each whole thread is a go condition and each break a stop condition (1eng2), and the feeler makes every break a resting alarm.</p>
+  <p data-pid="be1356">Loom after loom refined it. A weft fork was held back once in every pass by the thread, so a missing thread let it stop the loom. A warping machine hung a marker on each thread that dropped when its thread went slack, and swept one bar past them all, so one sensor watched every thread. A later feeler was held balanced between two pulls, so losing either moved it at once. Light detectors hung on every thread with an open gap below, so fluff could not jam the sweep. A heald, already on every thread, was made to drop and catch a bar itself. The same or appears outside the weaving shed: a knitting machine trips on lost yarn tension, a tape recorder’s running tape holds a lever off so a stopped tape lets it drop, and a hidden fault in any car of a train vents the shared brake line and stops the whole train.</p>
+  <p data-pid="483b27">The or tells that some thread broke. It does not tell which.</p>
+  <p data-pid="798a23">Any-one technique: <b>when a machine depends on many parts, give each part a resting alarm and join all the alarms with or, so the first failure anywhere stops the machine; by not-through, it runs only while every part keeps its signal up; the or tells that a part failed, not which.</b></p>
+  <!--gwid 1eng23--><section class="pic gwid">
+    <div class="eyebrow">The picture · break a thread on Jean’s loom</div>
+    <div class="panels">
+    <div class="panel"><div class="chips" id="a32tc"></div><div class="chips" id="a32tj"></div><canvas id="a32tv"></canvas><div class="cap">Tap a thread to break it or mend it. Teal: a whole thread, its feeler held up. Ember: a broken thread, its feeler fallen. Gold: a flag, set by a break and kept up until you reset it. The line below says whether the loom runs.</div><div class="verdict" id="a32td"></div></div>
+  </div>
+  </section><!--/gwid 1eng23-->
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">1·eng2.3.1</span><span class="ph understand">understand</span>Why are many break signals joined with or, and what does the or alone not tell?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="1eng24">
+  <h2 class="sthead"><span class="stno">1eng24</span>A Flag That Stays Up</h2>
+  <p data-pid="5b9e79">Jean’s loom has stopped, and somewhere among all those threads one is broken. A warp stop motion in the records made the part that tripped also raise a flag where it tripped, so the stop and the search were one. A closed-circuit alarm relay was shaped so that once its moving part dropped partway, the returning current could not pull it back: a break too short to see was remembered. A shipping container carried a one-way tilt mark that recorded rough handling nobody saw, a railcar coupling moved a visible marker as it wore, and a freeze mark broke a small sealed glass when it had been too cold, a lasting record.</p>
+  <p data-pid="01fc58">From here on, a <i>telltale</i> is a mark that a failure sets and that stays set after the failure has passed, until someone resets it. The telltale is a held state (1eng4): the same thread, whole now, gives a raised flag or a lowered one, depending on what came before.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one flag for each thread">
+F_A = \text{thread } A \text{’s flag is up} @@ 
+\neg A \Rightarrow F_A @@ the break sets it (1d1)
+\htmlClass{new}{F_A \not\Rightarrow \neg A \text{ now}} @@ it stays: a held state
+  </pre>
+  <p data-pid="aef002">The or of footing three stops the loom; the flags say where. A stop says that a part failed, and a telltale says which one, even when the failure has already passed.</p>
+  <p data-pid="17fd91">Telltale technique: <b>give each part a mark that its own failure sets and that stays set until it is reset, so that after the stop, or after a failure too brief to see, the mark tells which part failed.</b> <a href="r07elec2.html">7·elec2</a> builds a relay that holds itself on, the held state behind a flag.</p>
+  <p data-pid="7bf6ee">Where it climbs: a resting alarm waits for a signal kept up, and a part that is slow, not dead, raises the question how long to wait; rung 13 carries signs of life watched on a clock (13·eng4). Copies that vote to blame one are 4·eng10, leaks of what cannot be seen are 5·eng15, and rung 46 shows that over a link with no bound on its delay, slow and dead cannot be told apart at all (46b3), the saying at its sharpest.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">1·eng2.4.1</span><span class="ph understand">understand</span>What does a mark that stays set tell that a stop alone cannot, and why must it stay set after the failure has passed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="1eng25">
+  <h2 class="sthead"><span class="stno">1eng25</span>Moves to Watch Out For</h2>
+  <p data-pid="47bada">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{lamp dark} \Rightarrow \text{switched off}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a burnt-out bulb is dark too; list every state that gives the reading (1eng21)
+\text{needle at the bottom} \Rightarrow \text{empty}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a cut wire reads the bottom too; give empty a live zero (1eng22)
+\text{let a failed part send a signal}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a failed part may send nothing; make the missing signal the alarm (1eng22)
+\text{stopped safe, so the fault is known}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the safe side stops for a danger and a cut alike; a resting alarm announces the failure (1eng22)
+\text{break signals joined by } \land\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; an and stops only when every part has failed; join break signals with or (1eng23)
+\text{clear the flag at once on restart}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a flag cleared before it is read loses where the failure was (1eng24)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">1·eng2.5.1</span><span class="ph understand">understand</span>Which move above waits for a failed part to speak up, and what design makes its silence speak instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">1·eng2.6.1</span><span class="tagq">do</span>Choose a device whose failure would look like quiet. Name the states that share its quiet reading, and say how a resting alarm or a live zero would give failure a reading of its own.</div>
+  <div class="chq"><span class="chid">1·eng2.6.2</span><span class="tagq">make</span>Make up a machine whose many parts may each fail. Write with this rung’s marks a stop rule over all of them, and a flag for each part, and check the stop rule by a table.</div>
+  <div class="chq"><span class="chid">1·eng2.6.3</span><span class="tagq">converse</span>A machine stops whenever any of its parts fails. Decide whether that alone tells you which part failed, and give a reason.</div>
+  <div class="chq"><span class="chid">1·eng2.6.4</span><span class="tagq">edge</span>Say what a resting alarm tells you when the alarm itself, or the supply that keeps it quiet, fails.</div>
+  <div class="chq"><span class="chid">1·eng2.6.5</span><span class="tagq">open</span>“Error correction is trivial, failure detection is impossible.” Say whether you think any design can tell every failure from quiet, and what you would want to know first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r01eng.html">← 1·eng · when should a machine act, and what should it do when something fails?</a><a href="r01concl.html">1·∎ · techniques change and combine statements →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="f8a4b7">Telling a failure from a quiet part is <b>failure detection</b> or <b>fault detection</b>, and a fault that leaves a reading a sound part could give is a <b>silent</b>, <b>latent</b> or <b>dormant fault</b>; a window on a hidden state is a <b>sight glass</b> or <b>indicator</b>. A resting alarm is a <b>closed-circuit</b> or <b>supervised circuit</b> alarm, wired <b>normally closed</b>, the alarm side of <b>fail-safe</b> design; a signal kept up to show a part alive is a <b>heartbeat</b>, and a control that must be held is a <b>dead man’s switch</b> or <b>vigilance control</b>. A live zero is a <b>live zero</b>, as in a <b>current loop</b> whose lowest reading is above zero current; a wire that breaks at a wear mark is a <b>wear indicator</b>, and a guard wired into the power is an <b>interlocked guard</b>. A switch that closes round a dead station is a <b>bypass relay</b>. A stop motion is a <b>stop motion</b>: on a loom a <b>warp stop motion</b>, with <b>drop wires</b> on the threads, and a <b>weft stop motion</b> worked by a <b>weft fork</b>. The or of many alarms is an <b>OR</b> of break signals. A telltale is a <b>telltale</b>, <b>flag indicator</b> or <b>target</b>; a relay that keeps a brief break is a <b>latching relay</b>; marks that record unseen handling or cold are <b>tilt indicators</b>, <b>shock indicators</b> and <b>freeze indicators</b>. A flag that names the failed part does <b>fault isolation</b>. Watching for signs of life on a clock uses a <b>watchdog timer</b> or <b>failure detector</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="de693a">The worked cases come from a sweep of patent records sorted by why each change works; the year is the grant year as the sweep gives it, and inventors are not given in the sweep’s case lines. Windows on hidden states: permanent way of railways, track plates needing no fill, 1874; liquid indicator for refrigerating systems, 1952; visual electron flow indicator, 1953; fuse box, particularly for motor vehicles, 1977. Resting alarms: signalling by a passing train, 1874; signalling to a passing train, 1876; an electric call bell shunted round the sounder, 1880; sorting machine, 1946; sleep-preventing alarm for motor vehicle driver, 1962; electrode consumption indicator, 1965; high-frequency heating apparatus, 1967; electrical control system for pneumatic brakes, 1976; access unit for local area network, 1992. Stop motions: weaving machine or loom, with warp and weft stop motions, 1786; stopping power looms when the weft breaks, 1842; weft-stop mechanism for looms, 1871; stop mechanism for warping machines, 1880; stop-motion detector for looms, 1905; warp stop-motion for looms, 1915 and 1920; device for the warp stop motion, 1932; stop motion for warp knitting machines, 1950; tape stop detection mechanism for cassette tape recorders, 1980; automatic emergency activated railway brakes, 1982. Telltales: warp stop-motion for looms raising a flag where it tripped, 1901; closed circuit relay, 1922; tilt indicator for shipping container, 1982; slackless railcar connections with upward wear indicator, 1991; freeze indicator, 1993. The saying “error correction is trivial, failure detection is impossible” reached the Ladder from a mathematician friend of its author (not yet revisited). Its sharpest form: Michael Fischer, Nancy Lynch and Michael Paterson proved in 1985 that over links with no bound on delay, machines cannot be sure of agreeing if even one may stop, since a stopped machine cannot be told from a slow one; Tushar Chandra and Sam Toueg named failure detectors in 1996 (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<!--gwjs 1eng23--><script>
+(function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
+const N=6; const brk=Array(N).fill(false), flag=Array(N).fill(false); brk[2]=true; flag[2]=true; let mode='or';
+const nm=a=>a.map(i=>i+1).join(', ');
+const P=plane($('a32tv'),{x:[0,7],y:[0,5.4],grid:0,labels:false,aspect:0.55,draw:P=>{
+  P.line(0.2,4.4,6.8,4.4,'--muted',3); P.line(0.2,0.9,6.8,0.9,'--muted',3);
+  for(let i=0;i<N;i++){ const x=0.75+i*1.1;
+    if(brk[i]){ P.line(x,4.4,x,3.0,'--ember',2.4); P.line(x,2.3,x,0.9,'--ember',2.4); P.poly([[x-0.18,1.25],[x+0.18,1.25],[x+0.18,1.6],[x-0.18,1.6]],'--ember','--ember',1.5); }
+    else { P.line(x,4.4,x,0.9,'--teal',2.4); P.poly([[x-0.18,2.6],[x+0.18,2.6],[x+0.18,2.95],[x-0.18,2.95]],'--teal','--teal',1.5); }
+    if(flag[i]){ P.line(x,4.45,x,5.25,'--ink',1.4); P.poly([[x,5.25],[x+0.42,5.05],[x,4.85]],'--gold','--gold',1.5); }
+    P.text(String(i+1),x,0.35,'--muted','center',12); }
+  const nb=brk.filter(b=>b).length, stop=mode==='or'?nb>0:nb===N;
+  [...$('a32tc').children].forEach((z,i)=>z.classList.toggle('on',brk[i])); [...$('a32tj').children].forEach(z=>z.classList.toggle('on',z.dataset.m===mode));
+  const B=[...Array(N).keys()].filter(i=>brk[i]), F=[...Array(N).keys()].filter(i=>flag[i]);
+  let s;
+  if(!nb) s='All '+N+' threads are whole: every feeler is held up, so the loom runs.';
+  else if(stop) s=(nb===1?'Thread '+nm(B)+' is broken':'Threads '+nm(B)+' are broken')+(mode==='or'?': its feeler fell, and with or one break is enough, so the loom stops.':': with and, the loom stops only now that all '+N+' have broken.');
+  else s=(nb===1?'Thread '+nm(B)+' is broken':'Threads '+nm(B)+' are broken')+', but with and the loom stops only when all '+N+' have broken: it runs on and spoils the cloth.';
+  if(F.length) s+=' Flag'+(F.length>1?'s':'')+' up at thread'+(F.length>1?'s ':' ')+nm(F)+(F.some(i=>!brk[i])?': the flag stays up after the mend, so it still tells where the break was.':': the stop says a thread broke, the flag says which.');
+  $('a32td').textContent=s; }});
+for(let i=0;i<N;i++){ const b=document.createElement('button'); b.textContent='thread '+(i+1); b.onclick=()=>{ brk[i]=!brk[i]; if(brk[i]) flag[i]=true; P.redraw(); }; $('a32tc').appendChild(b); }
+[['or','join with or'],['and','join with and']].forEach(([m,t])=>{ const b=document.createElement('button'); b.textContent=t; b.dataset.m=m; b.onclick=()=>{ mode=m; P.redraw(); }; $('a32tj').appendChild(b); });
+{ const b=document.createElement('button'); b.textContent='reset flags'; b.onclick=()=>{ for(let i=0;i<N;i++) flag[i]=brk[i]; P.redraw(); }; $('a32tj').appendChild(b); }
+P.redraw();
+})();
+</script><!--/gwjs 1eng23-->
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

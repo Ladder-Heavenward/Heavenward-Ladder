@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4·eng10 · How Many Copies Does It Take to Blame One?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r04eng9.html">← 4·eng9 how can one cord allow only k of n?</a><a href="r04concl.html">next: 4·∎ counting is an object, so induction works →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">4·eng10 · engineering</span></div>
+  <h1>How Many Copies Does It Take to Blame One?</h1>
+  <p data-pid="15d44e">How many copies does it take to blame one? A gauge sticks and goes on showing yesterday’s level; one of a locomotive’s driven wheels starts to slip; a printer’s paper slides while the machine counts on. Each failure leaves a reading a sound part could give, so nothing in the reading itself gives it away. For more than a hundred years inventors met this with one move: set the part beside another that should say the same, a copy or what was meant, and let a difference speak. This page teaches the move once, with real machines from the patent records oldest first, and reads them with 4k5’s piles, 4k6’s stages, 4h5’s at most, 4h9’s adding keeps order and 4f10’s taking away. It goes on from <a href="r01eng2.html">1·eng2</a>, which gave a dead part a reading of its own, and from <a href="r04eng5.html">4·eng5</a>, which caught slips in a message.</p>
+  <p class="gesture" data-pid="a86aea">Ask what the failed part would read, and whether a sound part could read the same. If so, find what else should agree with it: a second copy, a third, or what the part was told to do. Count the cases a disagreement leaves open. Two copies show a fault; it takes a third, or a model, to say which.</p>
+</header>
+
+<section class="class step" data-step="4eng101">
+  <h2 class="sthead"><span class="stno">4eng101</span>One Copy Cannot Blame Itself</h2>
+  <p data-pid="1e51b9">Sarah’s water tank has one level gauge. This morning it reads half full, as it did yesterday and the day before. Either the level has held, or the float has stuck. The reading is one a sound gauge gives every day. A well-surveying device of 1939 met the same trouble: a hole’s slant is read by an instrument far down the hole, which may be faulty, and nobody can look at it.</p>
+  <p data-pid="6a6373">From here on, a <i>plausible failure</i> is a failure that leaves a reading a sound part could give. <a href="r01eng2.html">1·eng2</a>’s resting alarms catch a part that goes dead, since dead has a reading of its own. A plausible failure is not quiet; it is wrong, and wrong looks like right.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one gauge">
+\text{states}: \text{sound, stuck} @@ 2 states
+\text{readings}: \text{half full} @@ 1 reading
+\htmlClass{new}{2 \text{ states, } 1 \text{ reading}} @@ no rule can split them
+  </pre>
+  <p data-pid="01c3cd">A check part does not help. <a href="r04eng5.html">4·eng5</a>’s parity place catches a slip in how a reading is sent; a stuck gauge sends its wrong reading faithfully, check part and all, since the check is worked out from the same wrong value.</p>
+  <p data-pid="e72d35">One-copy technique: <b>a single part that fails to a reading a sound part could give cannot be caught from that reading alone, and no check part made from the reading helps; to catch it there must be something else that should agree: a second copy, or what the reading was meant to be.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng10.1.1</span><span class="ph understand">understand</span>Why can a part that fails to a believable reading not be caught from its own reading, even with a check part sent beside it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4eng102">
+  <h2 class="sthead"><span class="stno">4eng102</span>Two That Disagree</h2>
+  <p data-pid="541cba">Sarah fits a second gauge of her own design, on its own float. While they agree, she trusts them; when they differ, something is wrong. The patent records are full of pairs. An automatic fire-alarm system of 1886 ran two matched paths against each other and acted only when they disagreed. The well-surveying device of 1939 carried a second, independent plumb indicator, so each reading checked the other. A wheel slip relay of 1950 wired a locomotive’s driven wheels as balanced halves of one sensing coil, and plural motor drive wheel slip detection of 1955 bridged two matched motor circuits, so any imbalance tripped. A fail-safe device for a heating apparatus of 1984 used several switches and checked that they agreed, and an automated guided vehicle system of 1985 compared two independent sets of sensors.</p>
+  <p data-pid="0abd60">From here on, two copies are <i>independent</i> when no single cause can make both fail the same way. Count the cases for two gauges, each sound or failed. If at most one fails at a time, the case of both failed is left out.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two gauges, at most one failed">
+2 \cdot 2 = 4 \text{ cases} @@ stages multiply (4k6)
+4 - 1 = 3 @@ both failed left out (4f10)
+\text{agree}: 1 \text{ case, both sound} @@ 
+\htmlClass{new}{\text{differ}: 2 \text{ cases}} @@ which one? not shown
+  </pre>
+  <p data-pid="fa828b">A difference shows that one has failed, and leaves two cases open: the first gauge or the second. Nothing in the pair says which. So a pair must either go to its safe side, as the 1984 heater stops the heat (<a href="r01eng.html">1·eng</a>), or call on something more. A self-checking parity checker of 1974 split itself into two halves whose answers must always differ, so a fault in the checker itself broke the pattern. A telephone exchange of 1980 ran two controllers side by side, each storing the other’s state, and compared them after a fault, so the stored states pointed to the faulty side.</p>
+  <p data-pid="391787">Two-copy technique: <b>run two independent copies and compare them: agreement passes, a difference shows that one has failed but not which, so the machine must go to its safe side or call on more to place the fault; two copies that one cause can fail the same way still agree, so the copies must be independent.</b></p>
+  <!--gfig 4eng102--><div class="gfigs" data-gfig="4eng102" data-story="[[&quot;Sarah’s two gauges, each sound or failed: 2 · 2 = 4 cases, one square for each.&quot;, []], [&quot;At most one fails at a time, so the case of both failed is left out: 4 − 1 = 3 cases.&quot;, [&quot;~left out&quot;]], [&quot;Agree is 1 case: both sound. While they agree, she trusts them.&quot;, [&quot;teal&quot;, &quot;~agree&quot;]], [&quot;Differ is 2 cases: gauge 1 failed, or gauge 2 failed. The difference shows a fault but not which one, so the pair must go to its safe side or call on more.&quot;, [&quot;gold&quot;, &quot;~which one&quot;]]]"><svg class="gfig" viewBox="0 0 400 250" style="width:100%;max-width:440px;display:block;margin:12px auto;background:var(--card);border:1px solid var(--grid);border-radius:6px" role="img" aria-label="a two by two grid of cases for Sarah’s two gauges, each sound or failed: 2 times 2 is 4 cases. Both sound: teal, the gauges agree. Gauge 1 failed or gauge 2 failed: gold, the gauges differ. Both failed: crossed out and left out, since at most one fails, so 4 minus 1 is 3 cases remain. Agreement is 1 case; a difference is 2 cases, and nothing says which gauge failed"><text x="205.0" y="40.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">gauge 2 sound</text><text x="315.0" y="40.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">gauge 2 failed</text><text x="142.0" y="85.0" text-anchor="end" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">gauge 1 sound</text><text x="142.0" y="147.0" text-anchor="end" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">gauge 1 failed</text><rect x="153.0" y="53.0" width="104.0" height="56.0" style="fill:var(--teal);fill-opacity:0.3;stroke:var(--teal);stroke-width:1"/><text x="205.0" y="85.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--teal)">agree</text><rect x="263.0" y="53.0" width="104.0" height="56.0" style="fill:var(--gold);fill-opacity:0.3;stroke:var(--gold);stroke-width:1"/><text x="315.0" y="85.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--gold)">differ</text><rect x="153.0" y="115.0" width="104.0" height="56.0" style="fill:var(--gold);fill-opacity:0.3;stroke:var(--gold);stroke-width:1"/><text x="205.0" y="147.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--gold)">differ</text><rect x="263.0" y="115.0" width="104.0" height="56.0" style="fill:var(--muted);fill-opacity:0.12;stroke:var(--muted);stroke-width:1"/><text x="315.0" y="141.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">both failed</text><text x="315.0" y="157.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--muted)">left out</text><polyline points="268.0,120.0 362.0,166.0" style="fill:none;stroke:var(--ember);stroke-width:1.6"/><text x="200.0" y="196.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">2 · 2 = 4 cases; at most one failed: 4 − 1 = 3</text><text x="200.0" y="216.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">agree: 1 case. differ: 2 cases, which one?</text><text x="200.0" y="242" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">Sarah’s two gauges, each sound or failed</text></svg></div><!--/gfig 4eng102-->
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng10.2.1</span><span class="ph understand">understand</span>What does a difference between two copies show, what does it leave open, and why must the copies be independent?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4eng103">
+  <h2 class="sthead"><span class="stno">4eng103</span>Three, and the Odd One Out</h2>
+  <p data-pid="1bd491">Sarah fits a third gauge. Now if one fails, the other two still agree with each other and not with it. From here on, the <i>odd one out</i> is the copy that differs when all the rest agree. Protective arrangements for electrical circuits of 1961 compared each of many equal parts with the rest, so the odd one signalled itself. A train defect detecting system of 1985 set each axle’s reading beside its neighbours’, so only a hot one stood out.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three gauges, at most one failed">
+1 + 3 = 4 \text{ cases} @@ piles add (4k5)
+\text{all agree}: 1 \text{ case} @@ all sound
+\htmlClass{new}{\text{one differs}: 3 \text{ cases}} @@ each names its culprit
+  </pre>
+  <p data-pid="d5c897"><a href="r04comp.html">4·comp</a> outvotes one wrong copy of three, and 4·eng5 points to it; there the vote only mends the answer. Here the move goes further: the outvoted copy is named failed and switched out, and a spare takes its place. A fault tolerant system of 1991 ranked its copies by how often each had been wrong and took the best ranked one that passed its own check and agreed with another. A voter of 1992 for redundant bit-cells also reported every disagreement, so a failed cell was known before failures added up. The spare can be kept ready: a store charged all the time that takes over when outside power drops, 1895; an automatic transfer control valve, 1964; a traffic light bulb with a second filament, 1976; a laser lamp changed for a spare, 1981; a semiconductor device with spare memory cells, the bad cell’s place rerouted to a spare, 1985; a spare path fed in parallel, and a spare copy of a stored word, 1988; and a vehicle lamp exchanged automatically, 1992.</p>
+  <p data-pid="7d3873">How many failures can n copies name? The failed copies might even agree on one wrong value, so the sound ones must outnumber them. Two of three is a k of n rule, the move of <a href="r04eng9.html">4·eng9</a>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: f failed among n copies">
+\text{sound} = n - f @@ 
+\text{blame needs } f \lt n - f @@ sound outnumber
+3 \text{ copies}: f = 1 @@ 1 is fewer than 2
+5 \text{ copies}: f = 2 @@ 2 is fewer than 3
+\htmlClass{new}{n = f + f + 1 \text{ at least}} @@ adding keeps order (4h9)
+  </pre>
+  <p data-pid="6b6155">Odd-one technique: <b>with three or more independent copies, the copies that agree name the odd one out as failed; switch it out and bring in a spare, and report every disagreement, so failures do not pile up unseen; to name f failed copies the sound ones must outnumber them, so at least f + f + 1 copies are needed.</b></p>
+  <!--gfig 4eng103--><div class="gfigs" data-gfig="4eng103" data-story="[[&quot;Sarah’s three gauges, one row for each case with at most one failed.&quot;, []], [&quot;All sound: all three read the same, and all agree. That is 1 case.&quot;, [&quot;~all agree&quot;]], [&quot;One failed: the other two still agree with each other and not with it. That is 3 cases, one for each gauge.&quot;, [&quot;ember&quot;]], [&quot;In each of those 3 cases the two that agree name the odd one out as failed: 1 + 3 = 4 cases, and every difference names its culprit.&quot;, [&quot;~names gauge&quot;, &quot;~each odd one&quot;]]]"><svg class="gfig" viewBox="0 0 400 250" style="width:100%;max-width:440px;display:block;margin:12px auto;background:var(--card);border:1px solid var(--grid);border-radius:6px" role="img" aria-label="the cases for Sarah’s three gauges with at most one failed, one row each. All sound: three teal boxes reading 5, all agree. Gauge 1 failed: it reads 8 in ember while the other two read 5, so the two that agree name gauge 1. Likewise gauge 2 failed names gauge 2, and gauge 3 failed names gauge 3. 1 plus 3 is 4 cases, and in every case with a difference the odd one out is named. The readings are made up"><text x="160.0" y="30.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">gauge 1</text><text x="205.0" y="30.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">gauge 2</text><text x="250.0" y="30.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">gauge 3</text><text x="110.0" y="62.0" text-anchor="end" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">all sound</text><rect x="144.0" y="45.0" width="32.0" height="26.0" style="fill:var(--teal);fill-opacity:0.3;stroke:var(--teal);stroke-width:1"/><text x="160.0" y="63.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--teal)">5</text><rect x="189.0" y="45.0" width="32.0" height="26.0" style="fill:var(--teal);fill-opacity:0.3;stroke:var(--teal);stroke-width:1"/><text x="205.0" y="63.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--teal)">5</text><rect x="234.0" y="45.0" width="32.0" height="26.0" style="fill:var(--teal);fill-opacity:0.3;stroke:var(--teal);stroke-width:1"/><text x="250.0" y="63.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--teal)">5</text><text x="282.0" y="62.0" text-anchor="start" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--teal)">all agree</text><text x="110.0" y="98.0" text-anchor="end" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">1 failed</text><rect x="144.0" y="81.0" width="32.0" height="26.0" style="fill:var(--ember);fill-opacity:0.3;stroke:var(--ember);stroke-width:1"/><text x="160.0" y="99.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ember)">8</text><rect x="189.0" y="81.0" width="32.0" height="26.0" style="fill:var(--teal);fill-opacity:0.3;stroke:var(--teal);stroke-width:1"/><text x="205.0" y="99.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--teal)">5</text><rect x="234.0" y="81.0" width="32.0" height="26.0" style="fill:var(--teal);fill-opacity:0.3;stroke:var(--teal);stroke-width:1"/><text x="250.0" y="99.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--teal)">5</text><text x="282.0" y="98.0" text-anchor="start" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ember)">names gauge 1</text><text x="110.0" y="134.0" text-anchor="end" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">2 failed</text><rect x="144.0" y="117.0" width="32.0" height="26.0" style="fill:var(--teal);fill-opacity:0.3;stroke:var(--teal);stroke-width:1"/><text x="160.0" y="135.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--teal)">5</text><rect x="189.0" y="117.0" width="32.0" height="26.0" style="fill:var(--ember);fill-opacity:0.3;stroke:var(--ember);stroke-width:1"/><text x="205.0" y="135.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ember)">8</text><rect x="234.0" y="117.0" width="32.0" height="26.0" style="fill:var(--teal);fill-opacity:0.3;stroke:var(--teal);stroke-width:1"/><text x="250.0" y="135.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--teal)">5</text><text x="282.0" y="134.0" text-anchor="start" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ember)">names gauge 2</text><text x="110.0" y="170.0" text-anchor="end" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">3 failed</text><rect x="144.0" y="153.0" width="32.0" height="26.0" style="fill:var(--teal);fill-opacity:0.3;stroke:var(--teal);stroke-width:1"/><text x="160.0" y="171.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--teal)">5</text><rect x="189.0" y="153.0" width="32.0" height="26.0" style="fill:var(--teal);fill-opacity:0.3;stroke:var(--teal);stroke-width:1"/><text x="205.0" y="171.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--teal)">5</text><rect x="234.0" y="153.0" width="32.0" height="26.0" style="fill:var(--ember);fill-opacity:0.3;stroke:var(--ember);stroke-width:1"/><text x="250.0" y="171.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ember)">8</text><text x="282.0" y="170.0" text-anchor="start" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ember)">names gauge 3</text><text x="200.0" y="208.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">1 + 3 = 4 cases: each odd one is named</text><text x="200.0" y="242" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">made-up readings: level 5 marks; a failed gauge reads 8</text></svg></div><!--/gfig 4eng103-->
+  <!--gwid 4eng103--><section class="pic gwid">
+    <div class="eyebrow">The picture · fail a gauge, see who gets blamed</div>
+    <div class="panels">
+    <div class="panel"><div class="chips" id="a32gn"></div><div class="chips" id="a32gb"></div><canvas id="a32gv"></canvas><div class="kn"><span class="m">failed reads</span><input type="range" id="a32gw" min="0" max="10" step="1" value="8"><output id="a32gwo"></output></div><div class="cap">Sarah’s tank stands at 5 marks of 10 (made up). Each column is one gauge and its reading. Teal: gauges that agree and are passed. Gold: a difference that cannot be placed. Ember: the gauge the others blame. The dashed line is the true level, which no gauge is told.</div><div class="verdict" id="a32gd"></div></div>
+  </div>
+  </section><!--/gwid 4eng103-->
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng10.3.1</span><span class="ph understand">understand</span>How do three copies name a failed one where two cannot, and why must the sound copies outnumber the failed ones?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4eng104">
+  <h2 class="sthead"><span class="stno">4eng104</span>Compare With What Was Meant</h2>
+  <p data-pid="545dc6">Mike’s printer moves its paper a step at a time on command. If the paper slips, the machine counts on as if it had moved. A device for monitoring paper in typewriters of 1985 let the paper itself turn a sensor, and counted the sensor’s pulses against the commanded steps. Earlier, telegraphy of 1920 had the far end send every impulse straight back, and 4·eng5 sets what came back beside what went out.</p>
+  <p data-pid="b2f369">From here on, a <i>model</i> is what a reading was meant to be, worked out from the command or from other readings. Comparing with it does the work of a second copy.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s printer">
+\text{commanded}: 12 \text{ steps} @@ 
+\text{counted}: 9 \text{ pulses} @@ 
+\htmlClass{new}{12 - 9 = 3 \text{ slipped}} @@ taking away (4f10)
+  </pre>
+  <p data-pid="5cf104">The model can be the part’s siblings. Wheel slide protection for an electric locomotive of 1957 had every axle make its own signal and compared them, with no outside reference, since a train’s wheels should all turn at one speed. A control system for an automatic transmission of 1989 cross-checked one sensor against an estimate worked out from other readings, and fell back on a safe rule when they disagreed. A throttle check of 1990 compared the two ends of one control link.</p>
+  <p data-pid="45f4f8">A model is one more voice, so it counts like a copy: the sensor and the command together are two, and a difference does not say whether the paper slipped or the sensor failed. A second sensor makes three.</p>
+  <p data-pid="54e87d">Meant-and-done technique: <b>compare what a machine did with what it was told, or with what its other readings say it should have done; the model stands in for a copy, so a difference shows a fault and, like two copies, needs one more voice to place it.</b> <a href="r39comp20.html">39·comp20</a> tests a chip by comparing its answers with the answers it was meant to give.</p>
+  <p data-pid="145a07">Where it climbs: here one trusted voter counts the votes. When the copies must agree among themselves with no trusted voter, and a failed one may tell different copies different things, more than two thirds of them must be sound, and rung 46 carries it (46h). How fast a difference must be noticed is 13·eng4, and failures that hide until a copy is needed are 30·eng6.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng10.4.1</span><span class="ph understand">understand</span>How can what a machine was told to do stand in for a second copy, and what does a difference with it still leave open?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4eng105">
+  <h2 class="sthead"><span class="stno">4eng105</span>Moves to Watch Out For</h2>
+  <p data-pid="10d606">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{steady reading, so all is well}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a stuck part reads steadily; set it beside something that should agree (4eng101)
+\text{add a check part to the reading}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the check is made from the same wrong value and passes (4eng101)
+\text{two differ: trust the first}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a difference does not say which failed; go to the safe side or add a voice (4eng102)
+\text{two copies on one supply}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; one cause can fail both the same way, and they still agree (4eng102)
+\text{outvote and say nothing}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; unreported failures pile up until the sound copies no longer outnumber them (4eng103)
+\text{three copies name two failed}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; two failed copies outnumber one sound one; two need five copies (4eng103)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng10.5.1</span><span class="ph understand">understand</span>Which move above trusts agreement that one cause could produce, and what must be true of copies before their votes mean anything?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">4·eng10.6.1</span><span class="tagq">do</span>Find a machine around you that keeps two or more copies of one part, or checks what it did against what it was told, and say whether it can show a fault, place it, or both.</div>
+  <div class="chq"><span class="chid">4·eng10.6.2</span><span class="tagq">make</span>Design a set of copies, with spares, that can name a chosen number of failed copies, and count the cases a disagreement leaves open.</div>
+  <div class="chq"><span class="chid">4·eng10.6.3</span><span class="tagq">converse</span>All the copies of a part agree. Decide whether that shows every copy is sound, and give a reason.</div>
+  <div class="chq"><span class="chid">4·eng10.6.4</span><span class="tagq">edge</span>Say what happens to a vote when exactly half the copies have failed, and when a single cause fails every copy at once.</div>
+  <div class="chq"><span class="chid">4·eng10.6.5</span><span class="tagq">open</span>Choose a part whose failure would cost a great deal, and say whether you would guard it with more copies, with a model of what it should do, or with both, and what you would want to know first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r04eng9.html">← 4·eng9 · how can one cord allow only k of n?</a><a href="r04concl.html">4·∎ · counting is an object, so induction works →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="1ad526">Keeping more copies than one is <b>redundancy</b>; a pair compared is <b>dual modular redundancy</b>, three with a vote <b>triple modular redundancy</b>, and n copies <b>N-modular redundancy</b>, the voting part a <b>voter</b> doing <b>majority voting</b>. Placing the failed part is <b>fault isolation</b>, and finding and placing together <b>fault detection and isolation</b>. Independent copies guard against <b>common-cause</b> or <b>common-mode failure</b>. A checker whose own faults show is a <b>self-checking checker</b>, often a <b>two-rail checker</b>. Switching to a spare is <b>failover</b>; a spare kept running is a <b>hot standby</b>, one kept idle a <b>cold standby</b>; a store that takes over from outside power is an <b>uninterruptible power supply</b>, and a valve or switch that changes source an <b>automatic transfer switch</b>. Spare memory cells are <b>memory redundancy</b> with <b>row and column repair</b>; a second filament is a <b>dual-filament</b> lamp. Comparing with what was meant is <b>analytical redundancy</b> or <b>model-based fault detection</b>, the difference a <b>residual</b>; sending every pulse back is <b>loopback</b>; counting a motor’s real steps against commanded ones catches <b>lost steps</b>, and comparing wheel speeds is <b>wheel slip</b> and <b>wheel slide protection</b>. A copy that fails by telling different copies different things is a <b>Byzantine fault</b>, and agreement despite such copies is <b>Byzantine fault tolerance</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="1d541f">The worked cases come from a sweep of patent records sorted by why each change works; the year is the grant year as the sweep gives it, and inventors are not given in the sweep’s case lines. Pairs: automatic fire-alarm system, 1886; well surveying device, 1939; wheel slip relay and wiring, 1950; plural motor drive wheel slip detection, 1955; self-checking parity checker for two or more independent parity coded data paths, 1974; a circuit arrangement for an indirectly controlled telephone exchange, 1980; fail-safe device for use in a heating apparatus, 1984; automated guided vehicle system, 1985. The odd one out and spares: apparatus for automatically maintaining current upon moving vehicles, 1895; protective arrangements for electrical circuits and apparatus, 1961; automatic transfer control valve, 1964; two filament electric bulb traffic light, 1976; laser apparatus with lamp change means, 1981; semiconductor device with spare memory cells, 1985; train defect detecting and enunciating system, 1985; channel-system exchange system for digital data radio-communication, bipolar-transistor type semiconductor memory device with redundancy, and error processing method and apparatus for information processing system, 1988; fault tolerant system employing majority voting, 1991; vehicle lighting device with light source automatically exchangeable, and apparatus and method for providing notification of bit-cell failure, 1992. Comparing with what was meant: telegraphy, the far end echoing every impulse, 1920; wheel slide protection system for electric locomotive, 1957; device for monitoring paper in typewriters and similar machines, 1985; electronic control system for automatic vehicle transmission, 1989; a system for detecting abnormality of an engine throttle, 1990. John von Neumann worked out in 1956 how majority voting builds reliable machines from unreliable parts. Leslie Lamport, Robert Shostak and Marshall Pease showed in 1982 that copies agreeing among themselves, when a failed one may lie, need more than two thirds sound.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<!--gwjs 4eng103--><script>
+(function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
+let n=3, bad='1'; const T=5;
+const BAD={none:[],'1':[0],'2':[1],'3':[2],'1 and 2 alike':[0,1]};
+const P=plane($('a32gv'),{x:[0,4.1],y:[-1.4,11.6],grid:0,labels:false,aspect:0.6,draw:P=>{ const w=+$('a32gw').value; $('a32gwo').textContent=w;
+  const B=BAD[bad].filter(i=>i<n), R=[...Array(n).keys()].map(i=>B.includes(i)?w:T);
+  const cnt={}; R.forEach(r=>cnt[r]=(cnt[r]||0)+1); const vals=Object.keys(cnt).map(Number);
+  let colr=R.map(()=>'--teal'), s;
+  const named=B.length?' (gauge'+(B.length>1?'s ':' ')+B.map(i=>i+1).join(' and ')+' failed'+(w===T?', but read'+(B.length>1?'':'s')+' the true level just now':'')+')':'';
+  if(n===1) { colr=['--gold']; s='One gauge reads '+R[0]+'. A sound gauge could read that too: 2 states, 1 reading, so nothing can blame it'+named+'.'; }
+  else if(vals.length===1) { s='All '+n+' read '+R[0]+' and agree, so all are passed.'+(B.length&&w!==T?' But they are all wrong: one cause failed them alike, so they were not independent.':B.length?' Gauge'+(B.length>1?'s ':' ')+B.map(i=>i+1).join(' and ')+' failed but read the true level just now; no copy can see it yet.':''); }
+  else if(n===2) { colr=['--gold','--gold']; s='Gauge 1 reads '+R[0]+', gauge 2 reads '+R[1]+': they differ, so one has failed, but 2 cases are open, gauge 1 or gauge 2. Go to the safe side, or fit a third.'; }
+  else { const maj=vals.find(v=>cnt[v]===2), odd=R.findIndex(r=>r!==maj); colr=R.map((r,i)=>i===odd?'--ember':'--teal');
+    s='Two gauges agree on '+maj+'; gauge '+(odd+1)+' reads '+R[odd]+', the odd one out, so it is named failed and switched out.';
+    if(!B.includes(odd)) s+=' But gauge '+(odd+1)+' is the sound one! 2 failed alike are not fewer than 1 sound (f < n − f fails): to name 2 failed, 2 + 2 + 1 = 5 copies are needed.';
+    else s+=' Right: 1 failed is fewer than 2 sound.'; }
+  P.line(0,T,4.1,T,'--muted',1.2,[5,4]); P.text('true 5',4.08,T+0.35,'--muted','right',11);
+  for(let i=0;i<n;i++){ const x=0.35+i*1.15, r=R[i];
+    P.poly([[x,0],[x+0.6,0],[x+0.6,10],[x,10]],'--ink',null,1.4);
+    P.ctx.globalAlpha=0.45; if(r>0) P.poly([[x,0],[x+0.6,0],[x+0.6,r],[x,r]],null,colr[i]); P.ctx.globalAlpha=1;
+    P.line(x,r,x+0.6,r,colr[i],3);
+    P.text(String(r),x+0.3,10.5,'--ink','center',13); P.text('gauge '+(i+1),x+0.3,-1,'--muted','center',12); }
+  [...$('a32gn').children].forEach(z=>z.classList.toggle('on',+z.dataset.n===n)); [...$('a32gb').children].forEach(z=>z.classList.toggle('on',z.dataset.b===bad));
+  $('a32gd').textContent=s; }});
+[1,2,3].forEach(k=>{ const b=document.createElement('button'); b.textContent=k+(k>1?' gauges':' gauge'); b.dataset.n=k; b.onclick=()=>{ n=k; P.redraw(); }; $('a32gn').appendChild(b); });
+Object.keys(BAD).forEach(k=>{ const b=document.createElement('button'); b.textContent=k==='none'?'none failed':k==='1 and 2 alike'?'1 and 2 fail alike':'gauge '+k+' failed'; b.dataset.b=k; b.onclick=()=>{ bad=k; P.redraw(); }; $('a32gb').appendChild(b); });
+$('a32gw').oninput=()=>P.redraw(); P.redraw();
+})();
+</script><!--/gwjs 4eng103-->
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

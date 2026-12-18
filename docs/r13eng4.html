@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13·eng4 · How Fast Must a Failure Be Noticed?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r13eng3.html">← 13·eng3 how can a load work its own control?</a><a href="r13concl.html">next: 13·∎ conclusion →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">13·eng4 · engineering</span></div>
+  <h1>How Fast Must a Failure Be Noticed?</h1>
+  <p data-pid="d113fc">How fast must a failure be noticed? A far station that has broken and one that has nothing to say both send nothing. A watcher cannot tell them apart by waiting once, so the design makes a working part send a steady sign of life, and the watcher counts silence as death after a set time. Sorted by why each change works, patents from the 1870s to the 1990s show the moves again and again: demand a sign of life, choose how long silence may last, read a slow failure by its rate, and weigh a false alarm against a late one. This page teaches the moves with real patented cases as worked examples, using 5j’s ratios, 13a’s slope and 13n’s units of a rate.</p>
+  <p class="gesture" data-pid="637f53">Ask what sign a working part gives, and whether a dead part or a stray source could give it too. Ask how long the longest normal gap between signs is, and how fast harm grows once the part has failed. Then ask whether the failure is sudden or slow, and whether its rate says more than its level.</p>
+</header>
+
+<section class="class step" data-step="13eng41">
+  <h2 class="sthead"><span class="stno">13eng41</span>Demand a Sign of Life</h2>
+  <p data-pid="4b1c62">On a telegraph line, a broken line and an idle one are equally silent. A <i>Carrier-telegraph alarm system</i> of 1929 sent a constant signal that should always be there, so its loss meant a fault, not a pause. From here on, a <i>sign of life</i> is a signal that a working part gives all the time, so that its absence is news.</p>
+  <p data-pid="24c418">A sign of life must be one that a dead part, or a stray source, cannot give. A <i>Railway electric track-circuit system</i> of 1920 made its source chop its own current with a reed, so only a pulsing current cleared the signal: a steady current leaking in from elsewhere could not. A <i>Highway crossing signal system</i> of 1937 let a slow relay watch the flashing relay, so if the flashing stopped the lights changed rather than going dark. An <i>Electromagnetic safety device having a non-rotatable armature</i> of 1966 held a fuel valve open by a magnet powered from the flame’s own heat: no flame, no hold.</p>
+  <p data-pid="8a8ea4">A machine run by a program can fail by stalling, still powered and saying nothing. A <i>Microprocessor watch-dog monitor for electronic trip units</i> of 1993 let each sign of life from the program drain a slowly filling store, and acted when the store filled: silence itself set off the alarm. Joy’s controller checks in every 10 ms; her store fills in 50 ms if nothing drains it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s watchdog">
+\tfrac{50 \text{ ms}}{10 \text{ ms}} = 5 @@ check-ins the store can wait
+\htmlClass{new}{5 \text{ missed in a row: act}} @@ one missed is not enough
+  </pre>
+  <p data-pid="a536df">Sign-of-life technique: <b>do not wait for a failed part to report its failure, since it may be unable to; make the working part send a sign of life that a dead part or a stray source cannot fake, and let the absence of that sign, past a set time, be the alarm.</b> Silence made to mean something is the move of <a href="r01eng2.html">1·eng2</a>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·eng4.1.1</span><span class="ph understand">understand</span>Why must a sign of life be one that a dead part or a stray source cannot give, and why is waiting for a failed part to report its own failure not enough?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13eng42">
+  <h2 class="sthead"><span class="stno">13eng42</span>The Window for Silence</h2>
+  <p data-pid="69baa3">The watcher must choose how long silence may last. Too short, and an ordinary late sign is taken for a death. Too long, and harm grows while nobody acts. From here on, the <i>window</i> is the time of silence after which the watcher acts.</p>
+  <p data-pid="d1b221">A <i>Glandless pump motor with no-air detector</i> of 1989 met a pump whose motor is cooled by the water it moves: run dry, it heats. Claire’s pump reports “water present” every 2 s, and the reading can lag by up to 3 s more, so the longest normal gap is 5 s. Dry, the motor warms by 3 degrees each second, and it may warm by 60 before harm.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s pump">
+\text{longest normal gap} = 5 \text{ s} @@ the window must be longer
+\tfrac{60 \text{ deg}}{3 \text{ deg/s}} = 20 \text{ s} @@ deg over deg/s is s (13n)
+\htmlClass{new}{5 \text{ s} < w < 20 \text{ s}} @@ the window lies between
+  </pre>
+  <p data-pid="ee33b1">Harm grows at a rate, so harm done is the rate times the time unseen. A <i>Fuel supply system</i> of 1964 gave a burner a timed trial when it started: unless the flame was proved within the trial, the fuel was shut off, so unburned fuel could build up for only that long. A <i>Traffic signal control system</i> of 1975 let each local unit run its own timer beside the central one, and take over when the centre had been silent too long.</p>
+  <p data-pid="87ce7e">Window technique: <b>set the time of silence after which a part counts as failed longer than the longest normal gap between its signs, and shorter than the time for harm to grow to its limit, which is the harm allowed divided by the rate at which harm grows; if no such window exists, the sign must come more often or the harm must grow more slowly.</b></p>
+  <!--gfig 13eng42--><div class="gfigs" data-gfig="13eng42" data-story="[[&quot;Claire’s pump is cooled by the water it moves, so run dry it heats. The watcher must choose how long silence may last before it acts.&quot;, []], [&quot;The pump reports every 2 s and a report can lag up to 3 s more, so a working pump may be silent for 5 s. A shorter window would cry wolf.&quot;, [&quot;gold&quot;, &quot;~longest normal&quot;]], [&quot;Dry, the motor warms 3 degrees each second, and harm comes at 60 degrees. Harm allowed over the rate: 60 ÷ 3 = 20 s, degrees over degrees a second is seconds.&quot;, [&quot;ember&quot;, &quot;~harm limit&quot;, &quot;~60 ÷ 3&quot;]], [&quot;The window lies between: 5 s &amp;lt; w &amp;lt; 20 s. If the gap were ever longer than the time for harm, no window would do, and signs must come more often.&quot;, [&quot;teal&quot;, &quot;~the window&quot;]]]"><svg class="gfig" viewBox="0 0 420 262" style="width:100%;max-width:440px;display:block;margin:12px auto;background:var(--card);border:1px solid var(--grid);border-radius:6px" role="img" aria-label="a graph of the motor’s warming against seconds of silence since Claire’s pump last reported water. An ember line climbs 3 degrees each second and meets the harm limit of 60 degrees, a dashed ember line, at 20 seconds. A gold dashed line stands at 5 seconds, the longest normal gap between signs. The teal band between 5 and 20 seconds is the window: the time of silence after which to act must lie inside it."><line x1="44" x2="400" y1="206.0" y2="206.0" style="stroke:var(--ink);stroke-width:1"/><line x1="44.0" x2="44.0" y1="206.0" y2="210.0" style="stroke:var(--ink);stroke-width:1"/><text x="44.0" y="221.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">0</text><line x1="115.2" x2="115.2" y1="206.0" y2="210.0" style="stroke:var(--ink);stroke-width:1"/><text x="115.2" y="221.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">5</text><line x1="186.4" x2="186.4" y1="206.0" y2="210.0" style="stroke:var(--ink);stroke-width:1"/><text x="186.4" y="221.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">10</text><line x1="257.6" x2="257.6" y1="206.0" y2="210.0" style="stroke:var(--ink);stroke-width:1"/><text x="257.6" y="221.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">15</text><line x1="328.8" x2="328.8" y1="206.0" y2="210.0" style="stroke:var(--ink);stroke-width:1"/><text x="328.8" y="221.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">20</text><line x1="400.0" x2="400.0" y1="206.0" y2="210.0" style="stroke:var(--ink);stroke-width:1"/><text x="400.0" y="221.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">25</text><line x1="44" x2="400" y1="162.0" y2="162.0" style="stroke:var(--grid);stroke-width:.7"/><text x="40" y="166.0" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">20</text><line x1="44" x2="400" y1="118.0" y2="118.0" style="stroke:var(--grid);stroke-width:.7"/><text x="40" y="122.0" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">40</text><line x1="44" x2="400" y1="74.0" y2="74.0" style="stroke:var(--grid);stroke-width:.7"/><text x="40" y="78.0" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">60</text><polygon points="115.2,30.0 117.0,30.0 118.8,30.0 120.5,30.0 122.3,30.0 124.1,30.0 125.9,30.0 127.7,30.0 129.4,30.0 131.2,30.0 133.0,30.0 134.8,30.0 136.6,30.0 138.3,30.0 140.1,30.0 141.9,30.0 143.7,30.0 145.5,30.0 147.2,30.0 149.0,30.0 150.8,30.0 152.6,30.0 154.4,30.0 156.1,30.0 157.9,30.0 159.7,30.0 161.5,30.0 163.3,30.0 165.0,30.0 166.8,30.0 168.6,30.0 170.4,30.0 172.2,30.0 173.9,30.0 175.7,30.0 177.5,30.0 179.3,30.0 181.1,30.0 182.8,30.0 184.6,30.0 186.4,30.0 188.2,30.0 190.0,30.0 191.7,30.0 193.5,30.0 195.3,30.0 197.1,30.0 198.9,30.0 200.6,30.0 202.4,30.0 204.2,30.0 206.0,30.0 207.8,30.0 209.5,30.0 211.3,30.0 213.1,30.0 214.9,30.0 216.7,30.0 218.4,30.0 220.2,30.0 222.0,30.0 223.8,30.0 225.6,30.0 227.3,30.0 229.1,30.0 230.9,30.0 232.7,30.0 234.5,30.0 236.2,30.0 238.0,30.0 239.8,30.0 241.6,30.0 243.4,30.0 245.1,30.0 246.9,30.0 248.7,30.0 250.5,30.0 252.3,30.0 254.0,30.0 255.8,30.0 257.6,30.0 259.4,30.0 261.2,30.0 262.9,30.0 264.7,30.0 266.5,30.0 268.3,30.0 270.1,30.0 271.8,30.0 273.6,30.0 275.4,30.0 277.2,30.0 279.0,30.0 280.7,30.0 282.5,30.0 284.3,30.0 286.1,30.0 287.9,30.0 289.6,30.0 291.4,30.0 293.2,30.0 295.0,30.0 296.8,30.0 298.5,30.0 300.3,30.0 302.1,30.0 303.9,30.0 305.7,30.0 307.4,30.0 309.2,30.0 311.0,30.0 312.8,30.0 314.6,30.0 316.3,30.0 318.1,30.0 319.9,30.0 321.7,30.0 323.5,30.0 325.2,30.0 327.0,30.0 328.8,30.0 328.8,206.0 327.0,206.0 325.2,206.0 323.5,206.0 321.7,206.0 319.9,206.0 318.1,206.0 316.3,206.0 314.6,206.0 312.8,206.0 311.0,206.0 309.2,206.0 307.4,206.0 305.7,206.0 303.9,206.0 302.1,206.0 300.3,206.0 298.5,206.0 296.8,206.0 295.0,206.0 293.2,206.0 291.4,206.0 289.6,206.0 287.9,206.0 286.1,206.0 284.3,206.0 282.5,206.0 280.7,206.0 279.0,206.0 277.2,206.0 275.4,206.0 273.6,206.0 271.8,206.0 270.1,206.0 268.3,206.0 266.5,206.0 264.7,206.0 262.9,206.0 261.2,206.0 259.4,206.0 257.6,206.0 255.8,206.0 254.0,206.0 252.3,206.0 250.5,206.0 248.7,206.0 246.9,206.0 245.1,206.0 243.4,206.0 241.6,206.0 239.8,206.0 238.0,206.0 236.2,206.0 234.5,206.0 232.7,206.0 230.9,206.0 229.1,206.0 227.3,206.0 225.6,206.0 223.8,206.0 222.0,206.0 220.2,206.0 218.4,206.0 216.7,206.0 214.9,206.0 213.1,206.0 211.3,206.0 209.5,206.0 207.8,206.0 206.0,206.0 204.2,206.0 202.4,206.0 200.6,206.0 198.9,206.0 197.1,206.0 195.3,206.0 193.5,206.0 191.7,206.0 190.0,206.0 188.2,206.0 186.4,206.0 184.6,206.0 182.8,206.0 181.1,206.0 179.3,206.0 177.5,206.0 175.7,206.0 173.9,206.0 172.2,206.0 170.4,206.0 168.6,206.0 166.8,206.0 165.0,206.0 163.3,206.0 161.5,206.0 159.7,206.0 157.9,206.0 156.1,206.0 154.4,206.0 152.6,206.0 150.8,206.0 149.0,206.0 147.2,206.0 145.5,206.0 143.7,206.0 141.9,206.0 140.1,206.0 138.3,206.0 136.6,206.0 134.8,206.0 133.0,206.0 131.2,206.0 129.4,206.0 127.7,206.0 125.9,206.0 124.1,206.0 122.3,206.0 120.5,206.0 118.8,206.0 117.0,206.0 115.2,206.0" style="fill:var(--teal);fill-opacity:0.16;stroke:none"/><line x1="115.2" x2="115.2" y1="206.0" y2="30.0" style="stroke:var(--gold);stroke-width:1;stroke-dasharray:5 3"/><line x1="328.8" x2="328.8" y1="206.0" y2="30.0" style="stroke:var(--ember);stroke-width:1;stroke-dasharray:5 3"/><line x1="44.0" y1="74.0" x2="400.0" y2="74.0" style="stroke:var(--ember);stroke-width:1.2;stroke-dasharray:4 3"/><polyline points="44.0,206.0 328.8,74.0 400.0,41.0" style="fill:none;stroke:var(--ember);stroke-width:2.2"/><circle cx="328.8" cy="74.0" r="3.5" style="fill:var(--ember)"/><text x="222.0" y="43.2" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">the window: 5 s &lt; w &lt; 20 s</text><text x="119.2" y="104.8" text-anchor="start" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">longest normal</text><text x="119.2" y="118.0" text-anchor="start" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">gap 5 s</text><text x="48.0" y="70.0" text-anchor="start" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">harm limit 60 deg</text><text x="322.8" y="162.0" text-anchor="end" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">dry: 3 deg each s</text><text x="322.8" y="177.4" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">60 ÷ 3 = 20 s</text><text x="14" y="22" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">deg</text><text x="210.0" y="236" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">seconds of silence since the last “water present”</text><text x="210.0" y="254" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">Claire’s pump, worst case: dry just after a sign</text></svg></div><!--/gfig 13eng42-->
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·eng4.2.1</span><span class="ph understand">understand</span>What sets the shortest and the longest that a window for silence may be, and what must change if the shortest is longer than the longest?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13eng43">
+  <h2 class="sthead"><span class="stno">13eng43</span>Read a Slow Failure by Its Rate</h2>
+  <p data-pid="b202a0">Some failures are slow: a part keeps giving signs of life while it fails. A tyre that loses air slowly still holds the car up for a time. A tyre pressure supervision apparatus of 1963 kept each tyre piped to a regulated supply and watched it, and an <i>Automatic pressure warning device for pneumatic units</i> of 1971 let the extra flexing of a soft tyre close a contact. Evita reads her air tank twice, 10 minutes apart.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s tank, read 10 min apart">
+\tfrac{p(t) - p(s)}{t - s} @@ the chord’s slope (13a)
+\tfrac{5.7 - 6.0}{10} = -0.03 @@ bar per minute
+\tfrac{5.7 - 4.0}{0.03} \approx 57 \text{ min} @@ until the low mark
+\htmlClass{new}{\text{normal fall: at most } 0.01} @@ three times that: warn now
+  </pre>
+  <p data-pid="bc3b27">An alarm on the level alone would stay quiet until the tank reached 4 bar, with no warning before. The rate gives warning early, and the slope tells how long remains. From here on, a <i>rate alarm</i> is one that acts when a reading changes faster than it ever does in normal use.</p>
+  <p data-pid="0f1989">Where the normal level is nothing, any reading at all is a rate alarm. A <i>Battery current leak indicator</i> of 1956 sensed current where none should flow, and a <i>Monitor for refrigeration system</i> of 1989 sensed, inside a sealed system, a substance from outside whose normal level there is zero.</p>
+  <p data-pid="ced0dc">Rate technique: <b>where a part fails slowly while still giving signs of life, read the quantity it must change twice and take the chord’s slope; act when the slope is steeper than the steepest normal one, and divide what is left by the rate to learn how long remains.</b> <a href="r13eng2.html">13·eng2</a> reads a hidden state by its rate the same way; how a leak is given a tell at all is <a href="r05eng15.html">5·eng15</a>.</p>
+  <!--gfig 13eng43--><div class="gfigs" data-gfig="13eng43" data-story="[[&quot;Evita’s air tank is failing slowly: it still holds air, and a level alarm would stay quiet until 4 bar.&quot;, []], [&quot;She reads it twice, 10 minutes apart: 6.0 bar, then 5.7 bar.&quot;, [&quot;~6.0&quot;, &quot;~5.7, 10 min later&quot;]], [&quot;The chord’s slope is (5.7 − 6.0) ÷ 10 = −0.03 bar each minute.&quot;, [&quot;teal&quot;, &quot;~slope&quot;]], [&quot;A normal fall is at most 0.01 bar a minute; this one is three times that, so warn now, long before the level alarm.&quot;, [&quot;gold&quot;, &quot;~normal fall&quot;]], [&quot;Divide what is left by the rate: (5.7 − 4.0) ÷ 0.03 ≈ 57 minutes until the low mark.&quot;, [&quot;ember&quot;, &quot;~57 min left&quot;, &quot;~level alarm&quot;]]]"><svg class="gfig" viewBox="0 0 420 262" style="width:100%;max-width:440px;display:block;margin:12px auto;background:var(--card);border:1px solid var(--grid);border-radius:6px" role="img" aria-label="a graph of Evita’s air tank pressure against minutes. Two teal dots mark the readings, 6.0 bar and, 10 minutes later, 5.7 bar; the teal chord between them has slope minus 0.03 bar a minute. Drawn on as a dotted teal line, it meets the ember level alarm at 4 bar about 57 minutes after the second reading. A gold dashed line falls from 5.7 at the steepest normal rate, 0.01 bar a minute, far flatter than the chord."><line x1="44" x2="400" y1="208.0" y2="208.0" style="stroke:var(--ink);stroke-width:1"/><line x1="44.0" x2="44.0" y1="208.0" y2="212.0" style="stroke:var(--ink);stroke-width:1"/><text x="44.0" y="223.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">0</text><line x1="94.9" x2="94.9" y1="208.0" y2="212.0" style="stroke:var(--ink);stroke-width:1"/><text x="94.9" y="223.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">10</text><line x1="145.7" x2="145.7" y1="208.0" y2="212.0" style="stroke:var(--ink);stroke-width:1"/><text x="145.7" y="223.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">20</text><line x1="196.6" x2="196.6" y1="208.0" y2="212.0" style="stroke:var(--ink);stroke-width:1"/><text x="196.6" y="223.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">30</text><line x1="247.4" x2="247.4" y1="208.0" y2="212.0" style="stroke:var(--ink);stroke-width:1"/><text x="247.4" y="223.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">40</text><line x1="298.3" x2="298.3" y1="208.0" y2="212.0" style="stroke:var(--ink);stroke-width:1"/><text x="298.3" y="223.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">50</text><line x1="349.1" x2="349.1" y1="208.0" y2="212.0" style="stroke:var(--ink);stroke-width:1"/><text x="349.1" y="223.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">60</text><line x1="400.0" x2="400.0" y1="208.0" y2="212.0" style="stroke:var(--ink);stroke-width:1"/><text x="400.0" y="223.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">70</text><line x1="44" x2="400" y1="177.0" y2="177.0" style="stroke:var(--grid);stroke-width:.7"/><text x="40" y="181.0" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">4</text><line x1="44" x2="400" y1="115.0" y2="115.0" style="stroke:var(--grid);stroke-width:.7"/><text x="40" y="119.0" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">5</text><line x1="44" x2="400" y1="53.0" y2="53.0" style="stroke:var(--grid);stroke-width:.7"/><text x="40" y="57.0" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">6</text><line x1="44.0" y1="177.0" x2="400.0" y2="177.0" style="stroke:var(--ember);stroke-width:1.4;stroke-dasharray:4 3"/><text x="48.0" y="172.0" text-anchor="start" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">level alarm: 4 bar</text><polyline points="94.9,71.6 400.0,108.8" style="fill:none;stroke:var(--gold);stroke-width:1.8;stroke-dasharray:5 3"/><text x="400.0" y="62.3" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">normal fall: at most 0.01 bar/min</text><polyline points="44.0,53.0 94.9,71.6" style="fill:none;stroke:var(--teal);stroke-width:2.6"/><polyline points="94.9,71.6 383.2,177.0" style="fill:none;stroke:var(--teal);stroke-width:1.6;stroke-dasharray:2 3"/><circle cx="44.0" cy="53.0" r="4" style="fill:var(--teal)"/><circle cx="94.9" cy="71.6" r="4" style="fill:var(--teal)"/><circle cx="383.2" cy="177.0" r="4" style="fill:var(--ember)"/><text x="50.0" y="47.0" text-anchor="start" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">6.0</text><text x="100.9" y="65.6" text-anchor="start" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">5.7, 10 min later</text><text x="49.1" y="115.0" text-anchor="start" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">slope −0.03 bar/min</text><text x="377.2" y="193.0" text-anchor="end" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">57 min left</text><text x="14" y="16" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">bar</text><text x="210.0" y="236" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">minutes from Evita’s first reading</text><text x="210.0" y="254" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">the chord through two readings, drawn on to the low mark</text></svg></div><!--/gfig 13eng43-->
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·eng4.3.1</span><span class="ph understand">understand</span>Why can a rate alarm warn sooner than a level alarm, and what does dividing the margin left by the rate tell the watcher?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13eng44">
+  <h2 class="sthead"><span class="stno">13eng44</span>False Alarm Against Late Alarm, and Where It Climbs</h2>
+  <p data-pid="11e759">Every window trades one wrong answer for another. A short window catches a failure soon but cries wolf at every late sign; a long one seldom cries wolf but lets harm grow. A <i>Warp stop-motion for looms</i> of 1895 fed a flickering thread sensor to a counter that had to climb several steps before it stopped the loom, so a lasting fault stopped it and a blip did not.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s machine, harm 4 units each second unseen">
+w = 2 \text{ s}: \ 4 \times 2 = 8 @@ harm, but more false alarms
+\htmlClass{new}{w = 6 \text{ s}: \ 4 \times 6 = 24} @@ harm, fewer false alarms
+  </pre>
+  <p data-pid="e0f298">Two answers can be had at once by asking how large the fault is. A <i>Protective relay circuits</i> patent of 1977 let the relay ignore brief spikes but hurry on large faults: a smoothed reading plus a boost that started only above a knee was compared with one fixed level. An <i>Automatic safety feathering system</i> of 1952 sensed a failed engine, waited a set time to be sure, and then acted.</p>
+  <p data-pid="d7b89d">Trade technique: <b>a shorter window means less harm and more false alarms, a longer one the reverse; choose by what each costs, require a fault to last or to repeat before acting on it, and let a larger fault be acted on sooner than a small one.</b> Feeding a reading back as a correction is <a href="r13eng.html">13·eng</a>’s move; votes among copies to blame one are <a href="r04eng10.html">4·eng10</a>’s.</p>
+  <p data-pid="82d372">Where it climbs: how often each wrong answer comes, and failures that hide in parts seldom used, need chance, at 30·eng6. If no bound can be put on how late a sign may be, a slow part and a dead one can never be told apart by waiting, and agreeing on which has failed cannot be done at all; that is 46·eng, with core rung 46.</p>
+  <!--gwid 13eng44--><section class="pic gwid">
+    <div class="eyebrow">The picture · choose the beat, the window and the longest normal gap</div>
+    <div class="panels">
+    <div class="panel"><canvas id="a33hv"></canvas><div class="kn"><span class="m">sign every s</span><input type="range" id="a33hh" min="0.5" max="3" step="0.5" value="1"><output id="a33hho"></output></div><div class="kn"><span class="m">window w s</span><input type="range" id="a33hw" min="0.5" max="8" step="0.5" value="2"><output id="a33hwo"></output></div><div class="kn"><span class="m">longest normal gap s</span><input type="range" id="a33hg" min="0.5" max="8" step="0.5" value="3"><output id="a33hgo"></output></div><div class="cap">Two parts watched for 20 s. Teal ticks: signs of life as they arrive. Gold band: the window of silence the watcher waits after each sign before it acts. Ember: an alarm; on the live part it is a false alarm. Top: a working part whose signs pause once, from 6 s, for the longest normal gap. Bottom: a part that dies just after its sign at about 12 s; ember bar: the time it goes unseen, harm growing 4 units each second, as on Mike’s machine.</div><div class="verdict" id="a33hd"></div></div>
+  </div>
+  </section><!--/gwid 13eng44-->
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·eng4.4.1</span><span class="ph understand">understand</span>Why does every choice of window trade false alarms against late ones, and how can a watcher act quickly on a large fault without crying wolf at a brief one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13eng45">
+  <h2 class="sthead"><span class="stno">13eng45</span>Moves to Watch Out For</h2>
+  <p data-pid="456209">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{wait for the failed part to report}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a dead part may send nothing; demand a sign of life and act on its absence (13eng41)
+\text{accept any steady signal as life}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a stray source can fake a steady signal; make the sign one a dead part cannot give (13eng41)
+\text{set the window just past the usual gap}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it must pass the longest normal gap, not the usual one, or it cries wolf (13eng42)
+\text{the window can be as long as we like}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; harm grows at a rate while the part is unseen; the window must end before harm reaches its limit (13eng42)
+\text{the level is fine, so all is well}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a slow failure shows first in the rate; read the slope as well (13eng43)
+\text{act on the first missed sign}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; require the fault to last or repeat first, unless it is large (13eng44)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·eng4.5.1</span><span class="ph understand">understand</span>Which move above sets the window by the usual gap between signs, and what should set it instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">13·eng4.6.1</span><span class="tagq">do</span>Choose a normal gap between signs of life, a rate at which harm grows and a limit on harm. Find the shortest and longest window, with their units.</div>
+  <div class="chq"><span class="chid">13·eng4.6.2</span><span class="tagq">make</span>Make up a sign of life for a part you know, one that the part gives only when it works. Say what a stray source could do to fake it, and how your sign resists that.</div>
+  <div class="chq"><span class="chid">13·eng4.6.3</span><span class="tagq">converse</span>A failed part sends no sign of life. Decide whether a part that sends no sign of life has always failed, and give a reason.</div>
+  <div class="chq"><span class="chid">13·eng4.6.4</span><span class="tagq">edge</span>Say what happens to the window as the rate at which harm grows becomes very large, and what the design must do when it falls below the longest normal gap.</div>
+  <div class="chq"><span class="chid">13·eng4.6.5</span><span class="tagq">open</span>Some signs can be delayed by any amount, with no limit known. Say whether a watcher could ever be sure that a silent part has failed, and what it could do instead.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r13eng3.html">← 13·eng3 · how can a load work its own control?</a><a href="r13concl.html">13·∎ · conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="10f129">A sign of life is a <b>heartbeat</b> or <b>keep-alive</b> signal; a part that resets a timer before it runs out, and the timer that acts when it does, is a <b>watchdog timer</b>. A steady signal whose loss is an alarm is a <b>supervised</b> or <b>closed-circuit</b> signal, and on telegraph and radio lines a <b>carrier-loss alarm</b>; a flame proved by its own heat is a <b>flame failure device</b> or <b>thermocouple safety valve</b>, and a burner’s timed start a <b>trial for ignition</b>. The window is a <b>timeout</b>; choosing it is <b>failure detection</b>, and in shared computing, a <b>failure detector</b>. An alarm on rate is a <b>rate-of-change alarm</b>, and on tyres <b>tyre pressure monitoring</b>. Wrong answers are <b>false positives</b> (crying wolf) and <b>false negatives</b> or <b>missed detections</b>; acting only once a fault lasts is <b>debouncing</b> or a <b>time delay</b>, and acting sooner on a larger fault is an <b>inverse-time</b> characteristic. A pump run dry suffers <b>dry running</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="e841cb">The worked cases come from a sweep of United States patents granted from 1790 to 1993, read by grant year from the patent office’s own <i>Official Gazette</i>; the sweep did not carry the inventors’ names for these cases, so they are left for a later reading. <i>Warp stop-motion for looms</i> (1895); <i>Railway electric track-circuit system</i> (1920); <i>Carrier-telegraph alarm system</i> (1929); <i>Highway crossing signal system</i> (1937); <i>Automatic safety feathering system</i> (1952); <i>Battery current leak indicator</i> (1956); a tyre pressure supervision apparatus (1963); <i>Fuel supply system</i> (1964); <i>Electromagnetic safety device having a non-rotatable armature</i> (1966); <i>Automatic pressure warning device for pneumatic units</i> (1971); <i>Traffic signal control system</i> (1975); <i>Protective relay circuits</i> (1977); <i>Monitor for refrigeration system</i> (1989); <i>Glandless pump motor with no-air detector</i> (1989); <i>Microprocessor watch-dog monitor for electronic trip units</i> (1993) (not yet revisited). That a slow part and a dead one cannot be told apart when delays have no bound was shown for agreement by Michael Fischer, Nancy Lynch and Michael Paterson, 1985 (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<!--gwjs 13eng44--><script>
+(function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
+const bx=(P,x0,x1,y0,y1,c,op)=>{ P.ctx.globalAlpha=op; P.poly([[x0,y0],[x1,y0],[x1,y1],[x0,y1]],null,c); P.ctx.globalAlpha=1; };
+const P=plane($('a33hv'),{x:[-0.6,20.6],y:[-0.12,1.04],grid:0,labels:false,aspect:0.62,draw:P=>{ const h=+$('a33hh').value, w=+$('a33hw').value, G=+$('a33hg').value;
+  const rows=[[0.78,'working part, one long pause'],[0.3,'part that dies at about 12 s']];
+  rows.forEach(([y,t])=>{ P.line(0,y-0.1,20,y-0.1,'--muted',1); P.text(t,0,y+0.15,'--muted','left',11); });
+  for(let t=0;t<=20;t+=5){ P.line(t,-0.02,t,0.01,'--muted',1); P.text(t+' s',t,-0.1,'--muted',t===0?'left':t===20?'right':'center',10); }
+  /* live part: signs every h, then one silence of G from the first sign at or after 6 s */
+  const live=[]; let t=0; while(t<6-1e-9){ live.push(t); t+=h; } live.push(t); t+=Math.max(G,h); while(t<=20+1e-9){ live.push(t); t+=h; }
+  let falseAt=null;
+  live.forEach((s,i)=>{ const nx=i+1<live.length?live[i+1]:20; const y=0.68;
+    bx(P,s,Math.min(20,s+w),y-0.02,y+0.12,'--gold',0.28);
+    P.line(s,y-0.04,s,y+0.16,'--teal',2.2);
+    if(nx-s>w+1e-9 && s+w<=20){ P.line(s+w,y-0.05,s+w,y+0.2,'--ember',2.6); if(falseAt===null) falseAt=s+w; } });
+  if(falseAt!==null) P.text('false alarm at '+f(falseAt,1)+' s',20,0.93,'--ember','right',11);
+  /* dying part: signs every h until the last at or before 12 s */
+  const die=[]; for(let s=0;s<=12+1e-9;s+=h) die.push(s); const last=die[die.length-1], al=last+w;
+  die.forEach((s,i)=>{ const y=0.2; const nx=i+1<die.length?die[i+1]:null; bx(P,s,Math.min(20,s+w),y-0.02,y+0.12,'--gold',0.28); P.line(s,y-0.04,s,y+0.16,'--teal',2.2);
+    if(nx!==null && nx-s>w+1e-9) P.line(s+w,y-0.05,s+w,y+0.2,'--ember',2.6); });
+  bx(P,last,Math.min(20,al),0.06,0.12,'--ember',0.75);
+  if(al<=20){ P.line(al,0.15,al,0.36,'--ember',2.6); P.text('alarm at '+f(al,1)+' s',20,0.45,'--ember','right',11); }
+  $('a33hho').textContent=f(h,1); $('a33hwo').textContent=f(w,1); $('a33hgo').textContent=f(G,1);
+  const gap=Math.max(G,h), harm=4*w;
+  let v;
+  if(w<h) v='Window '+f(w,1)+' s is shorter than the beat of '+f(h,1)+' s: every ordinary gap is taken for a death. ';
+  else if(gap>w) v='Longest normal gap '+f(gap,1)+' s is longer than the window '+f(w,1)+' s: a false alarm at '+f(falseAt,1)+' s. ';
+  else v='Longest normal gap '+f(gap,1)+' s fits inside the window '+f(w,1)+' s: no false alarm. ';
+  v+='The dead part goes unseen '+f(w,1)+' s after its last sign: harm 4 × '+f(w,1)+' = '+f(harm,1)+' units.';
+  $('a33hd').textContent=v; }});
+['a33hh','a33hw','a33hg'].forEach(id=>$(id).oninput=()=>P.redraw()); P.redraw();
+})();
+</script><!--/gwjs 13eng44-->
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

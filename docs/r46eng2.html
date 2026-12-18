@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>46·eng2 · How Does a Machine Keep Working Through Failures It Cannot See?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r46eng.html">← 46·eng why can’t a machine tell dead from slow?</a><a href="r46crypt2.html">next: 46·crypt2 how does a shared ledger stay cheap and honest? →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">46·eng2 · engineering</span></div>
+  <h1>How Does a Machine Keep Working Through Failures It Cannot See?</h1>
+  <p data-pid="30fde3">How does a machine keep working through failures it cannot see? <a href="r46eng.html">46·eng</a> showed that a crashed partner and a slow one can give a watcher the same view (46b3), so a failure cannot always be named in time. A machine that must run on its own cannot wait for that name. So it is built to work through failure without naming it first. It is designed against the shape of failure, the ways its parts can fail and how often; it acts on any k of n answers; and it runs in varying ways, giving up a little instead of stopping. The history it keeps to find failure is itself a budget: memory is finite and comes in whole units, so each fact kept about each part costs a unit, and the units add up. This page closes principle 26 by tying it to principle 25’s budgets. The patent office’s cases come oldest first within each footing, read with 46g’s majorities, 46h’s count for machines that may lie, 46n’s quorums by hand and 46a1’s fixed width.</p>
+  <p class="gesture" data-pid="716de5">Ask first how each part can fail and how often: does it stop, slow, slip or lie? Design against that list, not against each failure. Then ask how many answers are enough to go on, and what the thing does with fewer: run reduced, fall back to a safe rule of its own, or hold. Last, count what the watcher keeps about each part, and keep a fixed amount.</p>
+</header>
+
+<section class="class step" data-step="46eng21">
+  <h2 class="sthead"><span class="stno">46eng21</span>Design Against the Shape of Failure</h2>
+  <p data-pid="6077dc">Matrix display devices with redundant driving transistor arrangement, of 1989, its title cut short in the sweep, drove each picture point through parts that could fail in either of two ways: shorted, so current flows when it should not, or open, so it never flows. Two parts in a row cover a short, since the other still blocks; two side by side cover an open, since the other still carries. So it set parts in a row and side by side at once, and one fault of either kind was survived. The display never asks which part failed, or how. It was drawn against the list of ways a part can fail.</p>
+  <p data-pid="b96011">From here on, the <i>shape of failure</i> of a part is the list of ways it can fail, with how often each comes. For a machine on a network the list is short. It may stop for good; it may answer late; it may answer wrong by accident; or it may say anything, and different things to different machines (46h1). How often is a rate, as <a href="r30eng6.html">30·eng6</a> counted it.</p>
+  <pre class="lines" data-k="ember" data-label="the ways a machine can fail, mildest first">
+\text{stops: } 2f + 1 \text{ copies outlast } f @@ majorities meet (46g2)
+\text{slow: counts as a stop} @@ no bound, no telling (46b3)
+\text{wrong, but a check catches it} @@ caught, so it stops (4·eng5)
+\htmlClass{new}{\text{lies: } 3f + 1 \text{ copies outlast } f} @@ two-thirds quorums (46h3)
+  </pre>
+  <p data-pid="57dc51">The milder the kind, the fewer copies it costs. Against stops, any two majorities share a machine (46g2), so 2f + 1 copies outlast f stops. Against machines that may lie, 46h2 proved 3f copies are too few, and 46h3 that 3f + 1 are enough. A check that catches a wrong answer and stops the part turns the dearer kind into the cheaper one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s store, built to outlast two">
+\text{stops only: } n = 5,\ \text{quorums of } 3 @@ 2f + 1, f = 2
+\text{may lie: } n = 7,\ \text{quorums of } 5 @@ 3f + 1, f = 2
+\htmlClass{new}{\text{a check that stops a liar: back to } 5} @@ two copies saved
+  </pre>
+  <p data-pid="165fb1">How often sets f. Claire’s five copies each fail within one repair window with chance 0.01, each on its own. Three failing before repair needs some three of the five (4k13), each with chance 0.01.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s five copies, one repair window">
+\tbinom{5}{3} \times 0.01^3 = 10 \times 10^{-6} @@ three of five fail
+\htmlClass{new}{\approx 10^{-5}} @@ f = 2 is enough here
+  </pre>
+  <p data-pid="d11f2b">Shape-of-failure technique: <b>list the ways a part can fail and how often each comes, and design against the list rather than against each failure: a stop costs 2f + 1 copies, a lie 3f + 1, and a check that stops a wrong part turns the dearer kind into the cheaper; choose f so that more than f failures within one repair window are rare enough.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·eng2.1.1</span><span class="ph understand">understand</span>Why is it cheaper to outlast parts that only stop than parts that may lie, and how does a check that stops a wrong part change the count?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46eng22">
+  <h2 class="sthead"><span class="stno">46eng22</span>Act on Any k of n</h2>
+  <p data-pid="8f7fec">An apparatus for automatically maintaining current upon moving vehicles, of 1895, kept a store charged from the outside supply all the time and let the store take over when the supply dropped out: the load never saw the gap, and nothing had to decide that the supply had failed. A dual-channel actuator system for manual control, of 1969, ran two channels whose pushes add, so if one channel failed, half the output was left. A redundant, self-checking, self-organizing control system, of 1971, ran an odd number of copies and took the majority, so a copy that fell silent or went wrong was outvoted before anything named it; then it retired the copy that kept disagreeing.</p>
+  <p data-pid="3424f5">None of the three waits to learn which part failed. On a network the same move is a quorum (46n). Ask all n machines and act on the first k answers. A machine that is slow or dead is simply among those not waited for, so 46b3’s question, slow or dead, never has to be answered to go on. <a href="r04eng9.html">4·eng9</a> let at most k of n act at once; here at least k of n must answer before acting.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s five copies, each reply late with chance 0.1">
+\text{wait for all: } 1 - 0.9^5 \approx 0.41 @@ any one late holds all
+\text{any } 3:\ \tbinom{5}{3} 0.1^3\, 0.9^2 = 0.0081 @@ three late
++\ \tbinom{5}{4} 0.1^4\, 0.9 + 0.1^5 \approx 0.00046 @@ four or five late
+\htmlClass{new}{\approx 0.0086} @@ about fifty times rarer
+  </pre>
+  <p data-pid="087d72">k is not free. Any two sets of k must meet, 2k − n at least 1 against stops and at least f + 1 against machines that may lie (46n1); and n − k machines may fail with a quorum still alive (46n2). A larger k buys overlap and pays in failures survived.</p>
+  <p data-pid="8e0168">Naming the failure is still worth doing, but for repair, not for going on: the 1971 system retired its odd copy out. Without repair, failures pile up until the n − k spare answers are spent, and then the next failure stops the whole. Any-k technique: <b>act on the first k answers of n, or let channels add so a failed one leaves the rest working, so that a part which is slow or dead is simply not waited for and need not be named first; choose k so any two answering sets meet, which leaves n − k failures survived; and find and replace failed parts afterwards, before the spare answers run out.</b></p>
+  <!--gfig 46eng22--><div class="gfigs" data-gfig="46eng22" data-story="[[&quot;Randy asks five copies and each reply is late with chance 0.1, each on its own. The bars count how many of the five are late.&quot;, []], [&quot;None late has chance 0.9⁵ ≈ 0.59. Only then does a design that waits for every reply go on at once.&quot;, [&quot;teal&quot;, &quot;~0.59&quot;]], [&quot;One or two late, 0.33 and 0.073, already hold up waiting for all. Altogether 1 − 0.9⁵ ≈ 0.41: any one late holds all.&quot;, [&quot;gold&quot;, &quot;~wait for all&quot;]], [&quot;Acting on any 3 is held only when three or more are late: 0.0081 + 0.00045 + 0.00001 ≈ 0.0086, about fifty times rarer.&quot;, [&quot;ember&quot;, &quot;~any 3 is held&quot;, &quot;~0.0081&quot;]], [&quot;k = 3 is chosen so any two sets of 3 meet, 2k − n = 1, and n − k = 2 copies may fail with a quorum still alive. A late copy is simply not waited for.&quot;, [&quot;~k = 3 of n = 5&quot;, &quot;~survives 2&quot;]]]"><svg class="gfig" viewBox="0 0 420 300" style="width:100%;max-width:440px;display:block;margin:12px auto;background:var(--card);border:1px solid var(--grid);border-radius:6px" role="img" aria-label="a bar chart of the chance that 0, 1, 2, 3, 4 or 5 of Randy’s five replies are late, each late with chance 0.1. The teal bar, none late, is 0.59. The gold bars, one late 0.33 and two late 0.073, hold up a design that waits for all replies but not one that acts on any 3. The ember bars for three, four or five late are too small to see: 0.0081, 0.00045 and 0.00001. A gold bracket over one to five late reads: wait for all is held, 1 minus 0.9 to the fifth, about 0.41. An ember bracket over three to five late reads: any 3 is held, about 0.0086. A note: k = 3 of n = 5, 2k minus n = 1, survives 2."><line x1="48" x2="400" y1="230.0" y2="230.0" style="stroke:var(--ink);stroke-width:1"/><line x1="77.3" x2="77.3" y1="230.0" y2="234.0" style="stroke:var(--ink);stroke-width:1"/><text x="77.3" y="245.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">0</text><line x1="136.0" x2="136.0" y1="230.0" y2="234.0" style="stroke:var(--ink);stroke-width:1"/><text x="136.0" y="245.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">1</text><line x1="194.7" x2="194.7" y1="230.0" y2="234.0" style="stroke:var(--ink);stroke-width:1"/><text x="194.7" y="245.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">2</text><line x1="253.3" x2="253.3" y1="230.0" y2="234.0" style="stroke:var(--ink);stroke-width:1"/><text x="253.3" y="245.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">3</text><line x1="312.0" x2="312.0" y1="230.0" y2="234.0" style="stroke:var(--ink);stroke-width:1"/><text x="312.0" y="245.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">4</text><line x1="370.7" x2="370.7" y1="230.0" y2="234.0" style="stroke:var(--ink);stroke-width:1"/><text x="370.7" y="245.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">5</text><line x1="48" x2="400" y1="176.7" y2="176.7" style="stroke:var(--grid);stroke-width:.7"/><text x="44" y="180.7" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">0.2</text><line x1="48" x2="400" y1="123.3" y2="123.3" style="stroke:var(--grid);stroke-width:.7"/><text x="44" y="127.3" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">0.4</text><line x1="48" x2="400" y1="70.0" y2="70.0" style="stroke:var(--grid);stroke-width:.7"/><text x="44" y="74.0" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">0.6</text><rect x="56.2" y="72.5" width="42.2" height="157.5" style="fill:var(--teal);fill-opacity:0.7;stroke:var(--card);stroke-width:.6"/><rect x="114.9" y="142.5" width="42.2" height="87.5" style="fill:var(--gold);fill-opacity:0.7;stroke:var(--card);stroke-width:.6"/><rect x="173.5" y="210.6" width="42.2" height="19.4" style="fill:var(--gold);fill-opacity:0.7;stroke:var(--card);stroke-width:.6"/><rect x="232.2" y="227.8" width="42.2" height="2.2" style="fill:var(--ember);fill-opacity:0.7;stroke:var(--card);stroke-width:.6"/><rect x="290.9" y="228.9" width="42.2" height="1.1" style="fill:var(--ember);fill-opacity:0.7;stroke:var(--card);stroke-width:.6"/><rect x="349.5" y="228.9" width="42.2" height="1.1" style="fill:var(--ember);fill-opacity:0.7;stroke:var(--card);stroke-width:.6"/><text x="77.3" y="67.5" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">0.59</text><text x="136.0" y="137.5" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">0.33</text><text x="194.7" y="205.6" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">0.073</text><text x="312.0" y="217.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">0.0081, 0.00045, 0.00001</text><line x1="112.5" y1="38.0" x2="394.1" y2="38.0" style="stroke:var(--gold);stroke-width:1.6"/><line x1="112.5" y1="38.0" x2="112.5" y2="46.0" style="stroke:var(--gold);stroke-width:1.6"/><line x1="394.1" y1="38.0" x2="394.1" y2="46.0" style="stroke:var(--gold);stroke-width:1.6"/><text x="253.3" y="30.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">wait for all is held: 1 − 0.9⁵ ≈ 0.41</text><line x1="229.9" y1="198.0" x2="394.1" y2="198.0" style="stroke:var(--ember);stroke-width:1.6"/><line x1="229.9" y1="198.0" x2="229.9" y2="206.0" style="stroke:var(--ember);stroke-width:1.6"/><line x1="394.1" y1="198.0" x2="394.1" y2="206.0" style="stroke:var(--ember);stroke-width:1.6"/><text x="312.0" y="188.3" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">any 3 is held: ≈ 0.0086</text><text x="400.0" y="96.7" text-anchor="end" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">k = 3 of n = 5</text><text x="400.0" y="112.7" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">2k − n = 1, survives 2</text><text x="10" y="62" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">chance</text><text x="210.0" y="274" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">how many of Randy’s 5 replies are late, each with chance 0.1</text><text x="210.0" y="292" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">teal: none late; gold: 1 or 2 late; ember: 3 or more late</text></svg></div><!--/gfig 46eng22-->
+  <!--gwid 46eng22--><section class="pic gwid">
+    <div class="eyebrow">The picture · choose n, k, and how many copies are dead or slow</div>
+    <div class="panels">
+    <div class="panel"><canvas id="a34qv"></canvas><div class="kn"><span class="m">copies n</span><input type="range" id="a34qn" min="3" max="9" step="1" value="5"><output id="a34qno"></output></div><div class="kn"><span class="m">answers needed k</span><input type="range" id="a34qk" min="1" max="9" step="1" value="3"><output id="a34qko"></output></div><div class="kn"><span class="m">dead copies</span><input type="range" id="a34qd" min="0" max="9" step="1" value="1"><output id="a34qdo"></output></div><div class="kn"><span class="m">slow copies</span><input type="range" id="a34qs" min="0" max="9" step="1" value="1"><output id="a34qso"></output></div><div class="cap">One request to n copies; each row is a copy, time runs right in milliseconds. Made-up seeded reply times: a healthy copy answers in 20 to 80 ms, a slow one in 400 to 950 ms. Teal: a healthy reply; gold: a slow reply; ember cross: a dead copy, which never answers. Plum line: the moment the k-th reply arrives and the quorum acts. Grey dashed: when waiting for all would act.</div><div class="verdict" id="a34qr"></div></div>
+  </div>
+  </section><!--/gwid 46eng22-->
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·eng2.2.1</span><span class="ph understand">understand</span>Why does acting on the first answers of a quorum let a machine go on without telling a slow partner from a dead one, and what still needs failures to be found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46eng23">
+  <h2 class="sthead"><span class="stno">46eng23</span>Run in Varying Ways</h2>
+  <p data-pid="2c8fc0">A traffic signal control system of 1975 let each local unit shadow the central controller with its own timer, so when the centre fell silent the local unit took over. Autonomous elevator cab operation, of 1981, made the cab’s own unit fall back to a safe state by itself when its link to the main controller was lost. A distributed control time division exchange, of 1985, split its control into planes that run apart, so the exchange lost some capacity instead of stopping. An engine control system for marine propulsion of 1985 cut the engine’s output on a fault instead of stopping it, so the boat could limp home.</p>
+  <p data-pid="c4d454">An electronic control system for automatic vehicle transmission, of 1989, its title cut short in the sweep, checked one sensor against an estimate worked out another way and took a safe rule when they disagreed. A transmission control fail safe system of 1990 made the hydraulic default a safe, usable gear, so the car still ran in a reduced way when the electronics failed. A fail-safe system for anti-skid brake control, of 1992, cut the helper off on a fault and fell back to the basic brakes: never worse than without it.</p>
+  <p data-pid="727b30">From here on, a <i>mode</i> is one of a few fixed ways of running, each needing fewer parts than the last, chosen by which parts answer. The choice needs no name for the failure, only a count of who answers.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s pumping station, three pumps">
+\text{three answer: full} @@ 
+\text{two answer: reduced} @@ shed the minor (5·eng13)
+\text{one answers: vital loads only} @@ limp home
+\text{link lost: the local timer runs} @@ as in 1975
+\htmlClass{new}{\text{none: safe hold}} @@ fails into a state that shows
+  </pre>
+  <p data-pid="d35c52">Two more moves vary how a part runs before it fails. A part whose failure rate climbs with age can be restarted on a schedule, one at a time while the others carry the load; but a part whose failures are 30m2’s wait that forgets gains nothing from a restart. And copies of one design share one flaw, so one fault can take them all; a different design beside it, like the 1989 estimate, fails in different ways.</p>
+  <p data-pid="c1ad25">Mode technique: <b>give the thing a few fixed modes, full, reduced, limp and safe hold, chosen by which parts answer, so a failure lowers the mode instead of stopping the whole; let a local unit run a safe rule of its own when its link is lost; take one unit out while the rest run on; restart parts on a schedule where failure climbs with age; and set different designs side by side so they do not fail together.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·eng2.3.1</span><span class="ph understand">understand</span>What does running in fixed modes chosen by which parts answer buy over stopping, and why must copies of one design be joined by a different design?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46eng24">
+  <h2 class="sthead"><span class="stno">46eng24</span>Memory Kept to Find Failure Adds Up</h2>
+  <p data-pid="7ee65a">A patent of 1986 on computer system fault recovery based on a historical analysis, its title cut short in the sweep, kept a fading memory of past fault reports and scored each suspect, so the repeat offender stood out (46·eng’s third footing). A fault tolerant system employing majority voting, of 1991, ranked its copies by how often each had been wrong, and took the answer of the best ranked copy that passed its own check and agreed with another. Both kept a history for every part, and a history takes room.</p>
+  <p data-pid="22e30e">Memory is finite, and it comes in whole units: a cell, a slot, a record. A count of fixed width holds only so many values (46a1), and a yes or no still takes a whole cell in a store whose smallest unit is larger. So the watcher’s cost is parts times entries times units per entry, and if entries are kept for all time it grows without end. It is a budget like those of principle 25: a fixed store, as in <a href="r39eng4.html">39·eng4</a>, and a sum that must stay under it, as in <a href="r05eng13.html">5·eng13</a>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s watcher, 1000 parts, 8 bytes an entry">
+1000 \times 10\,000 \times 8 = 80\,000\,000 @@ the last 10 000 beats each
+1000 \times 16 \times 8 = 128\,000 @@ the last 16 each, in a ring
+\htmlClass{new}{1000 \times 1 \times 8 = 8000} @@ one fading score each
+  </pre>
+  <p data-pid="31b8b8">It adds up again when machines watch each other. If each of n machines keeps a record for every other, there are about n times n records: a million for a thousand machines. If each watches three neighbours, there are three thousand.</p>
+  <p data-pid="8617e1">A fading score keeps one number. Each period it is halved, and 1 is added if a fault was reported. A part that fails every period climbs toward 2, the sum of halves; a part that failed once fades away.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one fading score, s halved each period, plus 1 on a report">
+\text{every period: } 1,\ 1.5,\ 1.75,\ \ldots \to 2 @@ halves add to 2
+\text{once: } 1,\ 0.5,\ 0.25,\ \ldots \to 0 @@ fades
+\htmlClass{new}{\text{flag above } 1.6\text{: at the third report}} @@ two periods late
+  </pre>
+  <p data-pid="1dff94">That is what the saving costs. The score flags later than a full history would, and it is blurrier: it cannot say when the reports came, or of what kind. A fixed count of recent entries keeps more, at a fixed cost, and forgets all before them. Choosing the fading rate that best trades speed against blur, from measured fault records, belongs to the statistics annexes and is not taught here. Molar-memory technique: <b>memory to find failure comes in whole units, so its cost is parts times entries times units per entry, and grows with time and with every pair that watches; fix it in advance, by keeping a fading score or a fixed count of recent entries per part and by watching a few neighbours rather than all, and say what that loses: later and blurrier detection.</b></p>
+  <!--gfig 46eng24--><div class="gfigs" data-gfig="46eng24" data-story="[[&quot;Evita’s watcher keeps one fading score per part instead of a history. Each period it is halved, and 1 is added on a fault report.&quot;, []], [&quot;A part that fails every period climbs 1, 1.5, 1.75 toward 2, the sum of halves.&quot;, [&quot;teal&quot;, &quot;~fault every period&quot;, &quot;~sum of halves&quot;]], [&quot;A part that failed once falls 1, 0.5, 0.25 toward 0: it fades away.&quot;, [&quot;gold&quot;, &quot;~fades&quot;]], [&quot;Flag above 1.6: the steady failer is flagged at the third report, two periods late. A full history could say more, and sooner.&quot;, [&quot;ember&quot;, &quot;~flagged at the third report&quot;, &quot;~flag above 1.6&quot;]], [&quot;The saving: one 8 byte number per part, 1000 × 1 × 8 = 8000 bytes, against 80 000 000 for the last 10 000 beats each.&quot;, [&quot;~one number per part&quot;]]]"><svg class="gfig" viewBox="0 0 420 290" style="width:100%;max-width:440px;display:block;margin:12px auto;background:var(--card);border:1px solid var(--grid);border-radius:6px" role="img" aria-label="a graph of a fading score over eight periods. Each period the score is halved, and 1 is added if a fault was reported. The teal line is a part that fails every period: 1, 1.5, 1.75 and on toward 2, the sum of halves, a dotted line. The gold line is a part that failed once: 1, 0.5, 0.25 and on toward 0. An ember dashed line at 1.6 is the flag; the teal line crosses it at the third report, 1.75, marked with an ember dot, two periods after the first report. The footer says one number per part costs 1000 times 1 times 8, 8000 bytes."><line x1="44" x2="400" y1="224.0" y2="224.0" style="stroke:var(--ink);stroke-width:1"/><line x1="66.2" x2="66.2" y1="224.0" y2="228.0" style="stroke:var(--ink);stroke-width:1"/><text x="66.2" y="239.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">1</text><line x1="110.8" x2="110.8" y1="224.0" y2="228.0" style="stroke:var(--ink);stroke-width:1"/><text x="110.8" y="239.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">2</text><line x1="155.2" x2="155.2" y1="224.0" y2="228.0" style="stroke:var(--ink);stroke-width:1"/><text x="155.2" y="239.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">3</text><line x1="199.8" x2="199.8" y1="224.0" y2="228.0" style="stroke:var(--ink);stroke-width:1"/><text x="199.8" y="239.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">4</text><line x1="244.2" x2="244.2" y1="224.0" y2="228.0" style="stroke:var(--ink);stroke-width:1"/><text x="244.2" y="239.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">5</text><line x1="288.8" x2="288.8" y1="224.0" y2="228.0" style="stroke:var(--ink);stroke-width:1"/><text x="288.8" y="239.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">6</text><line x1="333.2" x2="333.2" y1="224.0" y2="228.0" style="stroke:var(--ink);stroke-width:1"/><text x="333.2" y="239.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">7</text><line x1="377.8" x2="377.8" y1="224.0" y2="228.0" style="stroke:var(--ink);stroke-width:1"/><text x="377.8" y="239.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">8</text><line x1="44" x2="400" y1="180.8" y2="180.8" style="stroke:var(--grid);stroke-width:.7"/><text x="40" y="184.8" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">0.5</text><line x1="44" x2="400" y1="137.6" y2="137.6" style="stroke:var(--grid);stroke-width:.7"/><text x="40" y="141.6" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">1</text><line x1="44" x2="400" y1="94.5" y2="94.5" style="stroke:var(--grid);stroke-width:.7"/><text x="40" y="98.5" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">1.5</text><line x1="44" x2="400" y1="51.3" y2="51.3" style="stroke:var(--grid);stroke-width:.7"/><text x="40" y="55.3" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">2</text><line x1="44.0" y1="51.3" x2="400.0" y2="51.3" style="stroke:var(--muted);stroke-width:1.2;stroke-dasharray:2 3"/><text x="400.0" y="46.3" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">sum of halves: 2</text><line x1="44.0" y1="85.8" x2="400.0" y2="85.8" style="stroke:var(--ember);stroke-width:1.6;stroke-dasharray:5 3"/><text x="400.0" y="79.8" text-anchor="end" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">flag above 1.6</text><polyline points="66.2,137.6 110.8,94.5 155.2,72.9 199.8,62.1 244.2,56.7 288.8,54.0 333.2,52.6 377.8,51.9" style="fill:none;stroke:var(--teal);stroke-width:2.2"/><polyline points="66.2,137.6 110.8,180.8 155.2,202.4 199.8,213.2 244.2,218.6 288.8,221.3 333.2,222.7 377.8,223.3" style="fill:none;stroke:var(--gold);stroke-width:2.2"/><circle cx="66.2" cy="137.6" r="3.2" style="fill:var(--teal)"/><circle cx="66.2" cy="137.6" r="3.2" style="fill:var(--gold)"/><circle cx="110.8" cy="94.5" r="3.2" style="fill:var(--teal)"/><circle cx="110.8" cy="180.8" r="3.2" style="fill:var(--gold)"/><circle cx="155.2" cy="72.9" r="3.2" style="fill:var(--teal)"/><circle cx="155.2" cy="202.4" r="3.2" style="fill:var(--gold)"/><circle cx="199.8" cy="62.1" r="3.2" style="fill:var(--teal)"/><circle cx="199.8" cy="213.2" r="3.2" style="fill:var(--gold)"/><circle cx="244.2" cy="56.7" r="3.2" style="fill:var(--teal)"/><circle cx="244.2" cy="218.6" r="3.2" style="fill:var(--gold)"/><circle cx="288.8" cy="54.0" r="3.2" style="fill:var(--teal)"/><circle cx="288.8" cy="221.3" r="3.2" style="fill:var(--gold)"/><circle cx="333.2" cy="52.6" r="3.2" style="fill:var(--teal)"/><circle cx="333.2" cy="222.7" r="3.2" style="fill:var(--gold)"/><circle cx="377.8" cy="51.9" r="3.2" style="fill:var(--teal)"/><circle cx="377.8" cy="223.3" r="3.2" style="fill:var(--gold)"/><circle cx="155.2" cy="72.9" r="5" style="fill:var(--ember)"/><text x="60.2" y="141.6" text-anchor="end" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">1</text><text x="104.8" y="94.5" text-anchor="end" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">1.5</text><text x="159.2" y="101.4" text-anchor="start" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">1.75: flagged at the third report</text><text x="116.8" y="176.8" text-anchor="start" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">0.5</text><text x="161.2" y="198.4" text-anchor="start" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">0.25</text><text x="244.2" y="187.7" text-anchor="start" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">fault reported once: fades</text><text x="244.2" y="122.1" text-anchor="start" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">fault every period</text><text x="10" y="26" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">score</text><text x="210.0" y="264" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">period: each period the score is halved, plus 1 on a report</text><text x="210.0" y="282" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">one number per part: 1000 × 1 × 8 = 8000 bytes</text></svg></div><!--/gfig 46eng24-->
+  <!--gwid 46eng24--><section class="pic gwid">
+    <div class="eyebrow">The picture · choose parts, history length and how often a bad part reports</div>
+    <div class="panels">
+    <div class="panel"><canvas id="a34mv"></canvas><div class="kn"><span class="m">parts</span><input type="range" id="a34mp" min="100" max="5000" step="100" value="1000"><output id="a34mpo"></output></div><div class="kn"><span class="m">entries kept per part</span><input type="range" id="a34mh" min="3" max="64" step="1" value="16"><output id="a34mho"></output></div><div class="kn"><span class="m">bad part reports a fault, chance each period</span><input type="range" id="a34mq" min="0.05" max="0.6" step="0.05" value="0.2"><output id="a34mqo"></output></div><div class="cap">Top bar: memory used, parts × entries × 8 bytes, against a made-up store of 200,000 bytes (grey frame); teal if it fits, ember if it does not; the gold tick is one fading score per part. Below: 60 periods of one bad part (made-up seeded reports, gold dots); the watcher flags when 3 of the entries it keeps are faults. Teal band: the kept window at the moment of the flag; ember line: the flag.</div><div class="verdict" id="a34mr"></div></div>
+  </div>
+  </section><!--/gwid 46eng24-->
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·eng2.4.1</span><span class="ph understand">understand</span>Why does the memory a watcher keeps to find failure grow with parts and time, and what does keeping a fading score or a fixed count give up?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="46eng25">
+  <h2 class="sthead"><span class="stno">46eng25</span>Moves to Watch Out For</h2>
+  <p data-pid="08e231">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{name the failure first, then go on}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; naming may never finish; act on any k of n and repair afterwards (46eng22)
+\text{as many copies for liars as for stops}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; stops need 2f + 1, machines that may lie 3f + 1 (46eng21)
+\text{wait for every reply}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; one slow or dead machine holds up all; wait for k whose sets meet (46eng22)
+\text{two copies of one design fail apart}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; one flaw can take both; set a different design beside them (46eng23)
+\text{restart on a schedule always helps}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; only where failure climbs with age; a wait that forgets gains nothing (46eng23)
+\text{keep the whole history of every part}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; parts times entries times units grows without end; keep a fading score or a fixed count (46eng24)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">46·eng2.5.1</span><span class="ph understand">understand</span>Which move above waits to name a failure before going on, and what lets a design go on without naming it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">46·eng2.6.1</span><span class="tagq">do</span>Choose how many failures a store must outlast, and work out how many copies it needs if parts only stop and if they may lie.</div>
+  <div class="chq"><span class="chid">46·eng2.6.2</span><span class="tagq">make</span>Make up a watcher over many parts, choose what it keeps about each, and work out its memory as parts times entries times units.</div>
+  <div class="chq"><span class="chid">46·eng2.6.3</span><span class="tagq">converse</span>A design has never once had to name a failed part. Decide whether that shows its parts never failed, and give a reason.</div>
+  <div class="chq"><span class="chid">46·eng2.6.4</span><span class="tagq">edge</span>Say what happens to the failures a quorum design survives and to the overlap of its quorums as the quorum is made as small as possible and as large as possible.</div>
+  <div class="chq"><span class="chid">46·eng2.6.5</span><span class="tagq">open</span>Pick a machine that must run on its own, far from help, and say which modes it should have and what it should do in each.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r46eng.html">← 46·eng · why can’t a machine tell dead from slow?</a><a href="r46crypt2.html">46·crypt2 · how does a shared ledger stay cheap and honest? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="4a04e9">The ways a part can fail are its <b>failure modes</b>; a machine that stops for good has a <b>crash fault</b>, one that answers late a <b>timing</b> or <b>performance fault</b>, and the lying fault is the one named in 46h’s cellar. A part that stops when a check catches it wrong is <b>fail-stop</b>. Parts in a row and side by side to cover shorts and opens are <b>series and parallel redundancy</b>; an odd number of copies with a majority vote is <b>triple modular redundancy</b> when there are three, and the voter a <b>majority voter</b>. Acting on any k of n is a <b>quorum</b> (46n’s cellar). Going on with less instead of stopping is <b>graceful degradation</b>; a design that keeps working after a failure is <b>fail-operational</b>, and one that falls into a safe state <b>fail-safe</b>. A reduced mode that gets a car or boat home is <b>limp mode</b> or <b>limp-home mode</b>; a store that takes over the instant the supply drops is an <b>uninterruptible power supply</b>. Restarting parts on a schedule before age makes them fail is <b>software rejuvenation</b>; different designs side by side are <b>design diversity</b>, and in programs <b>N-version programming</b>. A fading score is an <b>exponential moving average</b> or <b>exponential smoothing</b>; a fixed count of recent entries kept by overwriting the oldest is a <b>circular buffer</b> or <b>ring buffer</b>; and watching a few neighbours rather than all is the idea behind <b>gossip</b> and <b>membership</b> protocols.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="449539">John von Neumann studied in 1956 how reliable machines can be built from unreliable parts (not yet revisited). Algirdas Avižienis set out N-version programming in 1977 (not yet revisited). Yennun Huang and colleagues named software rejuvenation in 1995 (not yet revisited). The worked cases come from a sweep of United States patents read by grant year from the patent office’s own <i>Official Gazette</i>; the sweep did not carry the inventors’ names, and each case rests on that one source (not yet revisited): apparatus for automatically maintaining current upon moving vehicles (1895); dual-channel actuator system for manual control (1969); redundant, self-checking, self-organizing control system (1971); traffic signal control system (1975); autonomous elevator cab operation (1981); distributed control time division exchange (1985); engine control system for marine propulsion device (1985); computer system fault recovery based on historical analysi…, its title cut short in the sweep (1986); matrix display devices with redundant driving transistor arrangement for improve…, its title cut short in the sweep (1989); electronic control system for automatic vehicle transmission with means for dete…, its title cut short in the sweep (1989); transmission control fail safe system (1990); fault tolerant system employing majority voting (1991); fail-safe system for anti-skid brake control (1992).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<!--gwjs 46eng24--><script>
+(function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
+const rng=s=>{ s=s>>>0; return ()=>{ s=(s*1664525+1013904223)>>>0; return (s+0.5)/4294967296; }; };
+const bx=(P,x0,x1,y0,y1,c,op)=>{ P.ctx.globalAlpha=op; P.poly([[x0,y0],[x1,y0],[x1,y1],[x0,y1]],null,c); P.ctx.globalAlpha=1; };
+const B=200000, TMAX=400, NP=200;
+const seqs=(q)=>{ const g=rng(4624), S=[]; for(let j=0;j<NP;j++){ const r=[]; for(let t=0;t<TMAX;t++) r.push(g()<q?1:0); S.push(r); } return S; };
+const flagAt=(r,h)=>{ let c=0; for(let t=0;t<r.length;t++){ c+=r[t]; if(t-h>=0) c-=r[t-h]; if(c>=3) return t; } return -1; };
+const th=v=>Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');
+const P=plane($('a34mv'),{x:[-3,63],y:[-0.5,3.3],grid:0,labels:false,aspect:0.62,draw:P=>{
+  const np=+$('a34mp').value, h=+$('a34mh').value, q=+$('a34mq').value;
+  const used=np*h*8, sc=Math.max(B,used)*1.05, X=v=>60*v/sc, fit=used<=B;
+  P.text('memory used: '+th(used)+' bytes',0,3.05,'--ink','left',11);
+  bx(P,0,X(used),2.25,2.75,fit?'--teal':'--ember',0.6); P.poly([[0,2.2],[X(B),2.2],[X(B),2.8],[0,2.8]],'--muted',null,1.2);
+  P.text('store 200,000',X(B),1.95,'--muted',X(B)>45?'right':'center',10);
+  P.line(X(np*8),2.15,X(np*8),2.85,'--gold',2.4);
+  const S=seqs(q), r=S[0], ft=flagAt(r,h);
+  P.line(0,0.6,60,0.6,'--muted',1); for(let t=0;t<=60;t+=10) P.text(String(t),t,0.1,'--muted',t===0?'left':t===60?'right':'center',10);
+  P.text('one bad part, period',0,1.55,'--muted','left',10);
+  if(ft>=0 && ft<60){ bx(P,Math.max(0,ft-h+1)-0.5,ft+0.5,0.45,1.3,'--teal',0.22); P.line(ft+0.5,0.35,ft+0.5,1.45,'--ember',2.4); }
+  for(let t=0;t<60;t++) if(r[t]) P.dot(t,0.85,'--gold',3.6);
+  let tot=0, miss=0; S.forEach(x=>{ const a=flagAt(x,h); if(a<0) miss++; else tot+=a+1; });
+  const avg=NP>miss? tot/(NP-miss):NaN;
+  $('a34mpo').textContent=th(np); $('a34mho').textContent=String(h); $('a34mqo').textContent=f(q,2);
+  $('a34mr').textContent=th(np)+' × '+h+' × 8 = '+th(used)+' bytes: '+(fit?'fits the 200,000 store.':'over the 200,000 store by '+th(used-B)+'.')+
+    ' Keeping '+h+' entries, a bad part is flagged after '+(isFinite(avg)?f(avg,1):'more than '+TMAX)+' periods on average'+(miss?' ('+miss+' of '+NP+' made-up parts not flagged in '+TMAX+')':'')+
+    '; cut the history and the flag comes later. One fading score costs '+th(np*8)+' bytes but blurs.'; }});
+['a34mp','a34mh','a34mq'].forEach(id=>$(id).oninput=()=>P.redraw()); P.redraw();
+})();
+</script><!--/gwjs 46eng24-->
+<!--gwjs 46eng22--><script>
+(function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
+const rng=s=>{ s=s>>>0; return ()=>{ s=(s*1664525+1013904223)>>>0; return (s+0.5)/4294967296; }; };
+const bx=(P,x0,x1,y0,y1,c,op)=>{ P.ctx.globalAlpha=op; P.poly([[x0,y0],[x1,y0],[x1,y1],[x0,y1]],null,c); P.ctx.globalAlpha=1; };
+const g=rng(4622), base=[], slw=[], ord=[0,4,7,2,8,5,1,6,3];
+for(let i=0;i<9;i++){ base.push(20+60*g()); slw.push(400+550*g()); }
+const P=plane($('a34qv'),{x:[-170,1010],y:[-1.4,9.6],grid:0,labels:false,aspect:0.7,draw:P=>{
+  const n=+$('a34qn').value, k=Math.min(+$('a34qk').value,n), d=Math.min(+$('a34qd').value,n), s=Math.min(+$('a34qs').value,n-d);
+  const kind=new Array(n).fill('ok'); let c=0; ord.filter(i=>i<n).forEach(i=>{ if(c<d) kind[i]='dead'; else if(c<d+s) kind[i]='slow'; c++; });
+  const tm=kind.map((q,i)=>q==='dead'?Infinity:q==='slow'?slw[i]:base[i]);
+  for(let t=0;t<=1000;t+=250){ P.line(t,-0.3,t,n-0.2,'--grid',0.7); P.text(t+' ms',t,-1.1,'--muted',t===0?'left':t===1000?'right':'center',10); }
+  for(let i=0;i<n;i++){ const y=n-1-i; P.text('copy '+(i+1),-20,y-0.15,'--muted','right',10);
+    if(kind[i]==='dead'){ P.line(-5,y-0.3,55,y+0.3,'--ember',2.4); P.line(-5,y+0.3,55,y-0.3,'--ember',2.4); P.text('dead',70,y-0.15,'--ember','left',10); }
+    else bx(P,0,tm[i],y-0.28,y+0.28,kind[i]==='slow'?'--gold':'--teal',0.6); }
+  const sorted=tm.slice().sort((a,b)=>a-b), tk=sorted[k-1], tall=sorted[n-1];
+  if(isFinite(tall)) P.line(tall,-0.4,tall,n-0.3,'--muted',1.4,[4,3]);
+  if(isFinite(tk)){ P.line(tk,-0.4,tk,n+0.2,'--plum',2.4); P.text('quorum acts',Math.min(tk+8,840),n+0.15,'--ink','left',11); }
+  else P.text('quorum never acts',1000,n+0.15,'--ember','right',11);
+  ['n','k','d','s'].forEach((q,j)=>$('a34q'+q+'o').textContent=String([n,k,d,s][j]));
+  const alive=n-d, meet=2*k-n;
+  let v='Act on '+k+' of '+n+': ';
+  v+= isFinite(tk)? 'the quorum acts after '+Math.round(tk)+' ms. ' : 'only '+alive+' of '+n+' can answer, fewer than '+k+': the quorum waits for ever. ';
+  v+= isFinite(tall)? 'Waiting for all: '+Math.round(tall)+' ms. ' : 'Waiting for all: never, a dead copy holds it. ';
+  v+='It survives n − k = '+(n-k)+' failures; two quorums overlap in 2k − n = '+meet+(meet>=1?' copy'+(meet>1?'ies':'')+', so they meet.':', so two quorums may not meet.');
+  $('a34qr').textContent=v.replace('copyies','copies'); }});
+['a34qn','a34qk','a34qd','a34qs'].forEach(id=>$(id).oninput=()=>P.redraw()); P.redraw();
+})();
+</script><!--/gwjs 46eng22-->
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>
