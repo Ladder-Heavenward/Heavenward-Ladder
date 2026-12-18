@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>39·eng3 · How Does Stored State Carry a Program?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r39eng2.html">← 39·eng2 how does a machine remember a brief event?</a><a href="r39logi.html">next: 39·logi can a table of best answers so far find the best plan? →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">39·eng3 · engineering</span></div>
+  <h1>How Does Stored State Carry a Program?</h1>
+  <p data-pid="143cde">How does stored state carry a program? Calls arrive faster than one server can take them, a cart must find its way round a plant, a machine must run its cycle step by step. A fixed cam or a fixed wiring does one job in one order, and a new order needs a new part. Once a machine can store state, inventors kept making one move: they stored the order of the work too, as latched requests waiting their turn, as codes written along a path, or as a counter stepping through a table. This page teaches the move with real machines from the patent office’s records, oldest first, and reads them with 39h’s latches and rows of catches, 39i’s adding with gates, 39j’s machine that follows a list and 39p’s tables wired by hand.</p>
+  <p class="gesture" data-pid="49c20e">Ask what the machine must remember, and for how long. Ask whether the order of its work could be stored as bits, beside the work or on the path it travels. Then ask what steps through the stored order: a server going round, a traveller moving on, or a counter adding one.</p>
+</header>
+
+<section class="class step" data-step="39eng31">
+  <h2 class="sthead"><span class="stno">39eng31</span>Requests Held and Served in Turn</h2>
+  <p data-pid="78a5c2">Joy runs a workshop where eight machines each send a pulse when they need a fresh bin, and one carrier serves them. A pulse that comes while the carrier is busy must not be lost. A switch of 1933 met the same need with impulses: it latched each one as it came and served them one at a time.</p>
+  <p data-pid="626427">Each machine’s pulse sets its own latch (39h2), and the latch holds the request after the pulse has gone. The server steps round the latches in turn, by the remainder of its count by the number of latches; at a set latch it serves the request and clears the latch. From here on, a <i>waiting row</i> is a row of latches, one for each source, that holds every request until it is served.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s eight latches, server at step 13">
+13 = 8 \cdot 1 + 5 @@ the server looks at latch 5
+0010\,0101 @@ latches 0, 2 and 5 set
+\htmlClass{new}{0000\,0101} @@ latch 5 served and cleared
+  </pre>
+  <p data-pid="298b70">A row of n latches holds any of 2ⁿ patterns of waiting (39h4), so the row remembers exactly which sources wait, not merely how many. A source that sends twice before it is served is served once: the latch was already set.</p>
+  <p data-pid="2e3803">Hold-and-serve technique: <b>let each request set its own latch, and let one server step round the latches in turn, serving and clearing each one that is set; no request is lost while it waits, every source is reached within one round, and the row of latches is the stored state of who is waiting.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·eng3.1.1</span><span class="ph understand">understand</span>Why does a latch for each source keep a request from being lost, and what does a source that asks twice before it is served receive?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39eng32">
+  <h2 class="sthead"><span class="stno">39eng32</span>A Route That Carries Its Program</h2>
+  <p data-pid="5fb7ec">Terry’s cart carries parts round a plant. A vehicle guided by bar codes written on its path, of 1985, read a code at each place where a choice was made and did what the code said. The cart holds no map: the program is written on the floor, and a new route is a new set of codes.</p>
+  <p data-pid="821f51">A code of n bars, each dark or light, names one of 2ⁿ commands (39h4). The cart keeps only a reader and a short table that turns each code into an action. The place the cart has reached plays the part of 39j’s counter: each mark is fetched as the cart arrives and run, and the cart moves on to the next (39j2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s codes, four bars">
+2^4 = 16 \text{ commands} @@ four bars, dark or light
+0110 \mapsto \text{turn left} @@ one row of the cart’s table
+\htmlClass{new}{\text{place} \to \text{code} \to \text{action}} @@ the path is the program
+  </pre>
+  <p data-pid="b4c4f5">The item, not the path, can carry the program too. A machine for sorting perforated cards of 1933 carried settable catches with each card and set them as it passed a slanted cam line, so the card carried its own routing to its bin. A pattern card for looms of 1909 was made of movable stops in notches, so the same card was programmed again by resetting the stops.</p>
+  <p data-pid="1f1e35">Route-program technique: <b>write the instructions where the traveller will meet them, on the path or on the item, one at each place where a choice is made; the traveller reads each as it arrives and does it, so it holds only a reader and a table of what each code means, and a new route is a new set of marks, not a new traveller.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·eng3.2.1</span><span class="ph understand">understand</span>Why does a traveller that reads codes from its path need no map, and what must it hold instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39eng33">
+  <h2 class="sthead"><span class="stno">39eng33</span>A Counter and a Table Make a Sequence</h2>
+  <p data-pid="1f277d">Claire’s washer runs its cycle in steps: fill, wash, drain, rinse, drain, spin. In place of a drum of cams, a counter holds the step number and a table gives what each step switches on. The counter is a row of catches with an adder that adds one at each tick (39i); the table is wired from gates row by row (39p) or stored in cells.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s washer, a counter of three catches">
+000 \mapsto \text{fill} @@ step 0: the inlet valve on
+001 \mapsto \text{wash} @@ step 1: the drum turning
+101 \mapsto \text{spin} @@ step 5: the drum fast, the drain open
+\htmlClass{new}{2^3 = 8 \text{ steps at most}} @@ three catches (39h4)
+  </pre>
+  <p data-pid="e91171">Give the table one more column, the next step, and the counter need not only add one. The row can send the machine back to repeat a rinse, skip a step, or wait until a level switch says the drum is full. The run is then a function from states to states, fixed by its first state (39j2), and changing the table changes the cycle with no new part cut (39j4).</p>
+<div class="eqline c6" data-tex="\text{state}_{k+1} = \text{next}(\text{state}_k,\ \text{inputs})"></div>
+  <p data-pid="e84cd1">Counter-and-table technique: <b>a counter of n catches steps through up to 2ⁿ states; feed its state to a table as the address and let the row’s bits drive the machine, and the machine runs the sequence the table holds; add a column for the next state, read with the inputs, and the table can repeat, skip and wait, so the cycle is stored, not cut.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·eng3.3.1</span><span class="ph understand">understand</span>How do a counter and a table together run a sequence, and what does a column for the next state add?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39eng34">
+  <h2 class="sthead"><span class="stno">39eng34</span>Where It Climbs</h2>
+  <p data-pid="65608b">Stored state soon held the place of the data as well as the order of the work. A buffer memory of 1980 filed each item in a small fast store at a place set by part of its name, and kept the rest of the name there to check, so one look and one compare said whether the copy was the one wanted. 39·comp asks why fast memory is small, and 39·comp14 how a cache decides what to keep.</p>
+  <pre class="lines" data-k="ember" data-label="this page: where stored state climbs">
+\text{a function as a table} @@ rung 9
+\text{a place named by two numbers} @@ rung 18
+\text{latches, counters, stored programs} @@ rung 39
+\htmlClass{new}{\text{a counter fed back into itself}} @@ rung 43
+  </pre>
+  <p data-pid="df4551">Below this page, 9·eng4 holds a function as a table, 18·eng3 names a place by two numbers, and 39·eng2 shows how a latch holds its bit. 39·inde2 steps a production machine through its cycle with such a controller. Higher up, a counter fed back through its own table makes a repeating sequence, the move of 43·eng2.</p>
+  <p data-pid="e209ff">Climbing technique: <b>once a machine stores state, the table, the address and the order of the work can all be stored and changed; what grows higher up is what is fed back into the store, and what the stored sequence can be made to do.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·eng3.4.1</span><span class="ph understand">understand</span>What can a machine change without a new part once the order of its work is stored as state?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39eng35">
+  <h2 class="sthead"><span class="stno">39eng35</span>Moves to Watch Out For</h2>
+  <p data-pid="72c76f">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{count the requests, not who sent them}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a count forgets which source waits; keep one latch for each (39eng31)
+\text{serve the newest request first}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a busy source can then shut out the rest; step round in turn (39eng31)
+\text{store the whole route in the cart}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but every change of route means reprogramming every cart (39eng32)
+n \text{ bars}:\ n \text{ commands}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; n bars name 2 to the n commands (39eng32)
+\text{read the next state before the inputs}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the next state depends on the inputs; read them with the row (39eng33)
+\text{a new cycle needs a new counter}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; change the table, not the counter (39eng33)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·eng3.5.1</span><span class="ph understand">understand</span>Which move above loses who is waiting, and why does a stored cycle change by its table rather than by its counter?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">39·eng3.6.1</span><span class="tagq">do</span>Write the table for a machine cycle you know, with a column for the next step, and run it by hand from its first state.</div>
+  <div class="chq"><span class="chid">39·eng3.6.2</span><span class="tagq">make</span>Design a set of codes for a cart’s path, choosing how many bars are needed for the commands it must obey, and say what its table holds.</div>
+  <div class="chq"><span class="chid">39·eng3.6.3</span><span class="tagq">converse</span>Every request in a waiting row is served within one round. Decide whether that means requests are served in the order they came, and give a reason.</div>
+  <div class="chq"><span class="chid">39·eng3.6.4</span><span class="tagq">edge</span>Say what happens to a route written on a path when a mark is dirty or missing, and to a waiting row when one source asks without pause.</div>
+  <div class="chq"><span class="chid">39·eng3.6.5</span><span class="tagq">open</span>Choose a machine you use that still runs a fixed order, and say what storing its order as state would gain and lose.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r39eng2.html">← 39·eng2 · how does a machine remember a brief event?</a><a href="r39logi.html">39·logi · can a table of best answers so far find the best plan? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="3454ee">A row of latches holding requests until served is a set of <b>request flags</b> or an <b>interrupt register</b>, and a server stepping round them in turn is <b>round-robin scheduling</b> or <b>polling</b>. A vehicle that follows codes or lines on the floor is an <b>automated guided vehicle</b>, and the codes are <b>bar codes</b>; an item that carries its own routing uses <b>routing tags</b>. A counter whose state addresses a table that sets outputs and the next state is a <b>finite-state machine</b> or <b>sequencer</b>, and, with the table stored in cells, a <b>microprogrammed controller</b>; the washer’s fixed version is a <b>timer</b> or <b>programmer</b>. A small fast store filed by part of each item’s name, with the rest kept as a <b>tag</b>, is a <b>direct-mapped cache</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="0a2ccb">From the United States patent office’s Official Gazette, as the sweep of patents records them: a pattern card for looms made of movable stops in notches, 1909; a switch latching impulses and serving them one at a time, 1933; a machine for sorting perforated cards whose cards carry settable catches, 1933; a word oriented high speed buffer memory system, 1980; a vehicle guided by bar codes written on its path, 1985. Where no inventor is named here, the sweep’s lines do not give one.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

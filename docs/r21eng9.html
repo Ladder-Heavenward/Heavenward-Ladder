@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·eng9 · How Do Arcs and Wedges Carry Force?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21eng8.html">← 21·eng8 how do waves and phases do the work?</a><a href="r21concl.html">next: 21·∎ conclusion →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">21·eng9 · engineering</span></div>
+  <h1>How Do Arcs and Wedges Carry Force?</h1>
+  <p data-pid="c22573">How do arcs and wedges carry force? Sort tens of thousands of old patents by why each change works, and a few moves come up again and again, from the age of steam to the age of chips. This is one of them. Force can be traded along a curve: a curved platen rolls pressure across a sheet a strip at a time, and a wedge set at an angle grips harder the harder it is pulled. This page teaches the move with real patented machines as worked cases, oldest first, using 21b4’s sides of a right triangle, 21j3’s arc rθ, 21k2’s halves, 21g2’s slope of the cosine, 21phys1’s pushes added part by part and 21phys2’s block that holds on a slope. Its lower-rung sibling, <a href="r05eng2.html">5·eng2</a>, traded force for distance by fixed ratios and left the curved platen and the snubber’s wedge for this rung; <a href="r21eng7.html">21·eng7</a> splits pushes along and across to cancel them.</p>
+  <p class="gesture" data-pid="d0ec3a">Find the angle the push passes through: the slant of a face, the lean of a link, the turn of a crank or roller. Split the push into its part along the motion and its part square to it. Then ask how that split changes as the parts move, and whether rubbing at the slant is enough to hold the load by itself.</p>
+</header>
+
+<section class="class step" data-step="21eng91">
+  <h2 class="sthead"><span class="stno">21eng91</span>A Curved Face Meets the Work Along a Strip</h2>
+  <p data-pid="5371fc">Evita prints on a small press. A flat platen meets the whole forme at once, so to press every letter hard it must push with that pressure times the whole area. A curved platen, a part of a cylinder of radius R, touches the forme only along a strip, and is rolled across it. The packing under the sheet gives a little, a depth δ. The edge of the strip is where the circle has come down by δ: at an angle θ from the lowest point, the circle has risen R(1 − cos θ) and reached sideways R sin θ (21b4). From here on, the <i>pressing strip</i> is the band where a curved face touches the work.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s platen, R = 20 cm, packing gives 0.05 cm">
+\delta = R(1 - \cos\theta) = 2R\sin^2\tfrac{\theta}{2} @@ halves (21k2)
+0.05 = 40 \sin^2\tfrac{\theta}{2}:\ \sin\tfrac{\theta}{2} \approx 0.0354 @@ 
+\theta \approx 0.0707,\ \ R\sin\theta \approx 1.41 \text{ cm} @@ sin h near h (21f)
+\text{strip}: 2 \times 1.41 \times 20 \approx 57 \text{ cm}^2 @@ the forme is 20 cm across
+\htmlClass{new}{\tfrac{600 \text{ cm}^2}{57 \text{ cm}^2} \approx 10.6} @@ a tenth of the force, same pressure
+  </pre>
+  <p data-pid="fe85fd">Rolled without sliding, the platen’s face moves with the sheet: to cross the forme’s 30 cm it turns through an arc of 30 cm, so by 21j3 its turn is 30 over 20, or 1.5. Nothing smears, and every letter gets the strip’s full pressure in turn. The patents use the same contact for its rolling: a roller vessel of 1893 carried a body on rollers turned at its own speed, so rolling replaced rubbing at the contact. <a href="r16rail2.html">16·rail2</a> finds the small patch where a wheel meets its rail.</p>
+  <p data-pid="bd73a7">Line-contact technique: <b>a curved face of radius R pressed on a flat one touches it only along a strip of half-width R sin θ, where R(1 − cos θ) is how far the work gives; so a given force makes a pressure larger by the whole area over the strip’s, and rolling the curve across the work, its face travelling R times its turn, brings that pressure to every part in turn without sliding.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·eng9.1.1</span><span class="ph understand">understand</span>Why does a curved face pressed on a flat one give a far greater pressure for the same force, and what sets the width of the strip it touches?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21eng92">
+  <h2 class="sthead"><span class="stno">21eng92</span>The Wedge at an Angle: Grip That Grows With the Load</h2>
+  <p data-pid="3d2c23">Terry fits a wedge to damp a trailer’s spring. The load L pushes the wedge down against a face slanted at α to the load’s line, and the wedge rubs on an upright wall as the spring works. The slanted face pushes back square to itself; split that push into a part along the load and a part into the wall (21phys1). Leave out the rubbing on the slant. From here on, the <i>wall squeeze</i> is the push of the wedge square into the wall it rubs on.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s wedge, rubbing μ = 0.3">
+N\sin\alpha = L @@ along the load
+\text{squeeze} = N\cos\alpha = \tfrac{L}{\tan\alpha} @@ into the wall
+\text{drag} = \mu \tfrac{L}{\tan\alpha},\ \ \alpha = \tfrac{\pi}{4}:\ 0.3\,L @@ 
+L = 2000 \text{ N}:\ 600 \text{ N};\ \ L = 4000 \text{ N}:\ 1200 \text{ N} @@ 
+\htmlClass{new}{\alpha = \tfrac{\pi}{6}:\ \text{drag} \approx 0.52\,L} @@ shallower, harder
+  </pre>
+  <p data-pid="2c283d">The drag rises in step with the load, so the damping suits a light trailer and a full one alike. The move recurs. The oldest here is a windlass of 1929: a pawl clicking on a ratchet locks only at its teeth, so a roller is set to wedge in a tapered pocket, locking at any point and in silence. A sewing machine clamp of 1942, set anywhere along a shaft, slants its pressing face to the shaft so that one push both clamps and locks. A clutch of 1953 has a ramp that turns the very turning it carries into more grip, so a small push only has to start it; and a wedge snubber of 1961 turns load into rubbing pressure, so its damping grows with the load, as Terry’s does.</p>
+  <p data-pid="2a918c">The windlass roller holds by itself because of 21phys2: a block on a slope holds whatever it weighs once the tangent of the slope is at most μ. A wedge or roller whose angle meets that test cannot be pushed out by its load. <a href="r21mech6.html">21·mech6</a> cuts a cam whose lobes hold that same angle at every width. Wedge-angle technique: <b>a push on a face slanted at α splits into a part along the push and a part square to it; a wedge between a load and a wall squeezes the wall with the load over tan α, so rubbing there grows in proportion to the load, a shallower angle squeezes harder, and once tan α is at most μ the wedge holds by itself whatever the load.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·eng9.2.1</span><span class="ph understand">understand</span>Why does the grip of a wedge between a load and a wall grow with the load, and what does its angle decide about how hard it squeezes and whether it holds?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21eng93">
+  <h2 class="sthead"><span class="stno">21eng93</span>Arcs and Toggles: The Ratio Changes With the Angle</h2>
+  <p data-pid="ddf4a8">Mike heads nails on a machine that drives its die through a toggle: two links of length l meet at a knee and push the die along a line. Each link leans at θ to that line. A push F square to the line at the knee is shared by the two links; each carries T, and their parts square to the line add to F (21phys1). The part of T along the line is what drives the die.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s toggle">
+2T\sin\theta = F @@ at the knee
+P = T\cos\theta = \tfrac{F}{2\tan\theta} @@ along the line
+\theta = \tfrac{\pi}{6}:\ P \approx 0.87\,F @@ 
+\theta = 0.1:\ P \approx 5.0\,F @@ 
+\htmlClass{new}{\theta = 0.02:\ P \approx 25\,F} @@ most where the work is
+  </pre>
+  <p data-pid="792bbd">A crank has the same kind of changing ratio. A pump of 1880 put the slot of its crosshead inside the piston, so a pin at radius r on the turning shaft drives the piston along x = r cos θ. By 21g2 the piston moves r sin θ for each unit of turn: fully at mid-stroke, not at all at the ends. A crank guide of 1985 for two opposed cylinders slid a block in a straight guide for the same pure swing, with no side load from a swinging link.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s pump, r = 3 cm">
+x = r\cos\theta,\ \ \text{slope } {-r\sin\theta} @@ 21g2
+\theta = \tfrac{\pi}{2}:\ 3 \text{ cm for each unit of turn} @@ mid-stroke
+\theta = 0,\ \pi:\ 0 @@ the ends
+\htmlClass{new}{\text{a drum}: \theta = \tfrac{s}{r} = \tfrac{0.2}{0.5} = 0.4} @@ a length made a turn (21j3)
+  </pre>
+  <p data-pid="cb5cee">The move recurs. A type-writing machine of 1890 let its swinging driver bear on a track square to the slide, so the push stayed along the motion with no side load. A bicycle of 1895 replaced its crank with a shaped cam and lever, so the ratio could be shaped over the stroke. A humidifier of 1947 wound the end of a sensor that moved too little on a small drum, so its length became a turn, as on Jean’s last line. A truck hoist of 1971 let its ram swing on a link, so a small ram gave the full tip. <a href="r21mech5.html">21·mech5</a> reads scissor arms and links by their angles.</p>
+  <p data-pid="282d3a">Angle-ratio technique: <b>where a link, crank or drum carries a push, the ratio of input to output is a sine, cosine or tangent of an angle that changes as the parts move, so read it at each angle; a toggle drives with its knee push over twice the tangent of its links’ lean, without bound as they straighten, a crank moves its slide r sin θ for each unit of turn, and a drum turns a length s into a turn s over r.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·eng9.3.1</span><span class="ph understand">understand</span>Why does a toggle push hardest as its links straighten, and why does a crank move its slide fastest in the middle of its stroke?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21eng94">
+  <h2 class="sthead"><span class="stno">21eng94</span>A Wedge Wrapped Round a Circle, and Where It Climbs</h2>
+  <p data-pid="069e87">A sawing machine of 1905 had to hold work hard against a cutter yet change it quickly, so it pressed the work with a roller on an off-centre axle: a part turn tightens or frees it. Claire makes one. Her roller has radius R, and its axle is set off its centre by e. As it turns through θ, its face moves toward the work by e sin θ for each unit of turn (21g2), while a point on its face moves R for each unit of turn (21j3). So it climbs like a wedge whose slope is the one over the other. From here on, an <i>eccentric’s slope</i> is e sin θ over R.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s roller, R = 3 cm, grip μ = 0.2">
+\text{slope} = \tfrac{e\sin\theta}{R} @@ rise over run
+e = 0.3:\ \text{slope} \le 0.1 < 0.2 @@ holds at every turn (21phys2)
+e = 0.9:\ \text{slope up to } 0.3 @@ can slip
+\htmlClass{new}{\sin\theta \le \tfrac{0.2}{0.3}:\ \theta \le \arcsin 0.67 \approx 0.73} @@ holds only so far (21m)
+  </pre>
+  <p data-pid="f20e79">A plate tilted on a shaft is a wedge wrapped round a circle too. A fuel pump of 1959 drove its pistons from such a plate, each at reach r from the shaft, so each rides up and down 2r tan α in a turn; changing the tilt α changes the delivery smoothly at a fixed speed. A retarder of 1967 for slowing rail wagons in a yard made each wagon turn a resisting screw, a wedge wound round a post, so its motion was taken smoothly.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a tilted plate, r = 2 cm">
+\text{stroke} = 2r\tan\alpha @@ 
+\alpha = 0.1:\ 4 \times 0.1003 \approx 0.40 \text{ cm} @@ 
+\htmlClass{new}{\alpha = 0.05:\ \approx 0.20 \text{ cm}} @@ half the tilt, half the stroke
+  </pre>
+  <p data-pid="ed294e">Where it climbs. A toggle’s links near the straight line are slender posts under a great push, and how hard such a post can be pushed before it bows sideways waits for rung 24’s 24·strc.</p>
+  <p data-pid="93ac2c">Wrapped-wedge technique: <b>an eccentric, a tilted plate or a screw is a wedge wound round a circle: its rise for each unit of turn over its face’s travel is its slope, so an eccentric of offset e on radius R has slope e sin θ over R and holds by itself wherever that is at most μ, and a plate tilted at α gives a stroke of twice its reach times tan α.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·eng9.4.1</span><span class="ph understand">understand</span>How is an eccentric roller or a tilted plate a wedge wound round a circle, and what decides whether an eccentric holds by itself?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21eng95">
+  <h2 class="sthead"><span class="stno">21eng95</span>Moves to Watch Out For</h2>
+  <p data-pid="4922e8">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a flat platen, pressed all at once}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but needs the pressure times the whole area; roll a curve across (21eng91)
+\text{a wedge’s grip is fixed}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the wall is squeezed with the load over tan α, so the grip grows with the load (21eng92)
+\text{steeper wedge, harder squeeze}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the squeeze is the load over tan α, so a shallower wedge squeezes harder (21eng92)
+\text{toggle push} = 2F\tan\theta\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; upside down: it is F over twice tan θ, largest as the links straighten (21eng93)
+\text{a crank moves its slide evenly}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; it moves r sin θ for each unit of turn: fastest mid-stroke, still at the ends (21eng93)
+\text{any eccentric locks}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it holds only where e sin θ over R is at most μ (21eng94)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·eng9.5.1</span><span class="ph understand">understand</span>Which move above puts the tangent of a toggle’s angle the wrong way up, and where along the stroke does a toggle push hardest?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·eng9.6.1</span><span class="tagq">do</span>Measure the slant of a wedge or door stop, guess the grip of its faces, and say whether it should hold by itself and how hard it squeezes for a chosen push.</div>
+  <div class="chq"><span class="chid">21·eng9.6.2</span><span class="tagq">make</span>Make a toggle from two strips and a pin. Measure how far its ends move for a small move of the knee at several angles, and compare the ratio with twice the tangent of the links’ lean.</div>
+  <div class="chq"><span class="chid">21·eng9.6.3</span><span class="tagq">converse</span>A wedge whose angle has a tangent at most its grip holds by itself. Decide whether a wedge that holds by itself must have so small an angle, and give a reason.</div>
+  <div class="chq"><span class="chid">21·eng9.6.4</span><span class="tagq">edge</span>Say what happens to a toggle’s push as its links come into a straight line, and to a curved platen’s pressing strip as its radius grows without end.</div>
+  <div class="chq"><span class="chid">21·eng9.6.5</span><span class="tagq">open</span>Arcs, wedges, toggles and eccentrics all set a ratio by an angle. Say whether you think every mechanism that trades force for distance can be read as a wedge at some angle, and how you would test the idea on one you have not met.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21eng8.html">← 21·eng8 · how do waves and phases do the work?</a><a href="r21concl.html">21·∎ · conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="b70d08">The pressing strip is a <b>line contact</b>, and the patch where curved bodies meet a <b>contact patch</b>, studied as <b>Hertzian contact</b>. A press whose curved platen rolls across the type is a <b>cylinder press</b> or <b>flatbed cylinder press</b>, as against a <b>platen press</b>; the locked-up type is the <b>forme</b>. Splitting a push along and across is <b>resolving</b> it into <b>components</b>. A block that holds once tan α is at most μ is at its <b>angle of friction</b>, and a wedge, screw or cam that holds by itself is <b>self-locking</b>. The rubbing wedge in a spring is a <b>friction wedge</b> or <b>friction snubber</b>, a damper whose drag grows with load; a roller that wedges in a tapered pocket is a <b>roller clutch</b>, kin of the <b>sprag clutch</b> and the <b>freewheel</b>; a ramp that turns carried torque into grip is a <b>ball ramp</b>, a <b>self-energizing</b> action. Two links that drive harder as they straighten are a <b>toggle mechanism</b>, the ratio of push gained its <b>mechanical advantage</b>. A crank whose pin runs in a slot is a <b>Scotch yoke</b>, giving <b>simple harmonic motion</b>. A shaped part that sets a ratio over the stroke is a <b>cam</b> with its <b>follower</b>. A roller on an off-centre axle is an <b>eccentric</b>, as in a <b>cam clamp</b>; a tilted plate driving pistons is a <b>swashplate</b>; and a drive whose radius changes smoothly a <b>continuously variable transmission</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="250b48">Friedrich Koenig built a steam-driven press with a rolling cylinder in 1814. Guillaume Amontons set out the laws of rubbing in 1699, which give the angle at which a wedge holds; Heinrich Hertz worked out the contact of curved elastic bodies in 1882. The patent cases are from a sort of 38,453 patents granted from 1790 to 1993; the year of each is its grant year from the patent office’s own Gazette, and the inventors are not named in the sort. Rolling: a curved platen rolled across the forme (undated in the sort); <i>Roller vessel or boat</i> (1893) (not yet revisited). Wedges: <i>Windlass</i> (1929); <i>Sewing machine</i>, work clamp (1942); a ramp that turns carried torque into clutch grip, US 2,649,941 (1953); a wedge snubber whose friction grows with load, US 3,005,418 (1961) (not yet revisited). Angles: <i>Pump</i>, crosshead slot in the piston (1880); <i>Wire-nail machine</i> (1886); <i>Type-writing Machine</i> (1890); a bicycle with a cam-lever drive (1895); <i>Water flow control for humidifiers</i> (1947); <i>Swinging cylinder truck hoist</i> (1971); <i>Crank guide assembly for an engine with two opposed cylinders</i> (1985) (not yet revisited). Wrapped wedges: <i>Handhold-sawing machine</i> (1905); <i>Fuel injection system</i> (1959); <i>Retarder arrangement for marshalling yards</i> (1967) (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

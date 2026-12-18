@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>24·eng3 · Why Does a Correcting Loop Hunt, and How Is It Calmed?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r24eng2.html">← 24·eng2 why do new machines copy the look of old ones?</a><a href="r24chme.html">next: 24·chme how do a tank’s level, contents and temperature change over time? →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">24·eng3 · engineering</span></div>
+  <h1>Why Does a Correcting Loop Hunt, and How Is It Calmed?</h1>
+  <p data-pid="cf566c">Why does a correcting loop hunt, and how is it calmed? An engine governor sets its speed too high, then too low, then too high again; a tank whose pump reads its float only now and then fills past its mark and drains below it. <a href="r13eng.html">13·eng</a> fed back a correction in proportion to the gap and eased it with the gap’s slope; this page asks how the gap moves in time, with the rate statements of rung 24. Sorted by why each change works, patents from the 1870s to the 1980s show three terms: one in proportion to the gap, which leaves a leftover; one on its rate, which damps the swing; and one on the gap added up, which clears the leftover. The page uses 24h1’s shift to rest, 24h2’s steady swing, 24h3’s trial equation, 24k4’s steps that punish the plain walk and 24m1’s resting places.</p>
+  <p class="gesture" data-pid="04aae0">Write the gap as a function of time and turn the loop into a rate statement for it. Ask whether the push sets the gap’s rate or the rate of its rate, and whether the push comes at once or only at looks spaced in time. Then find the trial equation or the factor each look multiplies by, and read from it whether the gap settles, swings while settling, or swings for ever. Last, ask whether the gap settles at 0 or at a leftover, and add the gap added up if it must be 0.</p>
+</header>
+
+<section class="class step" data-step="24eng31">
+  <h2 class="sthead"><span class="stno">24eng31</span>Gain, and the Gap Proportion Leaves</h2>
+  <p data-pid="ddbf4a">In 1893 a water lift let its water level set its pump’s power through a small servo: the lower the level, the harder the pump worked. Joy’s tank works the same way. Its mark is m, its level y, and a steady draw D takes water out; the pump puts in the gain g times the gap m − y. Measured in centimetres of level, the level’s rate is what comes in less what goes out, and the statement is 24h1’s shift to rest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s tank, cm and minutes">
+y^{\prime} = g(m - y) - D @@ in less out
+y^{\prime} = -g\big(y - (m - \tfrac{D}{g})\big) @@ a shift to rest (24h1)
+y = A + (y_0 - A)e^{-gt},\ \ A = m - \tfrac{D}{g} @@ k = −g < 0: heads to A
+D = 3,\ g = 0.5:\ \ m - y \to 6 @@ the leftover gap
+\htmlClass{new}{g = 2:\ \ m - y \to 1.5,\ \text{four times as fast}} @@ e^(−2t) against e^(−t/2)
+  </pre>
+  <p data-pid="1d6c1b">Two things are read off at once. The level heads for a resting value below the mark by D over g: <a href="r13eng.html">13·eng</a>’s leftover gap, now as the place the solution rests. And it heads there as e to the minus g t, so the gain sets the pace as well as the leftover. A larger gain gives a smaller leftover and a quicker approach, with no overshoot at all, since e to the minus g t never changes sign. So far, more gain looks only good. A boiler feed regulator of 1878, worked by a float, and a tractor hitch of 1963, whose floating lever weighed the plough’s pull against the hitch’s depth, both held their quantities this way, near the mark but not on it.</p>
+  <p data-pid="2e45c3">Proportion technique: <b>a loop whose push is the gain times the gap, acting at once on the quantity’s rate, obeys a shift to rest: the gap heads, without overshoot, to the load over the gain, at the pace e to the minus gain times time; a larger gain shrinks the leftover and speeds the approach, but never clears the leftover.</b> Where the reading comes from when the level is hidden, see <a href="r13eng2.html">13·eng2</a>; a load that corrects itself with no reading at all is <a href="r13eng3.html">13·eng3</a>’s move.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·eng3.1.1</span><span class="ph understand">understand</span>What does a loop that pushes in proportion to the gap, at once, do to the gap over time, and what does a larger gain change?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24eng32">
+  <h2 class="sthead"><span class="stno">24eng32</span>Hunting: Too Much Gain, or Too Late a Look</h2>
+  <p data-pid="d31bb2">Now give Joy’s pump a lag. Its float is read only once every h minutes, and the pump holds that reading’s push until the next look. Take the draw as nothing, so the mark can be reached. Between looks the level rises by the push times h, so each look’s gap is the last one less the gain times h times the last one: the gap is multiplied by the same factor at every look, as in 24k4’s plain walk.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s tank, read every h minutes">
+e_{n+1} = e_n - h g\,e_n = (1 - hg)\,e_n @@ one look
+g = 0.5,\ h = 1:\ \ 1 - hg = 0.5 @@ halves: settles, no swing
+h = 3:\ \ 1 - hg = -0.5 @@ overshoots, swings, shrinks
+h = 5:\ \ 1 - hg = -1.5 @@ swings and grows
+\htmlClass{new}{|1 - hg| < 1 \Leftrightarrow 0 < hg < 2} @@ as 24k4: settles exactly then
+  </pre>
+  <p data-pid="a9638d">Only the product of gain and lag counts. While it is below 1 the gap shrinks from one side. Between 1 and 2 each look overcorrects, the level passes the mark, and the gap changes sign at every look while it shrinks. Past 2 each overcorrection is larger than the gap it corrects, and the level swings further and further. From here on, a loop <i>hunts</i> when its gap swings to and fro about the mark instead of settling on it. So the gain that the first footing called only good has a ceiling, and the ceiling falls as the lag grows: a loop that looks twice as late can stand only half the gain. Steam engine governors hunted for the same reason, their weights and valves always a little behind the speed they corrected.</p>
+  <p data-pid="dd537b">Hunting technique: <b>a loop that corrects the gain times the gap at looks h apart multiplies its gap by 1 less the gain times h at each look; it settles without a swing while that product is below 1, swings while settling between 1 and 2, and hunts with a growing swing past 2; so more gain or a longer lag each push a loop toward hunting.</b> <a href="r15auto.html">15·auto</a> finds the same swing in an engine’s on-off oxygen loop.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·eng3.2.1</span><span class="ph understand">understand</span>Why does only the product of a loop’s gain and its lag decide whether it settles, and what does the loop do on either side of each limit?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24eng33">
+  <h2 class="sthead"><span class="stno">24eng33</span>Calm It With a Rate Term</h2>
+  <p data-pid="ad7ee2">In 1956 a speed control was given a rate term to stop it hunting. Randy’s speed control moves its throttle at a pace set by the speed gap, and the throttle sets how fast the speed climbs. So the push lands on the rate of the gap’s rate: the gap’s second slope is minus a gain times the gap, which is 24h2’s steady swing. Its energy never changes, so the swing never dies; the speed hunts round its mark for ever, faster for a larger gain.</p>
+  <p data-pid="4ae7f1">The cure is to move the throttle also against the gap’s slope, the rate term, with its own gain d. Now the statement has a middle term, and 24h3’s trial equation reads it. From here on, a loop is <i>calmed</i> when every root of its trial equation is real and below 0, so every solution is a sum of dying growths and none swings.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s speed control, g = 4">
+e^{\prime\prime} = -g\,e @@ no rate term: steady swing (24h2)
+e^{\prime\prime} = -g\,e - d\,e^{\prime} @@ with the rate term
+r^2 + d\,r + g = 0 @@ the trial equation (24h3)
+d = 5:\ \ (r + 1)(r + 4) = 0 @@ roots −1 and −4: calmed
+d = 4:\ \ (r + 2)^2 = 0 @@ the edge of swinging
+\htmlClass{new}{d^2 \ge 4g \text{ and } d > 0} @@ calmed: real roots, both below 0
+  </pre>
+  <p data-pid="77677d">Since the two roots add to minus d and multiply to g, a positive g and a positive d put both below 0; their being real needs d squared at least 4g. At the edge, d squared equal to 4g, the gap closes as fast as it can without passing the mark: 24h3’s door closer. Below the edge the roots are not real and the gap swings while it dies away; 24h3 holds that case in trust, and 26·cb24 closes it. A gravity reference of 1988, which swung when shaken, was calmed the same way: its motion was measured and a force applied against its rate.</p>
+  <p data-pid="11d532">Rate-term technique: <b>when the push lands on the rate of the gap’s rate, the gain alone gives a steady swing that never dies; add a push against the gap’s slope, and the gap obeys a statement whose trial equation is r squared plus the rate gain times r plus the gain; with both gains positive and the rate gain squared at least four times the gain, both roots are real and below 0, and the loop settles without a swing.</b> <a href="r13eng.html">13·eng</a>’s third footing added the slope to look ahead; here it is the term that removes the swing. <a href="r20aero.html">20·aero</a> carries loops like this into an autopilot.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·eng3.3.1</span><span class="ph understand">understand</span>Why does a loop whose push lands on the rate of the gap’s rate swing for ever on gain alone, and what must be true of the two gains for a rate term to calm it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24eng34">
+  <h2 class="sthead"><span class="stno">24eng34</span>Clear the Leftover: Add Up the Gap</h2>
+  <p data-pid="7f4296">An automatic weigher of 1871 let its out-of-balance drive the adjuster until it vanished, so the loop could stop only at balance. An idle control of 1986 did the same with an engine’s idle speed, by the gap added up over time. Back to Joy’s tank with its steady draw D: now the pump adds to the first footing’s push a second gain k times the gap added up, I, whose rate is the gap itself. At any resting state every quantity is steady, so I is steady, so its rate, the gap, is 0. Taking slopes shows more: the draw drops out altogether.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s tank, added-up gap, g = 3, k = 2">
+e = m - y,\ \ I^{\prime} = e @@ the gap added up
+e^{\prime} = -y^{\prime} = D - g\,e - k\,I @@ in less out, turned round
+e^{\prime\prime} = -g\,e^{\prime} - k\,e @@ slopes; D is constant
+r^2 + 3r + 2 = (r + 1)(r + 2) = 0 @@ roots −1 and −2 (24h3)
+\htmlClass{new}{e = C_1 e^{-t} + C_2 e^{-2t} \to 0} @@ no leftover, whatever D
+  </pre>
+  <p data-pid="b42a0a">In 1913 a magnet was made to hold a plate in the air by feedback, and it needed all three terms. Left alone, the plate has a resting place that pushes (24m1): nearer the magnet the pull grows and it slams up; further away the pull fails and it drops. A push in proportion to the gap, larger than that pull’s growth, turns the resting place into one that holds; a rate term stops the plate bouncing; and the added-up gap carries the plate’s weight with no leftover sag. An electronic controller of 1960 gave all three terms, proportion, rate and the added-up gap, in one box.</p>
+  <p data-pid="2ab9db">Added-up-gap technique: <b>add to the push a gain times the gap added up over time; at any resting state that sum is steady, so the gap is 0, and taking slopes turns the loop into a statement in which a steady load does not appear, whose trial equation must have roots below 0 for the loop to settle; with a rate term and a large enough proportion, the three terms hold even a place that would push away.</b> Rung 26 carries the swings that die away and, at 26·elec8, loops read and corrected in samples.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·eng3.4.1</span><span class="ph understand">understand</span>Why does adding the gap added up over time clear the leftover gap that proportion leaves, and what must still be checked for the loop to settle?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24eng35">
+  <h2 class="sthead"><span class="stno">24eng35</span>Moves to Watch Out For</h2>
+  <p data-pid="c83637">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{more gain always settles faster}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with a lag, gain times lag past 2 makes the loop hunt with a growing swing (24eng32)
+\text{a slow look, the same gain}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; gain times lag is what counts; a longer lag needs a smaller gain (24eng32)
+\text{proportion alone reaches the mark}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; against a steady load the gap rests at the load over the gain (24eng31)
+\text{more gain stops the steady swing}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; gain alone on the rate of the rate swings faster, never dies; add the rate term (24eng33)
+\text{any rate gain will calm it}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; below the rate gain squared equal to four times the gain the roots are not real and it swings (24eng33)
+\text{add up the gap, and done}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the added-up term clears the leftover, but the new trial equation must still have roots below 0 (24eng34)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·eng3.5.1</span><span class="ph understand">understand</span>Which move above expects a larger gain to stop a loop from swinging, and what term does the job instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">24·eng3.6.1</span><span class="tagq">do</span>Take a loop that corrects in proportion to its gap against a steady load. Write its rate statement, find its leftover and its pace, then find the largest gain it can stand when it looks only at spaced times.</div>
+  <div class="chq"><span class="chid">24·eng3.6.2</span><span class="tagq">make</span>Make up a loop of your own whose push lands on the rate of the gap’s rate. Choose a gain and a rate gain that calm it, check the trial equation’s roots, and add a term that clears any leftover.</div>
+  <div class="chq"><span class="chid">24·eng3.6.3</span><span class="tagq">converse</span>A loop whose trial equation has only real, negative roots settles without a swing. Decide whether a loop that settles without a swing must have only real, negative roots, and give a reason.</div>
+  <div class="chq"><span class="chid">24·eng3.6.4</span><span class="tagq">edge</span>Say what the gap does when a loop looked at spaced times has gain times lag exactly one, and exactly two.</div>
+  <div class="chq"><span class="chid">24·eng3.6.5</span><span class="tagq">open</span>A real loop’s lag and load are seldom known exactly. Say how a designer might choose gains that keep the loop calm across the whole range they might take, and what you would want to measure first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r24eng2.html">← 24·eng2 · why do new machines copy the look of old ones?</a><a href="r24chme.html">24·chme · how do a tank’s level, contents and temperature change over time? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="f45048">The push in proportion to the gap is <b>proportional control</b>, its gain the <b>proportional gain</b>, and its leftover gap the <b>offset</b>, <b>droop</b> or <b>steady-state error</b>; the pace e to the minus gain times time is a <b>first-order response</b> with <b>time constant</b> one over the gain. A loop that swings about its mark <b>hunts</b> or <b>oscillates</b>, and a governor that does so suffers <b>governor hunting</b>; reading and correcting at spaced times is <b>sampled-data control</b>, and the swing it brings is <b>instability</b>. The rate term is <b>derivative action</b> or <b>rate feedback</b>, and calming a swing is <b>damping</b>: roots real and different give an <b>overdamped</b> loop, one double root a <b>critically damped</b> loop, and roots that are not real an <b>underdamped</b> loop; the trial equation is the <b>characteristic equation</b>. The gap added up is the <b>integral</b> of the error, and its term <b>integral action</b> or <b>reset</b>; the three together make the <b>PID controller</b>. Holding a plate by a magnet with feedback is <b>magnetic levitation</b> or <b>active magnetic suspension</b>, its resting place without feedback <b>unstable equilibrium</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="5d90ad">The worked cases come from a sweep of United States patents sorted by why each change works; the year is the grant year in the patent office’s own Gazette, and inventors are not given in the sweep’s case lines; each rests on that one record. An electro-magnetic weighing machine driving its adjuster until the out-of-balance vanishes, 1871. A boiler feed-water regulator worked by a float, 1878. A water lift whose level sets its pump’s power, 1893. Magnetic levitation by feedback, 1913. A speed control with a rate term to stop hunting, 1956. An electronic PID controller, 1960. A tractor hitch weighing draft against depth on a floating lever, US 3,096,830, 1963. An idle control by the gap added up, 1986. A pendulous compensator damped by a force against its rate, 1988 (not yet revisited). Older roots: James Clerk Maxwell explained in 1868, in “On Governors”, why governors hunt; Edward Routh gave a test for whether a loop settles in 1877; and Nicolas Minorsky set out three-term steering control in 1922 (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

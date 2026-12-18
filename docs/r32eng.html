@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>32·eng · How Do Delayed Copies and Standing Waves Do the Work?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r32phys5.html">← 32·phys5 how do two beams measure a length or a turn?</a><a href="r32phys6.html">next: 32·phys6 what can you learn from how a signal matches itself? →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">32·eng · engineering</span></div>
+  <h1>How Do Delayed Copies and Standing Waves Do the Work?</h1>
+  <p data-pid="e99c52">How do delayed copies and standing waves do the work? A wave that reaches the same place by two paths arrives as itself and as a late copy of itself, and the two add or cancel by how much longer one path is. Two waves running opposite ways along a line stand still in a shape whose still points are fixed by the frequency. And a second small spring and mass, tuned to a shake, can take the whole shake on itself. This page follows these moves through machines old and new, oldest first within each footing, and reads them with 32h2’s slide that turns each turning, 32i2’s filter that is one number for every speed, 32j2’s spring pushed by a repeating force and 21k3’s products into sums. The lower-rung pages of the series read phase as an angle (<a href="r21eng8.html">21·eng8</a>) and pair each push with its opposite (<a href="r21eng7.html">21·eng7</a>); this one adds the delayed copy.</p>
+  <p class="gesture" data-pid="ea85f6">Ask whether the wave you have can be split and brought back together late. Find the path gap between the copies and read it as a turn at each frequency: a whole number of wavelengths adds, half a wavelength cancels. Then ask whether a line fed from both ends, or fed and bounced, can hold still points where you need them, and whether a shake at one frequency can be handed to a small tuned mass instead of the part.</p>
+</header>
+
+<section class="class step" data-step="32eng1">
+  <h2 class="sthead"><span class="stno">32eng1</span>A Delayed Copy Adds or Cancels</h2>
+  <p data-pid="fd839f">Mike splits the light from one source into two fibres. One runs past the thing he wants to sense, the other runs beside it, and the two are joined again at a detector. A case of 1985 built a fibre sensor this way: both paths share the same lead and the same warmth, so a drift that stretches both alike leaves their difference alone, and only the sensed stretch shows. An older case of 1921 made the same move in a radio: it compared the outputs at two points of one chain, so what was common to both cancelled and only what differed was kept. From here on, the <i>path gap</i> is how much farther one copy travels than the other, and τ the time it takes to cover it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s two fibres, light of wavelength λ">
+e^{i\omega t} + e^{i\omega (t - \tau)} @@ a wave and its late copy
+= e^{i\omega t}\,(1 + e^{-i\omega\tau}) @@ a slide is a turn (32h2)
+|1 + e^{-i\omega\tau}| = 2\,|\cos(\omega\tau/2)| @@ one number per speed (32i2)
+\omega\tau = 2\pi\Delta/\lambda @@ Δ the path gap
+\htmlClass{new}{\text{brightness} \propto 1 + \cos(2\pi\Delta/\lambda)} @@ the square of the size
+  </pre>
+  <p data-pid="a0ea3e">Mike’s light has a wavelength of 1.3 µm. With no path gap the detector is bright; a gap of half a wavelength makes it dark. When the room warms and both fibres grow by the same few micrometres, the gap does not change. When only the sensing arm grows, by a stretch far smaller than a hair, the light swings from bright to dark.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s readings, λ = 1.3 µm">
+\Delta = 0:\ 1 + \cos 0 = 2 @@ bright
+\Delta = 0.65\ \mu\text{m}:\ 1 + \cos\pi = 0 @@ dark
+\text{both arms grow } 5\ \mu\text{m}:\ \Delta \text{ kept} @@ the drift cancels
+\htmlClass{new}{\text{one arm grows } 0.65\ \mu\text{m}:\ \text{bright to dark}} @@ 
+  </pre>
+  <p data-pid="c5c04d">The same sum adds copies when they are brought into step. A sound device of 1932 stacked many small sources in a line: straight ahead their paths match and they add, while above and below the path gaps differ and the copies cancel, so the sound goes flat across the audience. A rake receiver of 1993 met a radio signal that arrives by several paths, each echo a late copy; it delayed each echo by its own amount so all arrived in step, then added them. <a href="r32phys5.html">32·phys5</a> measures a length with two beams this way, and <a href="r17meas3.html">17·meas3</a> counts the light waves. Delayed-copy technique: <b>a wave added to a copy of itself delayed by τ is scaled at each frequency ω by 1 + e^(−iωτ), of size 2|cos(ωτ/2)|; so copies whose path gap is a whole number of wavelengths add, copies half a wavelength apart cancel, a change shared by both paths leaves the gap and the sum alone, and late copies delayed again into step all add.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·eng.1.1</span><span class="ph understand">understand</span>Why does a change that stretches both paths alike leave the sum of a wave and its late copy unchanged, and what path gap turns adding into cancelling?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32eng2">
+  <h2 class="sthead"><span class="stno">32eng2</span>Standing Waves Fix the Still Points</h2>
+  <p data-pid="33e810">Jean ties one end of a long cord to a post and shakes the other end at a steady rate. The wave runs to the post, bounces back and meets the next one coming out. Some points of the cord never move; between them the cord swings up and down in place. From here on, a <i>still point</i> is a place on a line where the two running waves always cancel.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s cord, two waves running opposite ways">
+\sin(kx - \omega t) + \sin(kx + \omega t) @@ out and back
+= 2\sin kx\,\cos\omega t @@ sums into products (21k3)
+\sin kx = 0:\ x = 0,\ \tfrac{\pi}{k},\ \tfrac{2\pi}{k},\ \ldots @@ the still points
+\htmlClass{new}{\text{spacing} = \tfrac{\lambda}{2} = \tfrac{v}{2f}} @@ set by the frequency
+  </pre>
+  <p data-pid="ee339c">An early television system of 1932 used this to move a bright point with no moving parts: the signal’s frequency placed a still point along a line that rang with it, so changing the frequency slid the point along. A case of 1972 spaced vehicles on a guideway by the frequency of the supply fed along it, so that every vehicle rode at its own place on the wave. Jean’s cord carries its wave at 12 m/s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s cord, v = 12 m/s">
+f = 4 \text{ Hz}:\ \tfrac{\lambda}{2} = \tfrac{12}{8} = 1.5 \text{ m} @@ 
+f = 6 \text{ Hz}:\ \tfrac{\lambda}{2} = \tfrac{12}{12} = 1 \text{ m} @@ 
+\htmlClass{new}{\text{raise } f\text{, the still points close up}} @@ the supply sets the spacing
+  </pre>
+  <p data-pid="6d00f0">Standing-wave technique: <b>two equal waves running opposite ways along a line add to 2 sin kx cos ωt, a shape that swings in place; its still points lie half a wavelength apart, at v/(2f) for wave speed v, so the frequency of the supply fixes where they fall and changing it moves them.</b> Rung 30 carried standing waves in a box, where a turning grid keeps moving a microwave oven’s hot spots; rung 33 gives the full statement of a line that rings.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·eng.2.1</span><span class="ph understand">understand</span>Why does the frequency fed into a line decide where its still points fall, and what happens to their spacing when the frequency is raised?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32eng3">
+  <h2 class="sthead"><span class="stno">32eng3</span>A Tuned Mass Takes the Shake</h2>
+  <p data-pid="534151">Claire’s floor machine is shaken by a push that repeats at one steady rate, and it rocks the floor. A case of 1983 cured such a shake by hanging a second, small spring and mass on the part and tuning them to that rate: the small mass swings hard, and the part stands nearly still. From here on, a <i>shake taker</i> is a small spring and mass tuned to the rate of a push, hung on the part to be kept still.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s machine, push F cos ωt">
+M x^{\prime\prime} + Kx + k(x - y) = F\cos\omega t @@ the part, at x
+m y^{\prime\prime} + k(y - x) = 0 @@ the shake taker, at y
+x = X\cos\omega t,\ y = Y\cos\omega t @@ one speed at a time (32j2)
+(k - m\omega^2)\,Y = kX @@ from the second
+\htmlClass{new}{k = m\omega^2:\ X = 0,\ Y = -F/k} @@ the part stands still
+  </pre>
+  <p data-pid="9ec618">When the shake taker’s own rate √(k/m) matches the push, its spring pulls on the part with kY = −F at every instant, equal and opposite to the push, so the part need not move at all. Claire’s push is 200 N at ω = 100 per second.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s shake taker">
+k = 40\,000 \text{ N/m}:\ m = \tfrac{k}{\omega^2} = 4 \text{ kg} @@ tuned to the push
+|Y| = \tfrac{F}{k} = \tfrac{200}{40\,000} = 5 \text{ mm} @@ the small mass swings
+\htmlClass{new}{\text{the part: still at } \omega = 100} @@ at that speed only
+  </pre>
+  <p data-pid="0dd874">The price is that the cure holds at one speed: away from it the part moves again, and the pair now has two new rates of its own, one either side, where it rings worse than before. A little braking in the small spring widens the band it guards at the cost of a less perfect stillness, as 32j2’s braked spring shows. <a href="r21eng8.html">21·eng8</a> keeps a part from ringing by moving its own rate away; this move hands the ringing to a part that is meant to ring. Shake-taker technique: <b>a push that repeats at one rate ω can be met by a small mass m on a spring k with k = mω²; at that rate its spring pushes back with exactly the push, so the part stands still while the small mass swings F/k, and the stillness holds near that one rate only.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·eng.3.1</span><span class="ph understand">understand</span>Why does a small spring and mass tuned to a push keep the part still at that rate, and what does the cure cost at other rates?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32eng4">
+  <h2 class="sthead"><span class="stno">32eng4</span>Waves Cancelled on Purpose, and Where It Climbs</h2>
+  <p data-pid="c004a9">The oldest case on this page is a telegraph of 1865. The line blurred each pulse into the next, so the sender added opposite corrections to what it sent, and the blur itself made the clean pulse. A case of 1975 took the ripple off a measured signal not with a filter, which lags, but by adding a second source whose ripple was opposite, so the two ripples cancelled at every speed at once. Evita builds a model with two slender hulls, set one behind the other, so the second hull’s bow wave arrives half a wavelength behind the first.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s hulls, bow wave 4 m long">
+\text{offset } 2 \text{ m} = \tfrac{\lambda}{2} @@ the second wave late by half
+1 + e^{-i\pi} = 0 @@ the two cancel (32h2)
+\lambda = 3 \text{ m}:\ |1 + e^{-i4\pi/3}| = 1 @@ at another speed
+\htmlClass{new}{\text{cancels near one speed only}} @@ 
+  </pre>
+  <p data-pid="62f4b1">A case of 1992 spaced slender hulls so their waves cancel, the same sum with the gap chosen to cancel. The copy can also be made opposite instead of late: then the factor is 1 − 1 = 0 at every speed, which is why the 1975 ripple cure needs no lag. Pairing a push with its opposite has its own page, <a href="r21eng7.html">21·eng7</a>. Cancel-on-purpose technique: <b>to remove a wave, add a copy of it made late by half a wavelength, which cancels near one frequency, or made opposite, which cancels at every frequency so long as the copy matches; check the factor 1 + e^(−iωτ) at every speed the wave will meet.</b></p>
+  <p data-pid="e3eaaf">Where it climbs: a soliton line of 1991 balanced a pulse’s spreading against a squeezing that grows with the pulse’s own height, so it ran without changing shape; a wave whose speed depends on its own height is carried by rung 33’s statements of rates in space and time, where a running shape can steepen, and by the rungs above it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·eng.4.1</span><span class="ph understand">understand</span>Why does a copy delayed by half a wavelength cancel a wave near one frequency only, while an opposite copy can cancel it at every frequency?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="32eng5">
+  <h2 class="sthead"><span class="stno">32eng5</span>Moves to Watch Out For</h2>
+  <p data-pid="dead96">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{warmth changes both paths, so it spoils the sum}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a change shared by both paths leaves the path gap alone; only the gap sets the sum (32eng1)
+\text{add every echo as it comes}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; echoes with different delays add and cancel at random; delay each into step first (32eng1)
+\text{still points one wavelength apart}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; sin kx is zero every half wavelength, so they fall at v/(2f) (32eng2)
+\text{a stiffer shake taker does better}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; only k = mω² stands the part still; off tune the part moves again (32eng3)
+\text{a shake taker guards every speed}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the pair gains two new rates either side, where it rings worse (32eng3)
+\text{a half-wave offset cancels at any speed}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the factor 1 + e^(−iωτ) is zero only where ωτ is an odd half turn (32eng4)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">32·eng.5.1</span><span class="ph understand">understand</span>Which move above expects a tuned mass to keep a part still at every speed of the push, and what happens to the part on either side of the tuned rate?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">32·eng.6.1</span><span class="tagq">do</span>Take a wave split into two paths and joined again. For several path gaps find the share of full brightness at the detector, and find the smallest stretch of one path that turns bright to dark.</div>
+  <div class="chq"><span class="chid">32·eng.6.2</span><span class="tagq">make</span>Make up a machine shaken by a push at one steady rate. Choose a small spring and mass to keep it still, find how far the small mass swings, and say how you would widen the band of rates it guards.</div>
+  <div class="chq"><span class="chid">32·eng.6.3</span><span class="tagq">converse</span>A detector fed by two paths stays steady while its surroundings warm. Decide whether that proves the two paths warm alike, and give a reason.</div>
+  <div class="chq"><span class="chid">32·eng.6.4</span><span class="tagq">edge</span>Say what happens to the still points of a line as the frequency fed into it falls toward nothing, and what happens to the swing of a tuned small mass as its spring is made very stiff.</div>
+  <div class="chq"><span class="chid">32·eng.6.5</span><span class="tagq">open</span>A wave can be cancelled by a late copy, an opposite copy or a tuned mass. Say how you would choose among these for a new machine whose shake drifts in rate, and what you would measure.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r32phys5.html">← 32·phys5 · how do two beams measure a length or a turn?</a><a href="r32phys6.html">32·phys6 · what can you learn from how a signal matches itself? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="4c89cb">The sweep calls these moves <b>use the wave</b> and <b>cancel by opposition</b>. A wave adding to or cancelling with its late copy shows <b>interference</b>, the path gap is the <b>optical path difference</b>, and two paths split and joined again make an <b>interferometer</b>, in fibre often a <b>Mach-Zehnder</b> or <b>Michelson</b> interferometer; a pair whose shared drift cancels is a <b>common-mode</b> or <b>balanced</b> arrangement. Many sources in a line make a <b>line array</b> or <b>phased array</b>, and the receiver that delays echoes into step and adds them is a <b>rake receiver</b>, the echoes being <b>multipath</b>. Waves running opposite ways make a <b>standing wave</b>, its still points are <b>nodes</b> and the points of widest swing <b>antinodes</b>. A guideway whose field runs along it is a <b>linear synchronous motor</b>. The shake taker is a <b>tuned mass damper</b> or <b>dynamic vibration absorber</b>, and the two new rates either side are the <b>split resonances</b> of the pair. Opposite corrections added before sending are <b>pre-equalization</b> or <b>pre-distortion</b>, the blur they fight <b>intersymbol interference</b>; an opposite copy that cancels is <b>active cancellation</b>, and hulls spaced so their waves cancel make use of <b>wave cancellation</b> between the hulls of a <b>catamaran</b> or <b>trimaran</b>. A pulse that keeps its shape because spreading and squeezing balance is a <b>soliton</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="e4e14f">The cases are from a sweep of granted patents from 1790 to 1993, sorted by why each change works, and dated by the patent office’s own Gazette: the telegraph with opposite corrections, 1865; the radio receiver that compared two outputs, 1921; the device for directing sound with stacked sources, 1932; the television system that moved a still point by frequency, 1932; guideway vehicles spaced by the supply frequency, 1972; the ripple cancelled by an opposite source, 1975; the tuned mass absorber, 1983; the fibre sensor with two paths whose drift cancels, 1985; the soliton line, 1991; slender hulls spaced so their waves cancel, US 5,178,085, 1992; and the rake receiver, US 5,237,586, 1993. The sweep names no inventors for these cases. The tuned mass absorber goes back to a patent of Hermann Frahm in the first decade of the twentieth century, the rake receiver to Robert Price and Paul Green in 1958, and the solitary wave to John Scott Russell, who watched one on a canal in 1834.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

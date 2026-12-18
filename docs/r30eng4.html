@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·eng4 · How Do Odds Fix a Message and Make a Key?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30eng3.html">← 30·eng3 how likely is it to fail when needed?</a><a href="r30logi3.html">next: 30·logi3 how many seats, lifts or spaces does a crowd need? →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">30·eng4 · engineering</span></div>
+  <h1>How Do Odds Fix a Message and Make a Key?</h1>
+  <p data-pid="eb02ec">How do odds fix a message and make a key? A card reader sees a mark that may have faded, a line flips a pulse, and a secret code has to be one nobody can foresee. <a href="r04eng5.html">4·eng5</a> sent a little more than the message so that a slip shows; <a href="r04eng4.html">4·eng4</a> made a secret one choice among very many. Rung 30 adds chance, and with it a reader can do more than notice a slip: knowing how likely each kind of slip is, it can pick the word most likely to have been sent, and a key drawn from noise can be made one that no guess favours. This page follows the move through real machines from the patent office’s records, oldest first, and reads them with 30f2’s independent events, 30f3’s turning a chance around, 30l1’s equally likely cases, 30l2’s products along branches and 30r1’s likelihood.</p>
+  <p class="gesture" data-pid="2b14d3">List the valid words, and ask how likely each kind of slip is. Multiply, place by place, the chance that each valid word would be read as what was read, and pick the largest. For a key, ask whether every key is equally likely; the count of keys says how hard a guess is only then.</p>
+</header>
+
+<section class="class step" data-step="30eng41">
+  <h2 class="sthead"><span class="stno">30eng41</span>The Most Likely Word</h2>
+  <p data-pid="1fe043">Claire’s office reads stock cards with four mark places, each a mark (1) or a blank (0). The valid codes are 0010, 1111 and 0000. The reader’s slips are uneven: a mark fades to a blank with chance 0.1, but a speck reads as a mark with chance only 0.001. A card reads 0110, which is not a valid code. From here on, a valid word’s <i>arrival chance</i> is the chance that, if it was sent, it would be read as what was read. The places slip independently (30f2), so the arrival chance is a product along the places (30l2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s card, read as 0110">
+0010:\ .999 \cdot .001 \cdot .9 \cdot .999 @@ one speck appears
+\approx 0.0009 @@ the arrival chance
+1111:\ .1 \cdot .9 \cdot .9 \cdot .1 \approx 0.0081 @@ two marks fade
+0000:\ .999 \cdot .001 \cdot .001 \cdot .999 \approx 10^{-6} @@ two specks
+\htmlClass{new}{1111 \text{ is nine times as likely as } 0010} @@ branch products (30l2)
+  </pre>
+  <p data-pid="0a0b37">The word with fewest changes, 0010, is the wrong pick: two likely fades beat one unlikely speck. If the codes are not used equally often, each arrival chance is weighted by how often its word is sent, and turning the chance around (30f3) gives the chance of each word given the reading.</p>
+  <pre class="lines" data-k="ember" data-label="this page: if 0010 is sent 20 times as often as 1111">
+0.0009 \cdot 20 = 0.018 @@ weighted by use (30f3)
+\htmlClass{new}{0.018 > 0.0081:\ \text{now } 0010 \text{ wins}} @@ the odds turned around
+  </pre>
+  <p data-pid="57b75a">The oldest case here, a data link of 1973, knew from a failed even count that one place was wrong but not which, and changed the place it had read least surely, the one most likely to have slipped. A reader of 1976 listed the valid words and the odds of each kind of slip, then picked the most likely word. A product of many small chances is handled more easily as a sum of logarithms, which is greatest at the same word (30r1).</p>
+  <p data-pid="088106">Most-likely-word technique: <b>for each valid word, multiply the chances, place by place, that it would be read as what was read; weight each product by how often the word is sent, and pick the largest; when slips are uneven, the most likely word need not be the one with fewest changes.</b> <a href="r14stat.html">14·stat</a> picks the guess that makes the data most likely.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·eng4.1.1</span><span class="ph understand">understand</span>What is the arrival chance of a valid word, and why can the most likely word differ from the one with fewest changes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30eng42">
+  <h2 class="sthead"><span class="stno">30eng42</span>The Nearest Valid Word</h2>
+  <p data-pid="c51552">Jean’s machine sends each yes or no five times over: 00000 or 11111. On her line every place flips with the same chance, 0.1, a 0 to a 1 as often as a 1 to a 0. A message reads 01001. From here on, the <i>gap</i> between two words of the same length is the number of places where they differ. The reading is at gap 2 from 00000 and gap 3 from 11111.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s reading, 01001">
+00000:\ 0.1^2 \cdot 0.9^3 \approx 0.0073 @@ gap 2
+11111:\ 0.1^3 \cdot 0.9^2 \approx 0.0008 @@ gap 3
+p^d (1-p)^{n-d} = (1-p)^n \left(\tfrac{p}{1-p}\right)^d @@ n places, gap d
+\htmlClass{new}{p < \tfrac{1}{2}:\ \text{smaller gap, likelier word}} @@ each step multiplies by p/(1−p)
+  </pre>
+  <p data-pid="5c9ce0">When every place slips with the same chance, below one half, each step in the gap multiplies the arrival chance by p/(1 − p), which is less than 1. So the most likely word is simply the nearest one, and counting differences does the work of the odds. A voice-operated typing system of 1968 made that move with sounds: it matched each sound to the nearest stored pattern and typed its letter.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how far apart the valid words are kept">
+\text{gap } 2:\ \text{one slip shown, two nearest} @@ caught, not mended (4j8)
+\text{gap } 3:\ \text{one slip, one nearest} @@ mended
+\htmlClass{new}{\text{gap } 2t+1:\ t \text{ slips mended}} @@ the nearest is the one sent
+  </pre>
+  <p data-pid="4ecd40">Nearest-word technique: <b>when every place slips with the same chance, below one half, the most likely valid word is the one at the smallest gap, the count of places that differ; valid words kept at least 2t + 1 apart mend any t slips, and words kept 2 apart, as in the even count of 4·eng5, only show one.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·eng4.2.1</span><span class="ph understand">understand</span>When is the most likely valid word the nearest one, and how far apart must valid words be kept for a slip to be mended rather than only shown?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30eng43">
+  <h2 class="sthead"><span class="stno">30eng43</span>Keys Drawn From Noise</h2>
+  <p data-pid="121678">Sarah’s two offices exchange messages mixed with a key tape, and both hold a copy of the same tape. A key tape device of 1946 made such a tape by sampling a noise source at fixed instants and punching what it found: a key nobody could foresee, yet in step with the machine, because the copies match. A simulated dice game of 1974 made the same move for play: a fast cycle stopped at an instant chosen by hand, far too fast for the hand to time.</p>
+  <p data-pid="fb5868">From here on, a key is <i>fair-drawn</i> when every key is equally likely. 4·eng4 counted the keys; the count says how hard a single guess is only when the keys are fair-drawn, for then each key has chance one over the count (30l1). If the draws lean, some keys are likelier than others, and the count overstates the work.</p>
+  <pre class="lines" data-k="ember" data-label="this page: keys of 8 places, each 0 or 1">
+\text{fair-drawn}:\ \tfrac{1}{2^8} = \tfrac{1}{256} \approx 0.004 @@ equal cases (30l1)
+\text{each place 1 with chance } \tfrac{3}{4} @@ a leaning source
+11111111:\ \left(\tfrac{3}{4}\right)^8 \approx 0.10 @@ branch products (30l2)
+\htmlClass{new}{\text{one key in ten, not one in } 256} @@ the count overstates
+  </pre>
+  <p data-pid="b60633">So the noise is sampled where it does not lean, or its lean is evened out before use, and the samples are kept independent, since a place that follows the one before it adds no choices. <a href="r30comp9.html">30·comp9</a> makes a fair bit from a leaning source and pools gathered noise. This page treats keys as principle only; whether a working key system is strong enough is a question for the cryptography annexes.</p>
+  <p data-pid="3168b6">Fair-draw technique: <b>draw a key from a physical source nobody can foresee, sampled at fixed instants, and keep the samples independent and evened out so that every key is equally likely; only then does the count of keys say how hard a single guess is, each key having chance one over the count.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·eng4.3.1</span><span class="ph understand">understand</span>Why does the count of keys say how hard a guess is only when every key is equally likely, and what must a noise source give for that?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30eng44">
+  <h2 class="sthead"><span class="stno">30eng44</span>Where It Climbs</h2>
+  <p data-pid="4b8879">The odds that pick a word and the odds that size a key keep climbing. Rung 43 numbers items in a repeating cycle, so a link that sends some again keeps their order, and moves a needed reference on a secret schedule. Rung 44 builds codes over finite fields that mend whole bursts of slips and fill gaps whose places are known. <a href="r30comp.html">30·comp</a>, on this rung, asks how much a noisy line can carry at all.</p>
+  <pre class="lines" data-k="ember" data-label="this page: where odds climb">
+\text{how much a noisy line carries} @@ 30·comp
+\text{items numbered round a cycle} @@ rung 43
+\text{a secret schedule} @@ rung 43
+\htmlClass{new}{\text{codes over finite fields}} @@ rung 44
+  </pre>
+  <p data-pid="d21221">Climbing technique: <b>the move of this page, odds used to choose the most likely word and to make every key equally likely, keeps its shape higher up the ladder; what grows is the maths that builds the valid words: cycles for numbering, and finite fields for codes that mend bursts.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·eng4.4.1</span><span class="ph understand">understand</span>What stays the same when choosing the most likely word climbs to codes built over finite fields, and what grows?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30eng45">
+  <h2 class="sthead"><span class="stno">30eng45</span>Moves to Watch Out For</h2>
+  <p data-pid="22505b">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{fewest changes is always the best guess}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with uneven slips, two likely slips can beat one unlikely one (30eng41)
+\text{ignore how often each word is sent}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; weight each arrival chance by how often its word is sent, then turn it around (30eng41)
+\text{gap } 2 \text{ apart, so one slip is mended}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a single slip then has two nearest words: it is shown, not mended (30eng42)
+\text{a large key count, so hard to guess}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only if every key is equally likely; a leaning source makes some keys likely (30eng43)
+\text{each sample copies the last}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; samples that follow each other add no choices; they must be independent (30eng43)
+\text{even out the lean after the key is used}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the lean is evened out before the key is used, not after (30eng43)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·eng4.5.1</span><span class="ph understand">understand</span>Which move above trusts a count or a gap where it should weigh the odds, and when does a count of keys overstate how hard a guess is?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·eng4.6.1</span><span class="tagq">do</span>Design a short list of valid words and a table of slip chances for which the most likely word and the nearest word differ for some reading.</div>
+  <div class="chq"><span class="chid">30·eng4.6.2</span><span class="tagq">make</span>Make up a source of key places that leans, work out how much likelier its likeliest key is than a fair-drawn one, and say how you would even it out.</div>
+  <div class="chq"><span class="chid">30·eng4.6.3</span><span class="tagq">converse</span>A reader always picks the nearest valid word. Decide whether it always picks the most likely one, and give a reason.</div>
+  <div class="chq"><span class="chid">30·eng4.6.4</span><span class="tagq">edge</span>Say what happens to the nearest-word choice as the chance of a slip climbs toward one half, and what happens past one half.</div>
+  <div class="chq"><span class="chid">30·eng4.6.5</span><span class="tagq">open</span>Choose a device you use that reads marks, sounds or pulses, and say what slips it is likely to make and how it might use their odds.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30eng3.html">← 30·eng3 · how likely is it to fail when needed?</a><a href="r30logi3.html">30·logi3 · how many seats, lifts or spaces does a crowd need? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="318a49">Picking the valid word with the largest arrival chance is <b>maximum likelihood decoding</b>; weighting by how often each word is sent gives <b>maximum a posteriori decoding</b>. Changing the place read least surely after a failed even count is <b>Wagner decoding</b>, a form of <b>soft-decision decoding</b>. The gap is the <b>Hamming distance</b>, picking the nearest word <b>minimum distance decoding</b>, and a line whose places flip each way with one chance a <b>binary symmetric channel</b>; the least gap between valid words is the <b>minimum distance</b> of the code. A fair-drawn key is a <b>uniformly random key</b>; a source of noise sampled for keys is a <b>hardware random number generator</b>, and evening out a lean is <b>randomness extraction</b>. A key tape used once and as long as the message is a <b>one-time pad</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="4bd06a">From the United States patent office’s Official Gazette, as the sweep of patents records them: a key tape device sampling a noise source at fixed instants, patent 2,406,024, 1946; a voice-operated system matching sounds to stored patterns, 1968; a data link blaming the least certain decision, 1973; a simulated dice game stopping a fast cycle, 1974; a reader picking the most likely valid word from the odds of each slip, patent 3,969,700, 1976. Richard Hamming defined the distance between words and the first single-error-correcting code in 1950. Gilbert Vernam built a teleprinter that mixed messages with a key tape in 1917, and Claude Shannon showed in 1949 that a key fair-drawn, as long as the message and used once, gives nothing away. Where no inventor is named here, the sweep’s lines do not give one.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

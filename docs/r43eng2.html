@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>43·eng2 · How Do Repeating Sequences Keep Order and Secrets?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r43eng.html">← 43·eng how small can a reactor be?</a><a href="r43crypt.html">next: 43·crypt can a secret be split so any three of five can open it? →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">43·eng2 · engineering</span></div>
+  <h1>How Do Repeating Sequences Keep Order and Secrets?</h1>
+  <p data-pid="69ca95">How do repeating sequences keep order and secrets? A link sends some blocks twice and must still put them in order, a scratch wipes a run of samples from a recording, many stations share a few channels, and a key generator must not be one anybody can learn from its shape. <a href="r04eng5.html">4·eng5</a> caught a slip with a check part, <a href="r04eng3.html">4·eng3</a> shared one thing by turns, and <a href="r04eng4.html">4·eng4</a> made a secret one choice among many. Rung 43 adds clock arithmetic, and with it a count that runs round a cycle can number items, spread a burst of damage thin, keep sharers apart and carry a secret in its wiring. This page follows the move through real machines from the patent office’s records, oldest first, and reads them with 43a1’s difference test, 43a2’s clock of n, 43b5’s spaces over a clock and 42i1’s crowded box.</p>
+  <p class="gesture" data-pid="bbf2d5">Ask what count runs round a cycle, and how long the cycle is. Then ask what two things must never share an hour on that clock, and whether the cycle is long enough to keep them apart. For a secret, ask which part of the sequence maker is fixed and which is a setting that can change.</p>
+</header>
+
+<section class="class step" data-step="43eng21">
+  <h2 class="sthead"><span class="stno">43eng21</span>Number Them Round a Clock</h2>
+  <p data-pid="7fd3e9">The oldest case here, an electrical call of 1890, put many receivers on one shared line. All of them stepped in unison, and each answered only at its own count, so one sender could reach any one of them with no wire per receiver. The count ran round a clock: receiver k answers whenever the count leaves remainder k.</p>
+  <p data-pid="44eec8">Terry’s link sends blocks of data and keeps a copy of each until the far end answers that it arrived. A link of 1964 labelled each item with its place in a repeating pattern, so a link that resends on error keeps their order. Terry’s labels run 0 to 7 and round again: block k carries k on the clock of 8 (43a2). The far end keeps the label it expects next; a block with another label is an old copy or out of place, and it asks again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s labels on the clock of 8">
+13 \equiv 5 \pmod 8 @@ block 13 carries 5 (43a2)
+8 \text{ unanswered: blocks } 0 \text{ to } 7, \text{ answers lost} @@ the copy of block 0 is sent again
+\text{expects } 8 \equiv 0,\ \text{gets old } 0 @@ taken as new: wrong
+\htmlClass{new}{7 \text{ unanswered: expects } 7,\ \text{gets } 0} @@ seen as an old copy
+  </pre>
+  <p data-pid="ac3adc">Two blocks get the same label exactly when 8 divides the difference of their numbers (43a1). If eight are unanswered at once, a new block and an old copy can share a label and be mixed up; with at most seven unanswered, they never can.</p>
+  <p data-pid="ed4ccf">Cycle-number technique: <b>label each item with its place on a clock of n, so the labels stay short however long the run; the far end keeps the label it expects and treats any other as an old copy or out of place; two items share a label exactly when n divides the difference of their places, so keep fewer than n items unanswered at once.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·eng2.1.1</span><span class="ph understand">understand</span>Why can short labels that repeat round a clock keep items in order, and what limit on unanswered items keeps a new item from being mistaken for an old one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43eng22">
+  <h2 class="sthead"><span class="stno">43eng22</span>Offset the Order</h2>
+  <p data-pid="e671aa">A multiplex television system of 1940 sent several pictures over one channel by taking their pieces in turn, element by element. With three pictures, element j of the shared stream belongs to picture j on the clock of 3, so each receiver keeps its own hour and drops the rest. Interleaving does the same to one message, to guard it: a recorder of 1981 interleaved the samples of digital sound under their parity checks.</p>
+  <p data-pid="c2dcb6">Joy’s recorder writes 20 samples in 4 rows of 5, each row a word with its own check part (4·eng5), and sends them down the columns. A scratch wipes a run of samples in a row as they were sent, but back in the rows the run lands one slip to each row, and each row’s check can deal with one slip. From here on, to <i>interleave</i> is to send items in an order offset from their own, so that neighbours in the sent order are far apart in the message.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s 4 rows of 5, sent by columns">
+\text{sent: } 0,\ 5,\ 10,\ 15,\ 1,\ 6,\ 11,\ 16, \dots @@ down the columns
+\text{place } j \text{ carries } 5\,(j \bmod 4) + \lfloor j/4 \rfloor @@ the clock of 4 (43a2)
+\htmlClass{new}{\text{a run of } 4 \text{ wiped: one slip in each row}} @@ each row’s check copes
+  </pre>
+  <p data-pid="c33225">Offsets also keep sharers apart. In a radio system of 1989, every station hops through the same channels in the same order, each from its own start. On a clock of 5 channels, station s at tick t uses channel t + s; two stations s and s′ meet only if 5 divides s − s′ (43a1), so stations with different starts never meet.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 5 channels, stations with starts 1 and 3">
+t = 4:\ 4 + 1 \equiv 0,\ \ 4 + 3 \equiv 2 \pmod 5 @@ channels 0 and 2
+\htmlClass{new}{(t+1) - (t+3) = -2 \not\equiv 0} @@ never the same (43a1)
+  </pre>
+  <p data-pid="cd9834">Offset technique: <b>send items in an order offset round a clock, so that items close in the sent order are far apart in the message; a burst of damage then lands as single slips, each in a different word that its own check can handle; and users who follow one sequence from different starts on a clock never share an hour.</b> <a href="r43comp3.html">43·comp3</a> shares one channel among many transmitters.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·eng2.2.1</span><span class="ph understand">understand</span>How does sending items in an order offset round a clock turn a burst of damage into single slips, and why do users with different starts never meet?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43eng23">
+  <h2 class="sthead"><span class="stno">43eng23</span>A Secret in the Wiring</h2>
+  <p data-pid="493a8e">A broadcast of 1956 moved its picture reference on a secret schedule, so only those who paid for the schedule saw a clear picture. The schedule was a sequence, and the secret was which sequence. A ciphering unit of 1970 went further: its key generator was a row of cells fed back on itself, and its feedback wiring, the choice of which cells feed back, was a stored secret that could be changed at will, so the machine’s structure was no longer fixed and learnable.</p>
+  <p data-pid="407274">Mike builds a small one. A row of three cells each holds 0 or 1. Each tick every bit moves one cell along, and the new cell gets the sum, on the clock of 2, of the cells chosen by the wiring. From here on, the <i>wiring</i> of such a row is its choice of cells to sum.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s three cells, two wirings">
+s_{k+3} = s_{k+1} + s_k \pmod 2 @@ one wiring
+1,0,0,1,0,1,1,\ 1,0,0, \dots @@ repeats after 7
+s_{k+3} = s_k:\ \ 1,0,0,\ 1,0,0, \dots @@ another: repeats after 3
+\htmlClass{new}{2^3 = 8 \text{ states},\ 000 \text{ stays put}} @@ at most 7 (43b5)
+  </pre>
+  <p data-pid="1f4c52">A row of n cells holds a list of n hours on the clock of 2, so it has 2<sup>n</sup> states (43b5); the all-zero state only gives itself, so a row that starts elsewhere visits at most 2<sup>n</sup> − 1 states, and by the crowded box (42i1) it must come back to one and repeat. The wiring sets which sequence comes out and how long it runs before repeating; which wirings reach the full 2<sup>n</sup> − 1 needs rung 44’s finite fields. A later key that rolls on at each use and is brought back into step each time keeps the same idea: both ends run one hidden sequence.</p>
+  <p data-pid="02c121">Wired-sequence technique: <b>a row of n two-valued cells, shifted each tick with the new cell the clock-2 sum of chosen cells, runs through at most 2<sup>n</sup> − 1 states before it repeats; the wiring sets the sequence and its length, so a wiring stored as a changeable setting makes the sequence part of a key, one choice among many wirings and starts (4·eng4); whether such a generator is strong enough is never settled by its count alone.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·eng2.3.1</span><span class="ph understand">understand</span>Why must a row of cells fed back on itself repeat, and what does keeping its wiring as a changeable setting add to a secret?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43eng24">
+  <h2 class="sthead"><span class="stno">43eng24</span>Where It Climbs</h2>
+  <p data-pid="e7de3a">Repeating counts serve safety too. A watchdog of 1986 cuts the action unless the program keeps giving a sign of life within each cycle, so a stalled program fails to the safe side, as 1·eng teaches. Rung 44 names, by finite fields, the wirings whose sequences run longest, and builds codes over finite fields that mend whole bursts, not only spread them; 44·crypt4 and 44·eng carry those.</p>
+  <pre class="lines" data-k="ember" data-label="this page: where sequences climb">
+\text{a check part} @@ 4·eng5
+\text{the nearest valid word} @@ 30·eng4
+\text{colouring and covering} @@ 42·eng3
+\htmlClass{new}{\text{wirings and codes over finite fields}} @@ rung 44
+  </pre>
+  <p data-pid="0b6b33">The odds that pick a word are <a href="r30eng4.html">30·eng4</a>, and sharing by colouring is <a href="r42eng3.html">42·eng3</a>. Climbing technique: <b>the move of this page, a count that runs round a clock to number, spread, keep apart or hide, keeps its shape up the ladder; what grows is the maths of the clock, from remainders to finite fields that size the longest sequences and the strongest codes.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·eng2.4.1</span><span class="ph understand">understand</span>What stays the same as numbering, spreading and hiding by repeating counts climbs to finite fields, and what grows?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="43eng25">
+  <h2 class="sthead"><span class="stno">43eng25</span>Moves to Watch Out For</h2>
+  <p data-pid="74a0a9">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{labels on a clock of } n,\ n \text{ unanswered}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a new item and an old copy can then share a label; keep fewer than n unanswered (43eng21)
+\text{give every item its own long number}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but a short label round a clock does the job (43eng21)
+\text{send in order, a burst is one slip}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a burst in order lands many slips in one word; interleave so it lands one per word (43eng22)
+\text{all stations from one start}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; stations on one sequence must start at different hours, or they meet at every tick (43eng22)
+\text{wiring fixed, so the key is safe}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a fixed generator is learnable; the wiring itself is kept as a changeable secret (43eng23)
+\text{a large count of wirings, so strong}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a count of settings is needed but never settles strength alone (43eng23)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">43·eng2.5.1</span><span class="ph understand">understand</span>Which move above lets two things share an hour on a clock that should keep them apart, and what keeps them apart?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">43·eng2.6.1</span><span class="tagq">do</span>Design labels on a clock for a link that may leave several items unanswered, and choose the smallest clock that keeps new items from being taken for old copies.</div>
+  <div class="chq"><span class="chid">43·eng2.6.2</span><span class="tagq">make</span>Make up an interleaving of words with one check part each, and say how long a burst it turns into single slips.</div>
+  <div class="chq"><span class="chid">43·eng2.6.3</span><span class="tagq">converse</span>Two users on one channel sequence never meet. Decide whether they must have started at different hours, and give a reason.</div>
+  <div class="chq"><span class="chid">43·eng2.6.4</span><span class="tagq">edge</span>Say what happens to the sequence of a row of cells fed back on itself when it starts with every cell at zero, and when the wiring sums no cells at all.</div>
+  <div class="chq"><span class="chid">43·eng2.6.5</span><span class="tagq">open</span>Choose a repeating count in your own day, on a clock, a calendar or a rota, and say what it keeps in order or keeps apart.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r43eng.html">← 43·eng · how small can a reactor be?</a><a href="r43crypt.html">43·crypt · can a secret be split so any three of five can open it? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="949f1e">A label on a clock of n is a <b>sequence number</b> taken <b>modulo n</b>; a link that resends unanswered blocks runs <b>automatic repeat request</b>, and the count left unanswered is its <b>window</b>, as in <b>go-back-N</b> and <b>sliding window</b> protocols. Answering only at one’s own count is <b>time-division multiplexing</b> or <b>addressing by timing</b>. Sending items in an offset order is <b>interleaving</b>; rows written and columns sent is a <b>block interleaver</b>, used under the checks of <b>digital audio</b> recording. Hopping through channels in a shared order is <b>frequency hopping</b>. A row of cells fed back by a clock-2 sum is a <b>linear-feedback shift register</b>, its wiring the <b>taps</b> or <b>feedback polynomial</b>, and a row that reaches every state but zero a <b>maximal-length sequence</b>. A key that rolls on at each use is a <b>rolling code</b>; a broadcast seen clearly only with a schedule is <b>pay television</b> with <b>scrambling</b>. A watchdog is a <b>watchdog timer</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="8e02f3">From the United States patent office’s Official Gazette, as the sweep of patents records them: an electrical call stepping receivers in unison, 1890; a multiplex television system interleaving pictures element by element, 1940; a broadcast whose picture reference moves on a secret schedule, patent 2,755,332, 1956; items labelled with their place in a repeating pattern so a resend keeps order, patent 3,156,767, 1964; a ciphering unit with its feedback wiring as a stored secret, 1970; interleaved parity for digital audio, 1981; a watchdog that cuts the action without a sign of life, patent 4,600,987, 1986; stations hopping through the same frequencies from their own starts, patent 4,850,036, 1989; a rolling key brought back into step at each use, 1993. Solomon Golomb set out the theory of shift-register sequences in 1967. Where no inventor is named here, the sweep’s lines do not give one.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

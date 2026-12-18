@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>39·eng2 · How Does a Machine Remember a Brief Event?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r39eng.html">← 39·eng what does an engineer’s rule of thumb leave out?</a><a href="r39eng3.html">next: 39·eng3 how does stored state carry a program? →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">39·eng2 · engineering</span></div>
+  <h1>How Does a Machine Remember a Brief Event?</h1>
+  <p data-pid="d9e5e3">How does a machine remember a brief event? A saw runs on after its start button is let go; a railway stop stays in force after the trip that set it has passed; a guard loop broken for an instant keeps the machine stopped until someone looks. In each, the machine feeds its own output back to hold a state after the cause has gone: a latch. Sorted by why each change works, patents from the 1890s to the 1990s use the move again and again. This page reads it with 39a’s marks, the product for and, x + y − xy for or and 1 − x for not, and 39h’s even ring and latch with two doors; <a href="r01eng.html">1·eng</a> asked for the held state and <a href="r08eng3.html">8·eng3</a> needed one inside its hold band.</p>
+  <p class="gesture" data-pid="aa18a2">Name the brief event and the state it must leave behind. Write the next state as a rule of the inputs and the present state, and find the row where the inputs are all at rest: there the rule must hand back the present state. Then ask which input clears the state, which wins when both come at once, and what the state becomes when the power or a wire is lost. Last, ask whether the state should survive a loss of power, or be wiped by it.</p>
+</header>
+
+<section class="class step" data-step="39eng21">
+  <h2 class="sthead"><span class="stno">39eng21</span>A Relay That Holds Itself On</h2>
+  <p data-pid="55ecf8">Sarah’s saw, from <a href="r01eng.html">1·eng</a>’s fourth footing, starts on a press and runs on after the button is let go. A relay of 1913 shows how. The start button feeds the relay’s coil; once the relay closes, one of its own contacts feeds the same coil by a second path, side by side with the button. Let go of start and the coil is still fed, through the relay’s own contact. The stop button sits in the line both paths share; pressing it cuts the coil, the relay opens, its own contact opens with it, and letting go of stop does not bring it back. From here on, a <i>self-feed</i> is a path by which a switch’s own output keeps its input fed. Write s for the start button pressed, p for the stop button pressed, Q for the relay closed now and Q⁺ for the relay closed a moment later, each a mark 1 or 0 (39a1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s saw, in 39a’s marks">
+Q^{+} = (s \lor Q) \land \neg p @@ start or itself, and not stop
+Q^{+} = (1 - p)(s + Q - sQ) @@ and as product, or (39a1, 39a2)
+s = p = 0:\ \ Q^{+} = Q @@ both buttons up: held
+\htmlClass{new}{s = p = 1:\ \ Q^{+} = 0} @@ both pressed: stop wins
+  </pre>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>s</th><th>p</th><th>Q⁺</th><th>what it does</th></tr>
+    <tr><th>0</th><td>0</td><td>Q</td><td>holds</td></tr>
+    <tr><th>1</th><td>0</td><td>1</td><td>sets</td></tr>
+    <tr><th>0</th><td>1</td><td>0</td><td>clears</td></tr>
+    <tr><th>1</th><td>1</td><td>0</td><td>clears: stop wins</td></tr>
+  </table></div>
+  <p data-pid="cbcd9a">Unlike 39h2’s latch, whose both-at-0 row is kept out, the self-fed relay gives that row a meaning, and the designer chose it: when start and stop are pressed together, the saw stops, because stopping is the safe side. Later machines used the same self-feed: a train stop of 1915 latched in force once driven, cleared only by a line the length of the train; a coin mechanism of 1941 was started by a short trigger and then held on by its own cam, so one short pulse ran one whole cycle.</p>
+  <p data-pid="969235">Self-feed technique: <b>to keep a state after its cause has gone, feed the switch’s own output back beside the input that sets it, and pass both through the input that clears it, so the next state is set or itself, and not clear; with every input at rest it hands back the present state, and the designer decides which input wins when both come together.</b> <a href="r07elec2.html">7·elec2</a> wires such a relay with contacts in a row and side by side, and 39h2 builds the same hold row from two not-ands.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·eng2.1.1</span><span class="ph understand">understand</span>How does a self-feed keep a state after its cause has gone, and what decides which input wins when setting and clearing come together?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39eng22">
+  <h2 class="sthead"><span class="stno">39eng22</span>Remember a Brief Break</h2>
+  <p data-pid="24ca7f">A relay of 1922 was made to remember a brief break. Claire’s press has a guard loop: a wire that runs through every guard and is whole only while all are shut. The loop feeds the press’s run relay, sealed in by its own contact as in the first footing. If a guard is opened for an instant and shut again, the loop breaks for that instant, the relay drops, and its own contact opens; when the loop is whole again nothing feeds the coil, and the press stays stopped. Only a deliberate reset, after someone has looked, sets it running again. Write L for the loop whole and r for the reset pressed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s guard loop">
+Q^{+} = L\,(r + Q - rQ) @@ loop whole, and reset or itself
+L = 0:\ \ Q^{+} = 0 @@ a break, however short, clears
+L = 1,\ r = 0,\ Q = 0:\ \ Q^{+} = 0 @@ loop back: still stopped
+\htmlClass{new}{\text{only } r = 1 \text{ with } L = 1 \text{ sets } Q} @@ a deliberate restart
+  </pre>
+  <p data-pid="c811a7">The memory itself fails to the safe side (<a href="r01eng.html">1·eng</a>’s third footing). Power lost, a wire cut, a contact worn: each takes the coil’s feed, so each lands in the row Q⁺ = 0, the same row as a guard opened. And the fault is not forgotten when it passes: a loose wire that breaks for a moment and touches again leaves the press stopped, so the moment is caught instead of hidden. A railway block signal of 1893 used the pair of a set and a clear for a different job: the train entering a stretch set a held state, “busy”, and the train leaving cleared it, so the stretch was known to be occupied all the way through without a watcher.</p>
+  <p data-pid="a876ad">Caught-break technique: <b>put the condition to be watched in the line that feeds a self-fed switch, so that the briefest loss of the condition clears the held state and nothing but a deliberate reset sets it again; then every loss of power or wire lands in the same row as the fault, and a passing fault is remembered instead of forgotten.</b> <a href="r07eng4.html">7·eng4</a> puts every guard of a hazard on one key; a guard loop is the same idea in wire. The keypunch of 1963 turned it round: it latched on each command and cleared on proof the command had worked, and sounded an alarm if the latch outlived its time.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·eng2.2.1</span><span class="ph understand">understand</span>Why does a self-fed switch fed through a watched condition remember a break that has already passed, and why is that memory on the safe side?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39eng23">
+  <h2 class="sthead"><span class="stno">39eng23</span>Held by a Magnet, With No Power</h2>
+  <p data-pid="a0555b">Some states must outlast the power. In 1961 a reed switch was patented that a small magnet held open or shut, needing no power to stay either way. Two thin reeds sit in a sealed glass tube; a permanent magnet beside them is set so that it is not strong enough to pull them together alone, but strong enough to keep them together once they touch. A brief pulse in a coil one way closes them, and the magnet holds them closed; a brief pulse the other way parts them, and the spring of the reeds holds them apart. From here on, a <i>kept-state switch</i> is one whose two states each hold with no power at all, so that a pulse is needed only to change it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a pulse each way, marks a and b">
+Q^{+} = (1 - b)(a + Q - aQ) @@ pulse a sets, pulse b clears
+a = b = 0:\ \ Q^{+} = Q @@ no pulse: held by the magnet
+\text{power lost}:\ \ Q^{+} = Q @@ the kept-state switch
+\htmlClass{new}{\text{power lost, self-fed}:\ \ Q^{+} = 0} @@ the relay of the first footing
+  </pre>
+  <p data-pid="ca9b23">The two switches obey the same rule while powered and part ways when the power goes. The self-fed relay forgets, and that is right for a press or a saw, which must not restart by itself. The kept-state switch remembers, and that is right for a count, a setting or a route that must still be there when power returns, and for a part that must not draw current all day just to stay put. Like 39h1’s even ring, it rests at either of two ends and a push past the middle moves it; the magnet plays the steep middle. In 1973 a defroster was switched by a jet of air that clung to one wall of its channel until a puff of control air pushed it over to the other, a two-way stable switch with no moving part.</p>
+  <p data-pid="01dfbe">Kept-state technique: <b>where a state must outlast the power, hold it with something that needs no supply, a magnet, a spring past centre or a jet that clings to one wall, and change it with a brief pulse each way; where it must not, hold it with a self-feed, so that losing the power clears it; decide which from what is safe when power returns.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·eng2.3.1</span><span class="ph understand">understand</span>When should a held state be kept by something that needs no power, and when should losing the power clear it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39eng24">
+  <h2 class="sthead"><span class="stno">39eng24</span>Two Levels and One Bit Run a Pump</h2>
+  <p data-pid="5f4c51">A pump control of 1969 joined two set values and one remembered bit. Mike’s sump fills slowly, and its pump must start when the water reaches a high mark and run until it falls to a low mark, then rest. Between the marks the pump must keep doing whatever it was doing: running if it is emptying the sump, resting if the sump is filling. That is <a href="r08eng3.html">8·eng3</a>’s hold band, and the bit is what the band needs. Write h for the water at or above the high mark, l for at or below the low mark, and Q for the pump running.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s sump">
+Q^{+} = (1 - l)(h + Q - hQ) @@ high sets, low clears
+h = 0,\ l = 0:\ \ Q^{+} = Q @@ between the marks: held
+h = 1:\ \ Q^{+} = 1;\ \ \ l = 1:\ \ Q^{+} = 0 @@ at each mark
+\htmlClass{new}{h = l = 1:\ \ \text{a fault}} @@ both floats at once: alarm
+  </pre>
+  <p data-pid="680e37">It is the first footing’s rule with the high float for start and the low float for stop: one rule, a different watched quantity. The row with both marks reached cannot happen with sound floats, so it is a sign that a float has stuck, and the control can latch an alarm there. The same pattern keeps many short events: a call that lights a lamp and stays lit until it is served, or a single pulse from each of many sources latched as it arrives and then served one at a time, so that none is lost and none is served twice.</p>
+  <p data-pid="a084d7">Two-level-memory technique: <b>to run a machine across a band, let reaching one level set a held bit and reaching the other clear it, and let the bit, not the level, drive the machine; between the levels the rule hands back the bit, and a row in which both levels are reached at once marks a fault in the sensing.</b> A state hidden inside a machine and read from outside is <a href="r13eng2.html">13·eng2</a>’s subject. Rung 43 carries the watchdog, a held state that clears unless a program keeps renewing it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·eng2.4.1</span><span class="ph understand">understand</span>Why must a machine that runs across a band between two levels hold a bit, and what does the row with both levels reached tell you?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39eng25">
+  <h2 class="sthead"><span class="stno">39eng25</span>Moves to Watch Out For</h2>
+  <p data-pid="098af4">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{start wired alone to the coil}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it runs only while held; a self-feed keeps it on after the cause has gone (39eng21)
+\text{both pressed: start wins}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the designer gives that row to the safe side, so stop wins (39eng21)
+\text{watched loop beside the self-feed}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; side by side, the self-feed keeps it on through a break; the loop must feed the whole line (39eng22)
+\text{restart when the loop is whole}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a passing fault would be forgotten; only a deliberate reset sets it (39eng22)
+\text{a magnet latch for a press}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it keeps running state through a power loss; a self-feed clears and waits (39eng23)
+\text{run the pump on the level alone}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; between the marks the level gives no answer; a held bit must (39eng24)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·eng2.5.1</span><span class="ph understand">understand</span>Which move above would let a machine restart by itself after a fault has passed, and what arrangement keeps the fault remembered?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">39·eng2.6.1</span><span class="tagq">do</span>Take a machine that must remember a brief event. Write its next state in this rung’s marks from its inputs and its present state, show that it holds with every input at rest, and say which input wins when setting and clearing come together.</div>
+  <div class="chq"><span class="chid">39·eng2.6.2</span><span class="tagq">make</span>Make up a machine of your own that runs across a band between two levels. Write its rule with a held bit, name the row that marks a fault, and say what the bit should become when power is lost.</div>
+  <div class="chq"><span class="chid">39·eng2.6.3</span><span class="tagq">converse</span>A self-fed switch clears its state when the power is lost. Decide whether a switch that clears its state on a power loss must be self-fed, and give a reason.</div>
+  <div class="chq"><span class="chid">39·eng2.6.4</span><span class="tagq">edge</span>Say what a held state does when the input that sets it is held on for good, and when the input that clears it is held on for good.</div>
+  <div class="chq"><span class="chid">39·eng2.6.5</span><span class="tagq">open</span>Some machines must remember an event through a loss of power and yet must not restart by themselves when the power returns. Say how a designer might give one machine both, and what you would want to know first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r39eng.html">← 39·eng · what does an engineer’s rule of thumb leave out?</a><a href="r39eng3.html">39·eng3 · how does stored state carry a program? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="6cae76">A switch that holds a state after its cause has gone is a <b>latch</b>; the self-feed is a <b>seal-in</b>, <b>holding</b> or <b>stick</b> contact, and the start and stop wiring a <b>three-wire control</b> or <b>start-stop station</b>; stop winning when both are pressed makes it <b>reset-dominant</b>, the other choice <b>set-dominant</b>. The pair of set and clear is a <b>set-reset</b> or <b>SR latch</b>, also called a <b>flip-flop</b>. Remembering a brief break until reset is a <b>lockout</b> with <b>manual reset</b>, and a guard loop through every guard a <b>safety circuit</b> or <b>interlock chain</b>; clearing on loss of supply is <b>no-volt release</b>. A state that holds with no power is <b>non-volatile</b>, and a switch that does it a <b>latching relay</b>, <b>bistable relay</b> or <b>magnetically latched reed switch</b>; a held state that is wiped by losing power is <b>volatile</b>. A jet that clings to one wall is held by the <b>Coanda effect</b>, and a switch built on it a <b>fluidic flip-flop</b> or <b>wall-attachment amplifier</b>. Two floats with a held bit make <b>pump-down level control</b> with <b>start</b> and <b>stop floats</b>; a call held until served is a <b>latched call</b>, and a latch that clears unless renewed a <b>watchdog</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="86dfaf">The worked cases come from a sweep of United States patents sorted by why each change works; the year is the grant year in the patent office’s own Gazette, and inventors are not given in the sweep’s case lines; each rests on that one record. A railway block signal set by an entering train and cleared by a leaving one, 1893. A seal-in relay, 1913. A train stop latched in force until cleared by a train-long line, 1915. A relay that remembers a brief break, 1922. A coin mechanism run a whole cycle from a short trigger by its own cam, 1941. A reed switch held open or shut by a magnet, needing no power, US 3,002,067, 1961. A keypunch jam detector latching on each command, 1963. A pump control with two thresholds and a memory bit, 1969. A fluidic flip-flop defroster, 1973 (not yet revisited). Earlier landmarks of the same move: William Eccles and Frank Jordan built the first electronic flip-flop from two valves in 1918; the reed switch was invented at Bell Telephone Laboratories by Walter Ellwood in the 1930s (not yet revisited); and Henri Coandă studied the clinging of a jet to a curved wall in the 1930s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

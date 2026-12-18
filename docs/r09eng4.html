@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9·eng4 · How Does a Machine Hold a Function as a Table?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r09eng3.html">← 9·eng3 how much protection does a mask or hood give?</a><a href="r09logi.html">next: 9·logi is the project on budget and on time? →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">9·eng4 · engineering</span></div>
+  <h1>How Does a Machine Hold a Function as a Table?</h1>
+  <p data-pid="e2fe30">How does a machine hold a function as a table? A clock must ring its bells at the right times, a scale must show an even dial, an office must multiply the same numbers all day. Working each answer out every time is slow, and every working is a chance to slip. For a hundred and fifty years inventors kept making one move instead: they held the whole function at once, as a printed scroll, as a cam or a drum cut in metal, or as a table built row by row by adding, and the machine read the answer off. This page teaches the move with real machines from the patent office’s records, oldest first, and reads them with 9a’s functions as pairs, 9d’s running backwards, 9e’s two points and one line, 9g’s leading terms and 9h’s steps that add.</p>
+  <p class="gesture" data-pid="57bdff">Ask what the inputs are and how many there are. Ask whether the answers could be worked out once, kept, and read off by the input. Then ask how the table is kept: printed, cut into a shape, or built row by row from the row before.</p>
+</header>
+
+<section class="class step" data-step="9eng41">
+  <h2 class="sthead"><span class="stno">9eng41</span>A Table Is a Function</h2>
+  <p data-pid="4460bb">Sarah checks invoices in an office where the same counts are multiplied by the same prices all day. A calculating machine of 1895 did not multiply at all: the products were printed once on a long scroll, and the machine wound the scroll to the row the input named. Lookup took the place of working out.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s scroll of products by 7">
+\text{row } 6:\ 6 \mapsto 42 @@ the input picks the row
+\text{row } 9:\ 9 \mapsto 63 @@ the row gives the output
+\htmlClass{new}{\{(0, 0), (1, 7), \ldots, (12, 84)\}} @@ the scroll is the function’s pairs (9a1)
+  </pre>
+  <p data-pid="0835a3">A function is its pairs, and no formula is required (9a4): a list with one row for each input, and exactly one output in each row, is the whole function. From here on, a <i>lookup table</i> is a function kept as its rows, so that the input finds its row and the row is read, not worked out. A billing machine of 1939 did the same with prices: it read a call’s code and looked up the rate in a table held in relays.</p>
+  <p data-pid="9a060d">An input that falls between two rows can still be served. Through the two neighbouring pairs runs exactly one line (9e), and reading along it gives a value between the two rows. A table with rows close enough together is read this way for every input in its range.</p>
+  <pre class="lines" data-k="ember" data-label="this page: between rows 2 and 3 of a table">
+(2, 10),\ (3, 16) @@ the two rows
+m = \tfrac{16 - 10}{3 - 2} = 6 @@ the step between them (9e)
+\htmlClass{new}{2.5 \mapsto 10 + 6 \cdot 0.5 = 13} @@ read along the line
+  </pre>
+  <p data-pid="5f2e53">Lookup-table technique: <b>a function on a set of inputs can be kept as its pairs, one row for each input; the machine finds the row the input names and reads the output, so the working out is done once, when the table is made, and an input between two rows is read along the line through them.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·eng4.1.1</span><span class="ph understand">understand</span>Why can a list of rows stand for a function with no formula, and how is an input between two rows served?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9eng42">
+  <h2 class="sthead"><span class="stno">9eng42</span>A Table Cut in Metal</h2>
+  <p data-pid="cc9b5c">Joy rings the bells of a school by a program clock. In a clock of 1890 the timetable was cut as cams on a drum that turned once a day: at each time the drum is either raised under a bell’s lever or not, so the drum is a function from the time of day to ring or no ring. A new timetable is a new set of cams. From here on, a <i>cam</i> is a turning part whose edge, at each angle, sets how far a follower is pushed out; its shape is the function from angle to push.</p>
+  <p data-pid="999af7">The same move holds a single value. In a repeating watch of 1880 the hour is cut into a stepped cam, and a feeler falls onto it until it meets a step; the depth it reaches sets how many strokes follow. A pump of the same year drove its moving part from a cam, so the cam’s shape was the whole motion.</p>
+  <p data-pid="c0aef6">A scale of 1920 used a cam to run a function backwards (9d). Its weighing arm swings less for each added kilogram as the load grows, so the movement it gives is not even in the weight. A cam shaped by the inverse sits between the arm and the pointer, so the pointer shows the weight on an even dial. It works only because a heavier load always moves the arm further: the function is one-to-one, so it can be run backwards (9d3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: a scale, f from weight to movement">
+f:\ 1 \mapsto 10,\ 2 \mapsto 18,\ 3 \mapsto 24 @@ kg to mm, not even
+\text{cam: } 24 \mapsto 3 @@ f run backwards
+\htmlClass{new}{f^{-1}(f(w)) = w} @@ the pointer shows the weight (9d)
+  </pre>
+  <p data-pid="396dc9">Cut-table technique: <b>a function of one input can be cut into a shape: a cam or a stepped drum turned by the input pushes a follower by the output; a timetable is a cam turned by the clock, and a cam shaped by the inverse of a one-to-one function runs that function backwards, so an uneven reading is turned into an even one.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·eng4.2.1</span><span class="ph understand">understand</span>How does a cam hold a function, and why must a function be one-to-one before a cam can run it backwards?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9eng43">
+  <h2 class="sthead"><span class="stno">9eng43</span>Building a Table by Differences</h2>
+  <p data-pid="9b8f24">Evita must print a long table of squares without a single slip. A machine of 1854 made such tables with no multiplication at all, and set the results in type itself, so no person copied a figure. It kept the first row and its differences, and found each row from the row before by adding.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s squares">
+n^2:\ 0,\ 1,\ 4,\ 9,\ 16,\ 25 @@ the table
+\text{first differences: } 1,\ 3,\ 5,\ 7,\ 9 @@ each row less the one before
+\text{second differences: } 2,\ 2,\ 2,\ 2 @@ steady
+\htmlClass{new}{36 = 25 + (9 + 2)} @@ the next row, by two additions
+  </pre>
+  <p data-pid="5036f2">Each column is a step that adds (9h1): the second differences add a fixed 2, the first differences grow by it, and the squares grow by the first differences. From here on, a <i>difference column</i> is the list of each row less the row before.</p>
+  <p data-pid="876246">The same holds for any polynomial. For a polynomial p of degree k, the difference p(n + 1) − p(n) is a polynomial of degree k − 1, since the leading terms cancel (9g4). Take differences k times and what is left has degree 0: a constant.</p>
+<div class="eqline c6" data-tex="p(n) = n^2 \;\Rightarrow\; p(n+1) - p(n) = 2n + 1"></div>
+  <p data-pid="807d16">Difference technique: <b>for a polynomial of degree k, the k-th difference column is constant; so from the first row and its first k differences, every later row is found by k additions and no multiplication, and a smooth function is tabled piece by piece by polynomials that follow it.</b> How closely a polynomial follows a curve is carried by rung 23.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·eng4.3.1</span><span class="ph understand">understand</span>Why is the last difference column of a polynomial constant, and how does that let a machine build a table by adding alone?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9eng44">
+  <h2 class="sthead"><span class="stno">9eng44</span>Where It Climbs</h2>
+  <p data-pid="bcac03">A locomotive valve gear of 1932 cut its timing into a solid cam read at a chosen slice: the slice is one input and the turn another, so the cam is a table with two inputs. Tables addressed by two numbers are the move of 18·eng3. A system of 1954 kept telephone routes as stored records looked up when wanted, in place of fixed wiring; tables that a machine can rewrite as it runs are the move of 39·eng3.</p>
+  <pre class="lines" data-k="ember" data-label="this page: where tables climb">
+\text{one input picks a row} @@ rung 9
+\text{two inputs pick a place} @@ rung 18
+\htmlClass{new}{\text{a stored table the machine rewrites}} @@ rung 39
+  </pre>
+  <p data-pid="3887e2">Below this page, 4·eng2 swaps a shaped part for a number; this page shows that a shaped part was already a number table cut in metal. 9·comp2 asks a table a question, and 9·phys3 turns an instrument’s reading into a number.</p>
+  <p data-pid="b81cfc">Climbing technique: <b>a table keeps its shape as it climbs: the input names a place and the place gives the answer; what grows is how the place is named, by one number here, by two coordinates higher up, and by a stored state that the machine itself can change.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·eng4.4.1</span><span class="ph understand">understand</span>What stays the same about a table as the way of naming its rows grows richer higher up the ladder?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9eng45">
+  <h2 class="sthead"><span class="stno">9eng45</span>Moves to Watch Out For</h2>
+  <p data-pid="d5d24d">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{no formula, so not a function}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a function is its pairs; a table of rows is one (9eng41)
+\text{two rows for one input}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; then the input has two outputs and the table is no function (9eng41)
+\text{an inverse cam for a reading that turns back}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; two weights would give one movement; only a one-to-one function runs backwards (9eng42)
+n^3:\ \text{second differences constant}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; degree 3 needs three difference columns (9eng43)
+\text{work each row out afresh}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but costs multiplications and copying that differences avoid (9eng43)
+\text{grow the difference, then add it}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; add the old difference to the row first, then grow the difference (9eng43)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·eng4.5.1</span><span class="ph understand">understand</span>Which move above breaks the rule that each input has one row, and in what order must a difference machine add its columns?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">9·eng4.6.1</span><span class="tagq">do</span>Choose a polynomial of low degree, write out its difference columns until one is constant, and build the next rows of its table by adding alone.</div>
+  <div class="chq"><span class="chid">9·eng4.6.2</span><span class="tagq">make</span>Sketch a cam that turns an uneven reading into an even dial, and say what the reading must do for the cam to exist.</div>
+  <div class="chq"><span class="chid">9·eng4.6.3</span><span class="tagq">converse</span>A table’s last difference column is constant. Decide whether the table must come from a polynomial, and give a reason.</div>
+  <div class="chq"><span class="chid">9·eng4.6.4</span><span class="tagq">edge</span>Say what a lookup table gains and loses as its inputs grow many, and when reading along a line between rows misleads.</div>
+  <div class="chq"><span class="chid">9·eng4.6.5</span><span class="tagq">open</span>Choose a machine you use that works an answer out each time, and say whether a stored table could serve it better.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r09eng3.html">← 9·eng3 · how much protection does a mask or hood give?</a><a href="r09logi.html">9·logi · is the project on budget and on time? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="02037a">A function kept as its rows is a <b>lookup table</b>, and reading along the line between two rows is <b>linear interpolation</b>. A turning part whose edge sets a follower’s push is a <b>cam</b>, read by a <b>cam follower</b>; a drum of cams that runs a timetable is a <b>program clock</b> or <b>cam timer</b>, and the stepped cam of a repeating watch is its <b>snail</b>. A cam shaped to undo an uneven reading is an <b>inverse cam</b> or <b>linearising cam</b>; a solid cam read at a chosen slice is a <b>three-dimensional cam</b>. Building a table by repeated additions of stored differences is the <b>method of finite differences</b>, and a machine that does it is a <b>difference engine</b>; the columns are <b>forward differences</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="106cf8">From the United States patent office’s Official Gazette, as the sweep of patents records them: a machine for calculating and printing the results, a difference engine for calculating tables, 1854, the machine of Per Georg and Edvard Scheutz; a repeating watch with a stepped cam, 1880; a pump driven from a cam, 1880; a program clock with its timetable in cams, 1890; a calculating machine with its products printed on a scroll, 1895; a weighing scale with an inverse cam, 1920; a locomotive valve mechanism with a cam read at a slice, 1932; an automatic billing system looking up rates, 1939; an apparatus giving information from stored records, 1954. Where no inventor is named here, the sweep’s lines do not give one.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8·eng3 · Why Does a Switch Need Two Set Points?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r08eng2.html">← 8·eng2 how do you find and cut the waste in a job?</a><a href="r08logi.html">next: 8·logi how full can the lorries be? →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">8·eng3 · engineering</span></div>
+  <h1>Why Does a Switch Need Two Set Points?</h1>
+  <p data-pid="9b1225">Why does a switch need two set points? A heater that switches at one hotness clicks on and off a dozen times a minute when the water sits near it; a relay that drops at the same current it picks up at buzzes when the current hovers. The cure turns up in patent after patent: switch on at one level and off at another, and let the switch keep its state in the stretch between. <a href="r01eng.html">1·eng</a> built the set value and ended by asking for two of them; this page builds the second with 8g’s inequalities, 8g1’s same-direction add and 8h4’s stretch of the line round a middle.</p>
+  <p class="gesture" data-pid="3dba0a">Find the quantity the switch watches and how far it wobbles of its own accord, from ripples, noise or a loose contact. Ask whether that wobble can carry the reading across the set value. If it can, split the set value into a level to switch on and a level to switch off, keep the state between them, and make the stretch between them wider than the wobble but narrower than the swing the job allows. Last, ask what part of the switch holds the state in that stretch.</p>
+</header>
+
+<section class="class step" data-step="8eng31">
+  <h2 class="sthead"><span class="stno">8eng31</span>One Set Value Chatters</h2>
+  <p data-pid="38a604">Evita’s fish tank has a heater worked by one set value: on below 25 °C, off above it. The water is stirred, and the reading never sits still; it wobbles a little either side of the true hotness. While the water is far below 25 the wobble does no harm: every reading is below, and the heater stays on. But when the water has warmed to just under 25, some readings land above and some below, and the heater clicks off, on, off, on, many times a minute, until its contacts burn. From here on, the <i>wobble</i> of a reading is how far it can stray of its own accord from the true value, either side. A switch with one set value flips each time the reading crosses that value; a wobble that reaches across the value makes it flip again and again while nothing real has changed. From here on, that flipping is <i>chatter</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s heater, one set value">
+|x - c| \le w \Leftrightarrow c - w \le x \le c + w @@ the stretch round c (8h4)
+c = 24.9,\ \ w = 0.2 @@ °C: true value, wobble
+24.7 \le x \le 25.1 @@ the readings it can give
+\htmlClass{new}{24.7 < 25 < 25.1:\ \text{chatter}} @@ the set value lies inside
+  </pre>
+  <p data-pid="cea794">Turned round, the same unpacking says when chatter can happen at all. The set value s lies in the stretch of readings exactly when |s − c| ≤ w: when the true value is within one wobble of the set value. Every slow quantity passes through that stretch on its way past s, so a switch with one set value chatters each time the quantity passes, however small its wobble. A relay drawn by a slowly falling current does the same: as the pull nears the spring’s, the armature hangs and trembles, its contacts barely touching.</p>
+  <p data-pid="067fd4">Chatter technique: <b>a switch with one set value flips at each crossing of it, so a reading whose wobble is w flips it again and again whenever the true value lies within w of the set value; since every slowly changing quantity passes through that stretch, one set value chatters however small the wobble.</b> <a href="r01eng.html">1·eng</a>’s fourth footing names the trouble; <a href="r07elec2.html">7·elec2</a>’s relays have it near their pull-in current.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng3.1.1</span><span class="ph understand">understand</span>When does a switch with one set value chatter, and why can a smaller wobble not cure it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8eng32">
+  <h2 class="sthead"><span class="stno">8eng32</span>A Level to Switch On, and a Level to Switch Off</h2>
+  <p data-pid="416008">A railway signal relay of the 1930s was built so that it picked up at one current and dropped away only at a clearly lower one. Terry’s track relay works the same way. Its coil current rises when the track is clear; past the pick-up level the relay closes and shows clear. If the current then sags a little, the relay stays closed; only below the drop-away level does it open and show danger. Between the two levels the relay does neither: it keeps whatever it last did. From here on, the <i>on level</i> and the <i>off level</i> are the two set values, and the <i>hold band</i> is the stretch of readings between them, in which the switch keeps its state. Its width is the on level less the off level.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s relay, in mA">
+x \ge u = 80:\ \text{closed} @@ the on level
+x \le d = 50:\ \text{open} @@ the off level
+50 < x < 80:\ \text{as it was} @@ the hold band
+\htmlClass{new}{u - d = 30} @@ the band’s width
+  </pre>
+  <p data-pid="2878fe">Why the band ends chatter is one line of 8g. Suppose the wobble carried one reading to the on level and another to the off level while the true value stayed at c. Both readings lie in the stretch from c − w to c + w, so they differ by at most 2w. But one is at least u and the other at most d, so they differ by at least u − d. If 2w < u − d both cannot happen: the wobble can flip the switch once, never back.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the band ends chatter">
+x_1 \ge u,\ \ -x_2 \ge -d @@ one reading at each level
+x_1 - x_2 \ge u - d @@ same-direction add (8g1)
+x_1 - x_2 \le (c + w) - (c - w) = 2w @@ both in the stretch (8h4)
+\htmlClass{new}{2w < u - d \Rightarrow \text{no flip back}} @@ the two clash
+  </pre>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>reading</th><th>one set value at 65</th><th>band from 50 to 80</th></tr>
+    <tr><th>rises to 70</th><td>flips</td><td>holds</td></tr>
+    <tr><th>wobbles from 60 to 70</th><td>flips at each crossing</td><td>holds</td></tr>
+    <tr><th>rises past 80</th><td>stays</td><td>flips once</td></tr>
+    <tr><th>falls to 60</th><td>flips</td><td>holds</td></tr>
+  </table></div>
+  <p data-pid="1595eb">Two-level technique: <b>give the switch an on level and a lower off level, and let it keep its state for every reading between them; then two readings that flip it one way and back differ by at least the width of the band, so a wobble narrower than half that width can flip it once and never back.</b> For a switch that acts on a fall, a heater or a pump that fills, the on level is the lower one and the off level the higher; the band is the same. <a href="r07rail.html">7·rail</a>’s track relays use it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng3.2.1</span><span class="ph understand">understand</span>Why can a wobble narrower than half the hold band never flip a switch one way and back, and what does the switch do for a reading inside the band?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8eng33">
+  <h2 class="sthead"><span class="stno">8eng33</span>The Snap: A Bowed Spring Keeps the Band</h2>
+  <p data-pid="c1bb8d">Something must hold the state inside the band. In the 1950s a snap switch did it with a bowed spring. Jean presses its button. At first the bowed strip pushes back harder the further it is pressed; then, past its middle, it bows the other way and jumps, carrying the contact with it all at once. To jump back, the button must be let up well past the point where it jumped, because the strip, bowed the new way, now pushes to stay there. From here on, a part is <i>two-way stable</i> when it rests in either of two shapes and must be pushed past a middle to change; the strip’s two shapes are the switch’s two states, and the stretch of travel where both shapes are possible is its hold band.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s button, travel in mm">
+p \ge 4:\ \text{snaps on} @@ past the middle, pressing
+p \le 3:\ \text{snaps off} @@ past the middle, letting up
+3 < p < 4:\ \text{either shape} @@ the strip keeps the last
+\htmlClass{new}{\text{band width } 4 - 3 = 1} @@ set by the strip’s bow
+  </pre>
+  <p data-pid="9cde4a">The snap does a second job. A plain contact closes as slowly as the hand moves, and while it barely touches it sparks and wears. The snapping strip never rests part-way: it is in one shape or the other, so the contact is either firmly shut or clearly open. A 1930 railway relay used the same idea electrically: it added a part that turned a small loss of current into a large one, so the relay dropped sharply and surely instead of hanging between held and dropped.</p>
+  <p data-pid="2c2359">Snap technique: <b>store the hold band in the shape of a part that rests in either of two shapes and must be pushed past a middle to change; the push to change one way lies beyond the push to change back, so the part keeps its state across the band, and since it is never part-way its contact is always firmly made or clearly broken.</b> <a href="r08meas5.html">8·meas5</a>’s dished disc of two metals snaps at one hotness and back at a cooler one. For catches that hold a part by a notch, see 4·eng6.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng3.3.1</span><span class="ph understand">understand</span>How does a part that rests in either of two shapes give a switch its hold band, and what does it add for the contact?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8eng34">
+  <h2 class="sthead"><span class="stno">8eng34</span>Choosing the Width of the Band</h2>
+  <p data-pid="47cf04">Evita’s heater, rebuilt with a band, must keep the water near 25 °C, and her fish do well anywhere from 24.5 to 25.5: a swing of 1 at most. With a band the water is no longer held at one value; it wanders up to the off level, cools to the on level, and climbs again. So the band must be wider than twice the wobble, or it chatters, and no wider than the swing the job allows, or the quantity wanders too far.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s band, in °C">
+2w < u - d \le T @@ no chatter; swing allowed
+w = 0.2,\ \ T = 1:\ \ 0.4 < u - d \le 1 @@ 
+u - d = 0.6:\ \ d = 24.7,\ \ u = 25.3 @@ on at 24.7, off at 25.3
+\htmlClass{new}{2w < T \text{ or no band will do}} @@ a choice exists exactly then
+  </pre>
+  <p data-pid="e7b7d9">The wider the band, the rarer the switching: each trip across it takes longer, so the contacts and the motor rest more between starts. The narrower, the closer the quantity is held. A designer slides the band between the two ends: just wide enough to beat the wobble with room to spare, and no wider than the job will stand. When the wobble is as large as the swing allowed, the reading must be steadied first, by stilling the water or smoothing the signal, before any band will do.</p>
+  <p data-pid="130982">Band-width technique: <b>choose the hold band wider than twice the reading’s wobble and no wider than the swing the job allows; a wider band switches less often and a narrower one holds closer, and if twice the wobble is already as large as the allowed swing, steady the reading before choosing any band.</b> Rung 39 carries the hold band’s memory as a switch worked by a switch, and 39·eng2 joins two set values and one remembered state into a pump control.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng3.4.1</span><span class="ph understand">understand</span>Between what two limits must the width of a hold band lie, and what must be done when no width fits?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8eng35">
+  <h2 class="sthead"><span class="stno">8eng35</span>Moves to Watch Out For</h2>
+  <p data-pid="5c699f">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a finer sensor ends chatter}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; any wobble at all chatters once the true value is within it of one set value (8eng31)
+u - d < 2w\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; two readings within one wobble can reach both levels, so it flips back (8eng32)
+\text{in the band: switch off}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the band holds the last state; a fixed answer there is one set value again (8eng32)
+\text{a plain contact closed slowly}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it sparks while barely touching; a part with two shapes snaps it shut (8eng33)
+\text{the widest band, to be safe}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the quantity wanders across the whole band; keep it within the swing allowed (8eng34)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng3.5.1</span><span class="ph understand">understand</span>Which move above expects a better sensor to end chatter, and what does a switch need instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">8·eng3.6.1</span><span class="tagq">do</span>Take a switch that acts on a wobbling reading. Name its wobble and the swing the job allows, choose an on level and an off level, and show by inequalities that the switch cannot flip back on the wobble alone.</div>
+  <div class="chq"><span class="chid">8·eng3.6.2</span><span class="tagq">make</span>Make up a switch of your own that should hold a quantity near a value. Give it a hold band, say what part keeps its state in the band, and say what it does when the reading first passes each level.</div>
+  <div class="chq"><span class="chid">8·eng3.6.3</span><span class="tagq">converse</span>A switch with a hold band wider than twice the wobble never chatters. Decide whether a switch that never chatters must have a band that wide, and give a reason.</div>
+  <div class="chq"><span class="chid">8·eng3.6.4</span><span class="tagq">edge</span>Say what a switch with a hold band does when its two levels are made equal, and when the off level is set above the on level.</div>
+  <div class="chq"><span class="chid">8·eng3.6.5</span><span class="tagq">open</span>Some quantities wobble by different amounts at different times. Say how a designer might choose a band for such a reading, and what you would want to measure first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r08eng2.html">← 8·eng2 · how do you find and cut the waste in a job?</a><a href="r08logi.html">8·logi · how full can the lorries be? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="90721c">Switching on at one level and off at another is <b>hysteresis</b>; the hold band is the <b>hysteresis band</b>, <b>deadband</b> or, on a thermostat or a snap switch, the <b>differential</b>. The on level and off level of a relay are its <b>pick-up</b> (or <b>pull-in</b>) and <b>drop-away</b> (or <b>drop-out</b>) values, and their ratio its <b>drop-out ratio</b>. Flipping again and again near one set value is <b>chatter</b>, and a switch that flips rapidly on and off <b>short-cycles</b>. A part that rests in either of two shapes is <b>bistable</b>; a bowed strip that jumps past centre is an <b>over-centre</b> or <b>snap-through</b> spring, and a switch built on it a <b>snap-action switch</b> or <b>microswitch</b>, whose trip and return points are its <b>operating point</b> and <b>release point</b>. A dished disc of two metals is a <b>snap disc</b> or <b>bimetal disc</b> thermostat. An electronic comparator with two set values is a <b>Schmitt trigger</b>; adding a part that makes a small change larger so the switch jumps is <b>positive feedback</b> or <b>regeneration</b>. The wobble of a reading is its <b>noise</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="466a39">The worked cases come from a sweep of United States patents sorted by why each change works; the year is the grant year in the patent office’s own Gazette, and inventors are not given in the sweep’s case lines. A railway traffic-controlling relay with a part that turns a small loss of current into a large one, so it drops sharply, 1930. A block-signal relay with separate pick-up and drop-away, 1938. A snap switch whose bowed spring flips past centre, 1953 (not yet revisited). Earlier and later landmarks of the same move: Otto Schmitt described the electronic trigger circuit with two thresholds that bears his name in the late 1930s; and the word hysteresis was given to the lag of magnetism behind its cause by James Alfred Ewing in the 1880s (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

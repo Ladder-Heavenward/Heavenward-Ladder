@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·eng3 · How Can Fewer Channels Serve Everyone?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42eng2.html">← 42·eng2 how do you draw something too big for the page?</a><a href="r42logi10.html">next: 42·logi10 how do you bring a project in sooner? →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">42·eng3 · engineering</span></div>
+  <h1>How Can Fewer Channels Serve Everyone?</h1>
+  <p data-pid="5aed49">How can fewer channels serve everyone? A radio firm has far more districts than channels, a telephone exchange has far more lines than any operator can reach, and a network of offices cannot run a wire between every pair. <a href="r04eng3.html">4·eng3</a> shared one thing by turns. Rung 42 adds graphs, and with them two more ways to share: reuse a channel wherever its users never meet, which is colouring a map of who clashes with whom, and let every pair meet at a few places chosen as a covering instead of at every place. This page follows the move through real machines from the patent office’s records, oldest first, and reads them with 42a1’s ends counted twice, 42a3’s two sides and odd cycles, 42d3’s dot with few links and 42d4’s five colours.</p>
+  <p class="gesture" data-pid="d715c4">Draw a dot for each user and a link for each pair that would clash. Colour the dots so that linked dots differ: the colours are the channels. If every pair must meet, ask which few places, each holding a few groups, still give every pair of groups a place in common.</p>
+</header>
+
+<section class="class step" data-step="42eng31">
+  <h2 class="sthead"><span class="stno">42eng31</span>Reuse a Channel Where Users Never Meet</h2>
+  <p data-pid="6fcb9a">Randy’s delivery firm runs radio in five districts strung along a valley, A, B, C, D, E, each touching only its neighbours. A channel used in two districts that touch makes them talk over each other; in two that do not touch, each hears only its own. One channel per district would take five.</p>
+  <p data-pid="dcbe8f">From here on, the <i>clash graph</i> has a dot for each user and a link between two users that would clash on one channel. A channel plan is a colouring of the clash graph: one colour per channel, linked dots in different colours. The valley’s clash graph is a path, two-sided with no odd cycle (42a3), so two colours do.</p>
+  <pre class="lines" data-k="ember" data-label="this page: five districts in a row">
+A,\ C,\ E:\ \text{channel } 1 @@ one side
+B,\ D:\ \text{channel } 2 @@ the other side (42a3)
+\htmlClass{new}{2 \text{ channels, not } 5} @@ each reused where it never clashes
+  </pre>
+  <p data-pid="09d3c1">A radio system of 1954 made this move: it reused its channels only in areas that do not touch, so a few channels served a whole region. The number of channels needed is the number of colours, not the number of users.</p>
+  <p data-pid="f2bb43">Reuse technique: <b>draw the clash graph, a dot for each user and a link for each pair that would clash, and colour it so that linked dots differ; each colour is one channel, used by every dot that wears it, so the channels needed are the colours used, not the users.</b> <a href="r42math9.html">42·math9</a> keeps channels apart by colouring, and <a href="r42comp7.html">42·comp7</a> colours a network by the first free colour.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·eng3.1.1</span><span class="ph understand">understand</span>What does a colouring of the clash graph give a designer who must share channels, and why is the count of channels the count of colours?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42eng32">
+  <h2 class="sthead"><span class="stno">42eng32</span>Cover Every Pair With Fewer Copies</h2>
+  <p data-pid="ca95ef">Evita’s exchange has 400 lines and 6 operator sections. At first every section carries a jack for every line, so that any operator can join any caller to any other line: 2,400 jacks. A switchboard of 1890 split the lines into groups and gave each section only some groups, chosen so that every pair of groups still shares a section. From here on, a <i>covering</i> is a family of places such that every pair of users shares at least one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 4 groups of 100 lines, 6 sections of 2 groups">
+AB,\ AC,\ AD,\ BC,\ BD,\ CD @@ a section for each pair of groups
+\tfrac{4 \cdot 3}{2} = 6 \text{ pairs} @@ ends counted twice (42a1)
+\text{each group on } 3 \text{ of } 6 \text{ sections} @@ half the places
+\htmlClass{new}{6 \cdot 200 = 1\,200 \text{ jacks, not } 2\,400} @@ every pair still meets
+  </pre>
+  <p data-pid="774e35">The groups are the dots of a graph with every pair linked, and each section is one link: every pair of groups meets at its link, and two lines in one group meet at any section of that group. A hub covers every pair more cheaply still. A crossbar tandem office of 1951 routed calls between offices through a hub, so that the links grow with the number of offices, not with the number of pairs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 10 offices">
+\text{each to each}:\ \tfrac{10 \cdot 9}{2} = 45 \text{ links} @@ ends counted twice (42a1)
+\htmlClass{new}{\text{through a hub}:\ 10 \text{ links}} @@ one per office
+  </pre>
+  <p data-pid="ff09eb">Covering technique: <b>to let every pair of users meet without a copy of every user at every place, give each place a few groups, chosen so that every pair of groups shares a place; each user then appears at only some places. Joining through a hub covers every pair with one link per user instead of one per pair, at the cost of every call crossing the hub.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·eng3.2.1</span><span class="ph understand">understand</span>How does a covering let every pair of users meet with fewer copies, and what does joining through a hub cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42eng33">
+  <h2 class="sthead"><span class="stno">42eng33</span>How Many Channels?</h2>
+  <p data-pid="dcdb36">Terry’s districts sit round a hill: a centre district touches five districts in a ring, and each ring district touches its two neighbours. The ring of five is an odd cycle, so it is not two-sided (42a3) and needs three channels; the centre touches all five, so it needs a fourth.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a centre and a ring of five">
+\text{ring of } 5:\ \text{odd cycle, } 3 \text{ colours} @@ not two-sided (42a3)
+\text{centre touches all five} @@ one more
+\htmlClass{new}{4 \text{ channels, and no fewer}} @@ the lower count
+  </pre>
+  <p data-pid="c4a40d">Two counts bound the channels. From below: users that all clash with each other need one channel each. From above: colour the dots one at a time, each with the first colour its coloured neighbours do not use; a dot with at most d links never needs more than d + 1 colours. A flat map’s clash graph is flat, so it has a dot with at most five links (42d3), and five colours always do (42d4); four always do, a result held in trust here.</p>
+  <p data-pid="21d7f8">When clash reaches past neighbours, the graph is no longer flat. In a honeycomb of cells where a channel must not be reused within two steps, a cell and its six neighbours are all within two steps of each other, through the centre, so seven channels are needed; a repeating pattern of seven cells uses exactly seven.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a honeycomb, no reuse within two steps">
+\text{a cell and its } 6 \text{ neighbours} @@ all clash with each other
+\htmlClass{new}{\text{at least } 7;\ \text{the seven-cell pattern uses } 7} @@ the two counts meet
+  </pre>
+  <p data-pid="0bb6ab">Colour-count technique: <b>the channels needed lie between two counts: at least the size of the largest group of users that all clash with each other, and three for any odd ring; at most one more than the most links at any dot, coloured one at a time, and five for any flat clash graph; clash that reaches past neighbours makes the graph not flat and raises both counts.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·eng3.3.1</span><span class="ph understand">understand</span>What two counts bound the number of channels a clash graph needs, and why does clash that reaches past neighbours raise them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42eng34">
+  <h2 class="sthead"><span class="stno">42eng34</span>Where It Climbs</h2>
+  <p data-pid="5b06cc">Sharing climbs both ways on the ladder. Below, one memory shared by processors through a gate that breaks ties against the last user is rung 39’s tie-break, and taking turns is 4·eng3. Above, every station can hop through the same channels from its own start, so no two stations meet at any tick: rung 43 carries such offset sequences, and the repeating sequences of 43·eng2.</p>
+  <pre class="lines" data-k="ember" data-label="this page: where sharing climbs">
+\text{turns} @@ 4·eng3
+\text{a tie-break against the last user} @@ rung 39
+\text{colouring and covering} @@ this page
+\htmlClass{new}{\text{sequences offset from each other}} @@ rung 43
+  </pre>
+  <p data-pid="3c6348">Climbing technique: <b>the move of this page, share a scarce thing in ways that cannot clash, keeps its shape up the ladder; what grows is the maths that finds the ways: tie-break rules, colourings and coverings of graphs, and sequences offset on a clock.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·eng3.4.1</span><span class="ph understand">understand</span>What stays the same as sharing a scarce thing climbs from turns to colourings to offset sequences, and what grows?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42eng35">
+  <h2 class="sthead"><span class="stno">42eng35</span>Moves to Watch Out For</h2>
+  <p data-pid="bf8289">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{one channel per user}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but users that never clash can share one channel (42eng31)
+\text{a ring always needs two}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; an odd ring is not two-sided and needs three (42eng33)
+\text{colour by touching only, ignore far clash}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; every pair that would clash needs its link, even past neighbours (42eng33)
+\text{every section holds every line}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but a covering of pairs of groups needs far fewer jacks (42eng32)
+\text{a link between every pair}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; links per pair grow as the square of the users; a hub needs one per user (42eng32)
+\text{first free colour gives the fewest}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; colouring one at a time stays below one more than the most links, but the order can waste colours (42eng33)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·eng3.5.1</span><span class="ph understand">understand</span>Which move above counts users where it should count colours, and when does a graph need more channels than its neighbours suggest?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·eng3.6.1</span><span class="tagq">do</span>Design a clash graph for a set of areas you invent, colour it with as few channels as you can, and show that no fewer will do.</div>
+  <div class="chq"><span class="chid">42·eng3.6.2</span><span class="tagq">make</span>Make up a covering for a set of users split into groups, so that every pair shares a place, and count the copies it saves over a copy at every place.</div>
+  <div class="chq"><span class="chid">42·eng3.6.3</span><span class="tagq">converse</span>A clash graph has no dot with many links. Decide whether that alone means it needs few channels, and give a reason.</div>
+  <div class="chq"><span class="chid">42·eng3.6.4</span><span class="tagq">edge</span>Say what happens to the channels needed as the distance within which a channel clashes grows, and as it shrinks to touching only.</div>
+  <div class="chq"><span class="chid">42·eng3.6.5</span><span class="tagq">open</span>Choose something shared in your own day, rooms, times or tools, and say how a clash graph or a covering could serve everyone with less.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42eng2.html">← 42·eng2 · how do you draw something too big for the page?</a><a href="r42logi10.html">42·logi10 · how do you bring a project in sooner? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="b51e7c">The clash graph is an <b>interference graph</b> or <b>conflict graph</b>; colouring it is <b>graph colouring</b>, its fewest colours the <b>chromatic number</b>, and a group that all clash a <b>clique</b>. Reusing channels in areas that do not interfere is <b>frequency reuse</b>, the basis of the <b>cellular network</b>, and a repeating pattern of seven cells is a <b>reuse pattern</b> of cluster size 7. Colouring one dot at a time by the first free colour is <b>greedy colouring</b>. That four colours do for any flat map is the <b>four colour result</b>. A family of places where every pair meets is a <b>covering design</b>; a board carrying each line at several sections is a <b>multiple switchboard</b>; joining offices through a hub is a <b>tandem exchange</b> or <b>star network</b>, and a link between every pair a <b>full mesh</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="485ac9">From the United States patent office’s Official Gazette, as the sweep of patents records them: a multiple switch-board for telephone exchanges covering every pair with fewer jacks, 1890; a crossbar tandem office for telephone systems, 1951; radio channels reused only in areas that do not touch, patent 2,685,642, 1954; one memory shared through a gate that breaks ties against the last user, patent 4,212,057, 1980; every station hopping through the same frequencies from its own start, patent 4,850,036, 1989. Percy Heawood showed in 1890 that five colours suffice for any flat map; Kenneth Appel and Wolfgang Haken showed in 1976, with a computer, that four do. Bell Labs engineers described the hexagonal cell with channel reuse in 1947. Where no inventor is named here, the sweep’s lines do not give one.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

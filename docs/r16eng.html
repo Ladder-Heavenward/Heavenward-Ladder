@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>16·eng · Why Put the Material Far From the Middle?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r16inde7.html">← 16·inde7 what happens to a part when it hits a stop or changes belts?</a><a href="r16concl.html">next: 16·∎ conclusion →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">16·eng · engineering</span></div>
+  <h1>Why Put the Material Far From the Middle?</h1>
+  <p data-pid="e01d06">Why put the material far from the middle? Sort tens of thousands of old patents by why each change works, and a few moves come up again and again, from the age of steam to the age of chips. This is one of them. A beam resists bending by the material far from its middle, so a flange, a tube, a box or a sandwich gets far more stiffness from the same weight; the bending sum of the section measures it. This page teaches the move with real patented things as worked cases, oldest first, using 16strc21’s stretch of a bent fibre, 16strc22’s bending sum, 16k2’s slices, 16c1’s integral by antiderivatives and 16d3’s even functions. Its lower-rung sibling, <a href="r05eng5.html">5·eng5</a>, stood a ruler on its edge and said how much stiffer it got was a sum that waits for this rung; this page does the sum.</p>
+  <p class="gesture" data-pid="c3a2cc">Find the middle line of the bend: it neither stretches nor squeezes. Ask how far each bit of material sits from it, and count each bit by the square of that distance. Then move material outward, into flanges, walls or skins, and ask what holds those thin parts in place once they are there.</p>
+</header>
+
+<section class="class step" data-step="16eng1">
+  <h2 class="sthead"><span class="stno">16eng1</span>Bending Squeezes One Face and Stretches the Other</h2>
+  <p data-pid="157671">Randy loads a plank shelf with books and it bows. Its top face gets shorter, its bottom face longer, and a line through its middle keeps its length. From here on, the <i>middle line</i> of a bent part is the line through it that neither stretches nor squeezes. By 16strc21, a fibre a distance y from the middle line of a piece bent to radius R stretches by y over R, and by 9strc1 its stress is that stretch times the stiffness E of the wood.</p>
+  <p data-pid="5b875a">Each fibre resists the bend by its pull times its distance from the middle line. Its pull already grows with that distance, so its turning effect grows with the distance twice over. Take two strips of the same small area a, one 1 cm from the middle line and one 5 cm from it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two equal strips in Randy’s shelf">
+\text{stretch} = \tfrac{y}{R},\ \ \text{stress} = \tfrac{E y}{R} @@ 16strc21, 9strc1
+\text{turning} = \tfrac{E y}{R} \times a \times y = \tfrac{E a}{R}\, y^2 @@ pull times distance
+y = 1 \text{ and } y = 5:\ \text{stretch } 1 : 5 @@ 
+\htmlClass{new}{\text{turning}: 1^2 : 5^2 = 1 : 25} @@ the far strip does 25 times the work
+y = 0:\ \text{turning } 0 @@ the middle line does nothing
+  </pre>
+  <p data-pid="36f2dc">So the wood near the middle of Randy’s shelf is carried along for little return: it is stretched or squeezed only a little, and what it does carry acts on a short arm. The faces do nearly all the work. The oldest case here is a tubular arch girder for bridges, assembled hollow from small parts, because material at the edges does most of the work and a solid member is heavy and hard to make.</p>
+  <p data-pid="c0d500">Far-face technique: <b>a bent part stretches on one side of its middle line and squeezes on the other, each fibre in proportion to its distance from that line, so each fibre’s share of the resisting turn grows with the square of its distance; material near the middle line does little, and material far from it does most.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·eng.1.1</span><span class="ph understand">understand</span>Why does a fibre far from the middle line of a bent part resist the bend far more than one near it, and by what power of its distance?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16eng2">
+  <h2 class="sthead"><span class="stno">16eng2</span>The Bending Sum, Counted by Slices</h2>
+  <p data-pid="bf17a6">Adding every fibre’s turning gives 16strc22’s bending sum I, the integral over the section of y squared. Mike counts it the way 16k2 counts a volume: in thin slices parallel to the middle line. A slice at height y has width b(y) and thickness dy, so its area is b(y) dy and it adds b(y) y² dy. For a rectangle of width b and depth h the integrand is even, so 16d3 doubles the top half.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s slices">
+I = \int y^2\, dA = \int b(y)\, y^2\, dy @@ slices across the depth (16k2)
+2\int_0^{h/2} b\, y^2\, dy = 2b \cdot \tfrac{(h/2)^3}{3} @@ even (16d3), then 16c1
+\htmlClass{new}{I = \tfrac{b h^3}{12}} @@ depth counts by its cube
+  </pre>
+  <p data-pid="496342">The cube is why a strip’s direction matters so much. A watch strap bar of 1948 had to bend to fit yet hold under load, so it was made a thin wide strip, bent flatwise to fit and loaded edgewise. Mike’s strip is 4 mm wide and 1 mm thick.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s strip, both ways">
+\text{flat}: \tfrac{4 \times 1^3}{12} = \tfrac{1}{3} \text{ mm}^4 @@ 
+\text{on edge}: \tfrac{1 \times 4^3}{12} = \tfrac{16}{3} \text{ mm}^4 @@ 
+\htmlClass{new}{\tfrac{16/3}{1/3} = 16} @@ the same strip, 16 times as stiff
+  </pre>
+  <p data-pid="916f18">Now the flanged plough beam of 1880, whose iron stands far from the middle where the bending is. Mike compares a solid bar 4 cm wide and 6 cm deep with a flanged section of the same 24 cm²: two flanges 7 cm wide and 1 cm thick on a web 1 cm thick, 12 cm deep overall. The flanged section is the region between two outlines (16g1): its whole outline, less the two empty strips 3 cm wide and 10 cm tall beside the web, which together count as one 6 by 10 rectangle.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the same 24 cm², two shapes">
+\text{solid}: \tfrac{4 \times 6^3}{12} = 72 \text{ cm}^4 @@ 
+\text{flanged}: \tfrac{7 \times 12^3}{12} - \tfrac{6 \times 10^3}{12} @@ outline less the gaps (16g1)
+= 1008 - 500 = 508 \text{ cm}^4 @@ 
+\htmlClass{new}{\tfrac{508}{72} \approx 7} @@ seven times as stiff, same iron
+  </pre>
+  <p data-pid="914664">Bending-sum technique: <b>a section’s stiffness in bending is its bending sum, the integral over its area of the square of the distance from the middle line; count it in slices parallel to that line, each slice’s width times y squared, and take a hole away as the region between two outlines; a rectangle gives its width times its depth cubed over twelve, so the same area is stiffest when it stands as deep as the part allows.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·eng.2.1</span><span class="ph understand">understand</span>How is a section’s bending sum counted in slices, and why does the same area give a far larger sum when it is set deep rather than flat?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16eng3">
+  <h2 class="sthead"><span class="stno">16eng3</span>Boxes, Tubes and Sandwiches</h2>
+  <p data-pid="fd47b3">Claire builds a light shelf panel from two thin skins glued to a block of foam. Each skin is thin, so its own bending sum about its own middle is tiny; what counts is its area times the square of its distance from the panel’s middle line, as 16strc22 adds each piece. From here on, a <i>sandwich</i> is two thin skins held apart by a light core. With skins of width b and thickness t whose middles are d apart, each sits d over 2 from the middle line.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s panel, skins 30 cm wide and 0.1 cm thick">
+I \approx 2 \times b t \times \big(\tfrac{d}{2}\big)^2 = \tfrac{b t d^2}{2} @@ own sums left out
+d = 2:\ \tfrac{30 \times 0.1 \times 4}{2} = 6 \text{ cm}^4 @@ 
+d = 4:\ \tfrac{30 \times 0.1 \times 16}{2} = 24 \text{ cm}^4 @@ twice the spacing, four times
+\htmlClass{new}{\text{skins pressed together}: \tfrac{30 \times 0.2^3}{12} = 0.02} @@ cm⁴: the foam does it
+  </pre>
+  <p data-pid="d02b8f">The foam weighs little, yet it moves the skins three hundred times further into stiffness. It must do two jobs: hold the skins apart, and stop them sliding past each other, the slide along a glue line that 16strc23 measures. A box does the same with walls. Claire compares a square tube 10 cm across with walls 1 cm thick against a solid square bar of the same 36 cm².</p>
+  <pre class="lines" data-k="ember" data-label="this page: a square tube against a solid bar">
+\text{tube}: \tfrac{10^4 - 8^4}{12} = \tfrac{5904}{12} = 492 \text{ cm}^4 @@ outline less the hole
+\text{bar } 6 \times 6:\ \tfrac{6^4}{12} = 108 \text{ cm}^4 @@ the same 36 cm²
+\htmlClass{new}{\tfrac{492}{108} \approx 4.6} @@ 
+  </pre>
+  <p data-pid="a5bca0">The move recurs. A bridge decking of 1945 folded two thin sheets and nested them so they closed into a cell, since a closed tube of thin walls is far stiffer than the open pieces. A structural panel of 1956, for a wall that must be strong and keep cold in, laid skins on a light core. The same year, two open sections welded into a closed box gave a part both stiff and light. A railroad tie of 1963 was moulded as a box of composite in place of rotting wood; a vehicle wheel of 1968 pressed half-shapes from sheet and welded them into box sections in place of costly castings; and a foam-sandwich wing of 1972 gained stiffness with the square of its skins’ spacing. A closed box also resists twist far better than the same walls left open, since the walls can share the twist round the loop. <a href="r12auto4.html">12·auto4</a> builds a car’s shell of closed boxes and twists the whole car.</p>
+  <p data-pid="db6f94">Box-and-sandwich technique: <b>to stiffen a part for its weight, put its material into thin walls or skins as far from the middle line as the part allows, and fill or join what lies between with something light that holds them in place; a sandwich’s bending sum grows with the square of its skins’ spacing, and a closed box or tube beats a solid of the same area in bending and, being closed, in twist.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·eng.3.1</span><span class="ph understand">understand</span>Why does a sandwich get its stiffness from the spacing of its skins, and what must the light core between them do?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16eng4">
+  <h2 class="sthead"><span class="stno">16eng4</span>What Is Given Up, and Where It Climbs</h2>
+  <p data-pid="051c1f">Jean makes a channel of sheet steel deeper and its walls thinner, to keep the same weight. The bending sum grows, but each wall is now a thin plate, and a thin plate pushed along its own plane bows out sideways long before the steel itself gives. From here on, a wall <i>ripples</i> when it bows sideways under a push along its plane. A wall’s own resistance to rippling, for each unit of its length, is a rectangle’s bending sum with the wall’s thickness as the depth.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s wall, the same area spread twice as wide">
+\text{per unit length}: \tfrac{1 \times t^3}{12} @@ the wall’s own bending sum
+\text{half as thick}: \tfrac{(t/2)^3}{12} = \tfrac{1}{8} \times \tfrac{t^3}{12} @@ 
+\htmlClass{new}{\text{an eighth of the resistance to rippling}} @@ the price of thin walls
+  </pre>
+  <p data-pid="470923">So the patents that move material outward also hold the thin parts that result. A bridge girder of uniform resistance, of 1872, varied its section along its length so that no material sat idle where the bend was small. A watch case of 1895, a costly shell that had to be thin yet hold its shape, was given ribs set on edge, radiating from a central ring. A propeller of 1932 was formed as a drawn shell whose wall thins toward the tip, with metal where the bending is greatest. A roof for railway cars of 1972 folded its thin sheet into deep Z-sections along its length, so the skin became the beams.</p>
+  <p data-pid="03e920">Where it climbs. How hard a thin post or wall can be pushed before it bows sideways is carried by <a href="r24strc.html">24·strc</a>, which needs the sine curve and its slopes. Choosing the lightest shape for a stiffness, with powers that are not whole numbers, is rung 17’s 17·eng4, and how far a beam of a given bending sum sags is in <a href="r16strc2.html">16·strc2</a>.</p>
+  <p data-pid="860dd7">Thin-wall technique: <b>moving material outward thins the walls that hold it there, and a wall’s own resistance to rippling goes as its thickness cubed, so halving it leaves an eighth; stiffen thin walls with ribs set on edge, folds or a core, and shape the section along the part so that material stands only where the bend is large.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·eng.4.1</span><span class="ph understand">understand</span>What is given up when material is moved into thinner walls further from the middle line, and how is it won back?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16eng5">
+  <h2 class="sthead"><span class="stno">16eng5</span>Moves to Watch Out For</h2>
+  <p data-pid="9615cc">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the middle carries most of the bend}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the middle line neither stretches nor squeezes; the far faces do most (16eng1)
+\text{same area, same stiffness}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; stiffness goes by the bending sum, area times distance squared, not area alone (16eng2)
+\text{a strip is as stiff flat as on edge}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; depth counts by its cube, so on edge it is far stiffer (16eng2)
+\text{press the skins together, save the core}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; spacing counts by its square; hold the skins apart on a light core (16eng3)
+\text{a core need only fill the gap}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it must also stop the skins sliding past each other (16eng3)
+\text{thinner, wider walls are always better}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; thin walls ripple; ribs, folds or a core are the price (16eng4)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·eng.5.1</span><span class="ph understand">understand</span>Which move above treats a section’s area as its stiffness, and what should be counted instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">16·eng.6.1</span><span class="tagq">do</span>Take a ruler or a flat strip, measure its width and thickness, and find its bending sum laid flat and on edge; then load it both ways across the same gap and check which sags less, and by about how much.</div>
+  <div class="chq"><span class="chid">16·eng.6.2</span><span class="tagq">make</span>Make three beams from the same weight of card: a flat strip, an open channel and a closed box. Rank them by bending sum before you load them, then test the ranking.</div>
+  <div class="chq"><span class="chid">16·eng.6.3</span><span class="tagq">converse</span>Material far from the middle line gives a large bending sum. Decide whether a section with a large bending sum for its area must have most of its material far from the middle line, and give a reason.</div>
+  <div class="chq"><span class="chid">16·eng.6.4</span><span class="tagq">edge</span>Say what happens to a sandwich’s bending sum as its core is made thicker and thicker for the same skins, and what stops a real panel gaining without end.</div>
+  <div class="chq"><span class="chid">16·eng.6.5</span><span class="tagq">open</span>Sorting many thousands of patents found material moved away from the middle from the age of iron bridges to foam wings. Say whether you think there is a lightest section for each stiffness and load, and what you would weigh against each other to look for it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r16inde7.html">← 16·inde7 · what happens to a part when it hits a stop or changes belts?</a><a href="r16concl.html">16·∎ · conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="85a2b1">The middle line is the <b>neutral axis</b>, and the bending sum the <b>second moment of area</b>, also called the <b>area moment of inertia</b>; times the stiffness E it is the <b>flexural rigidity</b>, and the stress at a distance from the middle line comes from the <b>flexure formula</b>. The rule that each piece counts its own sum plus its area times the square of its offset is the <b>parallel axis</b> rule. The account of a bent beam by stretch in proportion to distance is <b>Euler-Bernoulli beam theory</b>. A flanged beam is an <b>I-beam</b>, its parts the <b>flanges</b> and <b>web</b>; a closed section is a <b>box section</b>, a <b>hollow structural section</b> or, in a bridge, a <b>box girder</b>; two skins on a light core make a <b>sandwich panel</b> or <b>sandwich structure</b>, whose core must carry <b>core shear</b>. A closed section’s resistance to twist is its <b>torsional stiffness</b>, and a closed box that carries twist is a <b>torsion box</b>. A thin wall that bows sideways shows <b>local buckling</b> or <b>plate buckling</b>; a rib that prevents it is a <b>stiffener</b>; a section varied along its length so the stress is the same everywhere makes a <b>beam of uniform strength</b>; a sheet folded into ridges is <b>corrugated</b>, and a folded strip a <b>Z-section</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="70a998">Galileo Galilei asked how a beam breaks in <i>Two New Sciences</i> in 1638. Jacob Bernoulli, Leonhard Euler and Daniel Bernoulli worked out the bending of a beam with stretch in proportion to distance in the eighteenth century, and Euler gave the load at which a slender post bows sideways in 1744. The patent cases are from a sort of 38,453 patents granted from 1790 to 1993; the year of each is its grant year from the patent office’s own Gazette, and the inventors are not named in the sort. Far faces: <i>Tubular Arch-Girder for Bridges and other Structures</i> (1870) (not yet revisited). Bending sum: a flanged plough beam (1880); <i>Wrist watch strap bar</i> (1948) (not yet revisited). Boxes and sandwiches: <i>Bridge decking and the like</i> (1945); <i>Structural panel and method of making same</i> (1956); two open sections welded into a box, US 2,754,064 (1956); <i>Railroad tie and rail mounting combination</i> (1963); <i>Vehicle wheel</i> (1968); a foam-sandwich wing (1972) (not yet revisited). Thin walls: <i>Bridge girder of uniform resistance</i> (1872); <i>Watch-case</i> (1895); <i>Method of forming a propeller</i> (1932); <i>Roof structure for railway cars</i> (1972) (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>44·eng · How Are Errors Corrected Over a Finite Field?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r44inde2.html">← 44·inde2 how can one product family be built in a thousand versions?</a><a href="r44concl.html">next: 44·∎ the techniques of plus and times stand on their own →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">44·eng · engineering</span></div>
+  <h1>How Are Errors Corrected Over a Finite Field?</h1>
+  <p data-pid="89158b">How are errors corrected over a finite field? A stored bit flips, a scratch on a tape wipes a run of bits, a whole track of a tape goes dead, and the machine must not only see that the word is wrong but say where and put it right. <a href="r04eng5.html">4·eng5</a> kept a check part that shows a slip; <a href="r30eng4.html">30·eng4</a> picked the nearest valid word; <a href="r43eng2.html">43·eng2</a> spread a burst thin by interleaving. Rung 44 adds fields, and with them checks whose sums can be divided: a code can name the place of a slip and its size, mend a burst as one wrong symbol, and fill in gaps whose places are already known. This page follows the move through real machines from the patent office’s records, oldest first, and reads them with 43b4’s prime clock as a field, 43b5’s spaces over a clock, 44a4’s finite cancelling rings, 44g2’s fields built from a polynomial that cannot be split and 44g4’s member that reaches every other.</p>
+  <p class="gesture" data-pid="d8ad5e">Ask what each check sums, and over which field. A slip at an unknown place costs two unknowns, its place and its size; a gap at a known place costs one. Count the checks against the unknowns, and ask how a burst is turned into few wrong symbols.</p>
+</header>
+
+<section class="class step" data-step="44eng1">
+  <h2 class="sthead"><span class="stno">44eng1</span>Checks That Point at the Slip</h2>
+  <p data-pid="dea93f">Mike stores 16 bits as a grid of 4 rows and 4 columns, with an even-count check on every row and every column. One flipped bit fails exactly one row check and one column check, and where they cross is the bad bit; in a word of bits, naming the place is mending it. Cases of 1985 and 1988 put parity along rows and columns to name the bad bit, and one of 1989 checked along two crossing sets of lines so the crossing marks the fault.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s 4 by 4 grid">
+\text{flip at row } 2,\ \text{column } 3 @@ one slip
+\text{row } 2 \text{ fails, column } 3 \text{ fails} @@ the rest pass (4j8)
+\htmlClass{new}{\text{the crossing names the bit: flip it back}} @@ 8 checks for 16 bits
+  </pre>
+  <p data-pid="8c8cc1">Fewer checks can do the same if each covers a different set. Number seven places 1 to 7; let check j sum, on the clock of 2, the places whose number has a 1 in binary place j. Each single slip fails a different set of checks, and the failed checks spell its place in binary. The words that pass are a space over the field of two (43b4, 43b5), since sums of passing words pass. <a href="r44comp.html">44·comp</a> builds this code in full.</p>
+  <pre class="lines" data-k="ember" data-label="this page: seven places, three checks">
+\text{check } 1:\ 1, 3, 5, 7 @@ binary place 1
+\text{check } 2:\ 2, 3, 6, 7 @@ binary place 2
+\text{check } 3:\ 4, 5, 6, 7 @@ binary place 3
+\htmlClass{new}{\text{slip at } 6 = 110_2:\ \text{checks } 2, 3 \text{ fail}} @@ the place, spelled
+  </pre>
+  <p data-pid="bbe84b">Pointing technique: <b>give a word several checks, each summing a different set of places, so that every single slip fails a different pattern of checks; the pattern names the place, and in a word of two-valued places naming the place mends it; more check structure, as a case of 1964 added, mends two slips.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·eng.1.1</span><span class="ph understand">understand</span>How do several checks, each over a different set of places, name the place of a single slip rather than only show it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44eng2">
+  <h2 class="sthead"><span class="stno">44eng2</span>One Wrong Symbol, Its Place and Its Size</h2>
+  <p data-pid="1ca6a9">A scratch on a tape wipes several bits in a row. A case of 1971 corrected such bursts over a finite field. Group the bits into symbols of eight, each symbol one member of a field with 2<sup>8</sup> = 256 members (44g2), so a burst inside one symbol is a single wrong symbol, however many of its bits are wrong. From here on, a <i>symbol</i> is one member of the field, the unit a code over that field checks.</p>
+  <p data-pid="3b8a7b">Sarah works a small one by hand on the clock of 7, a field (43b4). Her words have six symbols, at places 1 to 6, and two checks: the plain sum, and the sum of each symbol times its place, both 0. If one symbol is off by e at place i, the first check comes out e and the second i times e, so their ratio names the place.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s word on the clock of 7">
+\text{sent}:\ 3, 5, 2, 0, 1, 3 @@ sums 14 and 42, both 0 on the clock
+\text{read}:\ 3, 5, 2, 5, 1, 3 @@ one symbol off
+S_0 \equiv 19 \equiv 5,\ \ S_1 \equiv 62 \equiv 6 @@ the size e, and i times e
+i \equiv 6 \cdot 5^{-1} \equiv 6 \cdot 3 \equiv 4 @@ the undo of 5 is 3 (43b2)
+\htmlClass{new}{\text{place } 4:\ 5 - 5 = 0} @@ mended
+  </pre>
+  <p data-pid="d7229c">The division needs a field: on a clock that is not prime, some sizes have no undo (43b1). The places must be different members that are not 0; in a field of 256 members, the members other than 0 are the powers of one of them (44g4), so 255 places can be named.</p>
+  <p data-pid="92395c">Symbol technique: <b>group bits into symbols that are members of a finite field, so a burst inside one symbol is one wrong symbol; with two checks, the plain sum and the sum weighted by place, a single wrong symbol gives its size from the first and its place from the ratio of the two, which needs division and so a field.</b> <a href="r44comp2.html">44·comp2</a> spreads a burst by a polynomial remainder.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·eng.2.1</span><span class="ph understand">understand</span>Why does grouping bits into symbols of a finite field turn a burst into a single wrong symbol, and why do two checks need a field to name its place?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44eng3">
+  <h2 class="sthead"><span class="stno">44eng3</span>Known Gaps Are Cheaper</h2>
+  <p data-pid="532b7f">Randy’s tape has nine tracks: eight of data and one set so the count of ones across each row is even. If one track is known to be dead, a stuck head, its place is known and only its value is lost, and the even count fills it. A case of 1972 joined a code for unknown slips with known stuck tracks filled in so. From here on, a <i>gap</i> is a symbol whose place is known to be bad but whose value is lost.</p>
+  <p data-pid="71e955">On Sarah’s clock of 7 the same two checks that mend one unknown slip can fill two known gaps: two unknown values, two sums.</p>
+  <pre class="lines" data-k="ember" data-label="this page: places 2 and 5 lost, x and y">
+3 + x + 2 + 0 + y + 3 \equiv 0 @@ the plain sum
+x + y \equiv 6 @@ taken on the clock of 7
+3 + 2x + 6 + 0 + 5y + 18 \equiv 0 @@ weighted by place
+2x + 5y \equiv 1 @@ taken on the clock of 7
+3y \equiv 3,\ \ y = 1 @@ put in x = 6 − y
+\htmlClass{new}{x = 5,\ y = 1} @@ the sent word again
+  </pre>
+  <p data-pid="4b68f6">A slip at an unknown place has two unknowns, its place and its size; a gap has one. So r checks can mend about r/2 slips, or fill r gaps, or any mix where twice the slips plus the gaps is at most r. A reader that flags a doubtful symbol instead of guessing it gets twice the value from each check.</p>
+  <p data-pid="c41f67">Gap technique: <b>a symbol known to be bad costs one check to fill, its value only, while a slip at an unknown place costs two, its place and its size; so r checks mend slips and fill gaps as long as twice the slips plus the gaps is at most r, and flagging what is doubtful doubles what the checks can do.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·eng.3.1</span><span class="ph understand">understand</span>Why does a gap whose place is known cost half as much to fill as a slip whose place is unknown?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44eng4">
+  <h2 class="sthead"><span class="stno">44eng4</span>Two Codes Crossed, and Where It Ends</h2>
+  <p data-pid="e5fc0b">Claire’s recorder lays its symbols in a block. Each row is a word of an inner code that mends one slip, and flags its whole row when it finds more. Each column is a word of an outer code with four checks. A long scratch wipes four whole rows; the inner code flags them, so each column has four gaps at known places, and the outer code fills them. A case of 1985 crossed two codes with interleaving so, each covering the other.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s block">
+\text{inner: each row mends } 1,\ \text{flags worse} @@ a slip
+\text{scratch wipes } 4 \text{ rows} @@ a burst
+\text{each column: } 4 \text{ known gaps} @@ interleaved (43·eng2)
+\htmlClass{new}{\text{outer: } 4 \text{ checks fill } 4 \text{ gaps}} @@ the block is whole
+  </pre>
+  <p data-pid="7a334a">It ends at a limit: no code fills more gaps than it has check symbols, since the message symbols left must still fix the word. Codes over finite fields that reach that limit, built from the values of a polynomial, are carried by 44·comp and <a href="r44comp3.html">44·comp3</a>, which also puts a code inside a code. The same field of 256 members builds the mixing of a modern block cipher in <a href="r44crypt3.html">44·crypt3</a>.</p>
+  <p data-pid="03679c">Crossed-code technique: <b>lay symbols in a block, mend single slips with an inner code along the rows and let it flag what it cannot mend; interleave so a burst lands as known gaps spread over many words of an outer code across the rows, which fills them; no code fills more gaps than it has checks.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·eng.4.1</span><span class="ph understand">understand</span>How do an inner and an outer code, crossed by interleaving, cover each other, and what limit does no code pass?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="44eng5">
+  <h2 class="sthead"><span class="stno">44eng5</span>Moves to Watch Out For</h2>
+  <p data-pid="bcdbe5">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{one check names the bad place}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; one check shows a slip but cannot place it; checks over different sets name it (44eng1)
+\text{divide on the clock of } 6\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; some sizes have no undo on a clock that is not prime; the checks need a field (44eng2)
+\text{count a burst as many slips}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but grouped into symbols a burst inside one is a single wrong symbol (44eng2)
+\text{guess a doubtful symbol}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; flagged as a gap it costs one check; guessed wrong it costs two (44eng3)
+\text{fill the gaps, then mend the slips}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the inner code mends and flags first, so the outer code meets known gaps (44eng4)
+\text{more gaps filled than checks}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; no code fills more gaps than it has check symbols (44eng4)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">44·eng.5.1</span><span class="ph understand">understand</span>Which move above spends two checks where one would do, and why does a code need a field to place a slip?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">44·eng.6.1</span><span class="tagq">do</span>Design checks for a short word of two-valued places so that every single slip fails a different pattern of checks.</div>
+  <div class="chq"><span class="chid">44·eng.6.2</span><span class="tagq">make</span>Make up a code on a prime clock with two checks, send a word, change one symbol, and find its place and size from the checks.</div>
+  <div class="chq"><span class="chid">44·eng.6.3</span><span class="tagq">converse</span>A code fills every gap at a known place. Decide whether it must also mend the same number of slips at unknown places, and give a reason.</div>
+  <div class="chq"><span class="chid">44·eng.6.4</span><span class="tagq">edge</span>Say what happens to a code with two checks when two symbols at unknown places go wrong at once.</div>
+  <div class="chq"><span class="chid">44·eng.6.5</span><span class="tagq">open</span>Choose something you store or send that can be damaged in bursts, and say how you would group, check and interleave it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r44inde2.html">← 44·inde2 · how can one product family be built in a thousand versions?</a><a href="r44concl.html">44·∎ · the techniques of plus and times stand on their own →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="78b996">Checks that name the place of a slip make an <b>error-correcting code</b>; the seven-place code with three checks is the <b>Hamming code</b>, its failed checks the <b>syndrome</b>, and the passing words a <b>linear code</b>. Parity along rows and columns is <b>two-dimensional parity</b> or a <b>product code</b>. Codes whose symbols are members of a finite field, built from the values of a polynomial, are <b>Reed-Solomon codes</b>; a run of bad bits is a <b>burst error</b>. A gap at a known place is an <b>erasure</b>, and the rule that twice the errors plus the erasures is at most the checks is <b>errors-and-erasures decoding</b>; the limit that no code fills more gaps than it has checks is the <b>Singleton bound</b>, reached by <b>maximum distance separable</b> codes. An inner and an outer code are <b>concatenated codes</b>; crossed with interleaving, as on the compact disc, they are <b>cross-interleaved Reed-Solomon coding</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="0b06d3">From the United States patent office’s Official Gazette, as the sweep of patents records them: a double error correcting system, 1964; burst errors corrected over a finite field, 1971; a Hamming code with known stuck tracks filled in, 1972; two codes with interleaving, 1985; parity along rows and columns naming the bad bit, 1985 and 1988; checking along two crossing sets of lines, 1989. Richard Hamming published the seven-place code in 1950. Irving Reed and Gustave Solomon published codes from the values of a polynomial over a finite field in 1960. Richard Singleton stated the limit in 1964. David Forney set out concatenated codes in 1966. Where no inventor is named here, the sweep’s lines do not give one.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

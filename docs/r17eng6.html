@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·eng6 · How Do pH and Rate Windows Set a Process?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17eng5.html">← 17·eng5 why make a material different at every depth?</a><a href="r17concl.html">next: 17·∎ conclusion →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">17·eng6 · engineering</span></div>
+  <h1>How Do pH and Rate Windows Set a Process?</h1>
+  <p data-pid="7d7e06">How do pH and rate windows set a process? Sort tens of thousands of old patents by why each change works, and a few moves come up again and again, from the age of steam to the age of chips. This is one of them. Many processes work only inside a window of acidity, heat or rate: the pH scale is a logarithm, so one step of pH is ten times the acidity, and holding a process inside its window is a design choice. This page teaches the move with real patented processes as worked cases, oldest first, using 17chem1’s pH scale, 17g’s real powers and logs to any base, 17j1’s equal factors in equal steps, 17j2’s halving time and 17chem71’s ten-degree factor. Its lower-rung sibling, <a href="r05eng4.html">5·eng4</a>, held each share of a mix inside its band; here the bands are in pH, in degrees and in time.</p>
+  <p class="gesture" data-pid="912b3b">Name each quantity the process must stay inside, and give each its window. Read a pH window and a rate window as factors, not differences. Find where all the windows overlap, set the process where its smallest margin is largest, and ask what holds it there when something drifts.</p>
+</header>
+
+<section class="class step" data-step="17eng61">
+  <h2 class="sthead"><span class="stno">17eng61</span>The pH Window: One Step Is a Factor of Ten</h2>
+  <p data-pid="155dad">Sarah makes a soft curd cheese. She warms milk and stirs in vinegar, and the milk’s main protein clumps into curds only once the pH falls into a narrow band near 4.6. Above the band the protein stays spread through the liquid; in this page’s recipe, well below it the curds turn grainy. From here on, a <i>pH window</i> is the band of pH inside which a step of a process works. By 17chem1, pH is minus the log to base ten (17g) of the hydrogen ion concentration, so each step of pH is a factor of ten in acidity.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s milk and her window, 4.4 to 4.8">
+\text{pH} = -\log_{10}[\text{H}^+] @@ 17chem1
+6.6:\ 10^{-6.6} \approx 2.5 \times 10^{-7} @@ the milk, mol/L
+4.6:\ 10^{-4.6} \approx 2.5 \times 10^{-5} @@ the curd point
+\tfrac{10^{-4.6}}{10^{-6.6}} = 10^{2} = 100 @@ two steps, a hundredfold
+\htmlClass{new}{4.4 \text{ to } 4.8:\ 10^{0.4} \approx 2.5} @@ the window is a factor
+  </pre>
+  <p data-pid="bc5171">So her window, which looks narrow, spans a factor of two and a half in acidity, and its middle is the middle in pH: 4.6, whose acidity is the square root of the product of the two ends’ acidities, not their average. The milk resists the change, so far more vinegar is needed than the free acid alone suggests; that holding back is 17chem2’s buffering. A patented process recovered protein from a waste liquor in the same way, by setting a pH window, and a temperature window beside it. <a href="r17chem3.html">17·chem3</a> gives each form of an acid its share at each pH, which is why a protein’s charge, and so whether it clumps, turns on the pH.</p>
+  <p data-pid="702fac">pH-window technique: <b>a pH window from one pH to another is a band of acidity whose ends differ by ten to the power of its width, since each step of pH is a factor of ten in the hydrogen ion concentration; so read a window, its middle and its margins in steps of pH, as factors, never as differences of acidity.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·eng6.1.1</span><span class="ph understand">understand</span>Why is a window in pH a window of factors of acidity, and where is the middle of such a window?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17eng62">
+  <h2 class="sthead"><span class="stno">17eng62</span>A Heat Window Alongside: Two Windows at Once</h2>
+  <p data-pid="ee6d0d">In this page’s recipe, Sarah’s curds also need the right warmth: too cool and they form slowly and fine, and slip through the cloth; too hot and they turn tough. So her vat has two windows at once, one in pH and one in degrees, and it works only where both hold. From here on, the <i>working box</i> is the overlap of a process’s windows, drawn on a chart of one quantity against the other.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s working box, 4.4 to 4.8 and 35 to 45 °C">
+\text{set point}: 4.6,\ 40\ ^\circ\text{C} @@ the middle of each
+\text{pH margin } 0.2:\ 10^{0.2} \approx 1.58 @@ a factor in acidity
+\text{heat margin } 5\ ^\circ\text{C}:\ 2^{5/10} \approx 1.41 @@ rate, ten-degree factor 2 (17chem71)
+\htmlClass{new}{\text{drift } 0.1 \text{ and } 3\ ^\circ\text{C}: \text{ inside}} @@ both margins still positive
+  </pre>
+  <p data-pid="ce09d5">Each margin is read in its own window’s units, pH steps as factors of ten and degrees as factors of rate through the ten-degree factor, so the two can be weighed against each other. The move recurs. The oldest here is a process of distilling petroleum of 1920: heavy liquid boiled off before it broke down, so it was held under pressure by a hot gas that also brought the heat, one agent setting both windows. A process of converting oils of 1922 added a substance that eases the break and is not the product, so the change ran at lower heat: an agent that moves a window moves the whole box. A process for converting petroleum hydrocarbons of 1931 put the clean recycled stock where the heat is fiercest, so each stream got the severity it could take.</p>
+  <p data-pid="5fea0a">Two-window technique: <b>a process held by two windows can run only where they overlap, a box on a chart of one quantity against the other; set it where its smallest margin, each read in its own window’s units, is largest, and when an agent moves one window, the box moves with it.</b> <a href="r08chme20.html">8·chme20</a> shows why a reaction that keeps to its heat window in a flask can leave it in a plant.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·eng6.2.1</span><span class="ph understand">understand</span>Why must a process held by two windows be set inside their overlap, and how are margins in different units compared?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17eng63">
+  <h2 class="sthead"><span class="stno">17eng63</span>Rate Windows: Neither Too Fast Nor Too Slow</h2>
+  <p data-pid="8906ea">Joy cleans a batch of oil with a treatment that does the wanted change fast but also does slow harm. A method of treating petroleum hydrocarbons of 1931 met just this: it ran the treatment cold and short, so the fast wanted step finished before the slow harm built up. Each step is first order (17chem5), so each halves what is left of its own work in a fixed time (17j2). From here on, a <i>rate window</i> is the span of time, or of a setting that fixes time, inside which a process has done enough of its wanted step and not too much of anything else.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s treatment, wanted half-life 1 min, harm 200 min">
+\text{wanted left}: 2^{-t} \le 0.05 @@ at least 95% done
+\Rightarrow t \ge \log_2 20 \approx 4.3 \text{ min} @@ 17g
+\text{harm done}: 1 - 2^{-t/200} \le 0.02 @@ 
+\Rightarrow t \le 200\log_2 \tfrac{1}{0.98} \approx 5.8 \text{ min} @@ 
+\htmlClass{new}{4.3 \le t \le 5.8 \text{ min}} @@ the window
+  </pre>
+  <p data-pid="b8b3b5">Polymerization promoters of 1950 set the clock of a resin’s cure the other way round: a cure that starts too slow or too fast is given a promoter, so the resin has a usable working time. Evita spreads such a resin. It gels in 40 minutes at 20 °C, and each ten degrees halves the time (this page’s ten-degree factor of 2, 17chem71). She needs at least 20 minutes to spread it and wants it set within 60.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s resin, gel time 40 × 2 to the −(T − 20)/10">
+40 \times 2^{-(T-20)/10} \ge 20 \Rightarrow T \le 30 @@ 
+40 \times 2^{-(T-20)/10} \le 60 @@ 
+\Rightarrow T \ge 20 - 10\log_2 1.5 \approx 14 @@ 
+\htmlClass{new}{14 \le T \le 30\ ^\circ\text{C}} @@ a time window read as a heat window
+  </pre>
+  <p data-pid="ccc1c7">Rate-window technique: <b>a process with a wanted step and a slower harmful one has a window in time, from when the wanted step is done enough to when the harm passes its limit; with first-order steps both ends come from logs of the halving times, and through the ten-degree factor a window in time becomes a window in heat, which an agent such as a promoter can slide.</b> <a href="r17chme7.html">17·chme7</a> cures rubber inside such windows.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·eng6.3.1</span><span class="ph understand">understand</span>Why does a process with a fast wanted step and a slow harmful one have a window in time, and how does a window in time become a window in heat?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17eng64">
+  <h2 class="sthead"><span class="stno">17eng64</span>Holding the Process in Its Window, and Where It Climbs</h2>
+  <p data-pid="9f6c35">Setting a window is half the design; holding the process inside it is the other half. Claire holds a pickling liquid at a pH near 4.8 with a buffer of vinegar and baking soda. By 17chem2 its pH is the acid’s pK<sub>a</sub>, 4.76 for vinegar’s acid, plus the log to base ten of the ratio of the acid’s partner to the acid. A pour of extra vinegar that turns that ratio from one to one into one to two moves the pH only by the log of two.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s buffer">
+\text{pH} = 4.76 + \log_{10}\tfrac{\text{partner}}{\text{acid}} @@ 17chem2
+1 : 1 \to 4.76;\ \ 1 : 2 \to 4.76 - 0.30 @@ 
+\htmlClass{new}{= 4.46} @@ a doubling moves it 0.3
+  </pre>
+  <p data-pid="889ba2">The patents hold windows by the same kind of steadying. A process for the recovery and purification of sugar of 1940 had to make a whole batch crystallise evenly, so it pushed a small portion far past its limit to make many seeds and mixed it back: the seeds, not the drift of the batch, set the crystal count. An optical fibre method of 1981 found a dose hard to meter, so it saturated the carrier gas at a set temperature; the temperature, held steady, fixes the dose.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a dose that grows 5% each degree">
+\text{held to } \pm 0.5\ ^\circ\text{C}:\ 1.05^{0.5} \approx 1.025 @@ 17g
+\htmlClass{new}{\text{dose within about } \pm 2.5\%} @@ hold the heat, hold the dose
+  </pre>
+  <p data-pid="3afdec">Where it climbs. What settles in the middle of a reaction that runs in several steps is <a href="r24chem.html">24·chem</a>’s, at rung 24, and how long the chains grow in a batch of plastic held in its window is rung 22’s 22·chem2. Holding a window by measuring and correcting is the loop of <a href="r13eng.html">13·eng</a>. Holding technique: <b>hold a process in its window by something that resists drift of itself, not by metering alone: a buffer moves its pH only by the log of a ratio, a carrier saturated at a held temperature fixes a dose, and seeds made apart fix a crystal count; then measure and correct what drift is left.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·eng6.4.1</span><span class="ph understand">understand</span>Why is a process held in its window better by something that resists drift of itself than by metering alone, and how does a buffer resist a change of pH?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17eng65">
+  <h2 class="sthead"><span class="stno">17eng65</span>Moves to Watch Out For</h2>
+  <p data-pid="4781f6">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{pH } 4 \text{ is half as acid as pH } 2\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; two steps of pH are a factor of a hundred, not two (17eng61)
+\text{the middle of a window, by acidity}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the middle is the middle in pH, the square root of the ends’ product (17eng61)
+\text{set each window on its own}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the process runs only in the overlap; set it for the largest smallest margin (17eng62)
+\text{the longer it runs, the better}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; past the window’s far end the slow harm passes its limit (17eng63)
+\text{hotter cures faster, so better}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; each ten degrees cuts the working time by the ten-degree factor (17eng63)
+\text{meter the acid, no buffer}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it can work, but every slip moves the pH; a buffer moves only by the log of a ratio (17eng64)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·eng6.5.1</span><span class="ph understand">understand</span>Which move above treats a step of pH as a fixed amount of acidity, and how large is a step really?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·eng6.6.1</span><span class="tagq">do</span>Use a kitchen indicator such as red cabbage water to place a few household liquids on the pH scale, and say how many times more acid the most acid is than the least.</div>
+  <div class="chq"><span class="chid">17·eng6.6.2</span><span class="tagq">make</span>Make a small buffer from a weak household acid and a matching salt, add a little more of the acid, and compare how far its pH moves with how far plain water’s moves for the same addition.</div>
+  <div class="chq"><span class="chid">17·eng6.6.3</span><span class="tagq">converse</span>A process whose windows overlap can be run. Decide whether a process that runs must have all its windows overlapping at one setting, or whether it could pass through them in turn, and give a reason.</div>
+  <div class="chq"><span class="chid">17·eng6.6.4</span><span class="tagq">edge</span>Say what happens to a rate window as the harmful step’s halving time comes down toward the wanted step’s, and what a designer could change then.</div>
+  <div class="chq"><span class="chid">17·eng6.6.5</span><span class="tagq">open</span>Sorting many thousands of patents found recipes held in windows from the age of steam to the age of chips. Say whether you think any process window could be widened by finding a new agent, and how you would search for one.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17eng5.html">← 17·eng5 · why make a material different at every depth?</a><a href="r17concl.html">17·∎ · conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="4f2fda">The pH is the negative log of the <b>hydrogen ion concentration</b> on a <b>logarithmic scale</b>; the pH at which a protein carries no net charge and clumps most readily is its <b>isoelectric point</b>, and recovering protein there is <b>isoelectric precipitation</b>; the milk protein is <b>casein</b>. A window is an <b>operating window</b> or <b>process window</b>, and the working box a <b>design space</b> or <b>operating envelope</b>. The ten-degree factor is the <b>Q10 temperature coefficient</b>, the law behind it the <b>Arrhenius equation</b>; a step that halves what is left in a fixed time follows <b>first-order kinetics</b> with a <b>half-life</b>, and a wanted fast step run short before a slow one is <b>kinetic control</b> for <b>selectivity</b>. A resin’s working time is its <b>pot life</b> or <b>gel time</b>, set by an <b>accelerator</b> or <b>promoter</b>. A buffer’s pH is given by the <b>Henderson-Hasselbalch equation</b> from the acid’s <b>pK<sub>a</sub></b>; seeds made apart are <b>seed crystals</b>, grown from a <b>supersaturated</b> portion by <b>nucleation</b>; a carrier gas saturated at a held temperature comes from a <b>bubbler</b>. Holding by measuring and correcting is <b>process control</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="a3b44d">Søren Sørensen set out the pH scale in 1909. Svante Arrhenius gave the law of how a reaction’s rate grows with heat in 1889. Lawrence Henderson wrote the buffer relation in 1908, and Karl Hasselbalch put it in logs in 1916. The patent cases are from a sort of 38,453 patents granted from 1790 to 1993; the year of each is its grant year from the patent office’s own Gazette, and the inventors are not named in the sort. pH and heat: protein recovered from a waste liquor by a pH window and a temperature window (undated in the sort); <i>Process of distilling petroleum</i> (1920); <i>Process of converting oils</i> (1922); <i>Process for converting petroleum hydrocarbons</i> (1931) (not yet revisited). Rate: <i>Method of treating petroleum hydrocarbons</i> (1931); <i>Polymerization promoters</i> (1950) (not yet revisited). Holding: <i>Process for the recovery and purification of sugar</i> (1940); <i>Optical fiber fabrication method and apparatus</i> (1981) (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

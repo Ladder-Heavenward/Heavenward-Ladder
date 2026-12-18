@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4·eng6 · How Do Detents Hold a Setting in Steps?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r04eng5.html">← 4·eng5 how does a machine catch its own mistakes?</a><a href="r04concl.html">next: 4·∎ counting is an object, so induction works →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">4·eng6 · engineering</span></div>
+  <h1>How Do Detents Hold a Setting in Steps?</h1>
+  <p data-pid="5f4cd6">How do detents hold a setting in steps? A part set by hand can be set wrong, and a part set right can drift. A knob that turns smoothly can stop anywhere, and anywhere includes the gap between two right places. The other way is to give the part notches, so that it can rest only at set steps: the positions can be counted, and no setting falls between two. This page follows that move through machines from the patent office’s records, oldest first: notches that allow only counted steps, shapes that fit only one way round, rows of steps that multiply, and the choice of how far apart the steps should be. It reads them with 4k’s counting, 4i6’s splitting by a base and 4j7’s remainders.</p>
+  <p class="gesture" data-pid="d6374f">Before asking a hand to set a part exactly, ask whether the right places can be counted. If they can, cut a notch at each one and nowhere else, then count the settings the notches allow and check that every one you need is among them.</p>
+</header>
+
+<section class="class step" data-step="4eng61">
+  <h2 class="sthead"><span class="stno">4eng61</span>Positions You Can Count</h2>
+  <p data-pid="fe2f65">Sarah weighs flour on an old beam scale. A sliding weight rides along the beam, and the beam is notched every 10 g from 0 g to 500 g. A sprung tongue under the weight drops into whichever notch is nearest. She cannot leave it between marks: the sloping sides of the notch push the tongue down into the middle. From here on, a <i>catch</i> is a notch, tooth or groove that a sprung part drops into, and the sprung part is its <i>finger</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s beam">
+500 = 10 \cdot 50 @@ fifty gaps (4j7)
+\text{readings} = 10k \text{ g},\ k = 0, 1, \ldots, 50 @@ fifty one notches
+\text{set by hand within } 4 \text{ g} @@ nearer one notch than the next
+\htmlClass{new}{\text{drawn to the nearest notch}} @@ the hand’s error is wiped out
+  </pre>
+  <p data-pid="c16dd6">Half a century on, Terry’s lamp arm has a joint of two discs whose faces carry 36 teeth each, pressed together by a spring. Loosen it, swing it, let go: the teeth mesh, and the arm can rest only at whole teeth. Round a turn there is no end to the track: after 36 steps the arm is home again, so a swing of any number of steps rests at its remainder by 36.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s toothed joint">
+\text{settings}: k = 0, 1, \ldots, 35 @@ thirty six, no more
+40 = 36 \cdot 1 + 4 @@ a swing of 40 steps (4j7)
+\htmlClass{new}{\text{rests at step } 4} @@ the remainder
+  </pre>
+  <p data-pid="8c7ba2">Later still, a moulded holder set a whole row of channels: grooves at one pitch, all formed at once, so channel k lies k pitches from the first and nowhere else. Nobody sets the channels one by one, so none can be set wrong. From here on, the <i>pitch</i> is the distance from one catch to the next.</p>
+  <p data-pid="b6bad1">Counted-step technique: <b>a catch at each allowed place and a sprung finger that drops into it let a setting rest only at counted steps: k pitches along a track, or k steps round a turn of n catches, where a count of steps past a whole turn rests at its remainder by n; a setting left nearer one catch than any other is drawn into it, so the hand’s error is wiped out and a reading is a count.</b> A finer pitch gives more settings, but a smaller error to catch and a shallower tooth to hold.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng6.1.1</span><span class="ph understand">understand</span>How does a catch with a sprung finger turn a setting into a count, and where does a setting rest when it is stepped past a whole turn?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4eng62">
+  <h2 class="sthead"><span class="stno">4eng62</span>A Part That Fits Only One Way Round</h2>
+  <p data-pid="516f3e">Joy’s lamp has a plug with two flat prongs. Made equal, the plug goes into the socket two ways, and only one of them puts each wire where it belongs. Made with one prong wider than the other, and the socket’s slots to match, it goes in one way or not at all. From here on, a <i>key</i> is a feature that the place has and the part must match, so that the part fits only the right way round.</p>
+  <pre class="lines" data-k="ember" data-label="this page: ways in">
+\text{square block, square hole}: 4 @@ one per quarter turn
+\text{two equal prongs}: 2 @@ 
+\htmlClass{new}{\text{one wide prong}: 1} @@ keyed: a catch with one step
+  </pre>
+  <p data-pid="c51e6d">Count the ways first, then cut them down. The square block goes in four ways, one for each quarter turn that brings it back to the same square. Cut off one corner of the block and put a post in that corner of the hole, and three of the four ways are refused. The part is not corrected after it goes in wrong: it cannot go in wrong.</p>
+  <p data-pid="250566">Patents keep making the same move. A puzzle book for spelling of 1958 gave each letter a shape that fits only its own slot over the picture, so a wrong letter will not go in and the finished word checks itself (<a href="r04eng5.html">4·eng5</a> catches mistakes after they are made; a key stops them being made). A thin moulded checker board of 1970 gave every square a seat, so a piece cannot rest off its square. A sewing machine casing of 1986 was moulded with a seat for each hidden part, so the whole machine is put together by dropping parts in from one side.</p>
+  <p data-pid="584f9c">Key technique: <b>count the ways a part can go into its place; a key, a shape the place has and the part must match, cuts the ways to the one that is right, so a wrong fit is refused instead of corrected; a seat moulded for each part is a key for every part at once.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng6.2.1</span><span class="ph understand">understand</span>What does a key do to the count of ways a part can go into its place, and why is refusing a wrong fit better than correcting it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4eng63">
+  <h2 class="sthead"><span class="stno">4eng63</span>Steps That Multiply</h2>
+  <p data-pid="071ea4">Evita’s kitchen timer has two knobs, each with ten click stops. The left knob counts tens of minutes and the right knob single minutes. Choices made in stages multiply (4k6), so the two knobs give a hundred settings, and each is a number of minutes split by the base ten, tens and ones (4i6). Every time from 0 to 99 minutes has exactly one setting (4i7).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s timer">
+10 \times 10 = 100 \text{ settings} @@ stages multiply (4k6)
+\text{left } a,\ \text{right } b:\ 10a + b \text{ minutes} @@ split by ten (4i6)
+a = 4,\ b = 7:\ 47 \text{ minutes} @@ 
+\htmlClass{new}{\text{one setting for each time}} @@ only one split (4i7)
+  </pre>
+  <p data-pid="f0cfa5">A row of catches can also step a heavy part round a ring of stations. A rotary indexing mechanism for a screen printing machine of 1991 drove a heavy table by an arm that engages for one step and is damped at the end, so each stop is soft and lands in the same place. Count the steps, and the remainder says where the table stands.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a table of six stations">
+\text{after } 15 \text{ steps}:\ 15 = 6 \cdot 2 + 3 @@ two whole rounds (4j7)
+\htmlClass{new}{\text{at station } 3} @@ the remainder
+  </pre>
+  <p data-pid="7788ed">An optical switch assembly of 1991 turned a member between two stops, so a light path takes one of two routes and never half of each. Two stops are the fewest a catch can have. Three such switches in a row give two times two times two routes through them (4g4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: switches in a row">
+2 \cdot 2 \cdot 2 = 2^3 = 8 @@ powers (4g4)
+\htmlClass{new}{n \text{ switches}: 2^n \text{ routes}} @@ 
+  </pre>
+  <p data-pid="8c4b21">Multiplying-step technique: <b>rows of catches set one after another multiply: a knob of a catches and a knob of b catches give a times b settings, and when the second knob’s whole range is one step of the first, each setting is b times the first count plus the second, named once and only once; a part stepped round n stations rests, after k steps, at the remainder of k by n.</b> <a href="r04eng2.html">4·eng2</a> carries the next move: once the settings are counted, a number can stand in for a shaped part.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng6.3.1</span><span class="ph understand">understand</span>Why do two rows of catches give the product of their counts, and how does a remainder tell where a part stepped round a ring of stations stands?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4eng64">
+  <h2 class="sthead"><span class="stno">4eng64</span>Choosing the Pitch</h2>
+  <p data-pid="eeb414">Jean fixes shelf strips to a wall. Each strip is 800 mm long with a slot for the shelf brackets every 32 mm, starting at the bottom end. A shelf can sit only at a slot, so the slots are the settings. Count the gaps and add one, the first slot at the end, to find the slots.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s strips">
+800 = 32 \cdot 25 + 0 @@ twenty five gaps (4j7)
+25 + 1 = 26 \text{ slots} @@ gaps and one more
+\text{pitch } 30:\ 800 = 30 \cdot 26 + 20 @@ 
+\htmlClass{new}{27 \text{ slots},\ 20 \text{ mm left over}} @@ the remainder at the top
+  </pre>
+  <p data-pid="637ec0">When the pitch divides the length, the last slot sits at the far end; when it does not, the remainder is a stretch at the end with no slot in it (4j7). Counting slots as gaps alone, forgetting the one more, is the commonest slip in this count.</p>
+  <p data-pid="6214ba">The pitch also decides more than the count. A finer pitch gives more places to stop, but each catch is shallower and holds less, and the hand must land nearer the right catch before the finger draws it home. A coarser pitch holds firmly but may leave no catch where one is wanted.</p>
+  <p data-pid="03843d">One pitch can also be shared by many parts. A toy of 1917 gave every part of a kit the same joint, a socket and a plug, so any part meets any other. With five kinds of part, each plug can go into each socket, and the five times five joins all work (4k6), where five kinds each with its own joint would join only to their own kind.</p>
+  <p data-pid="420676">Pitch technique: <b>on a track with a catch every pitch from one end, the catches number the gaps plus one, and when the pitch does not divide the length the remainder is a stretch with no catch; choose the pitch by what must be held and how finely: finer gives more settings and a weaker hold, coarser a firm hold and fewer settings; one pitch or one joint kept for a whole family lets any part meet any other.</b></p>
+  <p data-pid="7cfca7">Where it climbs: taking every place on a part from one face, so errors do not add along a chain, is rung 5’s 5·eng8; one part that serves both hands is rung 20’s 20·eng4; and catches round a turn measured as arcs at the rim, with arms pivoted on a circle, are rung 21’s 21·eng6.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng6.4.1</span><span class="ph understand">understand</span>How many catches does a track hold when the pitch does or does not divide its length, and what is gained and lost by making the pitch finer?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4eng65">
+  <h2 class="sthead"><span class="stno">4eng65</span>Moves to Watch Out For</h2>
+  <p data-pid="805539">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{finer catches are always better}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; more settings, but a smaller error to catch and a weaker hold (4eng64)
+\text{slots} = \text{length} \div \text{pitch}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; that counts the gaps; the catches are one more (4eng64)
+\text{a smooth knob, set with care}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it can stop between right places and drift; a catch allows only counted steps (4eng61)
+\text{fix a wrong fit after assembly}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but a key refuses the wrong fit before it is made (4eng62)
+\text{two knobs of ten give twenty}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; choices in stages multiply, not add: ten times ten (4eng63)
+\text{after many steps, count from the start}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; round a ring of n stations the place is the remainder by n (4eng63)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng6.5.1</span><span class="ph understand">understand</span>Which move above adds two rows of catches where it should multiply them, and how many settings do two rows give?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">4·eng6.6.1</span><span class="tagq">do</span>Find a knob, a dial or a hinge at home that clicks into steps. Count its catches and say how many settings it allows and how far off a hand may leave it before the wrong catch takes it.</div>
+  <div class="chq"><span class="chid">4·eng6.6.2</span><span class="tagq">make</span>Make up a setting that needs a large count of steps. Design it as rows of catches, find how many catches each row needs, and check that every setting is named once and only once.</div>
+  <div class="chq"><span class="chid">4·eng6.6.3</span><span class="tagq">converse</span>A part can be set only at counted steps. Decide whether it must therefore have a catch at each step, and give a reason.</div>
+  <div class="chq"><span class="chid">4·eng6.6.4</span><span class="tagq">edge</span>Say what happens to a toothed joint as its catches grow ever more numerous, and to a key as the part it guards becomes the same every way round.</div>
+  <div class="chq"><span class="chid">4·eng6.6.5</span><span class="tagq">open</span>Shaping parts so they fit only one way removes the need to adjust them, but costs moulds and stock. Say how you would decide, for a new product, which settings to fix by catches and which to leave smooth.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r04eng5.html">← 4·eng5 · how does a machine catch its own mistakes?</a><a href="r04concl.html">4·∎ · counting is an object, so induction works →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="d1e9b5">A catch with a sprung finger is a <b>detent</b>, and a knob that clicks into steps has <b>click stops</b>; a toothed pair of discs is a <b>serrated</b> or <b>Hirth</b> joint, and stepping a setting or a table from one catch to the next is <b>indexing</b>, done on an <b>indexing table</b> or <b>rotary indexer</b>. The pitch is the <b>pitch</b>; counting the gaps and forgetting the one more is the <b>fencepost error</b>. A shape that fits only one way is <b>keying</b> or <b>polarization</b>, as in a <b>polarized plug</b>, and designing so a mistake cannot be made is <b>mistake-proofing</b>, in Japanese <b>poka-yoke</b>. A joint shared by every part of a family is a <b>standard interface</b>, and parts that fit any partner of their kind are <b>interchangeable parts</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="9e538e">The cases are from a sweep of granted United States patents, dated by the patent office’s own <i>Official Gazette</i>; the sweep did not carry the inventors’ names, so they are left for a later reading. The weighing scale with a notched track and dropping pawl was granted in 1895. The toy with one joint shared by all its parts was granted in 1917. Serrated detents that hold a setting in steps are US patent 2,604,818, granted in 1952. The educational puzzle book for spelling and word association, letters that fit only their slots, was granted in 1958. Grooves moulded all at once to set every channel are US patent 3,391,969, granted in 1968. The thin walled molded checker board was granted in 1970, the assembly construction for a sewing machine in 1986, and the rotary indexing mechanism for a screen printing machine and the optical switch assembly in 1991. Shigeo Shingo named and spread poka-yoke at Toyota in the 1960s (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>
