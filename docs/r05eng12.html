@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·eng12 · Where Does All the Play Go?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r05eng11.html">← 5·eng11 how is a thing made small to carry and large to use?</a><a href="r05eng13.html">next: 5·eng13 how do many loads share one supply? →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">5·eng12 · engineering</span></div>
+  <h1>Where Does All the Play Go?</h1>
+  <p data-pid="d0fc83">Where does all the play go? Every part is made a little off, a little long or a little short, and when parts sit end to end their errors add. <a href="r05eng8.html">5·eng8</a> added such errors along a chain and cut the chain short by taking every place from one face. When the chain cannot be cut, inventors make another move: they decide how much play the whole chain may have, and give it to one part that floats or is set last, so that one part takes up the whole stack. This page follows that move through the patent office’s records, oldest first, and works it with 5b’s signed numbers, 5c’s fractions as shares, 5h’s decimals and 5j’s units.</p>
+  <p class="gesture" data-pid="d6b4e4">Walk the chain and add every part’s tolerance: that sum is the play the chain can throw at the end. Then decide where the play goes: into a gap planned for it, into a part that floats between stops, or into one part set last. Fix the total first, and share it out second.</p>
+</header>
+
+<section class="class step" data-step="5eng121">
+  <h2 class="sthead"><span class="stno">5eng121</span>The Stack and Its Allowance</h2>
+  <p data-pid="03aed4">Jean makes wooden trays that each hold four blocks side by side. A block is cut 50 mm long and may come out up to 0.2 mm long or short; the tray’s inside is cut 201 mm and may be up to 0.3 mm out. From here on, a part’s <i>tolerance</i> is how far it may be from its drawn size, either way, and the <i>stack</i> of a chain is the sum of all its parts’ tolerances, the enclosing part’s included.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s tray, in mm">
+\text{tray } 201 \pm 0.3,\ \text{block } 50 \pm 0.2 @@ drawn sizes
+201 - 4 \times 50 = 1 @@ the gap as drawn
+4 \times 0.2 + 0.3 = 1.1 @@ the stack
+\htmlClass{new}{1 \pm 1.1:\ -0.1 \text{ to } 2.1} @@ some trays jam (5b)
+  </pre>
+  <p data-pid="b610f5">The smallest tray, 200.7 mm, with the four longest blocks, 200.8 mm, leaves a gap of −0.1 mm: the blocks will not go in. The gap was drawn as if every part were exact, but its real range is the drawn gap plus or minus the stack. Drawing the tray at 201.1 mm makes the gap 0 to 2.2 mm, so every tray takes every set of blocks. That is 5·eng8’s pile-up turned round: the stack is known before a part is cut, so the play is planned, not discovered.</p>
+  <p data-pid="db4078">Some shifts are not errors at all but known amounts, and they add the same way. Fabricating self-supporting rings from welded segments, a patent of 1977, built in an allowance for the shrinking of every weld: each joint pulls the ring in a little, so the segments are cut long by the sum of the joints’ shrinkage. A pallet box of 1973 folded its hinged flaps flat one over another; each hinge was given a little slack upward, enough to clear the thickness of the flaps already folded beneath it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a ring of 8 welded segments">
+\text{each weld shrinks } 1.5 \text{ mm} @@ a known amount
+\htmlClass{new}{8 \times 1.5 = 12 \text{ mm added when cut}} @@ the allowance
+  </pre>
+  <p data-pid="d6dca2">Stack technique: <b>the gap a chain of parts leaves is the enclosing size less the sum of the parts’ sizes, as drawn; its real range is that gap plus or minus the stack, the sum of every part’s tolerance; draw the gap so its whole range is usable, and add every known shift, such as shrinking, straight into the sizes as an allowance.</b></p>
+  <!--gfig 5eng121--><div class="gfigs" data-gfig="5eng121" data-story="[[&quot;Across is the gap beside Jean’s four blocks, in mm. Each strip is the gap’s real range; each dot is the gap as drawn.&quot;, []], [&quot;As drawn, 201 − 4 × 50 = 1 mm. But every part may be out: the stack is 4 × 0.2 + 0.3 = 1.1 mm.&quot;, [&quot;~gap 1 ±&quot;]], [&quot;So the gap runs from −0.1 to 2.1 mm. The smallest tray, 200.7, with the four longest blocks, 200.8, leaves −0.1: those blocks jam.&quot;, [&quot;ember&quot;, &quot;~jams&quot;]], [&quot;Drawing the tray at 201.1 mm moves the whole range right: 0 to 2.2 mm.&quot;, [&quot;~0 to 2.2&quot;]], [&quot;Now every tray takes every set of blocks. The stack was known before a part was cut, so the play is planned, not discovered.&quot;, [&quot;teal&quot;]]]"><svg class="gfig" viewBox="0 0 400 220" style="width:100%;max-width:440px;display:block;margin:12px auto;background:var(--card);border:1px solid var(--grid);border-radius:6px" role="img" aria-label="the real range of the gap in Jean’s tray, in millimetres. With the tray drawn at 201 the gap is drawn at 1 but runs 1.1 either way, from minus 0.1 to 2.1, so a sliver lies left of zero where the blocks jam. With the tray drawn at 201.1 the gap is 1.1 plus or minus 1.1, from 0 to 2.2, so every tray takes every set of blocks"><line x1="20" x2="380" y1="174.0" y2="174.0" style="stroke:var(--ink);stroke-width:1"/><line x1="31.2" x2="31.2" y1="174.0" y2="178.0" style="stroke:var(--ink);stroke-width:1"/><text x="31.2" y="189.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">−0.5</text><line x1="87.5" x2="87.5" y1="174.0" y2="178.0" style="stroke:var(--ink);stroke-width:1"/><text x="87.5" y="189.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">0</text><line x1="143.8" x2="143.8" y1="174.0" y2="178.0" style="stroke:var(--ink);stroke-width:1"/><text x="143.8" y="189.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">0.5</text><line x1="200.0" x2="200.0" y1="174.0" y2="178.0" style="stroke:var(--ink);stroke-width:1"/><text x="200.0" y="189.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">1</text><line x1="256.2" x2="256.2" y1="174.0" y2="178.0" style="stroke:var(--ink);stroke-width:1"/><text x="256.2" y="189.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">1.5</text><line x1="312.5" x2="312.5" y1="174.0" y2="178.0" style="stroke:var(--ink);stroke-width:1"/><text x="312.5" y="189.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">2</text><line x1="368.8" x2="368.8" y1="174.0" y2="178.0" style="stroke:var(--ink);stroke-width:1"/><text x="368.8" y="189.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">2.5</text><line x1="87.5" x2="87.5" y1="174.0" y2="14.0" style="stroke:var(--ember);stroke-width:1;stroke-dasharray:3 3"/><rect x="76.2" y="50.0" width="11.2" height="24.0" style="fill:var(--ember);fill-opacity:0.7;stroke:var(--ember);stroke-width:1"/><rect x="87.5" y="50.0" width="236.2" height="24.0" style="fill:var(--teal);fill-opacity:0.45;stroke:var(--teal);stroke-width:1"/><rect x="87.5" y="114.0" width="247.5" height="24.0" style="fill:var(--teal);fill-opacity:0.45;stroke:var(--teal);stroke-width:1"/><circle cx="200.0" cy="62.0" r="4" style="fill:var(--ink)"/><circle cx="211.2" cy="126.0" r="4" style="fill:var(--ink)"/><text x="25.6" y="40.0" text-anchor="start" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">tray 201: gap 1 ± 1.1, −0.1 to 2.1</text><text x="25.6" y="104.0" text-anchor="start" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">tray 201.1: gap 1.1 ± 1.1, 0 to 2.2</text><text x="25.6" y="162.0" text-anchor="start" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ember)">left of 0: jams</text><text x="374.4" y="162.0" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">dot: the gap as drawn</text><text x="200.0" y="212" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">gap beside Jean’s four blocks (mm); stack 4 × 0.2 + 0.3 = 1.1</text></svg></div><!--/gfig 5eng121-->
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng12.1.1</span><span class="ph understand">understand</span>Why is the real range of a gap the drawn gap plus or minus the sum of all the tolerances in its chain, and how is a known shift such as shrinking handled?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng122">
+  <h2 class="sthead"><span class="stno">5eng122</span>One Part Floats and Takes It All</h2>
+  <p data-pid="17a791">Mike bolts a panel to a frame. The panel’s hole may be 0.5 mm from its drawn place, the panel may sit 0.3 mm off against the frame’s stop, and the frame’s threaded hole may be 0.5 mm out. Held rigidly, the two holes can miss each other by the whole stack, and the bolt will not start. So the nut is not fixed: it sits in a cage that lets it slide a bounded amount before it meets the cage’s walls. From here on, a part <i>floats</i> when it is free to move over a set range between stops, and that range is its <i>float</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s bolt, in mm">
+0.5 + 0.3 + 0.5 = 1.3 @@ the holes, out of line at worst
+\text{nut float}: \pm 1.5 @@ between the cage’s stops
+\htmlClass{new}{1.5 > 1.3:\ \text{the bolt always starts}} @@ 
+  </pre>
+  <p data-pid="effae0">The oldest move in the sweep is a deliberate gap. Chairs for tramways and light railways, patented in 1876, held a rail in its chair without screws: a gap was left on purpose and a wedge driven into it, so however the rail and chair came out the wedge went in as far as the gap allowed and gave the clamping force. A steering drive axle of 1940 let a coupling float along its axis between two stops, so the loads pushed it to the centred place with no fine adjustment. A drive for reciprocating power pumps of 1961 left a part free to float rather than hold it on three supports that could never all bear at once.</p>
+  <p data-pid="8fe48e">A laterally movable platform for a lift truck, of 1967, carried its load on two slides, one pinned and one floating, so an error in the distance between them could not make it bind; it is 5·eng8’s rail fixed at one end and free at the other. A roof hold down clip assembly of 1977 held a part by a light detent, as in <a href="r04eng6.html">4·eng6</a>, that broke free inside a slotted joint: placed exactly first, then free to float a set travel. A snap-in floating screw-anchor of 1991 and a mounting assembly for motor vehicles of 1992 did what Mike’s cage does: the nut floats a bounded amount, and the bolt always starts.</p>
+  <p data-pid="001c0b">Float technique: <b>give one part in the chain freedom to move between stops over a range at least as wide as the stack of all the others; that part takes up the whole stack, so the others need no fine tolerance, and the stops bound the float so the part cannot wander further than the play the design allows.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng12.2.1</span><span class="ph understand">understand</span>Why must a floating part’s range be at least the stack of the other parts, and why is it held between stops rather than left free?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng123">
+  <h2 class="sthead"><span class="stno">5eng123</span>One Part Set Last</h2>
+  <p data-pid="5fe2c0">Evita builds a small press. When it is closed, the gap between its ram and its table must be 0.5 mm, to within 0.05 mm. Four parts stand between, each good to 0.1 mm, so the stack is 0.4 mm, eight times what the gap may vary. No affordable making will close that. Instead she assembles the press, measures the gap, and lays thin plates of 0.1 mm under the table until the gap is right. From here on, an <i>adjuster</i> is a part set to size last, after the rest are assembled, and a <i>shim</i> is a thin plate used as one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s press, in mm">
+4 \times 0.1 = 0.4 @@ the stack, far over 0.05
+1.27 - 8 \times 0.1 = 0.47 @@ measured, then 8 shims
+\htmlClass{new}{\text{miss} \le \tfrac{0.1}{2} = 0.05} @@ half a shim, whatever the stack
+  </pre>
+  <p data-pid="99f5f7">After shimming, the gap’s error no longer depends on the four parts at all: it is at most half a shim’s thickness, plus whatever error the measuring carries. The stack only sets how many shims may be needed, so the adjuster’s range must cover the whole stack, here 0.8 mm from one end to the other.</p>
+  <p data-pid="855bed">A crane of 1932 had a large ring gear that ran out of round; its idler was carried on a guide that rode the rack itself, so the mesh followed the rack and not the frame. An electromagnetic device of 1962 had a gap that depended on many parts’ errors added up, and mounted the adjustable piece on the very part the gap is measured from, the home face of 5·eng8, so one setting removed the whole stack. A bicycle derailleur of 1975 took up the chain’s changing length with a sprung arm that adjusts itself at every gear. A method of manufacturing and of adjusting an automotive headlamp, of 1986, let the assembly errors add up, then aimed the lamp at the end against a reference and fixed it.</p>
+  <p data-pid="8d0d1a">Last-set technique: <b>leave one part to be set after the rest are assembled, measured against the size that matters; the result’s error is then the measuring’s error plus half the adjuster’s smallest step, whatever the stack, and the adjuster’s range must be at least the whole spread of the stack; mount the adjuster on the part the size is measured from, and keep to one adjuster, not a chain of them.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng12.3.1</span><span class="ph understand">understand</span>What sets the error of a size that is adjusted last, and what must the adjuster’s range cover?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng124">
+  <h2 class="sthead"><span class="stno">5eng124</span>Design the Budget, Then Share It</h2>
+  <p data-pid="97a82c">Claire designs a drawer for a cabinet. The play at the side must be between 0.5 mm and 2.5 mm: less binds, more rattles. From here on, the <i>play budget</i> is that one fixed allowance, here 1.5 mm plus or minus 1 mm, and the move is to design it first and share it among the parts second. Four parts make up the chain: the sawn carcass, two bought runners and the drawer box. Sawing to a fine size is costly; the runners come to a standard and are tight already.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s drawer, in mm">
+\text{budget}: 1.5 \pm 1.0 @@ the play allowed
+\text{equal}: \tfrac{1.0}{4} = 0.25 \text{ each} @@ one way
+0.5 + 0.1 + 0.1 + 0.3 = 1.0 @@ carcass, runners, box
+\htmlClass{new}{\text{sum of shares} \le \text{budget}} @@ checked on every drawing
+  </pre>
+  <p data-pid="4f59b6">Equal shares are easy to write but waste the budget: they make the cheap sawn part as tight as the costly one. Giving the carcass half the budget (5c) lets it be sawn quickly, and the box takes what the runners leave. If no sharing leaves every part makeable at a fair cost, the chain gets a floater or an adjuster from footings 2 and 3, and the budget passes to it.</p>
+  <p data-pid="9c876f">The cases do the same sharing. Rails and crossings for tramways, patented in 1876, gave a wheel more side clearance where the bend is sharpest and tapered it back on the straight, so the play went only where it was needed. A child’s vehicle of 1950 left planned slack in a bearing, so a cheap loose fit was enough. A quick removal magnetic head-wheel rotor assembly of 1971 allotted the tolerances so that any rotor fits any stator, and a worn unit is swapped, not refitted. Selective wiring for multilayer printed circuit board, of 1985, sorted the lines by how sensitive they are and gave the tight tolerance only to the sensitive ones.</p>
+  <p data-pid="3c1d00">Budget technique: <b>fix the total play the job allows first; then share it among the parts so that the sum of their tolerances never exceeds it, giving loose shares where tightness costs most and tight shares where it is cheap; if no sharing makes every part affordable, give the budget to one part that floats or is set last.</b> Where it climbs: 8meas3 adds tolerances as measurements, 9·inde8 prices a part that is inside its tolerance but off target, and 18·inde5 walks the chain as a loop of arrows; when the errors are random and independent they partly cancel, and 30·eng5 shows how that lets the budget be shared more loosely.</p>
+  <!--gwid 5eng124--><section class="pic gwid">
+    <div class="eyebrow">The picture · share the play budget</div>
+    <div class="panels">
+    <div class="panel"><canvas id="a30dv"></canvas><div class="kn"><span class="m">carcass, mm</span><input type="range" id="a30dc" min="0.05" max="0.8" step="0.05" value="0.5"><output id="a30dco"></output></div><div class="kn"><span class="m">box, mm</span><input type="range" id="a30db" min="0.05" max="0.8" step="0.05" value="0.3"><output id="a30dbo"></output></div><div class="cap">Claire’s drawer. Ink box: the play budget, 1.0 mm either side of 1.5 mm. Stacked in it, each part’s tolerance: plum the sawn carcass, teal the two bought runners (0.1 mm each, fixed), gold the drawer box. Ember: any share that will not fit.</div><div class="verdict" id="a30dd"></div></div>
+  </div>
+  </section><!--/gwid 5eng124-->
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng12.4.1</span><span class="ph understand">understand</span>Why is the total play fixed before it is shared among the parts, and how should the shares be weighed against cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng125">
+  <h2 class="sthead"><span class="stno">5eng125</span>Moves to Watch Out For</h2>
+  <p data-pid="f92263">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{draw the gap as if parts were exact}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the real gap is the drawn one plus or minus the stack (5eng121)
+\text{leave out the enclosing part}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the part that holds the chain has a tolerance too, and it belongs in the stack (5eng121)
+\text{let the part float without stops}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the stops bound the float to the play the design allows (5eng122)
+\text{a float smaller than the stack}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the float must be at least as wide as the stack, or some assemblies bind (5eng122)
+\text{fit the adjuster before the rest}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the adjuster is set last, against the size that matters, after the stack is in place (5eng123)
+\text{equal shares for every part}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but loose shares go where tightness is costly (5eng124)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng12.5.1</span><span class="ph understand">understand</span>Which move above sets a part before the errors it must take up are known, and what order of assembly puts that right?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">5·eng12.6.1</span><span class="tagq">do</span>Find a chain of parts at home, such as books on a shelf or tiles in a row, measure each, and work out how far the end could be out if each were at its worst.</div>
+  <div class="chq"><span class="chid">5·eng12.6.2</span><span class="tagq">make</span>Make up a chain of parts with a gap at the end and a play budget for it. Share the budget among the parts, giving the hardest to make the loosest share, and check that the shares never add to more than the budget.</div>
+  <div class="chq"><span class="chid">5·eng12.6.3</span><span class="tagq">converse</span>A design has a part that floats between stops, and it still binds now and then. Decide what is wrong with its float, and give a reason.</div>
+  <div class="chq"><span class="chid">5·eng12.6.4</span><span class="tagq">edge</span>Say what happens to each part’s share of a fixed budget as the chain grows longer, and when it becomes better to float or adjust one part instead.</div>
+  <div class="chq"><span class="chid">5·eng12.6.5</span><span class="tagq">open</span>Pick a machine or piece of furniture you use and find the part that takes up the play: a slot, a loose hole, a spring or a screw for setting. Say what would happen if it were made rigid.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r05eng11.html">← 5·eng11 · how is a thing made small to carry and large to use?</a><a href="r05eng13.html">5·eng13 · how do many loads share one supply? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="cbdcce">A part’s permitted error is its <b>tolerance</b>, and the planned difference between a hole and what goes in it is the <b>allowance</b> or <b>clearance</b>; the sum of tolerances along a chain is the <b>tolerance stack-up</b>, and adding every tolerance at its worst is <b>worst-case tolerance analysis</b>. Sharing a fixed total among the parts is <b>tolerance allocation</b>, and the fixed total is the <b>tolerance budget</b> or <b>error budget</b>. A nut held loosely in a cage is a <b>floating nut</b> or <b>cage nut</b>; a slot that lets a fixing slide is a <b>slotted hole</b>; holding a part by just enough contacts that it cannot bind is <b>exact constraint</b>. A thin plate used to set a gap is a <b>shim</b>, a part set last is an <b>adjuster</b>, and a wedge driven into a rail chair is a <b>key</b>. The allowance for a weld’s shrinking is <b>weld shrinkage allowance</b>, and parts made so that any one fits any mate are <b>interchangeable parts</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="4d67fc">The worked cases come from a sweep of United States patents read by grant year from the patent office’s own <i>Official Gazette</i>; the sweep did not carry the inventors’ names, so they are left for a later reading, and each case below rests on that one source (not yet revisited). Chairs for tramways and light railways (1876); rails and crossings for tramways and similar purposes (1876); crane with an idler riding the rack (1932); steering drive axle (1940); child’s vehicle (1950); drive for reciprocating power pumps and the like (1961); electromagnetic device (1962); laterally movable platform for a lift truck (1967); quick removal magnetic head-wheel rotor assembly (1971); pallet box (1973); bicycle derailleur, under the header of US 3,896,681 (1975); roof hold down clip assembly (1977); fabricating self-supporting rings from welded segments (1977); selective wiring for multilayer printed circuit board (1985); method of manufacturing and of adjusting an automotive headlamp (1986); snap-in floating screw-anchor (1991); mounting assembly for motor vehicles (1992).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<!--gwjs 5eng124--><script>
+(function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
+const r2=v=>Math.round(v*100)/100;
+const P=plane($('a30dv'),{x:[-0.04,1.5],y:[0,3],grid:0,labels:false,aspect:0.45,draw:P=>{ const c=r2(+$('a30dc').value), b=r2(+$('a30db').value), S=[[c,'--plum'],[0.1,'--teal'],[0.1,'--teal'],[b,'--gold']], s=r2(c+0.2+b);
+  let x=0; S.forEach(([w,col])=>{ const pts=[[x,0.9],[x+w,0.9],[x+w,1.9],[x,1.9]]; P.ctx.globalAlpha=0.55; P.poly(pts,null,col); P.ctx.globalAlpha=1; P.poly(pts,'--card',null,1.2); x+=w; });
+  if(s>1){ P.poly([[1,0.8],[s,0.8],[s,2.0],[1,2.0]],'--ember',null,2.5); }
+  P.poly([[0,0.9],[1,0.9],[1,1.9],[0,1.9]],'--ink',null,2);
+  [0,0.25,0.5,0.75,1,1.25].forEach(v=>{ P.line(v,0.9,v,0.7,'--muted',1); P.text(String(v),v,0.3,'--muted','center',11); });
+  P.text('budget 1.0 mm',0,2.3,'--ink','left',12); P.text('sum '+f(s,2)+' mm',Math.min(s,1.45),2.3,s>1?'--ember':'--ink','right',12);
+  $('a30dco').textContent=f(c,2); $('a30dbo').textContent=f(b,2);
+  const lo=r2(1.5-s), hi=r2(1.5+s); let v=f(c,2)+' + 0.1 + 0.1 + '+f(b,2)+' = '+f(s,2)+' mm';
+  if(s<=1) v+=', within the budget of 1.0 mm: the play stays between '+f(lo,2)+' and '+f(hi,2)+' mm, inside 0.5 to 2.5.'+(s<1?' '+f(r2(1-s),2)+' mm of the budget is unused, so a share could be loosened.':' The whole budget is used.');
+  else v+=', '+f(r2(s-1),2)+' mm over the budget: the play may run from '+f(lo,2)+' to '+f(hi,2)+' mm, so some drawers '+(lo<0.5?'bind and some rattle.':'rattle.');
+  v+=' The carcass has '+f(c*100,0)+'% of the budget.';
+  $('a30dd').textContent=v; }});
+$('a30dc').oninput=()=>P.redraw(); $('a30db').oninput=()=>P.redraw(); P.redraw();
+})();
+</script><!--/gwjs 5eng124-->
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·eng5 · Why Do Random Errors Add Up to Less?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30eng4.html">← 30·eng4 how do odds fix a message and make a key?</a><a href="r30logi3.html">next: 30·logi3 how many seats, lifts or spaces does a crowd need? →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">30·eng5 · engineering</span></div>
+  <h1>Why Do Random Errors Add Up to Less?</h1>
+  <p data-pid="3635fc">Why do random errors add up to less? <a href="r05eng12.html">5·eng12</a> added every part’s tolerance along a chain and planned the play for the sum, the worst case. That sum assumes every part is off as far as it may be, all in the same direction, at once. When each part’s error is random and independent of the others, that almost never happens: the errors partly cancel, and the stack’s spread grows far more slowly than its sum. This page follows that move through the patent office’s records, oldest first, and reads it with 30f2’s independent events, 30g1’s averages that add, 30g3’s spreads that add, 30n1’s root-n walk, 30j’s bell and 30h1’s spread-bound.</p>
+  <p class="gesture" data-pid="58d748">Ask first whether every single assembly must fit, or whether a rare one may be caught and refitted. Then split each part’s error into its average, a known shift that adds straight, and its random scatter, which adds by squares. Share the budget by squares, and read off the bell how many assemblies will still fall outside.</p>
+</header>
+
+<section class="class step" data-step="30eng51">
+  <h2 class="sthead"><span class="stno">30eng51</span>Worst Case Against Likely Case</h2>
+  <p data-pid="c1c795">Terry builds a chain of four parts, each made to within 0.1 mm of its drawn size, its error anywhere in that range with no size more likely than another. By 5·eng12 the stack is 0.4 mm. For the chain to reach it, every part must be near its top limit at once. The parts come from different machines, so their errors are independent (30f2), and the chance that all four land high multiplies, as the odds of slips did along a word in <a href="r30eng4.html">30·eng4</a>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s four parts">
+P(\text{one part above } +0.08) = \tfrac{1}{10} @@ its top tenth
+P(\text{all four}) = \left(\tfrac{1}{10}\right)^4 @@ independent (30f2)
+\htmlClass{new}{= \tfrac{1}{10\,000}} @@ for a stack past 0.32
+  </pre>
+  <p data-pid="cc6bb3">From here on, the <i>worst-case stack</i> is 5·eng12’s sum of tolerances, and the <i>likely stack</i> is the range in which nearly all assemblies fall when the errors are random. The worst case is the right design when every pairing must fit with no exception. A quick removal magnetic head-wheel rotor assembly of 1971 allotted its tolerances so that any rotor fits any stator, and a conveyor apparatus of 1966 left free play between its links so a train on a varying path could not bind; there the play is sized for every case.</p>
+  <p data-pid="73c79a">Likely-case technique: <b>the worst-case stack, the sum of the tolerances, is met only when every part is at its limit in the same direction at once; when the parts’ errors are independent, the chance of that is a product of small chances and almost nil; design to the worst case where every assembly must fit, and to the likely stack where a rare misfit can be caught.</b></p>
+  <!--gwid 30eng51--><section class="pic gwid">
+    <div class="eyebrow">The picture · choose how many parts, see both stacks</div>
+    <div class="panels">
+    <div class="panel"><canvas id="a31tv"></canvas><div class="kn"><span class="m">parts n</span><input type="range" id="a31tn" min="1" max="25" step="1" value="4"><output id="a31tno"></output></div><div class="cap">Each part is made to within ±0.1 mm, its error anywhere in that range, all errors independent, as for Terry’s parts. Teal bars: the stack error of 4,000 made-up assemblies (seeded draws). Ember lines: the worst-case stack, ±n × 0.1, at the edges. Gold dashed lines: the likely stack, three spread widths, ±3 × √n × 0.058 mm.</div><div class="verdict" id="a31td"></div></div>
+  </div>
+  </section><!--/gwid 30eng51-->
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·eng5.1.1</span><span class="ph understand">understand</span>When is the worst-case stack the right design, and why is it almost never met when the parts’ errors are independent?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30eng52">
+  <h2 class="sthead"><span class="stno">30eng52</span>Spreads Add, Widths Do Not</h2>
+  <p data-pid="3b2723">Fabricating self-supporting rings from welded segments, a patent of 1977, built in an allowance for each weld’s shrinking. Take a ring of 16 joints, each shrinking 1.5 mm on average with a spread width of 0.3 mm, each joint independent of the others. 5·eng12 added the average straight as an allowance; this page asks how far the ring’s total can scatter about it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a ring of 16 joints, in mm">
+E\,S = 16 \times 1.5 = 24 @@ averages add (30g1)
+\text{Var}\,S = 16 \times 0.3^2 = 1.44 @@ spreads add (30g3)
+\htmlClass{new}{\sqrt{1.44} = 1.2,\ \text{not } 16 \times 0.3 = 4.8} @@ root n (30n1)
+  </pre>
+  <p data-pid="2a9417">The spreads add because the co-spread of independent errors is nothing (30g3); the widths, their roots, do not. With n equal parts the stack’s width is the root of n times one width, so sixteen joints scatter four times as far as one, not sixteen times. A part known only by a tolerance, its error anywhere from −t to t and none likelier, has its spread found as an average (30g).</p>
+  <pre class="lines" data-k="ember" data-label="this page: a part spread evenly over ±t">
+\text{Var} = \int_{-t}^{t} \tfrac{x^2}{2t}\,dx = \tfrac{t^2}{3} @@ average of the square (30g)
+\htmlClass{new}{\sigma = \tfrac{t}{\sqrt 3} \approx 0.58\,t} @@ its spread width
+  </pre>
+  <p data-pid="6477e2">A power strip of 1992, supplying electrical power in common to many units, set many plugs along one rail. If each pitch between sockets is off independently, the place of the k-th socket is a random walk of k steps, and its width grows as the root of k: floating plugs take it up. <a href="r18inde5.html">18·inde5</a> used the square-root stack, from 10meas5, to judge a gearbox; this footing is why it holds. Square-sum technique: <b>split each part’s error into its average and its random scatter; the averages add straight and are met by an allowance; for independent scatters the spreads add, so the stack’s spread width is the square root of the sum of the squared widths, and n equal parts give the root of n times one width, not n times.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·eng5.2.1</span><span class="ph understand">understand</span>Why do the spreads of independent errors add while their widths do not, and what happens to the average part of each error?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30eng53">
+  <h2 class="sthead"><span class="stno">30eng53</span>Sharing the Budget by Squares</h2>
+  <p data-pid="8ca933">Sarah designs a stack of nine plates whose total height may vary by 0.3 mm either way. Shared as a worst case, each plate gets a ninth of that. Shared by squares, the squared shares must add to the squared budget, so each of n equal plates may have the budget over the root of n. Here each part’s tolerance is taken as the same multiple of its spread width as the budget is of the stack’s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s nine plates, in mm">
+\text{worst case}: \tfrac{0.3}{9} \approx 0.033 \text{ each} @@ 5·eng12
+\text{by squares}: \tfrac{0.3}{\sqrt 9} = 0.1 \text{ each} @@ squares add to the budget’s
+\htmlClass{new}{\text{three times looser}} @@ 
+  </pre>
+  <p data-pid="d4a3de">Shares need not be equal. One plate is bought to a standard at 0.2 mm and cannot be tightened. It takes its square out of the budget first, and the other eight share what is left.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one plate bought, in mm">
+0.3^2 - 0.2^2 = 0.05 @@ left for the rest
+\sqrt{0.05 / 8} \approx 0.079 \text{ each} @@ the other eight
+\htmlClass{new}{0.04 + 8 \times 0.079^2 \approx 0.09} @@ checks
+  </pre>
+  <p data-pid="f1d0d0">Selective wiring for multilayer printed circuit board, of 1985, sorted lines by how sensitive they are and spent the tight tolerance only on the sensitive ones. An electromagnetically actuatable injection valve with stroke adjusting sleeve, of 1993, found that tolerances still scattered each unit’s output, and added an adjuster set after assembly, 5·eng12’s last-set part, so every unit matched. Square-share technique: <b>when the parts’ errors are independent, share a fixed budget so that the squares of the shares add to the square of the budget; n equal parts may each have the budget over the root of n; a part that cannot be tightened takes its square first, and if the shares are still too tight, one part floats or is set last.</b></p>
+  <!--gfig 30eng53--><div class="gfigs" data-gfig="30eng53" data-story="[[&quot;Sarah’s nine plates share a height budget of 0.3 mm either way. Each strip is that whole budget, cut into the plates’ shares.&quot;, []], [&quot;Shared as a worst case, the widths add, so each plate gets 0.3 ÷ 9 ≈ 0.033 mm.&quot;, [&quot;teal&quot;, &quot;~worst case&quot;]], [&quot;Shared by squares, the squared shares add to 0.3² = 0.09. Nine equal squares of 0.01 fill it, so each plate may have 0.1 mm, three times looser.&quot;, [&quot;gold&quot;, &quot;~by squares&quot;, &quot;~each 0.1 mm&quot;]], [&quot;One plate is bought at 0.2 mm and cannot be tightened. Its square, 0.04, comes out of the budget first, leaving 0.05.&quot;, [&quot;plum&quot;, &quot;~bought&quot;]], [&quot;The other eight share 0.05, so each gets the root of 0.05 ÷ 8, about 0.079 mm. Check: 0.04 + 8 × 0.079² ≈ 0.09.&quot;, [&quot;ember&quot;, &quot;~eight of 0.079 mm&quot;, &quot;~0.05 left&quot;]]]"><svg class="gfig" viewBox="0 0 420 246" style="width:100%;max-width:440px;display:block;margin:12px auto;background:var(--card);border:1px solid var(--grid);border-radius:6px" role="img" aria-label="three strips, each the whole tolerance budget of a stack of nine plates. The top strip, worst case, splits 0.3 millimetres into nine widths of 0.033. The middle strip, by squares, splits the squared budget 0.09 into nine squares of 0.01, so each plate may have 0.1 millimetres. The bottom strip gives one bought plate its square, 0.04, first, and splits the 0.05 left among eight plates of about 0.079 millimetres each."><text x="20.0" y="24.0" text-anchor="start" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">worst case: widths add to 0.3 mm</text><text x="400.0" y="24.0" text-anchor="end" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">each 0.033 mm</text><rect x="20.0" y="32.0" width="42.2" height="26.0" rx="1.5" style="fill:var(--teal);fill-opacity:0.6;stroke:var(--card);stroke-width:0.9"/><text x="41.1" y="49.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">0.033</text><rect x="62.2" y="32.0" width="42.2" height="26.0" rx="1.5" style="fill:var(--teal);fill-opacity:0.35;stroke:var(--card);stroke-width:0.9"/><text x="83.3" y="49.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">0.033</text><rect x="104.4" y="32.0" width="42.2" height="26.0" rx="1.5" style="fill:var(--teal);fill-opacity:0.6;stroke:var(--card);stroke-width:0.9"/><text x="125.6" y="49.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">0.033</text><rect x="146.7" y="32.0" width="42.2" height="26.0" rx="1.5" style="fill:var(--teal);fill-opacity:0.35;stroke:var(--card);stroke-width:0.9"/><text x="167.8" y="49.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">0.033</text><rect x="188.9" y="32.0" width="42.2" height="26.0" rx="1.5" style="fill:var(--teal);fill-opacity:0.6;stroke:var(--card);stroke-width:0.9"/><text x="210.0" y="49.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">0.033</text><rect x="231.1" y="32.0" width="42.2" height="26.0" rx="1.5" style="fill:var(--teal);fill-opacity:0.35;stroke:var(--card);stroke-width:0.9"/><text x="252.2" y="49.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">0.033</text><rect x="273.3" y="32.0" width="42.2" height="26.0" rx="1.5" style="fill:var(--teal);fill-opacity:0.6;stroke:var(--card);stroke-width:0.9"/><text x="294.4" y="49.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">0.033</text><rect x="315.6" y="32.0" width="42.2" height="26.0" rx="1.5" style="fill:var(--teal);fill-opacity:0.35;stroke:var(--card);stroke-width:0.9"/><text x="336.7" y="49.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">0.033</text><rect x="357.8" y="32.0" width="42.2" height="26.0" rx="1.5" style="fill:var(--teal);fill-opacity:0.6;stroke:var(--card);stroke-width:0.9"/><text x="378.9" y="49.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">0.033</text><text x="20.0" y="96.0" text-anchor="start" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">by squares: squares add to 0.09 mm²</text><text x="400.0" y="96.0" text-anchor="end" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">each 0.1 mm</text><rect x="20.0" y="104.0" width="42.2" height="26.0" rx="1.5" style="fill:var(--gold);fill-opacity:0.65;stroke:var(--card);stroke-width:0.9"/><text x="41.1" y="121.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">0.01</text><rect x="62.2" y="104.0" width="42.2" height="26.0" rx="1.5" style="fill:var(--gold);fill-opacity:0.38;stroke:var(--card);stroke-width:0.9"/><text x="83.3" y="121.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">0.01</text><rect x="104.4" y="104.0" width="42.2" height="26.0" rx="1.5" style="fill:var(--gold);fill-opacity:0.65;stroke:var(--card);stroke-width:0.9"/><text x="125.6" y="121.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">0.01</text><rect x="146.7" y="104.0" width="42.2" height="26.0" rx="1.5" style="fill:var(--gold);fill-opacity:0.38;stroke:var(--card);stroke-width:0.9"/><text x="167.8" y="121.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">0.01</text><rect x="188.9" y="104.0" width="42.2" height="26.0" rx="1.5" style="fill:var(--gold);fill-opacity:0.65;stroke:var(--card);stroke-width:0.9"/><text x="210.0" y="121.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">0.01</text><rect x="231.1" y="104.0" width="42.2" height="26.0" rx="1.5" style="fill:var(--gold);fill-opacity:0.38;stroke:var(--card);stroke-width:0.9"/><text x="252.2" y="121.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">0.01</text><rect x="273.3" y="104.0" width="42.2" height="26.0" rx="1.5" style="fill:var(--gold);fill-opacity:0.65;stroke:var(--card);stroke-width:0.9"/><text x="294.4" y="121.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">0.01</text><rect x="315.6" y="104.0" width="42.2" height="26.0" rx="1.5" style="fill:var(--gold);fill-opacity:0.38;stroke:var(--card);stroke-width:0.9"/><text x="336.7" y="121.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">0.01</text><rect x="357.8" y="104.0" width="42.2" height="26.0" rx="1.5" style="fill:var(--gold);fill-opacity:0.65;stroke:var(--card);stroke-width:0.9"/><text x="378.9" y="121.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">0.01</text><text x="20.0" y="168.0" text-anchor="start" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">one plate bought at 0.2 mm</text><text x="400.0" y="168.0" text-anchor="end" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">eight of 0.079 mm</text><rect x="20.0" y="176.0" width="168.9" height="26.0" rx="1.5" style="fill:var(--plum);fill-opacity:0.5;stroke:var(--card);stroke-width:0.9"/><text x="104.4" y="193.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">0.2² = 0.04</text><rect x="188.9" y="176.0" width="26.4" height="26.0" rx="1.5" style="fill:var(--ember);fill-opacity:0.65;stroke:var(--card);stroke-width:0.9"/><rect x="215.3" y="176.0" width="26.4" height="26.0" rx="1.5" style="fill:var(--ember);fill-opacity:0.38;stroke:var(--card);stroke-width:0.9"/><rect x="241.7" y="176.0" width="26.4" height="26.0" rx="1.5" style="fill:var(--ember);fill-opacity:0.65;stroke:var(--card);stroke-width:0.9"/><rect x="268.1" y="176.0" width="26.4" height="26.0" rx="1.5" style="fill:var(--ember);fill-opacity:0.38;stroke:var(--card);stroke-width:0.9"/><rect x="294.4" y="176.0" width="26.4" height="26.0" rx="1.5" style="fill:var(--ember);fill-opacity:0.65;stroke:var(--card);stroke-width:0.9"/><rect x="320.8" y="176.0" width="26.4" height="26.0" rx="1.5" style="fill:var(--ember);fill-opacity:0.38;stroke:var(--card);stroke-width:0.9"/><rect x="347.2" y="176.0" width="26.4" height="26.0" rx="1.5" style="fill:var(--ember);fill-opacity:0.65;stroke:var(--card);stroke-width:0.9"/><rect x="373.6" y="176.0" width="26.4" height="26.0" rx="1.5" style="fill:var(--ember);fill-opacity:0.38;stroke:var(--card);stroke-width:0.9"/><text x="294.4" y="218.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">0.05 left, shared by eight</text><text x="210.0" y="238" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">each strip is the whole budget: 0.3 mm, or 0.09 in squares</text></svg></div><!--/gfig 30eng53-->
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·eng5.3.1</span><span class="ph understand">understand</span>How is a fixed budget shared by squares among parts with independent errors, and what does a part that cannot be tightened do to the others’ shares?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30eng54">
+  <h2 class="sthead"><span class="stno">30eng54</span>The Few That Fall Outside</h2>
+  <p data-pid="c93e02">The likely stack is a bet, and the bell says how good a bet. A sum of many independent errors heads to the bell whatever each part’s own pattern (30j3), so the share of assemblies within a few spread widths of the average can be read off its area. Randy’s line builds ten thousand latch assemblies a year to a budget set at three spread widths of the stack.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s latches, Z in spread widths">
+P(|Z| \le 1) \approx 0.683 @@ the bell (30j1)
+P(|Z| \le 2) \approx 0.954 @@ 
+P(|Z| \le 3) \approx 0.9973 @@ 
+\htmlClass{new}{10\,000 \times 0.0027 \approx 27 \text{ outside}} @@ a year’s misfits
+  </pre>
+  <p data-pid="0db39f">Two things spoil the bet. With few parts, or a pattern far from the bell, the bell’s area is not earned; the spread-bound still gives a ceiling for any pattern. And errors that lean together, from one worn tool or one batch of stock, have a co-spread, which adds to the stack’s spread; leaning wholly together, their widths add straight, the worst case again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: when the bet fails">
+P(|X - \mu| \ge 3\sigma) \le \tfrac{1}{9} @@ spread-bound (30h1), any pattern
+\text{Var}(X + Y) = \text{Var}\,X + \text{Var}\,Y + 2\,\text{Cov} @@ co-spread (30g2)
+\htmlClass{new}{\text{Cov} = \sigma_X \sigma_Y:\ \sigma_X + \sigma_Y} @@ widths add straight
+  </pre>
+  <p data-pid="fa854c">So the rare misfit is planned for. An adjustable double hook latch of 1986 let panels that varied in fit still close securely, and a mounting assembly for motor vehicles of 1992 let a nut float a bounded amount, so a rare assembly far out in the stack still went together. <a href="r09inde8.html">9·inde8</a> prices the assemblies that do fit but sit off target. Where it climbs: when the chain is not a plain sum, a computer draws thousands of make-believe assemblies, as <a href="r30stat24.html">30·stat24</a> rolls any die, and counts the share outside. Misfit technique: <b>read the share of assemblies outside a likely stack from the bell’s area, about 27 in ten thousand beyond three spread widths; trust it only for many independent errors, fall back on the spread-bound when the pattern is unknown, add errors that lean together straight, and give the rare misfit a float, an adjuster or a check.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·eng5.4.1</span><span class="ph understand">understand</span>How is the share of assemblies outside a likely stack read off the bell, and what two conditions must hold for that reading to be trusted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30eng55">
+  <h2 class="sthead"><span class="stno">30eng55</span>Moves to Watch Out For</h2>
+  <p data-pid="7e5e9e">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{add the widths, not the spreads}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; independent spreads add, and the width is their root (30eng52)
+\text{add the averages by squares too}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; averages add straight and are met by an allowance (30eng52)
+\text{square shares where every pair must fit}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; where no misfit is allowed, the worst case is the right design (30eng51)
+\text{share the budget by } n \text{, not root } n\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but it makes every part tighter than independence requires (30eng53)
+\text{square shares for parts cut by one worn tool}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; errors that lean together have a co-spread, and they add straight (30eng54)
+\text{trust the bell for two parts}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the bell is earned only by many independent errors; use the spread-bound (30eng54)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·eng5.5.1</span><span class="ph understand">understand</span>Which move above treats errors that lean together as if they were independent, and how should such errors be added?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·eng5.6.1</span><span class="tagq">do</span>Measure a handful of like objects, such as coins or pencils, find their average and spread width, and work out the spread width of a row made of them end to end.</div>
+  <div class="chq"><span class="chid">30·eng5.6.2</span><span class="tagq">make</span>Make up a chain of parts with a fixed budget, one of them bought and not to be tightened, and share the rest of the budget by squares. Compare each share with the worst-case share.</div>
+  <div class="chq"><span class="chid">30·eng5.6.3</span><span class="tagq">converse</span>A stack’s errors cancelled so well that its spread width is the root of n times one part’s. Decide whether that proves the parts were independent, and give a reason.</div>
+  <div class="chq"><span class="chid">30·eng5.6.4</span><span class="tagq">edge</span>Say what happens to the gain of sharing by squares as the chain grows very long, and as one part’s spread comes to dominate all the others.</div>
+  <div class="chq"><span class="chid">30·eng5.6.5</span><span class="tagq">open</span>Pick a product made of many parts from different makers, and say which of its errors are likely to be independent and which might lean together.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30eng4.html">← 30·eng4 · how do odds fix a message and make a key?</a><a href="r30logi3.html">30·logi3 · how many seats, lifts or spaces does a crowd need? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="c0cd3b">Adding tolerances by squares is <b>root sum square</b> or <b>statistical tolerance analysis</b>, against <b>worst-case tolerance analysis</b>; the spread is the <b>variance</b>, the spread width the <b>standard deviation</b>, and the co-spread the <b>covariance</b>; the variance of a sum of independent errors being the sum of variances is <b>Bienaymé’s identity</b>. That a sum of many independent errors heads to the bell is the <b>central limit</b> result, and the shares within one, two and three standard deviations are the <b>68, 95, 99.7 rule</b>; the spread-bound is <b>Chebyshev’s inequality</b>. Sharing a budget among parts is <b>tolerance allocation</b>; widening the square-root answer to allow for drift is an <b>inflated</b> or <b>modified root sum square</b>; drawing make-believe assemblies is <b>Monte Carlo tolerance analysis</b>; and how well a process’s spread fits its tolerance is its <b>process capability</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="91cca8">Irénée-Jules Bienaymé showed in 1853 that the variances of independent errors add. Pafnuty Chebyshev published his bound in 1867, after Bienaymé. Abraham de Moivre found the bell as the limit of coin counts in 1733, and Pierre-Simon Laplace extended it to sums of many errors in 1810 (not yet revisited). The worked cases come from a sweep of United States patents read by grant year from the patent office’s own <i>Official Gazette</i>; the sweep did not carry the inventors’ names, and each case rests on that one source (not yet revisited): conveyor apparatus (1966); quick removal magnetic head-wheel rotor assembly (1971); fabricating self-supporting rings from welded segments (1977); selective wiring for multilayer printed circuit board (1985); adjustable double hook latch (1986); power strip for supplying electrical power in common to a plurality of …, its title cut short in the sweep (1992); mounting assembly for motor vehicles (1992); electromagnetically actuatable injection valve with stroke adjusting sleeve (1993).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<!--gwjs 30eng51--><script>
+(function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
+const rng=s=>{ s=s>>>0; return ()=>{ s=(s*1664525+1013904223)>>>0; return (s+0.5)/4294967296; }; };
+const bx=(P,x0,x1,y0,y1,c,op)=>{ P.ctx.globalAlpha=op; P.poly([[x0,y0],[x1,y0],[x1,y1],[x0,y1]],null,c); P.ctx.globalAlpha=1; };
+const t=0.1, N=4000, B=46;
+const P=plane($('a31tv'),{x:[-1.18,1.18],y:[-0.14,1.12],grid:0,labels:false,aspect:0.62,draw:P=>{ const n=+$('a31tn').value, wc=n*t, sd=Math.sqrt(n)*t/Math.sqrt(3), lk=3*sd;
+  const g=rng(3100+n), h=new Array(B).fill(0); let out=0, maxs=0;
+  for(let j=0;j<N;j++){ let s=0; for(let i=0;i<n;i++) s+=(2*g()-1)*t; const z=s/wc; h[Math.min(B-1,Math.floor((z+1)/2*B))]++; if(Math.abs(s)>lk) out++; maxs=Math.max(maxs,Math.abs(s)); }
+  const hm=Math.max(...h);
+  P.line(-1.15,0,1.15,0,'--muted',1.2);
+  h.forEach((c,k)=>{ const x0=-1+2*k/B; bx(P,x0+0.004,x0+2/B-0.004,0,c/hm,'--teal',0.55); });
+  P.line(-1,0,-1,1.05,'--ember',2); P.line(1,0,1,1.05,'--ember',2);
+  const zl=Math.min(lk/wc,1.16); P.line(-zl,0,-zl,0.92,'--gold',2,[5,3]); P.line(zl,0,zl,0.92,'--gold',2,[5,3]);
+  P.text('−'+f(wc,2),-1,-0.1,'--ember','center',11); P.text(f(wc,2)+' mm',1,-0.1,'--ember','right',11); P.text('0',0,-0.1,'--muted','center',11);
+  $('a31tno').textContent=String(n);
+  $('a31td').textContent=n+' parts: worst case ±'+f(wc,2)+' mm; spread width √'+n+' × 0.058 = '+f(sd,3)+' mm, so the likely stack is ±'+f(lk,2)+' mm'+
+    (lk<wc?', '+f(100*lk/wc,0)+'% of the worst case. '+out+' of 4,000 assemblies fell outside it; the widest was '+f(maxs,2)+' mm.':', no tighter than the worst case: with so few parts, design to the worst case.'); }});
+$('a31tn').oninput=()=>P.redraw(); P.redraw();
+})();
+</script><!--/gwjs 30eng51-->
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

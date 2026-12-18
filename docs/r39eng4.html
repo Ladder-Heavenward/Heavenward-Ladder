@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>39·eng4 · Why Chop Data Into Pieces?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r39eng3.html">← 39·eng3 how does stored state carry a program?</a><a href="r39logi.html">next: 39·logi can a table of best answers so far find the best plan? →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">39·eng4 · engineering</span></div>
+  <h1>Why Chop Data Into Pieces?</h1>
+  <p data-pid="4b8975">Why chop data into pieces? A picture must go down one wire, a program is larger than the fast memory that runs it, a message must cross a network whose buffers hold only so much, and a disc is shared by many users. A store, a buffer or a line holds only so much, and the data is often more. Inventors kept making one move: chop the data into numbered pieces of one fixed size that fit, move or store the pieces in any order, and put them back by their numbers. The space is a fixed budget, and the pieces are what draw on it. This page teaches the move with real machines from the patent office’s records, oldest first, and reads them with 39h4’s row of catches, 39j’s numbered cells, 39k4’s count of bits and 39a3’s remainders.</p>
+  <p class="gesture" data-pid="369e26">Ask what holds only so much: a store, a buffer, a line. Choose one piece size that fits it, number the pieces, and ask how the far end or the later reader will put them back in order. Then ask who draws on the space, and what stops one of them taking it all.</p>
+</header>
+
+<section class="class step" data-step="39eng41">
+  <h2 class="sthead"><span class="stno">39eng41</span>Fixed-Size Pieces, Each With a Number</h2>
+  <p data-pid="15124f">Sarah sends a long report through a line whose sender holds only 512 bytes at a time. She cuts the report into pieces of 512 bytes and writes a number on each. The last piece is only partly full, and the rest of it is space paid for and not used.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s report, 2,500 bytes">
+2500 = 4 \cdot 512 + 452 @@ four full pieces and a remainder
+\lceil 2500 / 512 \rceil = 5 \text{ pieces} @@ round up
+\htmlClass{new}{512 - 452 = 60 \text{ bytes lost}} @@ in the last piece only
+  </pre>
+  <p data-pid="de504d">From here on, a <i>piece</i> is a run of data of one fixed size, with a number that says where it belongs. A row of n catches numbers up to 2ⁿ pieces (39h4). The pieces a message needs are its size over the piece size, rounded up; the space lost is less than one piece, and only in the last.</p>
+  <p data-pid="de61d8">The move is old. A telegraph of 1848 sent a picture down one wire by sweeping it as one long line in a fixed order at both ends, sending only on or off, and setting the pace of both ends again once per sweep: the picture became a timed sequence of small parts, each known by its place. A transceiving process for a digital telephone link of 1991 buffered data arriving at one rate and regrouped it into frames of equal duration for the link. A floating platform of 1993, too large to pass its route whole, was moved in parts and joined later.</p>
+  <p data-pid="8e0d3b">Piece-size technique: <b>to fit data into a store or line that holds only so much, cut it into pieces of one fixed size that fit and number each; the pieces needed are the size over the piece size, rounded up, and the space lost is less than one piece; a larger piece wastes more at the end, a smaller one needs more numbers.</b></p>
+  <!--gwid 39eng41--><section class="pic gwid">
+    <div class="eyebrow">The picture · choose the message and the piece size</div>
+    <div class="panels">
+    <div class="panel"><canvas id="a31pv"></canvas><div class="kn"><span class="m">message bytes</span><input type="range" id="a31ps" min="100" max="6000" step="50" value="2500"><output id="a31pso"></output></div><div class="kn"><span class="m">piece size 2^k, k</span><input type="range" id="a31pk" min="6" max="11" step="1" value="9"><output id="a31pko"></output></div><div class="cap">Top strip: the message. Lower strip: the fixed-size pieces it is cut into, each numbered from 0. Teal: data. Ember: the space paid for and not used, in the last piece only.</div><div class="verdict" id="a31pd"></div></div>
+  </div>
+  </section><!--/gwid 39eng41-->
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·eng4.1.1</span><span class="ph understand">understand</span>Why is the space lost to fixed-size pieces always less than one piece, and what does choosing a larger piece trade against a smaller one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39eng42">
+  <h2 class="sthead"><span class="stno">39eng42</span>Bring In Only the Pages in Use</h2>
+  <p data-pid="42daba">Joy reads a cookbook of three hundred pages on a stand that holds four pages open. She keeps open the pages she is cooking from, and when she needs another she turns away the one she has not looked at for longest. The book never fits the stand; the pages in use always do.</p>
+  <p data-pid="2f5474">Mike’s program has 64 pages of 1,024 cells, and the fast memory has room for 8. From here on, a <i>page</i> is a piece of a program’s space, and a <i>frame</i> is a place in fast memory that holds one page. Every address splits into a page number and a place in the page, the quotient and remainder by the page size. A table says which frame holds each page brought in (39j).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s address 5,000, pages of 1,024">
+5000 = 4 \cdot 1024 + 904 @@ page 4, place 904
+\text{page } 4 \mapsto \text{frame } 2 @@ a row of the table
+\htmlClass{new}{2 \cdot 1024 + 904 = 2952} @@ where the cell really is
+  </pre>
+  <p data-pid="bf05a6">With pages of 2ᵏ cells, the split costs nothing: the low k bits of the address are the place, and the rest are the page number (39h4). When the table has no frame for a page, the machine stops, fetches the page from the large slow store into a frame, putting out a page not used lately, and goes on. This works because a program, like a cook, uses few pages at a time.</p>
+  <p data-pid="365331">Paging technique: <b>to run a large program in a small fast memory, cut its space into pages of one fixed size and the memory into frames of the same size; split each address into a page number and a place, look the page up in a table of frames, and fetch a missing page from the slow store, putting out one not in use; it works when the pages in use at any time fit the frames.</b> <a href="r39comp14.html">39·comp14</a> asks which page to put out, and <a href="r39eng3.html">39·eng3</a> stores the table that drives the machine.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·eng4.2.1</span><span class="ph understand">understand</span>Why does splitting an address into a page number and a place let a large program run in a small memory, and when does the scheme stop paying?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39eng43">
+  <h2 class="sthead"><span class="stno">39eng43</span>Put the Pieces Back by Number</h2>
+  <p data-pid="2bf406">Jean sends Claire a photo in six numbered pieces. They go by different routes and arrive out of order. Claire’s receiver puts each piece in the place its number names, so the order of arrival does not matter. A number that never comes shows a piece lost, so the receiver asks for it again, the way <a href="r04eng5.html">4·eng5</a> catches a dropped pulse.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s six pieces">
+2,\ 0,\ 5,\ 1,\ 4 @@ order of arrival
+0,\ 1,\ 2,\ \_,\ 4,\ 5 @@ placed by number
+\htmlClass{new}{\text{piece } 3 \text{ missing: ask again}} @@ the gap names the loss
+  </pre>
+  <p data-pid="9ed1eb">A multiplex television system of 1940 sent several pictures on one channel by interleaving their pieces element by element, so each receiver kept the elements whose places left its own remainder (39a3). A circuit for the registration of electric impulses of 1933 latched each pulse in its own store and released them one at a time, so none was lost or merged. A frame format for speech data of 1983 marked each frame with a known pattern, so the receiver could find where the pieces began.</p>
+  <p data-pid="1ad04d">Claire’s receiver has only so many free places. It tells Jean how many, and Jean sends no more than that until some are emptied. The free places are a fixed budget that the pieces in flight draw on, the move of <a href="r04eng9.html">4·eng9</a>, where at most k of n choices draw on one fixed slack.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s receiver, 8 places">
+8 - 5 = 3 \text{ free} @@ five pieces waiting
+\htmlClass{new}{\text{grant at most } 3} @@ no piece arrives to no room
+  </pre>
+  <p data-pid="f6c752">Reassembly technique: <b>number every piece, let pieces travel by any route and arrive in any order, and put each in the place its number names; a missing number shows a lost piece; and grant the sender only as many pieces as the receiver has free places, so no piece arrives where there is no room.</b></p>
+  <!--gfig 39eng43--><div class="gfigs" data-gfig="39eng43" data-story="[[&quot;Jean sends Claire a photo in six numbered pieces, 0 to 5, and they go by different routes.&quot;, []], [&quot;They arrive out of order: 2, 0, 5, 1, 4.&quot;, [&quot;~order of arrival&quot;]], [&quot;Claire’s receiver puts each piece in the place its number names, so the order of arrival does not matter.&quot;, [&quot;teal&quot;, &quot;~placed by number&quot;]], [&quot;Place 3 stays empty. The gap names the lost piece, and the receiver asks for it again.&quot;, [&quot;ember&quot;, &quot;~piece 3 missing&quot;]], [&quot;The receiver has 8 places and 5 pieces wait in them. It tells Jean 8 − 5 = 3 are free, so Jean sends at most 3 more and no piece arrives to no room.&quot;, [&quot;gold&quot;, &quot;~grant at most 3&quot;]]]"><svg class="gfig" viewBox="0 0 420 286" style="width:100%;max-width:440px;display:block;margin:12px auto;background:var(--card);border:1px solid var(--grid);border-radius:6px" role="img" aria-label="top, five numbered pieces in the order they arrived: 2, 0, 5, 1, 4. Dashed lines carry each to the place its number names in a row of six places, 0 to 5. Place 3 stays empty: piece 3 is missing, so the receiver asks again. Below, the receiver’s 8 places: 5 hold waiting pieces and 3 are free, so the sender is granted at most 3."><text x="20.0" y="22.0" text-anchor="start" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">order of arrival</text><line x1="68.0" y1="58.0" x2="176.0" y2="128.0" style="stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3"/><line x1="138.0" y1="58.0" x2="48.0" y2="128.0" style="stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3"/><line x1="208.0" y1="58.0" x2="368.0" y2="128.0" style="stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3"/><line x1="278.0" y1="58.0" x2="112.0" y2="128.0" style="stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3"/><line x1="348.0" y1="58.0" x2="304.0" y2="128.0" style="stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3"/><rect x="46.0" y="30.0" width="44.0" height="28.0" rx="1.5" style="fill:var(--teal);fill-opacity:0.45;stroke:var(--card);stroke-width:0.9"/><text x="68.0" y="49.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">2</text><rect x="116.0" y="30.0" width="44.0" height="28.0" rx="1.5" style="fill:var(--teal);fill-opacity:0.45;stroke:var(--card);stroke-width:0.9"/><text x="138.0" y="49.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">0</text><rect x="186.0" y="30.0" width="44.0" height="28.0" rx="1.5" style="fill:var(--teal);fill-opacity:0.45;stroke:var(--card);stroke-width:0.9"/><text x="208.0" y="49.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">5</text><rect x="256.0" y="30.0" width="44.0" height="28.0" rx="1.5" style="fill:var(--teal);fill-opacity:0.45;stroke:var(--card);stroke-width:0.9"/><text x="278.0" y="49.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">1</text><rect x="326.0" y="30.0" width="44.0" height="28.0" rx="1.5" style="fill:var(--teal);fill-opacity:0.45;stroke:var(--card);stroke-width:0.9"/><text x="348.0" y="49.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">4</text><text x="20.0" y="174.0" text-anchor="start" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">placed by number</text><rect x="26.0" y="128.0" width="44.0" height="28.0" rx="1.5" style="fill:var(--teal);fill-opacity:0.6;stroke:var(--card);stroke-width:0.9"/><text x="48.0" y="147.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">0</text><rect x="90.0" y="128.0" width="44.0" height="28.0" rx="1.5" style="fill:var(--teal);fill-opacity:0.6;stroke:var(--card);stroke-width:0.9"/><text x="112.0" y="147.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">1</text><rect x="154.0" y="128.0" width="44.0" height="28.0" rx="1.5" style="fill:var(--teal);fill-opacity:0.6;stroke:var(--card);stroke-width:0.9"/><text x="176.0" y="147.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">2</text><rect x="218.0" y="128.0" width="44.0" height="28.0" rx="1.5" style="fill:var(--ember);fill-opacity:0.12;stroke:var(--ember);stroke-width:1.4;stroke-dasharray:4 3"/><text x="240.0" y="147.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">?</text><rect x="282.0" y="128.0" width="44.0" height="28.0" rx="1.5" style="fill:var(--teal);fill-opacity:0.6;stroke:var(--card);stroke-width:0.9"/><text x="304.0" y="147.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">4</text><rect x="346.0" y="128.0" width="44.0" height="28.0" rx="1.5" style="fill:var(--teal);fill-opacity:0.6;stroke:var(--card);stroke-width:0.9"/><text x="368.0" y="147.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">5</text><text x="400.0" y="174.0" text-anchor="end" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">piece 3 missing: ask again</text><text x="20.0" y="206.0" text-anchor="start" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">Claire’s receiver, 8 places</text><rect x="26.0" y="214.0" width="40.0" height="24.0" rx="1.5" style="fill:var(--teal);fill-opacity:0.45;stroke:var(--card);stroke-width:0.9"/><rect x="73.0" y="214.0" width="40.0" height="24.0" rx="1.5" style="fill:var(--teal);fill-opacity:0.45;stroke:var(--card);stroke-width:0.9"/><rect x="120.0" y="214.0" width="40.0" height="24.0" rx="1.5" style="fill:var(--teal);fill-opacity:0.45;stroke:var(--card);stroke-width:0.9"/><rect x="167.0" y="214.0" width="40.0" height="24.0" rx="1.5" style="fill:var(--teal);fill-opacity:0.45;stroke:var(--card);stroke-width:0.9"/><rect x="214.0" y="214.0" width="40.0" height="24.0" rx="1.5" style="fill:var(--teal);fill-opacity:0.45;stroke:var(--card);stroke-width:0.9"/><rect x="261.0" y="214.0" width="40.0" height="24.0" rx="1.5" style="fill:var(--gold);fill-opacity:0.6;stroke:var(--card);stroke-width:0.9"/><text x="281.0" y="231.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">free</text><rect x="308.0" y="214.0" width="40.0" height="24.0" rx="1.5" style="fill:var(--gold);fill-opacity:0.6;stroke:var(--card);stroke-width:0.9"/><text x="328.0" y="231.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">free</text><rect x="355.0" y="214.0" width="40.0" height="24.0" rx="1.5" style="fill:var(--gold);fill-opacity:0.6;stroke:var(--card);stroke-width:0.9"/><text x="375.0" y="231.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">free</text><text x="20.0" y="256.0" text-anchor="start" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">5 waiting, 3 free: grant at most 3</text><text x="210.0" y="278" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">pieces numbered 0 to 5; the order of arrival does not matter</text></svg></div><!--/gfig 39eng43-->
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·eng4.3.1</span><span class="ph understand">understand</span>Why does a number on each piece make the order of arrival not matter, and why must the sender be granted no more pieces than the receiver has free places?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39eng44">
+  <h2 class="sthead"><span class="stno">39eng44</span>Quotas, Squeezing, and Where It Climbs</h2>
+  <p data-pid="f1ec5e">Evita and Randy share one disc. Each has a quota: every block a user writes is counted against that user’s allowance, and a write that would pass it is refused. One user cannot fill the disc for all. A telephone-exchange system of 1913 did the same with paid-for units: each use was counted against a stored allowance, a warning came near the end, and use was cut off at zero.</p>
+  <p data-pid="6eed9a">When the data will not fit at all, squeeze it. A row of a picture that holds long runs of one value can be sent as the runs and their lengths. A method for the distribution of movies of 1992 sent a squeezed copy of a film down a telephone line in place of a rented reel, and a modem of 1992, whose middle link squeezed what it carried, was fed at the raw rate times the squeeze, so the link was neither starved nor flooded.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a row of sixteen marks">
+0000\,0000\,1111\,0000 @@ 16 bits as sent
+(8,\,0)\ (4,\,1)\ (4,\,0) @@ three runs
+\htmlClass{new}{\text{fewer bits only when runs are long}} @@ a busy row grows
+  </pre>
+  <p data-pid="262f21">Squeezing has a floor. n items, each one of 2ᵇ patterns, take nb bits, and fewer bits cannot hold every list of n items (39k4). So no squeeze shrinks every message: it shrinks the common ones by letting rare ones grow. <a href="r30comp4.html">30·comp4</a> sends a picture in fewer bits.</p>
+  <p data-pid="312e00">The move climbs. Rung 42 shares one line among many messages by time slots and frequency bands, the move of 42·eng4, and 46·comp7 keeps packets moving through switches and rings.</p>
+  <p data-pid="cfd9c8">Quota-and-squeeze technique: <b>where many users share one space, count each user’s pieces against an allowance and refuse what would pass it; where the data will not fit, squeeze out its repeats, knowing that no squeeze shrinks every message, because fewer bits cannot name every pattern.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·eng4.4.1</span><span class="ph understand">understand</span>Why does a quota for each user protect a shared space, and why can no way of squeezing data shrink every message?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="39eng45">
+  <h2 class="sthead"><span class="stno">39eng45</span>Moves to Watch Out For</h2>
+  <p data-pid="61b0a1">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{pieces} = \text{size} \div \text{piece size}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; round up: the last part still takes a whole piece (39eng41)
+\text{make the pieces as large as possible}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but more space is lost in the last piece (39eng41)
+\text{load the whole program before it runs}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works only if it fits; bring in the pages in use (39eng42)
+\text{place pieces in the order they arrive}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; routes differ; place each by its number (39eng43)
+\text{send all pieces, then check for room}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; grant only as many as the free places first (39eng43)
+\text{a good squeeze shrinks every file}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; fewer bits cannot name every pattern; some grow (39eng44)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">39·eng4.5.1</span><span class="ph understand">understand</span>Which move above forgets that the last part of a message takes a whole piece, and why can no squeeze shrink every message?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">39·eng4.6.1</span><span class="tagq">do</span>Choose a message size and a piece size, find how many pieces it needs and the space lost, then split an address into a page number and a place.</div>
+  <div class="chq"><span class="chid">39·eng4.6.2</span><span class="tagq">make</span>Design a scheme for sending a file in numbered pieces through a receiver with few free places, saying how lost pieces are found and how the sender knows when to wait.</div>
+  <div class="chq"><span class="chid">39·eng4.6.3</span><span class="tagq">converse</span>Every piece of a message has arrived. Decide whether that means the message can be read in order straight away, and give a reason.</div>
+  <div class="chq"><span class="chid">39·eng4.6.4</span><span class="tagq">edge</span>Say what happens to paging when the pages a program uses at once are more than the frames, and to the space lost when pieces are made very large.</div>
+  <div class="chq"><span class="chid">39·eng4.6.5</span><span class="tagq">open</span>Choose a space you share with others, a shelf, a drive or a timetable, and say whether chopping, quotas or squeezing would serve it best.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r39eng3.html">← 39·eng3 · how does stored state carry a program?</a><a href="r39logi.html">39·logi · can a table of best answers so far find the best plan? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="a1bfac">A fixed-size piece is a <b>block</b>, a <b>page</b> or a <b>packet</b>, and cutting data into them is <b>fragmentation</b> or <b>segmentation</b>; the space lost in the last piece is <b>internal fragmentation</b>, and the number on each piece a <b>sequence number</b>. Running a large program in a small memory by pages is <b>paging</b> and <b>virtual memory</b>; the place in fast memory is a <b>page frame</b>, the table a <b>page table</b>, the place in a page the <b>offset</b>, a missing page a <b>page fault</b>, and the pages in use the <b>working set</b>, which rests on <b>locality of reference</b>. Putting pieces back by number is <b>reassembly</b>; asking again for a missing piece is <b>automatic repeat request</b>; granting only as many pieces as the receiver has room for is <b>flow control</b> by a <b>sliding window</b>. Interleaving several messages element by element is <b>time-division multiplexing</b>. A per-user allowance is a <b>disk quota</b>; squeezing data is <b>data compression</b>, runs and their lengths are <b>run-length encoding</b>, and the floor on squeezing is the <b>pigeonhole principle</b>, behind which stands the <b>source coding</b> result of information theory.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="f4de2d">From the United States patent office’s Official Gazette, as the sweep of patents records them: a picture sent down one wire as one long line swept in a fixed order, 1848; a telephone-exchange system counting uses against a stored allowance, 1913; a circuit arrangement for the registration of electric impulses, 1933; a multiplex television system interleaving pieces element by element, 1940; a frame format for speech data on one serial line, 1983; a transceiving process for a digital telephone link, 1991; a method and apparatus for the distribution of movies, 1992; a modem having speed notifying means, 1992; a floating platform moved in parts and joined later, 1993. Where no inventor is named here, the sweep’s lines do not give one. Paging was first built in the Atlas computer at the University of Manchester, about 1962; packets with sequence numbers were proposed by Paul Baran and Donald Davies in the 1960s (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<!--gwjs 39eng41--><script>
+(function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
+const th=v=>Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');
+const bx=(P,x0,x1,y0,y1,c,op)=>{ P.ctx.globalAlpha=op; P.poly([[x0,y0],[x1,y0],[x1,y1],[x0,y1]],null,c); P.ctx.globalAlpha=1; };
+const P=plane($('a31pv'),{x:[0,1.04],y:[0,1],grid:0,labels:false,aspect:0.42,draw:P=>{ const S=+$('a31ps').value, k=+$('a31pk').value, b=Math.pow(2,k);
+  const n=Math.ceil(S/b), q=Math.floor(S/b), rem=S-q*b, lost=n*b-S, T=n*b, X=x=>0.02+x/T;
+  P.text('message, '+th(S)+' bytes',0.02,0.9,'--muted','left',11); bx(P,X(0),X(S),0.62,0.84,'--teal',0.55);
+  P.text(n+' pieces of '+th(b),0.02,0.48,'--muted','left',11);
+  for(let i=0;i<n;i++){ const a=i*b, e=Math.min(S,a+b); bx(P,X(a),X(e),0.2,0.42,'--teal',i%2?0.35:0.6); if(e<a+b) bx(P,X(e),X(a+b),0.2,0.42,'--ember',0.75);
+    P.line(X(a),0.18,X(a),0.44,'--card',1.5); if(n<=16) P.text(String(i),X(a+b/2),0.06,'--muted','center',10); }
+  let bits=0; while(Math.pow(2,bits)<n) bits++;
+  $('a31pso').textContent=th(S); $('a31pko').textContent=k+' → '+th(b);
+  $('a31pd').textContent=th(S)+' = '+q+' × '+th(b)+' + '+th(rem)+(rem?': '+n+' pieces, rounded up, and '+th(lost)+' bytes lost in the last, '+f(100*lost/T,1)+'% of what is sent.':': exactly '+n+' pieces, nothing lost.')+' Numbers 0 to '+(n-1)+' need a row of '+Math.max(1,bits)+' bits.'; }});
+$('a31ps').oninput=()=>P.redraw(); $('a31pk').oninput=()=>P.redraw(); P.redraw();
+})();
+</script><!--/gwjs 39eng41-->
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·eng7 · Why Does a Rocket Drop Its Stages?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17eng6.html">← 17·eng6 how do ph and rate windows set a process?</a><a href="r17concl.html">next: 17·∎ conclusion →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">17·eng7 · engineering</span></div>
+  <h1>Why Does a Rocket Drop Its Stages?</h1>
+  <p data-pid="553a55">Why does a rocket drop its stages? A rocket carries everything it will burn, so its launch mass is one fixed budget shared by propellant, structure and payload, and the payload gets what the other two leave. Sorted by why each change works, patents show the same move here as on the ground: design to the share that pays, drop what is no longer needed, and fence off what must never run short. The rocket equation is not derived again here: 17phys22 found it and <a href="r17space2.html">17·space2</a> sizes real stages with it. This page reads it as a designer reading a budget, using 17c’s log of a product, 17e’s exp and 17j’s equal factors in equal steps, with patented cases from the 1990s. Its lower-rung sibling, <a href="r05eng14.html">5·eng14</a>, found that under a capped total a kilogram of structure is a kilogram of payload; here the payload is the thin slice that logs leave.</p>
+  <p class="gesture" data-pid="76948c">Write the speed asked as a mass ratio with exp, and see what share of the launch mass is left once the tanks and their structure are paid for. If that share is thin or gone, split the climb into stages whose ratios multiply. Then spend what is left: sell the spare room, and fence off a reserve for the last job.</p>
+</header>
+
+<section class="class step" data-step="17eng71">
+  <h2 class="sthead"><span class="stno">17eng71</span>Speed Comes in Logs of the Mass Ratio</h2>
+  <p data-pid="a33e53">Mike sizes a single stage that weighs 10 t empty and carries 40 t of propellant, with a working speed of 3.0 km/s, given. By 17phys22 the speed a burn adds is the working speed times the log of the mass ratio, full over empty, and <a href="r17space2.html">17·space2</a> shows how that working speed is measured. Mike asks what doubling the propellant buys.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s stage, u = 3.0 km/s">
+\Delta v = u \ln R @@ 17phys22, cited
+R = \tfrac{50}{10} = 5:\ \ 3.0 \ln 5 \approx 4.83 @@ km/s
+R = \tfrac{90}{10} = 9:\ \ 3.0 \ln 9 \approx 6.59 @@ twice the propellant
+\htmlClass{new}{\tfrac{6.59}{4.83} \approx 1.36} @@ not twice the speed
+  </pre>
+  <p data-pid="8ca77b">Turned round with exp (17e), the mass ratio a speed needs is e to the speed over u. Each further u of speed multiplies the mass ratio by e, so it divides by e the share of the launch mass left after the burn, the share that must hold the tanks, engines and payload (17j1’s equal factors in equal steps). And the bigger tanks for Mike’s extra propellant weigh something too, so the real gain is less than the line above shows.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>speed asked over u</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+    <tr><th>mass ratio needed</th><td>2.7</td><td>7.4</td><td>20.1</td><td>54.6</td></tr>
+    <tr><th>share left after the burn</th><td>0.37</td><td>0.14</td><td>0.050</td><td>0.018</td></tr>
+  </table></div>
+  <p data-pid="9207c8">Log-budget technique: <b>since the speed a burn adds is the working speed times the log of the mass ratio, a speed budget is paid in factors, not amounts: each further working speed of speed asked divides by e the share of the launch mass left after the burn, so more propellant buys speed only as the log of the new ratio.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·eng7.1.1</span><span class="ph understand">understand</span>Why does adding propellant to a rocket raise its speed less and less, and what happens to the share of the launch mass left after the burn as the speed asked grows?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17eng72">
+  <h2 class="sthead"><span class="stno">17eng72</span>How Thin the Payload Slice Is</h2>
+  <p data-pid="82c589">Sarah plans one stage of 100 t to add 6.9 km/s with u = 3.0 km/s. What is left after the burn is structure plus payload. <a href="r17space2.html">17·space2</a> (17space21) names the stage’s <i>dry share</i> ε, its empty mass over its empty mass plus its propellant, and gives the <i>payload share</i> π, payload over launch mass, as (1/R − ε)/(1 − ε). Sarah takes it as given and reads the budget.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s stage, 100 t, ε = 0.07">
+R = e^{6.9/3.0} = e^{2.3} \approx 10 @@ 17e
+\pi = \tfrac{0.10 - 0.07}{0.93} \approx 0.032 @@ about 3.2 t
+\varepsilon = 0.06:\ \ \pi = \tfrac{0.10 - 0.06}{0.94} \approx 0.043 @@ about 4.3 t
+7.6 \text{ km/s}:\ R \approx 12.6,\ \pi \approx 0.010 @@ about 1.0 t
+\htmlClass{new}{\varepsilon \to 0.06:\ +32\%;\ \ \Delta v + 10\%:\ -69\%} @@ the payload swings
+  </pre>
+  <p data-pid="bd8662">The structure drops from about 6.8 t to 5.7 t and the payload rises by the same tonne, kilogram for kilogram as on the ground in 5·eng14. But the payload is the small difference of two small shares, 1/R less the structure, so that tonne is a third more payload; and a tenth more speed asked takes two thirds of it away. From here on, the <i>payload slice</i> is the payload share read as what is left of the launch mass once propellant and structure are paid.</p>
+  <p data-pid="26d0eb">Thin-slice technique: <b>the payload slice is what the share left after the burn, 1/R, leaves once the structure is paid; because it is a small difference of small shares, a small saving in structure is a large gain in payload and a small rise in the speed asked is a large loss, so a rocket is designed to its payload slice first.</b></p>
+  <!--gfig 17eng72--><div class="gfigs" data-gfig="17eng72" data-story="[[&quot;Sarah’s single stage of 100 t, three ways. Each strip is the launch mass shared by propellant, structure and payload; only its last 20 t are drawn.&quot;, []], [&quot;To add 6.9 km/s with u = 3.0 km/s the mass ratio is e^2.3 ≈ 10, so 90 t is propellant and only 10 t is left after the burn.&quot;, [&quot;teal&quot;, &quot;~propellant 90 t&quot;]], [&quot;With a dry share of 0.07 the structure takes about 6.8 t of that 10 t. The payload slice is what is left: π ≈ 0.032, about 3.2 t.&quot;, [&quot;~structure 6.8 t&quot;, &quot;~payload 3.2 t&quot;]], [&quot;Save structure, ε = 0.06: the structure drops to about 5.7 t and the payload rises by the same tonne, to 4.3 t. That is a third more payload.&quot;, [&quot;~structure saved&quot;, &quot;~payload 4.3 t&quot;]], [&quot;Ask a tenth more speed, 7.6 km/s: the ratio is about 12.6 and the payload falls to 1.0 t, two thirds gone. The slice is a small difference of small shares.&quot;, [&quot;~a tenth more&quot;, &quot;~payload 1.0 t&quot;]]]"><svg class="gfig" viewBox="0 0 420 262" style="width:100%;max-width:440px;display:block;margin:12px auto;background:var(--card);border:1px solid var(--grid);border-radius:6px" role="img" aria-label="three strips, each the last 20 tonnes of a 100 tonne single stage. Teal is propellant, gold structure, ember payload. With dry share 0.07 and 6.9 kilometres a second: propellant 90 tonnes, structure 6.8, payload 3.2. With dry share 0.06: propellant 90, structure 5.7, payload 4.3. With 7.6 kilometres a second: propellant 92.1, structure 6.9, payload only 1.0 tonne."><text x="20.0" y="24.0" text-anchor="start" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">one stage, ε = 0.07, 6.9 km/s</text><text x="400.0" y="24.0" text-anchor="end" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">payload 3.2 t</text><rect x="20.0" y="30.0" width="190.0" height="26.0" rx="1.5" style="fill:var(--teal);fill-opacity:0.5;stroke:var(--card);stroke-width:0.9"/><rect x="210.0" y="30.0" width="128.7" height="26.0" rx="1.5" style="fill:var(--gold);fill-opacity:0.6;stroke:var(--card);stroke-width:0.9"/><rect x="338.7" y="30.0" width="61.3" height="26.0" rx="1.5" style="fill:var(--ember);fill-opacity:0.75;stroke:var(--card);stroke-width:0.9"/><text x="115.0" y="48.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">propellant 90 t</text><text x="274.4" y="48.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">structure 6.8 t</text><text x="20.0" y="94.0" text-anchor="start" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">structure saved: ε = 0.06, 6.9 km/s</text><text x="400.0" y="94.0" text-anchor="end" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">payload 4.3 t</text><rect x="20.0" y="100.0" width="190.0" height="26.0" rx="1.5" style="fill:var(--teal);fill-opacity:0.5;stroke:var(--card);stroke-width:0.9"/><rect x="210.0" y="100.0" width="109.2" height="26.0" rx="1.5" style="fill:var(--gold);fill-opacity:0.6;stroke:var(--card);stroke-width:0.9"/><rect x="319.2" y="100.0" width="80.8" height="26.0" rx="1.5" style="fill:var(--ember);fill-opacity:0.75;stroke:var(--card);stroke-width:0.9"/><text x="115.0" y="118.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">propellant 90 t</text><text x="264.6" y="118.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">structure 5.7 t</text><text x="20.0" y="164.0" text-anchor="start" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">a tenth more speed: 7.6 km/s</text><text x="400.0" y="164.0" text-anchor="end" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">payload 1.0 t</text><rect x="20.0" y="170.0" width="229.1" height="26.0" rx="1.5" style="fill:var(--teal);fill-opacity:0.5;stroke:var(--card);stroke-width:0.9"/><rect x="249.1" y="170.0" width="131.7" height="26.0" rx="1.5" style="fill:var(--gold);fill-opacity:0.6;stroke:var(--card);stroke-width:0.9"/><rect x="380.8" y="170.0" width="19.2" height="26.0" rx="1.5" style="fill:var(--ember);fill-opacity:0.75;stroke:var(--card);stroke-width:0.9"/><text x="134.6" y="188.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">propellant 92.1 t</text><text x="315.0" y="188.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">structure 6.9 t</text><line x1="20" x2="400" y1="212" y2="212" style="stroke:var(--ink);stroke-width:1"/><line x1="20.0" x2="20.0" y1="212" y2="216" style="stroke:var(--ink);stroke-width:1"/><text x="20.0" y="228.0" text-anchor="start" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">80 t</text><line x1="115.0" x2="115.0" y1="212" y2="216" style="stroke:var(--ink);stroke-width:1"/><text x="115.0" y="228.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">85 t</text><line x1="210.0" x2="210.0" y1="212" y2="216" style="stroke:var(--ink);stroke-width:1"/><text x="210.0" y="228.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">90 t</text><line x1="305.0" x2="305.0" y1="212" y2="216" style="stroke:var(--ink);stroke-width:1"/><text x="305.0" y="228.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">95 t</text><line x1="400.0" x2="400.0" y1="212" y2="216" style="stroke:var(--ink);stroke-width:1"/><text x="400.0" y="228.0" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">100 t</text><text x="210.0" y="254" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">the last 20 t of each 100 t launch mass; propellant fills the rest</text></svg></div><!--/gfig 17eng72-->
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·eng7.2.1</span><span class="ph understand">understand</span>Why does a small change in structure or in the speed asked make a large change in a rocket’s payload?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17eng73">
+  <h2 class="sthead"><span class="stno">17eng73</span>Stages Multiply Their Mass Ratios</h2>
+  <p data-pid="24b916">Once its tanks are empty, a stage is structure carried for nothing. Joy splits Sarah’s 6.9 km/s between two stages, each with the same u and dry share, and drops the first when it is empty, so the second starts light. Each stage’s payload is the whole loaded stage above it (17space24). The speeds add, and by 17c the log of a product is the sum of the logs, so the mass ratios multiply.</p>
+  <pre class="lines" data-k="ember" data-label="this page: equal stages, u = 3.0 km/s, ε = 0.07">
+u \ln r_1 + u \ln r_2 = u \ln (r_1 r_2) @@ 17c
+r_1 r_2 = 10:\ \ r = \sqrt{10} \approx 3.16 @@ each stage
+\pi_1 = \pi_2 = \tfrac{0.316 - 0.07}{0.93} \approx 0.265 @@ 
+\pi = \pi_1 \pi_2 \approx 0.070 @@ two stages: 7.0 t
+\text{three: } \big(\tfrac{0.464 - 0.07}{0.93}\big)^3 \approx 0.076 @@ 7.6 t
+\htmlClass{new}{3.2 \to 7.0 \to 7.6 \text{ t}} @@ one, two, three stages
+  </pre>
+  <p data-pid="2b2efe">One stage must reach the whole ratio of 10 by itself, while its own structure stops it at 1/ε, about 14, so it is close to its ceiling and its slice is thin. Two stages each need only the square root of 10, far from any ceiling, and the payload more than doubles. A third stage adds less, and brings one more engine and one more separation; 17space24 finds the best split of speed. A row of stages whose ratios multiply is the stage move of <a href="r04eng8.html">4·eng8</a>.</p>
+  <p data-pid="8ee702">Staging technique: <b>drop each stage when its tanks are empty, so no later burn carries its structure; the stages’ speeds add, so their mass ratios multiply, ln of a product being the sum of the lns, and each stage need reach only its own factor, far from its ceiling of one over its dry share; the payload share of the whole is the product of the stages’ payload shares, and each added stage gains less than the last.</b></p>
+  <!--gwid 17eng73--><section class="pic gwid">
+    <div class="eyebrow">The picture · choose the speed, the dry share and the stages</div>
+    <div class="panels">
+    <div class="panel"><canvas id="a31rv"></canvas><div class="kn"><span class="m">speed km/s</span><input type="range" id="a31rs" min="3" max="10" step="0.1" value="6.9"><output id="a31rso"></output></div><div class="kn"><span class="m">dry share ε</span><input type="range" id="a31re" min="0.04" max="0.12" step="0.01" value="0.07"><output id="a31reo"></output></div><div class="kn"><span class="m">stages</span><input type="range" id="a31rn" min="1" max="4" step="1" value="2"><output id="a31rno"></output></div><div class="cap">Left: the 100 t launch mass, stage 1 at the bottom. Teal: each stage’s propellant. Gold: each stage’s structure, dropped when its tanks are empty. Ember: the payload. The ratio is worked exactly, e^(speed ÷ u), so one stage at 6.9 km/s shows 3.3 t where the page rounds the ratio to 10 and gets 3.2 t. Right: the payload in tonnes with 1, 2, 3 and 4 equal stages, the chosen one outlined. Working speed u = 3.0 km/s, as on the page.</div><div class="verdict" id="a31rd"></div></div>
+  </div>
+  </section><!--/gwid 17eng73-->
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·eng7.3.1</span><span class="ph understand">understand</span>Why do the mass ratios of a rocket’s stages multiply, and why does that let each stage stay far from the ceiling its structure sets?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17eng74">
+  <h2 class="sthead"><span class="stno">17eng74</span>Spend the Budget: Rideshares and a Sealed Reserve</h2>
+  <p data-pid="21ba37">Claire runs Joy’s launcher, which can put 7.0 t into its orbit; her main satellite is 5.8 t. The rest is paid for whether it flies or not. A patent of 1992, <i>Process of launching a capsule into space and corresponding launching means</i>, let a small payload that could not pay for a launch of its own ride on a larger one and drop off at an earlier stage, where it needs less speed. Each rider also needs an adapter to hold it, and that comes out of the same budget.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s launch, 7.0 t">
+5.8 + 3 \times (0.3 + 0.1) = 7.0 @@ main, three riders with adapters
+\htmlClass{new}{7.0 - 7.0 = 0 \text{ t unused}} @@ the whole budget flies
+  </pre>
+  <p data-pid="d8c7cd">A budget must also keep its last job safe. Evita’s satellite uses its propellant for years of small corrections, and at the end of its life it must move out of the way. A patent of 1991, <i>Apparatus for storing propellant in a satellite</i>, set the last job’s propellant in a separate store that opens only when the main one runs dry, so everyday use can never starve it. The reserve is sized by the rocket equation, run for a small speed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s last move, u = 2.2 km/s">
+\text{burned} = m(1 - e^{-\Delta v/u}) @@ m the mass at the start
+1500 \times (1 - e^{-12/2200}) \approx 8.2 \text{ kg} @@ 12 m/s, 1,500 kg
+\htmlClass{new}{\text{sealed: } 10 \text{ kg}} @@ with a margin
+  </pre>
+  <p data-pid="185802">Spend-the-budget technique: <b>once the stages are sized, the payload slice is one fixed total: fill its spare room with riders, counting their adapters against it, and seal off the share a last job needs in a store everyday use cannot reach, sized by the rocket equation with a margin, so the total is designed and enforced rather than left to whoever draws first.</b> Where it climbs: how much room there is in orbit for all these riders is rung 21’s 21·space, and how a spacecraft turns without spending propellant is 21·space4.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·eng7.4.1</span><span class="ph understand">understand</span>Why is a rocket’s spare payload room worth filling, and why is a last job’s propellant kept in a store that everyday use cannot reach?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17eng75">
+  <h2 class="sthead"><span class="stno">17eng75</span>Moves to Watch Out For</h2>
+  <p data-pid="6380ab">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{twice the propellant, twice the speed}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the speed grows with the log of the mass ratio, and the tanks weigh too (17eng71)
+\text{structure is a small share, so leave it}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the payload is a smaller share still; a little structure saved is much payload gained (17eng72)
+\text{ask a little more speed, lose a little payload}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a small rise in speed asked takes a large part of a thin slice (17eng72)
+\text{add the stages’ mass ratios}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the speeds add, so the mass ratios multiply (17eng73)
+\text{more stages, always worth it}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; each added stage gains less and brings another engine and separation (17eng73)
+\text{draw the last job’s share first}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the reserve opens only when the main store runs dry (17eng74)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·eng7.5.1</span><span class="ph understand">understand</span>Which move above treats the mass ratios of stages as amounts that add, and what do they do instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·eng7.6.1</span><span class="tagq">do</span>Pick a working speed and a dry share of your own, and find the payload share of one stage for a speed of your choosing; then ask for a tenth more speed and see how much of the payload is left.</div>
+  <div class="chq"><span class="chid">17·eng7.6.2</span><span class="tagq">make</span>Make a launcher of your own with one, two and three equal stages for the same speed, find the payload share of each, and say where the gain from one more stage becomes too small to pay for its engine and separation.</div>
+  <div class="chq"><span class="chid">17·eng7.6.3</span><span class="tagq">converse</span>Stages whose mass ratios multiply let a rocket reach speeds one stage cannot. Decide whether any speed at all can be reached with enough stages, once each stage’s own structure is counted, and give a reason.</div>
+  <div class="chq"><span class="chid">17·eng7.6.4</span><span class="tagq">edge</span>Say what happens to the payload slice of a single stage as the speed asked climbs toward the working speed times the log of one over its dry share.</div>
+  <div class="chq"><span class="chid">17·eng7.6.5</span><span class="tagq">open</span>A launch with spare room can carry small riders, but each needs an adapter and a place to be let go. Say how you would decide which riders to take when there are more than the spare room holds.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17eng6.html">← 17·eng6 · how do ph and rate windows set a process?</a><a href="r17concl.html">17·∎ · conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="37d680">The relation of speed to the log of the mass ratio is the <b>rocket equation</b> or <b>Tsiolkovsky rocket equation</b>, the working speed the <b>effective exhaust velocity</b>, and full over empty the <b>mass ratio</b>. The dry share is the <b>structural coefficient</b>, the payload share the <b>payload fraction</b>, and the speed a mission asks its <b>delta-v budget</b>. A rocket that drops its empty stages is a <b>multistage rocket</b>, stacked stages being <b>serial</b> or <b>tandem staging</b>. A small payload riding a larger launch is a <b>secondary payload</b>, a <b>piggyback</b> payload or a <b>rideshare</b>, held by a <b>payload adapter</b>. Propellant kept for a satellite’s last move is its <b>end-of-life reserve</b>, and the move takes it to a <b>disposal orbit</b> or, high above the equator, a <b>graveyard orbit</b>; the small corrections of its working life are <b>station-keeping</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="2fa988">Konstantin Tsiolkovsky published the rocket equation in 1903. William Moore wrote a form of it earlier, in 1810 and 1813 (not yet revisited). The patent cases come from a sweep of United States patents granted from 1790 to 1993, read by grant year from the patent office’s own <i>Official Gazette</i>; the inventors are not named in the sweep. <i>Apparatus for storing propellant in a satellite</i> (1991); <i>Process of launching a capsule into space and corresponding launching means</i> (1992) (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<!--gwjs 17eng73--><script>
+(function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
+const bx=(P,x0,x1,y0,y1,c,op)=>{ P.ctx.globalAlpha=op; P.poly([[x0,y0],[x1,y0],[x1,y1],[x0,y1]],null,c); P.ctx.globalAlpha=1; };
+const u=3.0;
+const share=(v,e,n)=>{ const r=Math.exp(v/(n*u)), pi=(1/r-e)/(1-e); return {r,pi:pi>0?pi:0,ok:pi>0}; };
+const P=plane($('a31rv'),{x:[0,10],y:[-10,112],grid:0,labels:false,aspect:0.72,draw:P=>{ const v=+$('a31rs').value, e=+$('a31re').value, n=+$('a31rn').value;
+  [25,50,75,100].forEach(y=>{ P.line(0.5,y,4.3,y,'--grid',0.7); P.text(String(y),0.45,y-1.5,'--muted','right',10); });
+  const S=share(v,e,n); let M=100, y=0;
+  for(let i=1;i<=n;i++){ const pr=M*(1-1/S.r), st=Math.min(M-pr,e/(1-e)*pr), op=i%2?0.6:0.38;
+    bx(P,0.7,4.1,y,y+pr,'--teal',op); if(pr>6) P.text('stage '+i+' propellant '+f(pr,1),2.4,y+pr/2-1.5,'--ink','center',11); y+=pr;
+    bx(P,0.7,4.1,y,y+st,'--gold',op+0.1); if(st>4) P.text('structure '+f(st,1),2.4,y+st/2-1.5,'--ink','center',11); y+=st; M=M-pr-st; if(M<=0){ M=0; break; } }
+  if(M>0){ bx(P,0.7,4.1,y,100,'--ember',0.8); P.text('payload '+f(M,1)+' t',2.4,101.5,'--ink','center',12); }
+  else P.text('no payload',2.4,102,'--ember','center',12);
+  P.text('100 t at launch',2.4,-7,'--muted','center',11);
+  const pays=[1,2,3,4].map(k=>{ const s=share(v,e,k); return s.ok?100*Math.pow(s.pi,k):0; }), top=Math.max(4,...pays)*1.25;
+  P.text('payload t, by stages',7.6,106,'--muted','center',11);
+  pays.forEach((q,k)=>{ const x=5.3+k*1.15, h=q/top*92; bx(P,x,x+0.85,0,h,'--ember',k+1===n?0.85:0.4);
+    if(k+1===n) P.poly([[x,0],[x+0.85,0],[x+0.85,h],[x,h]],'--ink',null,1.4);
+    P.text(f(q,1),x+0.425,h+2,'--ink','center',11); P.text(String(k+1),x+0.425,-7,'--muted','center',11); });
+  $('a31rso').textContent=f(v,1); $('a31reo').textContent=f(e,2); $('a31rno').textContent=String(n);
+  const cap=1/e;
+  $('a31rd').textContent=(n===1?'One stage needs the whole ratio e^('+f(v,1)+' ÷ 3.0) ≈ '+f(S.r,1):n+' stages each need e^('+f(v,1)+' ÷ '+f(n*u,1)+') ≈ '+f(S.r,2))+
+    ', against a ceiling of 1 ÷ '+f(e,2)+' ≈ '+f(cap,1)+'. '+(S.ok?'Payload '+f(100*Math.pow(S.pi,n),1)+' t of the 100 t'+(n>1?', against '+f(pays[n-2],1)+' t with one stage fewer.':'.'):'Past the ceiling: the structure eats the whole share left, so no payload fits.'); }});
+['a31rs','a31re','a31rn'].forEach(id=>$(id).oninput=()=>P.redraw()); P.redraw();
+})();
+</script><!--/gwjs 17eng73-->
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

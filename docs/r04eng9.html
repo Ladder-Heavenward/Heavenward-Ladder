@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4·eng9 · How Can One Cord Allow Only k of n?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r04eng8.html">← 4·eng8 why do the work in stages?</a><a href="r04concl.html">next: 4·∎ counting is an object, so induction works →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">4·eng9 · engineering</span></div>
+  <h1>How Can One Cord Allow Only k of n?</h1>
+  <p data-pid="c5f2dc">How can one cord allow only k of n? A voting machine lets a voter press any three of seven keys and no more; a street of houses shares a few long lines to the exchange; a prepaid telephone stops when its units run out. For more than a hundred years inventors met these with one move: let every choice or user draw on one fixed shared total, so that the total, not each part, sets the limit. Then at most k of n can act at once, and the limit holds by construction, not by checking. This page teaches the move once, with real machines from the patent office’s records, and reads them with 4k13’s choosing, 4k6’s stages, 4h5’s at most and 4f10’s taking away.</p>
+  <p class="gesture" data-pid="cca65e">Ask what the limit is: how many may act at once, and out of how many. Then look for one fixed total that every choice draws on, so that the total is the limit. Ask whether the choices fall in groups with limits of their own, and whether a share comes back when its user is done.</p>
+</header>
+
+<section class="class step" data-step="4eng91">
+  <h2 class="sthead"><span class="stno">4eng91</span>One Cord for Many Keys</h2>
+  <p data-pid="9c4850">Joy’s club picks a committee of three from seven names on a voting machine built like one patented in 1895. Each name has a key. Behind the keys runs one cord with a little slack in it, and pressing a key pulls a loop of the cord aside, using up a share of the slack. The slack is enough for three loops. Once three keys are down the cord is tight, and no fourth key can move however hard it is pushed. Which three is free.</p>
+  <p data-pid="925496">From here on, a <i>shared budget</i> is one fixed total that many parts draw on, so that the total, not each part, sets the limit. Here the budget is the cord’s slack, and each key down takes one share of it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: seven keys, slack for three">
+1 + 1 + 1 = 3 \text{ shares} @@ the cord is tight
+\text{a fourth key}:\ 3 + 1 \gt 3 @@ no room left (4h9)
+\htmlClass{new}{\tbinom{7}{3} = 35 \text{ full choices}} @@ choosing (4k13)
+1 + 7 + 21 + 35 = 64 @@ at most three, by piles (4k5)
+2^7 = 128 \text{ sets of keys} @@ the rest are blocked (4k10)
+  </pre>
+  <p data-pid="b4567a">Nothing counts the presses and nothing checks them: the slack is the count. A check can be skipped or wrong, but a cord cannot give more than its slack. The budget need not be a cord. A multi relay selection control circuit power limiter of 1988 fed two relays from one supply strong enough to pull in one but not both, so the two could never be on together: a budget of one share.</p>
+  <p data-pid="193823">Shared-budget technique: <b>allow at most k of n choices by sharing one fixed slack budget: let every choice draw its share from one total that holds k shares; once k are taken nothing is left for another, so the limit holds by construction, with no count or check, and any k of the n may be the ones taken.</b></p>
+  <!--gfig 4eng91--><div class="gfigs" data-gfig="4eng91" data-story="[[&quot;Each bar counts the sets of keys with that many down, on Joy’s machine of seven keys.&quot;, []], [&quot;With none, one, two or three down there are 1, 7, 21 and 35 sets. The cord’s slack holds three shares, so all of these can be pressed.&quot;, [&quot;teal&quot;, &quot;~64 allowed&quot;]], [&quot;1 + 7 + 21 + 35 = 64 sets are allowed. The 35 full choices of three are the tallest teal bar.&quot;, [&quot;~35&quot;]], [&quot;Every set with four or more keys down needs more slack than the cord has: 35 + 21 + 7 + 1 = 64 sets are blocked.&quot;, [&quot;ember&quot;, &quot;~64 blocked&quot;]], [&quot;64 allowed and 64 blocked make 2⁷ = 128. Nothing counts the presses: the slack is the count.&quot;, [&quot;~128 sets&quot;]]]"><svg class="gfig" viewBox="0 0 400 230" style="width:100%;max-width:440px;display:block;margin:12px auto;background:var(--card);border:1px solid var(--grid);border-radius:6px" role="img" aria-label="a bar for each number of keys down on Joy’s seven-key voting machine: 1 set with none down, 7 with one, 21 with two, 35 with three, all teal and allowed, 1 + 7 + 21 + 35 = 64; then 35 sets with four down, 21 with five, 7 with six and 1 with seven, all ember and blocked by the cord, 64 more, of 128 sets in all"><line x1="36" x2="386" y1="186.0" y2="186.0" style="stroke:var(--ink);stroke-width:1"/><line x1="57.9" x2="57.9" y1="186.0" y2="190.0" style="stroke:var(--ink);stroke-width:1"/><text x="57.9" y="201.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">0</text><line x1="101.6" x2="101.6" y1="186.0" y2="190.0" style="stroke:var(--ink);stroke-width:1"/><text x="101.6" y="201.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">1</text><line x1="145.4" x2="145.4" y1="186.0" y2="190.0" style="stroke:var(--ink);stroke-width:1"/><text x="145.4" y="201.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">2</text><line x1="189.1" x2="189.1" y1="186.0" y2="190.0" style="stroke:var(--ink);stroke-width:1"/><text x="189.1" y="201.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">3</text><line x1="232.9" x2="232.9" y1="186.0" y2="190.0" style="stroke:var(--ink);stroke-width:1"/><text x="232.9" y="201.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">4</text><line x1="276.6" x2="276.6" y1="186.0" y2="190.0" style="stroke:var(--ink);stroke-width:1"/><text x="276.6" y="201.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">5</text><line x1="320.4" x2="320.4" y1="186.0" y2="190.0" style="stroke:var(--ink);stroke-width:1"/><text x="320.4" y="201.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">6</text><line x1="364.1" x2="364.1" y1="186.0" y2="190.0" style="stroke:var(--ink);stroke-width:1"/><text x="364.1" y="201.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">7</text><line x1="36" x2="386" y1="150.6" y2="150.6" style="stroke:var(--grid);stroke-width:.7"/><text x="32" y="154.6" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">10</text><line x1="36" x2="386" y1="115.2" y2="115.2" style="stroke:var(--grid);stroke-width:.7"/><text x="32" y="119.2" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">20</text><line x1="36" x2="386" y1="79.8" y2="79.8" style="stroke:var(--grid);stroke-width:.7"/><text x="32" y="83.8" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">30</text><line x1="36" x2="386" y1="44.3" y2="44.3" style="stroke:var(--grid);stroke-width:.7"/><text x="32" y="48.3" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">40</text><rect x="44.8" y="182.5" width="26.2" height="3.5" style="fill:var(--teal);fill-opacity:0.5;stroke:var(--teal);stroke-width:1"/><text x="57.9" y="177.1" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">1</text><rect x="88.5" y="161.2" width="26.2" height="24.8" style="fill:var(--teal);fill-opacity:0.5;stroke:var(--teal);stroke-width:1"/><text x="101.6" y="155.9" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">7</text><rect x="132.2" y="111.6" width="26.2" height="74.4" style="fill:var(--teal);fill-opacity:0.5;stroke:var(--teal);stroke-width:1"/><text x="145.4" y="106.3" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">21</text><rect x="176.0" y="62.0" width="26.2" height="124.0" style="fill:var(--teal);fill-opacity:0.5;stroke:var(--teal);stroke-width:1"/><text x="189.1" y="56.7" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">35</text><rect x="219.8" y="62.0" width="26.2" height="124.0" style="fill:var(--ember);fill-opacity:0.5;stroke:var(--ember);stroke-width:1"/><text x="232.9" y="56.7" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">35</text><rect x="263.5" y="111.6" width="26.2" height="74.4" style="fill:var(--ember);fill-opacity:0.5;stroke:var(--ember);stroke-width:1"/><text x="276.6" y="106.3" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">21</text><rect x="307.2" y="161.2" width="26.2" height="24.8" style="fill:var(--ember);fill-opacity:0.5;stroke:var(--ember);stroke-width:1"/><text x="320.4" y="155.9" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">7</text><rect x="351.0" y="182.5" width="26.2" height="3.5" style="fill:var(--ember);fill-opacity:0.5;stroke:var(--ember);stroke-width:1"/><text x="364.1" y="177.1" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">1</text><text x="38.2" y="26.6" text-anchor="start" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--teal)">at most 3 down:</text><text x="38.2" y="42.6" text-anchor="start" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--teal)">64 allowed</text><text x="383.8" y="26.6" text-anchor="end" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ember)">4 or more down:</text><text x="383.8" y="42.6" text-anchor="end" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ember)">64 blocked</text><text x="200.0" y="222" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">keys down at once, of 7; 2⁷ = 128 sets of keys in all</text></svg></div><!--/gfig 4eng91-->
+  <!--gwid 4eng91--><section class="pic gwid">
+    <div class="eyebrow">The picture · press keys against one cord</div>
+    <div class="panels">
+    <div class="panel"><div class="chips" id="a30kc"></div><canvas id="a30kv"></canvas><div class="kn"><span class="m">slack, shares</span><input type="range" id="a30kk" min="1" max="7" step="1" value="3"><output id="a30kko"></output></div><div class="cap">Tap a key to press it or let it go. Top: Joy’s seven keys, teal when down. Below: the cord’s slack, one box for each share; a teal box is taken by a key, a gold box is still free. Ember: a key that will not move.</div><div class="verdict" id="a30kd"></div></div>
+  </div>
+  </section><!--/gwid 4eng91-->
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng9.1.1</span><span class="ph understand">understand</span>Why does a shared budget of a fixed number of shares allow any choice up to that number but never one more, and why does it need no count or check?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4eng92">
+  <h2 class="sthead"><span class="stno">4eng92</span>A Budget for Each Group</h2>
+  <p data-pid="56937b">Jean’s club fills two posts at once: one chair from four names, and three helpers from six. One cord across all ten keys would let a voter press four helpers and no chair. A voting machine of 1942 gave each of two ranks of choices its own play, which every choice in that rank used up. A voting machine of 1951 tied the pointers of each office together by straps, so the frame of each group allowed only that group’s number.</p>
+  <p data-pid="177ffc">From here on, a <i>group budget</i> is a shared budget kept for one group of choices alone. Group budgets do not mix: slack left in one group cannot be spent in another.</p>
+  <pre class="lines" data-k="ember" data-label="this page: chair 1 of 4, helpers 3 of 6">
+\tbinom{4}{1} = 4 @@ ways to pick the chair
+\tbinom{6}{3} = 20 @@ ways to pick the helpers
+\htmlClass{new}{4 \cdot 20 = 80 \text{ full ballots}} @@ stages multiply (4k6)
+\text{one cord}:\ \tbinom{10}{4} = 210 @@ a looser rule
+  </pre>
+  <p data-pid="015800">The one cord allows 210 sets where the posts allow only 80: the other 130 give some post too many and another too few. The limits hold by the frame’s shape, group by group, and nobody checks the ballot afterwards.</p>
+  <p data-pid="dfec49">Group-budget technique: <b>when choices fall in groups that each have their own limit, give each group its own shared budget; the limits then hold group by group, the full choices are counted by multiplying the groups’ counts, and one budget over all the groups would allow choices that the groups’ limits forbid.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng9.2.1</span><span class="ph understand">understand</span>Why give each group of choices its own budget instead of one budget over all of them, and how are the full choices then counted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4eng93">
+  <h2 class="sthead"><span class="stno">4eng93</span>Many Users, Few Lines</h2>
+  <p data-pid="d83dd8">Terry’s street has ten houses, each with its own telephone, but people seldom call, and seldom at once. An electronic concentrator of 1960, and a telephone system with grouped subscriber lines and start relays of 1961, ran many such lines into a switch near the houses and sent only a few shared paths the long way to the exchange. From here on, a <i>trunk</i> is one of those few shared paths. With three trunks, any three houses can talk at once; a fourth caller finds every trunk busy.</p>
+  <pre class="lines" data-k="ember" data-label="this page: ten lines, three trunks">
+10 \text{ long wires} \to 3 \text{ trunks} @@ the long way
+\tbinom{10}{3} = 120 @@ sets of three talking
+\htmlClass{new}{\text{a fourth call}:\ 3 + 1 \gt 3} @@ busy (4h9)
+  </pre>
+  <p data-pid="f8a37b">The count of free trunks is kept in the trunks themselves. A test and signal circuit and appliance of 1893 marked a line electrically while it was in use, so any place could test it before taking it, with no central list. A telephone line finder circuit of 1954 marked idle lines and picked only those, and conversation timing of 1953 freed a scarce path held too long, so the share came back to the budget.</p>
+  <p data-pid="b118c5">This is not taking turns. <a href="r04eng3.html">4·eng3</a> gives one scarce thing to users one at a time, in an order: it decides who is next. A shared budget orders nobody; it caps how many hold a share at once, and any of them may hold it. The two often work together, the budget saying how many and a turn rule saying who, as in a call distributing service desk of 1954 that gave each call to the next free desk of a fixed pool.</p>
+  <p data-pid="34564f">Trunk technique: <b>when many users each need a share only now and then, give them a few shared paths instead of one each; the paths are a budget, each path marks itself taken or free, at most as many users as paths are served at once, and any of them may be the ones served.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng9.3.1</span><span class="ph understand">understand</span>How is sharing a few paths among many users different from letting users take turns, and where is the count of free paths kept?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4eng94">
+  <h2 class="sthead"><span class="stno">4eng94</span>An Allowance Counted Down, and Where It Climbs</h2>
+  <p data-pid="aad2a9">Evita’s holiday flat has a telephone on a prepaid allowance, like a telephone-exchange system patented in 1913: each call is counted against a stored number of units, a signal warns near the end, and at zero the line is cut off. From here on, an <i>allowance</i> is a budget given to one user and counted down as it is spent. Unlike a trunk, a spent unit does not come back when the call ends.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 20 units, warn at 3 or fewer">
+20 - 6 = 14 @@ taking away (4f10)
+14 - 5 = 9 @@ 
+9 - 7 = 2 @@ warned: 2 is at most 3 (4h5)
+\htmlClass{new}{2 - 2 = 0} @@ cut off
+  </pre>
+  <p data-pid="f11ec3">Shared space is shared the same way. A file management system for a computer of 1993 gave each user a written allowance of the shared file space, checked whenever the user asked for more, so the greedy could not crowd out the rest. Arbitration based on the availability of resource, also of 1993, granted a request only when enough buffer space was free for it to finish, so no granted request stalled.</p>
+  <p data-pid="63b835">Allowance technique: <b>where a budget is spent and not given back, count each use against a stored allowance, warn near the end and stop at zero; where users share one space, give each an allowance of it, and grant a request only when what is left covers it.</b> Where the warning sounds is a threshold, the move of <a href="r01eng.html">1·eng</a>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: where shared budgets climb">
+\text{one supply, many loads} @@ 5·eng13
+\text{chance that every trunk is busy} @@ rung 30
+\htmlClass{new}{\text{data cut to fit a fixed space}} @@ rung 39
+  </pre>
+  <p data-pid="ef3d9f">How few trunks a street needs, so that a caller seldom finds all busy, is a question of chance, and rung 30 carries it beside 30·eng4’s odds. Loads that share one supply draw shares of different sizes, the move of 5·eng13; data chopped and rearranged to fit a fixed space is 39·eng4. 39·comp14 keeps a cache inside its fixed size, 43·comp3 lets many transmitters share one channel, and 46·comp7 keeps packets moving through shared switches.</p>
+  <!--gfig 4eng94--><div class="gfigs" data-gfig="4eng94" data-story="[[&quot;Each column is Evita’s allowance of 20 units. Teal is what is left; the pale part is spent and does not come back.&quot;, []], [&quot;A call of 6 leaves 20 − 6 = 14. A call of 5 leaves 14 − 5 = 9.&quot;, [&quot;~14 left&quot;, &quot;~9 left&quot;]], [&quot;A call of 7 leaves 9 − 7 = 2. 2 is at most 3, so the warning sounds.&quot;, [&quot;gold&quot;, &quot;~2: warned&quot;]], [&quot;A last call of 2 leaves 2 − 2 = 0, and the line is cut off.&quot;, [&quot;ember&quot;, &quot;~0: cut off&quot;]], [&quot;Unlike a trunk, a spent unit does not come back when the call ends: the allowance only counts down.&quot;, [&quot;~start&quot;]]]"><svg class="gfig" viewBox="0 0 400 230" style="width:100%;max-width:440px;display:block;margin:12px auto;background:var(--card);border:1px solid var(--grid);border-radius:6px" role="img" aria-label="Evita’s prepaid allowance of 20 units counted down call by call: 20 at the start, 14 after a call of 6, 9 after a call of 5, 2 after a call of 7, which is under the gold warning line at 3 so the warning sounds, and 0 after a call of 2, when the line is cut off. The pale part of each column is the units spent, which do not come back"><line x1="36" x2="386" y1="186.0" y2="186.0" style="stroke:var(--ink);stroke-width:1"/><line x1="71.0" x2="71.0" y1="186.0" y2="190.0" style="stroke:var(--ink);stroke-width:1"/><text x="71.0" y="201.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">start</text><line x1="141.0" x2="141.0" y1="186.0" y2="190.0" style="stroke:var(--ink);stroke-width:1"/><text x="141.0" y="201.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">call 1: 6</text><line x1="211.0" x2="211.0" y1="186.0" y2="190.0" style="stroke:var(--ink);stroke-width:1"/><text x="211.0" y="201.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">call 2: 5</text><line x1="281.0" x2="281.0" y1="186.0" y2="190.0" style="stroke:var(--ink);stroke-width:1"/><text x="281.0" y="201.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">call 3: 7</text><line x1="351.0" x2="351.0" y1="186.0" y2="190.0" style="stroke:var(--ink);stroke-width:1"/><text x="351.0" y="201.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">call 4: 2</text><line x1="36" x2="386" y1="148.6" y2="148.6" style="stroke:var(--grid);stroke-width:.7"/><text x="32" y="152.6" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">5</text><line x1="36" x2="386" y1="111.2" y2="111.2" style="stroke:var(--grid);stroke-width:.7"/><text x="32" y="115.2" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">10</text><line x1="36" x2="386" y1="73.8" y2="73.8" style="stroke:var(--grid);stroke-width:.7"/><text x="32" y="77.8" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">15</text><line x1="36" x2="386" y1="36.4" y2="36.4" style="stroke:var(--grid);stroke-width:.7"/><text x="32" y="40.4" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">20</text><rect x="51.4" y="36.4" width="39.2" height="0.0" style="fill:var(--muted);fill-opacity:0.12;stroke:var(--muted);stroke-width:1"/><rect x="51.4" y="36.4" width="39.2" height="149.6" style="fill:var(--teal);fill-opacity:0.55;stroke:var(--teal);stroke-width:1"/><rect x="121.4" y="36.4" width="39.2" height="44.9" style="fill:var(--muted);fill-opacity:0.12;stroke:var(--muted);stroke-width:1"/><rect x="121.4" y="81.3" width="39.2" height="104.7" style="fill:var(--teal);fill-opacity:0.55;stroke:var(--teal);stroke-width:1"/><rect x="191.4" y="36.4" width="39.2" height="82.3" style="fill:var(--muted);fill-opacity:0.12;stroke:var(--muted);stroke-width:1"/><rect x="191.4" y="118.7" width="39.2" height="67.3" style="fill:var(--teal);fill-opacity:0.55;stroke:var(--teal);stroke-width:1"/><rect x="261.4" y="36.4" width="39.2" height="134.6" style="fill:var(--muted);fill-opacity:0.12;stroke:var(--muted);stroke-width:1"/><rect x="261.4" y="171.0" width="39.2" height="15.0" style="fill:var(--ember);fill-opacity:0.55;stroke:var(--ember);stroke-width:1"/><rect x="331.4" y="36.4" width="39.2" height="149.6" style="fill:var(--muted);fill-opacity:0.12;stroke:var(--muted);stroke-width:1"/><line x1="36.0" y1="163.6" x2="386.0" y2="163.6" style="stroke:var(--gold);stroke-width:2;stroke-dasharray:5 3"/><text x="71.0" y="28.2" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">20 left</text><text x="141.0" y="73.1" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">14 left</text><text x="211.0" y="110.5" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">9 left</text><text x="281.0" y="155.3" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ember)">2: warned</text><text x="351.0" y="155.3" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ember)">0: cut off</text><text x="200.0" y="222" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">units left of 20; pale: spent; gold: warn at 3 or fewer</text></svg></div><!--/gfig 4eng94-->
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng9.4.1</span><span class="ph understand">understand</span>How does an allowance spent over time differ from a budget held at once, and when should a request be granted from what is left?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4eng95">
+  <h2 class="sthead"><span class="stno">4eng95</span>Moves to Watch Out For</h2>
+  <p data-pid="3d5238">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{count the presses, then block}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but a check can fail; a budget of k shares blocks the extra choice by construction (4eng91)
+\text{one cord over every post}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it lets one group spend another’s slack; give each group its own budget (4eng92)
+\text{a long wire for every house}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but lines seldom used can share a few trunks (4eng93)
+\text{a budget is a turn rule}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a budget caps how many at once and orders nobody; a turn rule says who is next (4eng93)
+\text{grant first, look for space after}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a granted request may stall; grant only what the space left covers (4eng94)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng9.5.1</span><span class="ph understand">understand</span>Which move above lets one user or group take what the limit meant for another, and what in the design stops it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">4·eng9.6.1</span><span class="tagq">do</span>Find a device in your home or street that lets at most a few of many users act at once, and say what its shared budget is and where the count of what is left is kept.</div>
+  <div class="chq"><span class="chid">4·eng9.6.2</span><span class="tagq">make</span>Make up a set of choices in groups, each group with its own limit, and count every allowed full choice with the choosing table.</div>
+  <div class="chq"><span class="chid">4·eng9.6.3</span><span class="tagq">converse</span>A design never lets more than a fixed number act at once. Decide whether it must contain a shared budget, and give a reason.</div>
+  <div class="chq"><span class="chid">4·eng9.6.4</span><span class="tagq">edge</span>Say what a shared budget becomes when it holds exactly one share, and when it holds as many shares as there are users.</div>
+  <div class="chq"><span class="chid">4·eng9.6.5</span><span class="tagq">open</span>Choose a shared thing in your own day, a car park, a bookshelf or a phone’s memory, and say whether a shared budget, turns or both would serve it best.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r04eng8.html">← 4·eng8 · why do the work in stages?</a><a href="r04concl.html">4·∎ · counting is an object, so induction works →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="e73a3d">A shared budget that lets at most k users act at once is, in computing, a <b>counting semaphore</b>, and one share alone is a <b>binary semaphore</b> or <b>mutual exclusion</b>; a limit of at most k of n is a <b>k-out-of-n</b> limit, and the number of ways to choose k of n is the <b>binomial coefficient</b>. A voting machine of keys and a frame is a <b>mechanical voting machine</b> or <b>lever voting machine</b>. Few shared paths for many lines are <b>trunks</b>, gathered by a <b>line concentrator</b>, and the practice is <b>trunking</b>; a caller who finds every trunk taken meets <b>blocking</b>, and sizing trunks for it is <b>teletraffic engineering</b>, its load counted in <b>erlangs</b>. Marking a line taken is a <b>busy test</b>; a switch that picks a free line is a <b>line finder</b>; freeing a path held too long is a <b>timeout</b>; a desk allotter is an <b>automatic call distributor</b>. A budget paid in advance and counted down is <b>prepaid</b> service; a written allowance of shared file space is a <b>disk quota</b>; granting a request only when it can finish is <b>admission control</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="4efbb9">From the United States patent office’s Official Gazette, as the sweep of patents records them: a test and signal circuit and appliance that marks a line in use, 1893; a voting-machine whose keys draw on one cord’s slack, 1895; a telephone-exchange system that counts calls against a prepaid allowance, 1913; a voting machine with a shared play for each of two ranks, 1942; a voting machine with strapped pointers for each office, 1951, its claim printed in the Gazette under patent 2,561,274, titled there Cutting apparatus; conversation timing in telephone systems, 1953; a call distributing service desk, and a telephone line finder circuit, 1954; an electronic concentrator, 1960; a telephone system with grouped subscriber lines and start relays, 1961; a multi relay selection control circuit power limiter, 1988; a file management system for a computer, and a method of arbitration based on the availability of resource, 1993. The sweep did not carry the inventors’ names for these cases. Lever voting machines came into use in the United States in the 1890s, the first usually credited to Jacob H. Myers (not yet revisited). Agner Krarup Erlang began the counting of telephone traffic in the 1900s and 1910s (not yet revisited). Edsger Dijkstra named the semaphore in the 1960s (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<!--gwjs 4eng91--><script>
+(function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
+const C=[1,7,21,35,35,21,7,1]; let down=[1,3,5], refused=-1;
+const P=plane($('a30kv'),{x:[0,7],y:[0,4],grid:0,labels:false,aspect:0.5,draw:P=>{ const k=+$('a30kk').value; while(down.length>k) down.pop();
+  for(let i=0;i<7;i++){ const on=down.includes(i), x=i+0.15, b=[[x,2.5],[x+0.7,2.5],[x+0.7,3.7],[x,3.7]];
+    if(on){ P.ctx.globalAlpha=0.55; P.poly(b,null,'--teal'); P.ctx.globalAlpha=1; }
+    P.poly(b,i===refused?'--ember':on?'--teal':'--muted',null,i===refused?3:1.6); P.text(String(i+1),x+0.35,2.95,'--ink','center',13); }
+  P.text('cord slack: '+k+' share'+(k>1?'s':''),0.15,1.9,'--muted','left',12);
+  for(let j=0;j<k;j++){ const x=0.15+j, b=[[x,0.4],[x+0.7,0.4],[x+0.7,1.4],[x,1.4]];
+    if(j<down.length){ P.ctx.globalAlpha=0.55; P.poly(b,null,'--teal'); P.ctx.globalAlpha=1; P.poly(b,'--teal',null,1.6); P.text(String(down[j]+1),x+0.35,0.75,'--ink','center',12); }
+    else P.poly(b,'--gold',null,2); }
+  $('a30kko').textContent=k; [...$('a30kc').children].forEach((z,i)=>z.classList.toggle('on',down.includes(i)));
+  const n=down.length, parts=C.slice(0,k+1), S=parts.reduce((a,b)=>a+b,0);
+  let s=refused>=0?'Key '+(refused+1)+' will not move: '+n+' + 1 is more than '+k+'. ':'';
+  s+='Keys down: '+n+', slack for '+k+(n===k?': the cord is tight, no other key can move.':': '+(k-n)+' share'+(k-n>1?'s':'')+' still free.');
+  s+=' With at most '+k+' down, '+parts.join(' + ')+' = '+S+' of the 128 sets of keys are allowed.';
+  $('a30kd').textContent=s; }});
+for(let i=0;i<7;i++){ const b=document.createElement('button'); b.textContent='key '+(i+1);
+  b.onclick=()=>{ const k=+$('a30kk').value; refused=-1; if(down.includes(i)) down=down.filter(z=>z!==i); else if(down.length<k) down.push(i); else refused=i; P.redraw(); };
+  $('a30kc').appendChild(b); }
+$('a30kk').oninput=()=>{ refused=-1; P.redraw(); }; P.redraw();
+})();
+</script><!--/gwjs 4eng91-->
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·eng13 · How Do Many Loads Share One Supply?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r05eng12.html">← 5·eng12 where does all the play go?</a><a href="r05eng14.html">next: 5·eng14 what is a kilogram of structure worth? →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">5·eng13 · engineering</span></div>
+  <h1>How Do Many Loads Share One Supply?</h1>
+  <p data-pid="84de45">How do many loads share one supply? A workshop has one breaker, a digger one engine, a van one battery, a printer one plug. Each load alone fits; all of them together do not. For a hundred years inventors met this with one move: treat the supply as one fixed budget, so the sum of what runs at once must stay under it; then add the loads, start them in turn, serve the vital first and shed the minor, and store energy for the peaks. This page teaches the move once, with real machines from the patent office’s records, and reads them with 5j’s ratios, rates and units, 5c’s fractions and 5h10’s percent. It is <a href="r04eng9.html">4·eng9</a>’s shared budget with shares of different sizes.</p>
+  <p class="gesture" data-pid="144a4c">List every load on the supply and its draw in one unit. Ask which run at once, and add those. If the sum passes the supply, ask whether the loads can run in turn, which one matters most, and whether a store could carry the peak.</p>
+</header>
+
+<section class="class step" data-step="5eng131">
+  <h2 class="sthead"><span class="stno">5eng131</span>The Sum Under the Limit</h2>
+  <p data-pid="a1b67e">Randy’s workshop runs on one supply that gives at most 3,000 watts before its breaker trips. A kettle draws 2,000 watts, a heater 1,500, a drill 600 and the lights 100. Each alone fits. What matters is the sum of those that run at once. From here on, a <i>supply budget</i> is the most a supply can give at once, shared by every load on it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s workshop, at most 3,000 W">
+2000 + 600 + 100 = 2700 \le 3000 @@ fits
+2000 + 1500 = 3500 \gt 3000 @@ the breaker trips
+\htmlClass{new}{\tfrac{2700}{3000} = \tfrac{9}{10}} @@ of the budget in use (5j)
+  </pre>
+  <p data-pid="a8f462">Watts add to watts, and the units check the sum (5j6): a draw in watts is never added to a store in watt hours. An electric heat conserving air conditioning system of 1970 capped the sum of two big loads, so the supply was sized for one peak, not two. A buffer circuit suitable for low voltage operation of 1986 met the same sum in volts: stages stacked one on another each take part of the supply’s voltage, so too many will not fit under a low supply, and it set its parts side by side instead.</p>
+  <p data-pid="2acd32">When every load draws the same, the sum rule is 4·eng9’s at most k of n: a supply for three equal loads lets any three run. When loads differ, the budget counts size, not heads.</p>
+  <p data-pid="8cde1c">Sum technique: <b>state every load’s draw in one unit and add the draws of the loads that run at once; that sum, not any one load, must stay at most the supply; the supply is one fixed budget, and each load’s share is its draw over the supply.</b></p>
+  <!--gwid 5eng131--><section class="pic gwid">
+    <div class="eyebrow">The picture · switch loads on one supply</div>
+    <div class="panels">
+    <div class="panel"><div class="chips" id="a30wc"></div><canvas id="a30wv"></canvas><div class="cap">Tap a load to switch it on or off. Ink box: Randy’s supply, at most 3,000 W. Stacked in it, the draw of each load that runs: teal kettle 2,000 W, plum heater 1,500 W, gold drill 600 W, muted lights 100 W. Ember: watts past the supply.</div><div class="verdict" id="a30wd"></div></div>
+  </div>
+  </section><!--/gwid 5eng131-->
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng13.1.1</span><span class="ph understand">understand</span>Why must the draws of loads that run together be added before they are compared with the supply, and what does the unit check?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng132">
+  <h2 class="sthead"><span class="stno">5eng132</span>Start in Turn</h2>
+  <p data-pid="bd7990">Sarah’s print room has four heaters on one supply of 2,500 watts. Each runs at 400 watts, but for its first minute it draws 1,200 while it warms. A heater control apparatus for printers patented in 1993 gave each heater a start delay of its own once others were running, so the starts came one after another and their surges never stacked, with no master to order them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four heaters, supply 2,500 W">
+4 \times 1200 = 4800 \gt 2500 @@ all start at once
+\htmlClass{new}{3 \times 400 + 1200 = 2400} @@ the last start, the worst moment
+4 \times 400 = 1600 @@ all running
+  </pre>
+  <p data-pid="00d1c9">A power supply control circuit for a 120 volt combination washer and dryer of 1974 scheduled its loads so the two never ran together, and the pair fitted one outlet. A diesel exhaust cleaner of 1985 had a big job, burning soot off a filter, and a small supply: it split the filter into sectors with a glow plug each and fired them in turn on a timer. A battery charging circuit of 1986 gave a small adapter’s whole supply to one need at a time. A mud removal apparatus of 1986 worked fixed collectors one at a time from one shore pump.</p>
+  <p data-pid="a78796">Time itself can be the budget. An embroidery attachment for looms of 1910 did its embroidery in the idle half of each beat, so two jobs shared one machine cycle. A microprocessor motor controller of 1989 fixed a repeating cycle, gave each task its slot and kept the leftover slots for slack work.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a cycle of 10 ms">
+2 + 3 + 1 = 6 \text{ ms} @@ three tasks
+\htmlClass{new}{10 - 6 = 4 \text{ ms spare}} @@ slack for other work
+  </pre>
+  <p data-pid="995795">This borrows turns from <a href="r04eng3.html">4·eng3</a>, but for the budget’s sake: the order hardly matters, only that the sum at each moment stays under the supply. Start-in-turn technique: <b>when loads together would pass the supply, run or start them in turn so that the sum at each moment stays at most the supply; count each load’s surge at its start and space the starts so no two surges stack; a cycle of fixed length is a budget of time, shared out in slots with the spare kept as slack.</b></p>
+  <!--gfig 5eng132--><div class="gfigs" data-gfig="5eng132" data-story="[[&quot;Across is minutes, up the watts Sarah’s four heaters draw from one supply of 2500 W.&quot;, []], [&quot;Each heater draws 1200 W for its first minute. Started together, 4 × 1200 = 4800 W, far over the supply.&quot;, [&quot;ember&quot;, &quot;~all start at once&quot;]], [&quot;Started one a minute, the surges never stack: 1200, then 1600, then 2000.&quot;, [&quot;teal&quot;]], [&quot;The worst moment is the last start: 3 × 400 + 1200 = 2400 W, still under 2500.&quot;, [&quot;~last start&quot;, &quot;gold&quot;]], [&quot;Once all run, 4 × 400 = 1600 W. The order hardly matters, only that the sum at each moment stays under the supply.&quot;, [&quot;~all running&quot;]]]"><svg class="gfig" viewBox="0 0 400 240" style="width:100%;max-width:440px;display:block;margin:12px auto;background:var(--card);border:1px solid var(--grid);border-radius:6px" role="img" aria-label="the draw on Sarah’s 2500 watt supply over five minutes. Dashed ember: all four heaters start together and draw 4800 watts for the first minute, far over the gold supply line. Teal: they start one a minute, the draw stepping 1200, 1600, 2000, then 2400 at the last start, the worst moment, still under 2500, and 1600 once all run"><line x1="46" x2="380" y1="190.0" y2="190.0" style="stroke:var(--ink);stroke-width:1"/><line x1="46.0" x2="46.0" y1="190.0" y2="194.0" style="stroke:var(--ink);stroke-width:1"/><text x="46.0" y="205.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">0</text><line x1="112.8" x2="112.8" y1="190.0" y2="194.0" style="stroke:var(--ink);stroke-width:1"/><text x="112.8" y="205.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">1</text><line x1="179.6" x2="179.6" y1="190.0" y2="194.0" style="stroke:var(--ink);stroke-width:1"/><text x="179.6" y="205.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">2</text><line x1="246.4" x2="246.4" y1="190.0" y2="194.0" style="stroke:var(--ink);stroke-width:1"/><text x="246.4" y="205.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">3</text><line x1="313.2" x2="313.2" y1="190.0" y2="194.0" style="stroke:var(--ink);stroke-width:1"/><text x="313.2" y="205.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">4</text><line x1="380.0" x2="380.0" y1="190.0" y2="194.0" style="stroke:var(--ink);stroke-width:1"/><text x="380.0" y="205.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">5</text><line x1="46" x2="380" y1="156.9" y2="156.9" style="stroke:var(--grid);stroke-width:.7"/><text x="42" y="160.9" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">1000</text><line x1="46" x2="380" y1="123.8" y2="123.8" style="stroke:var(--grid);stroke-width:.7"/><text x="42" y="127.8" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">2000</text><line x1="46" x2="380" y1="90.8" y2="90.8" style="stroke:var(--grid);stroke-width:.7"/><text x="42" y="94.8" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">3000</text><line x1="46" x2="380" y1="57.7" y2="57.7" style="stroke:var(--grid);stroke-width:.7"/><text x="42" y="61.7" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">4000</text><line x1="46" x2="380" y1="24.6" y2="24.6" style="stroke:var(--grid);stroke-width:.7"/><text x="42" y="28.6" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">5000</text><polyline points="46.0,31.2 112.8,31.2 112.8,137.1 380.0,137.1" style="fill:none;stroke:var(--ember);stroke-width:2;stroke-dasharray:6 4"/><polyline points="46.0,150.3 112.8,150.3 112.8,137.1 179.6,137.1 179.6,123.8 246.4,123.8 246.4,110.6 313.2,110.6 313.2,137.1 380.0,137.1" style="fill:none;stroke:var(--teal);stroke-width:2.6"/><line x1="46.0" y1="107.3" x2="380.0" y2="107.3" style="stroke:var(--gold);stroke-width:2"/><text x="118.1" y="33.2" text-anchor="start" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ember)">all start at once: 4800 W</text><text x="120.8" y="102.7" text-anchor="start" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--gold)">supply 2500 W</text><circle cx="279.8" cy="110.6" r="4.5" style="fill:var(--teal)"/><line x1="279.8" y1="110.6" x2="279.8" y2="89.1" style="stroke:var(--teal);stroke-width:1"/><text x="279.8" y="85.8" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">last start: 2400 W</text><text x="378.0" y="147.0" text-anchor="end" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">all running: 1600</text><text x="79.4" y="158.6" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--teal)">1200</text><text x="49.3" y="23.0" text-anchor="start" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">watts</text><text x="200.0" y="232" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">minutes; a heater draws 1200 W its first minute, then 400</text></svg></div><!--/gfig 5eng132-->
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng13.2.1</span><span class="ph understand">understand</span>Why does starting loads one after another let a smaller supply serve them, and what must be counted besides each load’s steady draw?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng133">
+  <h2 class="sthead"><span class="stno">5eng133</span>Serve the Vital First, Shed the Minor</h2>
+  <p data-pid="19defd">Claire’s small digger has one engine driving two pumps, one for the arm and one for the tracks, and either can ask for more than half the engine. A horsepower summation control for variable displacement pumps of 1979 sensed the two pumps’ combined demand and trimmed each when the sum passed the source. An apparatus for controlling hydraulic pumps for a construction machine of 1992 shared the engine’s power between two pumps by measured speed and pressures.</p>
+  <pre class="lines" data-k="ember" data-label="this page: engine 60 kW, pumps ask 40 and 35">
+40 + 35 = 75 \gt 60 @@ too much
+\tfrac{60}{75} = \tfrac{4}{5} @@ the share each may have
+\htmlClass{new}{40 \cdot \tfrac45 = 32,\ \ 35 \cdot \tfrac45 = 28} @@ 32 + 28 = 60
+  </pre>
+  <p data-pid="39f087">Trimming every load alike suits loads of equal worth. When one matters more, serve it first. Selective humidification of 1940 served two spaces from one supply in priority order of need. A battery guard system of 1968 cut minor users when the shared battery fell below a set point, keeping a reserve for the vital one. A brake system safety device of 1968 shut off a branch that drew more than a set volume, so one leak could not drain the rest, and a combined air system for starter and brakes of 1973 put check valves between the two tanks, so starting the engine could not empty the brakes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s van battery, 60 units, reserve 20">
+\tfrac{20}{60} = \tfrac{1}{3} \approx 33\% @@ kept back (5h10)
+\htmlClass{new}{\text{at } 20 \text{ left: cut the minor}} @@ the vital load keeps the rest
+  </pre>
+  <p data-pid="3293e4">A transmitter having battery power detecting means of 1993 estimated what a task would need and what the battery held, and started only what could finish. The set point is a threshold, the move of <a href="r01eng.html">1·eng</a>. Priority technique: <b>when loads ask for more than the supply, either trim each by one fraction, the supply over the asked sum, or rank them: serve the vital first, cut the minor below a set reserve, wall off each branch so one cannot drain the rest, and start only a task that what is left can finish.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng13.3.1</span><span class="ph understand">understand</span>When loads together ask for more than the supply, how does trimming each by one fraction differ from ranking them, and why keep a reserve?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng134">
+  <h2 class="sthead"><span class="stno">5eng134</span>Store for the Peak, and Where It Climbs</h2>
+  <p data-pid="9d0c14">Jean’s bakery has one supply of 3,000 watts and an oven that needs 4,200 for ten minutes each hour. A system of electrical distribution of 1915 let a store take the first part of a rise in load and made the supply give way only past a set point, so the store’s share was capped. A power module of 1970 paired a steady source with a store recharged from the source’s waste heat, so the source was sized for the average.</p>
+  <pre class="lines" data-k="ember" data-label="this page: peak 4,200 W for 10 minutes">
+4200 - 3000 = 1200 \text{ W} @@ beyond the supply
+1200 \text{ W} \times 10 \text{ min} = 12000 \text{ W min} @@ 
+\htmlClass{new}{12000 \div 60 = 200 \text{ W h}} @@ the store, in watt hours (5j5)
+  </pre>
+  <p data-pid="ac4f9e">The store is a second supply that shares the budget in time: it gives in the peak and takes back in the quiet, as <a href="r05eng6.html">5·eng6</a> sizes it. An electrical system for truck refrigeration of 1937 switched its load in only while the engine was charging the battery. A driving force distribution system for hybrid vehicles of 1992 split one job between engine and battery from a table of demand against reserve, so each source ran where it was best and the reserve was kept.</p>
+  <p data-pid="1abf11">Store-share technique: <b>when a peak passes the supply, let a store give the excess and refill in the quiet; size it for the excess times the peak’s length, cap its share so it is not drained, and split the load between supply and store by how much the store has left.</b></p>
+  <p data-pid="bf654f">Where it climbs: loads that rise and fall smoothly, and a heater sized for a building’s losses, need rates of change, carried at rung 13, where 13·mech3 sizes the heater and 13·eng feeds a reading back to trim a load. 9·auto2 keeps a car battery charged against its loads, and 7·elec2 lets a small current switch a large one in and out. A rocket’s mass budget is 5·eng14.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng13.4.1</span><span class="ph understand">understand</span>Why is a store sized for the excess over the supply times the peak’s length, and why cap the share the store may give?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng135">
+  <h2 class="sthead"><span class="stno">5eng135</span>Moves to Watch Out For</h2>
+  <p data-pid="c5f516">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{each load fits, so all fit}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the draws that run at once are added before they meet the supply (5eng131)
+\text{start them all, then trim}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the surges stack at the start; space the starts (5eng132)
+\text{size the supply for every surge}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but loads started in turn fit a smaller one (5eng132)
+\text{trim the brakes like the lights}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; rank the loads and serve the vital first (5eng133)
+\text{let the store give all it holds}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a store drained in one peak leaves nothing for the next or for the vital load; cap its share (5eng134)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng13.5.1</span><span class="ph understand">understand</span>Which move above lets the loads that matter least take what the vital one needs, and what in the design stops it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">5·eng13.6.1</span><span class="tagq">do</span>List the loads on one supply at home, read each one’s draw from its label, and find which sets of them may run at once.</div>
+  <div class="chq"><span class="chid">5·eng13.6.2</span><span class="tagq">make</span>Make up a supply and several loads that surge at their start, and plan an order of starts that keeps every moment under the supply.</div>
+  <div class="chq"><span class="chid">5·eng13.6.3</span><span class="tagq">converse</span>Every load on a supply fits within it on its own. Decide whether the supply can then serve them all, and give a reason.</div>
+  <div class="chq"><span class="chid">5·eng13.6.4</span><span class="tagq">edge</span>Say what happens to the trimming fraction as the loads’ asked sum falls to the supply, and as it grows far past it.</div>
+  <div class="chq"><span class="chid">5·eng13.6.5</span><span class="tagq">open</span>Pick a shared supply in your town, water, power or road space, and say which loads should be shed first when it runs short, and who should decide.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r05eng12.html">← 5·eng12 · where does all the play go?</a><a href="r05eng14.html">5·eng14 · what is a kilogram of structure worth? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="43afa9">A supply budget is a <b>power budget</b>; keeping loads under it is <b>load management</b> or <b>demand limiting</b>, and what is left is <b>headroom</b>. The surge at a start is <b>inrush current</b>, and spacing the starts is a <b>staggered start</b> or <b>sequential starting</b>. A fixed cycle of task slots is a <b>cyclic executive</b>; slots of one cycle shared among users are <b>time-division multiplexing</b>. Trimming pumps to an engine is <b>horsepower limiting</b> or <b>power limiting control</b>; ranking loads is <b>load prioritisation</b>, and cutting the minor ones is <b>load shedding</b>, on a battery a <b>low-voltage disconnect</b>. A valve that lets flow pass one way only is a <b>check valve</b>; a valve that shuts a branch after a set volume is a <b>hydraulic fuse</b>. A store that covers peaks above a supply is <b>peak shaving</b>; splitting a job between engine and battery is the <b>power split</b> of a <b>hybrid vehicle</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="0b1ff5">From the United States patent office’s Official Gazette, as the sweep of patents records them: an embroidery attachment for looms working in the idle half of each beat, 1910; an electrical system of distribution with the store’s share capped, 1915; an electrical system for truck refrigeration, 1937; selective humidification in priority order, 1940; a battery guard system, and a brake system safety device, 1968; an electric heat conserving air conditioning system, and a power module with a thermally regenerative battery and fuel cell, 1970; a combined air system for starter and brakes, 1973; a power supply control circuit for a 120 volt combination washer and dryer, 1974; a horsepower summation control for variable displacement pumps, 1979; a diesel exhaust cleaner with alternating glow plug burner system, 1985; a battery charging circuit for electronic apparatus, a buffer circuit suitable for low voltage operation, and a mud removal process and apparatus, 1986; a microprocessor motor controller having discrete processing cycles, 1989; a driving force distribution system for hybrid vehicles, and an apparatus for controlling hydraulic pumps for construction machine, 1992; a heater control apparatus for printers, and a transmitter having battery power detecting means, 1993. The sweep did not carry the inventors’ names for these cases, so they are left for a later reading.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<!--gwjs 5eng131--><script>
+(function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
+const L=[['kettle',2000,'--teal'],['heater',1500,'--plum'],['drill',600,'--gold'],['lights',100,'--muted']]; const on=[true,false,true,true];
+const g=(a,b)=>b?g(b,a%b):a;
+const P=plane($('a30wv'),{x:[-60,4400],y:[0,3],grid:0,labels:false,aspect:0.45,draw:P=>{ let x=0, parts=[];
+  L.forEach(([n,w,col],i)=>{ if(!on[i]) return; const pts=[[x,0.9],[x+w,0.9],[x+w,1.9],[x,1.9]]; P.ctx.globalAlpha=0.55; P.poly(pts,null,col); P.ctx.globalAlpha=1; P.poly(pts,'--card',null,1.2);
+    if(w>=600) P.text(n,x+w/2,1.3,'--ink','center',12); x+=w; parts.push(w); });
+  const s=x; if(s>3000) P.poly([[3000,0.8],[s,0.8],[s,2.0],[3000,2.0]],'--ember',null,2.5);
+  P.poly([[0,0.9],[3000,0.9],[3000,1.9],[0,1.9]],'--ink',null,2);
+  [0,1000,2000,3000,4000].forEach(v=>{ P.line(v,0.9,v,0.7,'--muted',1); P.text(String(v),v,0.3,'--muted','center',11); });
+  P.text('supply 3000 W',0,2.3,'--ink','left',12); P.text('sum '+s+' W',Math.max(Math.min(s,4380),1700),2.3,s>3000?'--ember':'--ink','right',12);
+  [...$('a30wc').children].forEach((z,i)=>z.classList.toggle('on',on[i]));
+  let v; if(!s) v='Nothing runs: the whole 3000 W is free.';
+  else { const d=g(s,3000); v=parts.join(' + ')+' = '+s+' W'+(s<=3000?', at most 3000: it fits, using '+s+'/3000'+(d>1&&s<3000?' = '+(s/d)+'/'+(3000/d):'')+' of the budget.':', more than 3000: the breaker trips, '+(s-3000)+' W over.'); }
+  $('a30wd').textContent=v; }});
+L.forEach(([n,w],i)=>{ const b=document.createElement('button'); b.textContent=n+' '+w+' W'; b.onclick=()=>{ on[i]=!on[i]; P.redraw(); }; $('a30wc').appendChild(b); });
+P.redraw();
+})();
+</script><!--/gwjs 5eng131-->
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>
