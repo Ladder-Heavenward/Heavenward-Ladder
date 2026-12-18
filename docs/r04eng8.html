@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4·eng8 · Why Do the Work in Stages?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r04eng7.html">← 4·eng7 how do a few standard units build many machines?</a><a href="r04concl.html">next: 4·∎ counting is an object, so induction works →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">4·eng8 · engineering</span></div>
+  <h1>Why Do the Work in Stages?</h1>
+  <p data-pid="3a05bb">Why do the work in stages? A job done in one great step asks one tool to do everything: to go far and land exactly, to cut hard and finish fine. Such a tool is costly, slow or easily spoiled. The other way is to split the hard job into stages done in order, each preparing the next: each stage is simple, stage ratios multiply, and the order itself can prevent a fault. This page follows that move through machines from the patent office’s records, oldest first: stages whose ratios multiply, coarse stages that leave a fine stage little to do, orders that cannot be broken, and the count of orders a job allows. It reads them with 4g4’s powers, 4i6’s splitting by a base, 4j7’s remainders and 4k11’s arrangements.</p>
+  <p class="gesture" data-pid="16365f">Before asking one step to do the whole job, ask whether the job can be cut into stages that each do a part. If it can, say what each stage leaves for the next, multiply the stage ratios, and check that no stage can start before the one it needs.</p>
+</header>
+
+<section class="class step" data-step="4eng81">
+  <h2 class="sthead"><span class="stno">4eng81</span>One Hard Step or Several Easy Ones</h2>
+  <p data-pid="51cb31">Mike’s hand drill has a large wheel on the handle that drives a small gear on the bit. One turn of the handle turns the bit 3 times. To turn it 9 times with one pair, the wheel would have to be huge. A second pair after the first does it with two small wheels: the first pair turns the middle shaft 3 times, and each of those turns the bit 3 times. From here on, a <i>stage</i> is one step of a job that takes in what the step before gave out, and its <i>ratio</i> is how many times it multiplies what it takes in.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s drill, each pair 3 to 1">
+\text{one pair}: 3 \text{ turns} @@ 
+\text{two pairs}: 3 \cdot 3 = 3^2 = 9 @@ stages multiply
+\htmlClass{new}{n \text{ pairs}: 3^n \text{ turns}} @@ powers (4g4)
+  </pre>
+  <p data-pid="ddd4ab">Patents keep making the move. A machine for grinding clay of 1844 broke lumpy clay in several stages, each with a smaller opening than the last, so each stage does only a small reduction and none clogs. A horseshoe-nail machine of 1874 laid out its driving cam with steps that grow one by one, so each pass does a safe amount and the last lands on size. Distilling and rectifying, of 1882, repeated one pass of a separation in stages inside one run, so each stage’s gain multiplies the last.</p>
+  <pre class="lines" data-k="ember" data-label="this page: lumps of 64 mm ground to 1 mm">
+\text{one stage}: 64 = 64 \cdot 1 @@ one great reduction
+\text{three stages}: 4 \cdot 4 \cdot 4 = 4^3 = 64 @@ each a small one (4g4)
+\htmlClass{new}{64 \to 16 \to 4 \to 1} @@ each opening a quarter of the last
+  </pre>
+  <p data-pid="a9064b">Not every stage multiplies. Some stages add a fixed amount each. An apparatus for cooling liquids of 1838 chained several baths, so the cooling is set by the number of baths. A three stage refrigeration system of 1952 split a lift of heat that one stage cannot make into stages with fitting machines, and a low temperature refrigeration apparatus of 1956 stacked two, the upper cooling the lower. A still of 1893 stacked many shallow boilings, each repeating the separation, so the gains add.</p>
+  <pre class="lines" data-k="ember" data-label="this page: each stage lifts heat 30 degrees">
+30 + 30 + 30 = 3 \cdot 30 = 90 @@ amounts add (4g1)
+\htmlClass{new}{n \text{ stages}: n \cdot 30 \text{ degrees}} @@ 
+  </pre>
+  <p data-pid="148d98">Stage technique: <b>split a hard step into stages in a row, each taking in what the last gave out; when each stage multiplies by its ratio, the ratios multiply, so n stages of ratio r give r to the power n, and when each stage adds a fixed amount, the amounts add, so n stages of amount d give n times d; either way each stage is asked for only a small part.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng8.1.1</span><span class="ph understand">understand</span>When a job is split into stages in a row, when do the stages’ ratios multiply and when do their amounts add?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4eng82">
+  <h2 class="sthead"><span class="stno">4eng82</span>Each Stage Prepares the Next</h2>
+  <p data-pid="0036a0">Claire smooths an old table top. Coarse paper takes off the old paint fast but leaves deep scratches; fine paper leaves a smooth face but would take all day to cut the paint. So she uses the coarse paper first and the fine paper last, and the fine paper only has to take out the coarse paper’s scratches. From here on, a <i>rough stage</i> does most of a job fast, and a <i>finishing stage</i> does the small part that is left, slowly and exactly.</p>
+  <p data-pid="6d5ccd">A rough stage and a finishing stage split a job the way a base splits a number (4i6). A filler that puts in 10 g a stroke fast and 1 g a stroke slowly reaches 47 g with 4 fast strokes and 7 slow ones: the quotient fast, the remainder slow (4j7). The slow stage never has more than 9 strokes to do, whatever the target.</p>
+  <pre class="lines" data-k="ember" data-label="this page: fast strokes of 10 g, slow of 1 g">
+47 = 10 \cdot 4 + 7 @@ split by ten (4i6)
+\text{slow only}: 47 \text{ strokes} @@ 
+\htmlClass{new}{\text{fast then slow}: 4 + 7 = 11} @@ the remainder is under 10 (4j7)
+  </pre>
+  <p data-pid="d3cf61">Patents keep making the move. A machine for rolling iron and making wire, nails, brads and screws, of 1818, removed most of the metal with a fast coarse tool, then let the finishing tool take only the last skin. A weighing scale of 1878 fitted a quick rough gauge that gives the near answer first, so the slow exact balance works over a small range. A hat-forming machine of 1900 stopped a fast fill short of the target, measured the gap, then made up exactly the gap slowly. A selector switch of 1917 made a rough first contact that sets off the finishing motion.</p>
+  <p data-pid="68198e">A stage can also shape the work for the stage after it. A rotary dredging machine of 1859 put a breaker ahead of the lifter, so each tool is shaped for one task. A reheater for compound engines of 1880 warmed the steam again between two stages, so the second starts from a better state. An oil still of 1921 drew off the product formed early between stages, so it is not spoiled by later, harsher heat. A process of ore dredging of 1929 sorted by size first and worked only the band that holds the value.</p>
+  <p data-pid="50b2f4">Preparing technique: <b>give each stage the work in the state it needs and let it leave the work in the state the next stage needs; a rough stage does most of a job fast and a finishing stage only the part left, so the job splits like a number by a base, the quotient done rough and the remainder done fine, and the finishing stage never does more than one rough step’s worth.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng8.2.1</span><span class="ph understand">understand</span>How does a rough stage leave a finishing stage only a small part of a job, and why is that part never more than one rough step’s worth?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4eng83">
+  <h2 class="sthead"><span class="stno">4eng83</span>The Order Prevents the Fault</h2>
+  <p data-pid="87fd3e">Terry rides the lift in his building. The doors must shut before the car moves, and the car must stand at a floor before the doors open. Neither is left to the rider’s care: the car cannot start until the doors report shut, and the doors cannot open until the car reports stopped. From here on, a <i>guard</i> is a condition that holds a stage back until the stage before it is done.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the lift’s stages">
+\text{doors shut} \to \text{car moves} @@ guard: doors shut
+\text{car moves} \to \text{car stops} @@ 
+\htmlClass{new}{\text{car stops} \to \text{doors open}} @@ guard: car stopped
+  </pre>
+  <p data-pid="aaf39b">A guard is a threshold that a step must pass before the next may start, the move of <a href="r01eng.html">1·eng</a>. Patents keep making it. A sewing machine of 1854 moved the work by a four-part loop, grip, push, release, return, so the work is moved only while it is gripped and every step is the same. A cash register of 1905 coupled two tools so that working one moves the other, so the order cannot be skipped. An alternating current controller of 1913 gave each action its own delay, so the actions fall in order from one switch.</p>
+  <p data-pid="1fea8b">A loop of stages that repeats is a cycle, and its place after many steps is a remainder (4j7), as the turns of <a href="r04eng3.html">4·eng3</a> are. Machinery for making bricks of 1824 carried the pieces round on a turning carrier past fixed stations, so each station does one job and the carrier sets the pace.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the four-part loop, steps 0 to 3">
+\text{grip } 0,\ \text{push } 1,\ \text{release } 2,\ \text{return } 3 @@ 
+50 = 4 \cdot 12 + 2 @@ after 50 steps (4j7)
+\htmlClass{new}{\text{at release}} @@ the remainder names the stage
+  </pre>
+  <p data-pid="99d437">Ordering technique: <b>put a guard on each stage, so it cannot start until the stage it needs is done; then the order is kept by the machine, not by care, and a stage that would cause a fault out of turn simply never runs out of turn; a loop of k stages that repeats stands, after n steps, at the remainder of n by k.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng8.3.1</span><span class="ph understand">understand</span>How does a guard on each stage make a fault out of turn impossible, and how is the stage of a repeating loop found after many steps?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4eng84">
+  <h2 class="sthead"><span class="stno">4eng84</span>Counting the Orders</h2>
+  <p data-pid="571ded">Sarah has four kitchen jobs and does one at a time: mix the bread, bake the bread, chop the soup vegetables, boil the soup. Any of the four can go first, any of the three left second, and so on, so there are four times three times two times one orders (4k11). Most of them are wrong: the bread must be mixed before it is baked, and the soup chopped before it is boiled.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s four jobs">
+4 \cdot 3 \cdot 2 \cdot 1 = 24 \text{ orders} @@ arrangements (4k11)
+\text{choose the } 2 \text{ places of } 4 \text{ for the bread}: 6 @@ the choosing table (4k12)
+\htmlClass{new}{6 \text{ good orders of } 24} @@ each chain kept in its own order
+  </pre>
+  <p data-pid="836fc1">Once the places for the bread are chosen, the bread’s two jobs fill them in their one right order and the soup’s two fill the rest in theirs. When every job is in one chain, only one order of all the n factorial is right. That is why machines that run many stages fix the order once, in their build. Rolling rails of 1871 laid the passes out in a line, so the work flows one way. An automatic dumpling making machine of 1979 linked its stations on one drive, so each product passes them in the one right order. A row of stations is a row of units in time, the move of <a href="r04eng7.html">4·eng7</a>.</p>
+  <p data-pid="d4f3f5">Counting-orders technique: <b>n stages can be done in n times n less one times and so on down to one orders, n factorial; when the stages fall into chains that must each keep their own order, the good orders are the ways to choose each chain’s places, and when all are in one chain only one order is good; so fix the order in the machine instead of choosing it each time.</b></p>
+  <p data-pid="97777e">Where it climbs: listing every order that keeps each “this before that” is rung 42’s dots and lines, 42·math14; which order a row of separating columns should take is 5·chme21; heat got back between stages, as in flash evaporation of 1967, is 5·eng3; and the stages of a fridge are 19·mech3.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng8.4.1</span><span class="ph understand">understand</span>How many orders can a set of stages be done in, and how does the need to keep chains of stages in their own order cut the count of good ones?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4eng85">
+  <h2 class="sthead"><span class="stno">4eng85</span>Moves to Watch Out For</h2>
+  <p data-pid="a572ec">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{three stages of } 4 \text{ give } 12\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; ratios in a row multiply: 4 to the power 3 (4eng81)
+\text{one great stage does as well}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it can, but one tool must then do everything and is costly or spoiled (4eng81)
+\text{let the fine tool do it all}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a rough stage takes the quotient fast, the fine stage only the remainder (4eng82)
+\text{start the next stage, check the last later}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a guard holds each stage until the one it needs is done (4eng83)
+n \text{ stages}: n \text{ orders}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; any stage first, any left second: n factorial orders (4eng84)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng8.5.1</span><span class="ph understand">understand</span>Which move above adds the ratios of stages in a row where they should be combined another way, and what is the right way?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">4·eng8.6.1</span><span class="tagq">do</span>Find a job at home done in stages, and say what each stage leaves for the next. Say whether its stages multiply or add, and what would go wrong if two stages swapped places.</div>
+  <div class="chq"><span class="chid">4·eng8.6.2</span><span class="tagq">make</span>Make up a job of several stages in two or three chains. Count all its orders, count the good ones, and design a guard that keeps each chain in its order.</div>
+  <div class="chq"><span class="chid">4·eng8.6.3</span><span class="tagq">converse</span>A machine always runs its stages in the right order. Decide whether it must therefore have a guard on every stage, and give a reason.</div>
+  <div class="chq"><span class="chid">4·eng8.6.4</span><span class="tagq">edge</span>Say what happens to a job as it is cut into ever more stages, each of ever smaller ratio, and what is lost at every handover between stages.</div>
+  <div class="chq"><span class="chid">4·eng8.6.5</span><span class="tagq">open</span>More stages make each one simpler, but every stage is one more machine and one more handover. Say how you would decide, for a new process, how many stages to use.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r04eng7.html">← 4·eng7 · how do a few standard units build many machines?</a><a href="r04concl.html">4·∎ · counting is an object, so induction works →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="3b43ec">Doing a job in stages is <b>staging</b> or <b>multistage</b> working; gears in stages are a <b>compound gear train</b>, whose overall <b>gear ratio</b> is the product of the stage ratios; grinding in stages is <b>staged comminution</b>, and stacked boilings in a still are <b>fractional distillation</b> on <b>trays</b> or <b>plates</b>. Stages of cooling stacked one on another are a <b>cascade refrigeration</b> system; steam warmed between stages is <b>reheat</b>, and boiling in stages with the condensing heat reused is <b>multi-stage flash distillation</b>. A rough stage and a finishing stage are <b>roughing</b> and <b>finishing</b>, or <b>coarse and fine adjustment</b>. A guard that holds a stage until the one before is done is a <b>permissive</b> condition, and a machine that runs its stages in a fixed order is <b>sequential control</b>; stations in a row are a <b>transfer line</b> or <b>production line</b>. The count of orders is <b>n factorial</b>, the count of <b>permutations</b>; orders that keep every “this before that” are <b>linear extensions</b>, found by <b>topological sorting</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="909596">The cases are from a sweep of granted patents, dated by the patent offices’ own records; the sweep did not carry the inventors’ names, so they are left for a later reading. Rolling of iron and making wire, nails, brads and screws, 1818. Machinery for making bricks and drying them, 1824. An apparatus for cooling liquids by chained baths, 1838. A machine for grinding clay, 1844. Improvement in sewing machines, 1854. Improvement in rotary dredging machines, 1859. Rolling rails of iron, steel or other metals, 1871. A horseshoe-nail machine, 1874. A weighing scale with a quick rough gauge, 1878. A reheater for compound engines, 1880. Distilling and rectifying, 1882. A still, 1893. A hat-forming machine, 1900. A cash register, 1905. An alternating current electromagnetic controller, 1913. A selector switch, 1917. An oil still, 1921. A process of ore dredging, 1929. A three stage refrigeration system, 1952. A low temperature refrigeration apparatus, 1956. Vaporization and condensation by flash evaporation, 1967. An automatic dumpling making machine, 1979.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

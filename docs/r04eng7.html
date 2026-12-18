@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4·eng7 · How Do a Few Standard Units Build Many Machines?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r04eng6.html">← 4·eng6 how do detents hold a setting in steps?</a><a href="r04eng8.html">next: 4·eng8 why do the work in stages? →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">4·eng7 · engineering</span></div>
+  <h1>How Do a Few Standard Units Build Many Machines?</h1>
+  <p data-pid="2fe95d">How do a few standard units build many machines? A maker who designs each size and each use afresh must draw, cut and stock a new part every time, and a part that wears out takes the whole machine with it. The other way is to build from standard units that join, swap or stack, so one design serves many sizes and uses: the count of what can be built is a product of the choices, and a worn unit is swapped instead of the whole. This page follows that move through machines from the patent office’s records, oldest first: units that stack, units that fit any place of their kind, the count of what a kit builds, and the joints that every unit brings. It reads them with 4j7’s remainders, 4i14’s twos, 4k5’s separate piles and 4k6’s stages.</p>
+  <p class="gesture" data-pid="4a4b2f">Before drawing a new part for a new size or a new use, ask whether the job can be cut into units that repeat. If it can, fix one joint that every unit shares, count what the units build in each place, and count the joints they add.</p>
+</header>
+
+<section class="class step" data-step="4eng71">
+  <h2 class="sthead"><span class="stno">4eng71</span>Units That Stack: Size by Count</h2>
+  <p data-pid="fa6b74">Randy’s radiator is a row of cast sections bolted side by side, each one the same. A shop that stocks one section can sell a radiator of any length: a small room gets a few sections, a large room many. From here on, a <i>unit</i> is a standard piece made the same every time, built to join others of its kind, and a <i>stack</i> is a row of units joined into one whole.</p>
+  <pre class="lines" data-k="ember" data-label="this page: each section gives 100 W">
+n \text{ sections}: 100 \cdot n \text{ W} @@ size by count
+1, 2, \ldots, 12 \text{ sections}: 12 \text{ sizes} @@ one design
+750 = 100 \cdot 7 + 50 @@ a room needing 750 W (4j7)
+\htmlClass{new}{8 \text{ sections}} @@ a remainder needs one more
+  </pre>
+  <p data-pid="696c9f">Patents keep making the move. A steam boiler of 1885 was built of small sectional units joined into one tight whole. An apparatus for cracking petroleum of 1920 set many small units in parallel off shared pipes, so its capacity grows by count and one unit can be cut out. A dry battery construction of 1940 made the case of one tube per cell glued side by side, so the case grows by adding tubes, and a tube heater of 1961 set small fireboxes in a ring round one shared stack.</p>
+  <p data-pid="655bb4">Units need not all be the same size. A liner for linotype machines of 1909 replaced a solid part for each job size with a few interchangeable pieces whose sizes add, so a small kit covers every size. Take pieces of 1, 2, 4 and 8 units: each piece is in or out, so four pieces give two times two times two times two builds (4k6), and every size from 0 to 15 is made in only one way, its numeral in twos (4i14).</p>
+  <pre class="lines" data-k="ember" data-label="this page: pieces of 1, 2, 4 and 8">
+2 \cdot 2 \cdot 2 \cdot 2 = 2^4 = 16 @@ in or out, four times (4g4)
+13 = 8 + 4 + 1 @@ thirteen in twos (4i14)
+\htmlClass{new}{\text{sizes } 0 \text{ to } 15,\ \text{each once}} @@ four pieces, sixteen sizes
+  </pre>
+  <p data-pid="12c6d9">Stacking technique: <b>build a size from a count of standard units, so a stack of n units is n times one unit and one design serves every size; a need that is not a whole count of units leaves a remainder, and a remainder needs one unit more; units of sizes 1, 2, 4 and so on, each in or out, make every size up to their total in only one way.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng7.1.1</span><span class="ph understand">understand</span>How does a stack of standard units turn one design into many sizes, and what does a remainder say about how many units are needed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4eng72">
+  <h2 class="sthead"><span class="stno">4eng72</span>Any Unit Fits Any Place</h2>
+  <p data-pid="763f67">Evita’s torch, her radio and her bicycle lamp all take the same size of cell. One packet of spares serves all three, and when a cell runs flat she swaps it and nothing else. If each had its own odd cell, she would stock a pile of spares for each, and the piles would add (4k5). From here on, a unit is <i>swappable</i> when any unit of its kind fits any place made for that kind.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two spares kept for each kind">
+\text{own cells}: 2 + 2 + 2 = 6 \text{ spares} @@ separate piles add (4k5)
+\htmlClass{new}{\text{one standard cell}: 2 \text{ spares}} @@ one pile serves every place
+  </pre>
+  <p data-pid="cb90a8">Patents keep making the move. A method of constructing beehives of 1846 built the hive of separable units that still connect inside, so a part can be lifted out while the whole keeps working. A steam plow of 1880 stacked nesting rings on rods and seated each tooth in its own socket, so a tooth is changed alone. An electric lamp of 1917 built its case round a standard stock cell, so any stock cell fits. An electrically heated cooking vessel of 1918 gave the pot a pocket that a heater unit plugs into, so one heater serves many pots and is replaced alone.</p>
+  <p data-pid="242d88">The unit can be the load itself. A transhipment system for merchandise and passengers by railway of 1874 made the load a wheeled box that rolls between carriers on matching rails, so the workers handle boxes, not items. A quick removal magnetic head-wheel rotor assembly of 1971 made a wearing part into a unit with interchangeable sizes, so it is swapped whole instead of refitted by skilled hands.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a roller with 40 teeth, one broken">
+\text{teeth cut in one piece}: 40 \text{ replaced} @@ the whole roller
+\htmlClass{new}{\text{socketed teeth}: 1 \text{ replaced}} @@ the worn unit alone
+  </pre>
+  <p data-pid="0432f0">Swapping technique: <b>give every unit of a kind the same joint to its place, so that any unit fits any place of its kind; then the stock is counted by kinds, not by places, one pile of spares serves every place, and a worn unit is swapped alone while the rest keep working.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng7.2.1</span><span class="ph understand">understand</span>What must every unit of a kind share for any one to fit any place, and why is the stock of spares then counted by kinds and not by places?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4eng73">
+  <h2 class="sthead"><span class="stno">4eng73</span>Counting the Builds</h2>
+  <p data-pid="281473">Sarah’s bookcase frame has three bays, and each bay takes a shelf, a drawer or a door, all made to the same size. Each bay is a stage of choice, and choices in stages multiply (4k6). Giving each bay a kind is a function from the bays to the kinds, so k kinds in n places give k to the power n builds (4k9). From here on, a <i>kit</i> is a set of unit kinds that share one joint.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 3 bays, 3 kinds">
+3 \cdot 3 \cdot 3 = 3^3 = 27 @@ stages multiply (4k6)
+k \text{ kinds},\ n \text{ places}: k^n @@ functions counted (4k9)
+\htmlClass{new}{\text{stock}: 3 \text{ kinds}} @@ kinds stocked, not builds
+  </pre>
+  <p data-pid="43aa87">A kit may also share one costly base among many tools. A convertible cultivator-tractor of 1920 made its running gear into kits that come off one frame, so one engine serves two machines. A grubbing attachment for excavating machines of 1933 is driven by the machine’s own controls, so one base does a second task. The stock adds and the builds multiply: bases and tools are separate piles on the shelf (4k5), but each pairing of a base and a tool is a machine (4k6).</p>
+  <pre class="lines" data-k="ember" data-label="this page: 2 bases, 4 tools">
+\text{stock}: 2 + 4 = 6 \text{ units} @@ separate piles add (4k5)
+\htmlClass{new}{\text{machines}: 2 \cdot 4 = 8} @@ stages multiply (4k6)
+  </pre>
+  <p data-pid="69e107">Some builds may be left out of the count. A composite stove of 1895 made each fuel its own unit that hooks to the other, so either runs alone or both together. Each unit is in or out, two times two, and the build with neither unit is no stove at all, so it is taken away (4f10).</p>
+  <pre class="lines" data-k="ember" data-label="this page: two fuel units">
+2 \cdot 2 = 4 @@ each in or out
+\htmlClass{new}{4 - 1 = 3 \text{ stoves}} @@ the empty build taken away
+  </pre>
+  <p data-pid="25657c">A rating can be a unit too. A thermal relay of 1929 made its heater a plug-in part, so one relay suits many motor sizes by a swap; once the swaps are counted, a number on the part names its rating, the move of <a href="r04eng2.html">4·eng2</a>.</p>
+  <p data-pid="a971ce">Kit technique: <b>when every place takes any unit of a kit, each place is a stage of choice, so k kinds in n places give k to the power n builds, and a base taken with a tool gives the count of bases times the count of tools; the stock adds while the builds multiply, and builds that do no work are counted and taken away.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng7.3.1</span><span class="ph understand">understand</span>Why does a kit of a few kinds build so many things, and why does the stock grow by adding while the builds grow by multiplying?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4eng74">
+  <h2 class="sthead"><span class="stno">4eng74</span>The Cost: The Joints</h2>
+  <p data-pid="7e2a9b">Joy lays a temporary path of identical boards across a lawn for a garden party. Every board is easy to lift and lay, but between each pair of boards is a joint that can rock, trip a foot or let mud through. A path of n boards in a line has one joint fewer than boards, the gaps between them (<a href="r04eng6.html">4·eng6</a> counted the same way, catches as gaps plus one). From here on, a <i>joint</i> is a place where two units meet.</p>
+  <pre class="lines" data-k="ember" data-label="this page: joints in boards and panels">
+n \text{ boards in a line}: n - 1 @@ gaps between them
+n \text{ boards in a ring}: n @@ the last meets the first
+\text{panels, } 3 \text{ rows of } 4: 3 \cdot 3 + 4 \cdot 2 @@ joints across and down
+\htmlClass{new}{9 + 8 = 17 \text{ joints}} @@ separate piles add (4k5)
+  </pre>
+  <p data-pid="6486ca">Patents work to make each joint cheap and sure. Portable track and rolling stock used by railway contractors, of 1876, made the path of identical ready-joined sections that anyone can lay and lift. A sectional steam boiler of 1885 shaped the units’ ends to overlap and seat on each other, so the units brace and seal each other and fewer separate joints are needed. A portable house of 1906 made each part find its place by a notch and fix by a bolt, so anyone can put it up in order.</p>
+  <p data-pid="9f2d80">A joint can carry more than the load. A controllable pitch propeller of 1938 made the electrical joints of its powered unit meet when it is bolted on, so fitting it is also connecting it. A battery adapter of 1962 gave each unit a keyed socket and joined them with one keyed plug, so the units go together one way only, a key as in <a href="r04eng6.html">4·eng6</a>. The order in which units go together is the question of <a href="r04eng8.html">4·eng8</a>.</p>
+  <p data-pid="5bf42b">Joint technique: <b>every unit brings joints, n in a line meet at one joint fewer than their count and n in a ring at n, and each joint is a place to loosen, leak or wear; so make the joint one shared shape, let it seat, seal and connect in one movement, and key it so it goes together only the right way.</b></p>
+  <p data-pid="05e6b5">Where it climbs: the farm machine built of sections that cover a width is rung 5’s 5·mech3, the coupled units of a truck and trailer are 9·auto3 and 12·auto5, and rails whose joints must take heat and hills are 12·rail.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng7.4.1</span><span class="ph understand">understand</span>How many joints does a row of units bring, and what can a well made joint do besides hold the units together?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4eng75">
+  <h2 class="sthead"><span class="stno">4eng75</span>Moves to Watch Out For</h2>
+  <p data-pid="b28737">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a new size needs a new design}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a stack of standard units sizes by count (4eng71)
+\text{units} = \text{need} \div \text{unit, drop the rest}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a remainder needs one unit more (4eng71)
+\text{one spare for every place}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but swappable units need one pile for each kind (4eng72)
+k \text{ kinds in } n \text{ places}: k \cdot n\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; each place is a stage of choice: k to the power n (4eng73)
+\text{more units cost nothing extra}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; each unit brings a joint to loosen, leak or wear (4eng74)
+\text{the stock grows with the builds}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the stock adds while the builds multiply (4eng73)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng7.5.1</span><span class="ph understand">understand</span>Which move above counts the builds of a kit by multiplying kinds by places, and what is the right count?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">4·eng7.6.1</span><span class="tagq">do</span>Find something at home built of units that repeat. Count the units, the joints between them, and the sizes the same units could have made.</div>
+  <div class="chq"><span class="chid">4·eng7.6.2</span><span class="tagq">make</span>Design a kit of a few unit kinds that share one joint. Count the stock, count the builds it allows, and take away any build that does no work.</div>
+  <div class="chq"><span class="chid">4·eng7.6.3</span><span class="tagq">converse</span>Every part of a machine can be swapped for another of its kind. Decide whether the machine must then be built of standard units, and give a reason.</div>
+  <div class="chq"><span class="chid">4·eng7.6.4</span><span class="tagq">edge</span>Say what happens to the count of joints as a unit is made ever smaller, and to the count of builds as a kit gains ever more kinds.</div>
+  <div class="chq"><span class="chid">4·eng7.6.5</span><span class="tagq">open</span>Standard units save design and stock but bring joints and limit shapes. Say how you would decide, for a new product, which parts to make as units and which as one piece.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r04eng6.html">← 4·eng6 · how do detents hold a setting in steps?</a><a href="r04eng8.html">4·eng8 · why do the work in stages? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="372e93">Building from standard units that join, swap or stack is <b>modular design</b>, each unit a <b>module</b>; a radiator or boiler of repeated units is <b>sectional</b>, and units set side by side to add capacity work <b>in parallel</b>. Parts that fit any place of their kind are <b>interchangeable parts</b>, joined by a <b>standard interface</b>; a unit swapped whole is a <b>field-replaceable unit</b>. A load unit handled whole between carriers is a <b>unit load</b>, today an <b>intermodal container</b>. One base with many tools is a <b>platform</b>, its tools <b>attachments</b>. Pieces of sizes 1, 2, 4, 8 are <b>binary weights</b>. Counting k kinds in n places is the <b>rule of product</b>, and the count k to the power n is the number of <b>functions</b> from places to kinds; counting the joints in a line as one fewer than the units is the <b>fencepost</b> count.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="ca87b6">The cases are from a sweep of granted patents, dated by the patent offices’ own records; the sweep did not carry the inventors’ names, so they are left for a later reading. A new and useful method of constructing beehives, 1846. A transhipment system for merchandise and passengers by railway, 1874. Portable track and rolling stock used by railway contractors, 1876. A steam plow with stacked rings and socketed teeth, 1880. A steam-boiler (sectional), 1885. A composite stove (cooking-stove or range), 1895. A portable house, 1906. A liner for linotype machines, 1909. An electric lamp built round a standard cell, 1917. An electrically-heated cooking vessel, 1918. A convertible cultivator-tractor and an apparatus for cracking petroleum, 1920. A thermal relay, 1929. A grubbing attachment for excavating machines, 1933. A controllable pitch propeller, 1938. A dry battery construction, 1940. A tube heater, 1961. A battery adapter, 1962. A quick removal magnetic head-wheel rotor assembly, 1971.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>
