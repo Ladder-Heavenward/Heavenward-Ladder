@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·eng5 · How Do Many Paths Share a Small Space Without Crossing?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42eng4.html">← 42·eng4 how many messages fit on one line?</a><a href="r42eng6.html">next: 42·eng6 why feed every load by more than one path? →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">42·eng5 · engineering</span></div>
+  <h1>How Do Many Paths Share a Small Space Without Crossing?</h1>
+  <p data-pid="6f9e95">How do many paths share a small space without crossing? A sign of lamps, a telephone exchange, a chip and a parcel hall each must join thousands of points to thousands of others, and a wire for every pair would fill the room. Inventors kept making one move: lay the connections out as a network in rows and columns, in stages and in layers, so that a few shared paths reach every point. This page teaches the move with real machines from the patent office’s records, oldest first in each footing, and reads them with 42a3’s two-sided graphs, 42d2’s flat ceiling, 42e2’s marriage technique and 42i1’s crowded box.</p>
+  <p class="gesture" data-pid="358f23">Ask how many points must reach how many others, and count what one big grid would need. Then ask whether the paths can share rows and columns, pass through stages of small switches, climb to another layer to cross, or read their own way at each junction.</p>
+</header>
+
+<section class="class step" data-step="42eng51">
+  <h2 class="sthead"><span class="stno">42eng51</span>Rows and Columns</h2>
+  <p data-pid="e4c9b5">Joy builds a sign of 8 rows of 16 lamps. A wire to each lamp would need 128 leads. Instead each lamp sits where a row wire crosses a column wire, and it lights only when both its row and its column are driven. She drives one row at a time, fast, with the columns of that row’s pattern, and the eye sees the whole sign. A scannable light emitting diode array of 1975 did exactly this.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s sign">
+8 \times 16 = 128 \text{ lamps} @@ one at each crossing
+\htmlClass{new}{8 + 16 = 24 \text{ leads}} @@ one per row and column
+  </pre>
+  <p data-pid="d02bd2">From here on, a <i>crosspoint</i> is a place where a row path meets a column path and can be joined to it. Rows take their turns in time, as <a href="r04eng3.html">4·eng3</a>’s slots do, so each row is lit only an eighth of the time and must be driven brighter to look steady.</p>
+  <p data-pid="5d3205">The same grid joins things that are not lamps. A tape drive and recording apparatus of 1959 shared control lines in a grid to reach many devices with few wires. A multi-contact switching device of 1963 laid contacts in a grid and closed them by row bars, and a switching assembly of 1964 wired an organ’s keys against its stops in one row and column board. A woven magnetic memory device of 1968 wove crossing strands so that every crossing held one bit, and a video production facility of 1991 put a grid of switches between all its sources and all its machines, so any could feed any.</p>
+  <p data-pid="bd341d">Drawn as a graph, a full grid joining n inputs to n outputs is two-sided (42a3): inputs on one side, outputs on the other, and every input linked to every output. Each link is a crosspoint, so the grid needs n times n of them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a full grid of n inputs and n outputs">
+n \times n = n^2 \text{ crosspoints} @@ every input to every output
+n = 100:\ 10{,}000 @@ 
+\htmlClass{new}{n = 1{,}000:\ 1{,}000{,}000} @@ ten times the lines, a hundred times the points
+  </pre>
+  <p data-pid="79d625">Grid technique: <b>place the things to be reached at the crossings of rows and columns, so that a rows by b columns reach a times b points with a plus b paths; a full grid that joins every one of n inputs to every one of n outputs needs n times n crosspoints, which grows far faster than the lines it serves.</b></p>
+  <!--gwid 42eng51--><section class="pic gwid">
+    <div class="eyebrow">The picture · choose rows and columns, and which row is driven</div>
+    <div class="panels">
+    <div class="panel"><canvas id="a37sv"></canvas><div class="kn"><span class="m">rows a</span><input type="range" id="a37sa" min="1" max="16" step="1" value="8"><output id="a37sao"></output></div><div class="kn"><span class="m">columns b</span><input type="range" id="a37sb" min="1" max="32" step="1" value="16"><output id="a37sbo"></output></div><div class="kn"><span class="m">row driven now</span><input type="range" id="a37sr" min="1" max="16" step="1" value="1"><output id="a37sro"></output></div><div class="cap">A sign of lamps at the crossings of row wires and column wires. Ember: the one row wire driven now; teal: the column wires driven for that row’s pattern; gold: the lamps that light, where both meet. Grey dots are lamps that wait for their row’s turn. The pattern is made-up.</div><div class="verdict" id="a37sr2"></div></div>
+  </div>
+  </section><!--/gwid 42eng51-->
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·eng5.1.1</span><span class="ph understand">understand</span>Why does a grid of rows and columns reach so many points with so few paths, and why does a full grid of crosspoints become costly as the lines grow?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42eng52">
+  <h2 class="sthead"><span class="stno">42eng52</span>Stages of Small Switches</h2>
+  <p data-pid="529d42">Mike’s exchange serves 100 lines, and any line must be able to reach any other. One grid of 100 by 100 needs 10,000 crosspoints, each a set of relay contacts (<a href="r07elec2.html">7·elec2</a>). A crossbar tandem office of 1951 had already joined whole exchanges through a hub rather than pair by pair (<a href="r42eng3.html">42·eng3</a>); a switching device of 1954 split the grid itself, into primary and secondary crossbar switches linked together, so the crosspoints fell and every line could still reach every other.</p>
+  <p data-pid="e26607">Mike splits his 100 lines into 10 groups of 10. Each group enters a small first switch, every first switch has one link to each of k middle switches, and every middle switch has one link to each of 10 last switches, which lead out to the lines. From here on, a <i>stage</i> is one column of small switches that every path passes through once.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s three stages, k middle switches">
+10 \times (10 \times k) = 100k @@ first stage
+k \times (10 \times 10) = 100k @@ middle stage
+10 \times (k \times 10) = 100k @@ last stage
+\htmlClass{new}{\text{in all } 300k} @@ against 10,000
+  </pre>
+  <p data-pid="1ece5f">How many middle switches? A path is <i>blocked</i> when both its ends are free but every middle switch it could use is busy on one side or the other. Take a new call from a first switch to a last switch. The other 9 lines of its first switch use at most 9 middle switches, and the other 9 of its last switch at most 9 more. That is 18 at most, so a 19th middle switch is always free for it: 18 busy boxes cannot fill 19 (42i1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s exchange">
+k = 19:\ 300 \times 19 = 5{,}700 @@ never blocked
+k = 10:\ 300 \times 10 = 3{,}000 @@ calls may need moving
+\htmlClass{new}{100 \times 100 = 10{,}000} @@ one big grid
+  </pre>
+  <p data-pid="61ac03">With only 10 middle switches every set of calls can still be carried, if calls already up may be moved to other middle switches; 42e2’s marriage technique, used once for each middle switch, finds the arrangement. A telecommunication coordinate relay switching system of 1968 split one big grid into stages in this way. A crossbar switch of 1961 added a further selector bar so each crosspoint served more circuits, and one of 1964 cut its shared bar into two runs, so one frame carried two sets of connections.</p>
+  <p data-pid="62cb0d">Stage technique: <b>to join many inputs to many outputs, pass every path through stages of small switches instead of one big grid; with groups of n, a middle stage of twice n less one switches lets every new path through without moving any other, since the busy paths at its two ends fill at most twice n less two; n middle switches are enough if paths may be moved; and the crosspoints grow far more slowly than the square of the lines.</b></p>
+  <!--gfig 42eng52--><div class="gfigs" data-gfig="42eng52" data-story="[[&quot;Mike’s exchange joins 100 lines. The graph sets three stages, with k middle switches, against one big grid.&quot;, []], [&quot;One big grid of 100 by 100 needs 10,000 crosspoints, whatever happens.&quot;, [&quot;ember&quot;, &quot;~one big grid&quot;]], [&quot;Three stages need 100k in each stage, 300k in all: a straight line that grows with k.&quot;, [&quot;teal&quot;, &quot;~300k&quot;]], [&quot;With k = 19 a new call is never blocked: the other 9 lines at each end hold at most 18 middle switches, so a 19th is free. That costs 5,700.&quot;, [&quot;plum&quot;, &quot;~k = 19&quot;, &quot;~never blocked&quot;]], [&quot;With k = 10 every set of calls can still be carried if calls already up may be moved: 3,000, under a third of the big grid.&quot;, [&quot;gold&quot;, &quot;~k = 10&quot;, &quot;~calls may need moving&quot;]]]"><svg class="gfig" viewBox="0 0 420 290" style="width:100%;max-width:440px;display:block;margin:12px auto;background:var(--card);border:1px solid var(--grid);border-radius:6px" role="img" aria-label="a graph of crosspoints against k, the number of middle switches, for Mike’s exchange of 100 lines in 10 groups of 10. A dashed ember line at 10,000 is one big grid, 100 times 100. A teal straight line rising from 0 is three stages, 300 times k crosspoints. A gold dot at k = 10 marks 3,000 crosspoints, where calls may need moving. A plum dot at k = 19 marks 5,700, never blocked, since 9 plus 9 busy middle switches leave a 19th free. A grey dashed line near k = 33 marks where three stages would cost as much as one big grid."><line x1="58" x2="398" y1="224.0" y2="224.0" style="stroke:var(--ink);stroke-width:1"/><line x1="58.0" x2="58.0" y1="224.0" y2="228.0" style="stroke:var(--ink);stroke-width:1"/><text x="58.0" y="239.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">0</text><line x1="152.4" x2="152.4" y1="224.0" y2="228.0" style="stroke:var(--ink);stroke-width:1"/><text x="152.4" y="239.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">10</text><line x1="237.4" x2="237.4" y1="224.0" y2="228.0" style="stroke:var(--ink);stroke-width:1"/><text x="237.4" y="239.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">19</text><line x1="341.3" x2="341.3" y1="224.0" y2="228.0" style="stroke:var(--ink);stroke-width:1"/><text x="341.3" y="239.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">30</text><line x1="58" x2="398" y1="192.3" y2="192.3" style="stroke:var(--grid);stroke-width:.7"/><text x="54" y="196.3" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">2,000</text><line x1="58" x2="398" y1="160.7" y2="160.7" style="stroke:var(--grid);stroke-width:.7"/><text x="54" y="164.7" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">4,000</text><line x1="58" x2="398" y1="129.0" y2="129.0" style="stroke:var(--grid);stroke-width:.7"/><text x="54" y="133.0" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">6,000</text><line x1="58" x2="398" y1="97.3" y2="97.3" style="stroke:var(--grid);stroke-width:.7"/><text x="54" y="101.3" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">8,000</text><line x1="58" x2="398" y1="65.7" y2="65.7" style="stroke:var(--grid);stroke-width:.7"/><text x="54" y="69.7" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">10,000</text><line x1="58" x2="398" y1="34.0" y2="34.0" style="stroke:var(--grid);stroke-width:.7"/><text x="54" y="38.0" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">12,000</text><line x1="58.0" y1="65.7" x2="398.0" y2="65.7" style="stroke:var(--ember);stroke-width:2;stroke-dasharray:6 3"/><text x="62.7" y="59.7" text-anchor="start" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">one big grid: 100 × 100 = 10,000</text><polyline points="58.0,224.0 398.0,53.0" style="fill:none;stroke:var(--teal);stroke-width:2.4"/><text x="294.1" y="87.8" text-anchor="end" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">three stages: 300k</text><line x1="372.8" x2="372.8" y1="224.0" y2="65.7" style="stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3"/><text x="368.5" y="205.0" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">equal near 33</text><line x1="152.4" y1="224.0" x2="152.4" y2="176.5" style="stroke:var(--gold);stroke-width:1;stroke-dasharray:2 3"/><line x1="237.4" y1="224.0" x2="237.4" y2="133.8" style="stroke:var(--plum);stroke-width:1;stroke-dasharray:2 3"/><circle cx="152.4" cy="176.5" r="5" style="fill:var(--gold)"/><circle cx="237.4" cy="133.8" r="5" style="fill:var(--plum)"/><text x="160.4" y="188.5" text-anchor="start" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">k = 10: 3,000</text><text x="160.4" y="201.5" text-anchor="start" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">calls may need moving</text><text x="245.4" y="145.8" text-anchor="start" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">k = 19: 5,700</text><text x="245.4" y="158.8" text-anchor="start" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">never blocked: 9 + 9 + 1</text><text x="10.0" y="24.0" text-anchor="start" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">crosspoints</text><text x="210.0" y="264" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">k, the number of middle switches</text><text x="210.0" y="282" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">Mike’s 100 lines: 10 groups of 10, three stages</text></svg></div><!--/gfig 42eng52-->
+  <!--gwid 42eng52--><section class="pic gwid">
+    <div class="eyebrow">The picture · choose the groups and the middle switches</div>
+    <div class="panels">
+    <div class="panel"><canvas id="a37kv"></canvas><div class="kn"><span class="m">lines per group n</span><input type="range" id="a37kn" min="2" max="20" step="1" value="10"><output id="a37kno"></output></div><div class="kn"><span class="m">groups</span><input type="range" id="a37kr" min="2" max="20" step="1" value="10"><output id="a37kro"></output></div><div class="kn"><span class="m">middle switches k</span><input type="range" id="a37kk" min="1" max="40" step="1" value="19"><output id="a37kko"></output></div><div class="cap">Top: crosspoints of one big grid (ember) and of three stages (teal). Below: the k middle switches, seen by a new call at its worst. Gold: those the other n − 1 lines of its first switch may hold; plum: those the other n − 1 lines of its last switch may hold; teal: free for the new call.</div><div class="verdict" id="a37kr2"></div></div>
+  </div>
+  </section><!--/gwid 42eng52-->
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·eng5.2.1</span><span class="ph understand">understand</span>Why do stages of small switches need fewer crosspoints than one big grid, and why do twice as many middle switches as a group’s lines, less one, keep every new path from being blocked?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42eng53">
+  <h2 class="sthead"><span class="stno">42eng53</span>Layers That Cross Without Touching</h2>
+  <p data-pid="55f93f">Claire designs a small block on a chip where 8 contacts must each be joined to every other. In one flat layer of metal, two wires that cross would touch. A flat graph with 8 dots has at most 3 times 8 less 6 links (42d2), so the 28 wires cannot all lie in one layer however they are drawn.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s block, 8 contacts">
+E = 8 \times 7 \div 2 = 28 @@ every pair joined
+3 \times 8 - 6 = 18 @@ most one layer holds (42d2)
+\htmlClass{new}{28 - 18 = 10 \text{ off the layer}} @@ at least two layers
+  </pre>
+  <p data-pid="bdcddb">From here on, a <i>layer</i> is one flat sheet of wiring, and a <i>hole</i> is a short upright conductor that joins a wire on one layer to a wire on the next. A dot that appears on two layers through a hole lets a path climb over another and come back down.</p>
+  <p data-pid="a482c7">Inventors added layers one at a time. A method of fabricating magnetic core arrays of 1964 laid all the links between its cores as one printed layer, and modular memory structures of the same year printed lines on sheets and stacked them crosswise. Magnetic thin film memory elements of 1973 made two crossing layers on separate carriers and joined them face to face. An alpha-numeric display of 1974 stacked its crossing leads in layers with insulation between. A method of manufacturing semiconductor devices of 1976 kept one metal layer and passed each crossing under it through a buried conductor; structures of 1979 put a second plane of wiring above the first, with holes between, and the crossings vanished. A chip of 1990 wired both above and below its parts, and a galvanic switch of 1993 stacked a whole switching grid in three dimensions.</p>
+  <p data-pid="b8afc2">Layers also let one chip serve many products. Universal logic circuit modules of 1986 laid down a stock grid of identical cells and changed only the wiring layers on top for each customer, and a master slice method of 1991 did the same; programmable logic of 1984 went further, setting the wiring after the chip was made. <a href="r21chem9.html">21·chem9</a> carves the layers, and <a href="r13elec.html">13·elec</a> wires a board the same way.</p>
+  <p data-pid="64252f">Layer technique: <b>where paths must cross in a small space, stack flat layers of wiring with holes between them; a flat layer joining V points holds at most 3V less 6 links, so a network with more links than that needs more than one layer, and some, such as five points all joined or three to three, cannot lie flat at all; a stock grid of cells with only the wiring layers changed gives many products from one base.</b></p>
+  <!--gfig 42eng53--><div class="gfigs" data-gfig="42eng53" data-story="[[&quot;Join every pair of V contacts and you need V × (V − 1) ÷ 2 links. The bars show them for V from 3 to 10.&quot;, []], [&quot;One flat layer holds at most 3V − 6 links (42d2), the gold line. It grows far more slowly than the bars.&quot;, [&quot;gold&quot;, &quot;~3V − 6&quot;]], [&quot;Five points all joined is the first to pass the line: 10 links against 9, so it can never lie flat.&quot;, [&quot;~5 all joined&quot;]], [&quot;Claire’s block, V = 8: 28 links, but one layer holds 18. At least 10 must leave the layer, so she needs a second layer with holes between.&quot;, [&quot;ember&quot;, &quot;~28 − 18 = 10&quot;]]]"><svg class="gfig" viewBox="0 0 420 300" style="width:100%;max-width:440px;display:block;margin:12px auto;background:var(--card);border:1px solid var(--grid);border-radius:6px" role="img" aria-label="a bar chart of the links needed to join every pair of V contacts, for V from 3 to 10: 3, 6, 10, 15, 21, 28, 36 and 45. A gold line marks 3V minus 6, the most links one flat layer can hold: 3, 6, 9, 12, 15, 18, 21, 24. Each bar is teal up to the gold line and ember above it. At V = 5 the bar first passes the line, 10 against 9, so five points all joined cannot lie flat. At V = 8, Claire’s block, the bar is 28 against 18: 28 minus 18 = 10 links must leave the layer, so at least two layers are needed."><line x1="44" x2="400" y1="230.0" y2="230.0" style="stroke:var(--ink);stroke-width:1"/><line x1="66.2" x2="66.2" y1="230.0" y2="234.0" style="stroke:var(--ink);stroke-width:1"/><text x="66.2" y="245.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">3</text><line x1="110.8" x2="110.8" y1="230.0" y2="234.0" style="stroke:var(--ink);stroke-width:1"/><text x="110.8" y="245.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">4</text><line x1="155.2" x2="155.2" y1="230.0" y2="234.0" style="stroke:var(--ink);stroke-width:1"/><text x="155.2" y="245.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">5</text><line x1="199.8" x2="199.8" y1="230.0" y2="234.0" style="stroke:var(--ink);stroke-width:1"/><text x="199.8" y="245.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">6</text><line x1="244.2" x2="244.2" y1="230.0" y2="234.0" style="stroke:var(--ink);stroke-width:1"/><text x="244.2" y="245.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">7</text><line x1="288.8" x2="288.8" y1="230.0" y2="234.0" style="stroke:var(--ink);stroke-width:1"/><text x="288.8" y="245.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">8</text><line x1="333.2" x2="333.2" y1="230.0" y2="234.0" style="stroke:var(--ink);stroke-width:1"/><text x="333.2" y="245.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">9</text><line x1="377.8" x2="377.8" y1="230.0" y2="234.0" style="stroke:var(--ink);stroke-width:1"/><text x="377.8" y="245.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">10</text><line x1="44" x2="400" y1="189.2" y2="189.2" style="stroke:var(--grid);stroke-width:.7"/><text x="40" y="193.2" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">10</text><line x1="44" x2="400" y1="148.3" y2="148.3" style="stroke:var(--grid);stroke-width:.7"/><text x="40" y="152.3" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">20</text><line x1="44" x2="400" y1="107.5" y2="107.5" style="stroke:var(--grid);stroke-width:.7"/><text x="40" y="111.5" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">30</text><line x1="44" x2="400" y1="66.7" y2="66.7" style="stroke:var(--grid);stroke-width:.7"/><text x="40" y="70.7" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">40</text><rect x="51.1" y="217.8" width="30.3" height="12.2" style="fill:var(--teal);fill-opacity:0.55;stroke:var(--card);stroke-width:.6"/><text x="66.2" y="213.8" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">3</text><rect x="95.6" y="205.5" width="30.3" height="24.5" style="fill:var(--teal);fill-opacity:0.55;stroke:var(--card);stroke-width:.6"/><text x="110.8" y="201.5" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">6</text><rect x="140.1" y="193.2" width="30.3" height="36.8" style="fill:var(--teal);fill-opacity:0.55;stroke:var(--card);stroke-width:.6"/><rect x="140.1" y="189.2" width="30.3" height="4.1" style="fill:var(--ember);fill-opacity:0.6;stroke:var(--card);stroke-width:.6"/><text x="155.2" y="185.2" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">10</text><rect x="184.6" y="181.0" width="30.3" height="49.0" style="fill:var(--teal);fill-opacity:0.55;stroke:var(--card);stroke-width:.6"/><rect x="184.6" y="168.8" width="30.3" height="12.2" style="fill:var(--ember);fill-opacity:0.6;stroke:var(--card);stroke-width:.6"/><text x="199.8" y="164.8" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">15</text><rect x="229.1" y="168.8" width="30.3" height="61.2" style="fill:var(--teal);fill-opacity:0.55;stroke:var(--card);stroke-width:.6"/><rect x="229.1" y="144.2" width="30.3" height="24.5" style="fill:var(--ember);fill-opacity:0.6;stroke:var(--card);stroke-width:.6"/><text x="244.2" y="140.2" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">21</text><rect x="273.6" y="156.5" width="30.3" height="73.5" style="fill:var(--teal);fill-opacity:0.55;stroke:var(--card);stroke-width:.6"/><rect x="273.6" y="115.7" width="30.3" height="40.8" style="fill:var(--ember);fill-opacity:0.6;stroke:var(--card);stroke-width:.6"/><text x="288.8" y="111.7" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">28</text><rect x="318.1" y="144.2" width="30.3" height="85.8" style="fill:var(--teal);fill-opacity:0.55;stroke:var(--card);stroke-width:.6"/><rect x="318.1" y="83.0" width="30.3" height="61.2" style="fill:var(--ember);fill-opacity:0.6;stroke:var(--card);stroke-width:.6"/><text x="333.2" y="79.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">36</text><rect x="362.6" y="132.0" width="30.3" height="98.0" style="fill:var(--teal);fill-opacity:0.55;stroke:var(--card);stroke-width:.6"/><rect x="362.6" y="46.2" width="30.3" height="85.8" style="fill:var(--ember);fill-opacity:0.6;stroke:var(--card);stroke-width:.6"/><text x="377.8" y="42.2" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">45</text><polyline points="66.2,217.8 110.8,205.5 155.2,193.2 199.8,181.0 244.2,168.8 288.8,156.5 333.2,144.2 377.8,132.0" style="fill:none;stroke:var(--gold);stroke-width:2.2"/><circle cx="66.2" cy="217.8" r="3" style="fill:var(--gold)"/><circle cx="110.8" cy="205.5" r="3" style="fill:var(--gold)"/><circle cx="155.2" cy="193.2" r="3" style="fill:var(--gold)"/><circle cx="199.8" cy="181.0" r="3" style="fill:var(--gold)"/><circle cx="244.2" cy="168.8" r="3" style="fill:var(--gold)"/><circle cx="288.8" cy="156.5" r="3" style="fill:var(--gold)"/><circle cx="333.2" cy="144.2" r="3" style="fill:var(--gold)"/><circle cx="377.8" cy="132.0" r="3" style="fill:var(--gold)"/><text x="278.8" y="160.5" text-anchor="end" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">18</text><text x="133.2" y="185.2" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">5 all joined: 10 &gt; 9</text><text x="268.7" y="103.4" text-anchor="end" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">28 − 18 = 10 off the layer</text><text x="10.0" y="24.0" text-anchor="start" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">links</text><rect x="56" y="42" width="18" height="10" rx="2" style="fill:var(--teal);fill-opacity:.5"/><text x="80" y="52" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">links one flat layer can take</text><rect x="56" y="58" width="18" height="10" rx="2" style="fill:var(--ember);fill-opacity:.5"/><text x="80" y="68" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">links that must leave the layer</text><line x1="56" x2="74" y1="80" y2="80" style="stroke:var(--gold);stroke-width:2"/><text x="80" y="84" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">3V − 6, most one layer holds</text><text x="210.0" y="274" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">V, contacts with every pair joined: V × (V − 1) ÷ 2 links</text><text x="210.0" y="292" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">Claire’s block: V = 8, 28 links</text></svg></div><!--/gfig 42eng53-->
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·eng5.3.1</span><span class="ph understand">understand</span>Why can some networks of wires never lie in one flat layer, and how does a stack of layers with holes between them let paths cross without touching?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42eng54">
+  <h2 class="sthead"><span class="stno">42eng54</span>Sort by Address, and Where It Climbs</h2>
+  <p data-pid="5b7b03">Jean’s parcel hall has 16 chutes. Each parcel carries a code of four digits, each 0 or 1. The belt meets a two-way junction that reads the first digit and turns the parcel left for 0 and right for 1; each of the two belts after it meets a junction that reads the second digit; and so on, four rows of junctions in all. No one tells the junctions where a parcel goes: the parcel carries it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s parcel hall">
+2 \times 2 \times 2 \times 2 = 16 \text{ chutes} @@ one digit per row
+1 + 2 + 4 + 8 = 15 \text{ junctions} @@ each reads one digit
+\htmlClass{new}{1011:\ \text{right, left, right, right}} @@ the code is the route
+  </pre>
+  <p data-pid="7b76e0">From here on, an <i>address</i> is a code carried by the thing itself that says where it is to go. A machine for sorting perforated cards of 1933 set catches on each card as it passed a slanted cam line, so the card carried its own routing to its compartment. Printing machines of 1958 read records in stages, each stage steering a record to the device it needed. An article sorting system of 1970 tagged each item and diverted it by signal, and a vehicle travel control device of 1986 buried guide paths and switch points in a floor, so vehicles changed their route by reading the floor. A packet switch of 1992 let each packet carry its route through the lines (<a href="r42eng4.html">42·eng4</a>).</p>
+  <p data-pid="fe4030">Two parcels may reach one junction together and want the same way out; one must wait, and how long it waits is <a href="r42eng4.html">42·eng4</a>’s line at one window. When a route is cut or full, <a href="r42eng6.html">42·eng6</a> keeps a second path. Higher up, 46·comp7 keeps packets moving through switches and rings, and 43·comp3 lets many transmitters share one channel.</p>
+  <p data-pid="17335e">Address technique: <b>let each thing carry its own address, and lay out the paths as stages of small junctions, each reading one part of the address and choosing one way out; with two ways at each junction, each added stage doubles the places reached, and no central control need know where anything goes; two things that want one way out at once must take turns.</b></p>
+  <!--gwid 42eng54--><section class="pic gwid">
+    <div class="eyebrow">The picture · choose the rows of junctions and a parcel’s chute</div>
+    <div class="panels">
+    <div class="panel"><canvas id="a37av"></canvas><div class="kn"><span class="m">rows of junctions</span><input type="range" id="a37ad" min="1" max="5" step="1" value="4"><output id="a37ado"></output></div><div class="kn"><span class="m">chute, as a code</span><input type="range" id="a37ac" min="0" max="15" step="1" value="11"><output id="a37aco"></output></div><div class="cap">Each dot is a two-way junction that reads one digit of the parcel’s code: 0 turns left, 1 turns right. Ember: the parcel’s route; gold: the junctions it meets and the digit each reads; teal: the chute it lands in. Grey: the rest of the hall.</div><div class="verdict" id="a37ar"></div></div>
+  </div>
+  </section><!--/gwid 42eng54-->
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·eng5.4.1</span><span class="ph understand">understand</span>Why does a thing that carries its own address need no central control to reach its place, and what does each added stage of two-way junctions do to the places it can reach?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42eng55">
+  <h2 class="sthead"><span class="stno">42eng55</span>Moves to Watch Out For</h2>
+  <p data-pid="1f9886">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a wire to every lamp}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but rows and columns reach a times b with a plus b (42eng51)
+\text{one big grid for many lines}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; crosspoints grow as the square; stages need far fewer (42eng52)
+\text{as many middle switches as a group’s lines}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; without moving calls, twice that less one are needed (42eng52)
+\text{draw it again until nothing crosses}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; past 3V less 6 links no flat drawing exists; add a layer (42eng53)
+\text{a central list of every parcel’s chute}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but the address each carries routes it (42eng54)
+\text{let two things take one way out at once}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; they collide; one must wait its turn (42eng54)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·eng5.5.1</span><span class="ph understand">understand</span>Which move above keeps redrawing a network that can never lie flat, and what count tells in advance that one layer cannot hold it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·eng5.6.1</span><span class="tagq">do</span>Choose a number of lines and a group size, and count the crosspoints of one big grid and of three stages with enough middle switches that no new path is blocked.</div>
+  <div class="chq"><span class="chid">42·eng5.6.2</span><span class="tagq">make</span>Design a sorting layout for a set of destinations: say what address each item carries, what each junction reads, and how many rows of junctions are needed.</div>
+  <div class="chq"><span class="chid">42·eng5.6.3</span><span class="tagq">converse</span>A network of wires has fewer links than one flat layer can hold. Decide whether that means it can be drawn flat, and give a reason.</div>
+  <div class="chq"><span class="chid">42·eng5.6.4</span><span class="tagq">edge</span>Say what happens to the crosspoints a staged network saves as the number of lines grows very large, and as the groups grow to the whole set of lines.</div>
+  <div class="chq"><span class="chid">42·eng5.6.5</span><span class="tagq">open</span>Choose a place where many things must reach many places in a small space, a building, a town or a machine, and say whether rows and columns, stages, layers or addresses describe it best.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42eng4.html">← 42·eng4 · how many messages fit on one line?</a><a href="r42eng6.html">42·eng6 · why feed every load by more than one path? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="14cc35">Lamps or contacts at the crossings of rows and columns form a <b>matrix</b>, and lighting a display row by row is <b>multiplexed display</b> or <b>matrix scanning</b>; a full grid of crosspoints is a <b>crossbar switch</b> or <b>switch matrix</b>, and as a graph the <b>complete bipartite graph</b>. Stages of small switches form a <b>multistage interconnection network</b>, the three-stage kind a <b>Clos network</b>; one that never blocks a new path is <b>strict-sense nonblocking</b>, and one that can carry every set of calls if calls may be moved is <b>rearrangeably nonblocking</b>. Wiring layers are <b>metal layers</b> or <b>interconnect</b>, the hole between them a <b>via</b>, the buried crossing an <b>underpass</b>, and the fewest flat layers a graph needs is its <b>thickness</b>; a graph that can be drawn flat is a <b>planar graph</b>. A stock grid of cells with custom wiring is a <b>gate array</b> or <b>master slice</b>, and logic wired after making a <b>programmable logic device</b>. Routing by an address the item carries is <b>self-routing</b>, stages of two-way junctions reading one digit each form a <b>banyan</b> or <b>butterfly network</b>, and a parcel hall’s sorter is a <b>sortation conveyor</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="18f0e0">From the United States patent office’s Official Gazette, as the sweep of patents records them: a machine for sorting perforated cards, 1933; a crossbar tandem office for telephone systems, 1951; a switching device of primary and secondary crossbar switches, 1954; printing machines reading records in stages, 1958; a tape drive and recording apparatus, 1959; a magnetic tape apparatus with a crossbar switch claim, 1961; a multi-contact switching device, 1963; crossbar switches for automatic telephone systems, 1964; a method of fabricating magnetic core arrays, 1964; an electric switching assembly for organs, 1964; modular memory structures, 1964; a telecommunication coordinate relay switching system, 1968; a woven magnetic memory device, 1968; an article sorting system controlled by radio frequency signals, 1970; magnetic thin film memory elements, 1973; an alpha-numeric LED display, 1974; a scannable light emitting diode array, 1975; a method of manufacturing semiconductor devices, 1976; semiconductor integrated circuit structures, 1979; programmable logic, 1984; universal logic circuit modules, 1986; a vehicle travel control device, 1986; an integrated circuit with metal layers above and below, 1990; a video production facility, 1991; a master slice method, 1991; a packet switch, 1992; a galvanic switch for a three-dimensional coupling matrix, 1993. Where no inventor is named here, the sweep’s lines do not give one. Charles Clos described the three-stage network that never blocks in 1953 (not yet revisited). Kazimierz Kuratowski showed in 1930 that five points all joined and three to three are the only obstacles to drawing flat (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<!--gwjs 42eng54--><script>
+(function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
+const th=v=>Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');
+const bx=(P,x0,x1,y0,y1,c,op)=>{ P.ctx.globalAlpha=op; P.poly([[x0,y0],[x1,y0],[x1,y1],[x0,y1]],null,c); P.ctx.globalAlpha=1; };
+const P=plane($('a37av'),{x:[0,1],y:[0,1],grid:0,labels:false,aspect:0.66,draw:P=>{
+  const d=+$('a37ad').value, M=1<<d; $('a37ac').max=M-1; const c=Math.min(+$('a37ac').value,M-1);
+  const code=c.toString(2).padStart(d,'0'), X=(l,i)=>0.04+0.92*(i+0.5)/(1<<l), Y=l=>0.9-l*0.72/d;
+  for(let l=0;l<d;l++) for(let i=0;i<(1<<l);i++) for(let s=0;s<2;s++) P.line(X(l,i),Y(l),X(l+1,2*i+s),Y(l+1),'--grid',1.2);
+  let i=0; for(let l=0;l<d;l++){ const s=+code[l]; P.line(X(l,i),Y(l),X(l+1,2*i+s),Y(l+1),'--ember',3); i=2*i+s; }
+  i=0; for(let l=0;l<d;l++){ for(let j=0;j<(1<<l);j++) if(j!==i) P.dot(X(l,j),Y(l),'--muted',3);
+    P.dot(X(l,i),Y(l),'--gold',5.5); P.text(code[l],X(l,i),Y(l)+0.04,'--ink','center',12); i=2*i+(+code[l]); }
+  const w=0.92/M; for(let j=0;j<M;j++) bx(P,0.04+j*w+w*0.15,0.04+(j+1)*w-w*0.15,Y(d)-0.07,Y(d)-0.01,j===c?'--teal':'--muted',j===c?0.8:0.3);
+  P.text('chute '+code,X(d,c),Y(d)-0.13,'--teal',X(d,c)<0.15?'left':X(d,c)>0.85?'right':'center',12);
+  $('a37ado').textContent=String(d); $('a37aco').textContent=code;
+  const way=code.split('').map(q=>q==='1'?'right':'left').join(', '), pw=Array(d).fill(2).join(' × '), js=[]; for(let l=0;l<d;l++) js.push(1<<l);
+  $('a37ar').textContent='Code '+code+': '+way+'. '+d+' row'+(d>1?'s':'')+' of junctions: '+pw+' = '+M+' chutes, '+js.join(' + ')+' = '+(M-1)+' junctions, each reading one digit. One more row doubles the chutes; no one but the parcel knows where it goes.'; }});
+['a37ad','a37ac'].forEach(id=>$(id).oninput=()=>P.redraw()); P.redraw();
+})();
+</script><!--/gwjs 42eng54-->
+<!--gwjs 42eng52--><script>
+(function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
+const th=v=>Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');
+const bx=(P,x0,x1,y0,y1,c,op)=>{ P.ctx.globalAlpha=op; P.poly([[x0,y0],[x1,y0],[x1,y1],[x0,y1]],null,c); P.ctx.globalAlpha=1; };
+const P=plane($('a37kv'),{x:[0,1],y:[0,1],grid:0,labels:false,aspect:0.66,draw:P=>{
+  const n=+$('a37kn').value, r=+$('a37kr').value, k=+$('a37kk').value, N=n*r, big=N*N, st=k*(2*r*n+r*r), sc=Math.max(big,st)*1.04, L=x=>0.02+0.96*x/sc;
+  P.text('one big grid: '+N+' × '+N+' = '+th(big),0.02,0.9,'--ink','left',11); bx(P,0.02,L(big),0.78,0.86,'--ember',0.6);
+  P.text('three stages: '+th(st),0.02,0.7,'--ink','left',11); bx(P,0.02,L(st),0.58,0.66,'--teal',0.6);
+  P.text('middle switches, worst case for one new call',0.02,0.44,'--muted','left',10);
+  const w=0.96/Math.max(k,12), g1=Math.min(k,n-1), g2=Math.min(k-g1,n-1);
+  for(let i=0;i<k;i++){ const c=i<g1?'--gold':i<g1+g2?'--plum':'--teal'; bx(P,0.02+i*w+w*0.12,0.02+(i+1)*w-w*0.12,0.18,0.36,c,0.7); }
+  const free=k-g1-g2;
+  P.text(free>0?free+' free':'none free: blocked',0.02,0.06,free>0?'--teal':'--ember','left',11);
+  $('a37kno').textContent=String(n); $('a37kro').textContent=String(r); $('a37kko').textContent=String(k);
+  let v=N+' lines in '+r+' groups of '+n+', '+k+' middle switches: '+th(r*n*k)+' + '+th(k*r*r)+' + '+th(r*n*k)+' = '+th(st)+' crosspoints, against '+th(big)+' for one big grid. ';
+  if(k>=2*n-1) v+='k ≥ 2 × '+n+' − 1 = '+(2*n-1)+': at most '+(2*n-2)+' are busy, so a new call is never blocked.';
+  else if(k>=n) v+='k is under '+(2*n-1)+': a new call can be blocked, but with k ≥ '+n+' every set of calls fits if calls already up may be moved.';
+  else v+='k is under '+n+': a full first switch has '+n+' calls and only '+k+' ways out, so some sets of calls cannot be carried at all.';
+  $('a37kr2').textContent=v; }});
+['a37kn','a37kr','a37kk'].forEach(id=>$(id).oninput=()=>P.redraw()); P.redraw();
+})();
+</script><!--/gwjs 42eng52-->
+<!--gwjs 42eng51--><script>
+(function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
+const rng=s=>{ s=s>>>0; return ()=>{ s=(s*1664525+1013904223)>>>0; return (s+0.5)/4294967296; }; };
+const th=v=>Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');
+const bx=(P,x0,x1,y0,y1,c,op)=>{ P.ctx.globalAlpha=op; P.poly([[x0,y0],[x1,y0],[x1,y1],[x0,y1]],null,c); P.ctx.globalAlpha=1; };
+const g=rng(4251), PAT=[]; for(let i=0;i<16;i++){ const r=[]; for(let j=0;j<32;j++) r.push(g()<0.45); PAT.push(r); }
+const P=plane($('a37sv'),{x:[0,1],y:[0,1],grid:0,labels:false,aspect:0.62,draw:P=>{
+  const a=+$('a37sa').value, b=+$('a37sb').value; $('a37sr').max=a; const r=Math.min(+$('a37sr').value,a);
+  const x0=0.14,x1=0.98,y0=0.04,y1=0.86, dx=(x1-x0)/b, dy=(y1-y0)/a, X=j=>x0+(j+0.5)*dx, Y=i=>y1-(i+0.5)*dy;
+  for(let j=0;j<b;j++){ const on=PAT[r-1][j]; P.line(X(j),y0,X(j),0.92,on?'--teal':'--grid',on?2:1); }
+  for(let i=0;i<a;i++){ const on=(i===r-1); P.line(0.12,Y(i),x1,Y(i),on?'--ember':'--grid',on?2.4:1); }
+  const rad=Math.max(1.6,Math.min(5,180/Math.max(a,b)/2)); let lit=0;
+  for(let i=0;i<a;i++) for(let j=0;j<b;j++){ const on=(i===r-1)&&PAT[i][j]; if(on) lit++; P.dot(X(j),Y(i),on?'--gold':'--muted',on?rad*1.3:rad*0.7); }
+  P.text('row '+r,0.0,Y(r-1)-0.015,'--ember','left',10);
+  P.text(b+' column leads',x1,0.94,'--muted','right',10); P.text(a+' row leads',0.01,0.94,'--muted','left',10);
+  $('a37sao').textContent=String(a); $('a37sbo').textContent=String(b); $('a37sro').textContent=String(r);
+  $('a37sr2').textContent=a+' × '+b+' = '+th(a*b)+' lamps, reached by '+a+' + '+b+' = '+(a+b)+' leads instead of '+th(a*b)+' wires, one to each lamp. Row '+r+' is driven now and '+lit+' of its lamps light; each row is lit only 1/'+a+' of the time, so it must be driven brighter to look steady.'; }});
+['a37sa','a37sb','a37sr'].forEach(id=>$(id).oninput=()=>P.redraw()); P.redraw();
+})();
+</script><!--/gwjs 42eng51-->
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

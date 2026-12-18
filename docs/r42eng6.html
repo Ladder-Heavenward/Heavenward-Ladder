@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42·eng6 · Why Feed Every Load by More Than One Path?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r42eng5.html">← 42·eng5 how do many paths share a small space without crossing?</a><a href="r42logi10.html">next: 42·logi10 how do you bring a project in sooner? →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">42·eng6 · engineering</span></div>
+  <h1>Why Feed Every Load by More Than One Path?</h1>
+  <p data-pid="3152da">Why feed every load by more than one path? A boiler must be fed with water, a telephone call must reach its far end, a block on a chip must be reached by its wiring, a house must be reached by power. If only one path reaches it, the loss of any part along that path cuts it off. Inventors kept making one move: lay the network so that each place is reached by two or more paths that share no part, and the network keeps working when one path fails. The number of parts that must be cut to isolate a place is how many failures it survives. This page teaches the move with real cases from the patent office’s records, oldest first, and reads them with 42a2’s paths and cycles, 42b2’s trees, and 42f’s flows and cuts.</p>
+  <p class="gesture" data-pid="a67488">Draw the network as dots and links. For each place that must be served, ask how many links, or how many dots, must be lost before no path reaches it. If the answer is one, a single failure cuts it off: add a link that closes a cycle through it. Then ask whether the paths that remain can still carry the whole load.</p>
+</header>
+
+<section class="class step" data-step="42eng61">
+  <h2 class="sthead"><span class="stno">42eng61</span>A Tree Breaks at Any Branch, a Ring Does Not</h2>
+  <p data-pid="a3accb">Mike’s farm has a well and five sheds, and water reaches the sheds by pipes. He lays the pipes as a tree: the fewest pipes that join every shed to the well. A tree on six dots has five links (42b2), and every link is needed, so a burst in any one pipe leaves at least one shed dry.</p>
+  <p data-pid="6b8d7c">Mike adds one more pipe, from the last shed back to the well. Now the pipes form a ring. Dropping a link of a cycle leaves the graph in one piece (42b2), so after any one burst every shed is still reached, going the other way around.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s farm, six dots">
+\text{tree: } 6 - 1 = 5 \text{ pipes} @@ one piece, no cycle (42b2)
+\text{lose any one: two pieces} @@ some shed is dry
+\text{ring: } 5 + 1 = 6 \text{ pipes} @@ one cycle through all
+\htmlClass{new}{\text{lose any one: still one piece}} @@ drop a link of a cycle (42b2)
+  </pre>
+  <p data-pid="4a5990">From here on, a place’s <i>cut count</i> is the fewest links whose loss parts it from its source. In the tree every shed has cut count one. In the ring every shed has cut count two. Give every link capacity one, each way: then the bottleneck technique (42f3), with the whole-flow technique beside it, says the cut count is also the most paths from the source to the place that share no link. Counting cuts and counting separate paths give the same number.</p>
+  <p data-pid="085f4e">The oldest case in this sweep is a steam-boiler feeder of 1918. A boiler must never run short of water, so it was given two feeders and cross-valves, and either feeder could reach the boiler with or without the heater in its line: two paths for one vital supply. A crossbar tandem office for telephone systems of 1951 went the other way to save lines: every office joined one hub, so the links grew with the number of offices, not with the number of pairs. The hub is one dot that every call passes through, and losing it parts every pair.</p>
+  <p data-pid="f72587">Cut-count technique: <b>a place survives the loss of any parts fewer than its cut count, the fewest links whose loss parts it from its source; that count is also the most paths to it sharing no link, so a tree, where every count is one, breaks at any link, and closing a cycle through a place raises its count to at least two.</b></p>
+  <!--gfig 42eng61--><div class="gfigs" data-gfig="42eng61" data-story="[[&quot;Mike’s farm: a well and five sheds. On the left the pipes are a tree, on the right a ring.&quot;, []], [&quot;A tree on six dots has 6 − 1 = 5 pipes, and every one is needed.&quot;, [&quot;teal&quot;, &quot;~tree: 6 − 1 = 5&quot;]], [&quot;A burst between shed 2 and shed 3 parts the tree in two: sheds 3, 4 and 5 are dry. Every shed in a tree has cut count one.&quot;, [&quot;ember&quot;, &quot;~sheds 3, 4, 5 dry&quot;]], [&quot;One more pipe, from shed 5 back to the well, closes a cycle: 5 + 1 = 6 pipes.&quot;, [&quot;gold&quot;, &quot;~ring: 5&quot;, &quot;~added pipe&quot;]], [&quot;Now the same burst leaves every shed reached the other way round. Dropping a link of a cycle leaves one piece, so every shed has cut count two.&quot;, [&quot;gold&quot;, &quot;~still reached&quot;, &quot;~2 in the ring&quot;]]]"><svg class="gfig" viewBox="0 0 420 270" style="width:100%;max-width:440px;display:block;margin:12px auto;background:var(--card);border:1px solid var(--grid);border-radius:6px" role="img" aria-label="two drawings of Mike’s farm, a well and five sheds. On the left the pipes form a tree: well to shed 1, then 1 to 2, 2 to 3, 3 to 4 and 4 to 5, five teal pipes. An ember cross marks a burst in the pipe from shed 2 to shed 3, and sheds 3, 4 and 5 are ember: dry. On the right the same five pipes plus a gold dashed pipe from shed 5 back to the well make a ring of six pipes. The same burst leaves every shed teal, still reached the other way round. The footer says the cut count is 1 for every shed in the tree and 2 in the ring."><line x1="105.0" y1="54.0" x2="163.9" y2="88.0" style="stroke:var(--teal);stroke-width:3"/><line x1="163.9" y1="88.0" x2="163.9" y2="156.0" style="stroke:var(--teal);stroke-width:3"/><line x1="163.9" y1="156.0" x2="141.5" y2="168.9" style="stroke:var(--teal);stroke-width:3"/><line x1="127.4" y1="177.1" x2="105.0" y2="190.0" style="stroke:var(--teal);stroke-width:3"/><line x1="127.4" y1="166.0" x2="141.4" y2="180.0" style="stroke:var(--ember);stroke-width:3"/><line x1="127.4" y1="180.0" x2="141.4" y2="166.0" style="stroke:var(--ember);stroke-width:3"/><line x1="105.0" y1="190.0" x2="46.1" y2="156.0" style="stroke:var(--teal);stroke-width:3"/><line x1="46.1" y1="156.0" x2="46.1" y2="88.0" style="stroke:var(--teal);stroke-width:3"/><circle cx="105.0" cy="54.0" r="7" style="fill:var(--ink)"/><text x="105.0" y="42.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">well</text><circle cx="163.9" cy="88.0" r="6" style="fill:var(--teal)"/><text x="175.9" y="92.0" text-anchor="start" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">1</text><circle cx="163.9" cy="156.0" r="6" style="fill:var(--teal)"/><text x="175.9" y="160.0" text-anchor="start" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">2</text><circle cx="105.0" cy="190.0" r="6" style="fill:var(--ember)"/><text x="105.0" y="208.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">3</text><circle cx="46.1" cy="156.0" r="6" style="fill:var(--ember)"/><text x="34.1" y="160.0" text-anchor="end" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">4</text><circle cx="46.1" cy="88.0" r="6" style="fill:var(--ember)"/><text x="34.1" y="92.0" text-anchor="end" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">5</text><line x1="315.0" y1="54.0" x2="373.9" y2="88.0" style="stroke:var(--teal);stroke-width:3"/><line x1="373.9" y1="88.0" x2="373.9" y2="156.0" style="stroke:var(--teal);stroke-width:3"/><line x1="373.9" y1="156.0" x2="351.5" y2="168.9" style="stroke:var(--teal);stroke-width:3"/><line x1="337.4" y1="177.1" x2="315.0" y2="190.0" style="stroke:var(--teal);stroke-width:3"/><line x1="337.4" y1="166.0" x2="351.4" y2="180.0" style="stroke:var(--ember);stroke-width:3"/><line x1="337.4" y1="180.0" x2="351.4" y2="166.0" style="stroke:var(--ember);stroke-width:3"/><line x1="315.0" y1="190.0" x2="256.1" y2="156.0" style="stroke:var(--teal);stroke-width:3"/><line x1="256.1" y1="156.0" x2="256.1" y2="88.0" style="stroke:var(--teal);stroke-width:3"/><line x1="256.1" y1="88.0" x2="315.0" y2="54.0" style="stroke:var(--gold);stroke-width:3.4;stroke-dasharray:7 4"/><circle cx="315.0" cy="54.0" r="7" style="fill:var(--ink)"/><text x="315.0" y="42.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">well</text><circle cx="373.9" cy="88.0" r="6" style="fill:var(--teal)"/><text x="385.9" y="92.0" text-anchor="start" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">1</text><circle cx="373.9" cy="156.0" r="6" style="fill:var(--teal)"/><text x="385.9" y="160.0" text-anchor="start" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">2</text><circle cx="315.0" cy="190.0" r="6" style="fill:var(--teal)"/><text x="315.0" y="208.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">3</text><circle cx="256.1" cy="156.0" r="6" style="fill:var(--teal)"/><text x="244.1" y="160.0" text-anchor="end" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">4</text><circle cx="256.1" cy="88.0" r="6" style="fill:var(--teal)"/><text x="244.1" y="92.0" text-anchor="end" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">5</text><text x="105.0" y="222.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">tree: 6 − 1 = 5 pipes</text><text x="315.0" y="222.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">ring: 5 + 1 = 6 pipes</text><text x="105.0" y="238.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">burst: sheds 3, 4, 5 dry</text><text x="315.0" y="238.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">burst: every shed still reached</text><text x="276.0" y="62.0" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">added pipe</text><text x="210.0" y="262" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">cut count: 1 for every shed in the tree, 2 in the ring</text></svg></div><!--/gfig 42eng61-->
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·eng6.1.1</span><span class="ph understand">understand</span>What is a place’s cut count, why does it equal the most paths to the place that share no link, and why does every place in a tree have a count of one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42eng62">
+  <h2 class="sthead"><span class="stno">42eng62</span>Send the Call Around a Busy Exchange</h2>
+  <p data-pid="42b09a">Joy’s exchange A and exchange B are joined directly by ten lines. When all ten are busy, a new call from A to B need not fail: A can send it to exchange C, which passes it on to B, if both legs have a free line. A routing means for telephone system of 1963 did this by itself: when the direct path was full it tried a second path automatically, so more calls were completed with fewer lines.</p>
+  <p data-pid="617e48">From here on, an <i>overflow route</i> is a second path that takes what the direct path cannot. Each overflow route adds as much as its fullest leg allows: that is the push-along technique (42f2), with the least room on the route as the amount pushed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: spare lines from A to B">
+A \to B:\ 10 @@ direct
+A \to C \to B:\ \min(6, 4) = 4 @@ least room (42f2)
+A \to D \to B:\ \min(3, 5) = 3 @@ least room
+\htmlClass{new}{10 + 4 + 3 = 17} @@ calls at once
+S = \{A, C\}:\ 10 + 4 + 3 = 17 @@ a cut that proves it (42f3)
+  </pre>
+  <p data-pid="157743">The overflow routes do two jobs. When all is well they lift what gets through, here from ten calls to seventeen. When an exchange fails or is jammed, calls go around it: here losing C still leaves the direct lines and the route through D. A failed exchange is a lost dot, not a lost link, and the fewest dots whose loss parts two places equals the most paths between them that share no dot but their ends (42f.6.3).</p>
+  <p data-pid="28b9d2">Things other than calls are routed the same way. A vehicle travel control device of 1986 buried a network of guide paths with switch points in a floor, so a vehicle could be sent by another way without rails.</p>
+  <p data-pid="bcf851">Overflow technique: <b>when a direct path is full or lost, send the load by a second path through other places; each such path adds the least room along it, and the most that can get through is the smallest cut between the two ends, so an overflow route helps only where it crosses that cut.</b> How often every route is full at once is a matter of chance, and <a href="r42eng4.html">42·eng4</a> shares a few paths among many users.</p>
+  <!--gwid 42eng62--><section class="pic gwid">
+    <div class="eyebrow">The picture · choose the spare lines on each leg, and lose exchange C</div>
+    <div class="panels">
+    <div class="panel"><canvas id="a37ov"></canvas><div class="kn"><span class="m">A to B direct</span><input type="range" id="a37oa" min="0" max="20" step="1" value="10"><output id="a37oao"></output></div><div class="kn"><span class="m">A to C</span><input type="range" id="a37ob" min="0" max="12" step="1" value="6"><output id="a37obo"></output></div><div class="kn"><span class="m">C to B</span><input type="range" id="a37oc" min="0" max="12" step="1" value="4"><output id="a37oco"></output></div><div class="kn"><span class="m">A to D</span><input type="range" id="a37od" min="0" max="12" step="1" value="3"><output id="a37odo"></output></div><div class="kn"><span class="m">D to B</span><input type="range" id="a37oe" min="0" max="12" step="1" value="5"><output id="a37oeo"></output></div><div class="kn"><span class="m">exchange C lost (1 = yes)</span><input type="range" id="a37of" min="0" max="1" step="1" value="0"><output id="a37ofo"></output></div><div class="cap">Joy’s exchanges and their spare lines. Ink: the direct lines from A to B. On each overflow route the leg with least room is ember, the other teal. Plum ring: the places in the cut S, with A; the lines leaving S add up to the most calls at once.</div><div class="verdict" id="a37or"></div></div>
+  </div>
+  </section><!--/gwid 42eng62-->
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·eng6.2.1</span><span class="ph understand">understand</span>How much does an overflow route add to what a direct path carries, and why does the smallest cut between two places limit what all routes together can carry?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42eng63">
+  <h2 class="sthead"><span class="stno">42eng63</span>Route Around Damage on a Chip</h2>
+  <p data-pid="258fba">Claire’s wafer of silicon holds a grid of sixteen blocks, four by four, and the product needs twelve good ones joined in one piece. Testing finds two faulty blocks. Wiring laid as a tree would be cut wherever a faulty block sat on it; wiring laid as a grid, each block linked to its neighbours, leaves spare links to go around.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s wafer, four by four">
+4 \times 3 + 4 \times 3 = 24 \text{ links} @@ rows and columns
+16 - 1 = 15 @@ a tree would need (42b2)
+24 - 15 = 9 @@ spare links
+\htmlClass{new}{16 - 2 = 14 \ge 12} @@ good blocks, enough
+  </pre>
+  <p data-pid="27dc30">From here on, a <i>spare</i> is a block or a link built beyond what the product needs, so that faulty ones can be left out. A faulty block is a lost dot. An inner block has four neighbours, so it is cut off only if all four fail, but a corner block has only two: its dot cut count is two, and two faulty neighbours isolate it. Edges and corners are where the grid is thinnest.</p>
+  <p data-pid="7f4463">The routes must be chosen after testing, once the faults are known. A semiconductor device of 1989 put in wiring sections that can be made to conduct later, so the routes were chosen late, around what the test found. A monolithically integrated semiconductor device of 1988 reached every cell through a grid of wide and narrow bars, so each cell was reached by more than one path. <a href="r39comp20.html">39·comp20</a> finds which blocks have failed, and <a href="r04eng10.html">4·eng10</a> uses spare copies to tell which one is wrong.</p>
+  <p data-pid="43c877">Route-around technique: <b>build more blocks and more links than the product needs, laid as a grid rather than a tree; test, mark the faulty blocks as lost dots, and choose the routes afterwards among what remains; the thing still works while enough good blocks remain in one piece, and the places with fewest neighbours are the first to be cut off.</b> <a href="r42eng5.html">42·eng5</a> packs many routes into a small space.</p>
+  <!--gwid 42eng63--><section class="pic gwid">
+    <div class="eyebrow">The picture · choose the grid, the faults and how many good blocks are needed</div>
+    <div class="panels">
+    <div class="panel"><canvas id="a37cv"></canvas><div class="kn"><span class="m">blocks per side</span><input type="range" id="a37cm" min="3" max="8" step="1" value="4"><output id="a37cmo"></output></div><div class="kn"><span class="m">faulty blocks</span><input type="range" id="a37cf" min="0" max="16" step="1" value="2"><output id="a37cfo"></output></div><div class="kn"><span class="m">good blocks needed in one piece</span><input type="range" id="a37cn" min="1" max="16" step="1" value="12"><output id="a37cno"></output></div><div class="kn"><span class="m">test run (made-up faults)</span><input type="range" id="a37ct" min="1" max="30" step="1" value="1"><output id="a37cto"></output></div><div class="cap">Claire’s wafer as a grid of blocks, each linked to its neighbours. Ember with a cross: a faulty block, a lost dot. Teal: good blocks in the largest piece, with the links between them. Gold: good blocks cut off from it. Which blocks are faulty is made-up, seeded by the test run.</div><div class="verdict" id="a37cr"></div></div>
+  </div>
+  </section><!--/gwid 42eng63-->
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·eng6.3.1</span><span class="ph understand">understand</span>Why are the routes on a part with spares chosen after testing, and why are the places with fewest neighbours the first to be cut off?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42eng64">
+  <h2 class="sthead"><span class="stno">42eng64</span>Feed Each Load From Two Sides, and Where It Climbs</h2>
+  <p data-pid="044314">Sarah’s street has five houses on a ring of cable that starts and ends at one supply point, and each house draws 20 units. Normally each house is fed from both sides. If one cable section fails, every house is still reached the other way round, since its cut count is two. But the load must still fit: if the first section on one side fails, all five houses draw through the first section on the other side.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s ring, five houses">
+5 \times 20 = 100 @@ the whole load
+\text{both sides: about } 50 \text{ each} @@ all well
+\text{one side lost: } 100 \text{ on the other} @@ every house still reached
+\htmlClass{new}{\text{cable for } 60:\ 60 < 100} @@ reached, not fed (42f1)
+  </pre>
+  <p data-pid="934ac0">So two paths are not enough by themselves. From here on, the <i>one-loss rule</i> says a network must still carry its whole load after the loss of any one part. Join the loads to one sink, each by a link of capacity its draw, as 42f.6.3 reduces many sinks to one. Then the rule says: after any one link is removed, the smallest cut between source and sink is still at least the whole load (42f1, 42f3). A cut count of two is needed; enough capacity on every surviving path is needed too.</p>
+  <p data-pid="f9e9ee">A meshed network goes further: many supply points and many cross links, so most loads are fed from several sides at once, and the loss of a supply point is survived as well as the loss of a cable. The steam-boiler feeder of 1918 was the same rule on a small scale: either feeder alone had to supply the whole boiler.</p>
+  <p data-pid="40947f">One-loss technique: <b>to make a network survive the loss of any one part, give every load a cut count of at least two, by rings or meshes rather than trees, and size every link so that after any one loss the smallest cut between the supplies and the loads still covers the whole load.</b></p>
+  <p data-pid="41f0cb">Where it climbs: before a network can send a load around a failed path it must decide that the path has failed and not merely slowed, and rung 46 shows, in 46·eng and 46·eng2, that this cannot always be told in time.</p>
+  <!--gfig 42eng64--><div class="gfigs" data-gfig="42eng64" data-story="[[&quot;Sarah’s five houses each draw 20 on a ring of cable that starts and ends at one supply, 5 × 20 = 100 in all.&quot;, []], [&quot;All well, each house is fed from its nearer side, so about 50 leaves the supply each way and the middle sections carry little.&quot;, [&quot;teal&quot;, &quot;~50&quot;]], [&quot;Lose the first section on one side and every house is still reached the other way. But now the last section carries the whole 100.&quot;, [&quot;ember&quot;, &quot;~lost&quot;, &quot;~100&quot;]], [&quot;Cable for 60 is enough when all is well, yet 60 is less than 100 after the loss: the houses are reached, not fed. Each section must be sized for 100.&quot;, [&quot;gold&quot;, &quot;~cable for 60&quot;, &quot;~reached, not fed&quot;]]]"><svg class="gfig" viewBox="0 0 420 320" style="width:100%;max-width:440px;display:block;margin:12px auto;background:var(--card);border:1px solid var(--grid);border-radius:6px" role="img" aria-label="a bar chart of the load on each of the six cable sections of Sarah’s ring of five houses, each drawing 20, from the supply S round to S again. Teal bars, all well, fed from both sides: 50, 30, 10, 10, 30, 50, so about 50 leaves the supply each way. Ember bars, with section S to 1 lost and crossed out: 20, 40, 60, 80 and 100, so the last section carries the whole load of 100. A gold dashed line at 60 is the cable’s size: the sections carrying 80 and 100 are over it. A note reads 60 is less than 100: reached, not fed."><line x1="44" x2="400" y1="254.0" y2="254.0" style="stroke:var(--ink);stroke-width:1"/><line x1="78.5" x2="78.5" y1="254.0" y2="258.0" style="stroke:var(--ink);stroke-width:1"/><text x="78.5" y="269.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">S–1</text><line x1="135.9" x2="135.9" y1="254.0" y2="258.0" style="stroke:var(--ink);stroke-width:1"/><text x="135.9" y="269.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">1–2</text><line x1="193.3" x2="193.3" y1="254.0" y2="258.0" style="stroke:var(--ink);stroke-width:1"/><text x="193.3" y="269.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">2–3</text><line x1="250.7" x2="250.7" y1="254.0" y2="258.0" style="stroke:var(--ink);stroke-width:1"/><text x="250.7" y="269.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">3–4</text><line x1="308.1" x2="308.1" y1="254.0" y2="258.0" style="stroke:var(--ink);stroke-width:1"/><text x="308.1" y="269.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">4–5</text><line x1="365.5" x2="365.5" y1="254.0" y2="258.0" style="stroke:var(--ink);stroke-width:1"/><text x="365.5" y="269.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">5–S</text><line x1="44" x2="400" y1="221.0" y2="221.0" style="stroke:var(--grid);stroke-width:.7"/><text x="40" y="225.0" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">20</text><line x1="44" x2="400" y1="187.9" y2="187.9" style="stroke:var(--grid);stroke-width:.7"/><text x="40" y="191.9" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">40</text><line x1="44" x2="400" y1="154.9" y2="154.9" style="stroke:var(--grid);stroke-width:.7"/><text x="40" y="158.9" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">60</text><line x1="44" x2="400" y1="121.8" y2="121.8" style="stroke:var(--grid);stroke-width:.7"/><text x="40" y="125.8" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">80</text><line x1="44" x2="400" y1="88.8" y2="88.8" style="stroke:var(--grid);stroke-width:.7"/><text x="40" y="92.8" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">100</text><rect x="57.8" y="171.4" width="19.5" height="82.6" style="fill:var(--teal);fill-opacity:0.55;stroke:var(--card);stroke-width:.6"/><rect x="115.2" y="204.4" width="19.5" height="49.6" style="fill:var(--teal);fill-opacity:0.55;stroke:var(--card);stroke-width:.6"/><rect x="137.0" y="221.0" width="19.5" height="33.0" style="fill:var(--ember);fill-opacity:0.6;stroke:var(--card);stroke-width:.6"/><rect x="172.6" y="237.5" width="19.5" height="16.5" style="fill:var(--teal);fill-opacity:0.55;stroke:var(--card);stroke-width:.6"/><rect x="194.4" y="187.9" width="19.5" height="66.1" style="fill:var(--ember);fill-opacity:0.6;stroke:var(--card);stroke-width:.6"/><rect x="230.0" y="237.5" width="19.5" height="16.5" style="fill:var(--teal);fill-opacity:0.55;stroke:var(--card);stroke-width:.6"/><rect x="251.9" y="154.9" width="19.5" height="99.1" style="fill:var(--ember);fill-opacity:0.6;stroke:var(--card);stroke-width:.6"/><rect x="287.5" y="204.4" width="19.5" height="49.6" style="fill:var(--teal);fill-opacity:0.55;stroke:var(--card);stroke-width:.6"/><rect x="309.3" y="121.8" width="19.5" height="132.2" style="fill:var(--ember);fill-opacity:0.6;stroke:var(--card);stroke-width:.6"/><rect x="344.9" y="171.4" width="19.5" height="82.6" style="fill:var(--teal);fill-opacity:0.55;stroke:var(--card);stroke-width:.6"/><rect x="366.7" y="88.8" width="19.5" height="165.2" style="fill:var(--ember);fill-opacity:0.6;stroke:var(--card);stroke-width:.6"/><line x1="81.3" y1="250.7" x2="96.3" y2="234.2" style="stroke:var(--ember);stroke-width:2.4"/><line x1="81.3" y1="234.2" x2="96.3" y2="250.7" style="stroke:var(--ember);stroke-width:2.4"/><text x="88.8" y="230.2" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">lost</text><line x1="44.0" y1="154.9" x2="400.0" y2="154.9" style="stroke:var(--gold);stroke-width:2;stroke-dasharray:6 3"/><text x="46.9" y="149.9" text-anchor="start" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">cable for 60</text><text x="71.5" y="167.4" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">50</text><text x="357.5" y="167.4" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">50</text><text x="374.5" y="84.8" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">100</text><text x="317.1" y="117.8" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">80</text><text x="170.3" y="102.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">60 &lt; 100: reached, not fed</text><text x="10.0" y="56.0" text-anchor="start" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">load</text><rect x="30" y="16" width="18" height="10" rx="2" style="fill:var(--teal);fill-opacity:.5"/><text x="54" y="26" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">all well, fed from both sides</text><rect x="250" y="16" width="18" height="10" rx="2" style="fill:var(--ember);fill-opacity:.5"/><text x="274" y="26" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">section S–1 lost</text><text x="210.0" y="294" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">cable section, from the supply S round to S again</text><text x="210.0" y="312" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">all well: each house fed from its nearer side, house 3 half each way</text></svg></div><!--/gfig 42eng64-->
+  <!--gwid 42eng64--><section class="pic gwid">
+    <div class="eyebrow">The picture · choose the houses, their draw, the cable and the lost section</div>
+    <div class="panels">
+    <div class="panel"><canvas id="a37hv"></canvas><div class="kn"><span class="m">houses</span><input type="range" id="a37hh" min="2" max="8" step="1" value="5"><output id="a37hho"></output></div><div class="kn"><span class="m">draw per house</span><input type="range" id="a37hu" min="5" max="40" step="5" value="20"><output id="a37huo"></output></div><div class="kn"><span class="m">cable size</span><input type="range" id="a37hc" min="20" max="200" step="10" value="60"><output id="a37hco"></output></div><div class="kn"><span class="m">lost section (0 = none)</span><input type="range" id="a37hs" min="0" max="9" step="1" value="1"><output id="a37hso"></output></div><div class="cap">Load on each cable section of a ring from the supply S round to S again. With nothing lost each house is fed from its nearer side, the middle one half each way. Teal: a section within the cable size; ember: over it, or the lost section crossed out; gold dashed: the cable size.</div><div class="verdict" id="a37hr"></div></div>
+  </div>
+  </section><!--/gwid 42eng64-->
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·eng6.4.1</span><span class="ph understand">understand</span>Why is a cut count of two not enough for a network to survive the loss of any one part, and what must also be checked after each loss?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="42eng65">
+  <h2 class="sthead"><span class="stno">42eng65</span>Moves to Watch Out For</h2>
+  <p data-pid="48da5f">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the fewest links that join all is safest}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; that is a tree, and a tree breaks at any link (42eng61)
+\text{count cuts, then count paths too}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but the two counts are always equal (42eng61)
+\text{add a route that misses the smallest cut}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only routes across the smallest cut raise what gets through (42eng62)
+\text{fix the routes, then test the blocks}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the faults must be known before the routes are chosen around them (42eng63)
+\text{two paths to each load is enough}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; after a loss the surviving path must carry the whole load (42eng64)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">42·eng6.5.1</span><span class="ph understand">understand</span>Which move above counts the paths to each load but forgets to check what the surviving path can carry, and what must be checked after each loss?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">42·eng6.6.1</span><span class="tagq">do</span>Draw a small network as dots and links, choose a place and a source, and find the place’s cut count; then find that many paths to it sharing no link.</div>
+  <div class="chq"><span class="chid">42·eng6.6.2</span><span class="tagq">make</span>Make up a network shaped as a tree, and add the fewest links you can so that every place has a cut count of at least two.</div>
+  <div class="chq"><span class="chid">42·eng6.6.3</span><span class="tagq">converse</span>Every place in a network has a cut count of at least two. Decide whether the network then survives the loss of any one part, and give a reason.</div>
+  <div class="chq"><span class="chid">42·eng6.6.4</span><span class="tagq">edge</span>Say what happens to the cut counts of a grid of blocks at its corners, its edges and its middle, and what happens as the grid is made long and one block wide.</div>
+  <div class="chq"><span class="chid">42·eng6.6.5</span><span class="tagq">open</span>Pick a network you depend on: water, roads, power or messages. Say which places in it you think have a cut count of one, and what it would cost to raise it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r42eng5.html">← 42·eng5 · how do many paths share a small space without crossing?</a><a href="r42logi10.html">42·logi10 · how do you bring a project in sooner? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="42a491">A network whose places are reached by more than one path has <b>redundancy</b> or <b>path diversity</b>; the cut count is the <b>edge connectivity</b> of a place from its source, or with dots lost in place of links the <b>vertex connectivity</b>, and the statement that the fewest cuts equal the most separate paths is <b>Menger’s</b> result, a form of the <b>max-flow min-cut</b> result. Paths sharing no link are <b>edge-disjoint paths</b>; sharing no dot, <b>vertex-disjoint</b> or <b>independent paths</b>. A graph that stays in one piece after any one link is lost is <b>2-edge-connected</b>, and a dot whose loss parts it is a <b>cut vertex</b> or <b>articulation point</b>; a link whose loss parts it is a <b>bridge</b>. Sending a call by a second route is <b>alternate routing</b> or <b>overflow routing</b>, through a <b>tandem exchange</b>; a call that finds every route full is <b>blocked</b>, counted by the <b>Erlang B formula</b>. Building spares on a chip and routing around faulty blocks is <b>redundancy repair</b> and, over a whole wafer, <b>wafer-scale integration</b>; wiring that can be made to conduct later is an <b>antifuse</b> or <b>programmable interconnect</b>. A ring of cable fed from both ends is a <b>ring main</b>; a network with many supply points and cross links is a <b>meshed grid</b>; the one-loss rule is the <b>N-1 criterion</b> of <b>contingency analysis</b>; feeding a load from two sides is a <b>dual feed</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="7a2d72">The worked cases come from a sweep of United States patents granted from 1790 to 1993, read by grant year from the patent office’s own <i>Official Gazette</i>; the sweep did not carry the inventors’ names for these cases, so they are left for a later reading, and each rests on that one record (not yet revisited): steam-boiler feeder (1918); crossbar tandem office for telephone systems (1951); routing means for telephone system (1963); vehicle travel control device (1986); monolithically integrated semiconductor device and process for fabrication (1988); semiconductor device with wiring sections made to conduct later (1989). Karl Menger gave the count of separate paths in 1927, and Lester Ford and Delbert Fulkerson the max-flow min-cut result in 1956, as rung 42’s own cellar tells. Agner Krarup Erlang counted blocked calls in 1917 (not yet revisited). Ring mains for houses and the N-1 rule for large power grids are standard practice; their origins are left for a later reading (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<!--gwjs 42eng64--><script>
+(function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
+const th=v=>Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');
+const bx=(P,x0,x1,y0,y1,c,op)=>{ P.ctx.globalAlpha=op; P.poly([[x0,y0],[x1,y0],[x1,y1],[x0,y1]],null,c); P.ctx.globalAlpha=1; };
+const loads=(h,u,s)=>{ const Ls=[]; for(let i=1;i<=h+1;i++){ let v=0;
+    if(s===0){ const mid=(h+1)/2; for(let j=1;j<=h;j++){ const fl=j<mid?1:j===mid?0.5:0; if(j>=i) v+=u*fl; else v+=u*(1-fl); } }
+    else if(i===s) v=NaN; else if(i<s){ for(let j=i;j<s;j++) v+=u; } else { for(let j=s;j<i;j++) v+=u; }
+    Ls.push(v); } return Ls; };
+const P=plane($('a37hv'),{x:[0,1],y:[0,1],grid:0,labels:false,aspect:0.62,draw:P=>{
+  const h=+$('a37hh').value, u=+$('a37hu').value, cap=+$('a37hc').value; $('a37hs').max=h+1; const s=Math.min(+$('a37hs').value,h+1);
+  const Ls=loads(h,u,s), top=Math.max(h*u,cap)*1.12, Y=v=>0.14+0.74*v/top, n=h+1, w=0.9/n, X=i=>0.07+(i+0.5)*w;
+  P.line(0.05,0.14,0.98,0.14,'--muted',1.2);
+  const nm=i=>(i===0?'S':String(i))+'–'+(i===h?'S':String(i+1));
+  for(let i=0;i<n;i++){ const v=Ls[i], x=X(i);
+    if(isNaN(v)){ P.line(x-w*0.25,0.16,x+w*0.25,0.3,'--ember',3); P.line(x-w*0.25,0.3,x+w*0.25,0.16,'--ember',3); P.text('lost',x,0.34,'--ember','center',10); }
+    else { bx(P,x-w*0.32,x+w*0.32,0.14,Y(v),v>cap?'--ember':'--teal',0.6); P.text(f(v,1),x,Y(v)+0.02,'--ink','center',11); }
+    P.text(nm(i),x,0.05,'--muted','center',10); }
+  P.line(0.05,Y(cap),0.98,Y(cap),'--gold',2,[6,3]); P.text('cable '+cap,0.06,Y(cap)+0.025,'--ink','left',11);
+  $('a37hho').textContent=String(h); $('a37huo').textContent=String(u); $('a37hco').textContent=String(cap); $('a37hso').textContent=s?nm(s-1):'none';
+  const mx=Math.max(...Ls.filter(v=>!isNaN(v))), whole=h*u;
+  let v='Whole load '+h+' × '+u+' = '+whole+'. ';
+  v+= s? 'Section '+nm(s-1)+' lost: every house is still reached the other way, and the busiest section carries '+mx+(mx>cap?' against cable for '+cap+': reached, not fed. ':', within cable for '+cap+': fed. ')
+       : 'All well: the busiest section carries '+f(mx,1)+(mx>cap?', over cable for '+cap+'. ':', within cable for '+cap+'. ');
+  v+= 'Losing a section next to the supply puts the whole '+whole+' on one section, so the one-loss rule needs cable for at least '+whole+(cap>=whole?': this ring meets it.':': this ring does not.');
+  $('a37hr').textContent=v; }});
+['a37hh','a37hu','a37hc','a37hs'].forEach(id=>$(id).oninput=()=>P.redraw()); P.redraw();
+})();
+</script><!--/gwjs 42eng64-->
+<!--gwjs 42eng63--><script>
+(function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
+const rng=s=>{ s=s>>>0; return ()=>{ s=(s*1664525+1013904223)>>>0; return (s+0.5)/4294967296; }; };
+const th=v=>Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');
+const bx=(P,x0,x1,y0,y1,c,op)=>{ P.ctx.globalAlpha=op; P.poly([[x0,y0],[x1,y0],[x1,y1],[x0,y1]],null,c); P.ctx.globalAlpha=1; };
+const P=plane($('a37cv'),{x:[0,1],y:[0,1],grid:0,labels:false,aspect:0.8,draw:P=>{
+  const m=+$('a37cm').value, T=m*m; $('a37cf').max=T; $('a37cn').max=T; const f=Math.min(+$('a37cf').value,T), need=Math.min(+$('a37cn').value,T), run=+$('a37ct').value;
+  const g=rng(4263+run*7919+m*31), idx=[...Array(T).keys()]; for(let i=T-1;i>0;i--){ const j=Math.floor(g()*(i+1)); [idx[i],idx[j]]=[idx[j],idx[i]]; }
+  const bad=new Set(idx.slice(0,f)), comp=new Array(T).fill(-1), size=[];
+  const nb=q=>{ const r=Math.floor(q/m), c=q%m, o=[]; if(r>0) o.push(q-m); if(r<m-1) o.push(q+m); if(c>0) o.push(q-1); if(c<m-1) o.push(q+1); return o; };
+  for(let q=0;q<T;q++) if(!bad.has(q)&&comp[q]<0){ const id=size.length, st=[q]; comp[q]=id; let s=0; while(st.length){ const u=st.pop(); s++; nb(u).forEach(w=>{ if(!bad.has(w)&&comp[w]<0){ comp[w]=id; st.push(w); } }); } size.push(s); }
+  const L=size.length?Math.max(...size):0, big=size.indexOf(L);
+  const s=0.86/m, X=c=>0.07+(c+0.5)*s, Y=r=>0.93-(r+0.5)*s, h=s*0.24;
+  for(let q=0;q<T;q++) nb(q).forEach(w=>{ if(w<q) return; const ok=!bad.has(q)&&!bad.has(w), main=ok&&comp[q]===big;
+    P.line(X(q%m),Y(Math.floor(q/m)),X(w%m),Y(Math.floor(w/m)),main?'--teal':ok?'--gold':'--grid',main?2.4:ok?2:1.2,ok?null:[3,3]); });
+  for(let q=0;q<T;q++){ const x=X(q%m), y=Y(Math.floor(q/m)), c=bad.has(q)?'--ember':comp[q]===big?'--teal':'--gold';
+    bx(P,x-h,x+h,y-h,y+h,c,0.85); if(bad.has(q)){ P.line(x-h,y-h,x+h,y+h,'--card',2); P.line(x-h,y+h,x+h,y-h,'--card',2); } }
+  const links=2*m*(m-1), good=T-f, off=good-L;
+  $('a37cmo').textContent=String(m); $('a37cfo').textContent=String(f); $('a37cno').textContent=String(need); $('a37cto').textContent=String(run);
+  $('a37cr').textContent=m+' × '+m+' blocks: '+m+' × '+(m-1)+' + '+m+' × '+(m-1)+' = '+links+' links, where a tree would need '+(T-1)+', so '+(links-T+1)+' spare. '+
+    f+' faulty: '+T+' − '+f+' = '+good+' good, '+L+' of them in one piece'+(off?' and '+off+' cut off':'')+'. '+(L>=need?L+' ≥ '+need+': the product works.':L+' < '+need+': not enough in one piece.'); }});
+['a37cm','a37cf','a37cn','a37ct'].forEach(id=>$(id).oninput=()=>P.redraw()); P.redraw();
+})();
+</script><!--/gwjs 42eng63-->
+<!--gwjs 42eng62--><script>
+(function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
+const th=v=>Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');
+const bx=(P,x0,x1,y0,y1,c,op)=>{ P.ctx.globalAlpha=op; P.poly([[x0,y0],[x1,y0],[x1,y1],[x0,y1]],null,c); P.ctx.globalAlpha=1; };
+const P=plane($('a37ov'),{x:[0,10],y:[0,6],grid:0,labels:false,aspect:0.62,draw:P=>{
+  const v=['a','b','c','d','e','f'].map(q=>+$('a37o'+q).value), [ab,ac,cb,ad,db,lost]=v;
+  const A=[1,3],B=[9,3],C=[5,5.2],D=[5,0.8];
+  const edge=(p,q,c,w,lab,dash)=>{ P.line(p[0],p[1],q[0],q[1],c,w,dash); P.text(lab,(p[0]+q[0])/2,(p[1]+q[1])/2+0.18,'--ink','center',12); };
+  edge(A,B,'--ink',2.6,String(ab));
+  const viaC=lost?0:Math.min(ac,cb), viaD=Math.min(ad,db), cIn=!lost&&cb<ac, dIn=db<ad;
+  if(lost){ edge(A,C,'--muted',1.4,String(ac),[4,4]); edge(C,B,'--muted',1.4,String(cb),[4,4]); }
+  else { edge(A,C,ac<=cb?'--ember':'--teal',ac<=cb?3:2,String(ac)); edge(C,B,cb<ac?'--ember':'--teal',cb<ac?3:2,String(cb)); }
+  edge(A,D,ad<=db?'--ember':'--teal',ad<=db?3:2,String(ad)); edge(D,B,db<ad?'--ember':'--teal',db<ad?3:2,String(db));
+  const S=[A]; if(cIn) S.push(C); if(dIn) S.push(D);
+  S.forEach(p=>P.circle(p[0],p[1],0.55,'--plum',2));
+  [[A,'A'],[B,'B'],[C,'C'],[D,'D']].forEach(([p,l])=>{ P.dot(p[0],p[1],lost&&l==='C'?'--muted':'--ink',7); P.text(l,p[0],p[1]-0.14,'--card','center',12); });
+  if(lost){ P.line(C[0]-0.35,C[1]-0.35,C[0]+0.35,C[1]+0.35,'--ember',3); P.line(C[0]-0.35,C[1]+0.35,C[0]+0.35,C[1]-0.35,'--ember',3); }
+  ['a','b','c','d','e','f'].forEach((q,j)=>$('a37o'+q+'o').textContent=String(v[j]));
+  const tot=ab+viaC+viaD, Sn='{'+['A'].concat(cIn?['C']:[],dIn?['D']:[]).join(', ')+'}';
+  const cutC=lost?0:(cIn?cb:ac), cutD=dIn?db:ad;
+  $('a37or').textContent='Direct '+ab+(lost?', through C nothing (C is lost)':', through C min('+ac+', '+cb+') = '+viaC)+', through D min('+ad+', '+db+') = '+viaD+': '+ab+' + '+viaC+' + '+viaD+' = '+tot+' calls at once. '+
+    'Cut S = '+Sn+': the lines leaving it are '+ab+' + '+cutC+' + '+cutD+' = '+(ab+cutC+cutD)+', the same, so no routing can do better.'; }});
+['a37oa','a37ob','a37oc','a37od','a37oe','a37of'].forEach(id=>$(id).oninput=()=>P.redraw()); P.redraw();
+})();
+</script><!--/gwjs 42eng62-->
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

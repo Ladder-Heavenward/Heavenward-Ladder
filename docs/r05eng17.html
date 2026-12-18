@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·eng17 · How Does a Long Path Fit in a Small Box?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r05eng16.html">← 5·eng16 why drop pressure in many small steps?</a><a href="r05concl.html">next: 5·∎ every subtraction and division has an answer →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">5·eng17 · engineering</span></div>
+  <h1>How Does a Long Path Fit in a Small Box?</h1>
+  <p data-pid="c57767">How does a long path fit in a small box? Some jobs need length: a horn must widen slowly to carry low notes, a signal must be held back for a moment, dough must ride a belt long enough to rise, ink must be stored in a channel thin enough to hold it. A straight run long enough for the job makes a machine too big to ship, to sell or to stand on a desk. For a century inventors have met this with one move: fold the length back and forth, or wind it into a coil, so the length is kept while the box shrinks. This page follows the move through patents from the 1920s to the 1990s: it finds the length a job needs, folds it, folds the travel of a part, and counts what each turn costs. It uses 5j’s ratios and units, 5c’s fractions and 4g’s products. Its sibling <a href="r05eng16.html">5·eng16</a> spends a winding path the other way, on many small drops.</p>
+  <p class="gesture" data-pid="992e3c">Ask what the job truly needs: a length, a time, or a number of steps, and whether a straight run is the only way to give it. Then ask how many legs the length can be folded into, how much shorter the box becomes, and what each turn costs in loss, jams or crowding.</p>
+</header>
+
+<section class="class step" data-step="5eng171">
+  <h2 class="sthead"><span class="stno">5eng171</span>Length Does the Job</h2>
+  <p data-pid="ab61e6">Mike runs a small bakery. Shaped dough must rest 40 minutes while it rises, and he wants it to rise on a moving belt, so that loaves go in at one end and come out risen at the other without anyone carrying trays. The belt moves 3 m a minute. From here on, the <i>needed length</i> is the length of path a job takes, found from the job, before any thought of the box.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s rising belt">
+3 \times 40 = 120 \text{ m} @@ m a minute times minutes
+\text{room}: 10 \text{ m long} @@ 
+\htmlClass{new}{120 > 10} @@ a straight belt cannot fit
+  </pre>
+  <p data-pid="ac65c4">The units check the line: metres a minute times minutes leaves metres (5j6). The time and the speed set the needed length; the room has no say in it. A faster belt needs more length for the same rest, and a slower one less, in proportion (5j3).</p>
+  <p data-pid="47c119">Length does other jobs too. A patent of 1925, a <i>Distillation apparatus</i>, needed a long stay for its charge; a patent of 1963, a <i>Dough processing apparatus</i>, needed a long dwell like Mike’s. In a patent of 1982, an <i>Air intake system for a multi-cylinder internal combustion engine</i>, the length of each pipe set when a pulse of pressure arrived, so the length itself was the timer. A horn carries low notes only if it widens slowly, so it too must be long.</p>
+  <p data-pid="503f74">Needed-length technique: <b>before choosing a box, find the length the job needs from the job alone: a stay or a delay is the time wanted times the speed along the path, in units that check; the box comes second, and if it is shorter than the needed length the path must be folded.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng17.1.1</span><span class="ph understand">understand</span>Why is the length a job needs found from the job alone before the box is chosen, and how does a time and a speed along the path give it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng172">
+  <h2 class="sthead"><span class="stno">5eng172</span>Fold It</h2>
+  <p data-pid="380bfb">Mike’s room is 10 m long, so he runs the belt there and back in stacked loops, each leg nearly the length of the room. From here on, a <i>leg</i> is one straight run of a folded path, and the <i>fold gain</i> is the path’s length over the box’s length, a ratio (5j).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s belt folded">
+120 \div 10 = 12 \text{ legs} @@ needed over leg
+12 \times 10 = 120 \text{ m} @@ the legs add back (4k5)
+\htmlClass{new}{\tfrac{120}{10} = 12} @@ fold gain
+  </pre>
+  <p data-pid="7a9b28">Folding keeps the length and changes only the box. In 1927 a patent, the <i>Wireless apparatus cabinet structure</i>, built a loudspeaker’s horn passage out of the cabinet’s own walls: the sound ran back and forth inside, and the box was the horn. In 1968 a <i>Spiral conveyor refrigerating apparatus</i> coiled a conveyor into a helix, so food rode a long chilling path over a small floor.</p>
+  <p data-pid="0e89ff">The path need not be for things. In 1962 a <i>Wave communicating device</i> wound a wave’s path into a helix packed in a dense material, so a long delay fitted in little space. In 1973 a <i>Disposable capillary-reservoir pen for graphical recorder</i> stored ink in a narrow channel wound back and forth, thin enough that the ink’s own pull on the walls held it in any position: a long thin store in a small pen, with no valve.</p>
+  <p data-pid="940462">Fold technique: <b>when the needed length is longer than the box, fold the path back and forth or wind it into a coil; the path is the number of legs times the length of a leg, and the fold gain, path length over box length, says how much the box has shrunk while the length is kept.</b> Getting more from the same material by shape is <a href="r05eng5.html">5·eng5</a>’s move; a thing made small only to carry and opened out to use is <a href="r05eng11.html">5·eng11</a>’s, where folding here stays folded at work.</p>
+  <!--gfig 5eng172--><div class="gfigs" data-gfig="5eng172" data-story="[[&quot;Mike’s dough rests 40 minutes on a belt moving 3 m a minute: 3 × 40 = 120 m of belt.&quot;, []], [&quot;Laid straight, 120 m would need 12 rooms of 10 m in a row.&quot;, [&quot;~straight: 120 m&quot;]], [&quot;His room is only 10 m long, so a straight belt cannot fit: 120 &gt; 10.&quot;, [&quot;ember&quot;, &quot;~room 10 m&quot;]], [&quot;He folds the belt into legs, each nearly the room’s length: 120 ÷ 10 = 12 legs, and the legs add back, 12 × 10 = 120 m.&quot;, [&quot;teal&quot;, &quot;~12 legs&quot;]], [&quot;The fold gain is path over box, 120/10 = 12. Folding keeps the length and shrinks only the box.&quot;, [&quot;~fold gain&quot;]]]"><svg class="gfig" viewBox="0 0 400 300" style="width:100%;max-width:440px;display:block;margin:12px auto;background:var(--card);border:1px solid var(--grid);border-radius:6px" role="img" aria-label="Mike’s rising belt. Above, a strip of 12 boxes, each one room of 10 metres, with a teal line along them: laid straight, 120 metres of belt would need 12 rooms in a row; the first box, his one room, is outlined in ember and labelled room 10 m. Below, that room drawn larger, outlined in ember, with the teal belt folded back and forth in 12 stacked legs, each nearly the room’s length. Notes read: 120 divided by 10 is 12 legs, 12 times 10 is 120 metres; fold gain 120 over 10 is 12."><text x="14.0" y="22.0" text-anchor="start" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">straight: 120 m = 12 rooms in a row</text><rect x="20.0" y="34.0" width="30.0" height="16.0" rx="2" style="fill:var(--ember);fill-opacity:0.3;stroke:var(--ember);stroke-width:1"/><rect x="50.0" y="34.0" width="30.0" height="16.0" rx="2" style="fill:var(--muted);fill-opacity:0.12;stroke:var(--muted);stroke-width:1"/><rect x="80.0" y="34.0" width="30.0" height="16.0" rx="2" style="fill:var(--muted);fill-opacity:0.12;stroke:var(--muted);stroke-width:1"/><rect x="110.0" y="34.0" width="30.0" height="16.0" rx="2" style="fill:var(--muted);fill-opacity:0.12;stroke:var(--muted);stroke-width:1"/><rect x="140.0" y="34.0" width="30.0" height="16.0" rx="2" style="fill:var(--muted);fill-opacity:0.12;stroke:var(--muted);stroke-width:1"/><rect x="170.0" y="34.0" width="30.0" height="16.0" rx="2" style="fill:var(--muted);fill-opacity:0.12;stroke:var(--muted);stroke-width:1"/><rect x="200.0" y="34.0" width="30.0" height="16.0" rx="2" style="fill:var(--muted);fill-opacity:0.12;stroke:var(--muted);stroke-width:1"/><rect x="230.0" y="34.0" width="30.0" height="16.0" rx="2" style="fill:var(--muted);fill-opacity:0.12;stroke:var(--muted);stroke-width:1"/><rect x="260.0" y="34.0" width="30.0" height="16.0" rx="2" style="fill:var(--muted);fill-opacity:0.12;stroke:var(--muted);stroke-width:1"/><rect x="290.0" y="34.0" width="30.0" height="16.0" rx="2" style="fill:var(--muted);fill-opacity:0.12;stroke:var(--muted);stroke-width:1"/><rect x="320.0" y="34.0" width="30.0" height="16.0" rx="2" style="fill:var(--muted);fill-opacity:0.12;stroke:var(--muted);stroke-width:1"/><rect x="350.0" y="34.0" width="30.0" height="16.0" rx="2" style="fill:var(--muted);fill-opacity:0.12;stroke:var(--muted);stroke-width:1"/><polyline points="20.0,42.0 380.0,42.0" style="fill:none;stroke:var(--teal);stroke-width:2.2"/><text x="20.0" y="66.0" text-anchor="start" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ember)">room 10 m</text><rect x="50.0" y="82.0" width="300.0" height="163.0" rx="2" style="fill:var(--ember);fill-opacity:0.06;stroke:var(--ember);stroke-width:1.4"/><polyline points="60.0,92.0 340.0,92.0 340.0,105.0 60.0,105.0 60.0,118.0 340.0,118.0 340.0,131.0 60.0,131.0 60.0,144.0 340.0,144.0 340.0,157.0 60.0,157.0 60.0,170.0 340.0,170.0 340.0,183.0 60.0,183.0 60.0,196.0 340.0,196.0 340.0,209.0 60.0,209.0 60.0,222.0 340.0,222.0 340.0,235.0 60.0,235.0" style="fill:none;stroke:var(--teal);stroke-width:2.6"/><text x="200.0" y="262.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">120 ÷ 10 = 12 legs, 12 × 10 = 120 m</text><text x="200.0" y="280.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">fold gain 120/10 = 12</text></svg></div><!--/gfig 5eng172-->
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng17.2.1</span><span class="ph understand">understand</span>What does folding a path keep and what does it change, and how is the fold gain found from the path and the box?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng173">
+  <h2 class="sthead"><span class="stno">5eng173</span>Fold the Travel of a Part</h2>
+  <p data-pid="0f95e3">Claire wants a copier for her desk. A sheet must travel past a feeder, the place the image is put on, a heater that fixes it, and out: say 90 cm of travel. Laid straight, the machine would be 90 cm wide. Turned twice, so the sheet runs out, back and out again, it fits a box 30 cm wide. In 1991 a patent, an <i>Electrophotographic recording apparatus</i>, folded a copier’s paper path compactly in just this way, to bring it down to desktop size.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s copier">
+90 \div 30 = 3 \text{ legs} @@ 
+\htmlClass{new}{\tfrac{90}{30} = 3} @@ fold gain
+  </pre>
+  <p data-pid="df0dc6">A moving belt folds the same way. In 1980 a <i>Belt-type printing machine with serpentine belt support</i> wound a long belt back and forth through its frame, so the frame stayed small and open for reaching in.</p>
+  <p data-pid="3dd312">A path can also be counted in steps rather than metres. In 1972 a <i>Bucket brigade delay line in integrated circuit form</i> held a signal back on a chip by passing small parcels of charge along a long chain of tiny stores, one store along at each tick of a clock. From here on, a <i>step path</i> is a path counted in steps, and its delay is the number of steps times the time of one step.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a chain of stores on a chip">
+600 \text{ stores},\ \tfrac{1}{12{,}000} \text{ s a tick} @@ 
+\htmlClass{new}{600 \times \tfrac{1}{12{,}000} = \tfrac{1}{20} \text{ s}} @@ steps times tick (5c)
+  </pre>
+  <p data-pid="dafda8">Travel technique: <b>when a part or a signal must travel far inside a small machine, fold its route into legs the box can hold, or count the route in many small steps packed close together; the travel, or the delay, is the number of legs or steps times the length or time of one.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng17.3.1</span><span class="ph understand">understand</span>How can a route counted in steps rather than in lengths give the same delay as a long straight run, and what sets that delay?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng174">
+  <h2 class="sthead"><span class="stno">5eng174</span>The Price of Folding, and Where It Climbs</h2>
+  <p data-pid="bfbffb">Mike’s 12 legs meet at 11 turns, and each turn is a place where dough can snag. If he could use a room 20 m long, 6 legs of 20 m would give the same 120 m with only 5 turns. From here on, the <i>turn count</i> is the number of turns in a folded path: for legs in a row it is one less than the number of legs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s belt, two rooms">
+12 \text{ legs} \to 11 \text{ turns} @@ room 10 m
+\htmlClass{new}{6 \text{ legs} \to 5 \text{ turns}} @@ room 20 m
+  </pre>
+  <p data-pid="b11f1d">A turn can also lose a share of what passes. Say each turn of Randy’s folded horn passes on nine tenths of the sound that reaches it. Shares that follow each other multiply (5c), so three turns pass on a little under three quarters.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s horn, three turns">
+\tfrac{9}{10} \times \tfrac{9}{10} \times \tfrac{9}{10} @@ one share for each turn
+\htmlClass{new}{= \tfrac{729}{1000}} @@ passed on after three
+  </pre>
+  <p data-pid="9c599c">Folded legs also crowd one another. In 1981 a <i>Process and apparatus for forming compressed crimped metal foil heater</i> folded a thin strip and pressed the folds together to pack a long heating path into a short part; in 1989 an <i>Electrical heating element with meander-shaped windings</i> sat each winding in its own opening so neighbours could not touch. In 1947 an <i>Optical system for telescopes and binoculars</i> packed its folding mirrors so their used areas nearly touched, and in 1980 a <i>Waste heat boiler</i> coiled its pipes so the long path could still grow with heat. Keeping folded legs from disturbing each other is <a href="r05eng9.html">5·eng9</a>’s move.</p>
+  <p data-pid="1d087b">Price technique: <b>every fold buys length with turns; count the turns against the fold gain, prefer fewer, longer legs where the box allows, multiply the share each turn passes on to find what reaches the end, and keep neighbouring legs apart enough that they do not touch or crowd.</b> Where it climbs: the length of a spiral and the angles of its turns are counted at rung 21 in 21·eng10, and how long contact along a path sets a rate at rung 13 in 13·eng5; 9·meas2 folds a telescope with mirrors.</p>
+  <!--gfig 5eng174--><div class="gfigs" data-gfig="5eng174" data-story="[[&quot;What a folded horn passes on after each turn, when each turn passes on nine tenths of the sound that reaches it.&quot;, []], [&quot;After one turn, 9/10 of the sound is left.&quot;, [&quot;~9/10&quot;]], [&quot;Shares that follow each other multiply: after two turns, 9/10 × 9/10 = 81/100.&quot;, [&quot;~81/100&quot;]], [&quot;After three turns, 9/10 × 9/10 × 9/10 = 729/1000, a little under three quarters.&quot;, [&quot;ember&quot;, &quot;~729/1000&quot;, &quot;~three quarters&quot;]], [&quot;Every fold buys length with turns. Mike’s 12 legs meet at 11 turns; in a 20 m room, 6 legs of 20 m need only 5.&quot;, [&quot;~11 turns&quot;]]]"><svg class="gfig" viewBox="0 0 400 290" style="width:100%;max-width:440px;display:block;margin:12px auto;background:var(--card);border:1px solid var(--grid);border-radius:6px" role="img" aria-label="a bar chart of the share of the sound that Randy’s folded horn passes on after 0, 1, 2 and 3 turns, each turn passing on nine tenths. The teal bar at no turns is 1; the gold bars are 9/10 after one turn and 81/100 after two; the ember bar after three turns is 729/1000, just under an ember dashed line at three quarters. The footer adds Mike’s belt: 12 legs have 11 turns, 6 legs have 5 turns."><line x1="44" x2="380" y1="210.0" y2="210.0" style="stroke:var(--ink);stroke-width:1"/><line x1="86.0" x2="86.0" y1="210.0" y2="214.0" style="stroke:var(--ink);stroke-width:1"/><text x="86.0" y="225.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">0 turns</text><line x1="170.0" x2="170.0" y1="210.0" y2="214.0" style="stroke:var(--ink);stroke-width:1"/><text x="170.0" y="225.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">1 turn</text><line x1="254.0" x2="254.0" y1="210.0" y2="214.0" style="stroke:var(--ink);stroke-width:1"/><text x="254.0" y="225.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">2 turns</text><line x1="338.0" x2="338.0" y1="210.0" y2="214.0" style="stroke:var(--ink);stroke-width:1"/><text x="338.0" y="225.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">3 turns</text><line x1="44" x2="380" y1="171.4" y2="171.4" style="stroke:var(--grid);stroke-width:.7"/><text x="40" y="175.4" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">1/4</text><line x1="44" x2="380" y1="132.7" y2="132.7" style="stroke:var(--grid);stroke-width:.7"/><text x="40" y="136.7" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">1/2</text><line x1="44" x2="380" y1="94.1" y2="94.1" style="stroke:var(--grid);stroke-width:.7"/><text x="40" y="98.1" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">3/4</text><line x1="44" x2="380" y1="55.5" y2="55.5" style="stroke:var(--grid);stroke-width:.7"/><text x="40" y="59.5" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">1</text><rect x="59.1" y="55.5" width="53.8" height="154.5" style="fill:var(--teal);fill-opacity:0.6;stroke:var(--card);stroke-width:.6"/><text x="86.0" y="49.5" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">1</text><rect x="143.1" y="70.9" width="53.8" height="139.1" style="fill:var(--gold);fill-opacity:0.6;stroke:var(--card);stroke-width:.6"/><text x="170.0" y="64.9" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">9/10</text><rect x="227.1" y="84.8" width="53.8" height="125.2" style="fill:var(--gold);fill-opacity:0.6;stroke:var(--card);stroke-width:.6"/><text x="254.0" y="78.8" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">81/100</text><rect x="311.1" y="97.3" width="53.8" height="112.7" style="fill:var(--ember);fill-opacity:0.6;stroke:var(--card);stroke-width:.6"/><text x="338.0" y="113.3" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">729/1000</text><line x1="44.0" y1="94.1" x2="380.0" y2="94.1" style="stroke:var(--ember);stroke-width:1.4;stroke-dasharray:5 3"/><text x="380.0" y="89.1" text-anchor="end" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ember)">three quarters</text><text x="10" y="28" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">share of the sound passed on</text><text x="200.0" y="262" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">each turn of Randy’s horn passes on 9/10 of what reaches it</text><text x="200.0" y="282" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">Mike’s belt: 12 legs, 11 turns; 6 legs, 5 turns</text></svg></div><!--/gfig 5eng174-->
+  <!--gwid 5eng174--><section class="pic gwid">
+    <div class="eyebrow">The picture · fold Mike’s rising belt into his room</div>
+    <div class="panels">
+    <div class="panel"><canvas id="a35fv"></canvas><div class="kn"><span class="m">belt speed, m a minute</span><input type="range" id="a35fs" min="1" max="6" step="1" value="3"><output id="a35fso"></output></div><div class="kn"><span class="m">rest, minutes</span><input type="range" id="a35ft" min="10" max="60" step="5" value="40"><output id="a35fto"></output></div><div class="kn"><span class="m">room length, m</span><input type="range" id="a35fr" min="5" max="30" step="5" value="10"><output id="a35fro"></output></div><div class="cap">Top: the room, drawn to scale against the longest room of 30 m (grey frame). Teal: the belt folded into legs as long as the room; a shorter last leg if the length does not divide. Ember dots: the turns where dough can snag.</div><div class="verdict" id="a35fr2"></div></div>
+  </div>
+  </section><!--/gwid 5eng174-->
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng17.4.1</span><span class="ph understand">understand</span>Why must the turns of a folded path be counted against the length it gains, and how are the shares passed on at each turn combined?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng175">
+  <h2 class="sthead"><span class="stno">5eng175</span>Moves to Watch Out For</h2>
+  <p data-pid="bbd548">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{choose the box, then the length}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the needed length comes from the job first; the box comes second (5eng171)
+\text{folding shortens the path}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; folding keeps the length and shrinks only the box (5eng172)
+\text{fold gain is box over path}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; it is path length over box length, at least one when folded (5eng172)
+\text{a delay needs metres of path}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; many small steps give a delay too: steps times the time of one (5eng173)
+\text{fold into as many legs as possible}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; each leg adds a turn that loses a share or jams; prefer fewer, longer legs (5eng174)
+\text{add the losses of the turns}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; shares that follow each other multiply (5eng174)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng17.5.1</span><span class="ph understand">understand</span>Which move above treats a folded path as shorter than a straight one, and what does folding change instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">5·eng17.6.1</span><span class="tagq">do</span>Find a folded or coiled path in a thing at home. Estimate its length and the length of the box it sits in, and work out its fold gain and its turn count.</div>
+  <div class="chq"><span class="chid">5·eng17.6.2</span><span class="tagq">make</span>Make up a job that needs a long stay: a time and a speed along the path. Find the needed length, choose a box, and fold the path into legs, giving the fold gain and the turn count.</div>
+  <div class="chq"><span class="chid">5·eng17.6.3</span><span class="tagq">converse</span>A machine has a fold gain of one. Decide whether its path must be straight, and give a reason.</div>
+  <div class="chq"><span class="chid">5·eng17.6.4</span><span class="tagq">edge</span>Say what happens to the turn count and to what reaches the end as the box is made shorter and shorter for the same needed length.</div>
+  <div class="chq"><span class="chid">5·eng17.6.5</span><span class="tagq">open</span>Pick a machine on a desk or in a kitchen that you think hides a long path. Say what the path does and how you would find whether it is folded.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r05eng16.html">← 5·eng16 · why drop pressure in many small steps?</a><a href="r05concl.html">5·∎ · every subtraction and division has an answer →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="af16ce">A path folded or wound into a small space is a <b>folded path</b>, <b>serpentine path</b> or <b>meander</b>; a wound one is a <b>coil</b> or <b>helix</b>. A horn whose passage turns back on itself inside its box is a <b>folded horn</b>, and the cabinet a <b>folded horn enclosure</b>. A path that holds a signal back is a <b>delay line</b>; a wound one that slows a wave is a <b>helical delay line</b> or <b>slow-wave structure</b>; a chain of small stores passing charge along at each tick is a <b>bucket-brigade device</b>, a kind of <b>charge-transfer device</b>, close kin of the <b>charge-coupled device</b>. The ink held in a thin channel by its pull on the walls is held by <b>capillary action</b>. A belt coiled into a helix for chilling is a <b>spiral freezer</b> or <b>spiral conveyor</b>; a copier’s route for sheets is its <b>paper path</b>. A pipe whose length is set so a pressure pulse arrives on time is a <b>tuned intake</b> or <b>intake runner</b>. A folded optical path is a <b>folded optical system</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="5116af">The worked cases come from a sweep of United States patents read by grant year from the patent office’s own <i>Official Gazette</i>; each rests on that one record, and the sweep did not carry the inventors’ names, so they are left for a later reading: distillation apparatus (1925); wireless apparatus cabinet structure (1927); optical system for telescopes and binoculars (1947); wave communicating device (1962); dough processing apparatus (1963); spiral conveyor refrigerating apparatus (1968); bucket brigade delay line in integrated circuit form (1972); disposable capillary-reservoir pen for graphical recorder (1973); belt-type printing machine with serpentine belt support (1980); waste heat boiler (1980); process and apparatus for forming compressed crimped metal foil heater (1981); air intake system for a multi-cylinder internal combustion engine (1982); electrical heating element with meander-shaped windings (1989); electrophotographic recording apparatus (1991) (not yet revisited). Older roots: the bucket-brigade device was described by F. L. J. Sangster and K. Teer at Philips in 1969 (not yet revisited); the folded corner horn loudspeaker is linked with Paul Klipsch in the 1940s (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<!--gwjs 5eng174--><script>
+(function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
+const P=plane($('a35fv'),{x:[-1,32],y:[-0.6,10.6],grid:0,labels:false,aspect:0.62,draw:P=>{
+  const v=+$('a35fs').value, t=+$('a35ft').value, R=+$('a35fr').value, L=v*t, legs=Math.ceil(L/R-1e-9), turns=legs-1, last=L-(legs-1)*R;
+  $('a35fso').textContent=String(v); $('a35fto').textContent=String(t); $('a35fro').textContent=R+' m';
+  P.poly([[0,0],[30,0],[30,9.4],[0,9.4]],'--grid',null,1);
+  P.poly([[0,0],[R,0],[R,9.4],[0,9.4]],'--ink',null,1.4);
+  P.text(R+' m',R,9.75,'--ink',R>25?'right':'center',12);
+  const sp=9.0/Math.max(legs,1), pts=[], tp=[];
+  for(let k=0;k<legs;k++){ const y=9.0-sp*(k+0.5), len=(k===legs-1?last:R)/R*(R-0.5);
+    if(k%2===0) pts.push([0.25,y],[0.25+len,y]); else pts.push([R-0.25,y],[R-0.25-len,y]);
+    if(k<legs-1) tp.push([k%2===0?R-0.25:0.25,y-sp/2]); }
+  P.poly(pts,'--teal',null,legs>30?1.2:2.2,false);
+  tp.forEach(([x,y])=>P.dot(x,y,'--ember',legs>30?1.8:3));
+  const g=L/R, gs=Number.isInteger(g)?String(g):(Math.round(g*10)/10).toString();
+  let s=v+' m a minute × '+t+' minutes = '+L+' m of belt. ';
+  if(L<=R) s+='The room is '+R+' m, so a straight belt fits: 1 leg, no turns.';
+  else { s+=(Number.isInteger(L/R)? L+' ÷ '+R+' = '+legs+' legs of '+R+' m' : L+' ÷ '+R+' = '+gs+': '+legs+' legs, the last only '+last+' m')+', '+turns+' turn'+(turns===1?'':'s')+', fold gain '+L+'/'+R+' = '+gs+'.';
+    const R2=Math.min(30,2*R); if(R2>R){ const l2=Math.ceil(L/R2-1e-9); s+=' A '+R2+' m room would need '+l2+' leg'+(l2===1?'':'s')+' and '+(l2-1)+' turn'+(l2-1===1?'':'s')+'.'; } }
+  $('a35fr2').textContent=s; }});
+['a35fs','a35ft','a35fr'].forEach(id=>$(id).oninput=()=>P.redraw()); P.redraw();
+})();
+</script><!--/gwjs 5eng174-->
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

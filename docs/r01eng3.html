@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1·eng3 · Can a Maze of Passages Decide?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r01eng2.html">← 1·eng2 how does silence become a signal?</a><a href="r01concl.html">next: 1·∎ techniques change and combine statements →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">1·eng3 · engineering</span></div>
+  <h1>Can a Maze of Passages Decide?</h1>
+  <p data-pid="3ea992">Can a maze of passages decide? Under an automatic car gearbox sits a heavy block cut through with grooves, drilled holes and small sliding valves. Nothing in it counts or thinks, yet it sends oil to the right clutch for the right gear. A railway yard finds a path between two named tracks, and a turning drum sets a machine’s steps in order, both with no thinking part. Inventors made this move again and again in the patent records: write the if-then into the shape, so that which way the oil, the pin or the train can go is the rule. This page teaches the move once, with real machines oldest first, and reads them with 1c’s and and or, 1c11’s or but not both, 1d’s if and exactly-when, 1e’s tables, and the set values and go conditions of <a href="r01eng.html">1·eng</a>.</p>
+  <p class="gesture" data-pid="e2fc9f">Write each input as a statement that opens or shuts a passage. Then lay the passages so that each output is reached only through the ones it needs: one after another for and, side by side for or. Check the layout row by row against the rule’s table, and ask what happens when a passage is choked.</p>
+</header>
+
+<section class="class step" data-step="1eng31">
+  <h2 class="sthead"><span class="stno">1eng31</span>Open or Shut Is a Yes or No</h2>
+  <p data-pid="1a4dfa">Randy waters a bed from a long hose with a tap at the wall and a second tap at the nozzle. Water comes out only when both are open. Joy’s trough is fed by two hoses from two taps, and it fills when either tap is open. Neither layout thinks: the way the pipes are joined is the rule. From here on, a <i>gate path</i> is a passage that is either open or shut, so that whether anything can pass it is a statement, true or false.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s hose and Joy’s trough">
+A = \text{the wall tap is open} @@ 
+B = \text{the nozzle is open} @@ 
+\text{flow} \Leftrightarrow A \land B @@ one after the other (1c1)
+\htmlClass{new}{\text{fill} \Leftrightarrow C \lor D} @@ side by side (1c5)
+  </pre>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>A</th><th>B</th><th>one after the other</th><th>side by side</th></tr>
+    <tr><th>T</th><td>T</td><td>flows</td><td>flows</td></tr>
+    <tr><th>T</th><td>F</td><td>shut</td><td>flows</td></tr>
+    <tr><th>F</th><td>T</td><td>shut</td><td>flows</td></tr>
+    <tr><th>F</th><td>F</td><td>shut</td><td>shut</td></tr>
+  </table></div>
+  <p data-pid="7eb727">The same move turns up in the records with balls and with signals. A tiltable ball game of 1950 sealed its balls in a branching channel and steered them by tilting the board: at each fork the tilt says which branch is open, so the player’s skill becomes a run of tilts, a run of ifs. An automatic radio program selector of 1950 laid the hours across a grid and the choices down it, and a plug at a crossing closed a path there: a program plays when its hour has come and its crossing is plugged, an and at each crossing, and any plugged crossing in its row will do, an or.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one crossing of the grid">
+T = \text{the hour has come} @@ 
+P = \text{the crossing is plugged} @@ 
+\htmlClass{new}{\text{play} \Leftrightarrow T \land P} @@ a path through both (1d5)
+  </pre>
+  <p data-pid="8ecadf">Path technique: <b>let each passage be open or shut, a statement true or false; passages one after the other give a way through exactly when every one is open, an and, and passages side by side give a way through when any one is, an or; a fork whose branch is chosen by a statement is an if, so the layout of the passages is the rule.</b> The go conditions and stop conditions of <a href="r01eng.html">1·eng</a> (1eng2) can be built this way with no thinking part at all.</p>
+  <!--gfig 1eng31--><div class="gfigs" data-gfig="1eng31" data-story="[[&quot;Two ways of joining taps. Neither layout thinks: the way the pipes are joined is the rule.&quot;, []], [&quot;Randy’s hose has a tap at the wall and a tap at the nozzle, one after the other. Water must pass both, so it flows only when A and B are both open.&quot;, [&quot;~Randy’s hose&quot;]], [&quot;Here A is open but B is shut. The water stops at B and no water comes out: one shut tap is enough to stop it.&quot;, [&quot;~B shut&quot;, &quot;~no water&quot;]], [&quot;Joy’s trough is fed by two taps side by side. Here C is open and D is shut, and the trough still fills: either open tap is enough.&quot;, [&quot;~C open&quot;, &quot;~trough fills&quot;]], [&quot;So one after the other is an and, and side by side is an or. Each tap is a statement, open or shut.&quot;, [&quot;~gives and&quot;]]]"><svg class="gfig" viewBox="0 0 400 290" style="width:100%;max-width:440px;display:block;margin:12px auto;background:var(--card);border:1px solid var(--grid);border-radius:6px" role="img" aria-label="two pipe layouts. Above, Randy’s hose runs from the wall to the nozzle through two taps one after the other: tap A is open, in teal, and tap B is shut, an ember bar, so the water stops at B and no water comes out. Below, Joy’s trough is fed by a pipe that splits into two branches side by side and joins again: tap C on the upper branch is open, tap D on the lower branch is shut, and the trough still fills through C. The footer reads: one after the other gives and; side by side gives or."><text x="14.0" y="24.0" text-anchor="start" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">Randy’s hose: one after the other</text><text x="30.0" y="52.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">wall</text><text x="370.0" y="52.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">nozzle</text><polyline points="30.0,70.0 130.0,70.0" style="fill:none;stroke:var(--teal);stroke-width:5"/><polyline points="150.0,70.0 250.0,70.0" style="fill:none;stroke:var(--teal);stroke-width:5"/><polyline points="270.0,70.0 370.0,70.0" style="fill:none;stroke:var(--muted);stroke-width:5"/><rect x="128.0" y="60.0" width="24.0" height="20.0" rx="2" style="fill:var(--teal);fill-opacity:0.25;stroke:var(--teal);stroke-width:1"/><rect x="248.0" y="60.0" width="24.0" height="20.0" rx="2" style="fill:var(--ember);fill-opacity:0.25;stroke:var(--ember);stroke-width:1"/><polyline points="260.0,56.0 260.0,84.0" style="fill:none;stroke:var(--ember);stroke-width:3.5"/><text x="140.0" y="100.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--teal)">A open</text><text x="260.0" y="100.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ember)">B shut</text><text x="370.0" y="100.0" text-anchor="end" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ember)">no water</text><text x="14.0" y="140.0" text-anchor="start" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">Joy’s trough: side by side</text><polyline points="30.0,195.0 90.0,195.0" style="fill:none;stroke:var(--teal);stroke-width:5"/><polyline points="90.0,195.0 90.0,165.0 180.0,165.0" style="fill:none;stroke:var(--teal);stroke-width:5"/><polyline points="204.0,165.0 290.0,165.0 290.0,195.0" style="fill:none;stroke:var(--teal);stroke-width:5"/><polyline points="90.0,195.0 90.0,225.0 180.0,225.0" style="fill:none;stroke:var(--teal);stroke-width:5"/><polyline points="204.0,225.0 290.0,225.0 290.0,195.0" style="fill:none;stroke:var(--muted);stroke-width:5"/><rect x="180.0" y="155.0" width="24.0" height="20.0" rx="2" style="fill:var(--teal);fill-opacity:0.25;stroke:var(--teal);stroke-width:1"/><rect x="180.0" y="215.0" width="24.0" height="20.0" rx="2" style="fill:var(--ember);fill-opacity:0.25;stroke:var(--ember);stroke-width:1"/><polyline points="192.0,211.0 192.0,239.0" style="fill:none;stroke:var(--ember);stroke-width:3.5"/><polyline points="290.0,195.0 320.0,195.0" style="fill:none;stroke:var(--teal);stroke-width:5"/><rect x="322.0" y="180.0" width="62.0" height="34.0" rx="2" style="fill:var(--teal);fill-opacity:0.45;stroke:var(--teal);stroke-width:1.6"/><text x="192.0" y="152.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--teal)">C open</text><text x="192.0" y="252.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ember)">D shut</text><text x="353.0" y="232.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--teal)">trough fills</text><text x="200.0" y="282" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">one after the other gives and; side by side gives or</text></svg></div><!--/gfig 1eng31-->
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">1·eng3.1.1</span><span class="ph understand">understand</span>Why do passages one after the other give an and while passages side by side give an or, and what makes a layout of passages into a rule?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="1eng32">
+  <h2 class="sthead"><span class="stno">1eng32</span>The Valve Body Picks a Gear</h2>
+  <p data-pid="55b746">Mike’s car has an automatic gearbox. Early gearboxes were worked by oil sent through scattered pipes; a power transmission block of 1950 gathered them into one block. Hydraulic controls for transmissions, patented in 1956, let valves in such a block choose the gear from two inputs, how far the throttle is pressed and which range the driver’s lever sits in, so shifting needs no skill.</p>
+  <p data-pid="6261f0">Here is how it decides. A <i>shift valve</i>, as from here on we call it, is a slide in a bore. Oil whose push rises with road speed shoves it one way, and a spring with oil from the throttle shoves it back. It moves when the road-speed push passes the other: a set value, as in 1eng1. The slide has two outlets, and moving it opens one as it shuts the other. A second valve, set by the lever, opens the passage for each range.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s gearbox, two gears">
+D = \text{the lever sits in drive} @@ 
+S = \text{the shift valve has moved} @@ past its set value (1eng1)
+\text{second fed} \Leftrightarrow D \land S @@ two valves in series
+\htmlClass{new}{\text{first fed} \Leftrightarrow D \land \neg S} @@ the slide’s other outlet
+  </pre>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>D</th><th>S</th><th>first fed</th><th>second fed</th></tr>
+    <tr><th>T</th><td>T</td><td>no</td><td>yes</td></tr>
+    <tr><th>T</th><td>F</td><td>yes</td><td>no</td></tr>
+    <tr><th>F</th><td>T</td><td>no</td><td>no</td></tr>
+    <tr><th>F</th><td>F</td><td>no</td><td>no</td></tr>
+  </table></div>
+  <p data-pid="0fd08d">With the lever in drive, exactly one of the two clutches is fed, or but not both (1c11), because one slide cannot open both its outlets. Later patents grew the maze. Hydraulic control devices for changing speeds in transmission systems, of 1960, sent one command into a distributor whose passages carried out several actions in the right order. A hydraulic control system for automatic transmission, of 1992, let valve logic in the passages pick which clutches to join for each range, so one box gives many ratios from shared parts.</p>
+  <p data-pid="752f33">The same block serves more than gearboxes. A distributing and control valve of 1958 shared one pump among several users with different kinds of valve: its passages gave each user its turn, so one pump was enough.</p>
+  <p data-pid="1a8a12">Valve-body technique: <b>turn each input into a valve’s position, a statement; cut passages so that oil reaches each output only through the valves whose statements it needs, one after the other for and, side by side for or; a slide with two outlets gives a statement and its not, so exactly one of the two is fed; the passages are the rule.</b> <a href="r12auto2.html">12·auto2</a> counts what each choice of clutches gives.</p>
+  <!--gfig 1eng32--><div class="gfigs" data-gfig="1eng32" data-story="[[&quot;Mike’s gearbox: a block of passages and sliding valves that feeds one clutch or the other, with no thinking part.&quot;, []], [&quot;Oil from the pump first passes the valve set by the lever. With the lever in drive, D is true and that passage is open.&quot;, [&quot;~D: lever in drive&quot;]], [&quot;Then it reaches the shift valve, a slide in a bore: road-speed oil pushes it one way, a spring with throttle oil pushes it back.&quot;, [&quot;~road-speed push&quot;, &quot;~spring and throttle&quot;]], [&quot;The slide has not moved, so S is false. Its upper outlet is open and the first clutch is fed: first fed exactly when D and not S.&quot;, [&quot;teal&quot;, &quot;~first clutch: fed&quot;]], [&quot;Moving the slide opens one outlet as it shuts the other. So with the lever in drive exactly one clutch is fed, or but not both.&quot;, [&quot;ember&quot;, &quot;~second clutch: shut&quot;, &quot;~exactly one&quot;]]]"><svg class="gfig" viewBox="0 0 400 304" style="width:100%;max-width:440px;display:block;margin:12px auto;background:var(--card);border:1px solid var(--grid);border-radius:6px" role="img" aria-label="a sketch of Mike’s gearbox valve body. Oil runs from the pump on the left through the valve set by the lever, which is open in teal and labelled D: lever in drive. It reaches the shift valve, a slide in an upright bore, pushed down by spring and throttle oil from above and up by road-speed oil from below. The slide has not moved. Its upper outlet is open, so a teal passage carries oil to the first clutch, which is filled teal and labelled first clutch: fed. Its lower land shuts the other outlet, an ember bar, so the passage to the second clutch is empty: second clutch: shut. The footer reads: one slide, two outlets: exactly one is fed."><rect x="10.0" y="128.0" width="52.0" height="34.0" rx="2" style="fill:var(--muted);fill-opacity:0.15;stroke:var(--muted);stroke-width:1"/><text x="36.0" y="149.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">pump</text><polyline points="62.0,145.0 104.0,145.0" style="fill:none;stroke:var(--teal);stroke-width:5"/><rect x="104.0" y="125.0" width="46.0" height="40.0" rx="2" style="fill:var(--teal);fill-opacity:0.25;stroke:var(--teal);stroke-width:1"/><polyline points="150.0,145.0 200.0,145.0" style="fill:none;stroke:var(--teal);stroke-width:5"/><text x="127.0" y="112.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--teal)">D: lever in drive</text><rect x="200.0" y="50.0" width="40.0" height="190.0" rx="2" style="fill:var(--muted);fill-opacity:0.08;stroke:var(--ink);stroke-width:1.4"/><rect x="203.0" y="180.0" width="34.0" height="52.0" rx="2" style="fill:var(--ink);fill-opacity:0.35;stroke:var(--ink);stroke-width:1"/><rect x="203.0" y="58.0" width="34.0" height="34.0" rx="2" style="fill:var(--ink);fill-opacity:0.35;stroke:var(--ink);stroke-width:1"/><polyline points="220.0,145.0 220.0,105.0 240.0,105.0" style="fill:none;stroke:var(--teal);stroke-width:5"/><text x="220.0" y="44.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">spring and throttle push</text><text x="220.0" y="272.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">road-speed push</text><polyline points="220.0,260.0 220.0,244.0" style="fill:none;stroke:var(--muted);stroke-width:1.6"/><polyline points="215.0,249.0 220.0,243.0 225.0,249.0" style="fill:none;stroke:var(--muted);stroke-width:1.6"/><text x="170.0" y="200.0" text-anchor="end" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">shift valve</text><text x="170.0" y="215.0" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">not moved</text><polyline points="240.0,105.0 300.0,105.0" style="fill:none;stroke:var(--teal);stroke-width:5"/><polyline points="240.0,205.0 300.0,205.0" style="fill:none;stroke:var(--muted);stroke-width:5"/><polyline points="244.0,192.0 244.0,218.0" style="fill:none;stroke:var(--ember);stroke-width:3.5"/><rect x="300.0" y="88.0" width="88.0" height="34.0" rx="2" style="fill:var(--teal);fill-opacity:0.45;stroke:var(--teal);stroke-width:1.6"/><rect x="300.0" y="188.0" width="88.0" height="34.0" rx="2" style="fill:var(--muted);fill-opacity:0.1;stroke:var(--muted);stroke-width:1.2"/><text x="344.0" y="109.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">first</text><text x="344.0" y="209.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">second</text><text x="388.0" y="140.0" text-anchor="end" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--teal)">first clutch: fed</text><text x="388.0" y="240.0" text-anchor="end" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ember)">second clutch: shut</text><text x="200.0" y="296" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">one slide, two outlets: exactly one is fed</text></svg></div><!--/gfig 1eng32-->
+  <!--gwid 1eng32--><section class="pic gwid">
+    <div class="eyebrow">The picture · set the valves in Mike’s gearbox</div>
+    <div class="panels">
+    <div class="panel"><div class="chips" id="a35vd"></div><div class="chips" id="a35vs"></div><div class="chips" id="a35vc"></div><canvas id="a35vv"></canvas><div class="cap">Oil runs from the pump on the left, through the lever’s valve, into the shift valve, a slide in an upright bore. Teal: passages full of oil and a clutch that is fed. Grey: empty passages. Ember bar: a passage shut by a valve. Gold blob: dirt choking a passage.</div><div class="verdict" id="a35vr"></div></div>
+  </div>
+  </section><!--/gwid 1eng32-->
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">1·eng3.2.1</span><span class="ph understand">understand</span>How does a block of passages and sliding valves choose an output with no thinking part, and why does a slide with two outlets feed exactly one of them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="1eng33">
+  <h2 class="sthead"><span class="stno">1eng33</span>A Rule Book in Track or Groove</h2>
+  <p data-pid="006992">A railway yard has many tracks joined by switches. Route setting through a track layout, from 1953, let the signaller name only the two ends, the track a train enters by and the track it must reach, and the layout of the controls, wired as the track is laid, found the one path between them and set every switch on it. Sarah works a model of a small yard: one entry, two platforms, and two switches between.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s small yard">
+W_1 = \text{switch one is set to the branch} @@ 
+W_2 = \text{switch two is set straight} @@ 
+\text{to platform two} \Leftrightarrow W_1 \land W_2 @@ every switch on the path
+\htmlClass{new}{\text{reached} \Leftrightarrow R_1 \lor R_2} @@ any route to it (1c5)
+  </pre>
+  <p data-pid="8015ca">Each route is an and of switch settings, and a place that two routes reach is reached by an or of them. The layout holds every such rule at once, so naming the ends is enough.</p>
+  <p data-pid="058e0c">A layout can also hold an order. A brick machine of 1890 put its moulds on a turning table, and fixed tracks round the table moved the dies as each mould passed: at one place the mould is filled, at the next pressed, at the next emptied, and every place works at once on a different mould. From here on, a <i>step drum</i> is a turning drum or table whose grooves or tracks move each part at its place in the turn, so the order of the steps is written round it.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>place in the turn</th><th>fill</th><th>press</th><th>eject</th></tr>
+    <tr><th>first</th><td>yes</td><td>no</td><td>no</td></tr>
+    <tr><th>second</th><td>no</td><td>yes</td><td>no</td></tr>
+    <tr><th>third</th><td>no</td><td>no</td><td>yes</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: one mould on the table">
+\text{at the second place} \Rightarrow \text{press} @@ the track’s rise (1d1)
+\htmlClass{new}{\text{at the second place} \Rightarrow \text{filled}} @@ it passed the first
+  </pre>
+  <p data-pid="14446c">Layout technique: <b>to make a route or an order with no thinking part, lay it out: let the ends be named and the layout of track and switches find the path between them, each route an and of settings and each place an or of the routes that reach it; for an order of steps, lay the steps round a turning drum or table, so where a part is in the turn says what is done to it.</b> <a href="r07auto2.html">7·auto2</a> turns a rotor so each spark reaches its cylinder in order, a step drum for signals.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">1·eng3.3.1</span><span class="ph understand">understand</span>How does a layout of track or a grooved drum hold a rule, and what does the turning of a drum add that a fixed layout of passages does not?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="1eng34">
+  <h2 class="sthead"><span class="stno">1eng34</span>Why Cast the Logic, and Where It Climbs</h2>
+  <p data-pid="7f714f">A diaphragm carburetor of 1973 needed a network of fine passages, and drilling them was costly. It moulded them as open grooves in one face and closed them with a gasket, so the whole maze came from one mould. The power transmission block of 1950 gained the same way: no pipe joints to leak, no loose parts to come apart, one part in place of many, and every copy built alike.</p>
+  <p data-pid="625b93">The price is change. A rule cast into a block is changed only by a new block. A translator of 1964 kept the layout but made it swappable: it printed a code table as contacts on cards that crossed a set of bus lines, so the layout decided, and a new card gave a new table.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>the rule lives in</th><th>to change it</th><th>parts</th></tr>
+    <tr><th>a cast block</th><td>a new casting</td><td>one</td></tr>
+    <tr><th>a swappable card</th><td>a new card</td><td>one per table</td></tr>
+    <tr><th>pipes and loose valves</th><td>new joints</td><td>many</td></tr>
+  </table></div>
+  <p data-pid="a2dc5d">A maze has its own silent fault. A passage choked with dirt reads exactly like a passage shut by its valve, the trouble of <a href="r01eng2.html">1·eng2</a>; so a design should let the oil’s rest state be the safe one (1eng3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: a choked passage">
+\text{shut} \Rightarrow \neg\text{flow} @@ 
+\text{choked} \Rightarrow \neg\text{flow} @@ 
+\htmlClass{new}{\neg\text{flow} \text{ does not give shut}} @@ two causes, one reading
+  </pre>
+  <p data-pid="cf5407">Cast-logic technique: <b>cast or mould a rule’s passages into one part when the rule is fixed and many copies are wanted: no joints to leak, nothing loose, one part for many; when the rule must change, put the layout on a part that can be swapped; and since a choked passage reads like a shut one, let the rest state be safe.</b></p>
+  <p data-pid="8225a9">Where it climbs: counting the routes through a layout is 4·eng3’s, and packing many paths into a small space is 42·eng5’s.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">1·eng3.4.1</span><span class="ph understand">understand</span>Why is a rule cast into passages cheap to copy but costly to change, and what does putting the layout on a swappable part give up and gain?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="1eng35">
+  <h2 class="sthead"><span class="stno">1eng35</span>Moves to Watch Out For</h2>
+  <p data-pid="04f2ec">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{passages in a row give an or}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; in a row every passage must be open, an and; side by side is the or (1eng31)
+\text{a gearbox needs a thinking part}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the valves’ positions and the passages between them are the rule (1eng32)
+\text{one slide may feed both outlets}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; its moving opens one outlet as it shuts the other, so exactly one is fed (1eng32)
+\text{set every switch of a route by hand}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but naming the two ends lets the layout find the path (1eng33)
+\text{cast a rule that will change often}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; each change needs a new casting; put the layout on a swappable part (1eng34)
+\neg\text{flow} \Rightarrow \text{shut}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a choked passage gives no flow too; let the rest state be safe (1eng34)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">1·eng3.5.1</span><span class="ph understand">understand</span>Which move above reads a passage that passes nothing as a passage its valve has shut, and what should the design do about it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">1·eng3.6.1</span><span class="tagq">do</span>Find a device where the joining of pipes, wires or tracks decides what happens. Name the statements that open or shut each path, and write the rule the layout holds with this rung’s marks.</div>
+  <div class="chq"><span class="chid">1·eng3.6.2</span><span class="tagq">make</span>Make up a rule of three inputs for one output. Lay out passages that carry it, one after the other for each and and side by side for each or, and check every row of its table.</div>
+  <div class="chq"><span class="chid">1·eng3.6.3</span><span class="tagq">converse</span>A layout of passages gives the right output for every row anyone has tried. Decide whether that shows it holds the rule, and give a reason.</div>
+  <div class="chq"><span class="chid">1·eng3.6.4</span><span class="tagq">edge</span>Say what a layout of passages does when two of its valves are moved at the same moment, and what a designer must check about the order in which they move.</div>
+  <div class="chq"><span class="chid">1·eng3.6.5</span><span class="tagq">open</span>Some rules are easy to write as a layout and some seem to need a thinking part. Say what you think marks the difference, and what you would want to know first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r01eng2.html">← 1·eng2 · how does silence become a signal?</a><a href="r01concl.html">1·∎ · techniques change and combine statements →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="fc7078">A passage that is open or shut used as a statement is a <b>switching</b> element, and the and of passages one after the other and the or of passages side by side are <b>series</b> and <b>parallel</b> connection in a <b>switching circuit</b>; logic done by oil or air in passages is <b>hydraulic logic</b> or <b>fluid logic</b>, and with no moving parts <b>fluidics</b>. The gearbox’s block is the <b>valve body</b> or <b>hydraulic control unit</b>, with a <b>separator plate</b> between its halves; the slide is a <b>spool valve</b>, the gear-choosing one a <b>shift valve</b> and the lever’s one a <b>manual valve</b>; a valve with outlets shared in turn among users is a <b>distributor</b> or <b>sequence valve</b>. Route setting by naming the two ends is <b>entrance-exit</b> or <b>NX route setting</b> in a railway <b>interlocking</b>; switches are <b>points</b> or <b>turnouts</b>. A step drum is a <b>drum sequencer</b>, <b>program drum</b> or <b>cam drum</b>, and a turning table with stations is a <b>rotary indexing table</b>; the grid with plugs is a <b>pinboard</b> or <b>plugboard</b> matrix, and a table set as contacts crossing lines is a <b>diode matrix</b> or <b>read-only memory</b> by contact. The tilting ball game is a <b>ball-in-a-maze puzzle</b> or <b>labyrinth game</b>; grooves closed by a gasket are <b>moulded channels</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="c0d4d5">The worked cases come from a sweep of United States patent records sorted by why each change works; the year is the grant year in the patent office’s own <i>Official Gazette</i>, and inventors are not given in the sweep’s case lines, so each rests on that one record and is not yet revisited. Brick-machine, fixed tracks round a turning table, 1890; automatic radio program selector, 1950; manually tiltable educational ball game, 1950; a power transmission block replacing scattered pipes, 1950; route setting through a track layout, 1953; hydraulic controls for transmissions, 1956; distributing and control valve for a centralized power system, 1958 (title lost in the sweep); hydraulic control devices for changing speeds in transmission systems, 1960; translator, 1964; diaphragm carburetor, 1973; hydraulic control system for automatic transmission, 1992 (not yet revisited). That switches in series give and and switches in parallel give or was set out by Claude Shannon in his 1937 master’s thesis, published in 1938 as “A Symbolic Analysis of Relay and Switching Circuits”.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<!--gwjs 1eng32--><script>
+(function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
+let D=true, S=false, C=false;
+const P=plane($('a35vv'),{x:[0,10],y:[0,6.2],grid:0,labels:false,aspect:0.66,draw:P=>{
+  const pipe=(pts,on)=>P.poly(pts,on?'--teal':'--grid',null,on?6:5,false);
+  const bar=(x,y,up)=>up?P.line(x,y-0.45,x,y+0.45,'--ember',4):P.line(x-0.45,y,x+0.45,y,'--ember',4);
+  const box=(x0,x1,y0,y1,fill,stroke)=>P.poly([[x0,y0],[x1,y0],[x1,y1],[x0,y1]],stroke,fill,1.6);
+  const inS=D, toFirst=D&&!S, toSecond=D&&S, fedSecond=toSecond&&!C;
+  box(0.05,1.45,2.6,3.4,null,'--muted'); P.text('pump',0.75,2.9,'--ink','center',12);
+  pipe([[1.45,3],[2.4,3]],true);
+  box(2.4,3.6,2.5,3.5,null,D?'--teal':'--ember'); P.text('lever',3,3.75,'--muted','center',11); P.text(D?'drive':'not drive',3,2.1,D?'--teal':'--ember','center',12);
+  if(D) P.line(2.4,3,3.6,3,'--teal',6); else bar(3,3,true);
+  pipe([[3.6,3],[5.0,3]],inS);
+  box(5.0,6.0,0.6,5.4,null,'--ink');
+  P.text('shift valve',5.5,5.65,'--ink','center',12); P.text(S?'moved':'not moved',5.5,0.15,'--muted','center',11);
+  if(!S){ box(5.08,5.92,0.7,2.3,'--muted',null); pipe([[5.5,3],[5.5,4.3],[6.0,4.3]],inS); bar(6.12,1.7,true); }
+  else { box(5.08,5.92,3.7,5.3,'--muted',null); pipe([[5.5,3],[5.5,1.7],[6.0,1.7]],inS); bar(6.12,4.3,true); }
+  pipe([[6.0,4.3],[8.0,4.3]],toFirst);
+  if(C){ pipe([[6.0,1.7],[7.0,1.7]],toSecond); pipe([[7.0,1.7],[8.0,1.7]],false); P.circle(7.0,1.7,0.28,'--gold',1,'--gold'); }
+  else pipe([[6.0,1.7],[8.0,1.7]],toSecond);
+  box(8.0,9.8,3.8,4.8,toFirst?'--teal':null,toFirst?'--teal':'--muted'); P.text('first',8.9,4.15,'--ink','center',13);
+  box(8.0,9.8,1.2,2.2,fedSecond?'--teal':null,fedSecond?'--teal':'--muted'); P.text('second',8.9,1.55,'--ink','center',13);
+  [...$('a35vd').children].forEach(z=>z.classList.toggle('on',(z.dataset.v==='1')===D));
+  [...$('a35vs').children].forEach(z=>z.classList.toggle('on',(z.dataset.v==='1')===S));
+  [...$('a35vc').children].forEach(z=>z.classList.toggle('on',(z.dataset.v==='1')===C));
+  let s;
+  if(!D) s='Lever not in drive: the lever’s valve is shut, so no oil reaches the shift valve and neither clutch is fed, whichever way the slide sits. Both rules need D.';
+  else if(!S) s='Lever in drive, shift valve not moved: the slide opens its upper outlet and shuts the lower one, so the first clutch is fed and the second is not. First fed exactly when D and not S.';
+  else if(!C) s='Lever in drive, shift valve moved: the slide opens its lower outlet as it shuts the upper one, so the second clutch is fed and the first is not. Second fed exactly when D and S.';
+  else s='Lever in drive, shift valve moved, so the slide opens the way to the second clutch, but dirt chokes that passage: neither clutch is fed. From the clutch, a choked passage looks just like a shut one.';
+  if(D&&!S&&C) s+=' The dirt sits in the passage to the second clutch, which is shut anyway, so nothing shows yet.';
+  $('a35vr').textContent=s; }});
+const chips=(id,opts,set)=>opts.forEach(([v,t])=>{ const b=document.createElement('button'); b.textContent=t; b.dataset.v=v; b.onclick=()=>{ set(v==='1'); P.redraw(); }; $(id).appendChild(b); });
+chips('a35vd',[['1','lever in drive'],['0','lever not in drive']],v=>D=v);
+chips('a35vs',[['0','shift valve not moved'],['1','shift valve moved']],v=>S=v);
+chips('a35vc',[['0','passages clean'],['1','dirt in the passage to second']],v=>C=v);
+P.redraw();
+})();
+</script><!--/gwjs 1eng32-->
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

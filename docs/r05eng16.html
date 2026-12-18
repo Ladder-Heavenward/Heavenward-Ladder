@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·eng16 · Why Drop Pressure in Many Small Steps?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r05eng15.html">← 5·eng15 how does an invisible leak show itself?</a><a href="r05eng17.html">next: 5·eng17 how does a long path fit in a small box? →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">5·eng16 · engineering</span></div>
+  <h1>Why Drop Pressure in Many Small Steps?</h1>
+  <p data-pid="1d7f6f">Why drop pressure in many small steps? A garden line, a spinning shaft, an engine’s exhaust and a chip’s resistor all face a push that must be tamed. The simple answer, one tiny hole, clogs with grit, wears away and screams. Sorted by why each change works, patents from the 1950s to the 1990s show one move again and again: pass the flow through many small steps or turns in series, each taking a share of the drop, so that no single step works hard and every passage can stay wide. This page teaches the move once, with real patented cases oldest first, using 5c’s fractions and 5j’s ratios, then points to the subject pages where it lives.</p>
+  <p class="gesture" data-pid="0e1376">Ask how big the whole drop is, and what one opening would suffer if it took all of it: how fast the jet, how small the hole, how soon it clogs or wears. Then ask how many steps in series could share the drop, what makes each step truly a step, and whether the path can wind or fold so the steps fit in the space there is.</p>
+</header>
+
+<section class="class step" data-step="5eng161">
+  <h2 class="sthead"><span class="stno">5eng161</span>One Big Drop or Many Small Ones</h2>
+  <p data-pid="195839">Randy wants his garden line to dribble water slowly onto a seed bed. The tap pushes hard, and the easy fix is one tiny hole at the end. The whole push drops across that hole, so the water leaves as a fast thin jet. A grain of sand blocks it in a day, and the jet slowly cuts the hole wider. From here on, a <i>drop</i> is how much push a flow loses in passing one part.</p>
+  <p data-pid="980182">Randy tries again with eight small chambers in a row, each joined to the next by a short slot. The water loses a little push at every slot. Drops in series add up, so equal steps share the whole drop between them (5c7).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s line, a drop of 4 bar">
+\text{one hole: } 4 \text{ bar} @@ all of it in one place
+4 \div 8 = \tfrac12 \text{ bar} @@ each of eight steps
+8 \times \tfrac12 = 4 \text{ bar} @@ the steps add back (5c7)
+\htmlClass{new}{\tfrac{1}{8} \text{ of the drop each}} @@ a share, a ratio (5j)
+  </pre>
+  <p data-pid="6d3078">Each slot now works an eighth as hard. A smaller drop gives a slower jet, so each slot can be made wider for the same slow flow, wide enough to let sand through. How fast a jet runs for a given drop needs maths of later rungs, and rates of flow are counted at rung 13.</p>
+  <p data-pid="b6f56a">Many-drops technique: <b>to tame a large drop, pass the flow through many steps in series instead of one; the drops add, so n equal steps each take one n-th of the whole, each step works gently, and each opening can stay wide enough not to clog or wear.</b> Spreading a hard job over many easy ones is the bargain of <a href="r05eng2.html">5·eng2</a>, a small force over a long distance.</p>
+  <!--gfig 5eng161--><div class="gfigs" data-gfig="5eng161" data-story="[[&quot;The push left in Randy’s garden line, from the tap to the end. The whole drop is 4 bar.&quot;, []], [&quot;With one tiny hole at the end, the push stays at 4 bar and then all 4 bar drop in one place: a fast thin jet that sand blocks and that wears the hole wider.&quot;, [&quot;ember&quot;, &quot;~all 4 bar&quot;]], [&quot;With eight slots in a row, the water loses a little at each: 4 ÷ 8 = ½ bar at every slot.&quot;, [&quot;teal&quot;, &quot;~½ bar each&quot;]], [&quot;Drops in series add: 8 × ½ = 4 bar, the same whole drop, now shared.&quot;, [&quot;~steps add back&quot;]], [&quot;Each slot takes 1/8 of the drop and works an eighth as hard, so each can be wider and let sand through.&quot;, [&quot;gold&quot;, &quot;~1/8 of the drop&quot;]]]"><svg class="gfig" viewBox="0 0 400 280" style="width:100%;max-width:440px;display:block;margin:12px auto;background:var(--card);border:1px solid var(--grid);border-radius:6px" role="img" aria-label="a graph of the push left in Randy’s garden line, in bar, along the line from the tap. The ember dashed line stays at 4 bar all the way and falls to 0 at the very end: one tiny hole takes all 4 bar at once. The teal staircase falls half a bar at each of eight slots, from 4 down to 0; a gold mark shows one step of half a bar, 4 divided by 8, one eighth of the drop. A note reads 8 times a half is 4 bar: the steps add back."><line x1="44" x2="380" y1="214.0" y2="214.0" style="stroke:var(--ink);stroke-width:1"/><line x1="44.0" x2="44.0" y1="214.0" y2="218.0" style="stroke:var(--ink);stroke-width:1"/><text x="44.0" y="229.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">0</text><line x1="83.1" x2="83.1" y1="214.0" y2="218.0" style="stroke:var(--ink);stroke-width:1"/><text x="83.1" y="229.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">1</text><line x1="122.1" x2="122.1" y1="214.0" y2="218.0" style="stroke:var(--ink);stroke-width:1"/><text x="122.1" y="229.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">2</text><line x1="161.2" x2="161.2" y1="214.0" y2="218.0" style="stroke:var(--ink);stroke-width:1"/><text x="161.2" y="229.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">3</text><line x1="200.3" x2="200.3" y1="214.0" y2="218.0" style="stroke:var(--ink);stroke-width:1"/><text x="200.3" y="229.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">4</text><line x1="239.3" x2="239.3" y1="214.0" y2="218.0" style="stroke:var(--ink);stroke-width:1"/><text x="239.3" y="229.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">5</text><line x1="278.4" x2="278.4" y1="214.0" y2="218.0" style="stroke:var(--ink);stroke-width:1"/><text x="278.4" y="229.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">6</text><line x1="317.5" x2="317.5" y1="214.0" y2="218.0" style="stroke:var(--ink);stroke-width:1"/><text x="317.5" y="229.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">7</text><line x1="356.6" x2="356.6" y1="214.0" y2="218.0" style="stroke:var(--ink);stroke-width:1"/><text x="356.6" y="229.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">8</text><line x1="44" x2="380" y1="174.9" y2="174.9" style="stroke:var(--grid);stroke-width:.7"/><text x="40" y="178.9" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">1</text><line x1="44" x2="380" y1="135.7" y2="135.7" style="stroke:var(--grid);stroke-width:.7"/><text x="40" y="139.7" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">2</text><line x1="44" x2="380" y1="96.6" y2="96.6" style="stroke:var(--grid);stroke-width:.7"/><text x="40" y="100.6" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">3</text><line x1="44" x2="380" y1="57.5" y2="57.5" style="stroke:var(--grid);stroke-width:.7"/><text x="40" y="61.5" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">4</text><polyline points="44.0,57.5 356.6,57.5 356.6,214.0" style="fill:none;stroke:var(--ember);stroke-width:2.4;stroke-dasharray:6 4"/><polyline points="44.0,57.5 83.1,57.5 83.1,77.0 122.1,77.0 122.1,96.6 161.2,96.6 161.2,116.2 200.3,116.2 200.3,135.7 239.3,135.7 239.3,155.3 278.4,155.3 278.4,174.9 317.5,174.9 317.5,194.4 356.6,194.4 356.6,214.0" style="fill:none;stroke:var(--teal);stroke-width:2.6"/><text x="352.6" y="50.5" text-anchor="end" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ember)">one hole: all 4 bar at once</text><line x1="156.5" y1="96.6" x2="156.5" y2="116.2" style="stroke:var(--gold);stroke-width:2.6"/><text x="172.9" y="72.3" text-anchor="start" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">½ bar each step</text><text x="172.9" y="86.8" text-anchor="start" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">4 ÷ 8 = ½, so 1/8 of the drop</text><text x="51.8" y="184.7" text-anchor="start" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">8 × ½ = 4 bar: the steps add back</text><text x="10" y="26" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">push left, bar</text><text x="200.0" y="252" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">slot along Randy’s line, from the tap</text><text x="200.0" y="272" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">teal: eight slots in a row; ember dashed: one tiny hole at the end</text></svg></div><!--/gfig 5eng161-->
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng16.1.1</span><span class="ph understand">understand</span>Why does a large drop passed through many steps in series spare each step, and what does that let each opening be?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng162">
+  <h2 class="sthead"><span class="stno">5eng162</span>Many Chambers With No Rubbing Part</h2>
+  <p data-pid="f230d1">Sarah’s fan has a shaft that passes through the wall of its casing, with air pushed hard on one side. A ring that rubs on the shaft would seal it, but it wears out and heats the shaft. Instead the casing carries a row of thin teeth that come close to the shaft without touching it, with a small chamber between each tooth and the next. From here on, a <i>chamber seal</i> is such a row of near gaps and chambers round a moving part.</p>
+  <p data-pid="f2ed5b">Air squeezes through the first gap as a jet. In the chamber beyond, the jet swirls and spreads, and its speed is spent before it reaches the next gap. So each gap starts afresh and takes only its share of the drop, and the next jet is weaker.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s fan, a drop of 2 bar">
+2 \div 5 = \tfrac25 \text{ bar} @@ five teeth, each
+2 \div 10 = \tfrac15 \text{ bar} @@ ten teeth, each
+\htmlClass{new}{\tfrac15 \div \tfrac25 = \tfrac12} @@ twice the teeth, half each (5j3)
+  </pre>
+  <p data-pid="42ec00">More chambers mean a smaller drop at each gap, a weaker jet, and less air leaking past. A chamber seal never stops all of it: it trades a little steady leak for a part that never touches and never wears. A chamber too short to calm the jet is no step at all, for the jet carries straight on to the next gap.</p>
+  <p data-pid="4e48be">Chamber technique: <b>to seal a moving part without rubbing, set a row of near gaps with a chamber after each; each chamber spends the jet from the gap before it, so each gap takes only its share of the drop, and more chambers leak less, though never nothing; only a chamber that truly calms the jet counts as a step.</b></p>
+  <!--gwid 5eng162--><section class="pic gwid">
+    <div class="eyebrow">The picture · add teeth to Sarah’s chamber seal</div>
+    <div class="panels">
+    <div class="panel"><canvas id="a35sv"></canvas><div class="kn"><span class="m">teeth</span><input type="range" id="a35sn" min="1" max="12" step="1" value="5"><output id="a35sno"></output></div><div class="kn"><span class="m">whole drop, bar</span><input type="range" id="a35sp" min="1" max="4" step="1" value="2"><output id="a35spo"></output></div><div class="cap">Air at the whole drop on the left, open air on the right; the shaft runs along the bottom. Ink: the teeth of the casing, near the shaft without touching. Teal: the push left in each chamber, stepping down at every gap. Gold: the jet through each gap, drawn longer for a bigger share of the drop.</div><div class="verdict" id="a35sr"></div></div>
+  </div>
+  </section><!--/gwid 5eng162-->
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng16.2.1</span><span class="ph understand">understand</span>Why does a row of near gaps with chambers between leak less as chambers are added, and what makes a chamber count as a step?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng163">
+  <h2 class="sthead"><span class="stno">5eng163</span>A Winding Path That Stays Wide</h2>
+  <p data-pid="a5ea4e">Jean waters a row of plants through a drip line. Each plant’s outlet must give a slow trickle, but her water carries fine grit. An outlet of one tiny hole would clog; hers is a long channel moulded into the line, wider than the grit, with sharp turns all along it. Every turn spends a little of the push, as a chamber does, so the turns share the drop between them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s drip outlet, a drop of 1 bar">
+1 \div 20 = \tfrac{1}{20} \text{ bar} @@ each of twenty turns
+\text{grit } \tfrac12 \text{ mm, channel } 1 \text{ mm} @@ grit passes
+\htmlClass{new}{\text{one hole } \tfrac14 \text{ mm}} @@ grit sticks
+  </pre>
+  <p data-pid="f1174b">A patent of 1971, <i>Refrigerant system expansion means</i>, gave a cooling machine its drop with no small opening at all: the fluid was made to swirl, and changing the swirl’s path changed the drop. Exhaust gas is tamed the same way. A <i>Muffler with rotatable baffle</i> of 1950 broke the engine’s pulses up in a turning chamber. A <i>Muffler for internal combustion engines</i> of 1971 turned the gas back on itself many times. A <i>Muffler with ceramic honeycomb baffle</i> of 1964 sent it through many small channels of a part that would not rust and rattle.</p>
+  <p data-pid="9194bf">A <i>Marine propulsion device low-speed exhaust system</i> of 1988 made a boat’s exhaust bubble through a pool of water and travel a long loop before it left, so each stage took a share of the sound and the pulses. Keeping a noisy part from disturbing what is around it is the job of <a href="r05eng9.html">5·eng9</a>.</p>
+  <p data-pid="00c694">Winding-path technique: <b>to give a small flow or a quiet one without a tiny opening, make the path wind, turn back or break into many chambers; each turn or chamber takes a share of the drop, so the passage can stay wide enough not to clog, and the number of turns, not the size of a hole, sets the drop.</b></p>
+  <!--gfig 5eng163--><div class="gfigs" data-gfig="5eng163" data-story="[[&quot;Jean’s drip outlet must give a slow trickle from water that carries fine grit.&quot;, []], [&quot;Her outlet is a long channel with sharp turns. Each turn spends a share of the 1 bar drop: 1 ÷ 20 = 1/20 bar a turn.&quot;, [&quot;~20 turns&quot;]], [&quot;Drawn to scale, the channel is 1 mm wide and the grit ½ mm, so the grit passes.&quot;, [&quot;teal&quot;, &quot;~channel 1 mm&quot;, &quot;~grit passes&quot;]], [&quot;One tiny hole giving the same trickle would be only ¼ mm, half the grit. The grit sticks and the outlet clogs.&quot;, [&quot;ember&quot;, &quot;~grit sticks&quot;]], [&quot;The number of turns, not the size of a hole, sets the drop, so the passage can stay wide.&quot;, [&quot;~number of turns&quot;]]]"><svg class="gfig" viewBox="0 0 400 304" style="width:100%;max-width:440px;display:block;margin:12px auto;background:var(--card);border:1px solid var(--grid);border-radius:6px" role="img" aria-label="Jean’s drip outlet. Above, a teal zigzag channel with 20 sharp turns; a note reads 20 turns, 1 divided by 20 is a twentieth of a bar each. Below, drawn to scale at 60 times life size: on the left a teal square channel 1 millimetre wide with a gold grain of grit half a millimetre across inside it: the grit passes. On the right, a wall with one hole a quarter of a millimetre wide, outlined in ember, and the same half millimetre grain sitting on it, too big to go through: the grit sticks. The footer reads: the number of turns, not the size of a hole, sets the drop."><text x="14.0" y="22.0" text-anchor="start" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">Jean’s drip outlet: a channel with 20 turns</text><polyline points="30.0,44.0 46.2,76.0 62.4,44.0 78.6,76.0 94.8,44.0 111.0,76.0 127.1,44.0 143.3,76.0 159.5,44.0 175.7,76.0 191.9,44.0 208.1,76.0 224.3,44.0 240.5,76.0 256.7,44.0 272.9,76.0 289.0,44.0 305.2,76.0 321.4,44.0 337.6,76.0 353.8,44.0 370.0,76.0" style="fill:none;stroke:var(--teal);stroke-width:3"/><text x="200.0" y="100.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">20 turns, 1 ÷ 20 = 1/20 bar each</text><text x="14.0" y="134.0" text-anchor="start" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">drawn to scale, 60 times life size</text><rect x="60.0" y="150.0" width="60.0" height="60.0" rx="2" style="fill:var(--teal);fill-opacity:0.2;stroke:var(--teal);stroke-width:1.8"/><circle cx="90" cy="180" r="15" style="fill:var(--gold);fill-opacity:.8"/><text x="90.0" y="228.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">channel 1 mm</text><text x="90.0" y="246.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">grit ½ mm</text><text x="90.0" y="268.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--teal)">grit passes</text><rect x="240.0" y="186.0" width="90.0" height="10.0" rx="2" style="fill:var(--muted);fill-opacity:0.35;stroke:var(--muted);stroke-width:1"/><rect x="278.0" y="186.0" width="15.0" height="10.0" rx="2" style="fill:var(--card);fill-opacity:1;stroke:var(--ember);stroke-width:1.4"/><circle cx="285" cy="170" r="15" style="fill:var(--gold);fill-opacity:.8"/><text x="285.0" y="228.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">one hole ¼ mm</text><text x="285.0" y="246.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">grit ½ mm</text><text x="285.0" y="268.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ember)">grit sticks</text><text x="200.0" y="296" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">the number of turns, not the size of a hole, sets the drop</text></svg></div><!--/gfig 5eng163-->
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng16.3.1</span><span class="ph understand">understand</span>Why can a winding path give a small flow with a passage wider than one hole giving the same flow, and what sets its drop?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng164">
+  <h2 class="sthead"><span class="stno">5eng164</span>Split the Voltage, Fold the Gap, and Where It Climbs</h2>
+  <p data-pid="3526c4">Mike’s circuit has one resistor carrying a large voltage, the electrical push. Its error grows with the push across it. A patent of 1977, <i>Monolithic integrated circuit having a plurality of resistor regions</i>, cut such a resistor into many pieces in series, each with its own local reference, so each sees only a share of the push and the error falls.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s resistor, 100 V">
+100 \div 5 = 20 \text{ V} @@ five pieces, each
+5 \times 20 = 100 \text{ V} @@ the pieces add back
+\htmlClass{new}{\tfrac{20}{100} = \tfrac15 \text{ each}} @@ one n-th of the push
+  </pre>
+  <p data-pid="2b0822">A spark must leap a gap all at once, so a longer path stops it. A patent of 1993, <i>Telephone station having a housing with electrostatic protection</i>, made the gap between a housing’s parts a long folded path, so a spark of static from a finger cannot bridge it to the parts inside. Folding fits the long path into a short slot.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a folded gap in a 3 mm slot">
+4 \times 3 = 12 \text{ mm} @@ four folds of 3 mm
+\htmlClass{new}{\tfrac{12}{3} = 4 \text{ times the path}} @@ in the same slot (5j)
+  </pre>
+  <p data-pid="569c9b">Electrical technique: <b>a push of voltage is shared by pieces in series as a pressure is shared by steps, one n-th each for n equal pieces; and where a spark must cross a gap at one leap, fold the gap into a long path so the leap is too far.</b></p>
+  <p data-pid="2fad1a">Where it climbs: rung 13 counts rates of flow and how a long winding contact slows what creeps along it, as in the flakes laid in paints and plastic walls so that water or gas must wander round them; 13·eng5 carries that. 37·inde counts how chambers in a muffler quiet a machine.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng16.4.1</span><span class="ph understand">understand</span>How is a voltage across pieces in series like a pressure across steps, and why does folding a gap stop a spark that must cross it at one leap?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng165">
+  <h2 class="sthead"><span class="stno">5eng165</span>Moves to Watch Out For</h2>
+  <p data-pid="2a7af3">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{one tiny hole for the whole drop}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it clogs, wears and screams; many steps in series share it (5eng161)
+\text{each step takes the whole drop}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; drops in series add, so n equal steps take one n-th each (5eng161)
+\text{more teeth, chambers too short}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a chamber that does not calm the jet is no step (5eng162)
+\text{a chamber seal stops all the leak}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it leaks a little always, in trade for no wear (5eng162)
+\text{a smaller hole for less flow}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; more turns give the drop while the passage stays wide (5eng163)
+\text{a straight gap against a spark}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; fold it into a long path so the leap is too far (5eng164)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng16.5.1</span><span class="ph understand">understand</span>Which move above forgets that drops in series add, and what share of the whole does each of several equal steps take?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">5·eng16.6.1</span><span class="tagq">do</span>Find something at home that lets water or air out slowly, and say whether it does so through one small opening or through many steps or turns.</div>
+  <div class="chq"><span class="chid">5·eng16.6.2</span><span class="tagq">make</span>Make up a drop and a number of equal steps in series, find each step’s share, and check that the shares add back to the whole.</div>
+  <div class="chq"><span class="chid">5·eng16.6.3</span><span class="tagq">converse</span>A seal is found to leak a little all the time. Decide whether that means it is badly made, and give a reason.</div>
+  <div class="chq"><span class="chid">5·eng16.6.4</span><span class="tagq">edge</span>Say what happens to each step’s share as the number of steps grows very large, and what limits how many steps are worth adding.</div>
+  <div class="chq"><span class="chid">5·eng16.6.5</span><span class="tagq">open</span>Pick a machine that tames a push of fluid or of electricity in one place. Say where many small steps could take its place, and what the steps would cost in space.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r05eng15.html">← 5·eng15 · how does an invisible leak show itself?</a><a href="r05eng17.html">5·eng17 · how does a long path fit in a small box? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="bbb256">A drop is a <b>pressure drop</b> or <b>head loss</b>; dropping it in stages is <b>multistage pressure reduction</b> or a <b>staged pressure letdown</b>, and a valve trim that winds the flow through many turns is a <b>tortuous path trim</b> or <b>multi-stage trim</b>. The chamber seal is a <b>labyrinth seal</b>, the slow steady flow past it its <b>leakage</b>, and the jet’s speed carried past a short chamber its <b>carry-over</b>. A drip outlet with a winding channel is a <b>drip emitter</b> with a <b>labyrinth</b> or <b>tortuous path</b>, and one giving the same flow at any pressure a <b>pressure-compensating emitter</b>. The swirl drop of a cooling machine is part of its <b>expansion device</b> or <b>throttling device</b>. A muffler is also a <b>silencer</b>; one of chambers is a <b>reactive</b> or <b>expansion-chamber muffler</b>. Pieces in series share the voltage as a <b>voltage divider</b>, a resistor in many pieces is a <b>segmented resistor</b>, and the length a spark must cross along a surface is the <b>creepage distance</b>, through the air the <b>clearance</b>. Flakes that make gas wander round them give a <b>tortuous diffusion path</b> in a <b>barrier coating</b>. The design move as a whole is the use of a <b>tortuous path</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="d57968">The worked cases come from a sweep of United States patents granted from 1790 to 1993, read by grant year from the patent office’s own <i>Official Gazette</i>; each rests on that one record, and the sweep did not carry the inventors’ names, so each is not yet revisited: muffler with rotatable baffle (1950); muffler with ceramic honeycomb baffle (1964); refrigerant system expansion means (1971); muffler for internal combustion engines (1971); monolithic integrated circuit having a plurality of resistor regions (1977); marine propulsion device low-speed exhaust system (1988); telephone station having a housing with electrostatic protection (1993). The same sweep found flakes that lengthen a creeping path in paint (1844), resins (1964), a process for manufacturing thermoplastic compositions and containers made of such (1980, and its product claim, 1981) and protective barriers for spacecraft surfaces (1993) (not yet revisited). Older roots: Charles Parsons used labyrinth seals on his steam turbines from the 1880s (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<!--gwjs 5eng162--><script>
+(function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const fr=(a,b)=>{ const g=gcd(a,b), p=a/g, q=b/g; return q===1?String(p):p+'/'+q; };
+const P=plane($('a35sv'),{x:[-2.2,13.6],y:[-1.6,5.2],grid:0,labels:false,aspect:0.62,draw:P=>{
+  const n=+$('a35sn').value, D=+$('a35sp').value, w=12/n;
+  $('a35sno').textContent=String(n); $('a35spo').textContent=D+' bar';
+  P.poly([[-0.2,-0.9],[13.4,-0.9],[13.4,-0.4],[-0.2,-0.4]],'--muted','--grid',1);
+  P.text('shaft',13.5,-1.45,'--muted','right',11);
+  for(let b=0;b<=4;b++){ P.line(0,b,12,b,'--grid',0.7); P.text(b+' bar',-0.15,b-0.12,'--muted','right',10); }
+  const pts=[[0,D]];
+  for(let i=0;i<n;i++){ const x=(i+1)*w, lv=D*(1-i/n), nx=D*(1-(i+1)/n);
+    P.line(x,-0.32,x,0.12,'--ink',3.5);
+    pts.push([x,lv],[x,nx]);
+    const L=Math.min(1.6,4.8*(D/n)/4+0.15); P.line(x,-0.18,x+L,-0.18,'--gold',2.4); }
+  pts.push([13.6,0]);
+  P.poly(pts,'--teal',null,2.6,false);
+  P.text('high side',0,4.85,'--ink','left',12); P.text('open air',13.5,4.85,'--ink','right',12);
+  const each=fr(D,n), half=fr(D,2*n);
+  let s=D+' ÷ '+n+' = '+each+' bar across each gap'+(n>1?', and '+n+' × '+each+' = '+D+' bar: the shares add back.':': one gap takes the whole drop, a hard jet and a big leak.');
+  if(2*n<=12) s+=' Twice the teeth, '+(2*n)+', would give '+half+' bar each, half as much, a weaker jet and less leak (never none).';
+  else s+=' Each step is now '+fr(1,n)+' of the drop; more teeth help less and less, and each needs a chamber long enough to calm the jet.';
+  $('a35sr').textContent=s; }});
+['a35sn','a35sp'].forEach(id=>$(id).oninput=()=>P.redraw()); P.redraw();
+})();
+</script><!--/gwjs 5eng162-->
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>
