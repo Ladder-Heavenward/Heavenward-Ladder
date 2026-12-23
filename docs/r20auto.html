@@ -62,6 +62,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{2000 \times 222\ \mu\text{s} \approx 0.44 \text{ s}} @@ 20 messages each 10 ms: busy 44%
   </pre>
   <p data-pid="6d2a53">Message technique: <b>a car’s computers share one pair of wires; each message carries a name for its contents instead of an address, up to eight bytes of data and a check, and every computer hears all of them and keeps what it needs; the time a message holds the wire is its whole length, with its quiet bits and spacer bits, over the bit rate, and the share of time the wire is busy is the sum of those times over each message’s repeat time.</b> Designers keep that share well under the whole, so that late messages and repeats after a fault still fit.</p>
+  <p class="princ" data-pid="313532">Design principle at work: <b>many users share one scarce thing</b>. Every computer in Evita's car shares one pair of wires; each message carries a name for what it holds, and any computer that wants it listens. One bus replaces a loom of separate wires. See <a href="r04eng3.html">4·eng3</a>.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -82,6 +83,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   </pre>
   <p data-pid="ac522f">Read as a number in twos, the lowest name always wins, and it loses no time: the winning message runs on as if it were alone. So the designers give the lowest names to what cannot wait, braking and steering, and the highest to what can, the dashboard’s clock. No two computers may ever send the same name, or two messages would clash in their data. A message already on the wire cannot be stopped, so even the lowest name may wait for the one message in progress, up to 270 μs on Evita’s bus.</p>
   <p data-pid="bbca88">Lowest-name technique: <b>the wire reads strong if any sender sends strong, so when senders send their names bit by bit and each stops on hearing strong after sending weak, exactly the sender of the lowest name is left, its message unharmed; a message’s priority is its name, each name has one sender, and the most urgent message waits at most for the message already on the wire.</b> A message lower down waits also for every lower name that is ready, so the longest wait of each is found by adding those up, and checked against how soon it must arrive.</p>
+  <p class="princ" data-pid="b66240">Design principle at work: <b>users take turns on one path</b>. Senders send their names bit by bit, and each stops on hearing a strong bit it did not send. The lowest name wins the wire with no time lost, and the others try again after. Met again later, at 30·eng7.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -105,6 +107,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{-0.9 - 1.5 = -2.4 \text{ m/s}^2} @@ within the limit: brake gently
   </pre>
   <p data-pid="c23a40">Gap-keeping technique: <b>a following car keeps a gap of a standstill length plus a time gap times its own speed, because that covers its delay at every speed; it asks for an acceleration that adds a share of the gap’s shortfall to a share of the speed difference, holds the ask within comfortable limits, takes the lower of it and the set-speed ask, and hands back to the driver with a warning when more braking is needed than its limit allows.</b></p>
+  <p class="princ" data-pid="ee1aac">Design principle at work: <b>set the delay</b>. A gap counted in seconds covers the following car's delay at every speed. Terry's 1.8 s is a standstill length plus a time gap times her speed. See <a href="r13eng6.html">13·eng6</a>.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">

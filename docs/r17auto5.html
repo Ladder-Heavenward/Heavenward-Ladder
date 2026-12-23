@@ -55,6 +55,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <p data-pid="b00df5">No sensor reads the car’s own speed over the road. So the computer makes a guess, from here on the <i>car-speed guess</i>: it follows the fastest wheel, but never lets the guess fall faster than the best grip could slow the car. A wheel well below the guess is slipping, by 13mech42’s slip, the shortfall over the car’s speed.</p>
   <p data-pid="9c9bb9">The computer also watches how fast each wheel is slowing. A wheel that slows faster than the car could, with no grip to spare, has passed the peak of the grip curve and is running away to lock (13mech42). That warning comes before the slip itself grows large.</p>
   <p data-pid="7cf614">Wheel-reading technique: <b>each wheel’s speed is its pulse rate over the teeth in its ring, times the distance it rolls in a turn; the car’s speed is guessed from the fastest wheel, never falling faster than grip allows; and a wheel is past its peak when its slip against that guess, or its slowing, passes a set limit.</b></p>
+  <p class="princ" data-pid="9d71d7">Design principle at work: <b>read a hidden quantity from what it does</b>. No sensor reads the car's own speed over the road, so the computer guesses it from the four wheel speeds and how fast they may change. A slipping wheel shows up as one that leaves the guess. See <a href="r13eng2.html">13·eng2</a>.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -75,6 +76,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <p data-pid="e1fbd8">When a wheel passes its limit, the computer first holds its pressure; if it still slows, it lowers the pressure until the wheel speeds up again; then it raises the pressure in small steps until the wheel nears its limit once more. From here on, one hold, lower and raise is a <i>round</i>. A round takes a fraction of a second, so the pressure works near the peak of grip, and the pump’s returning fluid makes the pedal pulse under Sarah’s foot.</p>
   <p data-pid="fdfac4">With no current, the inlets are open and the outlets shut: the brakes work as plain brakes. So if the computer finds a fault it switches the valves off and lights a lamp, and Sarah still has her ordinary brakes.</p>
   <p data-pid="e70027">Valve-block technique: <b>each wheel’s brake is fed through an inlet valve open at rest and drained through an outlet valve shut at rest, so the computer can raise, hold or lower each brake on its own; a pump returns the drained fluid, the rounds repeat many times a second, and with the power off the brakes work as ordinary brakes.</b></p>
+  <p class="princ" data-pid="2de7d7">Design principle at work: <b>correct by feedback</b>. When a wheel passes its limit the computer holds its pressure, lowers it until the wheel spins up, then raises it again, many times a second. Sarah's wheels keep turning while she brakes as hard as the road allows. See <a href="r13eng.html">13·eng</a>.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -127,6 +129,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   </pre>
   <p data-pid="7d19da">The computer holds a table, filled on the test track, of the turning rate a well-gripping car makes for each steering position and speed: the rate asked for. It caps it at what the road’s grip allows at that speed, which the sideways reading tells it. If the sensor reads well above the rate asked for, the back has let go and the car is swinging round; well below, the front has let go and the car is running wide (12mech35).</p>
   <p data-pid="a0604a">Asked-and-made technique: <b>stability control compares the turning rate the steering and speed ask for, from a table of a well-gripping car and capped by the grip the sideways reading shows, with the turning rate its sensor measures; too much turn means the back has let go, too little means the front has.</b></p>
+  <p class="princ" data-pid="70f2d5">Design principle at work: <b>catch a mistake by comparing</b>. Stability control compares the turning rate the steering and speed ask for with the rate the car makes. A difference means a skid has begun, before Terry feels it. See <a href="r04eng5.html">4·eng5</a>.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">

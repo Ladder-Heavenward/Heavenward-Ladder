@@ -62,6 +62,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{22.9 \div 4 + 0.9 \approx 6.6 \text{ ms}} @@ injector time, plus its opening delay
   </pre>
   <p data-pid="b634ce">An injector is a valve worked by a coil, and it takes a moment to open before fuel flows; the computer adds that opening delay, which it keeps in another small table by the battery’s voltage, since a weaker push opens it slower. The ratio need not be 14.7 either: a second table asks for a richer mix at full load, which keeps the valves and the converter in the exhaust cool. Fuel-map technique: <b>read the filling share from the fuel map by straight lines between the four cells round the engine’s speed and pipe pressure, multiply the full cylinder’s air by it, divide by the wanted ratio for the fuel, and turn the fuel into an injector time plus the injector’s opening delay.</b></p>
+  <p class="princ" data-pid="76e73e">Design principle at work: <b>hold a function as a table</b>. The computer stores how fully each cylinder fills at each speed and pipe pressure and reads between the cells. Evita's engine is fuelled from a table measured on a test bed, not from a formula. See <a href="r09eng4.html">9·eng4</a>.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -105,6 +106,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   </pre>
   <p data-pid="a87b7d">The mix never stays exact; it wobbles round 14.7, a little rich then a little lean. That suits the converter: it stores oxygen while the mix is lean and gives it back while rich, so it can clean all three of the main unwanted gases only in a narrow window round the exact mix. Computers add a sudden step at each flip so the wobble turns back sooner, and a slower ramp after it. Oxygen-loop technique: <b>with a sensor that tells only rich or lean, ramp the fuel against what it says; the mix then wobbles round the exact ratio, overshooting each way by the ramp rate times the sensor’s delay, with a full wobble every four delays.</b></p>
   <p data-pid="83e5ed">The loop is opened at times: with the engine cold, before the sensor is hot enough to work; at full load, where the richer mix is wanted on purpose; and when the driver lifts off and the computer cuts the fuel altogether. Newer cars add a second kind of sensor that reads how far the mix is from exact, so the computer can steer straight to it.</p>
+  <p class="princ" data-pid="35737c">Design principle at work: <b>correct by feedback</b>. The map's fuel is a guess, so the oxygen sensor reads the exhaust and the computer trims the fuel up while it reads lean and down while it reads rich. The mix wobbles round 14.7, which suits the converter. See <a href="r13eng.html">13·eng</a>.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -144,6 +146,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   </pre>
   <p data-pid="b4187a">A cold engine gets extra fuel, since fuel settles as a film on cold walls. Throttle position comes from a sliding resistor, read twice on two tracks that must agree. The crank wheel of 9phys38 gives speed and place; but a four-stroke cylinder fires once in two turns (5auto1), so the crank alone cannot tell the firing top from the other one, and a sensor on the camshaft, which turns once in two turns, settles it. Each sensor is wired so that its true readings fill a band inside 0 to 5 V, never the ends: a broken or shorted wire lands outside the band.</p>
   <p data-pid="cbe118">Sensor-check technique: <b>turn each quantity into a voltage that lies inside a known band; read it through the maker’s table; and treat a reading outside the band, or two readings that should agree and do not, as a fault, using a stored safe value in its place, storing a code and lighting the lamp.</b> With a failed coolant sensor the computer assumes a warm engine and runs the fan; with a failed air meter it falls back on a table by throttle and speed, so the car still drives home, gently.</p>
+  <p class="princ" data-pid="d26831">Design principle at work: <b>catch its own mistakes</b>. Each sensor's voltage must lie inside a known band; a reading outside it is a broken wire or a failed part, not a real temperature. Joy's computer then runs on a safe fixed value and lights the warning. See <a href="r04eng5.html">4·eng5</a>.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
